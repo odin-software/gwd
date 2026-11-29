@@ -1,7 +1,7 @@
 ---
 tipo: pregunta
 fecha: 2026-11-29
-estado: abierta (idea de Kendry, le gusta mucho; sin decidir cómo)
+estado: decidida en d-0005; quedan abiertos el primer demo y su forma
 planteo: Kendry
 ---
 
@@ -34,10 +34,10 @@ El demo en pareja es donde se prueba la pregunta central: [[como-se-hablan-dos-s
 
 ## Lo que falta saber
 
-- Por qué fallaron los intentos anteriores de transporte de Kendry, y si el código todavía existe. Son material de estudio.
+- Por qué se dejaron los intentos anteriores de transporte de Kendry. El código existe y se leyó: [[metro-y-ocity|Metro y Ocity]]. Falta el relato de Kendry.
 - Cuál sería el primer demo.
 - Qué forma tiene un demo: qué se ve, dónde vive, cómo se guarda su historia.
 
 ## Estado
 
-A Kendry le gusta mucho. No está decidido cuándo ni cómo empezar.
+Kendry aprobó la idea con sus dos clases de demo: [[d-0005-cada-sistema-se-demuestra-solo-y-acompanado|D-0005 — Cada sistema se demuestra solo y acompañado]]. Sigue sin decidirse cuál va primero y qué forma tienen.

@@ -14,6 +14,8 @@ Lo que queremos leer o estudiar. Cuando algo se estudia, sale de esta lista y ga
 
 ## Lo que la primera pasada dejó abierto
 
+- **El relato de Kendry sobre [[metro-y-ocity|Metro y Ocity]]**: qué quería, cuándo sintió que no iba y por qué los dejó. También leer la especificación de Ocity y correr alguno para guardar capturas.
+
 - **Dwarf Fortress: cómo vive el mundo que nadie mira.** El juego simula siglos de historia antes de que el jugador entre. Falta saber qué sigue simulando fuera de la fortaleza mientras se juega. Toca la idea 3 de [[las-tres-ideas|Las tres ideas]].
 - **Dwarf Fortress: cómo decide un enano.** Necesidades, pensamientos, personalidad, memoria. No se estudió.
 - **Dwarf Fortress: si los insectos son *vermin*** y cómo trata las colonias. Claude lo recuerda así; no se verificó.
@@ -40,3 +42,4 @@ Lo que queremos leer o estudiar. Cuando algo se estudia, sale de esta lista y ga
 - [[one-page-designs-stone-librande|One-Page Designs (Stone Librande)]] — 2026-11-29.
 - [[dwarf-fortress|Dwarf Fortress]] — primera pasada, 2026-11-29.
 - [[simcity|SimCity]] — primera pasada, 2026-11-29.
+- [[metro-y-ocity|Metro y Ocity]] — primera pasada, 2026-11-29.

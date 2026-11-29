@@ -27,6 +27,7 @@ El nombre es provisional. La idea completa, en palabras de Kendry, está en [[vi
 - [[d-0002-un-sistema-aplica-donde-existe-lo-que-necesita|D-0002 — Un sistema aplica donde existe lo que necesita]]
 - [[d-0003-quien-mira-nunca-interviene|D-0003 — Quien mira nunca interviene]]
 - [[d-0004-creible-y-vivo-no-en-balance|D-0004 — Cuidamos que el mundo sea creíble y siga vivo, no que esté en balance]]
+- [[d-0005-cada-sistema-se-demuestra-solo-y-acompanado|D-0005 — Cada sistema se demuestra solo y acompañado]]
 
 ## Preguntas abiertas
 
@@ -34,15 +35,15 @@ El nombre es provisional. La idea completa, en palabras de Kendry, está en [[vi
 - [[simular-la-colonia-o-cada-hormiga|¿Simular la colonia o cada hormiga?]]
 - [[destilar-el-motor-de-mundos-concretos|¿Destilar el motor de mundos concretos?]]
 - [[como-hacemos-los-disenos-de-una-pagina|¿Cómo hacemos los diseños de una página?]]
-- [[un-demo-por-sistema|¿Un demo por sistema?]] — idea de Kendry.
 
-Ya decididas: [[que-cuidamos-si-no-es-el-balance|¿Qué cuidamos si no es el balance?]]
+Ya decididas: [[que-cuidamos-si-no-es-el-balance|¿Qué cuidamos si no es el balance?]] · [[un-demo-por-sistema|¿Un demo por sistema?]]
 
 ## Fuentes
 
 - [[one-page-designs-stone-librande|One-Page Designs (Stone Librande)]] — leída.
 - [[dwarf-fortress|Dwarf Fortress]] — primera pasada.
 - [[simcity|SimCity]] — primera pasada. Incluye GlassBox, el motor más parecido a GWD que hemos encontrado.
+- [[metro-y-ocity|Metro y Ocity]] — los dos intentos anteriores de Kendry con trenes.
 - [[por-investigar|Por investigar]] — lo que falta leer.
 
 ## Cómo está organizado este vault
