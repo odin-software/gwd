@@ -9,8 +9,9 @@
 import * as THREE from 'three';
 import { cargarDiaDeEjemplo, datosEn } from './datos.js';
 import { crearEscena, direccionDelSol, MIRADA, OJO } from './escena.js';
-import { crearCielo, coloresDelMomento, claridad } from './cielo.js';
+import { crearCielo, coloresDelMomento, claridad, horizonteHacia } from './cielo.js';
 import { crearLluvia } from './lluvia.js';
+import { crearNubes } from './nubes.js';
 import { crearTaller } from './taller.js';
 
 const parametros = new URLSearchParams(location.search);
@@ -38,7 +39,7 @@ render.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 render.shadowMap.enabled = true;
 render.shadowMap.type = THREE.PCFSoftShadowMap;
 
-const camara = new THREE.PerspectiveCamera(40, 16 / 9, 0.1, 20000);
+const camara = new THREE.PerspectiveCamera(40, 16 / 9, 1.0, 20000); // cerca en 1 m: más precisión de profundidad para las nubes lejanas
 camara.position.set(0, OJO, 0);
 camara.rotation.order = 'YXZ';
 camara.rotation.y = -THREE.MathUtils.degToRad(MIRADA); // girar desde el norte (-Z) hacia el rumbo
@@ -49,6 +50,8 @@ const cielo = crearCielo();
 partes.escena.add(cielo.malla);
 const lluvia = crearLluvia();
 partes.escena.add(lluvia.objeto);
+const nubes = crearNubes();
+partes.escena.add(nubes.malla);
 
 function ajustarTamano() {
   const ancho = window.innerWidth;
@@ -70,12 +73,15 @@ if (parametros.get('panel') === '1') taller.aparecer();
 const colorMontana = new THREE.Color('#566884');
 const colorMontanaNoche = new THREE.Color('#141a28');
 
-function pintar(d, segundos, dt) {
+function pintar(d, segundos, dt, segundosSimulados) {
   const haciaSol = direccionDelSol(d.sol_altura, d.sol_rumbo);
   const colores = coloresDelMomento(d);
   const dia01 = claridad(d.sol_altura);
 
   cielo.actualizar(colores, haciaSol);
+  nubes.actualizar(d, colores, haciaSol, dia01, segundosSimulados);
+  // Lo que se ve de frente se tiñe del horizonte que hay de frente, no del lado del sol.
+  const horizonteDeFrente = horizonteHacia(colores, haciaSol, MIRADA);
 
   // El sol: su luz baja con las nubes y la lluvia, y se apaga bajo el horizonte.
   const sobreHorizonte = THREE.MathUtils.smoothstep(d.sol_altura, -1, 6);
@@ -89,13 +95,13 @@ function pintar(d, segundos, dt) {
   partes.luzDelCielo.intensity = 0.12 + 1.1 * dia01;
 
   // La distancia se tiñe del color del horizonte. Con lluvia, se cierra.
-  partes.escena.fog.color.copy(colores.horizonte);
+  partes.escena.fog.color.copy(horizonteDeFrente);
   partes.escena.fog.density = 0.0009 + colores.tapado * 0.0008 + colores.lluvia * 0.006;
 
   // Las montañas: color de atmósfera, se borran con la bruma y con la lluvia.
   const montana = colorMontanaNoche.clone().lerp(colorMontana, dia01);
   const borrado = 0.25 + colores.tapado * 0.4 + colores.lluvia * 0.6;
-  partes.montanas.material.color.copy(montana).lerp(colores.horizonte, Math.min(1, borrado));
+  partes.montanas.material.color.copy(montana).lerp(horizonteDeFrente, Math.min(1, borrado));
 
   // Las ventanas encendidas se notan cuando oscurece.
   const noche = 1 - THREE.MathUtils.smoothstep(d.sol_altura, -6, 2);
@@ -110,9 +116,10 @@ let antes = performance.now();
 function cuadro(ahora) {
   const dt = Math.min(0.1, (ahora - antes) / 1000);
   antes = ahora;
-  if (!reloj.pausado) reloj.minuto = (reloj.minuto + (dt * reloj.ritmo) / 60) % 1440;
+  const segundosSimulados = reloj.pausado ? 0 : dt * reloj.ritmo;
+  reloj.minuto = (reloj.minuto + segundosSimulados / 60) % 1440;
   const d = datosEn(dia, reloj.minuto);
-  pintar(d, ahora / 1000, dt);
+  pintar(d, ahora / 1000, dt, segundosSimulados);
   taller.actualizar(d);
   requestAnimationFrame(cuadro);
 }

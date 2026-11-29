@@ -40,7 +40,8 @@ export function claridad(altura) {
 
 // Los colores del momento: los usa el cielo, la niebla de distancia y la luz.
 export function coloresDelMomento(d) {
-  const cubierto = THREE.MathUtils.clamp(d.nubes, 0, 1) ** 1.5;
+  // Las nubes ya se dibujan una por una: el gris de todo el cielo solo entra cuando está casi cubierto.
+  const cubierto = THREE.MathUtils.smoothstep(d.nubes, 0.6, 1.0);
   const lluvia = THREE.MathUtils.clamp(d.lluvia / 20, 0, 1);
   const gris = GRIS_NUBLADO_NOCHE.clone().lerp(GRIS_NUBLADO, claridad(d.sol_altura));
   const tapado = Math.min(1, cubierto * 0.85 + lluvia * 0.4);
@@ -49,6 +50,18 @@ export function coloresDelMomento(d) {
   const horizonte = colorEnPaleta(d.sol_altura, 'horizonte').lerp(gris, tapado);
   const luz = colorEnPaleta(d.sol_altura, 'luz');
   return { cenit, horizonte, luz, tapado, lluvia };
+}
+
+// El color del horizonte hacia un rumbo dado, con la misma regla que el cielo.
+export function horizonteHacia(colores, haciaSol, rumbo) {
+  const r = THREE.MathUtils.degToRad(rumbo);
+  const a = new THREE.Vector2(Math.sin(r), -Math.cos(r));
+  const b = new THREE.Vector2(haciaSol.x, haciaSol.z).normalize();
+  const lado = 0.5 + 0.5 * a.dot(b);
+  const bajo = 1 - THREE.MathUtils.smoothstep(haciaSol.y, 0.05, 0.45);
+  const opuesto = colores.cenit.clone().lerp(colores.horizonte, 0.45).add(new THREE.Color(0.04, 0.02, 0.03));
+  const mezcla = opuesto.lerp(colores.horizonte, lado * lado);
+  return colores.horizonte.clone().lerp(mezcla, bajo * (1 - colores.tapado));
 }
 
 export function crearCielo() {
@@ -77,12 +90,23 @@ export function crearCielo() {
       uniform vec3 haciaSol;
       uniform float tapado;
       varying vec3 vDir;
+      // Cuando el sol está bajo, el horizonte es cálido solo de su lado; del otro lado
+      // queda un azul más frío con un poco de rosa (lectura de Claude, sin verificar).
+      vec3 horizonteHacia(vec3 dir) {
+        vec2 a = normalize(dir.xz + 1e-5);
+        vec2 b = normalize(haciaSol.xz + 1e-5);
+        float lado = 0.5 + 0.5 * dot(a, b);
+        float bajo = 1.0 - smoothstep(0.05, 0.45, haciaSol.y);
+        vec3 opuesto = mix(cenit, horizonte, 0.45) + vec3(0.04, 0.02, 0.03);
+        return mix(horizonte, mix(opuesto, horizonte, pow(lado, 2.0)), bajo * (1.0 - tapado));
+      }
       void main() {
         vec3 dir = normalize(vDir);
         float h = clamp(dir.y, 0.0, 1.0);
-        vec3 color = mix(horizonte, cenit, pow(h, 0.45));
+        vec3 horiz = horizonteHacia(dir);
+        vec3 color = mix(horiz, cenit, pow(h, 0.45));
         // Bajo el horizonte, el color del horizonte un poco más oscuro.
-        if (dir.y < 0.0) color = horizonte * 0.9;
+        if (dir.y < 0.0) color = horiz * 0.9;
         float cerca = max(dot(dir, normalize(haciaSol)), 0.0);
         float libre = 1.0 - tapado;
         // Resplandor ancho cerca del sol, más fuerte cuando está bajo.

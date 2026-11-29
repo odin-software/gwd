@@ -24,7 +24,7 @@ fecha: 2026-11-29
 
 ## Por decidir
 
-- **El cielo** ([[cielo|ficha]]), primer elemento. Kendry dijo que la maqueta se parece a su azotea y escogió empezar por el cielo. Por decidir: de dónde salen las referencias, y si se le pide a `master` separar las nubes en tres clases.
+- **El cielo** ([[cielo|ficha]]), primer elemento. Las nubes son volúmenes con pocos tonos ([[v-0007-las-nubes-son-volumenes-con-pocos-tonos|V-0007]]) y ya hay una primera versión ([[2026-11-29-02-nubes|historial]]). La clase de nube la está viendo `master` con Kendry (encargo [[v-0002-que-clase-de-nube-hay|v-0002]]). Por decidir: qué afinar primero. Recomendación de Claude: el atardecer.
 
 ## Pendiente del contrato
 

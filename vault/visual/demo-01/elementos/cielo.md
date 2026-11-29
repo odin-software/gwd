@@ -40,9 +40,18 @@ Kendry aprobó pedirle a `master` que el contrato separe las nubes en tres, como
 
 ## Cómo se construye
 
-Por decidir, después de las referencias.
+- **El fondo** (`cielo.js`): un degradado del horizonte al cénit según la altura del sol, con el horizonte cálido solo del lado del sol cuando está bajo, y el disco y el resplandor del sol.
+- **Las nubes** (`nubes.js`): volúmenes con pocos tonos ([[v-0007-las-nubes-son-volumenes-con-pocos-tonos|V-0007]]). Racimos de esferas con la base plana a 750 m, sombreados en tres bandas con el sol del contrato, movidos por el viento.
+
+### Reglas
+
+- **La panza es un plano.** Desde abajo, el interior de las esferas cortadas se pinta donde la mirada corta la base, y solo dentro del círculo de cada esfera. Sin eso, la base se ve rebanada.
+- **La cámara empieza a ver a 1 m, no a 10 cm.** Con 10 cm, las nubes a varios kilómetros pierden precisión de profundidad y salen bordes dentados.
+- **Mientras el contrato no diga la clase de nube, todas son cúmulos.** La vista no decide clima.
 
 ## Estado
 
-- Referencias: fotos del cielo de Kendry y la [[lamina-nubes|lámina de nubes]]. Falta que Kendry escoja cómo se dibujan las nubes.
-- Hoy, en la maqueta: un degradado que depende de la altura del sol, sin nubes ([[2026-11-29-01-maqueta|historial]]).
+- Referencias: fotos del cielo de Kendry y la [[lamina-nubes|lámina de nubes]].
+- Cómo se dibujan las nubes: decidido ([[v-0007-las-nubes-son-volumenes-con-pocos-tonos|V-0007]]).
+- **Primera versión de las nubes hecha** ([[2026-11-29-02-nubes|historial]]). Para que Kendry la mire; no se pide aprobar todavía.
+- Falta: las torres y el velo alto (esperan el contrato), el aguacero, el atardecer, la noche.
