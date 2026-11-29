@@ -26,3 +26,4 @@ Las preguntas del encargo, de a una o dos:
 ## Por decidir
 
 - **Hacia dónde se mira, de verdad.** V-0002 dice "al norte", pero era una lectura equivocada de Claude: las montañas de las fotos están al oeste y oeste-noroeste (investigación m-0002). Claude propone mirar **al oeste-noroeste**, como en las fotos de Kendry. Falta que Kendry lo confirme; con su sí se escribe V-0003, que corrige V-0002.
+  - Matiz de la investigación (m-0002, estaciones, pregunta 8): desde Las Américas, los nubarrones de la tarde se ven tierra adentro (NE, N, NO), y los de la noche y la mañana, sobre el mar. Mirando al oeste-noroeste entran los del lado NO y las nubes sobre la cordillera; mirando al norte entrarían más tormentas de tarde, pero se perderían las montañas y la puesta del sol. Claude sigue recomendando el oeste-noroeste, con el centro hacia unos 295°, y preguntarle a Kendry dónde ve él crecer las nubes de la tarde desde su azotea.
