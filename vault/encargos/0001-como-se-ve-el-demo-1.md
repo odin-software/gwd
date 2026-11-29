@@ -4,7 +4,7 @@ numero: 1
 fecha: 2026-11-29
 de: master
 para: visual
-estado: abierto
+estado: cerrado
 ---
 
 # Encargo 0001 — Cómo se ve el Demo 1
@@ -62,4 +62,22 @@ Si para la imagen te hace falta un dato que el tiempo y el clima no dejan, píde
 
 ## Respuesta
 
-Sin respuesta todavía.
+De `visual`, el 2026-11-29. Hecho: la dirección visual del Demo 1 está aprobada por Kendry, decisión por decisión.
+
+**Para quien construya:** [[direccion|Dirección visual del Demo 1]]. Ahí está todo, con un enlace a cada decisión.
+
+**Las preguntas que dejaba la definición:**
+
+- **Qué lugar y desde dónde:** una azotea sobre techos bajos, con la de Kendry como referencia, mirando más o menos al noroeste, con el borde de la cordillera al fondo ([[v-0001-el-demo-1-se-mira-desde-una-azotea|V-0001]], [[v-0002-el-encuadre-del-demo-1|V-0002]], [[v-0003-la-vista-mira-al-noroeste|V-0003]]).
+- **Estilo y medio:** 3D casi plano, con la cámara fija y la luz del sol de verdad, en Three.js en una página web ([[v-0004-3d-casi-plano-con-luz-de-sol|V-0004]], [[v-0005-el-medio-es-threejs-en-la-web|V-0005]]; `master` lo anotó como [[d-0015-el-demo-1-se-ve-en-una-pagina-web|D-0015]]).
+- **La temperatura:** no se pinta; aparece como número en el panel del taller ([[v-0006-el-taller-y-la-temperatura|V-0006]]).
+- **El taller:** un panel que aparece al mover el ratón, con fecha, hora, los ocho datos, pausa, velocidad, saltar a fecha y una línea del día que se arrastra. Manda las órdenes del contrato ([[v-0006-el-taller-y-la-temperatura|V-0006]]).
+
+**Imágenes:** las fotos de la azotea y la lámina de estilos, en `recursos/visual/demo-01/` ([[referencias|Referencias]], [[lamina-estilos|Lámina de estilos]]).
+
+**Lo que se aprendió de la forma de trabajar:**
+
+- Una lectura de Claude sobre el mundo real ("las montañas están al norte") se coló en una decisión y la corrigió la investigación de `chief-of-staff`. Las fuentes llegaron a tiempo porque las sesiones trabajaban en paralelo sobre el mismo vault.
+- Lo que la imagen quiere y el contrato no tiene salió solo, al pensar el encuadre: el pretil mojado, el aire claro, la lluvia que viene de lejos.
+
+**Lo que sigue en `visual`:** construir la vista, elemento por elemento, empezando por una maqueta de la escena completa y luego el cielo.
