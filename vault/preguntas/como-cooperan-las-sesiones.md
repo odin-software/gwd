@@ -1,7 +1,7 @@
 ---
 tipo: pregunta
 fecha: 2026-11-29
-estado: abierta (propuesta de Claude, sin aprobar)
+estado: decidida en d-0014
 planteo: Kendry
 ---
 
@@ -72,4 +72,4 @@ Hay decisiones que tocan a dos sesiones. La más clara: el medio que escojan `vi
 
 ## Estado
 
-Sin aprobar.
+Kendry la aprobó: [[d-0014-como-cooperan-las-sesiones|D-0014]].

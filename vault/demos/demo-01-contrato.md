@@ -1,0 +1,54 @@
+---
+tipo: contrato
+demo: 1
+version: 1
+fecha: 2026-11-29
+duena: master
+---
+
+# Demo 1 — El contrato
+
+Los datos que la simulación del [[demo-01-tiempo-y-clima|Demo 1]] deja en el lugar común, y que la vista lee. Es lo único que la simulación y la vista necesitan saber la una de la otra ([[d-0014-como-cooperan-las-sesiones|D-0014]]).
+
+Esta nota es de `master`. Si a la vista le falta un dato, o a la simulación le sobra uno, se pide el cambio con un encargo. Descubrir qué falta y qué sobra es parte de lo que este demo quiere enseñar.
+
+## Los datos
+
+En cada momento existen estos ocho valores. Son los seis datos de la definición; el sol y el viento traen dos valores cada uno.
+
+| Nombre | Qué es | Unidad | Rango |
+|---|---|---|---|
+| `momento` | La fecha y la hora en Santo Domingo | Fecha y hora local, como `2026-08-15T15:40` | Cualquiera |
+| `sol_altura` | Qué tan alto está el sol sobre el horizonte. Negativo es de noche. | Grados | −90 a 90 |
+| `sol_rumbo` | Hacia dónde está el sol. 0 es el norte, 90 el este, 180 el sur, 270 el oeste. | Grados | 0 a 360 |
+| `lluvia` | Con qué fuerza llueve ahora. Cero es que no llueve. | Milímetros por hora | 0 en adelante |
+| `nubes` | Qué parte del cielo está cubierta. 0 es despejado; 1, cubierto del todo. | Fracción | 0 a 1 |
+| `temperatura` | Los grados que hace | Grados Celsius | Sin tope; en Santo Domingo, entre unos 18 y 36 |
+| `viento_fuerza` | Qué tan fuerte sopla. Cero es calma. | Kilómetros por hora | 0 en adelante |
+| `viento_rumbo` | De dónde viene el viento, igual que el rumbo del sol | Grados | 0 a 360 |
+
+Santo Domingo no cambia la hora en el año: siempre va cuatro horas detrás de la hora universal.
+
+Quién deja qué: el sistema de tiempo deja `momento`, `sol_altura` y `sol_rumbo`. El de clima deja los otros cinco.
+
+## Lo que el contrato no dice
+
+- **Cómo viajan los datos** de la simulación a la vista. Depende del medio que escojan `visual` y Kendry, y lo resuelve `chief-of-staff` respetando esta tabla.
+- **Cada cuánto cambian.** La simulación decide su paso. La vista no debe suponer uno.
+- **Nada de aspecto.** Qué color tiene el cielo con el sol a diez grados es asunto de la vista.
+
+## Una guía para leer la lluvia
+
+De memoria y sin verificar: en meteorología se llama lluvia ligera a menos de unos 2.5 milímetros por hora, y fuerte a más de unos 7.5. Un aguacero tropical pasa de 20. Está en [[por-investigar|Por investigar]].
+
+## Un día de ejemplo
+
+Para que la vista se pueda probar sin esperar a la simulación hay un día grabado, el 15 de agosto, con un valor cada diez minutos:
+
+`demos/demo-01/contrato/dia-de-ejemplo.csv` (en la raíz del repositorio, fuera del vault)
+
+**No es un resultado de la simulación.** El sol está calculado con las fórmulas de NOAA para la posición de la estación. Lo demás lo escribió Claude a mano para tener algo que pintar: una mañana despejada, nubes que se cargan hacia la tarde, un aguacero de 15:20 a 16:10 y un viento del este-noreste. La temperatura va de 24.3 a 32.3, que son los promedios de agosto. Sirve para probar la vista, no para juzgar si el clima es creíble.
+
+## Historia
+
+- **Versión 1, 29 de noviembre de 2026.** La primera.

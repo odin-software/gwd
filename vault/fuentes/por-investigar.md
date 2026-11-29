@@ -16,6 +16,7 @@ Lo que queremos leer o estudiar. Cuando algo se estudia, sale de esta lista y ga
 
 - **Cómo es un día de clima en Santo Domingo**: a qué hora llueve, cuánto dura un aguacero, si los días de lluvia vienen juntos, cuánta nube hay, el viento. Los promedios mensuales de [[clima-de-santo-domingo|El clima de Santo Domingo]] no lo dicen. Pide datos diarios u horarios, y lo que Kendry sabe de vivir ahí.
 - **ONAMET directamente.** Los días con lluvia y la humedad se tomaron de Wikipedia, que los atribuye a ONAMET.
+- **Cómo se clasifica la fuerza de la lluvia** en milímetros por hora. El [[demo-01-contrato|contrato del Demo 1]] trae una guía de memoria.
 - **La temporada de huracanes.** Claude recuerda que va de junio a noviembre; sin verificar.
 
 ## Lo que la primera pasada dejó abierto

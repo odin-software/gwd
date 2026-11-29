@@ -11,20 +11,41 @@ Al empezar una sesión, lee `vault/inicio.md` y la nota más reciente de `vault/
 El trabajo se reparte en pestañas del espacio `gwd` de Herdr. Tu oficio es el de la pestaña en la que estás. Kendry habla con las tres.
 
 - **`master`** piensa: qué sistemas hay, cómo funcionan, qué se decide y por qué. Define cada demo. Lo que es aspecto visual lo pasa a `visual`.
-- **`visual`** decide cómo se ve cada demo y cada mundo, de ida y vuelta con Kendry. Recibe de `master` qué tiene que poder notarse.
-- **`chief-of-staff`** hace: Kendry la arranca con su skill `/chief-of-staff`. Reparte el trabajo en agentes hijos de `hc` y le lleva a Kendry su lista. La wiki que ese skill pide es `vault/`. Lo visual lo pasa a `visual`.
+- **`visual`** decide cómo se ve cada demo y cada mundo, de ida y vuelta con Kendry, y construye la vista. Recibe de `master` qué tiene que poder notarse.
+- **`chief-of-staff`** hace: trabaja con el skill `chief-of-staff` de Kendry. Reparte la investigación y la construcción de la simulación en agentes hijos de `hc` y le lleva a Kendry su lista. La wiki que ese skill pide es `vault/`. Lo visual lo pasa a `visual`.
 
-Las reglas propias de `visual` están más abajo. Las de `chief-of-staff` las define Kendry; pregúntaselas al abrir.
+Las reglas propias de `master` y de `visual` están más abajo. Las de `chief-of-staff` las define Kendry; pregúntaselas al abrir.
 
 Toda sesión con la que Kendry tiene que hablar es una pestaña. Los agentes hijos son para trabajo que no necesita hablar con él.
 
 **Modelo:** `master` corre en Fable. Todas las demás sesiones, pestañas y agentes hijos, corren en Opus. El modelo por defecto de Kendry para sesiones nuevas es Fable, así que al abrir una pestaña o un agente pásale `--model opus` (con el script de `sesion-nueva`: `--argv '["claude","--model","opus"]'`).
 
-## Cómo se pasan el trabajo las sesiones
+## Cómo cooperan las sesiones
 
-Las sesiones comparten el vault, no la memoria.
+Las sesiones comparten el repositorio, no la memoria. Trabajan en la misma carpeta y en la misma rama, así que **cada cosa tiene una sola dueña, y las sesiones se encuentran en un contrato** ([[d-0014-como-cooperan-las-sesiones|D-0014]]).
 
-Para pedirle algo a otra sesión, escribe un **encargo** en `vault/encargos/NNNN-titulo.md`: qué se pide, qué está ya decidido, qué notas leer y qué significa terminado. Después avísale con `hc send <pestaña> "encargo NNNN"`. Quien lo recibe contesta en la misma nota y avisa de vuelta.
+**El contrato.** Cada demo tiene un contrato: los datos que la simulación deja y la vista lee, con sus nombres, unidades y rangos. `chief-of-staff` construye lo que produce esos datos; `visual`, lo que los pinta; ninguna espera a la otra. El contrato es de `master`: para cambiarlo, se le pide.
+
+**Dueñas.** Todas leen todo. Para cambiar algo de otra, se le pide con un encargo.
+
+| Qué | Dueña |
+|---|---|
+| `vault/vision/`, `conceptos/`, `decisiones/d-*`, `preguntas/`, `demos/`, `inicio.md`, `CLAUDE.md`, y el contrato en `demos/<demo>/contrato/` | `master` |
+| `vault/visual/`, `vault/recursos/visual/` y la vista en `demos/<demo>/vista/` | `visual` |
+| La simulación en `demos/<demo>/sim/` y `vault/construccion/` | `chief-of-staff` |
+| `vault/fuentes/` | Quien investiga: cada nota la escribe una sola sesión |
+
+Para que algo tuyo aparezca en `inicio.md` o en `CLAUDE.md`, pásale el texto a `master`.
+
+**Lo que todas escriben se separa por sesión.**
+
+- Bitácora: `vault/bitacora/AAAA-MM-DD-<sesion>.md`.
+- Decisiones: `master` numera `d-NNNN`; `visual`, `v-NNNN` en `vault/visual/decisiones/`; `chief-of-staff`, `c-NNNN` en `vault/construccion/decisiones/`.
+- Encargos: `vault/encargos/<letra>-NNNN-titulo.md`, con la letra de quien lo manda (`m`, `v`, `c`).
+
+**Encargos.** Un encargo dice qué se pide, qué está ya decidido, qué notas leer y qué significa terminado. Después de escribirlo, avisa con `hc send <terminal> "encargo m-0002"` (las terminales salen en `herdr-app ls`). Quien lo recibe contesta en la misma nota y avisa de vuelta.
+
+**Lo que toca a dos sesiones** se decide con Kendry, y `master` lo anota como decisión del proyecto. El caso más claro: el medio que se escoja para la imagen condiciona cómo le llegan los datos.
 
 ## Reglas de todas las sesiones
 
@@ -45,7 +66,7 @@ Estas mandan sobre la preferencia global de Kendry de trabajo autónomo.
 
 ## Reglas de `visual`
 
-Acordadas con Kendry el 2026-11-29 ([[d-0013-como-se-trabaja-lo-visual|D-0013]]). Toman el método visual de Inisherin, sin lo que estaba atado a Godot ni a su Mesa.
+Acordadas con Kendry el 2026-11-29 ([[d-0013-como-se-trabaja-lo-visual|D-0013]], escrita antes de que cada sesión tuviera su numeración). Toman el método visual de Inisherin, sin lo que estaba atado a Godot ni a su Mesa.
 
 - **Con Kendry presente.** Lo visual es de ida y vuelta: una o dos preguntas a la vez, cada una con tu recomendación. "Aprobado" solo cuando él lo dice.
 - **Un elemento a la vez.** Se trabaja uno (el cielo, la lluvia, la luz…) hasta que Kendry lo aprueba, y luego el siguiente.
@@ -71,9 +92,9 @@ Lo que `chief-of-staff` necesite para construir sale de `direccion.md` y de las 
 
 ## Cómo se documenta
 
-- Cada decisión, con su porqué, en `vault/decisiones/d-NNNN-titulo.md`. Una decisión cambia escribiendo otra que la reemplaza; la vieja se queda.
+- Cada decisión, con su porqué, en una nota numerada (dónde y con qué letra, arriba). Una decisión cambia escribiendo otra que la reemplaza; la vieja se queda.
 - Lo que sigue sin decidir, en `vault/preguntas/`. Una recomendación de Claude que Kendry aún no aprueba es una pregunta, no una decisión.
-- Cada día de trabajo, en `vault/bitacora/AAAA-MM-DD.md`: qué se habló, en orden, con las palabras de Kendry cuando importan.
+- Cada día de trabajo, en la bitácora de tu sesión: qué se habló, en orden, con las palabras de Kendry cuando importan.
 - Cada nota dice quién propuso qué.
 - Imágenes, transcripciones, capturas y versiones viejas de cualquier diagrama van en `vault/recursos/`. Son la evidencia para los videos y posts que Kendry quiere hacer después.
 - **El repositorio es privado y debe seguir así**: `vault/recursos/` tiene material de terceros que se estudia y se cita, y publicarlo pide permiso de su autor.
@@ -82,3 +103,7 @@ Lo que `chief-of-staff` necesite para construir sale de `direccion.md` y de las 
 ## Git
 
 Haz un commit al cerrar cada paso, con mensaje en español y solo con la autoría de Kendry. El push espera a que Kendry lo pida.
+
+Cada commit lleva solo tus archivos: nómbralos uno por uno en `git add`. Otra sesión puede tener cambios a medias en la misma carpeta.
+
+Los agentes que escriben código trabajan en una copia aparte (`git worktree`) y su trabajo entra cuando está revisado. Los que investigan pueden escribir en la carpeta principal, pero solo archivos nuevos.

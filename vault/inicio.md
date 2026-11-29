@@ -18,10 +18,12 @@ El nombre es provisional. La idea completa, en palabras de Kendry, está en [[vi
 ## Demos
 
 - [[demo-01-tiempo-y-clima|Demo 1 — Tiempo y clima de Santo Domingo]] — definición aprobada.
+- [[demo-01-contrato|Demo 1 — El contrato]] — los datos que la simulación deja y la vista lee.
 
 ## Encargos
 
 - [[0001-como-se-ve-el-demo-1|Encargo 0001 — Cómo se ve el Demo 1]] — de `master` para `visual`. Abierto.
+- [[m-0002-como-es-un-dia-de-clima-en-santo-domingo|Encargo m-0002 — Cómo es un día de clima en Santo Domingo]] — de `master` para `chief-of-staff`. Abierto.
 
 ## Conceptos
 
@@ -43,15 +45,15 @@ El nombre es provisional. La idea completa, en palabras de Kendry, está en [[vi
 - [[d-0010-el-primer-demo-es-tiempo-y-clima|D-0010 — El primer demo es tiempo y clima]]
 - [[d-0011-cada-sesion-tiene-su-oficio|D-0011 — Cada sesión tiene su oficio, y con las que Kendry habla son pestañas]]
 - [[d-0012-un-solo-repositorio-con-el-vault-adentro|D-0012 — Un solo repositorio, con el vault adentro]]
-- [[d-0013-como-se-trabaja-lo-visual|D-0013 — Cómo se trabaja lo visual]]
+- [[d-0013-como-se-trabaja-lo-visual|D-0013 — Cómo se trabaja lo visual]] (de `visual`)
+- [[d-0014-como-cooperan-las-sesiones|D-0014 — Cada cosa tiene una sola dueña, y las sesiones se encuentran en un contrato]]
 
 ## Preguntas abiertas
 
 - [[como-se-hablan-dos-sistemas-sin-conocerse|¿Cómo se hablan dos sistemas sin conocerse?]] — el corazón del proyecto.
 - [[como-hacemos-los-disenos-de-una-pagina|¿Cómo hacemos los diseños de una página?]]
-- [[como-cooperan-las-sesiones|¿Cómo cooperan las sesiones sin pisarse?]] — propuesta de Claude, sin aprobar.
 
-Ya decididas: [[que-cuidamos-si-no-es-el-balance|¿Qué cuidamos si no es el balance?]] · [[un-demo-por-sistema|¿Un demo por sistema?]] · [[simular-la-colonia-o-cada-hormiga|¿Simular la colonia o cada hormiga?]] · [[destilar-el-motor-de-mundos-concretos|¿Destilar el motor de mundos concretos?]]
+Ya decididas: [[que-cuidamos-si-no-es-el-balance|¿Qué cuidamos si no es el balance?]] · [[un-demo-por-sistema|¿Un demo por sistema?]] · [[simular-la-colonia-o-cada-hormiga|¿Simular la colonia o cada hormiga?]] · [[destilar-el-motor-de-mundos-concretos|¿Destilar el motor de mundos concretos?]] · [[como-cooperan-las-sesiones|¿Cómo cooperan las sesiones sin pisarse?]]
 
 ## Fuentes
 
