@@ -25,6 +25,34 @@ Eso es un estado. Según la raya del [[decorado|decorado]], no puede vivir en la
 
 **Recomendación de Claude:** agregar un dato `mojado`, de 0 a 1, que lo deje el clima. Es poco, se ve mucho y es justo "una capa por debajo de lo que se ve".
 
+#### Kendry dijo que sí, y preguntó qué es lo que queda mojado
+
+> "Sí, perfecto, pero no le llego bien a qué sería lo que queda 'mojado' si tenemos dos sistemas. ¿Me explicas?"
+
+La pregunta destapó un atajo de Claude. Decir que `mojado` "lo deja el clima" no cuadra: el clima es lo que pasa en el cielo. Lo que queda mojado es el lugar: el pretil, los techos, la calle. Y en el demo no hay ningún sistema que sea el lugar.
+
+Dos formas de resolverlo:
+
+- **El atajo.** El clima recuerda cuánto ha llovido hace poco y deja `mojado` como un número para "todo lo que está a la intemperie". Siguen siendo dos sistemas. Funciona, pero el clima queda cargando algo que no es suyo.
+- **Un tercer sistema, el suelo.** Es el lugar a la intemperie. Lee la lluvia, el sol y el viento que otros dejan, y lleva la cuenta de qué tan mojado está. Deja un solo dato: `mojado`.
+
+Con el suelo, los sistemas quedan en fila, y ninguno conoce al que viene después:
+
+| Sistema | Lee | Deja |
+|---|---|---|
+| Tiempo | Nada | `momento`, el sol |
+| Clima | El tiempo | `lluvia`, `nubes`, `temperatura`, el viento |
+| Suelo | La lluvia, el sol, el viento | `mojado` |
+
+**Recomendación de Claude:** el tercer sistema, dentro del mismo Demo 1.
+
+- Es el modelo honesto: lo mojado es del lugar, no del cielo.
+- Es mínimo: un número y una regla. Sube cuando llueve; baja con el sol, el viento y el paso de las horas.
+- Prueba justo lo que queríamos probar con un segundo demo, "algo que viva bajo ese clima sin que el clima lo conozca", casi sin costo.
+- En el Demo 1 el suelo es un solo valor para todo el lugar. En un mundo de verdad sería un mapa, con partes mojadas y partes secas bajo techo. Es lo que el SimCity original y GlassBox llaman un mapa ([[simcity|SimCity]]).
+
+Sin decidir cuál de las dos.
+
 ### 2. Qué tan claro está el aire
 
 V-0002: "Las montañas dejan ver qué tan claro está el aire."
