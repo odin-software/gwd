@@ -34,6 +34,7 @@ El nombre es provisional. La idea completa, en palabras de Kendry, está en [[vi
 - [[d-0009-un-demo-es-un-taller|D-0009 — Un demo es un taller: ahí se puede tocar]]
 - [[d-0010-el-primer-demo-es-tiempo-y-clima|D-0010 — El primer demo es tiempo y clima]]
 - [[d-0011-cada-sesion-tiene-su-oficio|D-0011 — Cada sesión tiene su oficio, y con las que Kendry habla son pestañas]]
+- [[d-0012-un-solo-repositorio-con-el-vault-adentro|D-0012 — Un solo repositorio, con el vault adentro]]
 
 ## Preguntas abiertas
 
@@ -54,6 +55,8 @@ Ya decididas: [[que-cuidamos-si-no-es-el-balance|¿Qué cuidamos si no es el bal
 
 ## Cómo está organizado este vault
 
+Este vault es la carpeta `vault/` del repositorio de GWD. Las reglas de trabajo y el oficio de cada sesión están un nivel arriba, en `CLAUDE.md`.
+
 | Carpeta | Qué guarda |
 |---|---|
 | `vision/` | La idea de fondo. Cambia poco. |
@@ -62,6 +65,7 @@ Ya decididas: [[que-cuidamos-si-no-es-el-balance|¿Qué cuidamos si no es el bal
 | `preguntas/` | Lo que todavía no se ha decidido. Al decidirse, la pregunta enlaza a su decisión. |
 | `fuentes/` | Una nota por libro, charla, artículo o juego estudiado. |
 | `bitacora/` | Una nota por día de trabajo: qué se habló, en orden. |
+| `encargos/` | Lo que una sesión le pide a otra. Se crea con el primer encargo. |
 | `recursos/` | Imágenes, transcripciones y videos. La evidencia del camino. |
 
 Reglas de escritura: una idea por nota; cada nota dice quién propuso qué (Kendry o Claude); los nombres de archivo van en minúsculas, con guiones, sin espacios ni acentos (pedido de Kendry); el texto y el título de cada enlace sí llevan acentos.

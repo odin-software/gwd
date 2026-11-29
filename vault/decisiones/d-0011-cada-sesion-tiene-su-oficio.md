@@ -2,7 +2,7 @@
 tipo: decision
 numero: 11
 fecha: 2026-11-29
-estado: vigente en sus principios; el detalle es propuesta de Claude, sin aprobar
+estado: vigente; Kendry aprobó también el detalle
 propuso: Kendry
 aprobo: Kendry
 ---
@@ -36,7 +36,7 @@ Dicho por Kendry el 29 de noviembre de 2026.
 
 ## El detalle, propuesto por Claude
 
-Sin aprobar.
+Kendry lo aprobó: "Con tu recomendación: está bien así efectivamente." Los oficios quedaron escritos en `CLAUDE.md`, en la raíz del repositorio.
 
 ### Las pestañas del espacio `gwd`
 
@@ -54,7 +54,7 @@ Es la misma forma de chief of staff que Kendry ya usa en Inisherin desde el 26 d
 Las sesiones no comparten memoria. Lo que comparten es este vault.
 
 - Cada sesión, al abrir, lee `CLAUDE.md` y ahí encuentra su oficio.
-- Cuando una sesión le pide algo a otra, escribe un **encargo**: una nota corta en `encargos/` que dice qué se pide, qué se da por decidido y qué notas leer. Después le avisa a la otra pestaña con `hc send`.
+- Cuando una sesión le pide algo a otra, escribe un **encargo**: una nota corta en `vault/encargos/` que dice qué se pide, qué se da por decidido y qué notas leer. Después le avisa a la otra pestaña con `hc send`.
 - La otra sesión contesta en la misma nota y avisa de vuelta.
 
 ### Dónde está la raya entre `master` y `visual`

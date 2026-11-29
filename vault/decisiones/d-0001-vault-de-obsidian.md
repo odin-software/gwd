@@ -2,7 +2,7 @@
 tipo: decision
 numero: 1
 fecha: 2026-11-29
-estado: vigente
+estado: vigente; la ubicación cambió en d-0012
 propuso: Claude
 aprobo: Kendry
 ---
@@ -12,6 +12,8 @@ aprobo: Kendry
 ## Qué se decidió
 
 La documentación de GWD vive en un vault de Obsidian en `~/dev/odin/gwd`, con git.
+
+Desde [[d-0012-un-solo-repositorio-con-el-vault-adentro|D-0012]] el vault es la carpeta `vault/` dentro del repositorio, no la raíz.
 
 ## Por qué
 
