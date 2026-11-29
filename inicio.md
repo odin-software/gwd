@@ -1,0 +1,53 @@
+---
+tipo: inicio
+fecha: 2026-11-29
+---
+
+# GWD — Greater World Domain
+
+Un motor de simulación hecho de [[sistema|sistemas]] que interactúan entre sí, con el que se puedan crear [[mundo|mundos]] muy distintos: un pueblo de Irlanda en 1900, Tokio en el 2000, Mongolia en los 1600, una colonia de hormigas.
+
+El nombre es provisional. La idea completa, en palabras de Kendry, está en [[vision-fundacional|Visión fundacional]].
+
+## Por dónde empezar
+
+- [[vision-fundacional|Visión fundacional]] — qué es esto y por qué.
+- [[las-tres-ideas|Las tres ideas]] — las tres partes del problema, de la más conocida a la más ambiciosa.
+- [[bitacora/2026-11-29|Bitácora del 29 de noviembre de 2026]] — la primera conversación, en orden.
+
+## Conceptos
+
+- [[sistema|Sistema]]
+- [[mundo|Mundo]]
+- [[ser|Ser]]
+
+## Decisiones
+
+- [[d-0001-vault-de-obsidian|D-0001 — El proyecto se documenta en un vault de Obsidian]]
+- [[d-0002-un-sistema-aplica-donde-existe-lo-que-necesita|D-0002 — Un sistema aplica donde existe lo que necesita]]
+
+## Preguntas abiertas
+
+- [[como-se-hablan-dos-sistemas-sin-conocerse|¿Cómo se hablan dos sistemas sin conocerse?]] — el corazón del proyecto.
+- [[simular-la-colonia-o-cada-hormiga|¿Simular la colonia o cada hormiga?]]
+- [[destilar-el-motor-de-mundos-concretos|¿Destilar el motor de mundos concretos?]]
+- [[como-hacemos-los-disenos-de-una-pagina|¿Cómo hacemos los diseños de una página?]]
+
+## Fuentes
+
+- [[one-page-designs-stone-librande|One-Page Designs (Stone Librande)]] — leída.
+- [[por-investigar|Por investigar]] — lo que falta leer.
+
+## Cómo está organizado este vault
+
+| Carpeta | Qué guarda |
+|---|---|
+| `vision/` | La idea de fondo. Cambia poco. |
+| `conceptos/` | Una nota por palabra importante, con lo que significa hoy. |
+| `decisiones/` | Una nota por decisión, numerada, con su porqué. No se borran: si una cambia, se escribe otra que la reemplaza. |
+| `preguntas/` | Lo que todavía no se ha decidido. Al decidirse, la pregunta enlaza a su decisión. |
+| `fuentes/` | Una nota por libro, charla, artículo o juego estudiado. |
+| `bitacora/` | Una nota por día de trabajo: qué se habló, en orden. |
+| `recursos/` | Imágenes, transcripciones y videos. La evidencia del camino. |
+
+Reglas de escritura: una idea por nota; cada nota dice quién propuso qué (Kendry o Claude); los nombres de archivo van en minúsculas, con guiones, sin espacios ni acentos (pedido de Kendry); el texto y el título de cada enlace sí llevan acentos.
