@@ -1,7 +1,7 @@
 ---
 tipo: pregunta
 fecha: 2026-11-29
-estado: abierta
+estado: decidida en d-0004
 planteo: Kendry
 ---
 
@@ -40,4 +40,4 @@ Un punto a favor de GWD frente a Inisherin: en un mundo con varios sistemas, que
 
 ## Estado
 
-Kendry abrió la pregunta. La propuesta de Claude no está aprobada.
+Decidida el mismo día: [[d-0004-creible-y-vivo-no-en-balance|D-0004 — Cuidamos que el mundo sea creíble y siga vivo, no que esté en balance]]. Lo que falta pensar pasó a esa decisión.
