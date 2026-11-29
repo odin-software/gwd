@@ -69,6 +69,17 @@ Este es el más hondo. El contrato describe el clima en un solo punto: aquí llu
 
 **Recomendación de Claude:** no decidirlo todavía. Primero saber cómo pasa en la realidad: de dónde suele venir la lluvia en Santo Domingo y si de verdad se ve llegar. Quedó agregado como pregunta al encargo de investigación ([[m-0002-como-es-un-dia-de-clima-en-santo-domingo|m-0002]]). Con eso se ve si basta un dato sencillo, como cuánto falta para que llueva y de qué lado viene, o si el clima necesita espacio.
 
+#### Lo que va diciendo la investigación
+
+Adelantos del encargo m-0002, del 29 de noviembre de 2026. Falta la síntesis.
+
+- **Sí se ve llegar, a veces.** En 21 años de partes del aeropuerto Las Américas, en unos 4 de cada 10 aguaceros ya había un chubasco anotado "en las cercanías" antes de que lloviera, típicamente una hora y media antes ([[estaciones|informe de estaciones]], pregunta 8).
+- **De tarde, los nubarrones crecen tierra adentro**, al norte, noreste y noroeste. De noche y de mañana, sobre el mar.
+- **Los datos no dicen hacia dónde se mueven las tormentas.**
+- **Muchas de las que se ven lejos no llegan.** Una celda de tormenta vive entre 30 y 60 minutos; la que llueve aquí suele ser una nueva que nace cerca ([[literatura|informe de literatura]], pregunta 8; estimación sin verificar).
+
+Lectura de Claude: apunta a que basta algo sencillo. No hace falta que el clima tenga un mapa con tormentas que viajan. Alcanzaría con que el clima deje, además de la lluvia de aquí, cómo se ve el cielo a lo lejos: si hay nubarrones o cortinas de lluvia, y hacia qué lado. Sin decidir hasta leer la síntesis.
+
 ## Estado
 
 Abierta. Kendry aprobó los seis datos originales; cualquier dato nuevo necesita su sí.
