@@ -19,8 +19,8 @@ Lo que pide `master`: [[0001-como-se-ve-el-demo-1|Encargo 0001]]. Lo que tiene q
 Las preguntas del encargo, de a una o dos:
 
 1. ~~Qué lugar de Santo Domingo y desde dónde se mira.~~ Decidido.
-2. **Con qué estilo y en qué medio.** Condiciona cómo le llegan los datos a la vista; al decidirlo, avisar a `master`. La [[lamina-estilos|lámina de estilos]] está lista; falta que Kendry diga qué le gusta de cada una. Recomendación de Claude: pixel art con la paleta que cambia, con color de atmósfera en lo lejano.
-3. Si la temperatura debe notarse, y cómo.
+2. ~~Con qué estilo y en qué medio.~~ Decidido: 3D casi plano con la luz del sol de verdad ([[v-0004-3d-casi-plano-con-luz-de-sol|V-0004]]), en Three.js en una página web ([[v-0005-el-medio-es-threejs-en-la-web|V-0005]]). Avisado a `master`.
+3. **Si la temperatura debe notarse, y cómo.** Preguntada a Kendry.
 4. Cómo se nota que es un taller: la fecha, la hora y cómo se adelanta el tiempo.
 
 ## Por decidir
