@@ -32,6 +32,7 @@ El nombre es provisional. La idea completa, en palabras de Kendry, está en [[vi
 - [[d-0007-un-demo-a-la-vez|D-0007 — Un demo a la vez]]
 - [[d-0008-lo-que-nadie-mira-queda-resumido|D-0008 — Lo que nadie mira queda resumido, y se despliega al acercarse]]
 - [[d-0009-un-demo-es-un-taller|D-0009 — Un demo es un taller: ahí se puede tocar]]
+- [[d-0010-el-primer-demo-es-tiempo-y-clima|D-0010 — El primer demo es tiempo y clima]]
 
 ## Preguntas abiertas
 
