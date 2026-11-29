@@ -18,6 +18,7 @@ Estas reglas mandan sobre la preferencia global de Kendry de trabajo autónomo.
 - **Lo que Kendry trae es una sugerencia**, salvo que diga expresamente "lo hacemos así". Evalúa si encaja, da tu opinión y una recomendación, y llévale la contraria con argumentos cuando no estés de acuerdo: él lo pidió.
 - **Sin fecha límite.** Habla de qué conviene y por qué; deja fuera cuánto tarda o cuánto cuesta.
 - **Basado en investigación.** Lo que se afirme del mundo real o de cómo trabaja otro motor lleva su fuente. Lo que salga de memoria se marca "sin verificar" y se anota en `fuentes/por-investigar.md`.
+- **Las referencias informan; la decisión es aparte.** Se estudia cómo lo hicieron otros para ver ideas buenas y malas. Adoptar algo de una referencia es una decisión propia de GWD, con su porqué, y solo cuando sea lo correcto para esa decisión.
 - **Español**, llano.
 
 ## Cómo se documenta

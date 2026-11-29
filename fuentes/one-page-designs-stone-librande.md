@@ -154,4 +154,8 @@ Lectura de Claude. Nada de esto está decidido.
 5. **Las capas.** Lo importante se ve de lejos y el detalle al acercarse.
 6. **Las versiones son evidencia.** Cada página con su fecha, y las versiones viejas guardadas, cuentan cómo cambió el diseño. Sirve para lo que Kendry quiere: material para videos y blog.
 
-Queda por decidir con qué las hacemos: [[como-hacemos-los-disenos-de-una-pagina|¿cómo hacemos los diseños de una página?]]
+## Lo que apareció después
+
+El mismo Librande fue diseñador del SimCity de 2013 y dio otra charla sobre cómo lo diseñó con esta técnica, incluyendo dónde le falló. Está en [[simcity|SimCity]].
+
+Queda por decidir si la adoptamos y con qué las hacemos: [[como-hacemos-los-disenos-de-una-pagina|¿cómo hacemos los diseños de una página?]]

@@ -20,7 +20,21 @@ Es la idea 2 de [[las-tres-ideas|Las tres ideas]] y el corazón del proyecto. Ca
 - [[d-0002-un-sistema-aplica-donde-existe-lo-que-necesita|D-0002]] dice a quién le aplica un sistema. No dice cómo se hablan entre ellos.
 - La charla [[one-page-designs-stone-librande|One-Page Designs (Stone Librande)]] muestra una herramienta que puede servir para pensarlo: una matriz donde cada casilla dice qué pasa cuando una cosa se encuentra con otra. Una matriz de sistema contra sistema obligaría a contestar cada cruce, incluidos los que nadie pensó.
 
+## Lo que encontramos al investigar
+
+Las tres referencias estudiadas resuelven esto de la misma manera: los sistemas no se llaman entre sí. Cada uno lee y escribe en un lugar común, y lo que deja ahí lo recoge quien sepa leerlo.
+
+| Referencia | El lugar común |
+|---|---|
+| [[simcity\|SimCity]] de 1989 | Mapas: capas de números sobre el terreno. El crimen lee los mapas de población, policía y valor del suelo. |
+| GlassBox, el motor del [[simcity\|SimCity]] de 2013 | Recursos en recipientes. La fábrica echa contaminación en un mapa; otra regla la lee. |
+| [[dwarf-fortress\|Dwarf Fortress]] | Capas separadas (temperatura, lluvia, drenaje) cuyo cruce da el bioma. Y el caso de los gatos borrachos: tres partes que se encontraron sin conocerse. |
+
+Si un sistema falta, lo que él habría dejado en el lugar común no aparece, y los demás siguen funcionando con lo que haya.
+
+**Lectura de Claude:** es un candidato fuerte a respuesta. No es una decisión. Falta ver qué sería "el lugar común" en un mundo con individuos como los de Inisherin, donde lo que une a dos personas no es una cantidad.
+
 ## Para contestarla hace falta
 
-- Leer cómo lo resuelven otros. Ver [[por-investigar|Por investigar]].
 - Mirar con calma cómo se hablan hoy las piezas de Inisherin.
+- Estudiar ECS, que es otra forma de la misma idea. Ver [[por-investigar|Por investigar]].

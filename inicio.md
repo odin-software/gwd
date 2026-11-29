@@ -36,6 +36,8 @@ El nombre es provisional. La idea completa, en palabras de Kendry, está en [[vi
 ## Fuentes
 
 - [[one-page-designs-stone-librande|One-Page Designs (Stone Librande)]] — leída.
+- [[dwarf-fortress|Dwarf Fortress]] — primera pasada.
+- [[simcity|SimCity]] — primera pasada. Incluye GlassBox, el motor más parecido a GWD que hemos encontrado.
 - [[por-investigar|Por investigar]] — lo que falta leer.
 
 ## Cómo está organizado este vault

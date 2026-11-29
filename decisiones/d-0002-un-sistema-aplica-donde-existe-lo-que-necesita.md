@@ -41,6 +41,15 @@ En un hormiguero lo interesante no es cada hormiga, es la colonia. Puede que lo 
 
 Los motores de videojuegos usan un patrón llamado ECS (*entity-component-system*) que funciona así: las entidades tienen componentes, y cada sistema actúa sobre las entidades que tienen los componentes que él necesita. Claude lo citó de memoria; está en [[por-investigar|Por investigar]] para leerlo en serio antes de apoyarnos en él.
 
+## Evidencia encontrada después
+
+Agregado el mismo 29 de noviembre, tras estudiar [[dwarf-fortress|Dwarf Fortress]]:
+
+- Tarn Adams dice que organizar sus objetos en tipos rígidos fue un error, y que lo correcto son componentes que "se pueden prender y apagar". Él mismo lo relaciona con ECS.
+- En Dwarf Fortress la etiqueta `[INTELLIGENT]` es un alias de dos capacidades separadas: hablar y aprender. Una criatura puede tener una sin la otra.
+
+Las dos cosas van en la dirección de esta decisión. ECS como tal sigue sin estudiarse.
+
 ## Qué la haría cambiar
 
 - Que al investigar ECS o Dwarf Fortress aparezca un límite que no vimos.

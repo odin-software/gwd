@@ -9,14 +9,26 @@ Lo que queremos leer o estudiar. Cuando algo se estudia, sale de esta lista y ga
 
 ## Pedido por Kendry
 
-- **Dwarf Fortress.** Kendry: "es un simulador que se parece un poco a lo que yo quisiera hacer, pero tal vez difieran algunas cosas que son muy importantes." Hay que entender cómo está hecho y en qué se parece y en qué no.
 - **Sistemas y game design en general.** Kendry: hay "muy buenos documentos, artículos, libros" que podrían ayudar. Falta armar la lista.
+- **Segunda pasada de [[dwarf-fortress|Dwarf Fortress]] y [[simcity|SimCity]].** La primera cubrió lo que sus autores han contado. Falta lo de abajo.
+
+## Lo que la primera pasada dejó abierto
+
+- **Dwarf Fortress: cómo vive el mundo que nadie mira.** El juego simula siglos de historia antes de que el jugador entre. Falta saber qué sigue simulando fuera de la fortaleza mientras se juega. Toca la idea 3 de [[las-tres-ideas|Las tres ideas]].
+- **Dwarf Fortress: cómo decide un enano.** Necesidades, pensamientos, personalidad, memoria. No se estudió.
+- **Dwarf Fortress: si los insectos son *vermin*** y cómo trata las colonias. Claude lo recuerda así; no se verificó.
+- **SimCity 2013: cómo le fue al motor en la práctica.** Claude recuerda críticas fuertes a cómo se comportaban los habitantes cuando el juego salió. No se buscó ninguna fuente; queda sin verificar.
+- **El código del SimCity original.** Según Wikipedia, se publicó en 2008 con el nombre Micropolis. Se puede leer.
+- **El libro de Chaim Gingold, *Building SimCity*** (MIT Press, 2024). Historia de SimCity y de cómo se hizo.
+- **El video de la charla de Librande de 2013**, en GDC Vault: https://gdcvault.com/play/1017708/Simulating-a-City-One-Page
+
+## Sugerido por Claude
+
+- **The Sims.** Las láminas de GlassBox citan como lección "el poder de poner la lógica en los objetos (The Sims)". Es un juego de individuos con necesidades, como Inisherin, y viene de la misma casa.
 
 ## Citado por Claude de memoria, sin verificar
 
-Estas cosas se dijeron en la conversación como conocimiento general. Hay que leerlas en una fuente antes de apoyarnos en ellas.
-
-- **ECS (*entity-component-system*)**, el patrón de los motores de videojuegos. Es la base de [[d-0002-un-sistema-aplica-donde-existe-lo-que-necesita|D-0002]].
+- **ECS (*entity-component-system*)**, el patrón de los motores de videojuegos. Es la base de [[d-0002-un-sistema-aplica-donde-existe-lo-que-necesita|D-0002]]. Tarn Adams lo menciona y apoya la idea, pero el patrón en sí no se ha estudiado.
 - **Cómo funciona una colonia de hormigas**: cómo deciden, cómo se reparten el trabajo, qué sabe una hormiga sola. Para [[simular-la-colonia-o-cada-hormiga|¿simular la colonia o cada hormiga?]]
 - **Cómo se mueve una bandada de aves.**
 - **Qué reconoce y recuerda un caballo o un perro.** Para la tabla de [[ser|Ser]].
@@ -24,3 +36,5 @@ Estas cosas se dijeron en la conversación como conocimiento general. Hay que le
 ## Ya estudiado
 
 - [[one-page-designs-stone-librande|One-Page Designs (Stone Librande)]] — 2026-11-29.
+- [[dwarf-fortress|Dwarf Fortress]] — primera pasada, 2026-11-29.
+- [[simcity|SimCity]] — primera pasada, 2026-11-29.
