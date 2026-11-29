@@ -52,6 +52,7 @@ El nombre es provisional. La idea completa, en palabras de Kendry, está en [[vi
 - [[d-0012-un-solo-repositorio-con-el-vault-adentro|D-0012 — Un solo repositorio, con el vault adentro]]
 - [[d-0013-como-se-trabaja-lo-visual|D-0013 — Cómo se trabaja lo visual]] (de `visual`)
 - [[d-0014-como-cooperan-las-sesiones|D-0014 — Cada cosa tiene una sola dueña, y las sesiones se encuentran en un contrato]]
+- [[d-0015-el-demo-1-se-ve-en-una-pagina-web|D-0015 — El Demo 1 se ve en una página web, hecha con Three.js]]
 
 ## Preguntas abiertas
 

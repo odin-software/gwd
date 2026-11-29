@@ -31,9 +31,23 @@ Santo Domingo no cambia la hora en el año: siempre va cuatro horas detrás de l
 
 Quién deja qué: el sistema de tiempo deja `momento`, `sol_altura` y `sol_rumbo`. El de clima deja los otros cinco.
 
+## Lo que el taller le puede pedir a la simulación
+
+Agregado el 29 de noviembre de 2026. Un demo es un taller y ahí se puede tocar ([[d-0009-un-demo-es-un-taller|D-0009]]); la definición del demo dice que se puede adelantar el tiempo y saltar a una fecha. Estas órdenes van de la vista a la simulación, al revés que los datos.
+
+| Orden | Qué hace |
+|---|---|
+| `pausar` y `seguir` | Detiene el tiempo y lo reanuda |
+| `ritmo` | Fija cuántas veces más rápido que el tiempo real corre. 1 es la hora real de Santo Domingo. |
+| `ir_a` | Salta a un momento: una fecha y una hora |
+
+Solo existen en el taller. En un mundo, quien mira nunca interviene ([[d-0003-quien-mira-nunca-interviene|D-0003]]).
+
+Una pregunta que `ir_a` deja abierta para las reglas del clima: si alguien salta al 15 de agosto, vuelve a hoy y salta otra vez al 15 de agosto, ¿ve el mismo día? Para que lo que se ve sea verdad, debería.
+
 ## Lo que el contrato no dice
 
-- **Cómo viajan los datos** de la simulación a la vista. Depende del medio que escojan `visual` y Kendry, y lo resuelve `chief-of-staff` respetando esta tabla.
+- **Cómo viajan los datos** de la simulación a la vista. La vista es una página web ([[d-0015-el-demo-1-se-ve-en-una-pagina-web|D-0015]]); cómo le llegan lo resuelve `chief-of-staff` respetando esta tabla.
 - **Cada cuánto cambian.** La simulación decide su paso. La vista no debe suponer uno.
 - **Nada de aspecto.** Qué color tiene el cielo con el sol a diez grados es asunto de la vista.
 
@@ -63,4 +77,5 @@ Para que la vista se pueda probar sin esperar a la simulación hay un día graba
 ## Historia
 
 - **Versión 1, 29 de noviembre de 2026.** La primera.
+- El mismo día se agregaron las órdenes del taller, después de que se escogió el medio de la vista.
 - El mismo día se corrigió la guía de la lluvia con las clases verificadas de la OMM. Los datos del contrato no cambiaron.
