@@ -23,11 +23,17 @@ Kendry: "Ok, podemos intentar eso."
 - Ya es algo que se puede mirar.
 - Abre el segundo demo: ponerle algo que viva bajo ese clima sin que el clima lo conozca. Ahí se prueba el lugar común de [[como-se-hablan-dos-sistemas-sin-conocerse|¿cómo se hablan dos sistemas sin conocerse?]]
 
+## Lo que Kendry añadió
+
+- **El lugar es Santo Domingo.**
+- **Lo que se ve:** "Yo tal vez sí me imagino un paisaje fijo que cambia con las horas y las estaciones." Cómo se ve en detalle es trabajo de la sesión `visual` ([[d-0011-cada-sesion-tiene-su-oficio|D-0011]]).
+- **Es también una prueba de cómo trabajar:** "Esto es como el primer demo para ver cómo es que vamos a trabajar. Si en algún punto nos trabamos, podríamos tal vez cambiar la forma en la que trabajemos, definamos esto, etc."
+
 ## Por qué no transporte
 
 A Kendry le tiran los trenes. Pero [[metro-y-ocity|Metro y Ocity]] mostraron que el transporte es el sistema que menos se sostiene solo. Queda para cuando haya gente con razones para viajar.
 
 ## Lo que no resuelve
 
-- La definición del demo: qué se ve, de qué lugar es el clima, qué queda fuera.
+- La definición del demo: qué tiene que poder notarse, qué publica el clima, qué queda fuera.
 - Dónde vive el código de los demos y con qué se hacen.
