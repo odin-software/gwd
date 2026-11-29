@@ -24,8 +24,7 @@ fecha: 2026-11-29
 
 ## Por decidir
 
-- **Si el encuadre de la maqueta se parece a la azotea.** Kendry la mira.
-- **El primer elemento.** Recomendación de Claude: el cielo, que es más de la mitad de la imagen.
+- **El cielo** ([[cielo|ficha]]), primer elemento. Kendry dijo que la maqueta se parece a su azotea y escogió empezar por el cielo. Por decidir: de dónde salen las referencias, y si se le pide a `master` separar las nubes en tres clases.
 
 ## Pendiente del contrato
 
