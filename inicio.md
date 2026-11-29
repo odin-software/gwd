@@ -47,6 +47,7 @@ Ya decididas: [[que-cuidamos-si-no-es-el-balance|¿Qué cuidamos si no es el bal
 - [[simcity|SimCity]] — primera pasada. Incluye GlassBox, el motor más parecido a GWD que hemos encontrado.
 - [[metro-y-ocity|Metro y Ocity]] — los dos intentos anteriores de Kendry con trenes.
 - [[ecs|ECS]] — el patrón de entidades, componentes y sistemas.
+- [[inisherin|Inisherin]] — cómo se hablan hoy sus piezas.
 - [[por-investigar|Por investigar]] — lo que falta leer.
 
 ## Cómo está organizado este vault

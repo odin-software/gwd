@@ -35,7 +35,13 @@ Si un sistema falta, lo que él habría dejado en el lugar común no aparece, y 
 
 **Lectura de Claude:** es un candidato fuerte a respuesta. No es una decisión. Quedaba la duda de qué sería "el lugar común" cuando lo que une a dos personas no es una cantidad. [[ecs|ECS]] trae una respuesta posible: las relaciones, pares como "María quiere a Juan" que cualquier sistema puede leer.
 
+## Lo que encontramos en Inisherin
+
+En [[inisherin|Inisherin]] hay las dos formas, una al lado de la otra. El clima es preguntado directo por tres sistemas; quitarlo obliga a tocar los tres. Los ánimos leen lo que los demás anotaron en la Crónica; quitarlos no obliga a tocar nada.
+
+También apareció algo que ninguna fuente resolvió: hay reglas del pueblo que hoy viven en el orden en que corren los sistemas. Por ejemplo, que los forasteros entren después de los locales.
+
 ## Para contestarla hace falta
 
-- Mirar con calma cómo se hablan hoy las piezas de Inisherin.
+- Decidir dónde vive una regla que hoy depende del orden.
 - Dibujarlo. Cuando todo se habla por un lugar común, deja de verse quién afecta a quién.
