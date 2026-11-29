@@ -1,7 +1,7 @@
 ---
 tipo: pregunta
 fecha: 2026-11-29
-estado: abierta
+estado: decidida en d-0008
 planteo: Kendry (su opción B), reformulada por Claude
 ---
 
@@ -42,7 +42,7 @@ Después de leer el consejo de Tarn Adams de operar al nivel de lo que se ve o u
 
 Sin el resumen, cada visita inventaría un hormiguero distinto y la pieza mentiría: el de hoy no tendría nada que ver con el de ayer.
 
-No está decidido.
+Kendry lo aprobó: [[d-0008-lo-que-nadie-mira-queda-resumido|D-0008 — Lo que nadie mira queda resumido, y se despliega al acercarse]].
 
 ## Para contestarla hace falta
 

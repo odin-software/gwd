@@ -29,15 +29,16 @@ El nombre es provisional. La idea completa, en palabras de Kendry, está en [[vi
 - [[d-0004-creible-y-vivo-no-en-balance|D-0004 — Cuidamos que el mundo sea creíble y siga vivo, no que esté en balance]]
 - [[d-0005-cada-sistema-se-demuestra-solo-y-acompanado|D-0005 — Cada sistema se demuestra solo y acompañado]]
 - [[d-0006-inisherin-sigue-y-gwd-va-aparte|D-0006 — Inisherin sigue, y GWD va aparte]]
+- [[d-0007-un-demo-a-la-vez|D-0007 — Un demo a la vez]]
+- [[d-0008-lo-que-nadie-mira-queda-resumido|D-0008 — Lo que nadie mira queda resumido, y se despliega al acercarse]]
+- [[d-0009-un-demo-es-un-taller|D-0009 — Un demo es un taller: ahí se puede tocar]]
 
 ## Preguntas abiertas
 
 - [[como-se-hablan-dos-sistemas-sin-conocerse|¿Cómo se hablan dos sistemas sin conocerse?]] — el corazón del proyecto.
-- [[simular-la-colonia-o-cada-hormiga|¿Simular la colonia o cada hormiga?]]
-- [[destilar-el-motor-de-mundos-concretos|¿Destilar el motor de mundos concretos?]]
 - [[como-hacemos-los-disenos-de-una-pagina|¿Cómo hacemos los diseños de una página?]]
 
-Ya decididas: [[que-cuidamos-si-no-es-el-balance|¿Qué cuidamos si no es el balance?]] · [[un-demo-por-sistema|¿Un demo por sistema?]]
+Ya decididas: [[que-cuidamos-si-no-es-el-balance|¿Qué cuidamos si no es el balance?]] · [[un-demo-por-sistema|¿Un demo por sistema?]] · [[simular-la-colonia-o-cada-hormiga|¿Simular la colonia o cada hormiga?]] · [[destilar-el-motor-de-mundos-concretos|¿Destilar el motor de mundos concretos?]]
 
 ## Fuentes
 

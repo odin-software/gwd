@@ -1,7 +1,7 @@
 ---
 tipo: pregunta
 fecha: 2026-11-29
-estado: abierta (recomendación de Claude, sin decidir)
+estado: decidida en d-0007
 planteo: Claude
 ---
 
@@ -38,7 +38,7 @@ Al leer el consejo de Tarn Adams:
 
 ## Estado
 
-Kendry dijo que entendía el punto. No lo ha aprobado como forma de trabajar, así que no es una decisión.
+Decidida: [[d-0007-un-demo-a-la-vez|D-0007 — Un demo a la vez]].
 
 ## Relacionado
 
