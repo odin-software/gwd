@@ -30,3 +30,12 @@ Con un cuadro de unos 65 grados de ancho, como el de las fotos (cálculo de Clau
 - **Las estribaciones y el borde de la Cordillera Central**, a la izquierda.
 - **La puesta del sol de los meses de verano**, por la izquierda. En junio el sol se pone hacia los 295°; en diciembre, hacia los 245°, fuera del cuadro (cálculo de Claude con la latitud). Que el sol entre o no en la imagen al atardecer es una pista de la época del año.
 - **Las tormentas de la tarde** que crecen tierra adentro, al noroeste y al norte.
+
+## Confirmado después
+
+Kendry, contestando las preguntas de la investigación del clima en la pestaña de `chief-of-staff`, el mismo día ([[un-dia-de-clima-en-santo-domingo|Un día de clima en Santo Domingo]], "Testimonio de Kendry"):
+
+- Las montañas: "Para el oeste y noroeste se ven mucho."
+- De dónde ve venir el aguacero: "Como del noroeste, pero no te lleves tanto de mí en esta."
+
+Y escogió ahí también que la azotea mire al noroeste, por las montañas y por las tormentas de la tarde. Es la misma decisión que esta; no cambia nada.
