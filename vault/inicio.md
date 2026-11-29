@@ -23,7 +23,7 @@ El nombre es provisional. La idea completa, en palabras de Kendry, está en [[vi
 ## Encargos
 
 - [[0001-como-se-ve-el-demo-1|Encargo 0001 — Cómo se ve el Demo 1]] — de `master` para `visual`. Cerrado: la dirección visual está en [[direccion|Dirección visual del Demo 1]].
-- [[m-0002-como-es-un-dia-de-clima-en-santo-domingo|Encargo m-0002 — Cómo es un día de clima en Santo Domingo]] — de `master` para `chief-of-staff`. Abierto.
+- [[m-0002-como-es-un-dia-de-clima-en-santo-domingo|Encargo m-0002 — Cómo es un día de clima en Santo Domingo]] — de `master` para `chief-of-staff`. Respondido; falta el testimonio de Kendry.
 
 ## Construcción
 
@@ -59,6 +59,7 @@ El nombre es provisional. La idea completa, en palabras de Kendry, está en [[vi
 - [[como-se-hablan-dos-sistemas-sin-conocerse|¿Cómo se hablan dos sistemas sin conocerse?]] — el corazón del proyecto.
 - [[como-hacemos-los-disenos-de-una-pagina|¿Cómo hacemos los diseños de una página?]]
 - [[que-le-falta-al-contrato-del-demo-1|¿Qué le falta al contrato del Demo 1?]]
+- [[como-se-salta-a-un-momento|¿Cómo se salta a un momento?]] — una fecha, ¿da siempre el mismo día?
 
 Ya decididas: [[que-cuidamos-si-no-es-el-balance|¿Qué cuidamos si no es el balance?]] · [[un-demo-por-sistema|¿Un demo por sistema?]] · [[simular-la-colonia-o-cada-hormiga|¿Simular la colonia o cada hormiga?]] · [[destilar-el-motor-de-mundos-concretos|¿Destilar el motor de mundos concretos?]] · [[como-cooperan-las-sesiones|¿Cómo cooperan las sesiones sin pisarse?]]
 
@@ -70,7 +71,8 @@ Ya decididas: [[que-cuidamos-si-no-es-el-balance|¿Qué cuidamos si no es el bal
 - [[metro-y-ocity|Metro y Ocity]] — los dos intentos anteriores de Kendry con trenes.
 - [[ecs|ECS]] — el patrón de entidades, componentes y sistemas.
 - [[inisherin|Inisherin]] — cómo se hablan hoy sus piezas.
-- [[clima-de-santo-domingo|El clima de Santo Domingo]] — los datos para el primer demo.
+- [[clima-de-santo-domingo|El clima de Santo Domingo]] — los promedios de cada mes.
+- [[un-dia-de-clima-en-santo-domingo|Un día de clima en Santo Domingo]] — cómo es el clima dentro de un día y de un día al siguiente, con reglas candidatas. De `chief-of-staff`.
 - [[por-investigar|Por investigar]] — lo que falta leer.
 
 ## Cómo está organizado este vault

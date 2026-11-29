@@ -53,6 +53,16 @@ Con el suelo, los sistemas quedan en fila, y ninguno conoce al que viene despué
 
 Sin decidir cuál de las dos.
 
+#### Lo que dice la investigación
+
+De [[un-dia-de-clima-en-santo-domingo|Un día de clima en Santo Domingo]], pregunta 9. Nadie lo mide; son estimaciones con baja confianza en los números.
+
+- Una calle lisa, con sol después: de media hora a dos horas. Los charcos: de tres a seis horas de sol.
+- De noche o con el cielo cubierto casi no seca. El aguacero típico de las 4 o 5 de la tarde deja la calle mojada hasta media mañana.
+- Depende, en orden, del sol, del viento, de la humedad y de la superficie.
+
+Lectura de Claude: apoya el tercer sistema. Lo mojado depende de tres datos que dejan dos sistemas distintos y necesita memoria de un día para otro. La misma nota dice que "un valor `suelo_mojado` en el contrato sería más simple" que pedirle a la vista que recuerde.
+
 ### 2. Qué tan claro está el aire
 
 V-0002: "Las montañas dejan ver qué tan claro está el aire."
@@ -60,6 +70,17 @@ V-0002: "Las montañas dejan ver qué tan claro está el aire."
 El contrato no tiene nada sobre la bruma o la visibilidad.
 
 **Recomendación de Claude:** esperar. Primero hay que saber de qué depende en Santo Domingo, y eso es investigación. Si `visual` lo necesita al llegar a las montañas, lo pide.
+
+#### Lo que dice la investigación
+
+Pregunta 10 de la misma nota. Ningún dato medido dice si las montañas se ven: el aeropuerto deja de contar a los 10 km y las montañas están a 40–80 km.
+
+- De cerca, lo que tapa la vista es la lluvia.
+- Hay neblina al amanecer en la época seca, que se va antes de las 10.
+- Hay polvo del Sahara de mayo a septiembre, y bruma de sal casi siempre.
+- Lo más claro sería a media mañana en la época seca, después de un frente frío o de un aguacero. Esto es un razonamiento, sin dato.
+
+Lectura de Claude: sigue en esperar. Hay muy poco medido para escribir una regla, y pesa lo que diga Kendry (pregunta 5 de [[preguntas-para-kendry|las preguntas para Kendry]]).
 
 ### 3. La lluvia que viene
 
@@ -71,14 +92,14 @@ Este es el más hondo. El contrato describe el clima en un solo punto: aquí llu
 
 #### Lo que va diciendo la investigación
 
-Adelantos del encargo m-0002, del 29 de noviembre de 2026. Falta la síntesis.
+Del encargo m-0002, del 29 de noviembre de 2026. La síntesis ([[un-dia-de-clima-en-santo-domingo|pregunta 8]]) confirmó los adelantos.
 
 - **Sí se ve llegar, a veces.** En 21 años de partes del aeropuerto Las Américas, en unos 4 de cada 10 aguaceros ya había un chubasco anotado "en las cercanías" antes de que lloviera, típicamente una hora y media antes ([[estaciones|informe de estaciones]], pregunta 8).
 - **De tarde, los nubarrones crecen tierra adentro**, al norte, noreste y noroeste. De noche y de mañana, sobre el mar.
 - **Los datos no dicen hacia dónde se mueven las tormentas.**
 - **Muchas de las que se ven lejos no llegan.** Una celda de tormenta vive entre 30 y 60 minutos; la que llueve aquí suele ser una nueva que nace cerca ([[literatura|informe de literatura]], pregunta 8; estimación sin verificar).
 
-Lectura de Claude: apunta a que basta algo sencillo. No hace falta que el clima tenga un mapa con tormentas que viajan. Alcanzaría con que el clima deje, además de la lluvia de aquí, cómo se ve el cielo a lo lejos: si hay nubarrones o cortinas de lluvia, y hacia qué lado. Sin decidir hasta leer la síntesis.
+Lectura de Claude: apunta a que basta algo sencillo. No hace falta que el clima tenga un mapa con tormentas que viajan. Alcanzaría con que el clima deje, además de la lluvia de aquí, cómo se ve el cielo a lo lejos: si hay nubarrones o cortinas de lluvia, y hacia qué lado. La síntesis propone otra salida, un dato con la próxima lluvia, o que la vista vaya un poco atrasada. Sin decidir: va después de las reglas del clima, y pesa el testimonio de Kendry (pregunta 2 de [[preguntas-para-kendry|las preguntas para Kendry]]).
 
 ## Estado
 

@@ -14,9 +14,24 @@ Lo que queremos leer o estudiar. Cuando algo se estudia, sale de esta lista y ga
 
 ## Para el primer demo
 
-- **Cómo es un día de clima en Santo Domingo**: a qué hora llueve, cuánto dura un aguacero, si los días de lluvia vienen juntos, cuánta nube hay, el viento. Los promedios mensuales de [[clima-de-santo-domingo|El clima de Santo Domingo]] no lo dicen. Pide datos diarios u horarios, y lo que Kendry sabe de vivir ahí.
+- **El testimonio de Kendry sobre el clima.** Siete preguntas en [[preguntas-para-kendry|m-0002 — Preguntas para Kendry]], que lleva `chief-of-staff`.
 - **ONAMET directamente.** Los días con lluvia y la humedad se tomaron de Wikipedia, que los atribuye a ONAMET.
 - **La temporada de huracanes.** Claude recuerda que va de junio a noviembre; sin verificar.
+
+### Lo que dejó sin verificar la investigación del clima
+
+De [[un-dia-de-clima-en-santo-domingo|Un día de clima en Santo Domingo]], 2026-11-29:
+
+- Cuánto más alto es el pico de lluvia en un punto que el que da el satélite para un cuadro de 10 km, en el Caribe. De esto depende el "10 a 30 mm/h" de un aguacero fuerte, que es una lectura del agente.
+- Con qué tabla juzga el observador de Las Américas la lluvia "fuerte": la de EE. UU. (7.6 mm/h) o la de la OMM (10 mm/h).
+- Con qué umbral cuenta ONAMET un "día con lluvia".
+- Que los chubascos de la época seca sean de nubes bajas y por eso el satélite los pierda.
+- Hacia dónde y a qué velocidad se mueven las tormentas sobre Santo Domingo.
+- Cuántos días dura un frente frío en la ciudad, y si trae lluvia o solo nubes.
+- Cuánto más flojo y distinto es el viento entre edificios.
+- Cuánto tarda en secarse una azotea o una calle.
+- Cuántos días al año se ven nítidas las montañas.
+- Si noviembre llueve más desde 1991 por el clima o por la estación.
 
 ## Lo que la primera pasada dejó abierto
 
@@ -56,3 +71,4 @@ Lo que queremos leer o estudiar. Cuando algo se estudia, sale de esta lista y ga
 - [[ecs|ECS]] — primera pasada, 2026-11-29.
 - [[inisherin|Inisherin]] — primera pasada, solo cómo se hablan sus piezas, 2026-11-29.
 - [[clima-de-santo-domingo|El clima de Santo Domingo]] — promedios mensuales, 2026-11-29.
+- [[un-dia-de-clima-en-santo-domingo|Un día de clima en Santo Domingo]] — encargo m-0002, hecho por `chief-of-staff`, 2026-11-29.
