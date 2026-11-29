@@ -20,11 +20,12 @@ fecha: 2026-11-29
 
 ## Ahora
 
-Empezar a construir la vista en `demos/demo-01/vista/`.
+**La maqueta está hecha** ([[2026-11-29-01-maqueta|historial]]): la escena completa en bloques, con la luz del sol, la lluvia y el panel del taller moviendo el día de ejemplo. Se abre con `demos/demo-01/vista/servir.sh` y http://127.0.0.1:8123/vista/. No se pide aprobar: es para probar el encuadre y tener la línea del día.
 
 ## Por decidir
 
-- **Por dónde empezar a construir.** Recomendación de Claude: primero una maqueta de la escena completa en bloques, con la luz del sol y el panel del taller moviendo el día de ejemplo. Después, elemento por elemento, empezando por el cielo.
+- **Si el encuadre de la maqueta se parece a la azotea.** Kendry la mira.
+- **El primer elemento.** Recomendación de Claude: el cielo, que es más de la mitad de la imagen.
 
 ## Pendiente del contrato
 

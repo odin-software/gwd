@@ -1,0 +1,120 @@
+// Demo 1 — la vista. Maqueta: la escena en bloques, la luz del sol del contrato
+// y el taller moviendo el día de ejemplo.
+//
+// Parámetros de la dirección, para capturas y pruebas:
+//   ?hora=15:40   empieza a esa hora (si no, a la hora real de Santo Domingo)
+//   ?ritmo=60     velocidad inicial; ritmo=0 deja el tiempo quieto
+//   ?panel=0      sin el panel del taller
+
+import * as THREE from 'three';
+import { cargarDiaDeEjemplo, datosEn } from './datos.js';
+import { crearEscena, direccionDelSol, MIRADA, OJO } from './escena.js';
+import { crearCielo, coloresDelMomento, claridad } from './cielo.js';
+import { crearLluvia } from './lluvia.js';
+import { crearTaller } from './taller.js';
+
+const parametros = new URLSearchParams(location.search);
+
+function minutoInicial() {
+  const h = parametros.get('hora');
+  if (h) {
+    const [hh, mm] = h.split(':').map(Number);
+    return hh * 60 + (mm || 0);
+  }
+  // Santo Domingo va siempre cuatro horas detrás de la hora universal.
+  const ahora = new Date();
+  return ((ahora.getUTCHours() - 4 + 24) % 24) * 60 + ahora.getUTCMinutes() + ahora.getUTCSeconds() / 60;
+}
+
+const reloj = {
+  minuto: minutoInicial(),
+  ritmo: Number(parametros.get('ritmo')) || 1, // ritmo=0 es "en pausa" a ritmo 1
+  pausado: parametros.get('ritmo') === '0',
+};
+
+const lienzo = document.getElementById('lienzo');
+const render = new THREE.WebGLRenderer({ canvas: lienzo, antialias: true });
+render.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+render.shadowMap.enabled = true;
+render.shadowMap.type = THREE.PCFSoftShadowMap;
+
+const camara = new THREE.PerspectiveCamera(40, 16 / 9, 0.1, 20000);
+camara.position.set(0, OJO, 0);
+camara.rotation.order = 'YXZ';
+camara.rotation.y = -THREE.MathUtils.degToRad(MIRADA); // girar desde el norte (-Z) hacia el rumbo
+camara.rotation.x = THREE.MathUtils.degToRad(3.5); // un poco hacia arriba: más de la mitad es cielo
+
+const partes = crearEscena();
+const cielo = crearCielo();
+partes.escena.add(cielo.malla);
+const lluvia = crearLluvia();
+partes.escena.add(lluvia.objeto);
+
+function ajustarTamano() {
+  const ancho = window.innerWidth;
+  const alto = window.innerHeight;
+  render.setSize(ancho, alto, false);
+  camara.aspect = ancho / alto;
+  // El ancho del cuadro se mantiene en unos 65° (como las fotos); el alto se adapta.
+  const horizontal = THREE.MathUtils.degToRad(65);
+  camara.fov = THREE.MathUtils.radToDeg(2 * Math.atan(Math.tan(horizontal / 2) / camara.aspect));
+  camara.updateProjectionMatrix();
+}
+window.addEventListener('resize', ajustarTamano);
+ajustarTamano();
+
+const dia = await cargarDiaDeEjemplo('../contrato/dia-de-ejemplo.csv');
+const taller = crearTaller(reloj, { mostrar: parametros.get('panel') !== '0' });
+if (parametros.get('panel') === '1') taller.aparecer();
+
+const colorMontana = new THREE.Color('#566884');
+const colorMontanaNoche = new THREE.Color('#141a28');
+
+function pintar(d, segundos, dt) {
+  const haciaSol = direccionDelSol(d.sol_altura, d.sol_rumbo);
+  const colores = coloresDelMomento(d);
+  const dia01 = claridad(d.sol_altura);
+
+  cielo.actualizar(colores, haciaSol);
+
+  // El sol: su luz baja con las nubes y la lluvia, y se apaga bajo el horizonte.
+  const sobreHorizonte = THREE.MathUtils.smoothstep(d.sol_altura, -1, 6);
+  partes.sol.position.copy(partes.sol.target.position).add(haciaSol.clone().multiplyScalar(500));
+  partes.sol.color.copy(colores.luz);
+  partes.sol.intensity = 2.6 * sobreHorizonte * (1 - 0.85 * colores.tapado);
+
+  // La luz del cielo rellena las sombras: azul de día, casi nada de noche.
+  partes.luzDelCielo.color.copy(colores.cenit).lerp(new THREE.Color('#ffffff'), 0.35);
+  partes.luzDelCielo.groundColor.set('#6b6a5a').multiplyScalar(0.3 + 0.7 * dia01);
+  partes.luzDelCielo.intensity = 0.12 + 1.1 * dia01;
+
+  // La distancia se tiñe del color del horizonte. Con lluvia, se cierra.
+  partes.escena.fog.color.copy(colores.horizonte);
+  partes.escena.fog.density = 0.0009 + colores.tapado * 0.0008 + colores.lluvia * 0.006;
+
+  // Las montañas: color de atmósfera, se borran con la bruma y con la lluvia.
+  const montana = colorMontanaNoche.clone().lerp(colorMontana, dia01);
+  const borrado = 0.25 + colores.tapado * 0.4 + colores.lluvia * 0.6;
+  partes.montanas.material.color.copy(montana).lerp(colores.horizonte, Math.min(1, borrado));
+
+  // Las ventanas encendidas se notan cuando oscurece.
+  const noche = 1 - THREE.MathUtils.smoothstep(d.sol_altura, -6, 2);
+  partes.ventanasEncendidas.color.copy(partes.colorVidrio).lerp(partes.colorLuzVentana, noche);
+
+  partes.moverArboles(segundos, d);
+  lluvia.actualizar(dt, d, camara);
+  render.render(partes.escena, camara);
+}
+
+let antes = performance.now();
+function cuadro(ahora) {
+  const dt = Math.min(0.1, (ahora - antes) / 1000);
+  antes = ahora;
+  if (!reloj.pausado) reloj.minuto = (reloj.minuto + (dt * reloj.ritmo) / 60) % 1440;
+  const d = datosEn(dia, reloj.minuto);
+  pintar(d, ahora / 1000, dt);
+  taller.actualizar(d);
+  requestAnimationFrame(cuadro);
+}
+requestAnimationFrame(cuadro);
+window.vista = { reloj, partes, camara, listo: true };

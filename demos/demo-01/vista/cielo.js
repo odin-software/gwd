@@ -1,0 +1,110 @@
+// El cielo de la maqueta: un degradado del horizonte al cénit que depende de la altura
+// del sol, un resplandor alrededor del sol y un gris que lo cubre con las nubes.
+// Es provisional: el cielo de verdad es su propio elemento, con su ficha.
+
+import * as THREE from 'three';
+
+// Colores por altura del sol, en grados. Primera pasada, a ojo, con las fotos de la azotea
+// para el mediodía. Se afinan cuando se trabaje el elemento "cielo".
+const PALETA = [
+  { altura: -18, cenit: '#070b16', horizonte: '#0e1424', luz: '#000000' },
+  { altura: -8,  cenit: '#111c36', horizonte: '#2a3150', luz: '#000000' },
+  { altura: -3,  cenit: '#24365e', horizonte: '#b0645a', luz: '#6a3a40' },
+  { altura: 0,   cenit: '#33508a', horizonte: '#f08a58', luz: '#ff9a5a' },
+  { altura: 5,   cenit: '#3a66aa', horizonte: '#f2b98a', luz: '#ffc38a' },
+  { altura: 15,  cenit: '#3468b8', horizonte: '#c9d7e6', luz: '#ffe6c8' },
+  { altura: 40,  cenit: '#2c62bc', horizonte: '#b4cdea', luz: '#fff4e6' },
+  { altura: 90,  cenit: '#295fbc', horizonte: '#b0cbea', luz: '#ffffff' },
+];
+
+const GRIS_NUBLADO = new THREE.Color('#9aa3ad');
+const GRIS_NUBLADO_NOCHE = new THREE.Color('#151922');
+
+function colorEnPaleta(altura, clave) {
+  if (altura <= PALETA[0].altura) return new THREE.Color(PALETA[0][clave]);
+  for (let i = 0; i < PALETA.length - 1; i++) {
+    const a = PALETA[i];
+    const b = PALETA[i + 1];
+    if (altura <= b.altura) {
+      const t = (altura - a.altura) / (b.altura - a.altura);
+      return new THREE.Color(a[clave]).lerp(new THREE.Color(b[clave]), t);
+    }
+  }
+  return new THREE.Color(PALETA[PALETA.length - 1][clave]);
+}
+
+// Qué tan de día es: 0 de noche, 1 con el sol alto.
+export function claridad(altura) {
+  return THREE.MathUtils.smoothstep(altura, -10, 12);
+}
+
+// Los colores del momento: los usa el cielo, la niebla de distancia y la luz.
+export function coloresDelMomento(d) {
+  const cubierto = THREE.MathUtils.clamp(d.nubes, 0, 1) ** 1.5;
+  const lluvia = THREE.MathUtils.clamp(d.lluvia / 20, 0, 1);
+  const gris = GRIS_NUBLADO_NOCHE.clone().lerp(GRIS_NUBLADO, claridad(d.sol_altura));
+  const tapado = Math.min(1, cubierto * 0.85 + lluvia * 0.4);
+
+  const cenit = colorEnPaleta(d.sol_altura, 'cenit').lerp(gris.clone().multiplyScalar(0.85), tapado);
+  const horizonte = colorEnPaleta(d.sol_altura, 'horizonte').lerp(gris, tapado);
+  const luz = colorEnPaleta(d.sol_altura, 'luz');
+  return { cenit, horizonte, luz, tapado, lluvia };
+}
+
+export function crearCielo() {
+  const material = new THREE.ShaderMaterial({
+    side: THREE.BackSide,
+    depthWrite: false,
+    fog: false,
+    uniforms: {
+      cenit: { value: new THREE.Color() },
+      horizonte: { value: new THREE.Color() },
+      luz: { value: new THREE.Color() },
+      haciaSol: { value: new THREE.Vector3(0, 1, 0) },
+      tapado: { value: 0 },
+    },
+    vertexShader: /* glsl */`
+      varying vec3 vDir;
+      void main() {
+        vDir = normalize(position);
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+        gl_Position.z = gl_Position.w; // siempre al fondo
+      }`,
+    fragmentShader: /* glsl */`
+      uniform vec3 cenit;
+      uniform vec3 horizonte;
+      uniform vec3 luz;
+      uniform vec3 haciaSol;
+      uniform float tapado;
+      varying vec3 vDir;
+      void main() {
+        vec3 dir = normalize(vDir);
+        float h = clamp(dir.y, 0.0, 1.0);
+        vec3 color = mix(horizonte, cenit, pow(h, 0.45));
+        // Bajo el horizonte, el color del horizonte un poco más oscuro.
+        if (dir.y < 0.0) color = horizonte * 0.9;
+        float cerca = max(dot(dir, normalize(haciaSol)), 0.0);
+        float libre = 1.0 - tapado;
+        // Resplandor ancho cerca del sol, más fuerte cuando está bajo.
+        float bajo = 1.0 - smoothstep(0.0, 0.5, haciaSol.y);
+        color += luz * pow(cerca, 6.0) * 0.35 * bajo * libre;
+        // El disco del sol: medio grado de radio, y solo si el cielo está abierto.
+        color = mix(color, vec3(1.0, 0.98, 0.92), smoothstep(0.99994, 0.99997, cerca) * libre * libre);
+        gl_FragColor = vec4(color, 1.0);
+        #include <colorspace_fragment>
+      }`,
+  });
+  const malla = new THREE.Mesh(new THREE.SphereGeometry(9000, 48, 24), material);
+  malla.frustumCulled = false;
+  malla.renderOrder = -1;
+
+  function actualizar(colores, haciaSol) {
+    material.uniforms.cenit.value.copy(colores.cenit);
+    material.uniforms.horizonte.value.copy(colores.horizonte);
+    material.uniforms.luz.value.copy(colores.luz);
+    material.uniforms.haciaSol.value.copy(haciaSol);
+    material.uniforms.tapado.value = colores.tapado;
+  }
+
+  return { malla, actualizar };
+}

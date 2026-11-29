@@ -1,0 +1,66 @@
+// Saca capturas de la vista a varias horas, con Chrome sin ventana.
+//
+//   node herramientas/capturar.mjs <carpeta-de-salida> [horas...] [--panel] [--tamano=1600x900]
+//
+// Necesita la vista servida en http://127.0.0.1:8123/vista/ (ver servir.sh).
+// Por defecto: 06:00 08:00 12:00 15:40 18:30 19:10 22:00 (el día de ejemplo es el 15 de agosto).
+
+import { spawn } from 'node:child_process';
+import { mkdtempSync, mkdirSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+
+const args = process.argv.slice(2);
+const salida = args.find((a) => !a.startsWith('--') && !/^\d/.test(a));
+const horas = args.filter((a) => /^\d{1,2}:\d{2}$/.test(a));
+const conPanel = args.includes('--panel');
+const tamano = (args.find((a) => a.startsWith('--tamano=')) || '--tamano=1600x900').split('=')[1];
+const [ancho, alto] = tamano.split('x').map(Number);
+if (!salida) { console.error('Falta la carpeta de salida'); process.exit(1); }
+mkdirSync(salida, { recursive: true });
+const lista = horas.length ? horas : ['06:00', '08:00', '12:00', '15:40', '18:30', '19:10', '22:00'];
+
+const chrome = spawn('/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', [
+  '--headless=new', '--remote-debugging-port=9334', '--use-angle=metal', '--enable-gpu',
+  `--user-data-dir=${mkdtempSync(join(tmpdir(), 'vista'))}`, `--window-size=${ancho},${alto}`, 'about:blank',
+], { stdio: 'ignore' });
+const esperar = (ms) => new Promise((r) => setTimeout(r, ms));
+
+try {
+  let pestanas;
+  for (let i = 0; i < 20 && !pestanas; i++) {
+    await esperar(300);
+    try { pestanas = await (await fetch('http://127.0.0.1:9334/json/list')).json(); } catch { /* aún no */ }
+  }
+  const ws = new WebSocket(pestanas.find((t) => t.type === 'page').webSocketDebuggerUrl);
+  await new Promise((r) => { ws.onopen = r; });
+  let id = 0;
+  const pendientes = {};
+  const errores = [];
+  ws.onmessage = (e) => {
+    const m = JSON.parse(e.data);
+    if (m.id && pendientes[m.id]) { pendientes[m.id](m); delete pendientes[m.id]; }
+    if (m.method === 'Runtime.exceptionThrown') errores.push(m.params.exceptionDetails.exception?.description || m.params.exceptionDetails.text);
+    if (m.method === 'Runtime.consoleAPICalled' && m.params.type === 'error') errores.push(m.params.args.map((a) => a.value ?? a.description).join(' '));
+  };
+  const enviar = (method, params = {}) => new Promise((r) => { const i = ++id; pendientes[i] = r; ws.send(JSON.stringify({ id: i, method, params })); });
+  const evaluar = async (expr) => (await enviar('Runtime.evaluate', { expression: expr, returnByValue: true })).result?.result?.value;
+
+  await enviar('Runtime.enable');
+  await enviar('Emulation.setDeviceMetricsOverride', { width: ancho, height: alto, deviceScaleFactor: 1, mobile: false });
+  for (const hora of lista) {
+    const url = `http://127.0.0.1:8123/vista/?hora=${hora}&ritmo=0&panel=${conPanel ? 1 : 0}`;
+    await enviar('Page.enable');
+    await enviar('Page.navigate', { url });
+    for (let i = 0; i < 40; i++) { await esperar(250); if (await evaluar('window.vista && window.vista.listo')) break; }
+    await esperar(1500);
+    const foto = await enviar('Page.captureScreenshot', { format: 'png' });
+    const nombre = `vista-${hora.replace(':', 'h')}.png`;
+    writeFileSync(join(salida, nombre), Buffer.from(foto.result.data, 'base64'));
+    console.log(nombre);
+  }
+  if (errores.length) { console.error('Errores en la página:'); for (const e of errores) console.error(' ', e); process.exitCode = 1; }
+  ws.close();
+} finally {
+  chrome.kill();
+}

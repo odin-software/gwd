@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo 1 · Santo Domingo</title>
+<link rel="stylesheet" href="estilo.css">
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" } }
+</script>
+</head>
+<body>
+<canvas id="lienzo"></canvas>
+
+<aside id="taller" class="oculto" aria-label="Taller">
+  <div class="fila cabeza">
+    <span id="fecha">—</span>
+    <span id="hora">—</span>
+  </div>
+
+  <div class="linea">
+    <input id="linea-del-dia" type="range" min="0" max="1439" step="1" aria-label="Hora del día">
+    <div class="marcas"><span>0</span><span>6</span><span>12</span><span>18</span><span>24</span></div>
+  </div>
+
+  <div class="fila controles">
+    <button id="pausa" type="button">Pausa</button>
+    <label>Velocidad
+      <select id="ritmo">
+        <option value="1">Tiempo real</option>
+        <option value="60">Un día en 24 min</option>
+        <option value="360">Un día en 4 min</option>
+        <option value="1440">Un día en 1 min</option>
+      </select>
+    </label>
+    <label>Fecha
+      <input id="ir-a-fecha" type="date" disabled title="Solo hay un día de ejemplo hasta que exista la simulación">
+    </label>
+  </div>
+
+  <dl id="datos"></dl>
+  <p class="nota">Día de ejemplo, escrito a mano. No es la simulación.</p>
+</aside>
+
+<script type="module" src="main.js"></script>
+</body>
+</html>
