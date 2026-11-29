@@ -1,0 +1,514 @@
+{
+ "anios_imerg_hh": [
+  2020,
+  2021,
+  2022,
+  2023
+ ],
+ "anios_cmorph": [
+  2020,
+  2021,
+  2022,
+  2023,
+  2024
+ ],
+ "p1_IMERG_seca": {
+  "hora_pico": 16,
+  "pct_12a20": 50.8,
+  "pct_22a06": 24.1,
+  "pct_06a12": 17.1
+ },
+ "p1_IMERG_lluvias": {
+  "hora_pico": 15,
+  "pct_12a20": 48.1,
+  "pct_22a06": 25.7,
+  "pct_06a12": 15.7
+ },
+ "p1_CMORPH_seca": {
+  "hora_pico": 18,
+  "pct_12a20": 61.9,
+  "pct_22a06": 16.3,
+  "pct_06a12": 7.4
+ },
+ "p1_CMORPH_lluvias": {
+  "hora_pico": 13,
+  "pct_12a20": 56.9,
+  "pct_22a06": 18.2,
+  "pct_06a12": 17.0
+ },
+ "p1_ERA5_seca": {
+  "hora_pico": 15,
+  "pct_12a20": 53.7,
+  "pct_22a06": 17.2,
+  "pct_06a12": 23.6
+ },
+ "p1_ERA5_lluvias": {
+  "hora_pico": 15,
+  "pct_12a20": 57.4,
+  "pct_22a06": 18.6,
+  "pct_06a12": 19.6
+ },
+ "p2_intensidad_IMERG": {
+  "seca": {
+   "n": 765.0,
+   "p50": 0.95,
+   "p90": 5.49,
+   "p99": 14.35,
+   "max": 28.53,
+   "pct_tiempo_con_lluvia": 2.63,
+   "pct_lluvia_ligera <2.5": 27.71,
+   "pct_tiempo_ligera <2.5": 72.29,
+   "pct_lluvia_moderada 2.5–7.5": 42.31,
+   "pct_tiempo_moderada 2.5–7.5": 21.83,
+   "pct_lluvia_fuerte 7.5–20": 28.28,
+   "pct_tiempo_fuerte 7.5–20": 5.75,
+   "pct_lluvia_muy fuerte ≥20": 1.7,
+   "pct_tiempo_muy fuerte ≥20": 0.13
+  },
+  "lluvias": {
+   "n": 3936.0,
+   "p50": 1.22,
+   "p90": 5.42,
+   "p99": 16.89,
+   "max": 39.91,
+   "pct_tiempo_con_lluvia": 9.58,
+   "pct_lluvia_ligera <2.5": 28.92,
+   "pct_tiempo_ligera <2.5": 71.27,
+   "pct_lluvia_moderada 2.5–7.5": 41.46,
+   "pct_tiempo_moderada 2.5–7.5": 23.32,
+   "pct_lluvia_fuerte 7.5–20": 21.87,
+   "pct_tiempo_fuerte 7.5–20": 4.73,
+   "pct_lluvia_muy fuerte ≥20": 7.75,
+   "pct_tiempo_muy fuerte ≥20": 0.69
+  }
+ },
+ "p2_intensidad_CMORPH": {
+  "seca": {
+   "n": 627.0,
+   "p50": 1.37,
+   "p90": 8.0,
+   "p99": 26.45,
+   "max": 27.93,
+   "pct_tiempo_con_lluvia": 1.73,
+   "pct_lluvia_ligera <2.5": 20.47,
+   "pct_tiempo_ligera <2.5": 66.99,
+   "pct_lluvia_moderada 2.5–7.5": 29.11,
+   "pct_tiempo_moderada 2.5–7.5": 22.01,
+   "pct_lluvia_fuerte 7.5–20": 30.34,
+   "pct_tiempo_fuerte 7.5–20": 8.45,
+   "pct_lluvia_muy fuerte ≥20": 20.08,
+   "pct_tiempo_muy fuerte ≥20": 2.55
+  },
+  "lluvias": {
+   "n": 2325.0,
+   "p50": 0.77,
+   "p90": 2.98,
+   "p99": 9.27,
+   "max": 27.31,
+   "pct_tiempo_con_lluvia": 4.53,
+   "pct_lluvia_ligera <2.5": 52.47,
+   "pct_tiempo_ligera <2.5": 86.84,
+   "pct_lluvia_moderada 2.5–7.5": 32.12,
+   "pct_tiempo_moderada 2.5–7.5": 11.4,
+   "pct_lluvia_fuerte 7.5–20": 13.22,
+   "pct_tiempo_fuerte 7.5–20": 1.63,
+   "pct_lluvia_muy fuerte ≥20": 2.19,
+   "pct_tiempo_muy fuerte ≥20": 0.13
+  }
+ },
+ "p2_intensidad_ERA5": {
+  "seca": {
+   "n": 14626.0,
+   "p50": 0.3,
+   "p90": 0.7,
+   "p99": 3.0,
+   "max": 14.0,
+   "pct_tiempo_con_lluvia": 11.85,
+   "pct_lluvia_ligera <2.5": 85.85,
+   "pct_tiempo_ligera <2.5": 98.52,
+   "pct_lluvia_moderada 2.5–7.5": 12.95,
+   "pct_tiempo_moderada 2.5–7.5": 1.43,
+   "pct_lluvia_fuerte 7.5–20": 1.2,
+   "pct_tiempo_fuerte 7.5–20": 0.05,
+   "pct_lluvia_muy fuerte ≥20": 0.0,
+   "pct_tiempo_muy fuerte ≥20": 0.0
+  },
+  "lluvias": {
+   "n": 35900.0,
+   "p50": 0.3,
+   "p90": 1.6,
+   "p99": 5.4,
+   "max": 28.3,
+   "pct_tiempo_con_lluvia": 20.56,
+   "pct_lluvia_ligera <2.5": 65.77,
+   "pct_tiempo_ligera <2.5": 94.41,
+   "pct_lluvia_moderada 2.5–7.5": 29.36,
+   "pct_tiempo_moderada 2.5–7.5": 5.27,
+   "pct_lluvia_fuerte 7.5–20": 4.22,
+   "pct_tiempo_fuerte 7.5–20": 0.3,
+   "pct_lluvia_muy fuerte ≥20": 0.64,
+   "pct_tiempo_muy fuerte ≥20": 0.02
+  }
+ },
+ "p2_aguaceros_IMERG": {
+  "seca": {
+   "n_por_anio": 59.8,
+   "dur_mediana_h": 1.0,
+   "dur_p90_h": 3.6000000000000085,
+   "pico_mediano": 0.89,
+   "pico_p90": 6.57,
+   "n_ge5mm_por_anio": 9.2,
+   "dur_mediana_ge5mm": 4.0,
+   "pico_mediano_ge5mm": 8.13,
+   "pos_pico_mediana_ge5mm": 0.43,
+   "pct_pico_en_primer_tercio_ge5mm": 32.4,
+   "pct_lluvia_en_aguaceros_ge5mm": 77.4
+  },
+  "lluvias": {
+   "n_por_anio": 198.2,
+   "dur_mediana_h": 1.5,
+   "dur_p90_h": 5.5,
+   "pico_mediano": 1.21,
+   "pico_p90": 7.08,
+   "n_ge5mm_por_anio": 45.0,
+   "dur_mediana_ge5mm": 5.0,
+   "pico_mediano_ge5mm": 6.18,
+   "pos_pico_mediana_ge5mm": 0.44,
+   "pct_pico_en_primer_tercio_ge5mm": 31.7,
+   "pct_lluvia_en_aguaceros_ge5mm": 84.6
+  }
+ },
+ "p2_aguaceros_ERA5": {
+  "seca": {
+   "n_por_anio": 164.8,
+   "dur_mediana_h": 2.0,
+   "dur_p90_h": 5.0,
+   "pico_mediano": 0.3,
+   "pico_p90": 0.8,
+   "n_ge5mm_por_anio": 5.1,
+   "dur_mediana_ge5mm": 7.0,
+   "pico_mediano_ge5mm": 3.0,
+   "pos_pico_mediana_ge5mm": 0.5,
+   "pct_pico_en_primer_tercio_ge5mm": 28.0,
+   "pct_lluvia_en_aguaceros_ge5mm": 31.8
+  },
+  "lluvias": {
+   "n_por_anio": 396.9,
+   "dur_mediana_h": 2.0,
+   "dur_p90_h": 5.0,
+   "pico_mediano": 0.4,
+   "pico_p90": 2.0,
+   "n_ge5mm_por_anio": 29.1,
+   "dur_mediana_ge5mm": 6.0,
+   "pico_mediano_ge5mm": 3.9,
+   "pos_pico_mediana_ge5mm": 0.5,
+   "pct_pico_en_primer_tercio_ge5mm": 33.4,
+   "pct_lluvia_en_aguaceros_ge5mm": 52.5
+  }
+ },
+ "p3": [
+  {
+   "fuente": "IMERG diario 2001–2024 (día UTC)",
+   "epoca": "seca",
+   "pct_dias_lluvia": 19.0,
+   "p_lluvia_si_llovio": 0.437,
+   "p_lluvia_si_seco": 0.133,
+   "racha_seca_media": 7.5,
+   "racha_seca_p90": 19.0,
+   "racha_seca_max": 45,
+   "racha_lluvia_media": 1.8,
+   "racha_lluvia_p90": 3.0,
+   "racha_lluvia_max": 11
+  },
+  {
+   "fuente": "IMERG diario 2001–2024 (día UTC)",
+   "epoca": "lluvias",
+   "pct_dias_lluvia": 48.6,
+   "p_lluvia_si_llovio": 0.643,
+   "p_lluvia_si_seco": 0.336,
+   "racha_seca_media": 3.0,
+   "racha_seca_p90": 6.0,
+   "racha_seca_max": 24,
+   "racha_lluvia_media": 2.8,
+   "racha_lluvia_p90": 6.0,
+   "racha_lluvia_max": 20
+  },
+  {
+   "fuente": "IMERG media hora 2020–2023 (día local)",
+   "epoca": "seca",
+   "pct_dias_lluvia": 13.6,
+   "p_lluvia_si_llovio": 0.39,
+   "p_lluvia_si_seco": 0.098,
+   "racha_seca_media": 10.1,
+   "racha_seca_p90": 24.0,
+   "racha_seca_max": 35,
+   "racha_lluvia_media": 1.7,
+   "racha_lluvia_p90": 3.200000000000003,
+   "racha_lluvia_max": 6
+  },
+  {
+   "fuente": "IMERG media hora 2020–2023 (día local)",
+   "epoca": "lluvias",
+   "pct_dias_lluvia": 38.7,
+   "p_lluvia_si_llovio": 0.553,
+   "p_lluvia_si_seco": 0.28,
+   "racha_seca_media": 3.5,
+   "racha_seca_p90": 8.0,
+   "racha_seca_max": 23,
+   "racha_lluvia_media": 2.2,
+   "racha_lluvia_p90": 4.0,
+   "racha_lluvia_max": 9
+  },
+  {
+   "fuente": "ERA5 1991–2024 (día local)",
+   "epoca": "seca",
+   "pct_dias_lluvia": 40.0,
+   "p_lluvia_si_llovio": 0.568,
+   "p_lluvia_si_seco": 0.292,
+   "racha_seca_media": 3.4,
+   "racha_seca_p90": 8.0,
+   "racha_seca_max": 27,
+   "racha_lluvia_media": 2.3,
+   "racha_lluvia_p90": 5.0,
+   "racha_lluvia_max": 17
+  },
+  {
+   "fuente": "ERA5 1991–2024 (día local)",
+   "epoca": "lluvias",
+   "pct_dias_lluvia": 67.5,
+   "p_lluvia_si_llovio": 0.756,
+   "p_lluvia_si_seco": 0.502,
+   "racha_seca_media": 2.0,
+   "racha_seca_p90": 4.0,
+   "racha_seca_max": 27,
+   "racha_lluvia_media": 4.1,
+   "racha_lluvia_p90": 9.0,
+   "racha_lluvia_max": 41
+  },
+  {
+   "fuente": "Estación GHCN 1996–2024 (con huecos; ver nota)",
+   "epoca": "seca",
+   "pct_dias_lluvia": 37.3,
+   "p_lluvia_si_llovio": 0.329,
+   "p_lluvia_si_seco": 0.347,
+   "racha_seca_media": 1.4,
+   "racha_seca_p90": 2.0,
+   "racha_seca_max": 4,
+   "racha_lluvia_media": 1.5,
+   "racha_lluvia_p90": 3.0,
+   "racha_lluvia_max": 5
+  },
+  {
+   "fuente": "Estación GHCN 1996–2024 (con huecos; ver nota)",
+   "epoca": "lluvias",
+   "pct_dias_lluvia": 48.7,
+   "p_lluvia_si_llovio": 0.428,
+   "p_lluvia_si_seco": 0.486,
+   "racha_seca_media": 1.4,
+   "racha_seca_p90": 2.0,
+   "racha_seca_max": 6,
+   "racha_lluvia_media": 1.7,
+   "racha_lluvia_p90": 3.0,
+   "racha_lluvia_max": 12
+  }
+ ],
+ "p3_umbral": [
+  {
+   "umbral_mm": 0.5,
+   "epoca": "seca",
+   "pct_dias": 25.2,
+   "p_ll": 0.477,
+   "p_sl": 0.178
+  },
+  {
+   "umbral_mm": 0.5,
+   "epoca": "lluvias",
+   "pct_dias": 55.8,
+   "p_ll": 0.697,
+   "p_sl": 0.381
+  },
+  {
+   "umbral_mm": 1,
+   "epoca": "seca",
+   "pct_dias": 19.0,
+   "p_ll": 0.437,
+   "p_sl": 0.133
+  },
+  {
+   "umbral_mm": 1,
+   "epoca": "lluvias",
+   "pct_dias": 48.6,
+   "p_ll": 0.643,
+   "p_sl": 0.336
+  },
+  {
+   "umbral_mm": 2,
+   "epoca": "seca",
+   "pct_dias": 13.5,
+   "p_ll": 0.367,
+   "p_sl": 0.1
+  },
+  {
+   "umbral_mm": 2,
+   "epoca": "lluvias",
+   "pct_dias": 39.2,
+   "p_ll": 0.583,
+   "p_sl": 0.268
+  },
+  {
+   "umbral_mm": 5,
+   "epoca": "seca",
+   "pct_dias": 7.9,
+   "p_ll": 0.325,
+   "p_sl": 0.058
+  },
+  {
+   "umbral_mm": 5,
+   "epoca": "lluvias",
+   "pct_dias": 26.4,
+   "p_ll": 0.487,
+   "p_sl": 0.184
+  },
+  {
+   "umbral_mm": 10,
+   "epoca": "seca",
+   "pct_dias": 4.5,
+   "p_ll": 0.309,
+   "p_sl": 0.033
+  },
+  {
+   "umbral_mm": 10,
+   "epoca": "lluvias",
+   "pct_dias": 16.7,
+   "p_ll": 0.382,
+   "p_sl": 0.123
+  }
+ ],
+ "p3_dias_lluvia_mes_imerg": {
+  "1": 4.2,
+  "2": 3.4,
+  "3": 4.5,
+  "4": 9.8,
+  "5": 13.5,
+  "6": 13.5,
+  "7": 14.5,
+  "8": 17.1,
+  "9": 16.8,
+  "10": 17.0,
+  "11": 11.6,
+  "12": 6.8
+ },
+ "comp_mensual_imerg": {
+  "n": 100,
+  "r": 0.78,
+  "cociente_sumas": 1.11
+ },
+ "comp_mensual_era5": {
+  "n": 180,
+  "r": 0.66,
+  "cociente_sumas": 0.68
+ },
+ "comp_mensual_cmorph": {
+  "n": 36,
+  "r": 0.5,
+  "cociente_sumas": 0.32
+ },
+ "p7_imerg": {
+  "1": {
+   "mediana": 14.19,
+   "media": 29.32,
+   "std": 47.81,
+   "p10": 4.23,
+   "p90": 61.28,
+   "cv": 1.63
+  },
+  "2": {
+   "mediana": 15.27,
+   "media": 25.78,
+   "std": 26.9,
+   "p10": 3.32,
+   "p90": 58.24,
+   "cv": 1.04
+  },
+  "3": {
+   "mediana": 24.2,
+   "media": 37.42,
+   "std": 39.22,
+   "p10": 2.1,
+   "p90": 90.96,
+   "cv": 1.05
+  },
+  "4": {
+   "mediana": 88.59,
+   "media": 100.44,
+   "std": 63.15,
+   "p10": 37.99,
+   "p90": 193.87,
+   "cv": 0.63
+  },
+  "5": {
+   "mediana": 185.4,
+   "media": 195.49,
+   "std": 83.69,
+   "p10": 105.17,
+   "p90": 301.76,
+   "cv": 0.43
+  },
+  "6": {
+   "mediana": 146.57,
+   "media": 156.57,
+   "std": 83.75,
+   "p10": 51.01,
+   "p90": 256.36,
+   "cv": 0.53
+  },
+  "7": {
+   "mediana": 168.2,
+   "media": 192.09,
+   "std": 88.55,
+   "p10": 105.02,
+   "p90": 271.99,
+   "cv": 0.46
+  },
+  "8": {
+   "mediana": 213.16,
+   "media": 226.35,
+   "std": 91.99,
+   "p10": 124.88,
+   "p90": 360.82,
+   "cv": 0.41
+  },
+  "9": {
+   "mediana": 168.62,
+   "media": 199.3,
+   "std": 90.25,
+   "p10": 105.76,
+   "p90": 308.24,
+   "cv": 0.45
+  },
+  "10": {
+   "mediana": 156.38,
+   "media": 190.86,
+   "std": 103.79,
+   "p10": 116.42,
+   "p90": 336.03,
+   "cv": 0.54
+  },
+  "11": {
+   "mediana": 123.44,
+   "media": 133.63,
+   "std": 77.11,
+   "p10": 39.83,
+   "p90": 253.81,
+   "cv": 0.58
+  },
+  "12": {
+   "mediana": 45.49,
+   "media": 64.83,
+   "std": 58.36,
+   "p10": 10.4,
+   "p90": 162.6,
+   "cv": 0.9
+  }
+ }
+}

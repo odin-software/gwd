@@ -1,0 +1,9 @@
+fuente,epoca,pct_dias_lluvia,p_lluvia_si_llovio,p_lluvia_si_seco,racha_seca_media,racha_seca_p90,racha_seca_max,racha_lluvia_media,racha_lluvia_p90,racha_lluvia_max
+IMERG diario 2001–2024 (día UTC),seca,19.0,0.437,0.133,7.5,19.0,45,1.8,3.0,11
+IMERG diario 2001–2024 (día UTC),lluvias,48.6,0.643,0.336,3.0,6.0,24,2.8,6.0,20
+IMERG media hora 2020–2023 (día local),seca,13.6,0.39,0.098,10.1,24.0,35,1.7,3.200000000000003,6
+IMERG media hora 2020–2023 (día local),lluvias,38.7,0.553,0.28,3.5,8.0,23,2.2,4.0,9
+ERA5 1991–2024 (día local),seca,40.0,0.568,0.292,3.4,8.0,27,2.3,5.0,17
+ERA5 1991–2024 (día local),lluvias,67.5,0.756,0.502,2.0,4.0,27,4.1,9.0,41
+Estación GHCN 1996–2024 (con huecos; ver nota),seca,37.3,0.329,0.347,1.4,2.0,4,1.5,3.0,5
+Estación GHCN 1996–2024 (con huecos; ver nota),lluvias,48.7,0.428,0.486,1.4,2.0,6,1.7,3.0,12
