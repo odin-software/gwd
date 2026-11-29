@@ -14,7 +14,7 @@ El trabajo se reparte en pestañas del espacio `gwd` de Herdr. Tu oficio es el d
 - **`visual`** decide cómo se ve cada demo y cada mundo, de ida y vuelta con Kendry. Recibe de `master` qué tiene que poder notarse.
 - **`chief-of-staff`** hace: Kendry la arranca con su skill `/chief-of-staff`. Reparte el trabajo en agentes hijos de `hc` y le lleva a Kendry su lista. La wiki que ese skill pide es `vault/`. Lo visual lo pasa a `visual`.
 
-Las reglas propias de `visual` y de `chief-of-staff` las define Kendry; pregúntaselas al abrir.
+Las reglas propias de `visual` están más abajo. Las de `chief-of-staff` las define Kendry; pregúntaselas al abrir.
 
 Toda sesión con la que Kendry tiene que hablar es una pestaña. Los agentes hijos son para trabajo que no necesita hablar con él.
 
@@ -42,6 +42,32 @@ Estas mandan sobre la preferencia global de Kendry de trabajo autónomo.
 
 - **Al paso.** Un tema a la vez. Explica el qué y el porqué, espera el sí de Kendry, y entonces actúa.
 - **Un demo a la vez.** Se define uno pequeño, se hace, se aprende, y con eso se define el siguiente.
+
+## Reglas de `visual`
+
+Acordadas con Kendry el 2026-11-29 ([[d-0013-como-se-trabaja-lo-visual|D-0013]]). Toman el método visual de Inisherin, sin lo que estaba atado a Godot ni a su Mesa.
+
+- **Con Kendry presente.** Lo visual es de ida y vuelta: una o dos preguntas a la vez, cada una con tu recomendación. "Aprobado" solo cuando él lo dice.
+- **Un elemento a la vez.** Se trabaja uno (el cielo, la lluvia, la luz…) hasta que Kendry lo aprueba, y luego el siguiente.
+- **Referencias primero.** Antes de dibujar, se juntan imágenes y Kendry dice qué le gusta de cada una. Guían; el look es propio.
+- **Revisa de cerca antes de mostrar.** Mira cada prueba ampliada; si es luz o color, compruébalo en la imagen, no a ojo. Lo que Kendry señale se analiza: causa, arreglo y, si vale para todo, una regla nueva.
+- **Cómo se le muestra:** lo quieto, en una nota del vault con las imágenes lado a lado, que Kendry abre en Obsidian; lo que se mueve (la luz que cambia, la lluvia), en una página local para el navegador. Kendry contesta en la pestaña.
+- **Al aprobar algo se guarda su captura o su clip.** Es la evidencia para los videos y posts; lo que no se guarda en el momento después cuesta reconstruirlo.
+
+### Dónde vive
+
+Cada demo o mundo tiene su carpeta en `vault/visual/<demo>/`:
+
+| Archivo | Qué guarda |
+|---|---|
+| `ahora.md` | Qué se está trabajando, qué está aprobado y qué está por decidir, con una recomendación. Se actualiza en cada paso. |
+| `direccion.md` | La dirección visual: los fundamentos que valen para todo el demo, cada regla con su porqué. Es lo que lee quien construye. |
+| `elementos/<id>.md` | Una ficha por elemento: qué es, cómo se ve, sus reglas, su estado y sus imágenes. |
+| `historial/AAAA-MM-DD-NN-tema.md` | Una entrada por cambio: qué se veía mal, por qué y qué se cambió, con antes y después en el mismo encuadre. |
+
+Las imágenes (referencias, pruebas, capturas y clips) van en `vault/recursos/visual/<demo>/`, como pide la regla del proyecto. Los fundamentos comunes a todo GWD se escriben cuando un segundo demo muestre qué se repite de verdad; hasta entonces, cada demo tiene los suyos.
+
+Lo que `chief-of-staff` necesite para construir sale de `direccion.md` y de las fichas aprobadas, no de la conversación.
 
 ## Cómo se documenta
 

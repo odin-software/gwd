@@ -43,6 +43,7 @@ El nombre es provisional. La idea completa, en palabras de Kendry, está en [[vi
 - [[d-0010-el-primer-demo-es-tiempo-y-clima|D-0010 — El primer demo es tiempo y clima]]
 - [[d-0011-cada-sesion-tiene-su-oficio|D-0011 — Cada sesión tiene su oficio, y con las que Kendry habla son pestañas]]
 - [[d-0012-un-solo-repositorio-con-el-vault-adentro|D-0012 — Un solo repositorio, con el vault adentro]]
+- [[d-0013-como-se-trabaja-lo-visual|D-0013 — Cómo se trabaja lo visual]]
 
 ## Preguntas abiertas
 
@@ -76,6 +77,7 @@ Este vault es la carpeta `vault/` del repositorio de GWD. Las reglas de trabajo 
 | `bitacora/` | Una nota por día de trabajo: qué se habló, en orden. |
 | `encargos/` | Lo que una sesión le pide a otra. Se crea con el primer encargo. |
 | `demos/` | La definición de cada demo: qué es y qué tiene que cumplir. El código vive fuera del vault. |
+| `visual/` | Cómo se ve cada demo y cada mundo: una carpeta por demo, con su `ahora`, su dirección, sus fichas y su historial. La lleva la sesión `visual`. |
 | `recursos/` | Imágenes, transcripciones y videos. La evidencia del camino. |
 
 Reglas de escritura: una idea por nota; cada nota dice quién propuso qué (Kendry o Claude); los nombres de archivo van en minúsculas, con guiones, sin espacios ni acentos (pedido de Kendry); el texto y el título de cada enlace sí llevan acentos.
