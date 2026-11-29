@@ -39,7 +39,18 @@ Quién deja qué: el sistema de tiempo deja `momento`, `sol_altura` y `sol_rumbo
 
 ## Una guía para leer la lluvia
 
-De memoria y sin verificar: en meteorología se llama lluvia ligera a menos de unos 2.5 milímetros por hora, y fuerte a más de unos 7.5. Un aguacero tropical pasa de 20. Está en [[por-investigar|Por investigar]].
+Las clases de la Organización Meteorológica Mundial, en milímetros por hora:
+
+| Clase | Fuerza |
+|---|---|
+| Ligera | Menos de 2.5 |
+| Moderada | De 2.5 a 10 |
+| Fuerte | De 10 a 50 |
+| Violenta | Más de 50 |
+
+Fuente: la guía de instrumentos y métodos de observación de la OMM (WMO-No. 8, volumen I, capítulo 14, edición de 2018). La verificó la investigación del encargo m-0002, que guardó el documento; está en [[literatura|su informe]], en la pregunta 2, junto con una descripción de cómo se ve cada clase.
+
+La primera versión de esta guía decía "fuerte a más de unos 7.5", de memoria. Ese número es la frontera que usa Estados Unidos, no la de la OMM. Se usa la de la OMM porque su clase "fuerte" llega hasta 50 y deja lugar al aguacero tropical.
 
 ## Un día de ejemplo
 
@@ -52,3 +63,4 @@ Para que la vista se pueda probar sin esperar a la simulación hay un día graba
 ## Historia
 
 - **Versión 1, 29 de noviembre de 2026.** La primera.
+- El mismo día se corrigió la guía de la lluvia con las clases verificadas de la OMM. Los datos del contrato no cambiaron.
