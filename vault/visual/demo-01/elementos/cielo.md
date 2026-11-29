@@ -36,7 +36,7 @@ Lo que encontró la investigación del clima ([[estaciones|m-0002, estaciones]] 
 
 El contrato da **una sola cifra de nubes**: qué parte del cielo está cubierta. No dice **qué clase** de nube. Con 0.5 de nubes, una mañana de cúmulos y una tarde de torres se ven como dos cielos distintos. Si la vista lo decide sola, a partir de la hora y del mes, estaría inventando clima, y eso es de la simulación ([[decorado|decorado]]: reacciona, no decide).
 
-Propuesta de Claude, sin aprobar: pedirle a `master` que el contrato separe las nubes en tres, como las anota la estación del aeropuerto.
+Kendry aprobó pedirle a `master` que el contrato separe las nubes en tres, como las anota la estación del aeropuerto: encargo [[v-0002-que-clase-de-nube-hay|v-0002]].
 
 ## Cómo se construye
 
@@ -44,5 +44,5 @@ Por decidir, después de las referencias.
 
 ## Estado
 
-- Referencias: por juntar.
+- Referencias: fotos del cielo de Kendry y la [[lamina-nubes|lámina de nubes]]. Falta que Kendry escoja cómo se dibujan las nubes.
 - Hoy, en la maqueta: un degradado que depende de la altura del sol, sin nubes ([[2026-11-29-01-maqueta|historial]]).
