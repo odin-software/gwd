@@ -13,12 +13,13 @@ La wiki de la sesión `chief-of-staff`: lo que se construye, cómo se repartió 
 
 ## Encargos
 
-- Recibidos: [[m-0002-como-es-un-dia-de-clima-en-santo-domingo|m-0002 — Cómo es un día de clima en Santo Domingo]] — abierto.
+- Recibidos: [[m-0002-como-es-un-dia-de-clima-en-santo-domingo|m-0002 — Cómo es un día de clima en Santo Domingo]] — respondido el 2026-11-29 con [[un-dia-de-clima-en-santo-domingo|Un día de clima en Santo Domingo]]; falta el testimonio de Kendry ([[preguntas-para-kendry|siete preguntas]]).
 - Enviados: [[c-0001-reglas-de-chief-of-staff|c-0001 — Las reglas de chief-of-staff en CLAUDE.md]] — a `master`, cerrado el 2026-11-29: la sección ya está en `CLAUDE.md`.
 
 ## Agentes
 
-- 2026-11-29: lanzados para m-0002, en Opus y en la carpeta principal (solo archivos nuevos): `estaciones` (t6b, observaciones por hora de NOAA), `satelite` (t6c, GPM IMERG y GHCN diario), `literatura` (t6d, estudios y ONAMET). Informes en `vault/construccion/investigacion/m-0002/`; datos en `vault/recursos/clima-santo-domingo/`. Falta `sintesis`, que se lanza cuando terminen los tres.
+- 2026-11-29: lanzados para m-0002, en Opus y en la carpeta principal (solo archivos nuevos): `estaciones` (t6b, observaciones por hora de NOAA), `satelite` (t6c, GPM IMERG y GHCN diario), `literatura` (t6d, estudios y ONAMET). Informes en `vault/construccion/investigacion/m-0002/`; datos en `vault/recursos/clima-santo-domingo/`. Los tres terminaron y se cerraron el mismo día. Después, `sintesis` (t6g) juntó los informes en la nota de fuentes; también cerrado.
+- Tropiezos del 2026-11-29: `satelite` necesitó una cuenta de NASA Earthdata (Kendry la creó; credenciales en `~/.netrc`), se detuvo por el límite de uso de 5 horas y siguió solo, y la descarga de IMERG 2024 se trancó en el servidor de NASA, así que la cortó. No hizo falta retro: ninguno de los tres cambia cómo se lanzan los agentes.
 
 ## Pendiente de proponer
 

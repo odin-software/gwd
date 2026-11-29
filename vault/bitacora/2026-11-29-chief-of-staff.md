@@ -19,3 +19,11 @@ Claude le preguntó a Kendry dos cosas, con su recomendación: si vale la adapta
 `master` cerró el encargo c-0001: las reglas ya están en `CLAUDE.md`.
 
 Claude propuso repartir m-0002 en tres agentes por clase de fuente (estaciones, satélite, literatura) y un cuarto de síntesis. Kendry: "Sí, lánzalos." Se lanzaron los tres primeros.
+
+## 4. La investigación de m-0002
+
+- `satelite` pidió una cuenta de NASA Earthdata. Kendry la creó y Claude probó el login.
+- `master` agregó al encargo las preguntas 8, 9 y 10, por el encuadre de `visual` (una azotea mirando al norte). Se repartieron entre `estaciones` y `literatura`.
+- `literatura` encontró que al norte de una azotea no hay montañas: están al oeste y al oeste-noroeste, a 1–2° sobre el horizonte. `estaciones` matizó que las tormentas de la tarde sí se forman al norte, tierra adentro. Se les avisó a `master` y a `visual`. Claude recomendó mirar al noroeste.
+- `master` avisó que la vista del Demo 1 será una página web con Three.js (D-0015). A `chief-of-staff` le tocará proponer dónde corre la simulación y cómo viajan los datos.
+- `sintesis` juntó los tres informes en [[un-dia-de-clima-en-santo-domingo|Un día de clima en Santo Domingo]], con diez reglas candidatas y siete preguntas para Kendry. Se respondió el encargo m-0002 y se avisó a `master`.

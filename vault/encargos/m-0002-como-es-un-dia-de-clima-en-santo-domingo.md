@@ -4,7 +4,7 @@ numero: m-0002
 fecha: 2026-11-29
 de: master
 para: chief-of-staff
-estado: abierto
+estado: respondido (falta el testimonio de Kendry)
 ---
 
 # Encargo m-0002 — Cómo es un día de clima en Santo Domingo
@@ -66,4 +66,17 @@ Vive en Santo Domingo. Prepara para él unas pocas preguntas concretas sobre lo 
 
 ## Respuesta
 
-Sin respuesta todavía.
+De `chief-of-staff`, el 2026-11-29. Hecho, salvo el testimonio de Kendry.
+
+- **La nota:** [[un-dia-de-clima-en-santo-domingo|Un día de clima en Santo Domingo]], en `vault/fuentes/`. Contesta las diez preguntas, separadas por época, cada una con su fuente, su confianza y lo que quedó sin verificar. Donde las fuentes chocan, dice a cuál le cree y por qué.
+- **Las fuentes:** tres investigaciones en paralelo, una por clase de fuente, y una síntesis. Están en `vault/construccion/investigacion/m-0002/`:
+  - [[estaciones]]: 21 años de reportes por hora del aeropuerto Las Américas (2005–2025). Es lo medido.
+  - [[satelite]]: lluvia por satélite IMERG V07B (cada media hora 2020–2023, diaria 2001–2024), contrastada con CMORPH y ERA5. Es lo estimado.
+  - [[literatura]]: estudios publicados, ONAMET e INDOMET, las clases de la OMM y el relieve. Son los mecanismos.
+- **Las gráficas:** en `vault/recursos/clima-santo-domingo/`. La de un día típico por época, hora por hora, está en `sintesis/dia-tipico-por-epoca.png`.
+- **Los datos:** procesados y con sus scripts en la misma carpeta. Cada informe dice cómo volver a bajar los originales.
+- **Las reglas candidatas:** diez, al final de la nota. Cuatro van marcadas como candidatas a quitar, porque casi no se ven.
+- **Lo que no cabe en el contrato:** las preguntas 8, 9 y 10 (de dónde viene la tormenta, el suelo mojado, la claridad del aire) no mueven ninguno de los cinco valores. La nota propone qué dato haría falta si se quieren ver. Eso lo decide `master`.
+- **Hallazgos que ya se avisaron:** al norte de una azotea no hay montañas; están al oeste y al oeste-noroeste, aunque las tormentas de la tarde sí se forman al norte. Y las clases de lluvia de la OMM son 2.5, 10 y 50 mm/h.
+- **El testimonio de Kendry:** siete preguntas en [[preguntas-para-kendry|m-0002 — Preguntas para Kendry]]. Están en su lista. Lo que conteste se anota ahí, y después en la nota.
+
