@@ -14,7 +14,7 @@ Lo que queremos leer o estudiar. Cuando algo se estudia, sale de esta lista y ga
 
 ## Lo que la primera pasada dejó abierto
 
-- **El relato de Kendry sobre [[metro-y-ocity|Metro y Ocity]]**: qué quería, cuándo sintió que no iba y por qué los dejó. También leer la especificación de Ocity y correr alguno para guardar capturas.
+- **[[metro-y-ocity|Metro y Ocity]]**: leer la especificación de Ocity y correr alguno para guardar capturas. El relato de Kendry ya está en la nota.
 
 - **Dwarf Fortress: cómo vive el mundo que nadie mira.** El juego simula siglos de historia antes de que el jugador entre. Falta saber qué sigue simulando fuera de la fortaleza mientras se juega. Toca la idea 3 de [[las-tres-ideas|Las tres ideas]].
 - **Dwarf Fortress: cómo decide un enano.** Necesidades, pensamientos, personalidad, memoria. No se estudió.

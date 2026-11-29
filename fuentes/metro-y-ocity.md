@@ -3,7 +3,7 @@ tipo: fuente
 clase: proyecto propio
 autor: Kendry
 fecha: 2026-11-29
-estado: primera pasada (lectura del código y los documentos; falta el relato de Kendry)
+estado: primera pasada (lectura del código y los documentos, más el relato de Kendry)
 trajo: Kendry
 ---
 
@@ -11,7 +11,7 @@ trajo: Kendry
 
 Los dos intentos anteriores de Kendry de simular un sistema de transporte con trenes. Él los llama intentos fallidos. Están archivados y se leyeron para ver qué enseñan.
 
-Esta nota es lo que Claude vio leyendo el código y los documentos. Las razones de por qué se dejaron son hipótesis de Claude. Falta lo más importante: que Kendry cuente qué pasó.
+Esta nota tiene dos partes: lo que Claude vio leyendo el código y los documentos, con sus hipótesis, y después el relato de Kendry.
 
 ## Dónde están
 
@@ -70,7 +70,7 @@ Quedó en una rama llamada `people-rework`. La parte de medir nunca se escribió
 
 ## Lo que Claude ve
 
-Hipótesis, a confirmar con Kendry.
+Hipótesis, escritas antes de oír a Kendry. Su relato está más abajo.
 
 ### 1. Nadie tenía una razón para viajar
 
@@ -108,8 +108,39 @@ Cosas que ya estaban en Metro y siguen en Inisherin y en GWD:
 - Una pieza para una pantalla, que se mira y se toca para ver más. Metro ya era eso: una pantalla con una Raspberry, vendida como un objeto.
 - Una nota que dice qué tan bien va el mundo. Esta es la única que hoy cambia: con [[d-0004-creible-y-vivo-no-en-balance|D-0004]], medir sirve para entender, no para corregir.
 
+## El relato de Kendry
+
+Contado el 29 de noviembre de 2026, después de que Claude leyó el código. Corregido solo de errores de dictado.
+
+**De dónde salió.**
+
+> Metro salió porque en 2023 estuve en Japón con Laura y, al montarme en muchos trenes, vi cómo el sistema funcionaba muy bien. Los trenes llegaban siempre a tiempo. Para mí eso fue muy impresionante, y me hizo pensar que podría simular una serie de trenes corriendo por ahí.
+
+**La idea de cualquier ciudad.**
+
+> En el proceso de estar creando Metro se me ocurrió que si yo podía conseguir la data de OpenStreetMap de una ciudad, por ejemplo dónde están las estaciones de metro aquí en Santo Domingo, podría simular el transporte de Santo Domingo. Y si lo podía hacer con Santo Domingo y generalizar un poquito más cómo funcionaría ese export de OpenStreetMap, iba a poder hacerlo con cualquier ciudad.
+
+**La pieza en la pared.**
+
+> Recuerda que es como una obra de arte en una pared. Lo que tú ibas a tener en tu pared era una ciudad de tu gusto. Tú podrías haber tenido Tokio funcionando con todos los trenes, todo el transporte, las vías. Pero podrías cambiar a que sea París o alguna otra, porque la data en sí no es tan pesada.
+
+**Por qué lo dejó.**
+
+> Se complicó un poquito. Yo cuando eso no estaba trabajando con casi nada de AI. Y empezó a dejar de gustarme la idea de que simplemente los trenes se movieran. Me empezó a llamar la atención la gente que tenía algún tipo de motivación de ir de un lado a otro. Y por ahí se fue a Ocity, para luego hacer otra cosa.
+
+**Cómo lo ve hoy.**
+
+> Al final del día son intentos que eran tratando de llegar a la idea que eventualmente fue Inisherin, que sí tiene lo que habíamos dicho de que es un poco tailor-made. Y ya GWD vendría a sobrescribir esto.
+
+## Lo que el relato confirma y lo que añade
+
+- **Confirma la hipótesis 1**, con sus propias palabras: dejó de gustarle que los trenes simplemente se movieran, y le interesó la gente con una motivación para ir de un lado a otro.
+- **Añade algo que el código no decía: la idea 1 de GWD ya estaba en Metro.** Una misma simulación con los datos de otra ciudad es "mismo sistema, otra configuración" ([[las-tres-ideas|Las tres ideas]]).
+- **Añade el origen.** Lo que lo impresionó fue un sistema real funcionando bien. Es el principio de basarse en la realidad, antes de estar escrito.
+- **Muestra un camino.** Metro tenía el sistema sin la gente. Ocity empezó a meter a la gente. Inisherin es la gente con su vida, en un pueblo donde el único transporte es caminar. GWD quiere las dos cosas. El Tokio que Kendry quería en la pared con Metro reaparece en la [[vision-fundacional|visión]] de GWD como "Tokio en el 2000", ahora con gente adentro.
+
 ## Lo que falta
 
-- **El relato de Kendry.** Qué quería, en qué momento sintió que no iba, y por qué lo dejó.
+- Saber qué significa que GWD "sobrescribe" a Inisherin: si Inisherin sigue como está mientras tanto, y si algún día se rehace sobre GWD.
 - Leer con calma el documento de especificación de Ocity, de 716 líneas.
 - Correr alguno de los dos para verlo andar y guardar capturas como evidencia.
