@@ -25,4 +25,4 @@ Las preguntas del encargo, de a una o dos:
 
 ## Por decidir
 
-Nada todavía.
+- **Hacia dónde se mira, de verdad.** V-0002 dice "al norte", pero era una lectura equivocada de Claude: las montañas de las fotos están al oeste y oeste-noroeste (investigación m-0002). Claude propone mirar **al oeste-noroeste**, como en las fotos de Kendry. Falta que Kendry lo confirme; con su sí se escribe V-0003, que corrige V-0002.

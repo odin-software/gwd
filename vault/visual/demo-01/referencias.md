@@ -16,7 +16,9 @@ Tres fotos que tomó Kendry el 29 de noviembre de 2026, cerca de las 11 de la ma
 
 ### Lo que Claude ve en ellas
 
-**Hacia dónde mira.** Al fondo hay montañas. Desde Santo Domingo las montañas quedan al norte. Además, a las 11 de la mañana de noviembre el sol está al sur, y en las fotos está detrás de quien mira: las fachadas están iluminadas de frente. Todo apunta a que la vista mira **al norte** (lectura de Claude, sin verificar; Kendry lo confirma).
+**Hacia dónde mira.** ~~Al fondo hay montañas. Desde Santo Domingo las montañas quedan al norte. [...] Todo apunta a que la vista mira al norte.~~
+
+**Corregido el mismo día.** La lectura de Claude estaba mal. La investigación del clima de `chief-of-staff` midió el relieve: desde Santo Domingo, al norte el horizonte es llano. Las montañas que se ven están **al oeste** (un macizo de unos 1 400 m sobre San Cristóbal, a ~42 km) y **al oeste-noroeste** (la Cordillera Central, de unos 2 400 m, a ~80 km). Todas suben apenas 1 o 2 grados sobre el horizonte ([[literatura|investigación m-0002]], pregunta 10; gráfica en `recursos/clima-santo-domingo/literatura/horizonte-desde-santo-domingo.png`). Así que las fotos de Kendry miran **al oeste o al oeste-noroeste**. Las fachadas iluminadas de frente a las 11 de la mañana no contradicen esto: en noviembre, a esa hora, el sol está al sur-sureste, detrás y a la izquierda de quien mira.
 
 **En planos, de cerca a lejos:**
 
