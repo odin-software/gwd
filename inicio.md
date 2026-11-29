@@ -28,6 +28,7 @@ El nombre es provisional. La idea completa, en palabras de Kendry, está en [[vi
 - [[d-0003-quien-mira-nunca-interviene|D-0003 — Quien mira nunca interviene]]
 - [[d-0004-creible-y-vivo-no-en-balance|D-0004 — Cuidamos que el mundo sea creíble y siga vivo, no que esté en balance]]
 - [[d-0005-cada-sistema-se-demuestra-solo-y-acompanado|D-0005 — Cada sistema se demuestra solo y acompañado]]
+- [[d-0006-inisherin-sigue-y-gwd-va-aparte|D-0006 — Inisherin sigue, y GWD va aparte]]
 
 ## Preguntas abiertas
 

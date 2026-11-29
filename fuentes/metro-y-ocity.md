@@ -141,6 +141,6 @@ Contado el 29 de noviembre de 2026, después de que Claude leyó el código. Cor
 
 ## Lo que falta
 
-- Saber qué significa que GWD "sobrescribe" a Inisherin: si Inisherin sigue como está mientras tanto, y si algún día se rehace sobre GWD.
+- Lo de "sobrescribir" quedó aclarado en [[d-0006-inisherin-sigue-y-gwd-va-aparte|D-0006]]: Inisherin sigue y GWD va aparte.
 - Leer con calma el documento de especificación de Ocity, de 716 líneas.
 - Correr alguno de los dos para verlo andar y guardar capturas como evidencia.
