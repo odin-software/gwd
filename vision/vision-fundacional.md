@@ -10,7 +10,7 @@ Lo que Kendry contó el 29 de noviembre de 2026, el día que empezó el proyecto
 
 ## En corto
 
-GWD es el motor que pueden tener los mundos que Kendry quiere crear. En vez de un pueblo hecho a la medida, como Inisherin hoy, son [[sistema|sistemas]] que interactúan entre sí; cada [[mundo|mundo]] lleva unos sistemas u otros, configurados a su manera. Los mundos no tienen que ser humanos ni realistas. Los sistemas se basan en investigación de cómo funciona la vida real. No hay fecha límite. Todo queda anotado.
+GWD es el motor que pueden tener los mundos que Kendry quiere crear. En vez de un pueblo hecho a la medida, como Inisherin hoy, son [[sistema|sistemas]] que interactúan entre sí; cada [[mundo|mundo]] lleva unos sistemas u otros, configurados a su manera. Los mundos no son juegos: son piezas de arte para mirar, con interacción mínima, como Inisherin hoy. No tienen que ser humanos ni realistas. Los sistemas se basan en investigación de cómo funciona la vida real. No hay fecha límite. Todo queda anotado.
 
 ## De dónde viene
 
@@ -31,6 +31,12 @@ GWD es el motor que pueden tener los mundos que Kendry quiere crear. En vez de u
 ## Mundos que no son humanos
 
 > Cuando pienso un poco en esto, también se me ocurre que no tienen ni siquiera que ser mundos realistas y del mundo real y humanoides y como ciudades de la vida real, y que podrían ser hasta mundos extraterrestres, podrían ser simulaciones de otro tipo de cosas. Por ejemplo, para Inisherin siempre he pensado en que en algún punto tú podrías ir en first person e interactuar con algunas cosas. Y si tú, por ejemplo, interactúas con las plantas, tú tal vez puedas ver los microorganismos trabajando y funcionando entre ellos. Y para ni siquiera ponerlo tan complejo, imagínate que en vez de los microorganismos, sea que tú estés viendo unas hormigas funcionando como las hormigas deberían de funcionar, y que tengamos un modelo que ayude a que eso sea coherente.
+
+## Mundos, no juegos
+
+Dicho más tarde el mismo día, después de ver las primeras referencias, que son todas juegos.
+
+> El punto de GWD no es crear juegos, es crear mundos. Al final del día, lo que quisiera que el resultado fuera con los mundos creados con GWD es lo mismo que es Inisherin hoy. Son mundos que están hechos para hacer piezas de arte eventualmente, cuando sean diseñadas. Y la interacción que se tendría con ellos es mínima y un poco más limitada a lo bonito que se podría ver en una pantalla, eso en una casa y en general.
 
 ## Los principios
 

@@ -6,7 +6,9 @@ estado: provisional
 
 # Mundo
 
-Lo que se crea con GWD. Un mundo se define por dos cosas:
+Lo que se crea con GWD. Un mundo no es un juego: es una pieza de arte para mirar en una pantalla, con interacción mínima, como Inisherin hoy (ver [[vision-fundacional|Visión fundacional]]).
+
+Un mundo se define por dos cosas:
 
 1. Qué [[sistema|sistemas]] lleva.
 2. Cómo está configurado cada uno.

@@ -24,6 +24,8 @@ Lo que queremos leer o estudiar. Cuando algo se estudia, sale de esta lista y ga
 
 ## Sugerido por Claude
 
+- **Simulaciones hechas como arte, no como juego.** Las referencias estudiadas son juegos, y GWD no lo es. Claude recuerda al artista Ian Cheng, que hace lo que él llama simulaciones en vivo para museos; sin verificar. Vale buscar quién más ha hecho mundos para mirar.
+
 - **The Sims.** Las láminas de GlassBox citan como lección "el poder de poner la lógica en los objetos (The Sims)". Es un juego de individuos con necesidades, como Inisherin, y viene de la misma casa.
 
 ## Citado por Claude de memoria, sin verificar
