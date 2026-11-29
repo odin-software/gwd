@@ -34,6 +34,7 @@ El nombre es provisional. La idea completa, en palabras de Kendry, está en [[vi
 - [[sistema|Sistema]]
 - [[mundo|Mundo]]
 - [[ser|Ser]]
+- [[decorado|Decorado]]
 
 ## Decisiones
 
@@ -56,6 +57,7 @@ El nombre es provisional. La idea completa, en palabras de Kendry, está en [[vi
 
 - [[como-se-hablan-dos-sistemas-sin-conocerse|¿Cómo se hablan dos sistemas sin conocerse?]] — el corazón del proyecto.
 - [[como-hacemos-los-disenos-de-una-pagina|¿Cómo hacemos los diseños de una página?]]
+- [[que-le-falta-al-contrato-del-demo-1|¿Qué le falta al contrato del Demo 1?]]
 
 Ya decididas: [[que-cuidamos-si-no-es-el-balance|¿Qué cuidamos si no es el balance?]] · [[un-demo-por-sistema|¿Un demo por sistema?]] · [[simular-la-colonia-o-cada-hormiga|¿Simular la colonia o cada hormiga?]] · [[destilar-el-motor-de-mundos-concretos|¿Destilar el motor de mundos concretos?]] · [[como-cooperan-las-sesiones|¿Cómo cooperan las sesiones sin pisarse?]]
 

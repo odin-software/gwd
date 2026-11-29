@@ -13,6 +13,8 @@ Hoy distinguimos dos clases (ver [[d-0002-un-sistema-aplica-donde-existe-lo-que-
 - **Sistemas del mundo**: tiempo, clima, espacio, recursos. Aplican a todo lo que existe en ese mundo.
 - **Sistemas que piden algo del ser**: aplican solo a los [[ser|seres]] que tienen lo que el sistema necesita. Vínculos, por ejemplo, necesita que el ser reconozca individuos y los recuerde.
 
+No todo lo que se ve es un sistema: lo que solo reacciona y no recuerda nada es [[decorado|decorado]].
+
 ## Lo que todavía no sabemos
 
 - Cómo se comunica un sistema con otro. Ver [[como-se-hablan-dos-sistemas-sin-conocerse|¿cómo se hablan dos sistemas sin conocerse?]]

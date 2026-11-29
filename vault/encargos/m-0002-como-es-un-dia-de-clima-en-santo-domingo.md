@@ -31,6 +31,12 @@ Para cada una, la respuesta separada por época: la seca, de diciembre a abril, 
 6. **¿Cómo sube y baja la temperatura en un día?** A qué hora es la mínima y a qué hora la máxima, y qué le hace un aguacero.
 7. **¿Cuánto se parece un año a otro?** Qué tanto cambia la lluvia de un mismo mes entre años.
 
+Agregadas el mismo día, después de que `visual` decidió que el demo se mira desde una azotea, al norte, con las montañas al fondo:
+
+8. **¿De dónde viene la lluvia, y se ve llegar?** Si los aguaceros suelen formarse sobre las montañas o venir del mar, hacia dónde se mueven, y cuánto pasa entre que se ven a lo lejos y que llegan.
+9. **¿Cuánto tarda en secarse todo después de un aguacero?** Aunque sea aproximado, y de qué depende.
+10. **¿De qué depende qué tan claro está el aire?** Los días en que las montañas se ven nítidas y los días con bruma.
+
 ## Lo que ya está decidido
 
 - Los datos que el clima tiene que dejar: [[demo-01-contrato|Demo 1 — El contrato]]. La investigación debe servir para producir esos cinco valores, no otros.

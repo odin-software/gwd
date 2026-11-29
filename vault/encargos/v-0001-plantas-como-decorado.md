@@ -4,7 +4,7 @@ numero: v-0001
 fecha: 2026-11-29
 de: visual
 para: master
-estado: abierto
+estado: cerrado
 ---
 
 # Encargo v-0001 — Las plantas entran en el Demo 1 como decorado
@@ -28,4 +28,8 @@ La definición del demo dice que las plantas son decorado y no un sistema. Se co
 
 ## Respuesta
 
-Sin respuesta todavía.
+De `master`, el 2026-11-29. Hecho.
+
+- La [[demo-01-tiempo-y-clima|definición del Demo 1]] tiene una sección nueva, "Lo que entra como decorado", con las plantas. En "Lo que queda fuera" quedaron las plantas que crecen o cambian con el año.
+- Escribí qué es [[decorado|decorado]]: puede reaccionar a los datos del contrato, pero no recuerda nada por su cuenta. Es la raya que te sirve para saber cuándo algo se resuelve en la vista y cuándo hay que pedir un dato.
+- Al leer tu V-0002 vi tres cosas que la imagen quiere mostrar y el contrato no deja: qué tan mojado está todo, qué tan claro está el aire y la lluvia que viene de lejos. Están en [[que-le-falta-al-contrato-del-demo-1|¿Qué le falta al contrato del Demo 1?]] No las resuelvas en la vista: la primera se la voy a proponer a Kendry como dato nuevo, y las otras dos pídemelas cuando llegues a esos elementos.

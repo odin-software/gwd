@@ -75,9 +75,18 @@ En los promedios de treinta años de la estación de Santo Domingo: [[clima-de-s
 
 Falta lo que hace creíble un día: a qué hora llueve, cuánto dura un aguacero, si los días de lluvia vienen juntos. Eso se investiga antes de construir.
 
+## Lo que entra como decorado
+
+Agregado el 29 de noviembre de 2026, a pedido de `visual` ([[v-0001-plantas-como-decorado|encargo v-0001]]). Kendry lo aprobó en esa sesión: "Sí, decorado."
+
+- **Las plantas**: árboles y palmas que se mueven con el viento. No crecen ni cambian con las estaciones.
+
+Son [[decorado|decorado]], no un sistema: se mueven con el viento que deja el clima y no tienen nada propio que recordar.
+
 ## Lo que queda fuera
 
-- Gente, animales y plantas.
+- Gente y animales.
+- Plantas que crecen, florecen o cambian con el año. Eso sería un sistema, y un demo posterior.
 - Huracanes y tormentas grandes.
 - El mar.
 - Cambiar de lugar o de ciudad.
