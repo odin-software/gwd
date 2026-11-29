@@ -27,7 +27,7 @@ El nombre es provisional. La idea completa, en palabras de Kendry, está en [[vi
 
 ## Construcción
 
-- [[index|La wiki de `chief-of-staff`]], en `vault/construccion/`: cómo trabaja esa sesión y lo que va aprendiendo al construir.
+- [[construccion/index|La wiki de `chief-of-staff`]], en `vault/construccion/`: cómo trabaja esa sesión y lo que va aprendiendo al construir.
 
 ## Conceptos
 
