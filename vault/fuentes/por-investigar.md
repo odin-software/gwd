@@ -14,7 +14,6 @@ Lo que queremos leer o estudiar. Cuando algo se estudia, sale de esta lista y ga
 
 ## Para el primer demo
 
-- **El testimonio de Kendry sobre el clima.** Siete preguntas en [[preguntas-para-kendry|m-0002 — Preguntas para Kendry]], que lleva `chief-of-staff`.
 - **ONAMET directamente.** Los días con lluvia y la humedad se tomaron de Wikipedia, que los atribuye a ONAMET.
 - **La temporada de huracanes.** Claude recuerda que va de junio a noviembre; sin verificar.
 

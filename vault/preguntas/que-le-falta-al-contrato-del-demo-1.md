@@ -63,6 +63,16 @@ De [[un-dia-de-clima-en-santo-domingo|Un día de clima en Santo Domingo]], pregu
 
 Lectura de Claude: apoya el tercer sistema. Lo mojado depende de tres datos que dejan dos sistemas distintos y necesita memoria de un día para otro. La misma nota dice que "un valor `suelo_mojado` en el contrato sería más simple" que pedirle a la vista que recuerde.
 
+#### Lo que dice Kendry, que vive ahí
+
+> "Poco. Como Santo Domingo tiende a ser caluroso, se seca rápido."
+
+Y sobre los chubascos cortos de la época seca: "termina subiendo el calor de la calle."
+
+Contradice la estimación de que un aguacero de tarde deja la calle mojada hasta la mañana. `chief-of-staff` lee que con esto el dato pesa menos.
+
+Lectura de Claude: cambia el número, no de quién es lo mojado. La regla del suelo tiene que secar más rápido de lo que estimó la investigación, y lo mojado deja de durar de un día para otro. Pero en una pieza que corre al ritmo real, media hora de azotea secándose es media hora que se ve. Y la segunda frase habla de otro estado del lugar: el suelo caliente. Sigue recomendando el tercer sistema, con menos peso en la memoria y más en que es el modelo honesto y la prueba más barata de dos sistemas que no se conocen.
+
 ### 2. Qué tan claro está el aire
 
 V-0002: "Las montañas dejan ver qué tan claro está el aire."
@@ -80,7 +90,9 @@ Pregunta 10 de la misma nota. Ningún dato medido dice si las montañas se ven: 
 - Hay polvo del Sahara de mayo a septiembre, y bruma de sal casi siempre.
 - Lo más claro sería a media mañana en la época seca, después de un frente frío o de un aguacero. Esto es un razonamiento, sin dato.
 
-Lectura de Claude: sigue en esperar. Hay muy poco medido para escribir una regla, y pesa lo que diga Kendry (pregunta 5 de [[preguntas-para-kendry|las preguntas para Kendry]]).
+Kendry contestó: "Para el oeste y noroeste se ven mucho." La vista mira al noroeste, así que las montañas están en el cuadro y se ven a menudo.
+
+Lectura de Claude: la claridad del aire pesa más que antes, porque lo normal es que las montañas se vean y lo que se nota es el día en que no. Sigue habiendo muy poco medido para escribir una regla. Va después de las nubes y del suelo.
 
 ### 3. La lluvia que viene
 
@@ -99,7 +111,9 @@ Del encargo m-0002, del 29 de noviembre de 2026. La síntesis ([[un-dia-de-clima
 - **Los datos no dicen hacia dónde se mueven las tormentas.**
 - **Muchas de las que se ven lejos no llegan.** Una celda de tormenta vive entre 30 y 60 minutos; la que llueve aquí suele ser una nueva que nace cerca ([[literatura|informe de literatura]], pregunta 8; estimación sin verificar).
 
-Lectura de Claude: apunta a que basta algo sencillo. No hace falta que el clima tenga un mapa con tormentas que viajan. Alcanzaría con que el clima deje, además de la lluvia de aquí, cómo se ve el cielo a lo lejos: si hay nubarrones o cortinas de lluvia, y hacia qué lado. La síntesis propone otra salida, un dato con la próxima lluvia, o que la vista vaya un poco atrasada. Sin decidir: va después de las reglas del clima, y pesa el testimonio de Kendry (pregunta 2 de [[preguntas-para-kendry|las preguntas para Kendry]]).
+Lectura de Claude: apunta a que basta algo sencillo. No hace falta que el clima tenga un mapa con tormentas que viajan. Alcanzaría con que el clima deje, además de la lluvia de aquí, cómo se ve el cielo a lo lejos: si hay nubarrones o cortinas de lluvia, y hacia qué lado. La síntesis propone otra salida, un dato con la próxima lluvia, o que la vista vaya un poco atrasada. Kendry contestó que lo ve venir "como del noroeste, pero no te lleves tanto de mí en esta": coincide con la estación, y él mismo le da poco peso.
+
+El encargo [[v-0002-que-clase-de-nube-hay|v-0002]] de `visual` trae otra salida: que el contrato diga qué clase de nube hay. Las torres de tormenta, con hacia dónde están, serían la forma de ver venir la lluvia sin anunciar el futuro. Claude se lo propuso a Kendry; sin decidir.
 
 ## Estado
 
