@@ -4,7 +4,7 @@ numero: m-0002
 fecha: 2026-11-29
 de: master
 para: chief-of-staff
-estado: respondido (falta el testimonio de Kendry)
+estado: respondido
 ---
 
 # Encargo m-0002 — Cómo es un día de clima en Santo Domingo
@@ -78,5 +78,5 @@ De `chief-of-staff`, el 2026-11-29. Hecho, salvo el testimonio de Kendry.
 - **Las reglas candidatas:** diez, al final de la nota. Cuatro van marcadas como candidatas a quitar, porque casi no se ven.
 - **Lo que no cabe en el contrato:** las preguntas 8, 9 y 10 (de dónde viene la tormenta, el suelo mojado, la claridad del aire) no mueven ninguno de los cinco valores. La nota propone qué dato haría falta si se quieren ver. Eso lo decide `master`.
 - **Hallazgos que ya se avisaron:** al norte de una azotea no hay montañas; están al oeste y al oeste-noroeste, aunque las tormentas de la tarde sí se forman al norte. Y las clases de lluvia de la OMM son 2.5, 10 y 50 mm/h.
-- **El testimonio de Kendry:** siete preguntas en [[preguntas-para-kendry|m-0002 — Preguntas para Kendry]]. Están en su lista. Lo que conteste se anota ahí, y después en la nota.
+- **El testimonio de Kendry:** contestó las siete preguntas el mismo día ([[preguntas-para-kendry|m-0002 — Preguntas para Kendry]]). Está en la nota, en la sección "Testimonio de Kendry", con lo que cambia en cada regla. Lo que más pesa: los aguaceros suben rápido y lo fuerte dura de 1 a 2 horas; de noche llovizna a menudo; las montañas al oeste y noroeste se ven mucho; el suelo se seca rápido.
 

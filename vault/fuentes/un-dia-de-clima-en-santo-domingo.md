@@ -3,7 +3,7 @@ tipo: fuente
 clase: datos
 encargo: m-0002
 fecha: 2026-11-29
-estado: primera pasada (síntesis de tres investigaciones; falta el testimonio de Kendry)
+estado: primera pasada (síntesis de tres investigaciones, con el testimonio de Kendry)
 trajo: Claude, agente `sintesis` de chief-of-staff, para el Demo 1
 sesion: chief-of-staff
 ---
@@ -307,6 +307,22 @@ Para `vault/fuentes/por-investigar.md` (no lo edito; es de otra dueña):
 Lo que Kendry puede contestar va en [[preguntas-para-kendry|las preguntas para Kendry]].
 
 ---
+
+## Testimonio de Kendry
+
+Kendry vive en Santo Domingo. Contestó el 2026-11-29 las siete preguntas de [[preguntas-para-kendry|m-0002 — Preguntas para Kendry]], con sus palabras. Al lado de cada respuesta va lo que cambia, en lectura de Claude (`chief-of-staff`).
+
+| # | Kendry | Qué cambia |
+|---|---|---|
+| 1. Cómo empieza un aguacero | "La mayoría de tiempo sí empieza fuerte, no de inmediato, pero sí es rápido, y lo fuerte puede durar 1 a 2 horas." | Desempata P2 a favor de los estudios: la subida es rápida, sin una entrada larga de lluvia ligera. En R5, el tramo ligero del principio dura pocos minutos y lo fuerte dura de 1 a 2 horas en un aguacero fuerte. |
+| 2. De dónde lo ves venir | "Como del noroeste, pero no te lleves tanto de mí en esta." | Coincide con la estación (las tormentas de tarde están al norte, noreste y noroeste). Él mismo le da poco peso. |
+| 3. Lluvia de madrugada | "Sí, muy común que al menos llovizne en la noche." | Confirma la lluvia de noche en la época de lluvias (R4). Llovizna más que aguacero: la noche lleva episodios ligeros. |
+| 4. Chubascos cortos en la seca | "Correcto, termina subiendo el calor de la calle." | Confirma los días de lluvia de ONAMET sobre los del satélite: R3 usa los números ajustados. Además, después de un chubasco corto el calor sube de la calle: un chubasco corto no refresca como un aguacero (R7). |
+| 5. Las montañas | "Para el oeste y noroeste se ven mucho." | Confirma el relieve medido. Las montañas se ven a menudo, así que la claridad del aire importa para el encuadre al noroeste. |
+| 6. Cuánto tarda en secarse | "Poco, como Santo Domingo tiende a ser caluroso, se seca rápido." | Contradice la estimación física para un aguacero de tarde ("mojada hasta la mañana"). El suelo mojado dura poco; pedir un dato `suelo_mojado` al contrato pesa menos. |
+| 7. La brisa en casa | "No me he fijado bien." | Nada. R8 se queda con los datos del aeropuerto. |
+
+Kendry escogió además, el mismo día, que la azotea mire al **noroeste**. Esa decisión la anotan `visual` y `master`.
 
 ## Reglas candidatas
 
