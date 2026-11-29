@@ -6,7 +6,7 @@ estado: provisional
 
 # Mundo
 
-Lo que se crea con GWD. Un mundo no es un juego: es una pieza de arte para mirar en una pantalla, con interacción mínima, como Inisherin hoy (ver [[vision-fundacional|Visión fundacional]]).
+Lo que se crea con GWD. Un mundo no es un juego: es una pieza de arte para mirar en una pantalla, como Inisherin hoy (ver [[vision-fundacional|Visión fundacional]]). Quien lo mira puede acercarse, pero nunca interviene ([[d-0003-quien-mira-nunca-interviene|D-0003]]).
 
 Un mundo se define por dos cosas:
 

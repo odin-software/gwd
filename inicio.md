@@ -25,6 +25,7 @@ El nombre es provisional. La idea completa, en palabras de Kendry, está en [[vi
 
 - [[d-0001-vault-de-obsidian|D-0001 — El proyecto se documenta en un vault de Obsidian]]
 - [[d-0002-un-sistema-aplica-donde-existe-lo-que-necesita|D-0002 — Un sistema aplica donde existe lo que necesita]]
+- [[d-0003-quien-mira-nunca-interviene|D-0003 — Quien mira nunca interviene]]
 
 ## Preguntas abiertas
 
@@ -32,6 +33,7 @@ El nombre es provisional. La idea completa, en palabras de Kendry, está en [[vi
 - [[simular-la-colonia-o-cada-hormiga|¿Simular la colonia o cada hormiga?]]
 - [[destilar-el-motor-de-mundos-concretos|¿Destilar el motor de mundos concretos?]]
 - [[como-hacemos-los-disenos-de-una-pagina|¿Cómo hacemos los diseños de una página?]]
+- [[que-cuidamos-si-no-es-el-balance|¿Qué cuidamos si no es el balance?]]
 
 ## Fuentes
 
