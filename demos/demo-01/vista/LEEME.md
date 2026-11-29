@@ -37,7 +37,8 @@ Usa Chrome sin ventana y avisa si la página tuvo errores. Sin horas, captura si
 | `main.js` | Arranca todo; el reloj; pinta cada cuadro con los datos del momento |
 | `datos.js` | Lee el día de ejemplo y da los ocho datos del contrato en cualquier minuto. Cuando exista la simulación, es lo único que cambia. |
 | `escena.js` | La escena: la azotea, el pretil, la ciudad, los árboles, las montañas medidas y las luces |
-| `cielo.js` | El cielo y los colores de cada momento |
+| `cielo.js` | El fondo del cielo y los colores de cada momento |
+| `nubes.js` | Las nubes: racimos de esferas con base plana, en tres bandas de luz (V-0007) |
 | `lluvia.js` | La lluvia |
 | `taller.js` | El panel del taller |
 
