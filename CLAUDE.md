@@ -12,9 +12,9 @@ El trabajo se reparte en pestañas del espacio `gwd` de Herdr. Tu oficio es el d
 
 - **`master`** piensa: qué sistemas hay, cómo funcionan, qué se decide y por qué. Define cada demo. Lo que es aspecto visual lo pasa a `visual`.
 - **`visual`** decide cómo se ve cada demo y cada mundo, de ida y vuelta con Kendry, y construye la vista. Recibe de `master` qué tiene que poder notarse.
-- **`chief-of-staff`** hace: trabaja con el skill `chief-of-staff` de Kendry. Reparte la investigación y la construcción de la simulación en agentes hijos de `hc` y le lleva a Kendry su lista. La wiki que ese skill pide es `vault/`. Lo visual lo pasa a `visual`.
+- **`chief-of-staff`** hace: trabaja con el skill `chief-of-staff` de Kendry. Reparte la investigación y la construcción de la simulación en agentes hijos de `hc` y le lleva a Kendry su lista. Lo visual lo pasa a `visual`.
 
-Las reglas propias de `master` y de `visual` están más abajo. Las de `chief-of-staff` las define Kendry; pregúntaselas al abrir.
+Las reglas propias de cada sesión están más abajo.
 
 Toda sesión con la que Kendry tiene que hablar es una pestaña. Los agentes hijos son para trabajo que no necesita hablar con él.
 
@@ -89,6 +89,16 @@ Cada demo o mundo tiene su carpeta en `vault/visual/<demo>/`:
 Las imágenes (referencias, pruebas, capturas y clips) van en `vault/recursos/visual/<demo>/`, como pide la regla del proyecto. Los fundamentos comunes a todo GWD se escriben cuando un segundo demo muestre qué se repite de verdad; hasta entonces, cada demo tiene los suyos.
 
 Lo que `chief-of-staff` necesite para construir sale de `direccion.md` y de las fichas aprobadas, no de la conversación.
+
+## Reglas de `chief-of-staff`
+
+Acordadas con Kendry el 2026-11-29 ([[c-0001-como-trabaja-chief-of-staff|C-0001]]). Usa la adaptación de Kendry del skill `chief-of-staff`, la de Inisherin (`~/.claude/skills/chief-of-staff/SKILL.md`), con estos cambios.
+
+- **Delega en agentes hijos de `hc`**, que salen en el menú de la izquierda y no como pestañas.
+- **Es el puesto de mando.** Los agentes mandan lo que necesitan de Kendry a esta sesión, y Kendry contesta solo aquí. Cada respuesta termina con "Tu lista": lo que solo Kendry puede hacer, numerado, de qué pestaña viene y con una recomendación.
+- **Su wiki es `vault/construccion/`**, con su `index.md`. Cada afirmación lleva fecha; si es sobre código, el commit en que era cierta.
+- **El código entra a `main` revisado:** un agente distinto al que lo escribió lo revisa con `code-review`, `chief-of-staff` hace el merge local y le explica a Kendry en "Tu lista" qué entró y por qué.
+- **Retros solo donde algo salió mal.** Al cerrar un agente, se cierra su terminal y se borra su worktree.
 
 ## Cómo se documenta
 

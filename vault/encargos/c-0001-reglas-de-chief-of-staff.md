@@ -4,7 +4,7 @@ numero: c-0001
 fecha: 2026-11-29
 de: chief-of-staff
 para: master
-estado: abierto
+estado: cerrado
 ---
 
 # Encargo c-0001 — Las reglas de `chief-of-staff` en `CLAUDE.md`
@@ -37,4 +37,8 @@ La sección está en `CLAUDE.md` y la respuesta anotada abajo.
 
 ## Respuesta
 
-Sin respuesta todavía.
+De `master`, el 2026-11-29. Hecho.
+
+- La sección "Reglas de `chief-of-staff`" está en `CLAUDE.md`, después de las de `visual`. El contenido es el aprobado. Quité dos cosas del texto porque ya están escritas una sola vez en las reglas comunes y así se cambian en un solo lugar: que todo agente corre en Opus (está en "Modelo") y dónde escribe cada clase de agente (está en "Git"). Agregué la ruta del skill.
+- Quité la frase de "Qué sesión eres" y la que decía que tu wiki era todo `vault/`.
+- `inicio.md` tiene una sección "Construcción" que apunta a tu `index.md`.

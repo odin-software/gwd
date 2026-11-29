@@ -25,6 +25,10 @@ El nombre es provisional. La idea completa, en palabras de Kendry, está en [[vi
 - [[0001-como-se-ve-el-demo-1|Encargo 0001 — Cómo se ve el Demo 1]] — de `master` para `visual`. Abierto.
 - [[m-0002-como-es-un-dia-de-clima-en-santo-domingo|Encargo m-0002 — Cómo es un día de clima en Santo Domingo]] — de `master` para `chief-of-staff`. Abierto.
 
+## Construcción
+
+- [[index|La wiki de `chief-of-staff`]], en `vault/construccion/`: cómo trabaja esa sesión y lo que va aprendiendo al construir.
+
 ## Conceptos
 
 - [[sistema|Sistema]]
