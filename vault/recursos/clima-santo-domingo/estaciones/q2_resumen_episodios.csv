@@ -1,0 +1,3 @@
+epoca,count,mean,std,min,25%,50%,75%,90%,max,episodios_por_anio,pct_con_tormenta,pct_max_fuerte,pct_empieza_ligera,pct_termina_ligera,pct_empieza_en_su_maximo,pct_un_solo_reporte
+lluvias,2914.000,128.670,150.175,2.000,60.000,60.000,144.750,261.700,2040.000,138.762,39.911,13.075,67.982,76.733,86.651,49.142
+seca,1392.000,97.670,86.025,2.000,60.000,60.000,120.000,180.000,881.000,66.286,6.250,7.112,77.227,83.477,91.164,55.675

@@ -1,0 +1,5 @@
+epoca,dia_seco,despejado (0),pocas (FEW),dispersas (SCT),nublado (BKN),cubierto (OVC)
+lluvias,False,0.077,26.683,41.062,26.628,5.550
+lluvias,True,0.116,46.869,44.445,8.440,0.130
+seca,False,0.148,26.709,38.701,31.769,2.673
+seca,True,0.389,47.062,40.410,11.943,0.197
