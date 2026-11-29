@@ -29,6 +29,8 @@ Dicho por Kendry el 29 de noviembre de 2026.
 
 5. **Se aprovecha lo que Herdr y `hc` ofrecen** para organizar el espacio `gwd`.
 
+6. **`master` corre en Fable; las demás sesiones, en Opus.** Kendry: "Las otras sesiones que no son master van con Opus, no Fable."
+
 ## Por qué
 
 - Kendry no quiere que una sola sesión cargue con todas las decisiones. Cada una se llena de lo suyo y conserva el contexto para eso.

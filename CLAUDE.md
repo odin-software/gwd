@@ -18,6 +18,8 @@ Las reglas propias de `visual` y de `chief-of-staff` las define Kendry; pregúnt
 
 Toda sesión con la que Kendry tiene que hablar es una pestaña. Los agentes hijos son para trabajo que no necesita hablar con él.
 
+**Modelo:** `master` corre en Fable. Todas las demás sesiones, pestañas y agentes hijos, corren en Opus. El modelo por defecto de Kendry para sesiones nuevas es Fable, así que al abrir una pestaña o un agente pásale `--model opus` (con el script de `sesion-nueva`: `--argv '["claude","--model","opus"]'`).
+
 ## Cómo se pasan el trabajo las sesiones
 
 Las sesiones comparten el vault, no la memoria.
