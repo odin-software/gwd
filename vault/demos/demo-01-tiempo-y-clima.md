@@ -2,7 +2,7 @@
 tipo: demo
 numero: 1
 fecha: 2026-11-29
-estado: borrador de Claude, sin aprobar
+estado: definición aprobada por Kendry el 2026-11-29
 define: master
 ---
 
@@ -96,7 +96,15 @@ Y con la de [[d-0009-un-demo-es-un-taller|D-0009]], por ser un taller:
 
 - Se puede adelantar el tiempo y saltar a una fecha, para ver cualquier momento del año sin esperar.
 
-## Preguntas para Kendry
+## Lo que Kendry contestó
+
+Kendry leyó el borrador y aprobó la definición: "Sí a las tres recomendaciones, ya leí el borrador. Todo bien." Las tres preguntas quedaron así:
+
+1. **Ritmo:** el sistema funciona a cualquier ritmo; el demo arranca a la hora real de Santo Domingo; en el taller se puede acelerar.
+2. **Los seis datos** se quedan como están.
+3. **Los huracanes** quedan fuera de este demo y serían uno aparte.
+
+## Las preguntas, como se plantearon
 
 1. **¿A qué ritmo corre el tiempo?** Dos formas, y pueden convivir:
    - A la hora real de Santo Domingo: miras la pieza y es la hora que es allá.

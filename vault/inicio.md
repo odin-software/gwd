@@ -17,7 +17,11 @@ El nombre es provisional. La idea completa, en palabras de Kendry, está en [[vi
 
 ## Demos
 
-- [[demo-01-tiempo-y-clima|Demo 1 — Tiempo y clima de Santo Domingo]] — borrador de su definición, sin aprobar.
+- [[demo-01-tiempo-y-clima|Demo 1 — Tiempo y clima de Santo Domingo]] — definición aprobada.
+
+## Encargos
+
+- [[0001-como-se-ve-el-demo-1|Encargo 0001 — Cómo se ve el Demo 1]] — de `master` para `visual`. Abierto.
 
 ## Conceptos
 

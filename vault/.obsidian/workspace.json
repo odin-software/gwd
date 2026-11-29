@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "fuentes/ecs.md",
+                "file": "demos/demo-01-tiempo-y-clima.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "ecs"
+              "title": "demo-01-tiempo-y-clima"
             }
           }
         ]
@@ -190,6 +190,7 @@
   },
   "active": "db57710a20fa8c57",
   "lastOpenFiles": [
+    "fuentes/ecs.md",
     "decisiones/d-0011-cada-sesion-tiene-su-oficio.md",
     "decisiones/d-0010-el-primer-demo-es-tiempo-y-clima.md",
     "fuentes/inisherin.md",
@@ -198,7 +199,6 @@
     "decisiones/d-0007-un-demo-a-la-vez.md",
     "fuentes/por-investigar.md",
     "preguntas/simular-la-colonia-o-cada-hormiga.md",
-    "fuentes/ecs.md",
     "conceptos/ser.md",
     "fuentes/metro-y-ocity.md",
     "fuentes/simcity.md",
