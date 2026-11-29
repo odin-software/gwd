@@ -49,6 +49,7 @@ El nombre es provisional. La idea completa, en palabras de Kendry, está en [[vi
 
 - [[como-se-hablan-dos-sistemas-sin-conocerse|¿Cómo se hablan dos sistemas sin conocerse?]] — el corazón del proyecto.
 - [[como-hacemos-los-disenos-de-una-pagina|¿Cómo hacemos los diseños de una página?]]
+- [[como-cooperan-las-sesiones|¿Cómo cooperan las sesiones sin pisarse?]] — propuesta de Claude, sin aprobar.
 
 Ya decididas: [[que-cuidamos-si-no-es-el-balance|¿Qué cuidamos si no es el balance?]] · [[un-demo-por-sistema|¿Un demo por sistema?]] · [[simular-la-colonia-o-cada-hormiga|¿Simular la colonia o cada hormiga?]] · [[destilar-el-motor-de-mundos-concretos|¿Destilar el motor de mundos concretos?]]
 
