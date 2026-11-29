@@ -22,7 +22,7 @@ El nombre es provisional. La idea completa, en palabras de Kendry, está en [[vi
 
 ## Encargos
 
-- [[0001-como-se-ve-el-demo-1|Encargo 0001 — Cómo se ve el Demo 1]] — de `master` para `visual`. Abierto.
+- [[0001-como-se-ve-el-demo-1|Encargo 0001 — Cómo se ve el Demo 1]] — de `master` para `visual`. Cerrado: la dirección visual está en [[direccion|Dirección visual del Demo 1]].
 - [[m-0002-como-es-un-dia-de-clima-en-santo-domingo|Encargo m-0002 — Cómo es un día de clima en Santo Domingo]] — de `master` para `chief-of-staff`. Abierto.
 
 ## Construcción
