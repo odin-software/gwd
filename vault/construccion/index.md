@@ -19,3 +19,7 @@ La wiki de la sesión `chief-of-staff`: lo que se construye, cómo se repartió 
 ## Agentes
 
 - 2026-11-29: lanzados para m-0002, en Opus y en la carpeta principal (solo archivos nuevos): `estaciones` (t6b, observaciones por hora de NOAA), `satelite` (t6c, GPM IMERG y GHCN diario), `literatura` (t6d, estudios y ONAMET). Informes en `vault/construccion/investigacion/m-0002/`; datos en `vault/recursos/clima-santo-domingo/`. Falta `sintesis`, que se lanza cuando terminen los tres.
+
+## Pendiente de proponer
+
+- 2026-11-29, de `master` ([[d-0015-el-demo-1-se-ve-en-una-pagina-web|D-0015]]): la vista del Demo 1 es una página web con Three.js. Le toca a `chief-of-staff` proponer dónde corre la simulación, en qué se escribe y cómo viajan los datos y las órdenes del taller (`pausar`, `seguir`, `ritmo`, `ir_a`) del [[demo-01-contrato|contrato]]. Espera al encargo de construir, que llega cuando estén las reglas del clima.
