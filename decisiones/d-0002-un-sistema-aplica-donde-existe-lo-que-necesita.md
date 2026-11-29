@@ -48,7 +48,9 @@ Agregado el mismo 29 de noviembre, tras estudiar [[dwarf-fortress|Dwarf Fortress
 - Tarn Adams dice que organizar sus objetos en tipos rígidos fue un error, y que lo correcto son componentes que "se pueden prender y apagar". Él mismo lo relaciona con ECS.
 - En Dwarf Fortress la etiqueta `[INTELLIGENT]` es un alias de dos capacidades separadas: hablar y aprender. Una criatura puede tener una sin la otra.
 
-Las dos cosas van en la dirección de esta decisión. ECS como tal sigue sin estudiarse.
+Las dos cosas van en la dirección de esta decisión.
+
+Después se leyó [[ecs|ECS]] en sus fuentes. Su definición de sistema es casi la misma que esta decisión: una función que se aplica a todas las entidades que tengan cierto conjunto de componentes.
 
 ## Qué la haría cambiar
 

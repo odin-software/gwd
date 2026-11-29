@@ -6,7 +6,6 @@ fecha: 2026-11-29
 estado: primera pasada
 trajo: Kendry
 ---
-
 # SimCity
 
 Kendry lo trajo como referencia: tiene "sistemas que son muy parecidos a lo que queremos que GWD tenga en general."
@@ -149,6 +148,14 @@ Lectura de Claude.
 | La gente | No existe; es un número en una celda | Una cantidad dentro de una casa y paquetes que viajan | Individuos con nombre, memoria y vínculos |
 
 La diferencia grande está en la última fila. En GlassBox una casa tiene "Personas 4/10": la gente es una cantidad, como el petróleo. Y cuando intentaron que cada habitante decidiera por su cuenta, tuvieron que quitarlo. Inisherin es lo contrario: todo sale de personas que deciden.
+
+## Lo que dijo Kendry al leerla
+
+Sobre la gente:
+
+> "Los individuos son una parte relevante, porque creo que dan más historias en términos de una pieza de arte que los sistemas que en SimCity funcionaban. Al SimCity ser un juego y estar enfocado en management, ahí tenía mucho más sentido que la gente no tuviera ese tipo de personalidad o cosas que pudieran generar algún tipo de historia. Entonces sí hay una diferencia, pero creo que hay muchísimo valor en las cosas y las lecciones que ellos tuvieron."
+
+También le gustó la idea de los mini juegos hechos con las piezas del motor. Está en [[un-demo-por-sistema|¿Un demo por sistema?]]
 
 ## Lo que nos sirve
 

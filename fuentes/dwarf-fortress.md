@@ -72,6 +72,12 @@ Lectura de Claude. Nada de esto está decidido.
 2. **Da una respuesta a [[simular-la-colonia-o-cada-hormiga|¿simular la colonia o cada hormiga?]]** Él trata a las criaturas pequeñas como una clase aparte y más simple. Es la opción B que propuso Kendry.
 3. **El principio 2 da una pista para [[como-se-hablan-dos-sistemas-sin-conocerse|¿cómo se hablan dos sistemas sin conocerse?]]** Capas separadas que se combinan.
 
+## Lo que dijo Kendry al leerla
+
+- Sobre no planificar de más: "Yo normalmente he sufrido mucho de hacer eso en general, y tal vez haya una oportunidad aquí de enmendarlo." Está en [[destilar-el-motor-de-mundos-concretos|¿Destilar el motor de mundos concretos?]]
+- Sobre operar al nivel de lo que se ve: propuso que lo que está muy por debajo se genere solo cuando alguien vaya a verlo. Está en [[simular-la-colonia-o-cada-hormiga|¿Simular la colonia o cada hormiga?]]
+- Sobre los componentes que se prenden y apagan: le encaja, y pidió seguir por ahí. Salió la nota de [[ecs|ECS]].
+
 ## Dos tensiones con lo que estamos haciendo
 
 1. **"No planifiques de más."** Nosotros estamos pensando antes de construir. Su consejo es tener algo corriendo pronto. Toca la pregunta [[destilar-el-motor-de-mundos-concretos|¿destilar el motor de mundos concretos?]]

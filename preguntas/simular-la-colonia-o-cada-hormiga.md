@@ -28,6 +28,22 @@ Dos juegos ya contestaron esto, cada uno a su manera:
 
 Los dos apoyan la opción B de Kendry: lo que es grupo se simula como grupo. Y Tarn Adams da un criterio para saber cuándo: operar "al nivel de lo que el jugador ve, o una capa por debajo".
 
+## La idea de Kendry: se genera cuando alguien va a verlo
+
+Después de leer el consejo de Tarn Adams de operar al nivel de lo que se ve o una capa por debajo, Kendry propuso:
+
+> "Tendría sentido que tal vez esas capas muy por debajo, como por ejemplo en una ciudad muy grande, la única forma de ver la simulación corriendo de un espacio donde podrían haber cosas como hormigas, por seguir el mismo ejemplo, o plantas, empiece a generarse solamente cuando alguien vaya a verlo, ese mundo en particular."
+
+**Opinión de Claude:** de acuerdo, y junta las dos respuestas. De lejos, el hormiguero es una cantidad; de cerca, son hormigas. Con una condición para que lo que se ve siga siendo verdad:
+
+- Mientras nadie mira, el mundo de abajo no desaparece: queda **resumido** en unos pocos números (cuántas hormigas, cuánta comida) que siguen cambiando con lo que pase arriba, como la lluvia o la estación.
+- Al acercarse alguien, ese resumen se **despliega** en individuos.
+- Al irse, se vuelve a **resumir**.
+
+Sin el resumen, cada visita inventaría un hormiguero distinto y la pieza mentiría: el de hoy no tendría nada que ver con el de ayer.
+
+No está decidido.
+
 ## Para contestarla hace falta
 
 - Estudiar cómo funciona de verdad una colonia de hormigas y una bandada de aves. Ver [[por-investigar|Por investigar]].

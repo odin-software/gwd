@@ -26,13 +26,15 @@ Lo que queremos leer o estudiar. Cuando algo se estudia, sale de esta lista y ga
 
 ## Sugerido por Claude
 
+- **Una crítica de ECS.** Las fuentes leídas en [[ecs|ECS]] son todas de gente que lo promueve. Claude recuerda una charla de Bob Nystrom que lo cuestiona; sin verificar.
+- **El artículo de Sander Mertens sobre construir juegos con relaciones** entre entidades: https://ajmmertens.medium.com/building-games-in-ecs-with-entity-relationships-657275ba2c6c
+
 - **Simulaciones hechas como arte, no como juego.** Las referencias estudiadas son juegos, y GWD no lo es. Claude recuerda al artista Ian Cheng, que hace lo que él llama simulaciones en vivo para museos; sin verificar. Vale buscar quién más ha hecho mundos para mirar.
 
 - **The Sims.** Las láminas de GlassBox citan como lección "el poder de poner la lógica en los objetos (The Sims)". Es un juego de individuos con necesidades, como Inisherin, y viene de la misma casa.
 
 ## Citado por Claude de memoria, sin verificar
 
-- **ECS (*entity-component-system*)**, el patrón de los motores de videojuegos. Es la base de [[d-0002-un-sistema-aplica-donde-existe-lo-que-necesita|D-0002]]. Tarn Adams lo menciona y apoya la idea, pero el patrón en sí no se ha estudiado.
 - **Cómo funciona una colonia de hormigas**: cómo deciden, cómo se reparten el trabajo, qué sabe una hormiga sola. Para [[simular-la-colonia-o-cada-hormiga|¿simular la colonia o cada hormiga?]]
 - **Cómo se mueve una bandada de aves.**
 - **Qué reconoce y recuerda un caballo o un perro.** Para la tabla de [[ser|Ser]].
@@ -43,3 +45,4 @@ Lo que queremos leer o estudiar. Cuando algo se estudia, sale de esta lista y ga
 - [[dwarf-fortress|Dwarf Fortress]] — primera pasada, 2026-11-29.
 - [[simcity|SimCity]] — primera pasada, 2026-11-29.
 - [[metro-y-ocity|Metro y Ocity]] — primera pasada, 2026-11-29.
+- [[ecs|ECS]] — primera pasada, 2026-11-29.

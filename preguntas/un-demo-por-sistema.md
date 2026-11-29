@@ -32,6 +32,14 @@ Un sistema que se demuestra solo puede engañar. Lo difícil de GWD es cómo se 
 
 El demo en pareja es donde se prueba la pregunta central: [[como-se-hablan-dos-sistemas-sin-conocerse|¿cómo se hablan dos sistemas sin conocerse?]]
 
+## Minijuegos
+
+Al leer [[simcity|SimCity]], Kendry se quedó con esto:
+
+> "Me gustó bastante la idea de que al final los sistemas terminen generando algo que podrían prácticamente ser minijuegos dentro de esos mundos en particular. Es algo que podríamos explorar por arriba. Y me imagino que lo iríamos decidiendo mientras los diferentes sistemas y agentes se vayan creando."
+
+**Opinión de Claude:** hay que cuidar que no choque con [[d-0003-quien-mira-nunca-interviene|D-0003]], porque un juego se toca. Una forma de que convivan: un demo es un taller, y ahí tocar sirve para entender el sistema; un mundo es la pieza, y ahí nunca se interviene. Falta que Kendry diga si eso es lo que tenía en mente.
+
 ## Lo que falta saber
 
 - Por qué se dejaron los intentos anteriores de transporte de Kendry. El código existe y se leyó: [[metro-y-ocity|Metro y Ocity]]. Falta el relato de Kendry.

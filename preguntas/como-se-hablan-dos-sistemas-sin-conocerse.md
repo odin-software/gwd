@@ -22,19 +22,20 @@ Es la idea 2 de [[las-tres-ideas|Las tres ideas]] y el corazón del proyecto. Ca
 
 ## Lo que encontramos al investigar
 
-Las tres referencias estudiadas resuelven esto de la misma manera: los sistemas no se llaman entre sí. Cada uno lee y escribe en un lugar común, y lo que deja ahí lo recoge quien sepa leerlo.
+Las referencias estudiadas resuelven esto de la misma manera: los sistemas no se llaman entre sí. Cada uno lee y escribe en un lugar común, y lo que deja ahí lo recoge quien sepa leerlo.
 
 | Referencia | El lugar común |
 |---|---|
 | [[simcity\|SimCity]] de 1989 | Mapas: capas de números sobre el terreno. El crimen lee los mapas de población, policía y valor del suelo. |
 | GlassBox, el motor del [[simcity\|SimCity]] de 2013 | Recursos en recipientes. La fábrica echa contaminación en un mapa; otra regla la lee. |
+| [[ecs\|ECS]], el patrón | Los componentes de cada entidad. Un sistema escribe un componente y otro lo lee. |
 | [[dwarf-fortress\|Dwarf Fortress]] | Capas separadas (temperatura, lluvia, drenaje) cuyo cruce da el bioma. Y el caso de los gatos borrachos: tres partes que se encontraron sin conocerse. |
 
 Si un sistema falta, lo que él habría dejado en el lugar común no aparece, y los demás siguen funcionando con lo que haya.
 
-**Lectura de Claude:** es un candidato fuerte a respuesta. No es una decisión. Falta ver qué sería "el lugar común" en un mundo con individuos como los de Inisherin, donde lo que une a dos personas no es una cantidad.
+**Lectura de Claude:** es un candidato fuerte a respuesta. No es una decisión. Quedaba la duda de qué sería "el lugar común" cuando lo que une a dos personas no es una cantidad. [[ecs|ECS]] trae una respuesta posible: las relaciones, pares como "María quiere a Juan" que cualquier sistema puede leer.
 
 ## Para contestarla hace falta
 
 - Mirar con calma cómo se hablan hoy las piezas de Inisherin.
-- Estudiar ECS, que es otra forma de la misma idea. Ver [[por-investigar|Por investigar]].
+- Dibujarlo. Cuando todo se habla por un lugar común, deja de verse quién afecta a quién.

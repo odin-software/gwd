@@ -28,6 +28,14 @@ Y el motor GlassBox no nació de SimCity: según su autor, se pensó primero par
 
 **Lectura de Claude:** no se contradicen del todo. Librande planificó el diseño del juego; Adams habla de no planificar el modelo antes de verlo correr. La recomendación de arriba sigue en pie, con un matiz: una vista general de GWD en una página, hecha temprano, no estorba.
 
+## La reacción de Kendry
+
+Al leer el consejo de Tarn Adams:
+
+> "Entiendo completamente lo de no planificar de más. Yo normalmente he sufrido mucho de hacer eso en general, y tal vez haya una oportunidad aquí de enmendarlo. Dígase que podríamos, tal vez, tener esos ejemplos bien definidos primero."
+
+**Opinión de Claude:** los ejemplos son los demos de [[d-0005-cada-sistema-se-demuestra-solo-y-acompanado|D-0005]]. Un cuidado: definir bien muchos ejemplos antes de correr ninguno sería planificar de más por otra puerta. Mejor uno a la vez: se define uno pequeño, se hace, se aprende, y con eso se define el siguiente.
+
 ## Estado
 
 Kendry dijo que entendía el punto. No lo ha aprobado como forma de trabajar, así que no es una decisión.
