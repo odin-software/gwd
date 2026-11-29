@@ -12,6 +12,12 @@ Lo que queremos leer o estudiar. Cuando algo se estudia, sale de esta lista y ga
 - **Sistemas y game design en general.** Kendry: hay "muy buenos documentos, artículos, libros" que podrían ayudar. Falta armar la lista.
 - **Segunda pasada de [[dwarf-fortress|Dwarf Fortress]] y [[simcity|SimCity]].** La primera cubrió lo que sus autores han contado. Falta lo de abajo.
 
+## Para el primer demo
+
+- **Cómo es un día de clima en Santo Domingo**: a qué hora llueve, cuánto dura un aguacero, si los días de lluvia vienen juntos, cuánta nube hay, el viento. Los promedios mensuales de [[clima-de-santo-domingo|El clima de Santo Domingo]] no lo dicen. Pide datos diarios u horarios, y lo que Kendry sabe de vivir ahí.
+- **ONAMET directamente.** Los días con lluvia y la humedad se tomaron de Wikipedia, que los atribuye a ONAMET.
+- **La temporada de huracanes.** Claude recuerda que va de junio a noviembre; sin verificar.
+
 ## Lo que la primera pasada dejó abierto
 
 - **[[inisherin|Inisherin]]: cómo decide una persona**, y cada sistema por dentro.
@@ -49,3 +55,4 @@ Lo que queremos leer o estudiar. Cuando algo se estudia, sale de esta lista y ga
 - [[metro-y-ocity|Metro y Ocity]] — primera pasada, 2026-11-29.
 - [[ecs|ECS]] — primera pasada, 2026-11-29.
 - [[inisherin|Inisherin]] — primera pasada, solo cómo se hablan sus piezas, 2026-11-29.
+- [[clima-de-santo-domingo|El clima de Santo Domingo]] — promedios mensuales, 2026-11-29.

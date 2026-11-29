@@ -15,6 +15,10 @@ El nombre es provisional. La idea completa, en palabras de Kendry, está en [[vi
 - [[las-tres-ideas|Las tres ideas]] — las tres partes del problema, de la más conocida a la más ambiciosa.
 - [[bitacora/2026-11-29|Bitácora del 29 de noviembre de 2026]] — la primera conversación, en orden.
 
+## Demos
+
+- [[demo-01-tiempo-y-clima|Demo 1 — Tiempo y clima de Santo Domingo]] — borrador de su definición, sin aprobar.
+
 ## Conceptos
 
 - [[sistema|Sistema]]
@@ -51,6 +55,7 @@ Ya decididas: [[que-cuidamos-si-no-es-el-balance|¿Qué cuidamos si no es el bal
 - [[metro-y-ocity|Metro y Ocity]] — los dos intentos anteriores de Kendry con trenes.
 - [[ecs|ECS]] — el patrón de entidades, componentes y sistemas.
 - [[inisherin|Inisherin]] — cómo se hablan hoy sus piezas.
+- [[clima-de-santo-domingo|El clima de Santo Domingo]] — los datos para el primer demo.
 - [[por-investigar|Por investigar]] — lo que falta leer.
 
 ## Cómo está organizado este vault
@@ -66,6 +71,7 @@ Este vault es la carpeta `vault/` del repositorio de GWD. Las reglas de trabajo 
 | `fuentes/` | Una nota por libro, charla, artículo o juego estudiado. |
 | `bitacora/` | Una nota por día de trabajo: qué se habló, en orden. |
 | `encargos/` | Lo que una sesión le pide a otra. Se crea con el primer encargo. |
+| `demos/` | La definición de cada demo: qué es y qué tiene que cumplir. El código vive fuera del vault. |
 | `recursos/` | Imágenes, transcripciones y videos. La evidencia del camino. |
 
 Reglas de escritura: una idea por nota; cada nota dice quién propuso qué (Kendry o Claude); los nombres de archivo van en minúsculas, con guiones, sin espacios ni acentos (pedido de Kendry); el texto y el título de cada enlace sí llevan acentos.
