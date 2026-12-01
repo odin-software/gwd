@@ -1,7 +1,7 @@
 ---
 tipo: visual-ahora
 demo: 1
-fecha: 2026-11-29
+fecha: 2026-12-01
 ---
 
 # Demo 1 — Lo visual, ahora
@@ -24,7 +24,7 @@ fecha: 2026-11-29
 
 ## Por decidir
 
-- **El cielo** ([[cielo|ficha]]), primer elemento. Las nubes son volúmenes con pocos tonos ([[v-0007-las-nubes-son-volumenes-con-pocos-tonos|V-0007]]) y ya hay una primera versión ([[2026-11-29-02-nubes|historial]]). La clase de nube la está viendo `master` con Kendry (encargo [[v-0002-que-clase-de-nube-hay|v-0002]]). Por decidir: qué afinar primero. Recomendación de Claude: el atardecer.
+- **El cielo** ([[cielo|ficha]]), primer elemento. Kendry vio falsas las nubes de esferas y pidió refinar el demo a fondo. El 2026-12-01 las nubes pasaron a un shader, y de paso se rehicieron la arboleda, la luz de relleno y el cielo de la mañana ([[2026-12-01-01-nubes-de-verdad-y-arboleda|historial]]). Por decidir: si Kendry aprueba las nubes nuevas, que reemplazan a [[v-0007-las-nubes-son-volumenes-con-pocos-tonos|V-0007]]. La clase de nube la está viendo `master` (encargo [[v-0002-que-clase-de-nube-hay|v-0002]]). Lo siguiente que recomienda Claude: las sombras de las nubes sobre la ciudad.
 
 ## Pendiente del contrato
 

@@ -8,7 +8,7 @@ La vista del Demo 1: la azotea de Santo Domingo mirando al noroeste, en Three.js
 ./servir.sh
 ```
 
-Después abre http://127.0.0.1:8123/vista/ en el navegador. Se sirve la carpeta `demos/demo-01` entera porque la vista lee el día de ejemplo en `../contrato/`. Three.js se carga de jsDelivr, así que hace falta internet.
+Después abre http://127.0.0.1:8123/vista/ en el navegador. Para verla desde otra máquina por Tailscale, sirve la misma carpeta con `--bind` a la dirección de Tailscale. Se sirve la carpeta `demos/demo-01` entera porque la vista lee el día de ejemplo en `../contrato/`. Three.js se carga de jsDelivr, así que hace falta internet.
 
 Mueve el ratón para que aparezca el panel del taller. La línea del día se arrastra.
 
@@ -25,10 +25,10 @@ Parámetros en la dirección, para pruebas:
 Con la vista servida:
 
 ```sh
-node herramientas/capturar.mjs <carpeta> [08:00 12:00 ...] [--panel] [--tamano=1600x900]
+node herramientas/capturar.mjs <carpeta> [08:00 12:00 ...] [--panel] [--fps] [--escala=2] [--tamano=1600x900]
 ```
 
-Usa Chrome sin ventana y avisa si la página tuvo errores. Sin horas, captura siete momentos del día de ejemplo.
+Usa Chrome sin ventana y avisa si la página tuvo errores. `--fps` mide los cuadros por segundo y `--escala=2` simula una pantalla retina. Sin horas, captura siete momentos del día de ejemplo.
 
 ## Los archivos
 
@@ -36,9 +36,9 @@ Usa Chrome sin ventana y avisa si la página tuvo errores. Sin horas, captura si
 |---|---|
 | `main.js` | Arranca todo; el reloj; pinta cada cuadro con los datos del momento |
 | `datos.js` | Lee el día de ejemplo y da los ocho datos del contrato en cualquier minuto. Cuando exista la simulación, es lo único que cambia. |
-| `escena.js` | La escena: la azotea, el pretil, la ciudad, los árboles, las montañas medidas y las luces |
+| `escena.js` | La escena: la azotea, el pretil, la ciudad, la arboleda y las palmas, las montañas medidas y las luces |
 | `cielo.js` | El fondo del cielo y los colores de cada momento |
-| `nubes.js` | Las nubes: racimos de esferas con base plana, en tres bandas de luz (V-0007) |
+| `nubes.js` | Las nubes: una capa que el shader del cielo atraviesa paso a paso, con ruido 3D y sombra propia |
 | `lluvia.js` | La lluvia |
 | `taller.js` | El panel del taller |
 

@@ -41,17 +41,20 @@ Kendry aprobó pedirle a `master` que el contrato separe las nubes en tres, como
 ## Cómo se construye
 
 - **El fondo** (`cielo.js`): un degradado del horizonte al cénit según la altura del sol, con el horizonte cálido solo del lado del sol cuando está bajo, y el disco y el resplandor del sol.
-- **Las nubes** (`nubes.js`): volúmenes con pocos tonos ([[v-0007-las-nubes-son-volumenes-con-pocos-tonos|V-0007]]). Racimos de esferas con la base plana a 750 m, sombreados en tres bandas con el sol del contrato, movidos por el viento.
+- **Las nubes** (`nubes.js`, dentro del shader del cielo): una capa de nubes que la mirada atraviesa paso a paso, con un ruido 3D que dice cuánta nube hay en cada punto y la sombra propia hacia el sol ([[2026-12-01-01-nubes-de-verdad-y-arboleda|historial del 2026-12-01]]). Reemplaza a los racimos de esferas de [[v-0007-las-nubes-son-volumenes-con-pocos-tonos|V-0007]], que Kendry vio falsos.
 
 ### Reglas
 
-- **La panza es un plano.** Desde abajo, el interior de las esferas cortadas se pinta donde la mirada corta la base, y solo dentro del círculo de cada esfera. Sin eso, la base se ve rebanada.
-- **La cámara empieza a ver a 1 m, no a 10 cm.** Con 10 cm, las nubes a varios kilómetros pierden precisión de profundidad y salen bordes dentados.
+- **Nada de bordes perfectos.** Una nube no tiene un contorno geométrico: los racimos de esferas con la panza recortada se veían "fake" (Kendry).
+- **La base es casi plana pero blanda**, y la nube se angosta hacia arriba en cúpulas.
+- **La luz sale del sol del contrato**, no de colores pintados a mano para cada hora: así el atardecer se enciende solo.
+- **La cifra de nubes decide cuánto cielo tapan**: con 0.2, motas sueltas como en las fotos de Kendry.
 - **Mientras el contrato no diga la clase de nube, todas son cúmulos.** La vista no decide clima.
+- **Medir los cuadros por segundo** después de cada cambio al shader (`capturar.mjs --fps --escala=2`).
 
 ## Estado
 
 - Referencias: fotos del cielo de Kendry y la [[lamina-nubes|lámina de nubes]].
-- Cómo se dibujan las nubes: decidido ([[v-0007-las-nubes-son-volumenes-con-pocos-tonos|V-0007]]).
-- **Primera versión de las nubes hecha** ([[2026-11-29-02-nubes|historial]]). Para que Kendry la mire; no se pide aprobar todavía.
-- Falta: las torres y el velo alto (esperan el contrato), el aguacero, el atardecer, la noche.
+- Primera versión, con esferas ([[2026-11-29-02-nubes|historial]]): Kendry la vio falsa.
+- **Segunda versión, nubes en un shader** ([[2026-12-01-01-nubes-de-verdad-y-arboleda|historial]]): para que Kendry la mire. Si la aprueba, se escribe la decisión que reemplaza a V-0007.
+- Falta: las torres y el velo alto (esperan el contrato), las sombras de las nubes sobre la ciudad, la noche.

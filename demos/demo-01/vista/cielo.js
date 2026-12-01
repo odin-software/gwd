@@ -3,6 +3,7 @@
 // Es provisional: el cielo de verdad es su propio elemento, con su ficha.
 
 import * as THREE from 'three';
+import { glslNubes } from './nubes.js';
 
 // Colores por altura del sol, en grados. Primera pasada, a ojo, con las fotos de la azotea
 // para el mediodía. Se afinan cuando se trabaje el elemento "cielo".
@@ -59,12 +60,12 @@ export function horizonteHacia(colores, haciaSol, rumbo) {
   const b = new THREE.Vector2(haciaSol.x, haciaSol.z).normalize();
   const lado = 0.5 + 0.5 * a.dot(b);
   const bajo = 1 - THREE.MathUtils.smoothstep(haciaSol.y, 0.05, 0.45);
-  const opuesto = colores.cenit.clone().lerp(colores.horizonte, 0.45).add(new THREE.Color(0.04, 0.02, 0.03));
+  const opuesto = colores.cenit.clone().multiplyScalar(1.3).add(new THREE.Color(0.08, 0.08, 0.1)).lerp(colores.horizonte, 0.15);
   const mezcla = opuesto.lerp(colores.horizonte, lado * lado);
   return colores.horizonte.clone().lerp(mezcla, bajo * (1 - colores.tapado));
 }
 
-export function crearCielo() {
+export function crearCielo(nubes) {
   const material = new THREE.ShaderMaterial({
     side: THREE.BackSide,
     depthWrite: false,
@@ -75,12 +76,14 @@ export function crearCielo() {
       luz: { value: new THREE.Color() },
       haciaSol: { value: new THREE.Vector3(0, 1, 0) },
       tapado: { value: 0 },
+      ...nubes.uniforms,
     },
     vertexShader: /* glsl */`
       varying vec3 vDir;
       void main() {
         vDir = normalize(position);
-        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+        vec4 mundo = modelMatrix * vec4(position, 1.0);
+        gl_Position = projectionMatrix * viewMatrix * mundo;
         gl_Position.z = gl_Position.w; // siempre al fondo
       }`,
     fragmentShader: /* glsl */`
@@ -90,14 +93,15 @@ export function crearCielo() {
       uniform vec3 haciaSol;
       uniform float tapado;
       varying vec3 vDir;
+      ${glslNubes}
       // Cuando el sol está bajo, el horizonte es cálido solo de su lado; del otro lado
-      // queda un azul más frío con un poco de rosa (lectura de Claude, sin verificar).
+      // queda un azul claro con apenas un toque rosado (lectura de Claude, sin verificar).
       vec3 horizonteHacia(vec3 dir) {
         vec2 a = normalize(dir.xz + 1e-5);
         vec2 b = normalize(haciaSol.xz + 1e-5);
         float lado = 0.5 + 0.5 * dot(a, b);
         float bajo = 1.0 - smoothstep(0.05, 0.45, haciaSol.y);
-        vec3 opuesto = mix(cenit, horizonte, 0.45) + vec3(0.04, 0.02, 0.03);
+        vec3 opuesto = mix(cenit * 1.3 + vec3(0.08, 0.08, 0.1), horizonte, 0.15);
         return mix(horizonte, mix(opuesto, horizonte, pow(lado, 2.0)), bajo * (1.0 - tapado));
       }
       void main() {
@@ -114,6 +118,9 @@ export function crearCielo() {
         color += luz * pow(cerca, 6.0) * 0.35 * bajo * libre;
         // El disco del sol: medio grado de radio, y solo si el cielo está abierto.
         color = mix(color, vec3(1.0, 0.98, 0.92), smoothstep(0.99994, 0.99997, cerca) * libre * libre);
+        // Las nubes, delante del cielo.
+        vec4 nube = nubesEn(cameraPosition, dir, normalize(haciaSol), horiz);
+        color = color * (1.0 - nube.a) + nube.rgb;
         gl_FragColor = vec4(color, 1.0);
         #include <colorspace_fragment>
       }`,

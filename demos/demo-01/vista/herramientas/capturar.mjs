@@ -1,6 +1,6 @@
 // Saca capturas de la vista a varias horas, con Chrome sin ventana.
 //
-//   node herramientas/capturar.mjs <carpeta-de-salida> [horas...] [--panel] [--tamano=1600x900]
+//   node herramientas/capturar.mjs <carpeta-de-salida> [horas...] [--panel] [--fps] [--escala=2] [--tamano=1600x900]
 //
 // Necesita la vista servida en http://127.0.0.1:8123/vista/ (ver servir.sh).
 // Por defecto: 06:00 08:00 12:00 15:40 18:30 19:10 22:00 (el día de ejemplo es el 15 de agosto).
@@ -14,6 +14,8 @@ const args = process.argv.slice(2);
 const salida = args.find((a) => !a.startsWith('--') && !/^\d/.test(a));
 const horas = args.filter((a) => /^\d{1,2}:\d{2}$/.test(a));
 const conPanel = args.includes('--panel');
+const medirFps = args.includes('--fps');
+const escala = Number((args.find((a) => a.startsWith('--escala=')) || '--escala=1').split('=')[1]);
 const tamano = (args.find((a) => a.startsWith('--tamano=')) || '--tamano=1600x900').split('=')[1];
 const [ancho, alto] = tamano.split('x').map(Number);
 if (!salida) { console.error('Falta la carpeta de salida'); process.exit(1); }
@@ -47,13 +49,18 @@ try {
   const evaluar = async (expr) => (await enviar('Runtime.evaluate', { expression: expr, returnByValue: true })).result?.result?.value;
 
   await enviar('Runtime.enable');
-  await enviar('Emulation.setDeviceMetricsOverride', { width: ancho, height: alto, deviceScaleFactor: 1, mobile: false });
+  await enviar('Emulation.setDeviceMetricsOverride', { width: ancho, height: alto, deviceScaleFactor: escala, mobile: false });
   for (const hora of lista) {
     const url = `http://127.0.0.1:8123/vista/?hora=${hora}&ritmo=0&panel=${conPanel ? 1 : 0}`;
     await enviar('Page.enable');
     await enviar('Page.navigate', { url });
     for (let i = 0; i < 40; i++) { await esperar(250); if (await evaluar('window.vista && window.vista.listo')) break; }
     await esperar(1500);
+    if (medirFps) {
+      const fps = await (await enviar('Runtime.evaluate', { awaitPromise: true, returnByValue: true, expression:
+        'new Promise(r => { let n = 0; const t0 = performance.now(); const f = () => { n++; if (performance.now() - t0 < 3000) requestAnimationFrame(f); else r(n / ((performance.now() - t0) / 1000)); }; requestAnimationFrame(f); })' })).result?.result?.value;
+      console.log(`${hora}: ${fps?.toFixed(1)} cuadros por segundo`);
+    }
     const foto = await enviar('Page.captureScreenshot', { format: 'png' });
     const nombre = `vista-${hora.replace(':', 'h')}.png`;
     writeFileSync(join(salida, nombre), Buffer.from(foto.result.data, 'base64'));

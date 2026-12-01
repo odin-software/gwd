@@ -1,17 +1,29 @@
-// Las nubes (V-0007): volúmenes hechos con racimos de esferas, sombreados en pocas bandas,
-// con la base plana y movidos por el viento.
+// Las nubes: una capa de nubes de verdad, dibujada dentro del cielo.
 //
-// Mientras el contrato dé solo una cifra de nubes (versión 1), todas son cúmulos: la clase
-// de nube más común en Santo Domingo. Las torres y el velo alto llegan cuando el contrato
-// diga qué clase hay (encargo v-0002); la vista no lo decide sola.
+// Por cada pixel del cielo, la mirada atraviesa la capa de nubes paso a paso. En cada paso
+// se lee un ruido 3D que dice cuánta nube hay ahí; donde hay nube, se mira cuánta nube queda
+// entre ese punto y el sol (la sombra propia) y se suma su luz. Así salen bordes blandos e
+// irregulares, la panza más oscura, el sol detrás encendiendo los bordes y el color del
+// atardecer, todo de la luz del contrato.
+//
+// Reemplaza a los racimos de esferas de la primera versión (V-0007), que se veían falsos:
+// la panza recortada y las formas de globo.
+//
+// Mientras el contrato dé solo una cifra de nubes (versión 1), todas son cúmulos. Las torres
+// y el velo alto esperan el encargo v-0002; la vista no lo decide sola.
 
 import * as THREE from 'three';
-import { direccionDeRumbo, OJO } from './escena.js';
+import { direccionDeRumbo } from './escena.js';
 
-const BASE = 750;            // altura de la base de los cúmulos, en metros (sin verificar para Santo Domingo)
-const LADO = 44000;          // las nubes viven en un cuadrado de este lado alrededor de la azotea
-const RACIMOS = 190;
-const ESFERAS_POR_RACIMO = 14;
+// Medidas de la capa, en metros. Base de los cúmulos de buen tiempo en el trópico: unos
+// 600 a 1000 m (sin verificar para Santo Domingo).
+const BASE = 850;
+const GROSOR = 1300;
+const BASE_CON_LLUVIA = 550;
+const GROSOR_CON_LLUVIA = 3200;
+
+// --- El ruido 3D, que se repite sin costuras. Canal rojo: la forma (ruido suave con
+// burbujas de Worley, como coliflor). Canal verde: el detalle que muerde los bordes.
 
 function azarConSemilla(semilla) {
   let a = semilla >>> 0;
@@ -24,182 +36,209 @@ function azarConSemilla(semilla) {
   };
 }
 
-const vertexShader = /* glsl */`
-  varying vec3 vMundo;
-  varying vec3 vNormal;
-  varying vec4 vEsfera;   // centro y radio de esta esfera, en el mundo
-  void main() {
-    mat4 m = modelMatrix * instanceMatrix;
-    vEsfera = vec4((m * vec4(0.0, 0.0, 0.0, 1.0)).xyz, length(m[0].xyz));
-    vec4 mundo = m * vec4(position, 1.0);
-    vMundo = mundo.xyz;
-    vNormal = normalize(mat3(m) * normal);
-    gl_Position = projectionMatrix * viewMatrix * mundo;
-  }`;
-
-const fragmentShader = /* glsl */`
-  uniform mat4 projectionMatrix;   // three la sube igual; en el fragmento hay que declararla
-  uniform vec3 haciaSol;
-  uniform vec3 luz;
-  uniform vec3 cenit;
-  uniform vec3 horizonte;
-  uniform float base;
-  uniform float fuerzaSol;   // 0 de noche o muy tapado, 1 a pleno sol
-  uniform float dia;         // claridad: 0 de noche, 1 de día
-  uniform float lluvia;      // 0 a 1
-  varying vec3 vMundo;
-  varying vec3 vNormal;
-  varying vec4 vEsfera;
-
-  void main() {
-    if (vMundo.y < base) discard;          // la base plana
-    vec3 n = normalize(vNormal);
-    // Desde abajo, el corte deja ver el interior de las esferas: eso se pinta como la panza
-    // plana de la nube, en sombra.
-    bool panzaPlana = !gl_FrontFacing;
-    vec3 v = normalize(cameraPosition - vMundo);
-    float ndl = dot(n, normalize(haciaSol));
-
-    // Tres bandas, con el borde apenas suavizado.
-    float banda = 0.22
-      + 0.38 * smoothstep(-0.28, -0.12, ndl)
-      + 0.40 * smoothstep(0.26, 0.42, ndl);
-
-    // Cerca de la base, más oscuro: la panza de la nube.
-    float panza = smoothstep(base, base + 260.0, vMundo.y);
-    banda *= mix(0.72, 1.0, panza);
-
-    vec3 sombra = mix(cenit, horizonte, 0.45) * 0.92;      // gris azulado, teñido del cielo
-    vec3 iluminado = mix(vec3(0.96), luz, 0.55);
-    vec3 color = mix(sombra, iluminado, banda * fuerzaSol + (1.0 - fuerzaSol) * 0.35);
-    if (panzaPlana) {
-      // La panza es plana de verdad: se pone en el punto donde la mirada corta la base,
-      // así todas las esferas de abajo dan la misma superficie.
-      vec3 rayo = normalize(vMundo - cameraPosition);
-      float t = (base - cameraPosition.y) / max(rayo.y, 1e-4);
-      vec3 puntoEnBase = cameraPosition + rayo * t;
-      // Solo cuenta donde la mirada entra por el corte de esta esfera.
-      if (distance(puntoEnBase, vEsfera.xyz) > vEsfera.w) discard;
-      // Un pelo más cerca que la base real, para que no pelee con los bordes de las esferas.
-      vec4 enBase = projectionMatrix * viewMatrix * vec4(mix(cameraPosition, puntoEnBase, 0.998), 1.0);
-      gl_FragDepth = clamp((enBase.z / enBase.w) * 0.5 + 0.5, 0.0, 1.0);
-      color = sombra * 0.8;
-    } else {
-      gl_FragDepth = gl_FragCoord.z;
+// Worley que se repite: 1 cerca de un punto, 0 lejos. Da las burbujas.
+function worley(N, celdas, azar) {
+  const puntos = new Float32Array(celdas ** 3 * 3);
+  for (let i = 0; i < puntos.length; i++) puntos[i] = azar();
+  const salida = new Float32Array(N ** 3);
+  const tam = N / celdas;
+  for (let z = 0; z < N; z++) for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+    const px = x / tam, py = y / tam, pz = z / tam;
+    const cx = Math.floor(px), cy = Math.floor(py), cz = Math.floor(pz);
+    let minimo = 9;
+    for (let dz = -1; dz <= 1; dz++) for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+      const ix = cx + dx, iy = cy + dy, iz = cz + dz;
+      const k = ((((iz % celdas) + celdas) % celdas) * celdas * celdas + (((iy % celdas) + celdas) % celdas) * celdas + (((ix % celdas) + celdas) % celdas)) * 3;
+      const qx = ix + puntos[k] - px, qy = iy + puntos[k + 1] - py, qz = iz + puntos[k + 2] - pz;
+      const d = qx * qx + qy * qy + qz * qz;
+      if (d < minimo) minimo = d;
     }
+    salida[(z * N + y) * N + x] = 1 - Math.min(1, Math.sqrt(minimo));
+  }
+  return salida;
+}
 
-    // El borde encendido cuando el sol está detrás de la nube.
-    float contraluz = pow(max(dot(-v, normalize(haciaSol)), 0.0), 6.0);
-    float borde = pow(1.0 - max(dot(n, v), 0.0), 3.0);
-    if (!panzaPlana) color += luz * borde * contraluz * 0.9 * fuerzaSol;
+// Ruido de valor suave que se repite.
+function valor(N, celdas, azar) {
+  const red = new Float32Array(celdas ** 3);
+  for (let i = 0; i < red.length; i++) red[i] = azar();
+  const at = (x, y, z) => red[(((z % celdas) + celdas) % celdas) * celdas * celdas + (((y % celdas) + celdas) % celdas) * celdas + (((x % celdas) + celdas) % celdas)];
+  const s = (t) => t * t * (3 - 2 * t);
+  const salida = new Float32Array(N ** 3);
+  const tam = N / celdas;
+  for (let z = 0; z < N; z++) for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+    const px = x / tam, py = y / tam, pz = z / tam;
+    const x0 = Math.floor(px), y0 = Math.floor(py), z0 = Math.floor(pz);
+    const fx = s(px - x0), fy = s(py - y0), fz = s(pz - z0);
+    const l = (a, b, t) => a + (b - a) * t;
+    salida[(z * N + y) * N + x] = l(
+      l(l(at(x0, y0, z0), at(x0 + 1, y0, z0), fx), l(at(x0, y0 + 1, z0), at(x0 + 1, y0 + 1, z0), fx), fy),
+      l(l(at(x0, y0, z0 + 1), at(x0 + 1, y0, z0 + 1), fx), l(at(x0, y0 + 1, z0 + 1), at(x0 + 1, y0 + 1, z0 + 1), fx), fy),
+      fz,
+    );
+  }
+  return salida;
+}
 
-    // De noche, la nube es una forma oscura apenas más clara que el cielo.
-    vec3 noche = cenit * 1.25 + vec3(0.01, 0.012, 0.02);
-    color = mix(noche, color, dia);
+function crearRuido() {
+  const N = 64;
+  const azar = azarConSemilla(1955);
+  const v1 = valor(N, 4, azar), v2 = valor(N, 8, azar), v3 = valor(N, 16, azar);
+  const w1 = worley(N, 4, azar), w2 = worley(N, 8, azar), w3 = worley(N, 16, azar);
+  const d1 = worley(N, 8, azar), d2 = worley(N, 16, azar), d3 = worley(N, 32, azar);
+  const datos = new Uint8Array(N ** 3 * 4);
+  for (let i = 0; i < N ** 3; i++) {
+    const suave = v1[i] * 0.55 + v2[i] * 0.3 + v3[i] * 0.15;
+    const burbujas = w1[i] * 0.6 + w2[i] * 0.28 + w3[i] * 0.12;
+    // La forma: el ruido suave marca dónde hay nubes; las burbujas les dan la coliflor.
+    const forma = THREE.MathUtils.clamp(suave * 0.6 + burbujas * 0.75 - 0.25, 0, 1);
+    const detalle = d1[i] * 0.55 + d2[i] * 0.3 + d3[i] * 0.15;
+    datos[i * 4] = Math.round(forma * 255);
+    datos[i * 4 + 1] = Math.round(detalle * 255);
+    datos[i * 4 + 3] = 255;
+  }
+  const textura = new THREE.Data3DTexture(datos, N, N, N);
+  textura.format = THREE.RGBAFormat;
+  textura.minFilter = THREE.LinearFilter;
+  textura.magFilter = THREE.LinearFilter;
+  textura.wrapS = textura.wrapT = textura.wrapR = THREE.RepeatWrapping;
+  textura.needsUpdate = true;
+  return textura;
+}
 
-    // Con lluvia, todo más gris y más oscuro.
-    color = mix(color, horizonte * 0.85, lluvia * 0.6);
+// --- El trozo de shader que va dentro del cielo.
+export const glslNubes = /* glsl */`
+  uniform highp sampler3D ruidoNubes;
+  uniform vec2 corrimiento;     // cuánto ha soplado el viento, en metros
+  uniform float evolucion;      // las nubes cambian de forma despacio
+  uniform float cobertura;      // 0 a 1, del contrato
+  uniform float baseNubes;
+  uniform float grosorNubes;
+  uniform vec3 luzSolNubes;     // color e intensidad del sol sobre las nubes
+  uniform vec3 ambienteArriba;  // la luz del cielo sobre la nube
+  uniform vec3 ambienteAbajo;   // la luz que llega a la panza
 
-    // Lo lejano se funde con el horizonte.
-    float lejos = 1.0 - exp(-length(vMundo - cameraPosition) / 26000.0);
-    color = mix(color, horizonte, lejos * 0.75);
+  float remapear(float v, float a, float b, float c, float d) {
+    return c + (clamp(v, a, b) - a) / max(b - a, 1e-4) * (d - c);
+  }
 
-    gl_FragColor = vec4(color, 1.0);
-    #include <colorspace_fragment>
-  }`;
+  float densidadNube(vec3 p, bool conDetalle) {
+    float h = (p.y - baseNubes) / grosorNubes;
+    if (h < 0.0 || h > 1.0) return 0.0;
+    vec3 q = vec3(p.x + corrimiento.x, p.y * 1.3, p.z + corrimiento.y);
+    float forma = texture(ruidoNubes, q / 9000.0 + vec3(0.0, evolucion, 0.0)).r;  // el ruido sube despacio: unas nacen, otras se deshacen
+    // La base sube rápido (casi plana, pero blanda) y la cima se redondea: solo los
+    // núcleos más fuertes llegan arriba.
+    float perfil = smoothstep(0.0, 0.07, h);
+    float umbral = mix(0.63, 0.17, cobertura) + 0.34 * h;   // más arriba, solo los núcleos: cúpulas
+    float d = remapear(forma * perfil, umbral, 1.0, 0.0, 1.0);
+    if (conDetalle && d > 0.0) {
+      float detalle = texture(ruidoNubes, q / 1500.0 + vec3(0.0, evolucion * 3.0, 0.0)).g;
+      // El detalle muerde más abajo (bordes deshilachados) que arriba (coliflor).
+      d = remapear(d, detalle * mix(0.5, 0.25, h), 1.0, 0.0, 1.0);
+    }
+    return d;
+  }
+
+  float fasePasoLuz(float c, float g) {
+    float g2 = g * g;
+    return (1.0 - g2) / (12.566 * pow(1.0 + g2 - 2.0 * g * c, 1.5));
+  }
+
+  // Devuelve el color de las nubes (ya multiplicado por su opacidad) y la opacidad.
+  vec4 nubesEn(vec3 ro, vec3 rd, vec3 sol, vec3 horizonteLejos) {
+    if (rd.y < 0.004 || cobertura < 0.01) return vec4(0.0);
+    float t0 = (baseNubes - ro.y) / rd.y;
+    float t1 = (baseNubes + grosorNubes - ro.y) / rd.y;
+    const float LEJOS = 42000.0;
+    if (t0 > LEJOS) return vec4(0.0);
+    t1 = min(t1, t0 + 4500.0);
+    const int PASOS = 96;
+    float paso = (t1 - t0) / float(PASOS);
+    // Un corrimiento distinto en cada pixel: cambia las rayas por un grano fino.
+    float jitter = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453);
+    float t = t0 + paso * jitter;
+    float cosSol = dot(rd, sol);
+    // Hacia el sol, la nube se enciende (dispersión hacia adelante), y algo hacia atrás.
+    float fase = mix(fasePasoLuz(cosSol, 0.6), fasePasoLuz(cosSol, -0.25), 0.4) * 12.566;
+    float T = 1.0;
+    vec3 color = vec3(0.0);
+    for (int i = 0; i < PASOS; i++) {
+      vec3 p = ro + rd * t;
+      float d = densidadNube(p, true);
+      if (d > 0.002) {
+        // La sombra propia: cuánta nube hay entre este punto y el sol.
+        float haciaSol = 0.0;
+        for (int j = 1; j <= 4; j++) {
+          float l = float(j * j) * 55.0;
+          haciaSol += densidadNube(p + sol * l, false) * (float(j) * 2.0 - 1.0) * 55.0;
+        }
+        float luzQueLlega = exp(-haciaSol * 0.011) ;
+        luzQueLlega = max(luzQueLlega, exp(-haciaSol * 0.0025) * 0.25); // la luz que rebota dentro
+        float polvo = 1.0 - exp(-d * 6.0);
+        float h = (p.y - baseNubes) / grosorNubes;
+        vec3 ambiente = mix(ambienteAbajo, ambienteArriba, smoothstep(0.0, 0.6, h));
+        vec3 c = luzSolNubes * luzQueLlega * fase * mix(0.6, 1.0, polvo) + ambiente;
+        float a = exp(-d * 0.11 * paso);
+        color += T * (1.0 - a) * c;
+        T *= a;
+        if (T < 0.02) break;
+      }
+      t += paso;
+    }
+    color = color / (1.0 + max(color - 1.0, 0.0)); // no pasar del blanco de golpe
+    float opacidad = 1.0 - T;
+    // Lo lejano se funde con el horizonte, y las nubes no se cortan de golpe al final.
+    float aire = 1.0 - exp(-t0 / 16000.0);
+    color = mix(color, horizonteLejos * opacidad, aire * 0.85);
+    float desvanecer = 1.0 - smoothstep(LEJOS * 0.6, LEJOS, t0);
+    return vec4(color, opacidad) * desvanecer;
+  }
+`;
 
 export function crearNubes() {
-  const azar = azarConSemilla(1955);
-  const racimos = [];
-  for (let i = 0; i < RACIMOS; i++) {
-    const ancho = 500 + azar() * 1300;
-    const alto = 220 + azar() * 380;
-    const esferas = [];
-    const cuantas = Math.round(ESFERAS_POR_RACIMO * (0.6 + azar() * 0.8));
-    for (let k = 0; k < cuantas; k++) {
-      // Más esferas y más grandes al centro; las de arriba hacen la coliflor.
-      const t = azar();
-      const r = (0.28 + azar() * 0.3) * ancho * (1 - 0.4 * Math.abs(t - 0.5));
-      esferas.push({
-        x: (t - 0.5) * ancho * 0.9,
-        y: azar() * alto * 0.8,
-        z: (azar() - 0.5) * ancho * 0.5,
-        r: r * 0.6,
-      });
-    }
-    racimos.push({
-      x: (azar() - 0.5) * LADO,
-      z: (azar() - 0.5) * LADO,
-      umbral: azar(),       // con qué fracción de nubes aparece este racimo
-      esferas,
-    });
-  }
-
-  const total = racimos.reduce((s, r) => s + r.esferas.length, 0);
-  const material = new THREE.ShaderMaterial({
-    vertexShader,
-    fragmentShader,
-    fog: false,
-    side: THREE.DoubleSide,
-    uniforms: {
-      haciaSol: { value: new THREE.Vector3(0, 1, 0) },
-      luz: { value: new THREE.Color() },
-      cenit: { value: new THREE.Color() },
-      horizonte: { value: new THREE.Color() },
-      base: { value: BASE },
-      fuerzaSol: { value: 1 },
-      dia: { value: 1 },
-      lluvia: { value: 0 },
-    },
-  });
-  const malla = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 4), material, total);
-  malla.frustumCulled = false;
-
-  const m = new THREE.Matrix4();
-  const q = new THREE.Quaternion();
-  const p = new THREE.Vector3();
-  const s = new THREE.Vector3();
-  const corrimiento = new THREE.Vector2(0, 0);
-
-  function envolver(v) {
-    return ((((v + LADO / 2) % LADO) + LADO) % LADO) - LADO / 2;
-  }
+  const uniforms = {
+    ruidoNubes: { value: crearRuido() },
+    corrimiento: { value: new THREE.Vector2() },
+    evolucion: { value: 0 },
+    cobertura: { value: 0 },
+    baseNubes: { value: BASE },
+    grosorNubes: { value: GROSOR },
+    luzSolNubes: { value: new THREE.Color() },
+    ambienteArriba: { value: new THREE.Color() },
+    ambienteAbajo: { value: new THREE.Color() },
+  };
+  const corrimiento = new THREE.Vector2();
+  let evolucion = 0;
 
   // segundosSimulados: cuánto avanzó el reloj de la simulación desde el cuadro anterior.
   function actualizar(d, colores, haciaSol, claridadDelDia, segundosSimulados) {
     // El viento de arriba sopla más que el de la calle (lectura de Claude, sin verificar).
     const haciaDonde = direccionDeRumbo((d.viento_rumbo + 180) % 360);
     const velocidad = (d.viento_fuerza * 1.6) / 3.6; // m/s
-    corrimiento.x += haciaDonde.x * velocidad * segundosSimulados;
-    corrimiento.y += haciaDonde.z * velocidad * segundosSimulados;
+    corrimiento.x -= haciaDonde.x * velocidad * segundosSimulados;
+    corrimiento.y -= haciaDonde.z * velocidad * segundosSimulados;
+    // Las nubes cambian de forma mientras pasan: unas se deshacen y otras nacen.
+    evolucion += segundosSimulados / 40000;
+    uniforms.corrimiento.value.set(corrimiento.x % 90000, corrimiento.y % 90000);
+    uniforms.evolucion.value = evolucion % 1;
 
-    const cubierto = THREE.MathUtils.clamp(d.nubes, 0, 1);
-    let i = 0;
-    for (const r of racimos) {
-      // Aparece cuando la fracción de nubes pasa su umbral, y crece un poco más con más nubes.
-      const presente = THREE.MathUtils.smoothstep(cubierto, r.umbral * 0.95, r.umbral * 0.95 + 0.08);
-      const crece = 0.75 + 0.5 * cubierto;
-      const cx = envolver(r.x + corrimiento.x);
-      const cz = envolver(r.z + corrimiento.y);
-      for (const e of r.esferas) {
-        const radio = e.r * presente * crece;
-        p.set(cx + e.x * crece, BASE - radio * 0.35 + e.y * crece, cz + e.z * crece);
-        s.setScalar(Math.max(radio, 0.001));
-        m.compose(p, q, s);
-        malla.setMatrixAt(i++, m);
-      }
-    }
-    malla.instanceMatrix.needsUpdate = true;
+    const lluvia = colores.lluvia;
+    uniforms.cobertura.value = THREE.MathUtils.clamp(d.nubes * 0.95 + lluvia * 0.4, 0, 1);
+    uniforms.baseNubes.value = THREE.MathUtils.lerp(BASE, BASE_CON_LLUVIA, lluvia);
+    uniforms.grosorNubes.value = THREE.MathUtils.lerp(GROSOR, GROSOR_CON_LLUVIA, Math.min(1, lluvia * 1.5));
 
-    const u = material.uniforms;
-    u.haciaSol.value.copy(haciaSol);
-    u.luz.value.copy(colores.luz);
-    u.cenit.value.copy(colores.cenit);
-    u.horizonte.value.copy(colores.horizonte);
-    u.dia.value = claridadDelDia;
-    u.lluvia.value = colores.lluvia;
-    u.fuerzaSol.value = THREE.MathUtils.smoothstep(d.sol_altura, -4, 4) * (1 - 0.6 * colores.tapado);
+    // El sol sobre las nubes: se apaga cuando se esconde, un poco después que en la calle,
+    // porque las nubes están más altas.
+    const fuerzaSol = THREE.MathUtils.smoothstep(d.sol_altura, -3, 3) * (1 - 0.7 * lluvia);
+    uniforms.luzSolNubes.value.copy(colores.luz).multiplyScalar(2.2 * fuerzaSol);
+
+    // La luz del cielo sobre la nube: de arriba, el cielo; abajo, menos, y con lluvia mucho menos.
+    const cielo = colores.cenit.clone().lerp(colores.horizonte, 0.55);
+    const noche = 1 - claridadDelDia;
+    uniforms.ambienteArriba.value.copy(cielo).multiplyScalar(0.62 - 0.2 * lluvia).addScalar(0.02 * noche);
+    uniforms.ambienteAbajo.value.copy(cielo).multiplyScalar(0.36 - 0.2 * lluvia).addScalar(0.012 * noche);
   }
 
-  return { malla, actualizar, base: BASE, ojo: OJO };
+  return { uniforms, actualizar, base: BASE };
 }

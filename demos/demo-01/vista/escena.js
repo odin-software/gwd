@@ -93,6 +93,80 @@ function crearMontanas() {
   return malla;
 }
 
+// Une varias geometrías en una sola (posición, normal y color).
+function unir(geometrias) {
+  const pos = [], nor = [], col = [];
+  for (const g of geometrias) {
+    const n = g.index ? g.toNonIndexed() : g;
+    pos.push(...n.attributes.position.array);
+    nor.push(...n.attributes.normal.array);
+    col.push(...n.attributes.color.array);
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3));
+  g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+  return g;
+}
+
+// La copa de un árbol: un grumo de esferas, abombado y más oscuro por debajo, como las
+// copas de las fotos de la azotea. Mide más o menos 1 de radio.
+function geometriaDeCopa(azar) {
+  const bolas = [{ x: 0, y: 0, z: 0, r: 0.78 }];
+  for (let k = 0; k < 7; k++) {
+    const a = (k / 7) * Math.PI * 2 + azar() * 0.6;
+    const arriba = k % 2 === 0 ? 0.25 : -0.05;
+    bolas.push({ x: Math.cos(a) * 0.55, y: arriba + azar() * 0.2, z: Math.sin(a) * 0.55, r: 0.42 + azar() * 0.16 });
+  }
+  bolas.push({ x: 0.1, y: 0.5, z: -0.05, r: 0.5 });
+  const partes = bolas.map((b) => {
+    const g = new THREE.IcosahedronGeometry(b.r, 2);
+    g.translate(b.x, b.y, b.z);
+    const p = g.attributes.position;
+    const colores = [];
+    for (let i = 0; i < p.count; i++) {
+      const y = p.getY(i);
+      // Abajo, la sombra de la propia copa; un poco de variación para que no sea plástico.
+      const luz = 0.5 + 0.5 * THREE.MathUtils.smoothstep(y, -0.7, 0.8);
+      const v = luz * (0.92 + ((i * 7919) % 13) / 13 * 0.16);
+      colores.push(v, v, v);
+    }
+    g.setAttribute('color', new THREE.Float32BufferAttribute(colores, 3));
+    return g;
+  });
+  return unir(partes);
+}
+
+// Las pencas de una palma: hojas largas que salen del cogollo y se doblan hacia abajo.
+function geometriaDePencas() {
+  const pos = [], colores = [];
+  const N = 9;
+  for (let k = 0; k < N; k++) {
+    const a = (k / N) * Math.PI * 2 + (k % 2) * 0.2;
+    const caida = k % 2 === 0 ? 0.55 : 0.3;
+    const dx = Math.cos(a), dz = Math.sin(a);
+    const px = -dz, pz = dx;  // de lado
+    // Tres tramos: sube un poco, se abre y cae en la punta.
+    const tramo = [[0, 0.1, 0.05], [0.4, 0.28, 0.2], [0.75, 0.1, 0.17], [1.0, -caida, 0.02]];
+    for (let t = 0; t < tramo.length - 1; t++) {
+      const [l0, y0, w0] = tramo[t];
+      const [l1, y1, w1] = tramo[t + 1];
+      const A = [dx * l0 + px * w0, y0, dz * l0 + pz * w0];
+      const B = [dx * l0 - px * w0, y0, dz * l0 - pz * w0];
+      const C = [dx * l1 + px * w1, y1, dz * l1 + pz * w1];
+      const D = [dx * l1 - px * w1, y1, dz * l1 - pz * w1];
+      pos.push(...A, ...B, ...C, ...B, ...D, ...C);
+      const v = 0.75 + t * 0.12;
+      for (let q = 0; q < 6; q++) colores.push(v, v, v * 0.92);
+    }
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute('color', new THREE.Float32BufferAttribute(colores, 3));
+  g.computeVertexNormals();
+  return g;
+}
+
 export function crearEscena() {
   const escena = new THREE.Scene();
   const azar = azarConSemilla(2026);
@@ -135,18 +209,25 @@ export function crearEscena() {
     for (let gz = -90; gz <= 90; gz++) {
       const centro = new THREE.Vector3(gx * celda, 0, gz * celda);
       const distancia = centro.length();
-      if (distancia < 30 || distancia > 1300) continue;
+      if (distancia < 12 || distancia > 1300) continue;
       const rumbo = (THREE.MathUtils.radToDeg(Math.atan2(centro.x, -centro.z)) + 360) % 360;
       const desvio = ((rumbo - MIRADA + 540) % 360) - 180;
       if (Math.abs(desvio) > 48) continue;
       const lejos = distancia > 350;
       const r = azar();
       // Como en las fotos: la ciudad es una alfombra de árboles con edificios que asoman.
-      if (distancia > 55 && distancia < 900 && r < (lejos ? 0.45 : 0.38)) {
-        arboles.push({ x: centro.x + (azar() - 0.5) * 8, z: centro.z + (azar() - 0.5) * 8, distancia, palma: azar() < 0.22 });
-        if (azar() < 0.6) continue;
+      // Cada celda es o arboleda o edificio, nunca las dos: así ningún árbol sale de un techo.
+      // Pegado a la azotea solo hay árboles, que asoman por encima del pretil.
+      const arboleda = distancia < 30 ? r < 0.9 : r < (lejos ? 0.55 : 0.56);
+      if (arboleda) {
+        const cuantos = distancia < 350 ? 2 + Math.floor(azar() * 2) : 1 + Math.floor(azar() * 1.5);
+        for (let k = 0; k < cuantos; k++) {
+          arboles.push({ x: centro.x + (azar() - 0.5) * 7, z: centro.z + (azar() - 0.5) * 7, distancia, palma: azar() < 0.08 });
+        }
+        continue;
       }
-      if (lejos && r < 0.55) continue;
+      if (distancia < 30) continue;
+      if (lejos && r < 0.62) continue;
       const pisos = lejos ? 1 + Math.floor(azar() * 4) + (azar() < 0.03 ? 4 : 0) : 2 + Math.floor(azar() * 3);
       edificios.push({
         x: centro.x + (azar() - 0.5) * 2,
@@ -256,40 +337,77 @@ export function crearEscena() {
   escena.add(mallaToldos);
 
   // --- Árboles y palmas: decorado que se mueve con el viento
-  const copa = new THREE.IcosahedronGeometry(1, 0);
-  const tronco = new THREE.CylinderGeometry(0.18, 0.25, 1, 6).translate(0, 0.5, 0);
-  const matCopa = new THREE.MeshLambertMaterial({ color: '#ffffff', flatShading: true });
-  const matTronco = new THREE.MeshLambertMaterial({ color: '#5d4a3a' });
-  const mallaCopas = new THREE.InstancedMesh(copa, matCopa, arboles.length);
+  const copa = geometriaDeCopa(azar);
+  const pencas = geometriaDePencas();
+  const tronco = new THREE.CylinderGeometry(0.16, 0.24, 1, 6).translate(0, 0.5, 0);
+  const matCopa = new THREE.MeshLambertMaterial({ color: '#ffffff', vertexColors: true });
+  const matPencas = new THREE.MeshLambertMaterial({ color: '#ffffff', vertexColors: true, side: THREE.DoubleSide });
+  const matTronco = new THREE.MeshLambertMaterial({ color: '#6a5646' });
+  const copas = arboles.filter((a) => !a.palma);
+  const palmas = arboles.filter((a) => a.palma);
+  const mallaCopas = new THREE.InstancedMesh(copa, matCopa, copas.length);
+  const mallaPencas = new THREE.InstancedMesh(pencas, matPencas, palmas.length);
   const mallaTroncos = new THREE.InstancedMesh(tronco, matTronco, arboles.length);
-  mallaCopas.castShadow = true;
-  mallaCopas.frustumCulled = false; // sus matrices cambian en cada cuadro
-  mallaTroncos.castShadow = true;
+  for (const malla of [mallaCopas, mallaPencas, mallaTroncos]) {
+    malla.castShadow = true;
+    malla.receiveShadow = true;
+    malla.frustumCulled = false; // sus matrices cambian en cada cuadro
+  }
   arboles.forEach((a, i) => {
-    a.altoTronco = a.palma ? 11 + azar() * 6 : 4 + azar() * 3.5;
-    a.radioCopa = a.palma ? 2.4 : 3 + azar() * 2.5;
+    if (a.palma) {
+      a.altoTronco = 9 + azar() * 7;
+      a.radioCopa = 3.2 + azar() * 1.2;
+    } else {
+      // Árboles de 6 a 11 m, más bajos que la azotea: se ve por encima de ellos, como en las
+      // fotos. Uno que otro grande, lejos.
+      const grande = a.distancia > 120 && azar() < 0.08;
+      a.radioCopa = grande ? 4.5 + azar() * 1.5 : 2.2 + azar() * 2.2;
+      a.altoTronco = (grande ? 12 + azar() * 3 : 6 + azar() * 5) - a.radioCopa * 1.5;
+    }
+    a.giro = azar() * Math.PI * 2;
     a.fase = azar() * Math.PI * 2;
-    mallaCopas.setColorAt(i, c.set(COLORES_ARBOL[Math.floor(azar() * COLORES_ARBOL.length)]));
-    m.compose(new THREE.Vector3(a.x, CALLE, a.z), new THREE.Quaternion(), new THREE.Vector3(a.palma ? 0.8 : 1.4, a.altoTronco, a.palma ? 0.8 : 1.4));
+    a.verde = c.set(COLORES_ARBOL[Math.floor(azar() * COLORES_ARBOL.length)]).clone().multiplyScalar(0.9 + azar() * 0.2);
+    m.compose(new THREE.Vector3(a.x, CALLE, a.z), new THREE.Quaternion(), new THREE.Vector3(a.palma ? 1.3 : 1.6, a.altoTronco + (a.palma ? 0 : a.radioCopa * 0.5), a.palma ? 1.3 : 1.6));
     mallaTroncos.setMatrixAt(i, m);
   });
-  escena.add(mallaCopas, mallaTroncos);
+  copas.forEach((a, i) => mallaCopas.setColorAt(i, a.verde));
+  palmas.forEach((a, i) => mallaPencas.setColorAt(i, a.verde));
+  escena.add(mallaCopas, mallaPencas, mallaTroncos);
 
-  function moverArboles(segundos, viento) {
+  // El vaivén va al ritmo de los segundos de verdad, no del reloj de la simulación: aunque el
+  // taller adelante el tiempo, una rama no se mueve más rápido. La fuerza del viento entra
+  // suavizada, para que los saltos del día adelantado no hagan temblar las copas.
+  let fase = 0;
+  let fuerzaSuave = null;
+  const giro = new THREE.Quaternion();
+  const eje = new THREE.Vector3(0, 1, 0);
+  const tamano = new THREE.Vector3();
+  const lugar = new THREE.Vector3();
+  function moverArboles(dt, viento) {
     const fuerza = THREE.MathUtils.clamp(viento.viento_fuerza / 40, 0, 1);
+    fuerzaSuave = fuerzaSuave === null ? fuerza : fuerzaSuave + (fuerza - fuerzaSuave) * Math.min(1, dt * 0.8);
+    fase += dt * (0.9 + fuerzaSuave * 1.2);
     const haciaDonde = direccionDeRumbo((viento.viento_rumbo + 180) % 360);
-    arboles.forEach((a, i) => {
-      const vaiven = Math.sin(segundos * (1.2 + fuerza * 1.5) + a.fase) * 0.5 + 0.5;
-      const empuje = fuerza * (a.palma ? 1.4 : 0.6) * (0.4 + 0.6 * vaiven);
-      const arriba = CALLE + a.altoTronco + a.radioCopa * (a.palma ? 0.3 : 0.6);
-      m.compose(
-        new THREE.Vector3(a.x + haciaDonde.x * empuje, arriba, a.z + haciaDonde.z * empuje),
-        new THREE.Quaternion(),
-        a.palma ? new THREE.Vector3(a.radioCopa * 1.4, a.radioCopa * 0.5, a.radioCopa * 1.4) : new THREE.Vector3(a.radioCopa, a.radioCopa * 0.85, a.radioCopa),
-      );
-      mallaCopas.setMatrixAt(i, m);
-    });
+    let ic = 0;
+    let ip = 0;
+    for (const a of arboles) {
+      const vaiven = Math.sin(fase + a.fase) * 0.5 + 0.5;
+      const empuje = fuerzaSuave * (a.palma ? 0.9 : 0.35) * (0.5 + 0.5 * vaiven);
+      giro.setFromAxisAngle(eje, a.giro);
+      if (a.palma) {
+        lugar.set(a.x + haciaDonde.x * empuje, CALLE + a.altoTronco, a.z + haciaDonde.z * empuje);
+        tamano.setScalar(a.radioCopa);
+        m.compose(lugar, giro, tamano);
+        mallaPencas.setMatrixAt(ip++, m);
+      } else {
+        lugar.set(a.x + haciaDonde.x * empuje, CALLE + a.altoTronco + a.radioCopa * 0.75, a.z + haciaDonde.z * empuje);
+        tamano.set(a.radioCopa, a.radioCopa * 0.78, a.radioCopa);
+        m.compose(lugar, giro, tamano);
+        mallaCopas.setMatrixAt(ic++, m);
+      }
+    }
     mallaCopas.instanceMatrix.needsUpdate = true;
+    mallaPencas.instanceMatrix.needsUpdate = true;
   }
 
   // --- Las montañas del horizonte

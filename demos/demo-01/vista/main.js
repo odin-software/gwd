@@ -46,12 +46,11 @@ camara.rotation.y = -THREE.MathUtils.degToRad(MIRADA); // girar desde el norte (
 camara.rotation.x = THREE.MathUtils.degToRad(3.5); // un poco hacia arriba: más de la mitad es cielo
 
 const partes = crearEscena();
-const cielo = crearCielo();
+const nubes = crearNubes();
+const cielo = crearCielo(nubes);
 partes.escena.add(cielo.malla);
 const lluvia = crearLluvia();
 partes.escena.add(lluvia.objeto);
-const nubes = crearNubes();
-partes.escena.add(nubes.malla);
 
 function ajustarTamano() {
   const ancho = window.innerWidth;
@@ -91,8 +90,10 @@ function pintar(d, segundos, dt, segundosSimulados) {
 
   // La luz del cielo rellena las sombras: azul de día, casi nada de noche.
   partes.luzDelCielo.color.copy(colores.cenit).lerp(new THREE.Color('#ffffff'), 0.35);
-  partes.luzDelCielo.groundColor.set('#6b6a5a').multiplyScalar(0.3 + 0.7 * dia01);
-  partes.luzDelCielo.intensity = 0.12 + 1.1 * dia01;
+  // Desde abajo rebota la luz de la ciudad (techos y paredes claras): sin ella, todo lo que
+  // está a la sombra, como el pretil de tarde, queda casi negro.
+  partes.luzDelCielo.groundColor.set('#b3a58f').multiplyScalar(0.25 + 0.75 * dia01 * (1 - 0.5 * colores.tapado));
+  partes.luzDelCielo.intensity = 0.15 + 2.6 * dia01; // three divide esta luz entre pi: hay que darle más
 
   // La distancia se tiñe del color del horizonte. Con lluvia, se cierra.
   partes.escena.fog.color.copy(horizonteDeFrente);
@@ -107,7 +108,7 @@ function pintar(d, segundos, dt, segundosSimulados) {
   const noche = 1 - THREE.MathUtils.smoothstep(d.sol_altura, -6, 2);
   partes.ventanasEncendidas.color.copy(partes.colorVidrio).lerp(partes.colorLuzVentana, noche);
 
-  partes.moverArboles(segundos, d);
+  partes.moverArboles(dt, d);
   lluvia.actualizar(dt, d, camara);
   render.render(partes.escena, camara);
 }
