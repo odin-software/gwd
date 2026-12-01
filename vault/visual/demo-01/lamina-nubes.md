@@ -14,9 +14,9 @@ Para decidir **cómo se dibujan las nubes** del [[cielo|cielo]]. Arriba, el ciel
 
 Fotos que mandó Kendry el 2026-11-29. Tres son de Santo Domingo; la del 3 de octubre es de la montaña. Se guardaron sin metadatos. Las horas son las de Santo Domingo, sacadas de cada archivo.
 
-| 4 de junio, 10:05 | 14 de agosto, 16:21 | 22 de agosto, 18:18 | 3 de octubre, 11:46 (montaña) |
-|---|---|---|---|
-| ![[cielo-0512.jpg]] | ![[cielo-1104.jpg]] | ![[cielo-1160.jpg]] | ![[cielo-1634.jpg]] |
+| 4 de junio, 10:05   | 14 de agosto, 16:21 | 22 de agosto, 18:18 | 3 de octubre, 11:46 (montaña) |
+| ------------------- | ------------------- | ------------------- | ----------------------------- |
+| ![[cielo-0512.jpg]] | ![[cielo-1104.jpg]] | ![[cielo-1160.jpg]] | ![[cielo-1634.jpg]]           |
 
 **Lo que Claude ve:**
 
