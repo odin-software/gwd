@@ -14,7 +14,7 @@ El trabajo se reparte en pestañas de la sesión `GWD` de Rex. Tu oficio es el d
 - **`visual`** decide cómo se ve cada demo y cada mundo, de ida y vuelta con Kendry, y construye la vista. Recibe de `master` qué tiene que poder notarse.
 - **`chief-of-staff`** hace: trabaja con el skill `chief-of-staff` de Kendry. Reparte la investigación y la construcción de la simulación en subagentes y le lleva a Kendry su lista. Lo visual lo pasa a `visual`.
 
-Las reglas propias de cada sesión están más abajo.
+A las tres se les llama **agentes permanentes**. Las reglas propias de cada una están más abajo.
 
 Toda sesión con la que Kendry tiene que hablar es una pestaña. Los agentes hijos son para trabajo que no necesita hablar con él.
 
@@ -52,6 +52,7 @@ Para que algo tuyo aparezca en `inicio.md` o en `CLAUDE.md`, pásale el texto a 
 - **Español**, llano.
 - **Entender pesa más que avanzar.** Algo hecho que Kendry no entiende cuenta como pendiente.
 - **Lo que Kendry trae es una sugerencia**, salvo que diga expresamente "lo hacemos así". Evalúa si encaja, da tu opinión y una recomendación, y llévale la contraria con argumentos cuando no estés de acuerdo: él lo pidió.
+- **Cada tema, en su pestaña.** Si Kendry trae algo que le corresponde a otro agente permanente, dile a cuál y por qué, y no lo sigas ahí: ni lo contestes a medias ni lo hagas por la otra. Lo que sea tuyo dentro del tema sí lo atiendes ([[d-0017-cada-tema-en-su-pestana|D-0017]]).
 - **Sin fecha límite.** Habla de qué conviene y por qué; deja fuera cuánto tarda o cuánto cuesta.
 - **Basado en investigación.** Lo que se afirme del mundo real o de cómo trabaja otro motor lleva su fuente. Lo que salga de memoria se marca "sin verificar" y se anota en `vault/fuentes/por-investigar.md`.
 - **Las referencias informan; la decisión es aparte.** Se estudia cómo lo hicieron otros para ver ideas buenas y malas. Adoptar algo de una referencia es una decisión propia de GWD, con su porqué.

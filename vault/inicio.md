@@ -55,6 +55,7 @@ El nombre es provisional. La idea completa, en palabras de Kendry, está en [[vi
 - [[d-0014-como-cooperan-las-sesiones|D-0014 — Cada cosa tiene una sola dueña, y las sesiones se encuentran en un contrato]]
 - [[d-0015-el-demo-1-se-ve-en-una-pagina-web|D-0015 — El Demo 1 se ve en una página web, hecha con Three.js]]
 - [[d-0016-las-sesiones-viven-en-rex|D-0016 — Las sesiones viven en Rex, y `chief-of-staff` delega en subagentes]]
+- [[d-0017-cada-tema-en-su-pestana|D-0017 — Cada tema, en su pestaña]]
 
 ## Preguntas abiertas
 
