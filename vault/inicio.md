@@ -19,13 +19,14 @@ El nombre es provisional. La idea completa, en palabras de Kendry, está en [[vi
 
 - [[demo-01-tiempo-y-clima|Demo 1 — Tiempo y clima de Santo Domingo]] — definición aprobada.
 - [[demo-01-contrato|Demo 1 — El contrato]] — los datos que la simulación deja y la vista lee.
+- [[demo-01-reglas-del-clima|Demo 1 — Las reglas del clima]] — se aprueban una por una; va la primera.
 
 ## Encargos
 
 - [[0001-como-se-ve-el-demo-1|Encargo 0001 — Cómo se ve el Demo 1]] — de `master` para `visual`. Cerrado: la dirección visual está en [[direccion|Dirección visual del Demo 1]].
 - [[m-0002-como-es-un-dia-de-clima-en-santo-domingo|Encargo m-0002 — Cómo es un día de clima en Santo Domingo]] — de `master` para `chief-of-staff`. Cerrado: la respuesta es [[un-dia-de-clima-en-santo-domingo|Un día de clima en Santo Domingo]], con el testimonio de Kendry.
 - [[v-0002-que-clase-de-nube-hay|Encargo v-0002 — Que el contrato diga qué clase de nube hay]] — de `visual` para `master`. En espera desde el 2026-12-08, por decisión de Kendry.
-- [[m-0003-los-animos-del-dia|Encargo m-0003 — Los ánimos del día, contados]] — de `master` para `chief-of-staff`. Abierto.
+- [[m-0003-los-animos-del-dia|Encargo m-0003 — Los ánimos del día, contados]] — de `master` para `chief-of-staff`. Cerrado: la respuesta es [[animos-del-dia|Los ánimos del día, contados]].
 
 ## Construcción
 
@@ -60,6 +61,7 @@ El nombre es provisional. La idea completa, en palabras de Kendry, está en [[vi
 - [[d-0018-lo-que-se-prueba-se-ve-por-tailscale|D-0018 — Lo que se prueba se puede ver por Tailscale]]
 - [[d-0019-mojado-es-un-dato-de-cada-cosa|D-0019 — `mojado` es un dato de cada cosa, y mojarse es un sistema]]
 - [[d-0020-el-clima-se-sortea-en-dos-pisos|D-0020 — El clima se sortea en dos pisos, y una fecha da siempre el mismo día]]
+- [[d-0021-tres-animos-sin-intensidad|D-0021 — El día tiene uno de tres ánimos, sin intensidad]]
 
 ## Preguntas abiertas
 

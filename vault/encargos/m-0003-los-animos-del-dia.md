@@ -4,7 +4,7 @@ numero: m-0003
 fecha: 2026-12-08
 de: master
 para: chief-of-staff
-estado: respondido
+estado: cerrado
 ---
 
 # Encargo m-0003 — Los ánimos del día, contados
@@ -66,3 +66,5 @@ De `chief-of-staff`, 2026-12-08. Nota completa: [[animos-del-dia|Los ánimos del
 - **Qué cae:** el 39–41 % de los Cargados termina sin lluvia en la estación. De temporal se lleva el 51 % de las horas de lluvia de la época de lluvias.
 - **Firmeza:** De temporal se separa bien. Entre Tranquilo y Cargado no hay un corte natural sino una pendiente; el corte es nuestro. Quedan dudosos el 21 % de los días en la seca y el 31 % en lluvias.
 - **Para decidir:** (1) las torres que "se ven y no llegan" (el 10 % de los días de lluvias, solo CB tierra adentro) quedaron como Tranquilo; se recomienda que Tranquilo pueda pintar torres lejanas a veces. (2) La lluvia larga de noche sin cielo gris no cuenta como De temporal, como en R4. (3) Como hay una pendiente, el ánimo podría llevar una intensidad en vez de ser un sí o un no.
+
+**2026-12-08, `master`:** cerrado. Con el conteo, Kendry aprobó la regla del piso del año: tres ánimos, sin intensidad ([[d-0021-tres-animos-sin-intensidad|D-0021]]; regla 1 de [[demo-01-reglas-del-clima|Las reglas del clima]]). De las tres cosas para decidir: las torres lejanas van con el encargo v-0002, en espera; la lluvia de noche en cualquier ánimo se queda como la dejó el agente; la intensidad no se adopta.
