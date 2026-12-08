@@ -19,7 +19,7 @@ El nombre es provisional. La idea completa, en palabras de Kendry, está en [[vi
 
 - [[demo-01-tiempo-y-clima|Demo 1 — Tiempo y clima de Santo Domingo]] — definición aprobada.
 - [[demo-01-contrato|Demo 1 — El contrato]] — los datos que la simulación deja y la vista lee.
-- [[demo-01-reglas-del-clima|Demo 1 — Las reglas del clima]] — se aprueban una por una; van dos. Separa la forma, que es del sistema, de la configuración de Santo Domingo.
+- [[demo-01-reglas-del-clima|Demo 1 — Las reglas del clima]] — se aprueban una por una; van tres. Separa la forma, que es del sistema, de la configuración de Santo Domingo.
 
 ## Encargos
 
@@ -27,6 +27,7 @@ El nombre es provisional. La idea completa, en palabras de Kendry, está en [[vi
 - [[m-0002-como-es-un-dia-de-clima-en-santo-domingo|Encargo m-0002 — Cómo es un día de clima en Santo Domingo]] — de `master` para `chief-of-staff`. Cerrado: la respuesta es [[un-dia-de-clima-en-santo-domingo|Un día de clima en Santo Domingo]], con el testimonio de Kendry.
 - [[v-0002-que-clase-de-nube-hay|Encargo v-0002 — Que el contrato diga qué clase de nube hay]] — de `visual` para `master`. En espera desde el 2026-12-08, por decisión de Kendry.
 - [[m-0003-los-animos-del-dia|Encargo m-0003 — Los ánimos del día, contados]] — de `master` para `chief-of-staff`. Cerrado: la respuesta es [[animos-del-dia|Los ánimos del día, contados]].
+- [[m-0004-las-nubes-por-animo-y-hora|Encargo m-0004 — Las nubes por ánimo y hora]] — de `master` para `chief-of-staff`. Abierto.
 
 ## Construcción
 
@@ -69,6 +70,7 @@ El nombre es provisional. La idea completa, en palabras de Kendry, está en [[vi
 - [[como-se-hablan-dos-sistemas-sin-conocerse|¿Cómo se hablan dos sistemas sin conocerse?]] — el corazón del proyecto.
 - [[como-hacemos-los-disenos-de-una-pagina|¿Cómo hacemos los diseños de una página?]]
 - [[que-le-falta-al-contrato-del-demo-1|¿Qué le falta al contrato del Demo 1?]]
+- [[donde-llueve-y-donde-no|¿Dónde llueve y dónde no?]] — la lluvia como algo de nubes que se mueven, y no de un punto. La trajo Kendry; no es para el Demo 1.
 
 Ya decididas: [[como-se-salta-a-un-momento|¿Cómo se salta a un momento?]] · [[que-cuidamos-si-no-es-el-balance|¿Qué cuidamos si no es el balance?]] · [[un-demo-por-sistema|¿Un demo por sistema?]] · [[simular-la-colonia-o-cada-hormiga|¿Simular la colonia o cada hormiga?]] · [[destilar-el-motor-de-mundos-concretos|¿Destilar el motor de mundos concretos?]] · [[como-cooperan-las-sesiones|¿Cómo cooperan las sesiones sin pisarse?]]
 

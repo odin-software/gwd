@@ -3,7 +3,7 @@ tipo: reglas
 demo: 1
 fecha: 2026-12-08
 duena: master
-estado: en construcción (dos reglas aprobadas)
+estado: en construcción (tres reglas aprobadas)
 ---
 
 # Demo 1 — Las reglas del clima
@@ -45,12 +45,23 @@ Todo se sortea con la fecha como semilla, sabiendo ya el ánimo del día. Una mi
 
 Un día al que su ánimo le daba lluvia probable y el sorteo no le da aguacero es el día que amenaza y no cumple.
 
+## Regla 3 — Las nubes
+
+Forma aprobada por Kendry el 2026-12-08. Las nubes salen del ánimo del día y de los aguaceros que le tocaron.
+
+1. **Cada ánimo tiene su curva del día:** cuánta nube hay a cada hora en un día de ese ánimo sin lluvia. La trae la configuración.
+2. **Cada día se corre un poco de su curva.** Con la fecha como semilla se sortea si viene algo más nublado o más limpio, para que dos días del mismo ánimo no sean idénticos. La configuración trae cuánto puede correrse.
+3. **Un aguacero carga el cielo.** Las nubes suben desde unas horas antes, se quedan altas mientras llueve y bajan despacio después. Cuanto más fuerte el aguacero, más cubierto. La configuración trae cuánto y desde cuándo.
+4. **Hay un piso y un techo**, que trae la configuración.
+
+El punto 3 hace que la lluvia se vea venir sin anunciar nada: el cielo se carga porque el aguacero de esa tarde ya está sorteado.
+
 ## Lo que la forma no cubre
 
 Lo que Claude ve hoy; debe haber más.
 
 - **Lo que cae es agua.** No hay nieve ni granizo, ni una regla que decida cuál según la temperatura.
-- **El clima es de un punto.** No se mueve por un mapa ni llueve allá antes que aquí ([[que-le-falta-al-contrato-del-demo-1|la lluvia que viene]]).
+- **El clima es de un punto.** No se mueve por un mapa ni llueve allá antes que aquí ([[que-le-falta-al-contrato-del-demo-1|la lluvia que viene]]). Kendry propuso que la lluvia sea de nubes que se mueven; está en [[donde-llueve-y-donde-no|¿Dónde llueve y dónde no?]], con lo que sobreviviría de estas reglas y lo que se reemplazaría.
 - **El día es la unidad.** Un clima donde lo que manda dura semanas (un monzón, un invierno) quizá pide otro piso encima.
 - **Un año no se parece más a otro que por azar.** No hay años secos ni lluviosos.
 
@@ -144,7 +155,28 @@ Los que llegan a fuerte son los largos: 2 horas o más.
 - El pico, según hasta dónde llega: menos de 2.5 mm/h (ligera), de 2.5 a 10 (moderada), de 10 a 30 (fuerte).
 - **En un aguacero que llega a fuerte, lo fuerte de verdad dura de 20 a 40 minutos.** Antes y después va lluvia moderada, hasta completar una o dos horas de lluvia recia. Así se juntan la investigación, que mide un pico de minutos, y Kendry, que dice que "lo fuerte puede durar 1 a 2 horas". La lectura es de Claude; Kendry dijo que le cuadra.
 
+## Para la regla 3
+
+**Estos números son provisionales.** Los armó Claude juntando dos conteos distintos: las nubes por hora en días secos y de lluvia, y las nubes de la tarde por ánimo. La curva de cada ánimo hora por hora la cuenta el encargo [[m-0004-las-nubes-por-animo-y-hora|m-0004]]; con su respuesta se cambian.
+
+**La curva de cada ánimo.** Parte del cielo cubierta, de 0 a 1; entre una hora y otra se pasa suave.
+
+| Ánimo | Madrugada | Mediodía | Tarde (16:00) | Noche (22:00) |
+|---|---|---|---|---|
+| Tranquilo | 0.35 | 0.50 | 0.40 | 0.35 |
+| Cargado | 0.35 | 0.55 | 0.55 | 0.45 |
+| De temporal | 0.65 | 0.70 | 0.70 | 0.60 |
+
+Un día cargado amanece como uno tranquilo, con nubes sueltas, y la diferencia aparece después del mediodía. Kendry: "sí, así lo vivo".
+
+- **Lo que se corre cada día:** hasta una décima para arriba o para abajo.
+- **Antes de un aguacero:** sube unas 0.15 desde tres horas antes.
+- **Mientras llueve:** 0.75 o más, y casi cubierto si el aguacero es fuerte.
+- **Piso y techo:** nunca baja de 0.1, porque el cielo despejado del todo casi no existe (menos del 0.5 % de las horas). Solo llega a 1 con lluvia larga.
+
 ## Lo que está flojo en los números
+
+- **Los números de las nubes**, como se dice arriba, hasta que responda m-0004.
 
 - **Todo es del aeropuerto**, junto al mar y 22 km al este de la ciudad. En la ciudad los días cargados podrían llover algo más; no hay datos por hora de la ciudad para corregirlo.
 - **Tranquilo y cargado son los dos lados de una pendiente**, no dos cajas; uno de cada cuatro días medidos queda dudoso ([[d-0021-tres-animos-sin-intensidad|D-0021]]).
@@ -174,4 +206,4 @@ Y una prueba de que la forma está separada de los números: cambiar la configur
 
 # Lo que falta
 
-Las nubes, la temperatura y el viento, cada una con su regla.
+La temperatura y el viento, cada una con su regla. Y los números medidos de las nubes.
