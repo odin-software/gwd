@@ -286,7 +286,7 @@ De [[un-dia-de-clima-en-santo-domingo|Un día de clima en Santo Domingo]] (regla
 
 ## Lo que está flojo en los números
 
-- **Julio, agosto y septiembre salen secos:** con tres cuartos de su lluvia normal (agosto, 142 mm contra 195). El resto del año cuadra, y el total da 1 347 mm contra 1 483. No se arregla con los picos, que valen para todos los meses: subirlos hasta que agosto cuadre pasa a mayo, octubre y noviembre en un tercio. *Pendiente de decidir con Kendry.*
+- **Julio, agosto y septiembre salen secos:** con tres cuartos de su lluvia normal (agosto, 142 mm contra 195). El resto del año cuadra, y el total da 1 347 mm contra 1 483. No se arregla con los picos, que valen para todos los meses: subirlos hasta que agosto cuadre pasa a mayo, octubre y noviembre en un tercio. Puede ser que en esos meses cada aguacero deje más agua, o la diferencia entre la estación de la ciudad (las normales) y la del aeropuerto (todo lo demás). Lo averigua el encargo [[m-0010-por-que-julio-a-septiembre-salen-secos|m-0010]]; la forma no se toca sin ese dato.
 - **El tiempo que pasa lloviendo** sale menor que en la estación (de tarde en lluvias, 7.8 % contra 10.2 %), porque la estación cuenta como una hora entera todo aguacero que cabe en un parte. La forma de la curva por hora es la medida; su altura, no.
 - **Junio sale algo más tranquilo y diciembre algo más cargado** que su reparto, hasta 5 puntos, porque el pegado es de la época entera. Se deja así hasta ver si se nota.
 
