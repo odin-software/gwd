@@ -1,0 +1,61 @@
+epoca,animo,momento,episodios,nube_bajas,nube_total,sobre_curva_bajas,sobre_curva_total
+lluvias,Cargado,antes 4h,873,0.425,0.507,0.038,0.039
+lluvias,Cargado,antes 3h,865,0.442,0.528,0.044,0.046
+lluvias,Cargado,antes 2h,876,0.485,0.555,0.076,0.061
+lluvias,Cargado,antes 1h,873,0.532,0.591,0.115,0.088
+lluvias,Cargado,primera hora,874,0.631,0.672,0.214,0.165
+lluvias,Cargado,durante (resto),468,0.713,0.735,0.298,0.220
+lluvias,Cargado,despues 1h,860,0.602,0.654,0.199,0.147
+lluvias,Cargado,despues 2h,864,0.540,0.612,0.144,0.110
+lluvias,Cargado,despues 3h,857,0.497,0.580,0.110,0.087
+lluvias,Cargado,despues 4h,862,0.459,0.551,0.084,0.070
+lluvias,De temporal,antes 4h,269,0.548,0.609,0.022,0.003
+lluvias,De temporal,antes 3h,264,0.554,0.620,0.020,0.008
+lluvias,De temporal,antes 2h,269,0.578,0.643,0.041,0.031
+lluvias,De temporal,antes 1h,265,0.599,0.665,0.059,0.050
+lluvias,De temporal,primera hora,268,0.687,0.723,0.147,0.107
+lluvias,De temporal,durante (resto),219,0.818,0.833,0.282,0.209
+lluvias,De temporal,despues 1h,260,0.721,0.755,0.199,0.141
+lluvias,De temporal,despues 2h,266,0.670,0.724,0.154,0.117
+lluvias,De temporal,despues 3h,265,0.642,0.689,0.130,0.087
+lluvias,De temporal,despues 4h,263,0.605,0.661,0.098,0.066
+lluvias,Tranquilo,antes 4h,311,0.380,0.480,0.064,0.075
+lluvias,Tranquilo,antes 3h,311,0.380,0.483,0.064,0.078
+lluvias,Tranquilo,antes 2h,310,0.402,0.497,0.086,0.092
+lluvias,Tranquilo,antes 1h,317,0.429,0.515,0.111,0.112
+lluvias,Tranquilo,primera hora,317,0.565,0.617,0.245,0.215
+lluvias,Tranquilo,durante (resto),90,0.678,0.712,0.372,0.329
+lluvias,Tranquilo,despues 1h,311,0.559,0.599,0.234,0.195
+lluvias,Tranquilo,despues 2h,314,0.495,0.552,0.166,0.145
+lluvias,Tranquilo,despues 3h,315,0.448,0.516,0.115,0.105
+lluvias,Tranquilo,despues 4h,310,0.424,0.501,0.086,0.086
+seca,Cargado,antes 4h,449,0.442,0.463,0.013,0.011
+seca,Cargado,antes 3h,448,0.477,0.493,0.032,0.026
+seca,Cargado,antes 2h,444,0.529,0.544,0.067,0.062
+seca,Cargado,antes 1h,441,0.577,0.589,0.103,0.096
+seca,Cargado,primera hora,449,0.668,0.672,0.193,0.179
+seca,Cargado,durante (resto),252,0.735,0.742,0.261,0.247
+seca,Cargado,despues 1h,441,0.642,0.652,0.185,0.174
+seca,Cargado,despues 2h,439,0.571,0.583,0.124,0.116
+seca,Cargado,despues 3h,440,0.510,0.520,0.077,0.068
+seca,Cargado,despues 4h,446,0.481,0.494,0.064,0.059
+seca,De temporal,antes 4h,186,0.564,0.583,-0.020,-0.013
+seca,De temporal,antes 3h,185,0.575,0.591,-0.009,-0.005
+seca,De temporal,antes 2h,186,0.596,0.605,0.011,0.008
+seca,De temporal,antes 1h,186,0.637,0.651,0.047,0.051
+seca,De temporal,primera hora,186,0.720,0.728,0.128,0.126
+seca,De temporal,durante (resto),122,0.800,0.803,0.221,0.211
+seca,De temporal,despues 1h,184,0.714,0.717,0.147,0.137
+seca,De temporal,despues 2h,184,0.663,0.669,0.106,0.099
+seca,De temporal,despues 3h,184,0.626,0.634,0.071,0.067
+seca,De temporal,despues 4h,186,0.611,0.616,0.063,0.056
+seca,Tranquilo,antes 4h,235,0.365,0.379,0.035,0.026
+seca,Tranquilo,antes 3h,236,0.401,0.412,0.070,0.060
+seca,Tranquilo,antes 2h,237,0.445,0.458,0.113,0.105
+seca,Tranquilo,antes 1h,238,0.482,0.494,0.150,0.141
+seca,Tranquilo,primera hora,239,0.630,0.634,0.298,0.281
+seca,Tranquilo,durante (resto),71,0.712,0.712,0.401,0.382
+seca,Tranquilo,despues 1h,238,0.603,0.605,0.271,0.253
+seca,Tranquilo,despues 2h,238,0.538,0.545,0.204,0.190
+seca,Tranquilo,despues 3h,237,0.491,0.504,0.153,0.145
+seca,Tranquilo,despues 4h,237,0.441,0.462,0.100,0.099

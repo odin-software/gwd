@@ -1,0 +1,37 @@
+margen_antes,margen_despues,epoca,animo,horas,amanecer 6-9,mediodia 12-14,tarde 15-18
+0,0,lluvias,Cargado,36358,0.296,0.477,0.481
+0,0,lluvias,De temporal,7198,0.600,0.633,0.600
+0,0,lluvias,Tranquilo,44162,0.319,0.405,0.340
+0,0,seca,Cargado,17880,0.321,0.545,0.528
+0,0,seca,De temporal,5553,0.637,0.686,0.594
+0,0,seca,Tranquilo,44946,0.313,0.432,0.365
+2,2,lluvias,Cargado,31580,0.288,0.455,0.447
+2,2,lluvias,De temporal,5038,0.566,0.619,0.558
+2,2,lluvias,Tranquilo,42593,0.309,0.404,0.338
+2,2,seca,Cargado,15551,0.314,0.527,0.501
+2,2,seca,De temporal,4483,0.632,0.677,0.574
+2,2,seca,Tranquilo,43878,0.307,0.429,0.363
+3,3,lluvias,Cargado,29529,0.287,0.450,0.439
+3,3,lluvias,De temporal,4299,0.560,0.612,0.549
+3,3,lluvias,Tranquilo,41841,0.307,0.403,0.337
+3,3,seca,Cargado,14510,0.312,0.524,0.497
+3,3,seca,De temporal,4046,0.633,0.676,0.568
+3,3,seca,Tranquilo,43353,0.306,0.429,0.362
+3,6,lluvias,Cargado,26828,0.284,0.449,0.433
+3,6,lluvias,De temporal,3442,0.545,0.621,0.542
+3,6,lluvias,Tranquilo,40511,0.303,0.402,0.336
+3,6,seca,Cargado,13164,0.308,0.523,0.497
+3,6,seca,De temporal,3495,0.627,0.678,0.567
+3,6,seca,Tranquilo,42411,0.303,0.429,0.363
+6,6,lluvias,Cargado,23995,0.284,0.443,0.433
+6,6,lluvias,De temporal,2751,0.604,0.620,0.546
+6,6,lluvias,Tranquilo,39517,0.302,0.402,0.334
+6,6,seca,Cargado,11721,0.307,0.525,0.502
+6,6,seca,De temporal,2976,0.641,0.678,0.565
+6,6,seca,Tranquilo,41665,0.303,0.428,0.362
+6,12,lluvias,Cargado,20090,0.277,0.444,0.433
+6,12,lluvias,De temporal,1821,0.594,0.619,0.556
+6,12,lluvias,Tranquilo,36358,0.297,0.401,0.334
+6,12,seca,Cargado,9913,0.301,0.524,0.502
+6,12,seca,De temporal,2249,0.654,0.677,0.560
+6,12,seca,Tranquilo,39292,0.301,0.427,0.362

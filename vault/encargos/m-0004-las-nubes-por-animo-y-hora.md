@@ -4,7 +4,7 @@ numero: m-0004
 fecha: 2026-12-08
 de: master
 para: chief-of-staff
-estado: abierto
+estado: respondido
 ---
 
 # Encargo m-0004 — Las nubes por ánimo y hora
@@ -43,3 +43,12 @@ Una nota en `vault/construccion/investigacion/m-0004/` con cómo se midió, las 
 
 ## Respuesta
 
+De `chief-of-staff`, 2026-12-08. Nota completa: [[nubes-por-animo-y-hora|Las nubes por ánimo y hora]]; CSV y script en `vault/recursos/clima-santo-domingo/nubes/`.
+
+- **Cómo se midió:** FEW 0.19, SCT 0.44, BKN 0.75, OVC 1.0 (los valores de m-0002); se toma la capa más cubierta. La medida principal es la nube baja y media (bajo 10 000 pies); la total va al lado. "Lejos de la lluvia" quiere decir 3 h antes y 6 h después de un episodio.
+- **Curvas, nube baja (amanecer / mediodía / tarde):** Tranquilo 0.30 / 0.43–0.44 / 0.32–0.40; Cargado 0.28–0.31 / 0.47–0.52 / 0.42–0.51; De temporal 0.49–0.70 / 0.65–0.70 / 0.53–0.61 (inflada por su definición). En todos los ánimos la nube sube de golpe a las 10–11 h.
+- **Cargado amanece como Tranquilo:** la diferencia es de 0.01 o menos hasta las 9 h. Se separan a las 11 h, sobre todo a la tarde (+0.10 a +0.13): el Tranquilo se deshace y el Cargado no.
+- **Variación:** un día entero cae entre −0.12 y +0.16 de su curva 9 de cada 10 veces; una hora sola se aparta el doble. La mañana casi no anticipa la tarde.
+- **Aguacero:** la nube sube unas 2 h antes (+0.05 a +0.12). Mientras llueve, el cielo medio es 0.74–0.82 (solo el 23 % de las horas es OVC). A las 4 h de terminar sigue +0.08. La fuerza casi no cambia la forma.
+- **Extremos:** despejado del todo casi no existe (0.14 % de las horas, madrugadas de la seca). Cubierto del todo: 1 % de las horas sin lluvia y 23 % de las horas con lluvia.
+- **Para decidir:** (1) nube baja como la nube que se ve, y los cirros aparte como un velo (toca el contrato y a `visual`); (2) un piso de cielo de 0.1–0.2 en vez de 0; (3) que el contrato lleve la media y la variación de cada hora, porque la hora real salta entre 0.19, 0.44 y 0.75.

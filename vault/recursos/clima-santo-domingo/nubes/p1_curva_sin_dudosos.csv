@@ -1,0 +1,145 @@
+epoca,animo,h,nubes_bajas,nubes_total
+lluvias,Cargado,0,0.293,0.386
+lluvias,Cargado,1,0.295,0.378
+lluvias,Cargado,2,0.283,0.361
+lluvias,Cargado,3,0.285,0.359
+lluvias,Cargado,4,0.281,0.356
+lluvias,Cargado,5,0.276,0.343
+lluvias,Cargado,6,0.277,0.340
+lluvias,Cargado,7,0.283,0.374
+lluvias,Cargado,8,0.264,0.381
+lluvias,Cargado,9,0.269,0.394
+lluvias,Cargado,10,0.383,0.453
+lluvias,Cargado,11,0.468,0.512
+lluvias,Cargado,12,0.474,0.513
+lluvias,Cargado,13,0.460,0.505
+lluvias,Cargado,14,0.444,0.501
+lluvias,Cargado,15,0.444,0.512
+lluvias,Cargado,16,0.446,0.543
+lluvias,Cargado,17,0.462,0.570
+lluvias,Cargado,18,0.466,0.590
+lluvias,Cargado,19,0.475,0.604
+lluvias,Cargado,20,0.429,0.560
+lluvias,Cargado,21,0.395,0.526
+lluvias,Cargado,22,0.356,0.477
+lluvias,Cargado,23,0.329,0.436
+lluvias,De temporal,0,0.406,0.507
+lluvias,De temporal,1,0.420,0.506
+lluvias,De temporal,2,0.430,0.508
+lluvias,De temporal,3,0.439,0.525
+lluvias,De temporal,4,0.460,0.540
+lluvias,De temporal,5,0.475,0.549
+lluvias,De temporal,6,0.517,0.580
+lluvias,De temporal,7,0.559,0.612
+lluvias,De temporal,8,0.566,0.647
+lluvias,De temporal,9,0.614,0.700
+lluvias,De temporal,10,0.655,0.705
+lluvias,De temporal,11,0.679,0.720
+lluvias,De temporal,12,0.671,0.698
+lluvias,De temporal,13,0.653,0.687
+lluvias,De temporal,14,0.652,0.701
+lluvias,De temporal,15,0.603,0.702
+lluvias,De temporal,16,0.567,0.659
+lluvias,De temporal,17,0.565,0.674
+lluvias,De temporal,18,0.575,0.695
+lluvias,De temporal,19,0.584,0.706
+lluvias,De temporal,20,0.554,0.663
+lluvias,De temporal,21,0.503,0.605
+lluvias,De temporal,22,0.486,0.581
+lluvias,De temporal,23,0.459,0.543
+lluvias,Tranquilo,0,0.302,0.388
+lluvias,Tranquilo,1,0.292,0.374
+lluvias,Tranquilo,2,0.298,0.368
+lluvias,Tranquilo,3,0.300,0.373
+lluvias,Tranquilo,4,0.297,0.365
+lluvias,Tranquilo,5,0.298,0.360
+lluvias,Tranquilo,6,0.312,0.371
+lluvias,Tranquilo,7,0.307,0.395
+lluvias,Tranquilo,8,0.296,0.393
+lluvias,Tranquilo,9,0.303,0.404
+lluvias,Tranquilo,10,0.378,0.448
+lluvias,Tranquilo,11,0.423,0.475
+lluvias,Tranquilo,12,0.427,0.476
+lluvias,Tranquilo,13,0.408,0.466
+lluvias,Tranquilo,14,0.373,0.448
+lluvias,Tranquilo,15,0.358,0.439
+lluvias,Tranquilo,16,0.339,0.433
+lluvias,Tranquilo,17,0.323,0.439
+lluvias,Tranquilo,18,0.322,0.443
+lluvias,Tranquilo,19,0.322,0.452
+lluvias,Tranquilo,20,0.316,0.424
+lluvias,Tranquilo,21,0.308,0.407
+lluvias,Tranquilo,22,0.292,0.384
+lluvias,Tranquilo,23,0.290,0.371
+seca,Cargado,0,0.321,0.338
+seca,Cargado,1,0.324,0.339
+seca,Cargado,2,0.313,0.328
+seca,Cargado,3,0.316,0.329
+seca,Cargado,4,0.309,0.322
+seca,Cargado,5,0.299,0.314
+seca,Cargado,6,0.296,0.310
+seca,Cargado,7,0.297,0.319
+seca,Cargado,8,0.290,0.328
+seca,Cargado,9,0.293,0.334
+seca,Cargado,10,0.349,0.383
+seca,Cargado,11,0.470,0.485
+seca,Cargado,12,0.520,0.532
+seca,Cargado,13,0.529,0.541
+seca,Cargado,14,0.534,0.554
+seca,Cargado,15,0.523,0.544
+seca,Cargado,16,0.519,0.545
+seca,Cargado,17,0.531,0.562
+seca,Cargado,18,0.550,0.578
+seca,Cargado,19,0.544,0.560
+seca,Cargado,20,0.487,0.505
+seca,Cargado,21,0.428,0.448
+seca,Cargado,22,0.396,0.411
+seca,Cargado,23,0.388,0.404
+seca,De temporal,0,0.481,0.503
+seca,De temporal,1,0.482,0.502
+seca,De temporal,2,0.504,0.524
+seca,De temporal,3,0.513,0.529
+seca,De temporal,4,0.555,0.567
+seca,De temporal,5,0.557,0.572
+seca,De temporal,6,0.607,0.615
+seca,De temporal,7,0.713,0.713
+seca,De temporal,8,0.722,0.733
+seca,De temporal,9,0.721,0.734
+seca,De temporal,10,0.733,0.746
+seca,De temporal,11,0.735,0.741
+seca,De temporal,12,0.720,0.720
+seca,De temporal,13,0.701,0.710
+seca,De temporal,14,0.685,0.708
+seca,De temporal,15,0.650,0.663
+seca,De temporal,16,0.629,0.646
+seca,De temporal,17,0.601,0.621
+seca,De temporal,18,0.574,0.594
+seca,De temporal,19,0.584,0.594
+seca,De temporal,20,0.528,0.552
+seca,De temporal,21,0.511,0.527
+seca,De temporal,22,0.489,0.500
+seca,De temporal,23,0.476,0.485
+seca,Tranquilo,0,0.304,0.317
+seca,Tranquilo,1,0.300,0.314
+seca,Tranquilo,2,0.305,0.316
+seca,Tranquilo,3,0.310,0.322
+seca,Tranquilo,4,0.304,0.314
+seca,Tranquilo,5,0.303,0.314
+seca,Tranquilo,6,0.295,0.308
+seca,Tranquilo,7,0.302,0.318
+seca,Tranquilo,8,0.297,0.328
+seca,Tranquilo,9,0.292,0.329
+seca,Tranquilo,10,0.321,0.354
+seca,Tranquilo,11,0.410,0.434
+seca,Tranquilo,12,0.434,0.452
+seca,Tranquilo,13,0.429,0.446
+seca,Tranquilo,14,0.410,0.428
+seca,Tranquilo,15,0.393,0.415
+seca,Tranquilo,16,0.368,0.396
+seca,Tranquilo,17,0.341,0.375
+seca,Tranquilo,18,0.326,0.360
+seca,Tranquilo,19,0.333,0.368
+seca,Tranquilo,20,0.312,0.338
+seca,Tranquilo,21,0.301,0.323
+seca,Tranquilo,22,0.296,0.315
+seca,Tranquilo,23,0.294,0.311
