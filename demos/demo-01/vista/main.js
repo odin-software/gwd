@@ -1,14 +1,17 @@
-// Demo 1 — la vista. Maqueta: la escena en bloques, la luz del sol del contrato
-// y el taller moviendo el día de ejemplo.
+// Demo 1 — la vista. La escena en bloques, la luz del sol del contrato y el taller, con los
+// datos de la simulación o del día de ejemplo (fuente.js).
 //
 // Parámetros de la dirección, para capturas y pruebas:
-//   ?hora=15:40   empieza a esa hora (si no, a la hora real de Santo Domingo)
+//   ?fuente=sim|ejemplo   de dónde salen los datos (sin él: la simulación si responde)
+//   ?fecha=2026-08-15     con la simulación, salta a esa fecha
+//   ?hora=15:40   empieza a esa hora (si no, a la hora real de Santo Domingo o la de la simulación)
 //   ?ritmo=60     velocidad inicial; ritmo=0 deja el tiempo quieto
+//   Con la simulación, ?fecha, ?hora y ?ritmo se le mandan como órdenes: cambian su reloj.
 //   ?panel=0      sin el panel del taller
 //   ?sombras=0    sin las sombras de las nubes, para comparar
 
 import * as THREE from 'three';
-import { cargarDiaDeEjemplo, datosEn, cargarLluviaCerca, lluviaCercaEn } from './datos.js';
+import { crearFuente } from './fuente.js';
 import { crearEscena, direccionDelSol, MIRADA, OJO } from './escena.js';
 import { crearCielo, coloresDelMomento, claridad, horizonteHacia } from './cielo.js';
 import { crearLluvia } from './lluvia.js';
@@ -98,9 +101,17 @@ function ajustarTamano() {
 window.addEventListener('resize', ajustarTamano);
 ajustarTamano();
 
-const dia = await cargarDiaDeEjemplo('../contrato/dia-de-ejemplo.csv');
-const lluviaCerca = await cargarLluviaCerca('../contrato/dia-de-ejemplo-lluvia-cerca.csv');
-const taller = crearTaller(reloj, { mostrar: parametros.get('panel') !== '0' });
+const fuente = await crearFuente(parametros, reloj);
+if (fuente.tipo === 'sim') {
+  // Lo que pide la dirección se le manda a la simulación como órdenes.
+  const r = parametros.get('ritmo');
+  if (r === '0') fuente.pausar(true);
+  else if (r) fuente.ritmo(Number(r));
+  if (parametros.get('hora') || parametros.get('fecha')) {
+    fuente.irA(parametros.get('fecha') || fuente.fecha(), parametros.get('hora') ? minutoInicial() : reloj.minuto);
+  }
+}
+const taller = crearTaller(reloj, fuente, { mostrar: parametros.get('panel') !== '0' });
 if (parametros.get('panel') === '1') taller.aparecer();
 
 const colorMontana = new THREE.Color('#566884');
@@ -116,7 +127,7 @@ function pintar(d, segundos, dt, segundosSimulados) {
 
   // Las cortinas: la lluvia de aquí y los aguaceros que se ven y no caen aquí.
   const fuerzaSol = THREE.MathUtils.smoothstep(d.sol_altura, -3, 6);
-  cortina.actualizar(d.lluvia, lluviaCercaEn(lluviaCerca, d.minuto), colores, fuerzaSol, dia01);
+  cortina.actualizar(d.lluvia, fuente.lluviaCerca(d.minuto), colores, fuerzaSol, dia01);
   if (cortina.haciaSolMontana) cortina.haciaSolMontana.value.copy(haciaSol);
   // Un aguacero apaga la luz: casi de noche en el pico. 0 sin lluvia; 0.3 con 2.8 mm/h; casi 1 con 28.
   const oscuro = 1 - Math.exp(-d.lluvia / 8);
@@ -162,12 +173,13 @@ function cuadro(ahora) {
   const dt = Math.min(0.1, (ahora - antes) / 1000);
   antes = ahora;
   const segundosSimulados = reloj.pausado ? 0 : dt * reloj.ritmo;
-  reloj.minuto = (reloj.minuto + segundosSimulados / 60) % 1440;
-  const d = datosEn(dia, reloj.minuto);
+  reloj.minuto += segundosSimulados / 60;
+  if (reloj.minuto >= 1440) { reloj.minuto -= 1440; fuente.avanzarDia(); }
+  const d = fuente.datos(reloj.minuto);
   pintar(d, ahora / 1000, dt, segundosSimulados);
   taller.actualizar(d);
   window.vista.cuadros++;
   requestAnimationFrame(cuadro);
 }
 requestAnimationFrame(cuadro);
-window.vista = { reloj, partes, camara, listo: true, cuadros: 0 };
+window.vista = { reloj, partes, camara, fuente: fuente.tipo, listo: true, cuadros: 0 };

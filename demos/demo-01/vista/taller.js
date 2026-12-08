@@ -22,7 +22,7 @@ function fechaTexto(fecha) {
   return `${d} de ${MESES[m - 1]} de ${a}`;
 }
 
-export function crearTaller(reloj, { mostrar = true } = {}) {
+export function crearTaller(reloj, fuente, { mostrar = true } = {}) {
   const panel = document.getElementById('taller');
   const linea = document.getElementById('linea-del-dia');
   const pausa = document.getElementById('pausa');
@@ -51,26 +51,40 @@ export function crearTaller(reloj, { mostrar = true } = {}) {
   window.addEventListener('pointermove', aparecer);
   window.addEventListener('keydown', aparecer);
 
-  pausa.addEventListener('click', () => {
-    reloj.pausado = !reloj.pausado;
-    pausa.textContent = reloj.pausado ? 'Seguir' : 'Pausa';
-  });
-  ritmo.addEventListener('change', () => { reloj.ritmo = Number(ritmo.value); });
+  const nota = panel.querySelector('.nota');
+  if (fuente.tipo === 'sim') {
+    fecha.disabled = false;
+    fecha.title = 'Saltar a una fecha';
+    nota.textContent = 'La simulación: el clima que sortea, en vivo.';
+  }
+
+  // Las órdenes del contrato van a la fuente: con la simulación, a su servidor.
+  pausa.addEventListener('click', () => fuente.pausar(!reloj.pausado));
+  ritmo.addEventListener('change', () => fuente.ritmo(Number(ritmo.value)));
+  // Al arrastrar, la vista se mueve sola; al soltar, se le manda el salto.
   linea.addEventListener('input', () => { reloj.minuto = Number(linea.value); });
+  linea.addEventListener('change', () => fuente.irA(fuente.fecha(), Number(linea.value)));
+  fecha.addEventListener('change', () => { if (fecha.value) fuente.irA(fecha.value, reloj.minuto); });
   linea.addEventListener('pointerdown', () => { arrastrando = true; });
   window.addEventListener('pointerup', () => { arrastrando = false; });
 
   function actualizar(d) {
     if (!arrastrando) linea.value = String(Math.floor(d.minuto));
+    pausa.textContent = reloj.pausado ? 'Seguir' : 'Pausa';
+    if (document.activeElement !== ritmo && ritmo.value !== String(reloj.ritmo)) {
+      if (![...ritmo.options].some((o) => o.value === String(reloj.ritmo))) ritmo.add(new Option(`×${reloj.ritmo}`, String(reloj.ritmo)));
+      ritmo.value = String(reloj.ritmo);
+    }
     hora.textContent = horaTexto(d.minuto);
     fechaEl.textContent = fechaTexto(d.fecha);
-    fecha.value = d.fecha;
+    if (document.activeElement !== fecha) fecha.value = d.fecha;
     const filas = [
       ['Sol', `${d.sol_altura.toFixed(1)}° de alto, hacia el ${cardinal(d.sol_rumbo)}`],
       ['Lluvia', d.lluvia < 0.05 ? 'no llueve' : `${d.lluvia.toFixed(1)} mm/h`],
       ['Nubes', `${Math.round(d.nubes * 100)} % del cielo`],
       ['Temperatura', `${d.temperatura.toFixed(1)} °C`],
       ['Viento', d.viento_fuerza < 1 ? 'calma' : `${Math.round(d.viento_fuerza)} km/h del ${cardinal(d.viento_rumbo)}`],
+      ['Mojado', d.mojado < 0.01 ? 'seco' : `${Math.round(d.mojado * 100)} %`],
     ];
     datos.innerHTML = filas.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('');
   }

@@ -4,6 +4,10 @@ La vista del Demo 1: la azotea de Santo Domingo mirando al noroeste, en Three.js
 
 ## Abrirla
 
+**Con la simulación** (lo normal): levántala con `../sim/servir.sh` y abre http://127.0.0.1:8124/vista/ o, por Tailscale, http://rambo-studio.taila7c6cd.ts.net:8124/vista/. La simulación sirve la vista ella misma. El panel le manda sus órdenes (pausa, velocidad, fecha y la línea del día), y todos los que miran ven el mismo reloj.
+
+**Con el día de ejemplo**, para trabajar un elemento sin la simulación:
+
 ```sh
 ./servir.sh
 ```
@@ -19,6 +23,8 @@ Parámetros en la dirección, para pruebas:
 | `?hora=15:40` | Empieza a esa hora. Sin él, empieza a la hora real de Santo Domingo. |
 | `?ritmo=60` | Velocidad inicial. `ritmo=0` empieza en pausa. |
 | `?panel=0` | Sin panel. `panel=1` lo muestra desde el inicio. |
+| `?fuente=sim` o `?fuente=ejemplo` | De dónde salen los datos. Sin él: la simulación si responde en el mismo servidor; si no, el día de ejemplo. `&sim=http://127.0.0.1:8124` apunta a una simulación en otro servidor. |
+| `?fecha=2026-09-27` | Con la simulación, salta a esa fecha. Con la simulación, `fecha`, `hora` y `ritmo` se le mandan como órdenes: cambian su reloj para todos. |
 | `?sombras=0` | Sin las sombras de las nubes, para comparar. |
 
 ## Capturas
@@ -29,14 +35,15 @@ Con la vista servida:
 node herramientas/capturar.mjs <carpeta> [08:00 12:00 ...] [--panel] [--fps] [--escala=2] [--tamano=1600x900]
 ```
 
-Usa Chrome sin ventana, espera a que la vista pinte y avisa si la página tuvo errores. `--extra=sombras=0` agrega parámetros a la dirección. `--fps` mide los cuadros por segundo y `--escala=2` simula una pantalla retina. Sin horas, captura siete momentos del día de ejemplo.
+Con la simulación: `--extra='fuente=sim&sim=http://127.0.0.1:8124&fecha=2026-09-27'` (ojo: mueve su reloj). Usa Chrome sin ventana, espera a que la vista pinte y avisa si la página tuvo errores. `--extra=sombras=0` agrega parámetros a la dirección. `--fps` mide los cuadros por segundo y `--escala=2` simula una pantalla retina. Sin horas, captura siete momentos del día de ejemplo.
 
 ## Los archivos
 
 | Archivo | Qué hace |
 |---|---|
 | `main.js` | Arranca todo; el reloj; pinta cada cuadro con los datos del momento |
-| `datos.js` | Lee el día de ejemplo y da los ocho datos del contrato en cualquier minuto. Cuando exista la simulación, es lo único que cambia. |
+| `fuente.js` | De dónde salen los datos: la simulación (días enteros por `/dia` y `/dia-cerca`, el reloj por `/flujo`, las órdenes por `/orden`) o el día de ejemplo |
+| `datos.js` | Lee un día en CSV (el de ejemplo o el de la simulación) y da los datos del contrato en cualquier minuto, interpolados; también `lluvia_cerca` |
 | `escena.js` | La escena: la azotea, el muro, la ciudad, la arboleda y las palmas, las montañas medidas y las luces |
 | `cielo.js` | El fondo del cielo y los colores de cada momento |
 | `nubes.js` | Las nubes: una capa que el shader del cielo atraviesa paso a paso, con ruido 3D y sombra propia |
