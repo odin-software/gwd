@@ -19,7 +19,7 @@ El nombre es provisional. La idea completa, en palabras de Kendry, está en [[vi
 
 - [[demo-01-tiempo-y-clima|Demo 1 — Tiempo y clima de Santo Domingo]] — definición aprobada.
 - [[demo-01-contrato|Demo 1 — El contrato]] — los datos que la simulación deja y la vista lee.
-- [[demo-01-reglas-del-clima|Demo 1 — Las reglas del clima]] — se aprueban una por una; va la primera.
+- [[demo-01-reglas-del-clima|Demo 1 — Las reglas del clima]] — se aprueban una por una; van dos. Separa la forma, que es del sistema, de la configuración de Santo Domingo.
 
 ## Encargos
 
@@ -62,6 +62,7 @@ El nombre es provisional. La idea completa, en palabras de Kendry, está en [[vi
 - [[d-0019-mojado-es-un-dato-de-cada-cosa|D-0019 — `mojado` es un dato de cada cosa, y mojarse es un sistema]]
 - [[d-0020-el-clima-se-sortea-en-dos-pisos|D-0020 — El clima se sortea en dos pisos, y una fecha da siempre el mismo día]]
 - [[d-0021-tres-animos-sin-intensidad|D-0021 — El día tiene uno de tres ánimos, sin intensidad]]
+- [[d-0022-la-forma-es-del-sistema-los-numeros-del-mundo|D-0022 — La forma es del sistema; los números, del mundo]]
 
 ## Preguntas abiertas
 

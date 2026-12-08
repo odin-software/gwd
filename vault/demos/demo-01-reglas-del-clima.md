@@ -10,23 +10,69 @@ estado: en construcción (dos reglas aprobadas)
 
 Las reglas con las que el sistema de clima del [[demo-01-tiempo-y-clima|Demo 1]] produce sus datos del [[demo-01-contrato|contrato]]. Se aprueban una por una con Kendry. Es lo que lee `chief-of-staff` para construir.
 
-El clima se sortea en dos pisos ([[d-0020-el-clima-se-sortea-en-dos-pisos|D-0020]]): el del año decide el ánimo de cada día; el del día, qué cae aquí.
+La nota tiene dos partes, y la diferencia importa ([[d-0022-la-forma-es-del-sistema-los-numeros-del-mundo|D-0022]]):
+
+- **La forma** es del sistema de clima. No menciona ningún lugar. Es lo que se construye como código.
+- **La configuración de Santo Domingo** son las listas y los números que llenan esa forma. Es lo que el sistema lee como datos. Otro [[mundo|mundo]] traería otra.
+
+Que la forma sirva para otros mundos está por comprobarse: salió de un solo lugar. Lo que se sabe que no cubre está al final de la primera parte.
+
+---
+
+# Primera parte — La forma (del sistema)
+
+El clima se sortea en dos pisos ([[d-0020-el-clima-se-sortea-en-dos-pisos|D-0020]]).
 
 ## Regla 1 — El piso del año: el ánimo de cada día
 
-Aprobada por Kendry el 2026-12-08 ([[d-0021-tres-animos-sin-intensidad|D-0021]]). Los números salen del conteo del encargo [[m-0003-los-animos-del-dia|m-0003]]: 7 022 días de partes del aeropuerto Las Américas, 2005–2025 ([[animos-del-dia|informe]]).
+Aprobada por Kendry el 2026-12-08 ([[d-0021-tres-animos-sin-intensidad|D-0021]]).
 
-**1. Cada día tiene un ánimo, de tres.**
+1. **Cada día tiene un ánimo**, uno de una lista corta que trae la configuración. El ánimo no lleva intensidad.
+2. **El reparto de los ánimos cambia a lo largo del año.** La configuración trae, para cada mes, qué parte de los días toca a cada ánimo.
+3. **El ánimo de hoy se sortea mirando el de ayer.** La configuración trae, para cada época del año, una tabla de pegado: cuántas veces más o menos probable es cada ánimo de hoy que su parte del mes, según el de ayer. La probabilidad de cada ánimo es su parte del mes por el número de la tabla, y se ajustan para que sumen 1. (Esta forma de juntar las dos tablas la propuso Claude; no la midió nadie.)
+4. **El sorteo sale del año.** Con el año como semilla se decide de una vez el ánimo de todos sus días, en orden. El primer día mira al último del año anterior, que sale del sorteo de ese año. Una misma fecha del mismo año da siempre el mismo ánimo.
 
-| Ánimo | Cómo es el día | Qué puede caer aquí (lo decide el piso del día) |
+## Regla 2 — El piso del día: qué cae aquí
+
+Aprobada por Kendry el 2026-12-08.
+
+Todo se sortea con la fecha como semilla, sabiendo ya el ánimo del día. Una misma fecha da siempre los mismos aguaceros. La configuración trae, para cada ánimo y cada época:
+
+1. **Si llueve aquí hoy, y cuántas veces.** La probabilidad de que llueva y la de que haya un segundo aguacero.
+2. **A qué hora empieza cada aguacero.** Qué parte empieza dentro de la ventana de la tarde, y la curva de horas dentro y fuera de ella.
+3. **Hasta dónde llega y cuánto dura.** El reparto entre las clases de fuerza, y la duración de cada una.
+4. **La forma de un aguacero**, la misma para todos: una entrada corta, una subida rápida, el pico antes de la mitad y una bajada lenta, con o sin cola. La configuración trae el pico de cada clase y cuánto dura lo más fuerte.
+
+Un día al que su ánimo le daba lluvia probable y el sorteo no le da aguacero es el día que amenaza y no cumple.
+
+## Lo que la forma no cubre
+
+Lo que Claude ve hoy; debe haber más.
+
+- **Lo que cae es agua.** No hay nieve ni granizo, ni una regla que decida cuál según la temperatura.
+- **El clima es de un punto.** No se mueve por un mapa ni llueve allá antes que aquí ([[que-le-falta-al-contrato-del-demo-1|la lluvia que viene]]).
+- **El día es la unidad.** Un clima donde lo que manda dura semanas (un monzón, un invierno) quizá pide otro piso encima.
+- **Un año no se parece más a otro que por azar.** No hay años secos ni lluviosos.
+
+---
+
+# Segunda parte — La configuración de Santo Domingo
+
+Los números salen del conteo del encargo [[m-0003-los-animos-del-dia|m-0003]]: 7 022 días de partes del aeropuerto Las Américas, 2005–2025 ([[animos-del-dia|informe]]). Para la forma del aguacero, de [[un-dia-de-clima-en-santo-domingo|Un día de clima en Santo Domingo]] (pregunta 2 y regla candidata R5) con el testimonio de Kendry.
+
+**Las épocas:** la seca, de diciembre a abril; la de lluvias, de mayo a noviembre.
+
+## Para la regla 1
+
+**Los ánimos:**
+
+| Ánimo | Cómo es el día | Qué suele caer |
 |---|---|---|
 | Tranquilo | Cúmulos sueltos que crecen a media mañana y se deshacen de tarde. | Casi siempre nada. Llueve 1 de cada 6 días: corto, flojo y más de noche que de tarde. |
 | Cargado | De tarde hay tormentas cerca. | Llueve 6 de cada 10 días, de tarde. Los otros 4 amenaza y no cumple. |
 | De temporal | Gris desde temprano. | Llueve 8 o 9 de cada 10 días: largo y a cualquier hora. |
 
-El ánimo no lleva intensidad: es uno de los tres y nada más.
-
-**2. El reparto cambia con el mes.** Parte de los días de cada ánimo:
+**El reparto por mes:**
 
 | Mes | Tranquilo | Cargado | De temporal |
 |---|---|---|---|
@@ -43,9 +89,9 @@ El ánimo no lleva intensidad: es uno de los tres y nada más.
 | nov | 46 % | 42 % | 12 % |
 | dic | 58 % | 34 % | 8 % |
 
-**3. El ánimo de hoy se sortea mirando el de ayer.** Cuántas veces más (o menos) probable es cada ánimo de hoy que su parte del mes, según el de ayer. Sale de dividir la tabla medida de qué ánimo sigue a cuál entre el reparto de la época.
+**El pegado.** Sale de dividir la tabla medida de qué ánimo sigue a cuál entre el reparto de la época.
 
-Época seca (diciembre a abril):
+Época seca:
 
 | Ayer \ Hoy | Tranquilo | Cargado | De temporal |
 |---|---|---|---|
@@ -53,7 +99,7 @@ El ánimo no lleva intensidad: es uno de los tres y nada más.
 | Cargado | ×0.81 | ×1.48 | ×0.89 |
 | De temporal | ×0.70 | ×1.11 | ×2.89 |
 
-Época de lluvias (mayo a noviembre):
+Época de lluvias:
 
 | Ayer \ Hoy | Tranquilo | Cargado | De temporal |
 |---|---|---|---|
@@ -61,37 +107,9 @@ El ánimo no lleva intensidad: es uno de los tres y nada más.
 | Cargado | ×0.77 | ×1.32 | ×0.91 |
 | De temporal | ×0.74 | ×0.71 | ×3.27 |
 
-La probabilidad de cada ánimo para hoy es su parte del mes por el número de la tabla, y las tres se ajustan para que sumen 1. Esta forma de juntar las dos tablas la propuso Claude; no la midió nadie.
+## Para la regla 2
 
-**4. El sorteo sale del año.** Con el año como semilla se decide de una vez el ánimo de sus 365 o 366 días, en orden. El 1 de enero mira al 31 de diciembre del año anterior, que sale del sorteo de ese año. Una misma fecha del mismo año da siempre el mismo ánimo.
-
-### Cómo se comprueba
-
-Sorteando muchos años (cien o más), tiene que salir:
-
-- el reparto de cada mes, a menos de 3 puntos de la tabla del punto 2;
-- que un día cargado siga a otro cerca del 40 % en la seca y del 54 % en lluvias, y un día tranquilo a otro cerca del 72 % y del 61 %;
-- que el temporal casi siempre dure un día: racha media de 1.3 días en la seca y 1.5 en lluvias.
-
-Si juntar las tablas como en el punto 3 no da eso, se le avisa a `master`.
-
-### Lo que se dejó fuera
-
-- **Una intensidad del ánimo.** Tranquilo y cargado son los dos lados de una pendiente, no dos cajas; uno de cada cuatro días medidos queda dudoso. Se deja así porque el piso del día ya da la gradación. Si los días cargados se sienten todos iguales, se revisa.
-- **Que un año entero venga más seco o más lluvioso** (la regla candidata R2 de la investigación). Solo se nota mirando varios años.
-- **Las torres lejanas en días tranquilos.** Uno de cada diez días de lluvias tiene nubes de tormenta anotadas tierra adentro y nada más. Es asunto de `visual` y va con el encargo [[v-0002-que-clase-de-nube-hay|v-0002]], en espera.
-
-### Lo que hay que saber de los números
-
-Son del aeropuerto, junto al mar y 22 km al este de la ciudad. En la ciudad los días cargados podrían llover algo más; no hay datos por hora de la ciudad para corregirlo.
-
-## Regla 2 — El piso del día: qué cae aquí
-
-Aprobada por Kendry el 2026-12-08. Los números salen del mismo conteo ([[animos-del-dia|informe de m-0003]], pregunta 3) y, para la forma, de [[un-dia-de-clima-en-santo-domingo|Un día de clima en Santo Domingo]] (pregunta 2 y regla candidata R5) con el testimonio de Kendry.
-
-Todo se sortea con la fecha como semilla, sabiendo ya el ánimo del día. Una misma fecha da siempre los mismos aguaceros.
-
-**1. ¿Llueve aquí hoy, y cuántas veces?**
+**Si llueve, y cuántas veces:**
 
 | Ánimo | Llueve, en la seca | Llueve, en lluvias | Cuántos aguaceros, si llueve |
 |---|---|---|---|
@@ -99,9 +117,7 @@ Todo se sortea con la fecha como semilla, sabiendo ya el ánimo del día. Una mi
 | Cargado | 61 % | 59 % | Uno; 1 de cada 4 veces, dos |
 | De temporal | 77 % | 89 % | Uno; dos, 2 de cada 5 veces en la seca y 3 de cada 5 en lluvias |
 
-Un día cargado al que el sorteo no le da aguacero es el día que amenaza y no cumple.
-
-**2. A qué hora empieza cada uno.** Parte de los aguaceros que empieza de tarde, entre las 11:00 y las 19:00:
+**A qué hora empieza.** La ventana de la tarde va de las 11:00 a las 19:00. Parte de los aguaceros que empieza dentro:
 
 | Ánimo | Seca | Lluvias |
 |---|---|---|
@@ -109,9 +125,9 @@ Un día cargado al que el sorteo no le da aguacero es el día que amenaza y no c
 | Cargado | 77 % | 73 % |
 | De temporal | 49 % | 44 % |
 
-Los demás empiezan fuera de esa ventana: de noche, de madrugada o temprano en la mañana. Dentro de cada ventana, la hora sigue la curva por hora de la estación ([[un-dia-de-clima-en-santo-domingo|pregunta 1]]): de tarde, lo más probable es de 14:00 a 17:00; fuera, la madrugada pesa más que la media mañana. Esa curva no está contada por ánimo; si al verlo hace falta, se cuenta.
+Los demás empiezan de noche, de madrugada o temprano en la mañana. Dentro de cada ventana, la hora sigue la curva por hora de la estación ([[un-dia-de-clima-en-santo-domingo|pregunta 1]]): de tarde, lo más probable es de 14:00 a 17:00; fuera, la madrugada pesa más que la media mañana. Esa curva no está contada por ánimo; si al verlo hace falta, se cuenta.
 
-**3. Hasta dónde llega y cuánto dura.** Lo más fuerte a que llega el aguacero (ligera / moderada / fuerte):
+**Hasta dónde llega y cuánto dura.** Las clases son las de la OMM, las del contrato. Lo más fuerte a que llega el aguacero (ligera / moderada / fuerte):
 
 | Ánimo | Seca | Lluvias | Dura, la mitad de las veces | Pasa de 3 horas |
 |---|---|---|---|---|
@@ -121,23 +137,41 @@ Los demás empiezan fuera de esa ventana: de noche, de madrugada o temprano en l
 
 Los que llegan a fuerte son los largos: 2 horas o más.
 
-**4. La forma de un aguacero.** La misma para todos:
+**La forma del aguacero:**
 
 - Unos minutos de lluvia ligera y una subida rápida. Kendry: "empieza fuerte, no de inmediato, pero sí es rápido".
-- El pico cae antes de la mitad del aguacero, y la bajada es lenta. En la época de lluvias deja una cola de llovizna.
+- En la época de lluvias deja una cola de llovizna; en la seca, no.
 - El pico, según hasta dónde llega: menos de 2.5 mm/h (ligera), de 2.5 a 10 (moderada), de 10 a 30 (fuerte).
 - **En un aguacero que llega a fuerte, lo fuerte de verdad dura de 20 a 40 minutos.** Antes y después va lluvia moderada, hasta completar una o dos horas de lluvia recia. Así se juntan la investigación, que mide un pico de minutos, y Kendry, que dice que "lo fuerte puede durar 1 a 2 horas". La lectura es de Claude; Kendry dijo que le cuadra.
 
-### Lo que está flojo
+## Lo que está flojo en los números
 
+- **Todo es del aeropuerto**, junto al mar y 22 km al este de la ciudad. En la ciudad los días cargados podrían llover algo más; no hay datos por hora de la ciudad para corregirlo.
+- **Tranquilo y cargado son los dos lados de una pendiente**, no dos cajas; uno de cada cuatro días medidos queda dudoso ([[d-0021-tres-animos-sin-intensidad|D-0021]]).
 - **El pico de 10 a 30 mm/h de un aguacero fuerte** es una lectura del agente de m-0002, sin verificar: ninguna fuente lo mide en un punto. Está en [[por-investigar|Por investigar]].
 - "Ligera, moderada y fuerte" en los partes es el juicio del observador, que puede usar la frontera de Estados Unidos (7.6 mm/h) y no la de la OMM (10).
-- Como en la regla 1, todo es del aeropuerto.
 
-### Cómo se comprueba
+## Lo que se dejó fuera de esta configuración
 
-Sorteando muchos años: los días con lluvia de cada ánimo, los aguaceros por día y el reparto de ligera, moderada y fuerte salen cerca de las tablas. Y sumando los tres ánimos con el reparto de la regla 1, la hora en que llueve da la curva de la estación: lo más lluvioso de 14:00 a 17:00, lo más seco a media mañana.
+- **Las torres lejanas en días tranquilos.** Uno de cada diez días de lluvias tiene nubes de tormenta anotadas tierra adentro y nada más. Es asunto de `visual` y va con el encargo [[v-0002-que-clase-de-nube-hay|v-0002]], en espera.
+- **Que un mes venga seco o lluvioso según el año** (la regla candidata R2 de la investigación). La forma tampoco lo cubre.
 
-## Lo que falta
+---
+
+# Cómo se comprueba
+
+Se comprueba la forma con la configuración de Santo Domingo. Sorteando muchos años (cien o más), tiene que salir:
+
+- el reparto de cada mes, a menos de 3 puntos de su tabla;
+- que un día cargado siga a otro cerca del 40 % en la seca y del 54 % en lluvias, y un día tranquilo a otro cerca del 72 % y del 61 %;
+- que el temporal casi siempre dure un día: racha media de 1.3 días en la seca y 1.5 en lluvias;
+- los días con lluvia de cada ánimo, los aguaceros por día y el reparto de ligera, moderada y fuerte, cerca de sus tablas;
+- sumando los tres ánimos, la hora en que llueve da la curva de la estación: lo más lluvioso de 14:00 a 17:00, lo más seco a media mañana.
+
+Si juntar las tablas de la regla 1 como dice su punto 3 no da eso, se le avisa a `master`.
+
+Y una prueba de que la forma está separada de los números: cambiar la configuración por otra inventada (dos ánimos, otras tablas) no debería pedir tocar el código.
+
+# Lo que falta
 
 Las nubes, la temperatura y el viento, cada una con su regla.
