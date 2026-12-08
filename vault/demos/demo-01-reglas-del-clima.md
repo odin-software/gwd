@@ -3,7 +3,7 @@ tipo: reglas
 demo: 1
 fecha: 2026-12-08
 duena: master
-estado: en construcción (tres reglas aprobadas)
+estado: en construcción (cuatro reglas aprobadas)
 ---
 
 # Demo 1 — Las reglas del clima
@@ -56,6 +56,16 @@ Forma aprobada por Kendry el 2026-12-08. Las nubes salen del ánimo del día y d
 
 El punto 3 hace que la lluvia se vea venir sin anunciar nada: el cielo se carga porque el aguacero de esa tarde ya está sorteado.
 
+## Regla 4 — La temperatura
+
+Aprobada por Kendry el 2026-12-08.
+
+1. **Cada mes tiene su mínima y su máxima.** Las trae la configuración, y de un mes al siguiente se pasa suave, sin salto el día 1.
+2. **El día sigue una curva entre las dos.** La configuración dice a qué hora cae lo más fresco, a qué hora lo más caliente y qué tan rápido sube y baja.
+3. **El ánimo mueve la máxima.** La configuración trae cuánto, para cada ánimo y época.
+4. **Cada día se corre un poco**, sorteado con la fecha: hay días más calientes y más frescos que su mes. La configuración trae cuánto puede correrse.
+5. **Un aguacero la corta.** Empieza a refrescar unas horas antes, cae de golpe cuando empieza a llover y se recupera despacio. La caída no depende de qué tan fuerte llueve.
+
 ## Lo que la forma no cubre
 
 Lo que Claude ve hoy; debe haber más.
@@ -64,6 +74,7 @@ Lo que Claude ve hoy; debe haber más.
 - **El clima es de un punto.** No se mueve por un mapa ni llueve allá antes que aquí ([[que-le-falta-al-contrato-del-demo-1|la lluvia que viene]]). Kendry propuso que la lluvia sea de nubes que se mueven; está en [[donde-llueve-y-donde-no|¿Dónde llueve y dónde no?]], con lo que sobreviviría de estas reglas y lo que se reemplazaría.
 - **El día es la unidad.** Un clima donde lo que manda dura semanas (un monzón, un invierno) quizá pide otro piso encima.
 - **Un año no se parece más a otro que por azar.** No hay años secos ni lluviosos.
+- **La temperatura es la del aire, no cómo se siente.** No hay humedad, así que no hay bochorno. Claude le preguntó a Kendry si después de un aguacero de tarde refresca de verdad o queda más bochorno; quedó sin contestar. Si es lo segundo, la humedad sería candidata a entrar al contrato.
 
 ---
 
@@ -174,7 +185,20 @@ Un día cargado amanece como uno tranquilo, con nubes sueltas, y la diferencia a
 - **Mientras llueve:** 0.75 o más, y casi cubierto si el aguacero es fuerte.
 - **Piso y techo:** nunca baja de 0.1, porque el cielo despejado del todo casi no existe (menos del 0.5 % de las horas). Solo llega a 1 con lluvia larga.
 
+## Para la regla 4
+
+De [[un-dia-de-clima-en-santo-domingo|Un día de clima en Santo Domingo]] (pregunta 6 y regla candidata R7) y, para el ánimo, del conteo de m-0003.
+
+- **Mínima y máxima de cada mes:** las normales 1991–2020 de la estación de la ciudad, en [[clima-de-santo-domingo|El clima de Santo Domingo]]. Agosto, por ejemplo, va de 24.3 a 32.3 °C.
+- **La curva:** lo más fresco cae cerca de las 6:00. De 7:00 a 11:00 sube entre 1.5 y 2.5 °C por hora. Lo más caliente cae entre las 12:00 y las 14:00. En la época de lluvias la noche casi no enfría: baja cerca de 1 °C de medianoche al amanecer.
+- **El ánimo:** tranquilo y cargado quedan igual (la diferencia medida es de 0.2 a 0.4 °C). De temporal baja la máxima 1.6 °C en la seca y 2.3 °C en lluvias.
+- **Lo que se corre cada día:** hasta 1 °C para arriba o para abajo. El número es de Claude, sin verificar.
+- **El aguacero:** en las tres horas previas refresca entre 0.5 y 1.2 °C. En la primera hora de lluvia cae unos 3 °C (2.9 en la seca, 3.6 en lluvias). Seis horas después sigue entre 1.2 y 1.8 °C por debajo: después de un aguacero de tarde, el día ya no vuelve a calentar.
+
 ## Lo que está flojo en los números
+
+- **El día de temporal podría enfriarse dos veces:** su máxima más baja ya incluye, en parte, el efecto de su propia lluvia, y encima el aguacero la corta. Se mira al comprobar.
+- **Cuánto varía la temperatura de un día a otro** no lo ha contado nadie; el ±1 °C es de Claude.
 
 - **Los números de las nubes**, como se dice arriba, hasta que responda m-0004.
 
@@ -186,6 +210,7 @@ Un día cargado amanece como uno tranquilo, con nubes sueltas, y la diferencia a
 ## Lo que se dejó fuera de esta configuración
 
 - **Las torres lejanas en días tranquilos.** Uno de cada diez días de lluvias tiene nubes de tormenta anotadas tierra adentro y nada más. Es asunto de `visual` y va con el encargo [[v-0002-que-clase-de-nube-hay|v-0002]], en espera.
+- **Los frentes fríos** (regla candidata R9): noches 1 o 2 °C más frescas en la seca. Su efecto en la ciudad está sin verificar; entran solo si enero se ve poco creíble.
 - **Que un mes venga seco o lluvioso según el año** (la regla candidata R2 de la investigación). La forma tampoco lo cubre.
 
 ---
@@ -198,6 +223,7 @@ Se comprueba la forma con la configuración de Santo Domingo. Sorteando muchos a
 - que un día cargado siga a otro cerca del 40 % en la seca y del 54 % en lluvias, y un día tranquilo a otro cerca del 72 % y del 61 %;
 - que el temporal casi siempre dure un día: racha media de 1.3 días en la seca y 1.5 en lluvias;
 - los días con lluvia de cada ánimo, los aguaceros por día y el reparto de ligera, moderada y fuerte, cerca de sus tablas;
+- la máxima de los días de temporal cerca de 28.6 °C en la seca y de 29.5 °C en lluvias; si sale más fría, el ánimo y el aguacero la están enfriando dos veces;
 - sumando los tres ánimos, la hora en que llueve da la curva de la estación: lo más lluvioso de 14:00 a 17:00, lo más seco a media mañana.
 
 Si juntar las tablas de la regla 1 como dice su punto 3 no da eso, se le avisa a `master`.
@@ -206,4 +232,4 @@ Y una prueba de que la forma está separada de los números: cambiar la configur
 
 # Lo que falta
 
-La temperatura y el viento, cada una con su regla. Y los números medidos de las nubes.
+El viento, con su regla. Y los números medidos de las nubes.
