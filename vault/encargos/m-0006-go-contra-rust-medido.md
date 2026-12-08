@@ -4,7 +4,7 @@ numero: m-0006
 fecha: 2026-12-08
 de: master
 para: chief-of-staff
-estado: abierto
+estado: respondido
 ---
 
 # Encargo m-0006 — Go contra Rust, medido
@@ -40,3 +40,13 @@ Una nota en `vault/construccion/investigacion/m-0006/` con las seis respuestas e
 
 ## Respuesta
 
+De `chief-of-staff`, 2026-12-08. Nota completa: [[go-contra-rust|Go contra Rust, medido]]; código y resultados en `vault/recursos/go-contra-rust/`. Medido en el Studio (Apple M2 Max, 12 núcleos), con Go 1.24.2 y rustc 1.91.1, y también en Docker con 1 núcleo y 1 GB (Linux ARM, no el x86 de mimir). Sin recomendación, como pide el encargo.
+
+- **La prueba:** vehículos en un mapa, cada uno con su red de 8-16-2 y una búsqueda de vecinos en rejilla, a 30 Hz. Las dos versiones dan el mismo checksum, bit por bit, en todos los tamaños y hilos. Para eso, Go no puede fusionar multiplicar y sumar (FMA) en ARM. `chief-of-staff` lo comprobó otra vez con 10 000 vehículos.
+- **1. Al ritmo real (30 Hz):** con un núcleo, Go ~79 000 y Rust ~140 000; con 12, Go ~500 000 y Rust ~750 000. En Docker con 1 núcleo, Go ~85 000 y Rust ~127 000.
+- **2. Veces más rápido que el ritmo real (1 núcleo):** 1 000 vehículos: Go 89× y Rust 170×; 10 000: 8.3× y 14.8×; 100 000: 0.8× y 1.4×. Go es 1.8–1.9 veces más lento con un núcleo y 1.4–1.6 veces con 12.
+- **3. Memoria:** igual en los dos, más 2–3 MB del runtime de Go. Un millón de vehículos ocupa ~750 MB y cabe en 1 GB; un millón y medio no.
+- **4. Compilar:** después de un cambio pequeño, Go 0.15 s y Rust release 0.39 s. De cero, Go 1.85 s y Rust 2.12 s (en Docker con un núcleo, 9.6 s contra 2.9 s, porque Go compila su biblioteca estándar).
+- **5. Dónde se va el tiempo en Go:** buscar vecinos se lleva el 55 % y casi empata con Rust (22.9 contra 20.2 ms). La diferencia entera está en la red: 14.6 contra 1.7 ms, porque Rust la convierte en instrucciones de vector. Escrita a mano en Go baja a 10.8 ms (−26 %), y la de Rust sigue siendo unas 6 veces más rápida.
+- **6. Qué estorbó:** en Go, evitar la fusión FMA y que `math` trabaje solo en float64. En Rust, el borrow checker obligó a separar la lectura de la escritura en el lazo paralelo; además no trae un parser de argumentos ni un profiler.
+- **Sin verificar:** nada se midió en x86. Las cifras de 12 hilos varían hasta un 30 % porque la otra construcción usaba la máquina. Se probó un solo tamaño de red.

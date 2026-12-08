@@ -21,3 +21,7 @@ Kendry preguntó cómo iba la simulación. Claude contestó que no había códig
 ## 4. Encargos m-0005, m-0006 y m-0007
 
 `master` mandó m-0005 (construir la simulación del Demo 1 en Go) y m-0006 (Go contra Rust, medido). Se lanzaron dos agentes en paralelo, cada uno en su worktree. El mismo día m-0005 cambió (D-0024: los aguaceros son de la zona, contrato v3 con `lluvia_cerca`), y se le reenvió el cambio al agente. Llegó m-0007 (la lluvia en las cercanías) y lo resolvió el agente `cercanias`. Resultado en [[lluvia-en-las-cercanias|La lluvia en las cercanías]]. Claude comprobó contra el CSV las cifras por ánimo y contestó el encargo.
+
+## 5. m-0006 terminado, m-0005 en revisión
+
+`bench` terminó m-0006 después de dos entregas a medias. Claude comprobó que Go y Rust dan el mismo checksum, hizo el merge (`aa1cd40`) y contestó el encargo: Go es 1.8–1.9 veces más lento en un núcleo, y la diferencia está en las redes, no en buscar vecinos. `sim` terminó m-0005. Un revisor aparte no encontró nada que bloquee el merge y pidió cinco arreglos, que se le devolvieron a `sim`.
