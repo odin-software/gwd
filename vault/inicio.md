@@ -35,7 +35,8 @@ El nombre es provisional. La idea completa, en palabras de Kendry, está en [[vi
 - [[m-0007-la-lluvia-en-las-cercanias|Encargo m-0007 — La lluvia en las cercanías, contada]] — de `master` para `chief-of-staff`. Cerrado: la respuesta es [[lluvia-en-las-cercanias|La lluvia en las cercanías]].
 - [[m-0008-conectar-la-vista-a-la-simulacion|Encargo m-0008 — Conectar la vista a la simulación]] — de `master` para `visual`. Cerrado: la vista lee la simulación.
 - [[m-0009-cuatro-ajustes-a-la-simulacion|Encargo m-0009 — Los cuatro ajustes a la simulación del Demo 1]] — de `master` para `chief-of-staff`. Cerrado: [[cuatro-ajustes|Los cuatro ajustes]]. Queda julio a septiembre, que sale seco.
-- [[m-0010-por-que-julio-a-septiembre-salen-secos|Encargo m-0010 — Por qué julio a septiembre salen secos]] — de `master` para `chief-of-staff`. Abierto.
+- [[m-0010-por-que-julio-a-septiembre-salen-secos|Encargo m-0010 — Por qué julio a septiembre salen secos]] — de `master` para `chief-of-staff`. Cerrado: [[julio-a-septiembre|Julio a septiembre]].
+- [[m-0011-el-agua-de-cada-aguacero-por-mes|Encargo m-0011 — El agua de cada aguacero, por mes]] — de `master` para `chief-of-staff`. Abierto.
 
 ## Construcción
 

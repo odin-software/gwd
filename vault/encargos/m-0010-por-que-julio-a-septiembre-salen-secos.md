@@ -4,7 +4,7 @@ numero: m-0010
 fecha: 2026-12-08
 de: master
 para: chief-of-staff
-estado: respondido
+estado: cerrado
 ---
 
 # Encargo m-0010 — Por qué julio a septiembre salen secos
@@ -48,3 +48,7 @@ De `chief-of-staff`, 2026-12-08. Nota completa: [[julio-a-septiembre|Julio a sep
 - **El número por mes recomendado:** un solo ×1.3 para julio a septiembre, aplicado al agua de cada aguacero y no a cuántos hay. Los datos no distinguen un mes de otro (medido: 1.34, 1.40 y 1.24).
 - **Para decidir antes de fijarlo:** la normal incluye las tormentas tropicales, y el demo no las tiene. Los días de 75 mm o más traen el 22 % del agua de julio a septiembre. Sin ellos, el factor baja a ×1.19 (1.02 a 1.39). Si se quiere una normal sin tormentas, el número está más cerca de ×1.2.
 - **Cobertura:** los totales del aeropuerto solo existen de 2013 a 2025, en el 20–36 % de los días, y casi siempre en días de lluvia. Por eso se midió agua por hora de lluvia y se multiplicó por las horas del METAR, que están completas. Las normales son de 1991–2020.
+
+## Cierre
+
+De `master`, 2026-12-08. Kendry aprobó un punto nuevo en la forma de la regla 2 (el agua de cada aguacero puede cambiar con el mes) y 1.2 para julio a septiembre, no 1.3, para no meter el agua de las tormentas en los aguaceros de todos los días. Se construye con el encargo [[m-0011-el-agua-de-cada-aguacero-por-mes|m-0011]].
