@@ -56,11 +56,13 @@ func epocas(c *clima.Clima) (seca, lluvias int) {
 
 // El reparto de cada mes, a menos de 3 puntos de su tabla.
 //
-// No se cumple en junio (unos 5 puntos) ni en diciembre (unos 3.5): la tabla de pegado es de la
-// época entera, y en un mes cuyo reparto se aparta del de su época (junio es más tranquilo que
-// el resto de lluvias; diciembre, más cargado que el resto de la seca) el pegado lo arrastra
-// hacia la época. Es lo que la regla pide avisar a master. La prueba exige los 3 puntos en los
-// otros diez meses y deja anotados esos dos, con un tope de 6.
+// Junio y diciembre se dejan fuera de esos 3 puntos: Kendry lo decidió el 2026-12-08 (encargo
+// m-0009, punto 4). Salen a unos 5 puntos (junio, más tranquilo que la tabla) y 3.5 (diciembre,
+// más cargado) porque la tabla de pegado es de la época entera, y un mes cuyo reparto se aparta
+// del de su época (junio es más tranquilo que el resto de lluvias; diciembre, más cargado que el
+// resto de la seca) queda arrastrado hacia ella. Arreglarlo pediría un pegado por mes; 4 puntos
+// de junio son un día tranquilo más al mes, y se espera a ver si se nota. Para esos dos meses la
+// prueba pide 6 puntos, para que lo que ya se sabe no esconda que empeora.
 func TestRegla1RepartoPorMes(t *testing.T) {
 	m, r := santoDomingo(t)
 	cfg := m.Clima.Config()
@@ -72,9 +74,6 @@ func TestRegla1RepartoPorMes(t *testing.T) {
 			tope := 0.03
 			if conocidos[mes] {
 				tope = 0.06
-				if d > 0.03 {
-					t.Logf("aviso a master: mes %d, %s: %.1f %% contra %.0f %% de la tabla", mes+1, cfg.Animos[a], 100*s, 100*cfg.RepartoPorMes[mes][a])
-				}
 			}
 			if d > tope {
 				t.Errorf("mes %d, %s: %.1f %% contra %.0f %%", mes+1, cfg.Animos[a], 100*s, 100*cfg.RepartoPorMes[mes][a])
@@ -148,9 +147,9 @@ func TestRegla2LoQueCaeAqui(t *testing.T) {
 	}
 }
 
-// La máxima de los días de temporal cerca de 28.6 °C (seca) y 29.5 °C (lluvias). La regla dice:
-// si sale más fría, el ánimo y el aguacero la están enfriando dos veces. Sale más fría (unos
-// 0.4 y 0.9 °C): se deja pasar hasta 1.2 °C y se anota para master.
+// La máxima de los días de temporal cerca de 28.6 °C (seca) y 29.5 °C (lluvias), a 0.3 °C.
+// Hasta m-0009 salía más fría (el ánimo y el aguacero la enfriaban dos veces) y se dejaba pasar
+// hasta 1.2 °C; ahora lo que el temporal le quita a la máxima está ajustado para dar lo medido.
 func TestRegla4MaximaDelTemporal(t *testing.T) {
 	m, r := santoDomingo(t)
 	cfg := m.Clima.Config()
@@ -161,18 +160,16 @@ func TestRegla4MaximaDelTemporal(t *testing.T) {
 		medido float64
 	}{{seca, 28.6}, {lluvias, 29.5}} {
 		s := r.MaxSumaAnimo[tp][c.e] / float64(r.DiasAnimo[tp][c.e])
-		if s < c.medido-0.1 {
-			t.Logf("aviso a master: máxima del temporal en %s %.1f °C, medido %.1f: se enfría dos veces", m.Clima.NombreEpoca(c.e), s, c.medido)
-		}
-		if math.Abs(s-c.medido) > 1.2 {
-			t.Errorf("máxima del temporal en %s: %.1f °C, medido %.1f", m.Clima.NombreEpoca(c.e), s, c.medido)
+		if math.Abs(s-c.medido) > 0.3 {
+			t.Errorf("máxima del temporal en %s: %.2f °C, medido %.1f", m.Clima.NombreEpoca(c.e), s, c.medido)
 		}
 	}
 }
 
 // Sumando los ánimos, lo más lluvioso cae de 14:00 a 17:00 y la media mañana es más seca que el
 // promedio del día. (La estación dice que en la seca lo más seco es la madrugada, no la media
-// mañana; la prueba pide lo que se cumple en las dos épocas.)
+// mañana; la prueba pide lo que se cumple en las dos épocas.) Hasta m-0009 los aguaceros duraban
+// de más y el pico se corría hasta las 18:00; con las duraciones de la estación vuelve a su sitio.
 func TestRegla2HoraDeLaLluvia(t *testing.T) {
 	m, r := santoDomingo(t)
 	for e := range m.Clima.Config().Epocas {
@@ -185,18 +182,67 @@ func TestRegla2HoraDeLaLluvia(t *testing.T) {
 				mejor = h
 			}
 		}
-		// La estación tiene su hora más lluviosa a las 17 y la tarde casi pareja de 14 a 18; la
-		// simulación la corre una hora (sus aguaceros duran más). Se pide que la más lluviosa caiga
-		// de 14 a 18 y que el tramo de 14:00 a 17:00 llueva al menos el 85 % de esa hora.
-		if mejor < 14 || mejor > 18 {
-			t.Errorf("%s: la hora más lluviosa es %d", m.Clima.NombreEpoca(e), mejor)
-		}
-		if tramo := (p[14] + p[15] + p[16]) / 3; tramo < 0.85*p[mejor] {
-			t.Errorf("%s: de 14:00 a 17:00 llueve %.3f, la hora más lluviosa %.3f", m.Clima.NombreEpoca(e), tramo, p[mejor])
+		if mejor < 14 || mejor > 16 {
+			t.Errorf("%s: la hora más lluviosa empieza a las %d", m.Clima.NombreEpoca(e), mejor)
 		}
 		if manana := (p[9] + p[10] + p[11]) / 3; manana >= total {
 			t.Errorf("%s: la media mañana (%.3f) no es más seca que el día (%.3f)", m.Clima.NombreEpoca(e), manana, total)
 		}
+	}
+}
+
+// Sumando los ánimos, los aguaceros duran lo que cuenta la estación (m-0002, pregunta 2): hasta
+// 1 hora el 58 % en la seca y el 51 % en lluvias; más de 3 horas, el 8 % y el 16 %. Y hay unos 66
+// al año en la seca y 139 en lluvias. A 3 puntos y a 5 %.
+func TestRegla2CuantoDura(t *testing.T) {
+	m, r := santoDomingo(t)
+	seca, lluvias := epocas(m.Clima)
+	for _, c := range []struct {
+		e                     int
+		corta, larga, porAnio float64
+	}{{seca, 0.58, 0.08, 66}, {lluvias, 0.51, 0.16, 139}} {
+		nombre := m.Clima.NombreEpoca(c.e)
+		if s := medida.Parte(r.DurCorta[c.e], r.DurTotal[c.e]); math.Abs(s-c.corta) > 0.03 {
+			t.Errorf("%s: %.1f %% duran hasta 1 hora, la estación %.0f %%", nombre, 100*s, 100*c.corta)
+		}
+		if s := medida.Parte(r.DurLarga[c.e], r.DurTotal[c.e]); math.Abs(s-c.larga) > 0.03 {
+			t.Errorf("%s: %.1f %% duran más de 3 horas, la estación %.0f %%", nombre, 100*s, 100*c.larga)
+		}
+		if n := float64(r.DurTotal[c.e]) / float64(r.Anios); math.Abs(n/c.porAnio-1) > 0.05 {
+			t.Errorf("%s: %.0f aguaceros al año, la estación %.0f", nombre, n, c.porAnio)
+		}
+	}
+}
+
+// La lluvia de cada mes, a 15 % de las normales 1991-2020, y la del año a 10 %. Es el ajuste de
+// los picos de m-0009, que se hizo para eso (el pico en un punto no está medido).
+//
+// Julio, agosto y septiembre no cuadran: salen con tres cuartos de su normal. Sus ánimos son
+// menos tormentosos que los de octubre (menos temporal) y aun así la normal llueve más, así que
+// subir los picos, que valen igual para todos los meses, no los arregla sin pasarse en los demás.
+// Es lo que m-0009 dejó para decidir; la prueba les pide al menos 65 %, para que no empeoren.
+func TestRegla2LluviaDelMes(t *testing.T) {
+	_, r := santoDomingo(t)
+	normal := []float64{68, 59, 54, 86, 151, 119, 157, 195, 192, 177, 148, 77}
+	cortos := map[int]bool{6: true, 7: true, 8: true} // julio a septiembre
+	anio, anioNormal := 0.0, 0.0
+	for mes := 0; mes < 12; mes++ {
+		mm := r.MmMes[mes] / float64(r.Anios)
+		anio += mm
+		anioNormal += normal[mes]
+		parte := mm / normal[mes]
+		if cortos[mes] {
+			if parte < 0.65 || parte > 1.15 {
+				t.Errorf("mes %d: %.0f mm, normal %.0f", mes+1, mm, normal[mes])
+			}
+			continue
+		}
+		if math.Abs(parte-1) > 0.15 {
+			t.Errorf("mes %d: %.0f mm, normal %.0f", mes+1, mm, normal[mes])
+		}
+	}
+	if math.Abs(anio/anioNormal-1) > 0.10 {
+		t.Errorf("el año: %.0f mm, normal %.0f", anio, anioNormal)
 	}
 }
 

@@ -49,20 +49,71 @@ pegado = {
 
 # --- Regla 2, puntos 1 a 4 ---------------------------------------------------------
 llueve = {"tranquilo": (0.13, 0.19), "cargado": (0.61, 0.59), "temporal": (0.77, 0.89)}
-segundo = {"tranquilo": (0.0, 0.0), "cargado": (0.25, 0.25), "temporal": (0.40, 0.60)}
 ventana = {"tranquilo": (0.26, 0.15), "cargado": (0.77, 0.73), "temporal": (0.49, 0.44)}
 fuerza = {  # ligera, moderada, fuerte; seca y lluvias
     "tranquilo": ([81, 17, 1], [76, 21, 3]),
     "cargado": ([64, 27, 9], [54, 33, 13]),
     "temporal": ([60, 28, 13], [44, 32, 24]),
 }
-# Duración en horas como tabla de cuantiles [parte, horas]. La regla da la mediana y qué parte
-# pasa de 3 horas; el mínimo (15 min) y el máximo los puso chief-of-staff.
-duracion = {
-    "tranquilo": ([[0, 0.25], [0.5, 1], [0.9, 3], [1, 6]], [[0, 0.25], [0.5, 1], [0.9, 3], [1, 6]]),
-    "cargado": ([[0, 0.25], [0.5, 2], [0.75, 3], [1, 7]], [[0, 0.25], [0.5, 1], [0.75, 3], [1, 7]]),
-    "temporal": ([[0, 0.25], [0.5, 2], [0.52, 3], [1, 9]], [[0, 0.25], [0.333, 3], [0.5, 4], [1, 12]]),
-}
+FUERTE_MINIMA_HORAS = 2  # "Los que llegan a fuerte son los largos: 2 horas o más" (regla 2)
+
+# --- Cuántos aguaceros y cuánto duran (encargo m-0009) --------------------------------------
+# Hasta m-0009 la duración era una tabla armada por Claude con la mediana y la parte que pasa
+# de 3 horas de cada ánimo, y daba aguaceros más largos que los que cuenta la estación. Ahora
+# sale de los mismos episodios con que la estación cuenta la duración (q2_episodios.csv, m-0002:
+# lluvia seguida, un hueco seco de menos de 60 minutos no corta), cada uno con el ánimo del día
+# en que empieza (dias_animo.csv, m-0003). Sumando los ánimos da lo que mide la estación.
+dia_animo = {}
+dias_de = Counter()
+for f in leer("animos/dias_animo.csv")[1:]:
+    a = [k for k, v in NOMBRE_CSV.items() if v == f[2]][0]
+    dia_animo[f[0]] = a
+    dias_de[(a, f[1])] += 1
+dur_de = {(a, e): [] for a in ANIMOS for e in EPOCAS}
+dias_con = {(a, e): set() for a in ANIMOS for e in EPOCAS}
+_ep = leer("estaciones/q2_episodios.csv")
+for f in _ep[1:]:
+    fecha, e = f[_ep[0].index("inicio")][:10], f[_ep[0].index("epoca")]
+    if fecha in dia_animo:
+        a = dia_animo[fecha]
+        dur_de[(a, e)].append(float(f[_ep[0].index("dur_min")]))
+        dias_con[(a, e)].add(fecha)
+
+# Cuántos aguaceros por día: la simulación da uno o dos a los días con lluvia (llueve, de la
+# regla), así que "segundo" sale de los episodios por día de la estación. Con más de dos por
+# día (temporal en lluvias, 2.09 por día con lluvia), se queda en 1 y falta un poco.
+segundo = {a: tuple(r(min(1.0, max(0.0, len(dur_de[(a, e)]) / dias_de[(a, e)] / llueve[a][i] - 1)), 2)
+                    for i, e in enumerate(EPOCAS)) for a in ANIMOS}
+
+# La tabla de cuantiles [parte, horas] lleva la parte de los episodios que dura hasta cada una de
+# estas horas. Entre dos puntos la simulación va en línea recta. Lo más corto, 15 minutos (de
+# chief-of-staff); lo más largo, lo más largo medido, sin pasar de 18 horas (un aguacero no
+# puede durar más de un día: la simulación solo mira el de ayer y el de hoy).
+NUDOS_HORAS = [0.5, 0.75, 1, 1.5, 2, 3, 4, 6, 9, 12]
+
+
+def tabla_de_duracion(d, f_fuerte):
+    """Los que llegan a fuerte duran al menos FUERTE_MINIMA_HORAS: la simulación sortea la
+    duración de la tabla y a los fuertes la sube a ese mínimo. Para que, contando todos, la parte
+    que dura hasta una hora sea la medida, la tabla lleva más cortos: por debajo del mínimo, la
+    parte medida dividida entre la de los que no son fuertes."""
+    n = len(d)
+    hasta = lambda h: sum(1 for x in d if x <= 60 * h) / n
+    tope = hasta(FUERTE_MINIMA_HORAS)
+    t = [[0, 0.25]]
+    for h in NUDOS_HORAS:
+        p = hasta(h)
+        if h < FUERTE_MINIMA_HORAS:
+            p = min(p / (1 - f_fuerte), tope)
+        if p >= 0.999:
+            break
+        t.append([r(p), h])
+    t.append([1, max(t[-1][1] + 0.5, min(18.0, math.ceil(max(d) / 30) / 2))])
+    return t
+
+
+duracion = {a: tuple(tabla_de_duracion(dur_de[(a, e)], fuerza[a][i][2] / 100) for i, e in enumerate(EPOCAS))
+            for a in ANIMOS}
 
 episodios = leer("estaciones/q2_episodios.csv")
 cab = episodios[0]
@@ -194,11 +245,18 @@ config = {
                     "no_llegan_por_dia": no_llegan[a][i],
                     "no_llegan_hora": hora_no_llegan[a],
                 } for i, e in enumerate(EPOCAS)} for a in ANIMOS},
+            # Los picos (m-0009) son un ajuste para que el total del mes cuadre con las
+            # normales, no una medida: el pico en un punto no lo midió nadie. Antes iban de 0.3 a
+            # 2.5, de 2.5 a 10 y de 10 a 30 mm/h, con lluvia recia a 6. Se subieron dentro de
+            # cada clase del contrato (lo fuerte, sin pasar de 50 mm/h) hasta que los meses de
+            # la seca, mayo, junio, octubre y noviembre dan su normal en promedio. Julio a
+            # septiembre siguen cortos, y con picos no se arreglan (vault/construccion/
+            # investigacion/m-0009/cuatro-ajustes.md).
             "clases": [
-                {"nombre": "ligera", "pico": [0.3, 2.5], "duracion_minima_horas": 0},
-                {"nombre": "moderada", "pico": [2.5, 10], "duracion_minima_horas": 0},
-                {"nombre": "fuerte", "pico": [10, 30], "duracion_minima_horas": 2,
-                 "lo_fuerte_minutos": [20, 40], "recio_minutos": [60, 120], "nivel_recio": 6},
+                {"nombre": "ligera", "pico": [1, 2.5], "duracion_minima_horas": 0},
+                {"nombre": "moderada", "pico": [5, 10], "duracion_minima_horas": 0},
+                {"nombre": "fuerte", "pico": [30, 50], "duracion_minima_horas": FUERTE_MINIMA_HORAS,
+                 "lo_fuerte_minutos": [20, 40], "recio_minutos": [60, 120], "nivel_recio": 9},
             ],
             "forma": {
                 "entrada_minutos": 5, "nivel_entrada": 0.8,
@@ -246,7 +304,10 @@ config = {
             "minima_por_mes": minima,
             "maxima_por_mes": maxima,
             "curva": curva_t,
-            "animo_en_la_maxima": {"seca": {"temporal": -1.6}, "lluvias": {"temporal": -2.3}},
+            # Lo medido (regla 4) es −1.6 en la seca y −2.3 en lluvias, pero esa diferencia ya
+            # incluye la lluvia del propio día, y aquí el aguacero la corta otra vez. Con m-0009 se
+            # baja hasta que la máxima de los días de temporal da la medida: 28.6 y 29.5 °C.
+            "animo_en_la_maxima": {"seca": {"temporal": -1.2}, "lluvias": {"temporal": -1.2}},
             "desvio_del_dia": 1.0,
             "aguacero": aguacero_t,
         },
