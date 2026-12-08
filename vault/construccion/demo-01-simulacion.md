@@ -180,3 +180,32 @@ Lo que enseñó construirlo, para [[como-se-hablan-dos-sistemas-sin-conocerse|¿
 
 - El código, la configuración y el `LEEME.md`: `demos/demo-01/sim/`.
 - Las tablas completas de los 200 años: [[medir-200-anios|Lo simulado al lado de lo medido]].
+
+## Anexo del 2026-12-08: los cuatro ajustes de m-0009
+
+Lo de arriba es cierto en `b164f4a` y se queda como estaba. Kendry aprobó las cuatro recomendaciones de "Lo que hay que decidir", y el encargo [[m-0009-cuatro-ajustes-a-la-simulacion|m-0009]] las hizo en el commit `bb8c52e`, solo con números de la configuración. El detalle, con las tablas para la nota de reglas, está en [[cuatro-ajustes|Los cuatro ajustes]]; la medida completa, en el anexo de [[medir-200-anios|Lo simulado al lado de lo medido]].
+
+| | Antes | Después | Medido |
+|---|---|---|---|
+| Duran hasta 1 hora, seca / lluvias | 26 % / 34 % | 58 % / 53 % | 58 % / 51 % |
+| Duran más de 3 horas, seca / lluvias | 28 % / 34 % | 8 % / 14 % | 8 % / 16 % |
+| Aguaceros al año, seca / lluvias | 59 / 118 | 68 / 140 | ~66 / ~139 |
+| Lluvia del año | 1 114 mm | 1 347 mm | 1 483 mm |
+| Julio a septiembre | 96, 110, 117 mm | 122, 142, 143 mm | 157, 195, 192 mm |
+| Máxima del temporal, seca / lluvias | 28.2 / 28.6 °C | 28.5 / 29.5 °C | 28.6 / 29.5 °C |
+| Hora más lluviosa | 16:00 a 18:00 | 15:00 | 15:00 en la seca, 17:00 en lluvias |
+
+1. **Los aguaceros** duran lo que cuenta la estación: la tabla por ánimo sale ahora de los episodios de la estación con el ánimo del día (antes la había armado Claude). También hay más por día con lluvia, contados igual. Los fuertes siguen durando al menos 2 horas.
+2. **La lluvia del año:** los picos subieron dentro de cada clase (ligera 1–2.5, moderada 5–10, fuerte 30–50 mm/h, lluvia recia 9). Es un ajuste para que el total cuadre. Cuadran la seca, mayo, junio, octubre y noviembre; **julio a septiembre se quedan en tres cuartos**, y ningún pico los arregla sin pasarse en los otros meses. Queda para decidir, con una recomendación en la nota.
+3. **El temporal** le quita 1.2 °C a la máxima en las dos épocas (antes 1.6 y 2.3).
+4. **Junio y diciembre** se dejan así; la prueba lo dice.
+
+La máxima del temporal pasa ahora a 0.3 °C. La hora de la lluvia pide que de 14:00 a 17:00 llueva al menos el 90 % de la hora más lluviosa; el "lo más lluvioso de 14:00 a 17:00" de la nota no lo cumple ni la estación en lluvias (su hora más lluviosa es la de las 17:00), y queda dicho para `master`. Hay dos pruebas nuevas: la duración y la lluvia por grupos de meses. Todas pasan en cuatro tramos de 150 años, salvo el reparto de los ánimos por mes, de antes de m-0009, que en otros tramos sale a 3.5 puntos en mayo y octubre. Las huellas cambiaron con la configuración y dan lo mismo en darwin/arm64, darwin/amd64 y linux/amd64:
+
+| Corrida | Huella |
+|---|---|
+| 2026, cada 10 minutos, Santo Domingo y el lugar | `24b69eb215ecaa8bdcb77793dfd5c4496cfdd3c3ebaa4df9c48e02ba7dfaa4ea` |
+| 2031, cada 7 minutos | `c75bd0f321a466dfb6f8ed0664641aabe68bd8a68e3f65ccb0471df3f23408e3` |
+| El mundo inventado con el charco, 2026 | `735480056e82a4c927af1dd19385de6298164ed5572ba1c8d9c7ddd7214d717d` |
+
+La del mundo inventado no cambió con m-0009: ya era esa en `main`. La `b6d4919f…` de la tabla de arriba no corresponde a `main`; se debió de sacar antes de un arreglo posterior.

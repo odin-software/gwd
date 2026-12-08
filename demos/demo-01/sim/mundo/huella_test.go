@@ -14,13 +14,14 @@ import (
 
 // La huella de enero de 2026 (una muestra cada 30 minutos, todos los valores bit por bit) es la
 // misma en cualquier máquina. Se sacó en darwin/arm64 y dio lo mismo en darwin/amd64 y en
-// linux/amd64 el 2026-12-08. Si esta prueba falla en otra máquina, una fecha no da el mismo día
+// linux/amd64 el 2026-12-08; se volvió a sacar el mismo día, en las tres, cuando m-0009 cambió
+// los números del clima. Si esta prueba falla en otra máquina, una fecha no da el mismo día
 // ahí; si falla en todas, cambió el clima (y hay que sacar la huella de nuevo a propósito).
-const huellaEnero2026 = "12c6baa05c69508f1f566f5b3e2ab8fdcba230d83e90a59059b1904c1d3575f7"
+const huellaEnero2026 = "082b32ca3a1b8336ec14a9e2c06377f7f6aba88ac69fb3eba57d92c1f3d1d7f1"
 
 // La de agosto de 2026 pasa por la época de lluvias: aguaceros con lo fuerte, mojado y lluvia
 // de cerca. Se sacó igual, en las tres máquinas.
-const huellaAgosto2026 = "6af77dd8f84d81365bfcdcfc209d8169b2551b5013a0d8c06c7bbd79ffde0a70"
+const huellaAgosto2026 = "e23f600579002cae983dfe6949f4f5b37ebd1d0e36ce0381b38c2e2484abd35e"
 
 func TestHuellaDeEnero(t *testing.T) {
 	if got, _, _ := huella(t, 1); got != huellaEnero2026 {

@@ -104,7 +104,7 @@ La orden tiene que ir con `Content-Type: application/json` (si no, 415) y sin na
 go run ./cmd/sim -mundo config/pruebas/inventado.json -cosa config/pruebas/charco.json
 ```
 
-**Las pruebas.** `go test ./...` corre las comprobaciones de las dos notas de reglas (150 años sorteados), el salto contra la llegada (valores, `lluvia_cerca` y momento), la configuración inventada, las huellas de enero y de agosto de 2026, que tienen que dar igual en cualquier máquina, y el servidor (órdenes, Host, Origin, parámetros y CSV).
+**Las pruebas.** `go test ./...` corre las comprobaciones de las dos notas de reglas (150 años sorteados; desde m-0009, también la duración de los aguaceros y la lluvia de cada mes), el salto contra la llegada (valores, `lluvia_cerca` y momento), la configuración inventada, las huellas de enero y de agosto de 2026, que tienen que dar igual en cualquier máquina, y el servidor (órdenes, Host, Origin, parámetros y CSV).
 
 ```sh
 go vet ./... && go test ./...
