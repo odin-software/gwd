@@ -22,7 +22,7 @@ En cada momento existen estos nueve valores: los seis datos de la definición (e
 | `sol_altura` | Qué tan alto está el sol sobre el horizonte. Negativo es de noche. | Grados | −90 a 90 |
 | `sol_rumbo` | Hacia dónde está el sol. 0 es el norte, 90 el este, 180 el sur, 270 el oeste. | Grados | 0 a 360 |
 | `lluvia` | Con qué fuerza llueve ahora. Cero es que no llueve. | Milímetros por hora | 0 en adelante |
-| `nubes` | Qué parte del cielo está cubierta. 0 es despejado; 1, cubierto del todo. | Fracción | 0 a 1 |
+| `nubes` | Qué parte del cielo está cubierta por nube baja y media, la que se ve como nube; los cirros altos no cuentan. 0 es despejado; 1, cubierto del todo. | Fracción | 0 a 1 |
 | `temperatura` | Los grados que hace | Grados Celsius | Sin tope; en Santo Domingo, entre unos 18 y 36 |
 | `viento_fuerza` | Qué tan fuerte sopla. Cero es calma. | Kilómetros por hora | 0 en adelante |
 | `viento_rumbo` | De dónde viene el viento, igual que el rumbo del sol | Grados | 0 a 360 |
@@ -84,4 +84,5 @@ La columna `mojado` también está escrita a mano, con una cuenta provisional: s
 - **Versión 1, 29 de noviembre de 2026.** La primera.
 - El mismo día se agregaron las órdenes del taller, después de que se escogió el medio de la vista.
 - El mismo día se corrigió la guía de la lluvia con las clases verificadas de la OMM. Los datos del contrato no cambiaron.
+- **Aclaración del 8 de diciembre de 2026, sin cambiar de versión.** `nubes` cuenta la nube baja y media; los cirros quedan fuera por ahora (regla 3 de [[demo-01-reglas-del-clima|Las reglas del clima]]).
 - **Versión 2, 8 de diciembre de 2026.** Se agregó `mojado`, que deja el sistema de mojarse ([[d-0019-mojado-es-un-dato-de-cada-cosa|D-0019]]). El día de ejemplo ganó esa columna. La pregunta de `ir_a` quedó contestada en [[d-0020-el-clima-se-sortea-en-dos-pisos|D-0020]]: sí, ve el mismo día.

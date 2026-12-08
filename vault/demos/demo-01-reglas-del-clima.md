@@ -3,7 +3,7 @@ tipo: reglas
 demo: 1
 fecha: 2026-12-08
 duena: master
-estado: en construcción (cinco reglas aprobadas)
+estado: las cinco reglas aprobadas
 ---
 
 # Demo 1 — Las reglas del clima
@@ -51,10 +51,11 @@ Forma aprobada por Kendry el 2026-12-08. Las nubes salen del ánimo del día y d
 
 1. **Cada ánimo tiene su curva del día:** cuánta nube hay a cada hora en un día de ese ánimo sin lluvia. La trae la configuración.
 2. **Cada día se corre un poco de su curva.** Con la fecha como semilla se sortea si viene algo más nublado o más limpio, para que dos días del mismo ánimo no sean idénticos. La configuración trae cuánto puede correrse.
-3. **Un aguacero carga el cielo.** Las nubes suben desde unas horas antes, se quedan altas mientras llueve y bajan despacio después. Cuanto más fuerte el aguacero, más cubierto. La configuración trae cuánto y desde cuándo.
-4. **Hay un piso y un techo**, que trae la configuración.
+3. **Alrededor de su curva, la nube se mueve sola.** Sube y baja de a poco a lo largo del día, sorteada con la fecha; la configuración trae cuánto. Agregado tras el conteo de m-0004, aprobado por Kendry el 2026-12-08.
+4. **Un aguacero carga el cielo.** Las nubes suben desde unas horas antes, se quedan altas mientras llueve y bajan despacio después. Cuanto más fuerte el aguacero, más cubierto. La configuración trae cuánto y desde cuándo.
+5. **Hay un piso y un techo**, que trae la configuración.
 
-El punto 3 hace que la lluvia se vea venir sin anunciar nada: el cielo se carga porque el aguacero de esa tarde ya está sorteado.
+El punto 4 hace que la lluvia se vea venir sin anunciar nada: el cielo se carga porque el aguacero de esa tarde ya está sorteado.
 
 ## Regla 4 — La temperatura
 
@@ -181,7 +182,7 @@ Los que llegan a fuerte son los largos: 2 horas o más.
 
 Medido por el encargo [[m-0004-las-nubes-por-animo-y-hora|m-0004]] en los mismos 21 años de partes ([[nubes-por-animo-y-hora|informe]]). Reemplaza los números que Claude había armado.
 
-**Qué nube se cuenta.** La baja y media, bajo unos 3 000 m: la que se ve como nube. Los cirros altos quedan fuera. *Esto es recomendación de `chief-of-staff` y de Claude; falta el sí de Kendry.*
+**Qué nube se cuenta.** La baja y media, bajo unos 3 000 m: la que se ve como nube. Los cirros altos quedan fuera por ahora y esperan con el encargo [[v-0002-que-clase-de-nube-hay|v-0002]]. Lo recomendaron `chief-of-staff` y Claude; Kendry lo aprobó el 2026-12-08.
 
 **La curva de cada ánimo.** Parte del cielo cubierta, de 0 a 1, lejos de la lluvia. La curva completa, hora por hora, es `p1_curva_por_animo_y_hora.csv` en `vault/recursos/clima-santo-domingo/nubes/`. En corto (seca / lluvias):
 
@@ -207,7 +208,7 @@ Se va al doble de lento de lo que llega. La fuerza casi no cambia la forma.
 
 **Piso y techo.** Nunca baja de 0.1: el cielo despejado del todo es 1 hora de cada 700. Cubierto del todo, 1 de cada 4 horas de lluvia y casi nunca sin ella.
 
-**Lo que el conteo encontró y la forma no tiene todavía.** Una hora sola se aparta de la curva el doble que un día entero: el cielo real salta de hora en hora entre pocas nubes, dispersas y nublado. Con la forma de hoy, el cielo saldría más parejo que el de verdad. *Pendiente de decidir con Kendry.*
+**Lo que se mueve dentro del día.** Una hora sola se aparta de su curva el doble que un día entero: cerca de 0.17 para arriba o para abajo, lo normal (0.21 en temporal). El cielo real pasa de pocas nubes a dispersas y a nublado de una hora a otra.
 
 ## Para la regla 4
 
@@ -275,4 +276,4 @@ Y una prueba de que la forma está separada de los números: cambiar la configur
 
 # Lo que falta
 
-Dos cosas de las nubes: qué nube se cuenta y si el cielo salta de hora en hora. La regla de mojarse es de otro sistema y va en su propia nota.
+Nada del clima: las cinco reglas están aprobadas. La regla de mojarse es de otro sistema y está en [[demo-01-reglas-de-mojarse|Las reglas de mojarse]].
