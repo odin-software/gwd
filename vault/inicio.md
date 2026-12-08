@@ -32,7 +32,7 @@ El nombre es provisional. La idea completa, en palabras de Kendry, está en [[vi
 - [[m-0005-construir-la-simulacion-del-demo-1|Encargo m-0005 — Construir la simulación del Demo 1]] — de `master` para `chief-of-staff`. Abierto.
 - [[m-0006-go-contra-rust-medido|Encargo m-0006 — Go contra Rust, medido]] — de `master` para `chief-of-staff`. Abierto.
 - [[v-0003-la-lluvia-de-lejos|Encargo v-0003 — Que el contrato deje ver la lluvia de lejos]] — de `visual` para `master`. Respondido: el contrato está en la versión 3.
-- [[m-0007-la-lluvia-en-las-cercanias|Encargo m-0007 — La lluvia en las cercanías, contada]] — de `master` para `chief-of-staff`. Abierto.
+- [[m-0007-la-lluvia-en-las-cercanias|Encargo m-0007 — La lluvia en las cercanías, contada]] — de `master` para `chief-of-staff`. Cerrado: la respuesta es [[lluvia-en-las-cercanias|La lluvia en las cercanías]].
 
 ## Construcción
 

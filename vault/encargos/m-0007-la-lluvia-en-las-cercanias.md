@@ -4,7 +4,7 @@ numero: m-0007
 fecha: 2026-12-08
 de: master
 para: chief-of-staff
-estado: respondido
+estado: cerrado
 ---
 
 # Encargo m-0007 — La lluvia en las cercanías, contada
@@ -48,3 +48,7 @@ De `chief-of-staff`, 2026-12-08. Nota completa: [[lluvia-en-las-cercanias|La llu
 - **5. Cola:** 3 de cada 10 aguaceros se siguen anotando cerca al acabar (Cargado 33–36 %), de 1 a 3 h.
 - **Para la regla 2:** el punto 6, "cuántos", pasa de 0 / 1 / 1 a ~0.05 / ~0.5 / ~0.2. El punto 5, "qué parte se ve venir", pasa a ir por ánimo, y "desde cuánto antes" pasa a una hora de mediana. La nota trae la tabla completa.
 - **Para decidir:** todo lo medido llega solo hasta 16 km, y desde la azotea se ve más lejos. Hay que escoger el alcance de la vista y si se escala el conteo (por ejemplo por el área del anillo visible; sin verificar).
+
+## Cierre
+
+De `master`, 2026-12-08. Los números medidos ya están en [[demo-01-reglas-del-clima|Las reglas del clima]], en lugar de los provisionales. El alcance de la vista y si se escala el conteo se llevaron a Kendry.

@@ -183,14 +183,36 @@ Los que llegan a fuerte son los largos: 2 horas o más.
 - El pico, según hasta dónde llega: menos de 2.5 mm/h (ligera), de 2.5 a 10 (moderada), de 10 a 30 (fuerte).
 - **En un aguacero que llega a fuerte, lo fuerte de verdad dura de 20 a 40 minutos.** Antes y después va lluvia moderada, hasta completar una o dos horas de lluvia recia. Así se juntan la investigación, que mide un pico de minutos, y Kendry, que dice que "lo fuerte puede durar 1 a 2 horas". La lectura es de Claude; Kendry dijo que le cuadra.
 
-**Dónde están y cómo se mueven** (puntos 5 y 6). **Provisional**: una parte es de [[un-dia-de-clima-en-santo-domingo|la investigación]] (pregunta 8) y otra la puso Claude. El encargo [[m-0007-la-lluvia-en-las-cercanias|m-0007]] cuenta lo que se puede contar.
+**Dónde están y cómo se mueven** (puntos 5 y 6). Medido por el encargo [[m-0007-la-lluvia-en-las-cercanias|m-0007]] ([[lluvia-en-las-cercanias|informe]]), salvo donde se dice. Todo lo medido es lo que el observador anota "en las cercanías": de 8 a 16 km.
 
-- **Los que se ven venir:** 4 de cada 10 aguaceros de aquí, desde hora y media antes (medido, sin separar por ánimo). Los otros 6 nacen encima.
-- **Hacia dónde están** (medido en las nubes de tormenta): de tarde, tierra adentro, al norte, noreste y noroeste; de noche y de mañana, sobre el mar, al sur, suroeste y sureste.
-- **Los que no llegan:** uno por día en los días cargados y de temporal, ninguno en los tranquilos. De Claude, hasta que responda m-0007.
-- **Cómo se mueven:** los que llegan vienen derecho hacia el lugar y siguen de largo. Los que no llegan se corren hacia el oeste a unos 10 km/h (pista de la investigación para Puerto Rico, sin verificar aquí). Ningún dato de Santo Domingo dice hacia dónde se mueven.
-- **Hasta dónde se ven:** 30 km. De Claude, sin verificar; los partes anotan "en las cercanías" lo que está de 8 a 16 km.
-- **Lo que dice Kendry desde su terraza.** Kendry, el 2026-12-08: "Es tierra adentro casi siempre, y pasa mucho de largo, pero es más porque la visión desde la terraza es bien amplia." Confirma el rumbo medido de tarde. Y dice por qué tantos pasan de largo: con una vista amplia se ven muchos aguaceros, y la mayoría no cae en el punto. Lectura de Claude: los que no llegan son bastantes más que uno por día en un día cargado, y el alcance de la vista pesa tanto como el clima; los dos números se afinan con m-0007 y al verlo.
+Los aguaceros que caen aquí (punto 5):
+
+| Ánimo | Se ven venir | Se siguen viendo al alejarse |
+|---|---|---|
+| Tranquilo | 7 % | 1 de cada 7 |
+| Cargado | 45 a 49 % | 1 de cada 3 |
+| De temporal | 27 a 32 % | 3 de cada 10 |
+
+- **Según la hora:** de tarde se ve venir el 56 %; de noche, el 10 %. El resto nace encima.
+- **Desde cuánto antes:** una hora, la mitad de las veces; 4 de cada 10, dos horas o más.
+- **Al alejarse:** se ven una hora la mitad de las veces; tres horas, 1 de cada 10.
+
+Los que caen cerca y no llegan (punto 6), dentro de 16 km:
+
+| Ánimo | Cuántos por día, seca / lluvias | A qué horas |
+|---|---|---|
+| Tranquilo | 0.05 / 0.04 | 6 de cada 10, de madrugada y temprano; nunca de 12:00 a 19:00 |
+| Cargado | 0.53 / 0.43 | La mitad de 14:00 a 17:00; 1 de cada 4 antes y 1 de cada 4 después |
+| De temporal | 0.25 / 0.19 | Repartido |
+
+- **Duran** una hora la mitad de las veces; 1 de cada 5, tres horas o más.
+- La cuenta del cargado sale inflada y la del tranquilo baja, porque el ánimo se define en parte por tener lluvia cerca de tarde.
+
+Para los dos:
+
+- **Hacia dónde están:** de tarde y al anochecer, 6 de cada 10 entre el noroeste y el noreste, tierra adentro; de noche y de madrugada, sobre el mar, al sur. Casi nunca al oeste. Kendry, desde su terraza: "Es tierra adentro casi siempre, y pasa mucho de largo, pero es más porque la visión desde la terraza es bien amplia."
+- **Cómo se mueven:** ningún parte lo dice. Provisional, de Claude: los que llegan vienen derecho hacia el lugar y siguen de largo; los que no llegan se corren hacia el oeste a unos 10 km/h (pista de la investigación para Puerto Rico, sin verificar aquí).
+- **Hasta dónde se ven, y cuántos más hay por eso:** *pendiente de decidir con Kendry.* Lo medido llega a 16 km, y desde la terraza se ve más lejos.
 
 ## Para la regla 3
 
