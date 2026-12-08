@@ -41,6 +41,17 @@ En [[inisherin|Inisherin]] hay las dos formas, una al lado de la otra. El clima 
 
 También apareció algo que ninguna fuente resolvió: hay reglas del pueblo que hoy viven en el orden en que corren los sistemas. Por ejemplo, que los forasteros entren después de los locales.
 
+## Lo que enseñó construir el Demo 1
+
+Del informe de `chief-of-staff` del 2026-12-08 ([[demo-01-simulacion|La simulación del Demo 1]]), que resolvió el caso de tres sistemas de la manera más simple. No es la respuesta: es la primera vez que se hizo.
+
+- **Funcionó una pizarra con nombres.** Cada sistema dice qué nombres lee y cuáles deja, y ninguno conoce a otro. Lo prueba un mundo donde la lluvia la deja un "cielo de mentira": mojarse no notó la diferencia.
+- **Quien lee decide qué hacer si nadie escribe.** Sin clima, mojarse lee "no llueve" y el mundo sigue.
+- **Un sistema con memoria necesita leer el pasado.** Aquí salió fácil porque el tiempo y el clima se recalculan desde la fecha. Si dos sistemas con memoria se leyeran uno al otro, habría que guardar la historia.
+- **El orden es una regla escondida.** Mojarse corre después del clima porque alguien los puso así. Es lo mismo que se vio en Inisherin. Podría deducirse de lo que cada uno lee y deja; hoy no se deduce.
+- **Un nombre mal escrito no se nota:** el que lee recibe su valor de reemplazo y sigue.
+- **No todo es un número.** `lluvia_cerca` es una lista, y la pizarra necesitó otro tipo de casilla.
+
 ## Para contestarla hace falta
 
 - Decidir dónde vive una regla que hoy depende del orden.
