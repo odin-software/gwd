@@ -41,7 +41,7 @@ Kendry aprobó pedirle a `master` que el contrato separe las nubes en tres, como
 ## Cómo se construye
 
 - **El fondo** (`cielo.js`): un degradado del horizonte al cénit según la altura del sol, con el horizonte cálido solo del lado del sol cuando está bajo, y el disco y el resplandor del sol.
-- **Las nubes** (`nubes.js`, dentro del shader del cielo): una capa de nubes que la mirada atraviesa paso a paso, con un ruido 3D que dice cuánta nube hay en cada punto y la sombra propia hacia el sol ([[2026-12-01-01-nubes-de-verdad-y-arboleda|historial del 2026-12-01]]). Reemplaza a los racimos de esferas de [[v-0007-las-nubes-son-volumenes-con-pocos-tonos|V-0007]], que Kendry vio falsos.
+- **Las nubes** (`nubes.js`, dentro del shader del cielo): una capa de nubes que la mirada atraviesa paso a paso, con un ruido 3D que dice cuánta nube hay en cada punto y la sombra propia hacia el sol ([[2026-12-01-01-nubes-de-verdad-y-arboleda|historial del 2026-12-01]]). Aprobado: [[v-0008-las-nubes-se-dibujan-en-un-shader|V-0008]], que reemplaza a los racimos de esferas de [[v-0007-las-nubes-son-volumenes-con-pocos-tonos|V-0007]].
 
 ### Reglas
 
@@ -56,5 +56,6 @@ Kendry aprobó pedirle a `master` que el contrato separe las nubes en tres, como
 
 - Referencias: fotos del cielo de Kendry y la [[lamina-nubes|lámina de nubes]].
 - Primera versión, con esferas ([[2026-11-29-02-nubes|historial]]): Kendry la vio falsa.
-- **Segunda versión, nubes en un shader** ([[2026-12-01-01-nubes-de-verdad-y-arboleda|historial]]): para que Kendry la mire. Si la aprueba, se escribe la decisión que reemplaza a V-0007.
-- Falta: las torres y el velo alto (esperan el contrato), las sombras de las nubes sobre la ciudad, la noche.
+- **Segunda versión, nubes en un shader** ([[2026-12-01-01-nubes-de-verdad-y-arboleda|historial]]): **aprobada** el 2026-12-07 ([[v-0008-las-nubes-se-dibujan-en-un-shader|V-0008]]).
+- **En curso: las sombras de las nubes sobre la ciudad**, ligeras (pedido de Kendry).
+- Falta: las torres y el velo alto (esperan el contrato), la noche.

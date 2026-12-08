@@ -4,12 +4,14 @@ numero: 7
 fecha: 2026-11-29
 demo: 1
 elemento: cielo
-estado: vigente
+estado: reemplazada por v-0008
 propuso: Claude (sesión `visual`)
 aprobo: Kendry
 ---
 
 # V-0007 — Las nubes son volúmenes con pocos tonos
+
+> Reemplazada el 2026-12-07 por [[v-0008-las-nubes-se-dibujan-en-un-shader|V-0008]]: las nubes van en un shader, con luz suave.
 
 ## Qué se decidió
 

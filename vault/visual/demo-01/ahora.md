@@ -1,7 +1,7 @@
 ---
 tipo: visual-ahora
 demo: 1
-fecha: 2026-12-01
+fecha: 2026-12-07
 ---
 
 # Demo 1 — Lo visual, ahora
@@ -17,6 +17,7 @@ fecha: 2026-12-01
 - 3D casi plano, con la luz del sol de verdad: [[v-0004-3d-casi-plano-con-luz-de-sol|V-0004]].
 - Three.js en una página web: [[v-0005-el-medio-es-threejs-en-la-web|V-0005]].
 - El taller y la temperatura: [[v-0006-el-taller-y-la-temperatura|V-0006]].
+- Las nubes, en un shader con luz suave: [[v-0008-las-nubes-se-dibujan-en-un-shader|V-0008]] (reemplaza a V-0007). Kendry, 2026-12-07: "apruebo las nubes como están ahora".
 
 ## Ahora
 
@@ -24,7 +25,7 @@ fecha: 2026-12-01
 
 ## Por decidir
 
-- **El cielo** ([[cielo|ficha]]), primer elemento. Kendry vio falsas las nubes de esferas y pidió refinar el demo a fondo. El 2026-12-01 las nubes pasaron a un shader, y de paso se rehicieron la arboleda, la luz de relleno y el cielo de la mañana ([[2026-12-01-01-nubes-de-verdad-y-arboleda|historial]]). Por decidir: si Kendry aprueba las nubes nuevas, que reemplazan a [[v-0007-las-nubes-son-volumenes-con-pocos-tonos|V-0007]]. La clase de nube la está viendo `master` (encargo [[v-0002-que-clase-de-nube-hay|v-0002]]). Lo siguiente que recomienda Claude: las sombras de las nubes sobre la ciudad.
+- **El cielo** ([[cielo|ficha]]), primer elemento. Las nubes están aprobadas. **Ahora: sus sombras sobre la ciudad, ligeras** (Kendry: "Podemos con las sombras, lijeras"). La clase de nube la está viendo `master` (encargo [[v-0002-que-clase-de-nube-hay|v-0002]]); las torres y el velo alto esperan esa respuesta.
 
 ## Pendiente del contrato
 
