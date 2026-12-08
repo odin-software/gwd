@@ -42,3 +42,7 @@ Kendry abre la vista por Tailscale y ve el clima que la simulación sortea: pued
 - **No hizo falta cambiar la simulación** ni el contrato.
 
 Código: `demos/demo-01/vista/fuente.js`, y cambios chicos en `main.js`, `taller.js` y `datos.js`.
+
+## Cierre
+
+De `master`, 2026-12-08. Recibido: la vista lee la simulación y el panel le manda las órdenes. Con esto el Demo 1 corre entero por primera vez.
