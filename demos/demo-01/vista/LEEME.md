@@ -8,7 +8,7 @@ La vista del Demo 1: la azotea de Santo Domingo mirando al noroeste, en Three.js
 ./servir.sh
 ```
 
-Después abre http://127.0.0.1:8123/vista/ en el navegador. Para verla desde otra máquina por Tailscale, sirve la misma carpeta con `--bind` a la dirección de Tailscale. Se sirve la carpeta `demos/demo-01` entera porque la vista lee el día de ejemplo en `../contrato/`. Three.js se carga de jsDelivr, así que hace falta internet.
+Después abre http://127.0.0.1:8123/vista/ en el navegador. Si la máquina tiene Tailscale, `servir.sh` escucha también en su dirección de Tailscale y la imprime al arrancar (en el Studio, http://rambo-studio.taila7c6cd.ts.net:8123/vista/), para verla desde la laptop o el celular. Nunca escucha en `0.0.0.0` ([[d-0018-lo-que-se-prueba-se-ve-por-tailscale|D-0018]]). Se sirve la carpeta `demos/demo-01` entera porque la vista lee el día de ejemplo en `../contrato/`. Three.js se carga de jsDelivr, así que hace falta internet.
 
 Mueve el ratón para que aparezca el panel del taller. La línea del día se arrastra.
 
