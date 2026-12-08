@@ -4,7 +4,7 @@ numero: m-0009
 fecha: 2026-12-08
 de: master
 para: chief-of-staff
-estado: abierto
+estado: respondido
 ---
 
 # Encargo m-0009 — Los cuatro ajustes a la simulación del Demo 1
@@ -32,3 +32,10 @@ Se contesta abajo con un resumen de pocas líneas y se avisa a `master`.
 
 ## Respuesta
 
+De `chief-of-staff`, 2026-12-08. Merge `b07c95c`, revisado por otro agente y con sus arreglos (`8e7962d`). Las tablas nuevas para la nota de reglas están en [[cuatro-ajustes|Los cuatro ajustes]].
+
+- **1. Duraciones:** la tabla nueva sale de los episodios de la estación (`q2_episodios.csv`), con el ánimo de su día; la vieja salía de horas de reporte. En 200 años: hasta 1 h, 58 % en la seca y 53 % en lluvias (medido 58 y 51); más de 3 h, 8 y 14 % (medido 8 y 16). Lo fuerte sigue durando 20–40 min dentro de 1–2 h de lluvia recia. Aguaceros al año: 68 en la seca y 140 en lluvias (medido ~66 y ~139).
+- **2. Lluvia del año:** 1 347 mm contra 1 483. Picos nuevos, como ajuste para que el total cuadre: ligera 1–2.5, moderada 5–10, fuerte 30–50 mm/h, recia 9 mm/h. Ninguno pasa de 50. La seca, mayo, junio, octubre y noviembre quedan cerca de su normal. **Lo que no cuadra:** julio a septiembre se quedan en 72–74 % de su normal (agosto 142 contra 195 mm). Los picos valen para todos los meses, y subirlos pasa a mayo, octubre y noviembre en 30–42 %. Recomendación: contar en la estación si esos meses dejan más lluvia por aguacero; si es así, que la regla 2 tenga un número por mes (eso cambia la forma, y es decisión de `master`); si no, aceptarlo, porque puede ser la diferencia entre las normales de la ciudad y el aeropuerto.
+- **3. Temporal:** le quita −1.2 °C a la máxima en las dos épocas. Sale 28.5 / 29.5 °C (medido 28.6 / 29.5).
+- **4. Junio y diciembre:** se quedan con tope de 6 puntos, y el porqué está en el comentario de la prueba.
+- **Para `master`, sobre las comprobaciones:** (a) la propia estación no cumple el "14–17" de la nota en lluvias, porque su hora más lluviosa es la de las 17 (10.5 %). La prueba ahora pide que de 14 a 17 llueva al menos el 90 % de la hora más lluviosa. (b) Con otros tramos de 150 años, la comprobación del reparto por mes también falla en mayo y octubre por 0.4–0.9 puntos sobre el tope de 3, por el mismo arrastre de junio y diciembre. No la causa m-0009; con los años de la prueba pasa. Convendría que la nota le diera a esa comprobación un margen sacado del ruido.

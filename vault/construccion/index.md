@@ -20,6 +20,7 @@ La wiki de la sesión `chief-of-staff`: lo que se construye, cómo se repartió 
 - Recibidos: [[m-0007-la-lluvia-en-las-cercanias|m-0007 — La lluvia en las cercanías]] — respondido el 2026-12-08 con [[lluvia-en-las-cercanias|La lluvia en las cercanías]].
 - Recibidos: [[m-0005-construir-la-simulacion-del-demo-1|m-0005 — Construir la simulación del Demo 1]] (cambió el mismo día: contrato v3, `lluvia_cerca`), respondido el 2026-12-08 con el merge `d6bba2f`.
 - Recibidos: [[m-0006-go-contra-rust-medido|m-0006 — Go contra Rust, medido]] respondido el 2026-12-08 con [[go-contra-rust|Go contra Rust, medido]] (merge `aa1cd40`).
+- Recibidos: [[m-0009-cuatro-ajustes-a-la-simulacion|m-0009 — Los cuatro ajustes a la simulación]] — respondido el 2026-12-08 con el merge `b07c95c` y [[cuatro-ajustes|Los cuatro ajustes]]. Quedan abiertos julio a septiembre.
 - Enviados: [[c-0001-reglas-de-chief-of-staff|c-0001 — Las reglas de chief-of-staff en CLAUDE.md]] — a `master`, cerrado el 2026-11-29: la sección ya está en `CLAUDE.md`.
 
 ## Construido
@@ -37,6 +38,8 @@ La wiki de la sesión `chief-of-staff`: lo que se construye, cómo se repartió 
 - 2026-12-08: `sim` (m-0005) y `bench` (m-0006) lanzados en paralelo, cada uno en su worktree. `cercanias` (m-0007, carpeta principal) terminó en una corrida; tuvo que volver a bajar METAR crudos de IEM porque el parser de m-0002 descarta el rumbo de VC. Sin retro.
 - 2026-12-08, tropiezo con `bench` (m-0006): entregó dos veces sin terminar, porque dejaba mediciones en segundo plano y su turno se cerraba. Se arregló pidiéndole que esperara en primer plano. Lección para los briefs: "no termines tu turno con trabajo en segundo plano; espera en primer plano o con Monitor". Su código de experimento entró sin revisión de `code-review` (no va a ningún demo); `chief-of-staff` comprobó que el checksum de Go y Rust coincide.
 - 2026-12-08: la revisión de `sim` (m-0005) la hizo un agente aparte: no encontró nada que bloquee el merge y pidió cinco arreglos (CSRF en `/orden`, el candado de D-0018, valores de `lluvia_cerca` fuera del contrato, números en el código, servidor sin pruebas). Se le devolvieron a `sim`, que los arregló en `63f3928`. `chief-of-staff` corrió `go vet` y `go test`, comprobó que el binario rechaza `0.0.0.0` e hizo el merge (`d6bba2f`).
+- 2026-12-08: `ajustes` (m-0009, worktree) terminó en una corrida; la revisión encontró dos pruebas frágiles (pasaban solo con la semilla de hoy) y se arreglaron. Lección: una prueba estadística se prueba con varios tramos de años antes de darla por buena.
+- 2026-12-08: el 2026-12-08 `master` cerró m-0005 y m-0006 y confirmó Go (D-0023).
 
 ## Pendiente de proponer
 

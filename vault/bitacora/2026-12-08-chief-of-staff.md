@@ -29,3 +29,7 @@ Kendry preguntó cómo iba la simulación. Claude contestó que no había códig
 ## 6. m-0005 en main
 
 `sim` arregló lo de la revisión (`63f3928`). Claude corrió las pruebas, comprobó que el servidor no arranca en `0.0.0.0` e hizo el merge (`d6bba2f`). Contestó el encargo con cuatro cosas por decidir (duración de los aguaceros, lluvia que falta en julio a septiembre, máxima del temporal, junio y diciembre) y le avisó a `master`, que le pasa a `visual` cómo conectar la vista.
+
+## 7. m-0009, los cuatro ajustes
+
+`master` mandó [[m-0009-cuatro-ajustes-a-la-simulacion|m-0009]], con los cuatro ajustes aprobados por Kendry. Lo hizo el agente `ajustes`. La revisión pidió arreglar dos pruebas que pasaban solo con los años sorteados de hoy. Claude corrió las pruebas e hizo el merge (`b07c95c`). Siguen secos julio a septiembre (72–74 % de su normal): queda para `master` con Kendry.
