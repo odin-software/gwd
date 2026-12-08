@@ -1,0 +1,392 @@
+// Package clima es el sistema de clima del Demo 1, con la forma de "Las reglas del clima"
+// (vault/demos/demo-01-reglas-del-clima.md). Lee el momento que deja el tiempo; deja lluvia,
+// nubes, temperatura, viento_fuerza, viento_rumbo y la lista lluvia_cerca. No sabe quién lo lee.
+//
+// Todo lo del clima en un momento sale de la fecha y la hora: no guarda nada que dependa de
+// por dónde se llegó. Por eso saltar a un momento da lo mismo que llegar a él.
+package clima
+
+import (
+	"math"
+	"sort"
+	"sync"
+	"time"
+
+	"gwd/demo-01/sim/azar"
+	"gwd/demo-01/sim/comun"
+	"gwd/demo-01/sim/cuentas"
+)
+
+// Clima es el sistema.
+type Clima struct {
+	cfg         *Config
+	semilla     uint64
+	epocaDeMes  [13]int
+	nombreEpoca []string
+	pegado      [][][]float64       // [época][ayer][hoy]
+	lluvia      [][]LluviaDeUnAnimo // [ánimo][época]
+	enVentana   [24]bool
+
+	mu    sync.Mutex
+	anios map[int][]uint8
+	dias  map[int64]*Dia
+}
+
+// Nuevo arma el sistema con una configuración y la semilla del mundo.
+func Nuevo(cfg *Config, semilla uint64) (*Clima, error) {
+	if err := cfg.Validar(); err != nil {
+		return nil, err
+	}
+	c := &Clima{cfg: cfg, semilla: semilla, anios: map[int][]uint8{}, dias: map[int64]*Dia{}}
+	for i, e := range cfg.Epocas {
+		c.nombreEpoca = append(c.nombreEpoca, e.Nombre)
+		for _, m := range e.Meses {
+			c.epocaDeMes[m] = i
+		}
+		c.pegado = append(c.pegado, cfg.Pegado[e.Nombre])
+	}
+	for _, a := range cfg.Animos {
+		var fila []LluviaDeUnAnimo
+		for _, e := range cfg.Epocas {
+			fila = append(fila, cfg.Lluvia.PorAnimo[a][e.Nombre])
+		}
+		c.lluvia = append(c.lluvia, fila)
+	}
+	for h := 0; h < 24; h++ {
+		c.enVentana[h] = horaEn(h, cfg.Lluvia.Ventana.Desde, cfg.Lluvia.Ventana.Hasta)
+	}
+	return c, nil
+}
+
+func (c *Clima) Nombre() string { return "clima" }
+func (c *Clima) Lee() []string  { return []string{"momento"} }
+func (c *Clima) Deja() []string {
+	return []string{"lluvia", "nubes", "temperatura", "viento_fuerza", "viento_rumbo", "lluvia_cerca"}
+}
+
+// Config da la configuración con que se armó.
+func (c *Clima) Config() *Config { return c.cfg }
+
+// Escribir deja el clima del momento en la pizarra. Sin momento (no hay sistema de tiempo),
+// no deja nada.
+func (c *Clima) Escribir(p *comun.Pizarra, _ comun.Pasado) {
+	if p.Momento.IsZero() {
+		return
+	}
+	e := c.Estado(p.Momento)
+	p.Valores["lluvia"] = e.Lluvia
+	p.Valores["nubes"] = e.Nubes
+	p.Valores["temperatura"] = e.Temperatura
+	p.Valores["viento_fuerza"] = e.VientoFuerza
+	p.Valores["viento_rumbo"] = e.VientoRumbo
+	lista := make([]comun.Elemento, 0, len(e.LluviaCerca))
+	for _, l := range e.LluviaCerca {
+		lista = append(lista, comun.Elemento{"rumbo": l.Rumbo, "distancia": l.Distancia, "fuerza": l.Fuerza})
+	}
+	p.Listas["lluvia_cerca"] = lista
+}
+
+// Estado es el clima en un momento.
+type Estado struct {
+	Lluvia, Nubes, Temperatura, VientoFuerza, VientoRumbo float64
+	LluviaCerca                                           []Cercano
+}
+
+// Cercano es un aguacero que llueve a la vista y no aquí.
+type Cercano struct {
+	Rumbo, Distancia, Fuerza float64
+}
+
+// Minuto da los minutos locales desde 1970 de un momento (con fracción).
+func Minuto(m time.Time) float64 {
+	abs := diaAbs(m.Year(), int(m.Month()), m.Day())
+	seg := float64(m.Hour()*3600+m.Minute()*60+m.Second()) + float64(m.Nanosecond())/1e9
+	return float64(abs*1440) + seg/60
+}
+
+// Estado calcula el clima en un momento (hora local del lugar).
+func (c *Clima) Estado(m time.Time) Estado {
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	t := Minuto(m)
+	abs := diaAbs(m.Year(), int(m.Month()), m.Day())
+	ayer, hoy, manana := c.dia(abs-1), c.dia(abs), c.dia(abs+1)
+	cerca := [][]Aguacero{ayer.Aqui, hoy.Aqui, manana.Aqui}
+
+	var e Estado
+	for _, grupo := range cerca[:2] {
+		for i := range grupo {
+			e.Lluvia = math.Max(e.Lluvia, c.intensidad(&grupo[i], t-grupo[i].Inicio))
+		}
+	}
+	e.Nubes = c.nubes(t, cerca)
+	e.Temperatura = c.temperatura(t, cerca)
+	e.VientoFuerza, e.VientoRumbo = c.viento(t, cerca)
+	e.LluviaCerca = c.lluviaCerca(t, cerca, [][]Aguacero{ayer.Cerca, hoy.Cerca})
+	return e
+}
+
+// PlanDelDia da lo que el piso del día decidió para una fecha (para pruebas y medidas).
+func (c *Clima) PlanDelDia(anio, mes, dia int) Dia {
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	return *c.dia(diaAbs(anio, mes, dia))
+}
+
+// NombreAnimo y NombreEpoca traducen índices a nombres.
+func (c *Clima) NombreAnimo(i int) string { return c.cfg.Animos[i] }
+func (c *Clima) NombreEpoca(i int) string { return c.nombreEpoca[i] }
+
+// EpocaDeMes da el índice de la época de un mes (1 a 12).
+func (c *Clima) EpocaDeMes(mes int) int { return c.epocaDeMes[mes] }
+
+// ---- Regla 2, punto 4: la forma de un aguacero ------------------------------------------
+
+// intensidad da los mm/h de un aguacero tau minutos después de que empieza.
+func (c *Clima) intensidad(a *Aguacero, tau float64) float64 {
+	D := a.Duracion
+	if tau < 0 || tau >= D {
+		return 0
+	}
+	f := c.cfg.Lluvia.Forma
+	P := a.Pico
+	E := math.Min(f.EntradaMinutos, float64(0.1*D))
+	S := math.Min(f.SubidaMinutos, float64(0.15*D))
+	L0 := math.Min(f.NivelEntrada, P)
+	if tau < E {
+		return L0
+	}
+	var desde, nivel float64 // desde cuándo baja, y desde qué nivel
+	if a.conFuerte {
+		cl := c.cfg.Lluvia.Clases[a.Clase]
+		recio := math.Min(cl.NivelRecio, P)
+		switch {
+		case tau < E+S:
+			return cuentas.Mezcla(L0, recio, tramo(E, E+S, tau))
+		case tau < a.recioFin:
+			if tau >= a.fuerteIni && tau < a.fuerteFin {
+				// Lo fuerte de verdad, con tres minutos para subir y tres para bajar.
+				sube := tramo(a.fuerteIni, a.fuerteIni+3, tau)
+				baja := tramo(a.fuerteFin, a.fuerteFin-3, tau)
+				return cuentas.Mezcla(recio, P, math.Min(sube, baja))
+			}
+			return recio
+		}
+		desde, nivel = a.recioFin, recio
+	} else {
+		tras := float64(P * f.NivelTrasSubida)
+		pico := math.Max(E+S, float64(f.FraccionDelPico*D))
+		switch {
+		case tau < E+S:
+			return cuentas.Mezcla(L0, tras, tramo(E, E+S, tau))
+		case tau < pico:
+			return cuentas.Mezcla(tras, P, tramo(E+S, pico, tau))
+		}
+		desde, nivel = pico, P
+	}
+	// La bajada lenta, hasta la cola (si hay) o hasta cero.
+	finBajada := math.Max(desde, D-a.cola)
+	final := 0.0
+	if a.cola > 0 {
+		final = math.Min(f.NivelCola, nivel)
+	}
+	if tau >= finBajada {
+		return final
+	}
+	return cuentas.Mezcla(nivel, final, tramo(desde, finBajada, tau))
+}
+
+// tramo dice qué tanto se ha recorrido de a hasta b (0 a 1). Si b < a, cuenta al revés.
+func tramo(a, b, x float64) float64 {
+	if a == b {
+		return 1
+	}
+	return cuentas.Limitar((x-a)/(b-a), 0, 1)
+}
+
+// ---- Regla 2, puntos 5 y 6: la lluvia que se ve y no cae aquí ---------------------------
+
+func (c *Clima) lluviaCerca(t float64, aqui [][]Aguacero, noLlegan [][]Aguacero) []Cercano {
+	si := c.cfg.Lluvia.Sitio
+	var lista []Cercano
+	agregar := func(rumbo, dist, fuerza float64) {
+		if dist > 0 && dist <= si.AlcanceKm && fuerza > 0 {
+			lista = append(lista, Cercano{Rumbo: cuentas.Rumbo(rumbo), Distancia: dist, Fuerza: fuerza})
+		}
+	}
+	for _, grupo := range aqui {
+		for i := range grupo {
+			a := &grupo[i]
+			if a.Visto && t >= a.Inicio-a.venir && t < a.Inicio {
+				// Viene derecho hacia el lugar.
+				falta := a.Inicio - t
+				dist := float64(si.VelocidadLlegadaKmh*falta) / 60
+				f := cuentas.Mezcla(si.FuerzaAlVenir[0], si.FuerzaAlVenir[1], tramo(a.Inicio-a.venir, a.Inicio, t))
+				agregar(a.VieneDe, dist, float64(f*a.Pico))
+			}
+			if t >= a.Fin() && t < a.Fin()+a.vida {
+				// Ya pasó: se aleja mientras le quede vida.
+				dist := float64(a.seVaKmh*(t-a.Fin())) / 60
+				f := cuentas.Mezcla(si.FuerzaAlIrse[0], si.FuerzaAlIrse[1], tramo(a.Fin(), a.Fin()+a.vida, t))
+				agregar(a.seVaRumbo, dist, float64(f*a.Pico))
+			}
+		}
+	}
+	for _, grupo := range noLlegan {
+		for i := range grupo {
+			a := &grupo[i]
+			tau := t - a.Inicio
+			if tau < 0 || tau >= a.Duracion {
+				continue
+			}
+			x := a.x0 + float64(a.vx*tau)
+			y := a.y0 + float64(a.vy*tau)
+			dist := math.Sqrt(float64(x*x) + float64(y*y))
+			rumbo := float64(cuentas.Atan2(x, y) * (180 / math.Pi))
+			agregar(rumbo, dist, c.intensidad(a, tau))
+		}
+	}
+	sort.Slice(lista, func(i, j int) bool { return lista[i].Distancia < lista[j].Distancia })
+	return lista
+}
+
+// ---- Regla 3: las nubes ------------------------------------------------------------------
+
+func (c *Clima) nubesNudo(k int64) float64 {
+	N := c.cfg.Nubes.NudoMinutos
+	tk := float64(float64(k) * N)
+	abs := int64(math.Floor(tk / 1440))
+	h := int(math.Floor((tk - float64(abs*1440)) / 60))
+	d := c.dia(abs)
+	e, a := c.nombreEpoca[d.Epoca], c.cfg.Animos[d.Animo]
+	mov := c.cfg.Nubes.Movimiento[e][a]
+	return c.cfg.Nubes.Curva[e][a][h] + d.desvioNubes + float64(mov*azar.Normal(c.semilla, eNubesHora, uint64(k)))
+}
+
+func (c *Clima) nubes(t float64, aguaceros [][]Aguacero) float64 {
+	n := c.cfg.Nubes
+	k := int64(math.Floor(t / n.NudoMinutos))
+	v := cuentas.Mezcla(c.nubesNudo(k), c.nubesNudo(k+1), (t-float64(float64(k)*n.NudoMinutos))/n.NudoMinutos)
+
+	extra, piso := 0.0, 0.0
+	for _, grupo := range aguaceros {
+		for i := range grupo {
+			a := &grupo[i]
+			nivel := n.Aguacero.NivelLloviendo
+			if c.cfg.Lluvia.Clases[a.Clase].LoFuerteMinutos != nil {
+				nivel = n.Aguacero.NivelLloviendoFuerte
+			}
+			switch {
+			case t < a.Inicio:
+				extra = math.Max(extra, cuentas.Tabla(n.Aguacero.Antes, t-a.Inicio))
+			case t < a.Fin():
+				extra = math.Max(extra, cuentas.Tabla(n.Aguacero.Despues, 0))
+				piso = math.Max(piso, float64(nivel*tramo(a.Inicio, a.Inicio+n.Aguacero.RampaAlEmpezarMinutos, t)))
+			default:
+				extra = math.Max(extra, cuentas.Tabla(n.Aguacero.Despues, t-a.Fin()))
+				piso = math.Max(piso, float64(nivel*tramo(a.Fin()+n.Aguacero.RampaAlTerminarMinutos, a.Fin(), t)))
+			}
+		}
+	}
+	return cuentas.Limitar(math.Max(v+extra, piso), n.Piso, n.Techo)
+}
+
+// ---- Regla 4: la temperatura -------------------------------------------------------------
+
+// minMax da la mínima y la máxima de un día, pasando suave de un mes al siguiente: cada mes
+// vale su número a mitad de mes, y entre dos mitades se va en línea recta.
+func (c *Clima) minMax(d *Dia) (float64, float64) {
+	tc := c.cfg.Temperatura
+	dias := float64(diaAbs(d.Anio, d.Mes+1, 1) - diaAbs(d.Anio, d.Mes, 1))
+	pos := float64(d.Mes-1) + (float64(d.Fecha)-0.5)/dias - 0.5
+	i := int(math.Floor(pos))
+	f := pos - float64(i)
+	a, b := (i+12)%12, (i+13)%12
+	return cuentas.Mezcla(tc.MinimaPorMes[a], tc.MinimaPorMes[b], f), cuentas.Mezcla(tc.MaximaPorMes[a], tc.MaximaPorMes[b], f)
+}
+
+func (c *Clima) temperaturaNudo(k int64) float64 {
+	abs := int64(math.Floor(float64(k) / 24))
+	h := int(k - abs*24)
+	d := c.dia(abs)
+	lo, hi := c.minMax(d)
+	e := c.nombreEpoca[d.Epoca]
+	hi += c.cfg.Temperatura.AnimoEnLaMaxima[e][c.cfg.Animos[d.Animo]]
+	return cuentas.Mezcla(lo, hi, c.cfg.Temperatura.Curva[e][h]) + d.desvioTemp
+}
+
+func (c *Clima) temperatura(t float64, aguaceros [][]Aguacero) float64 {
+	k := int64(math.Floor(t / 60))
+	v := cuentas.Mezcla(c.temperaturaNudo(k), c.temperaturaNudo(k+1), (t-float64(k*60))/60)
+	corte := 0.0
+	for _, grupo := range aguaceros {
+		for i := range grupo {
+			a := &grupo[i]
+			perfil := c.cfg.Temperatura.Aguacero[c.nombreEpoca[a.epoca]]
+			corte = math.Min(corte, cuentas.Tabla(perfil, t-a.Inicio))
+		}
+	}
+	return v + corte
+}
+
+// ---- Regla 5: el viento ------------------------------------------------------------------
+
+func (c *Clima) vientoNudo(k int64) (float64, float64, string, int) {
+	abs := int64(math.Floor(float64(k) / 24))
+	h := int(k - abs*24)
+	e := c.nombreEpoca[c.dia(abs).Epoca]
+	v := c.cfg.Viento.PorEpoca[e]
+	return v.Fuerza[h], v.Rumbo[h], e, h
+}
+
+func (c *Clima) ruido(etiqueta uint64, t, nudo float64) float64 {
+	k := int64(math.Floor(t / nudo))
+	return cuentas.Mezcla(azar.Normal(c.semilla, etiqueta, uint64(k)), azar.Normal(c.semilla, etiqueta, uint64(k+1)), (t-float64(float64(k)*nudo))/nudo)
+}
+
+func (c *Clima) viento(t float64, aguaceros [][]Aguacero) (float64, float64) {
+	vc := c.cfg.Viento
+	k := int64(math.Floor(t / 60))
+	f := (t - float64(k*60)) / 60
+	f1, r1, e, h := c.vientoNudo(k)
+	f2, r2, _, _ := c.vientoNudo(k + 1)
+	base := cuentas.Mezcla(f1, f2, f)
+	rumbo := cuentas.GiroPor(r1, r2, vc.RumboDePaso, f)
+
+	// Lo que se mueve solo (punto 3), con ratos de calma.
+	factor := math.Max(0, 1+float64(vc.Movimiento.Fuerza*c.ruido(eVientoF, t, vc.Movimiento.NudoMinutos)))
+	if azar.U(c.semilla, eVientoCalm, uint64(k)) < vc.PorEpoca[e].Calma[h] {
+		borde := math.Min(t-float64(k*60), float64((k+1)*60)-t)
+		rampa := math.Max(vc.Movimiento.CalmaRampaMinutos, 1e-9)
+		factor = float64(factor * (1 - cuentas.Limitar(borde/rampa, 0, 1)))
+	}
+	fuerza := float64(base * factor)
+	rumbo = cuentas.Rumbo(rumbo + float64(vc.Movimiento.Rumbo*c.ruido(eVientoR, t, vc.Movimiento.NudoMinutos)))
+
+	// La brisa del aguacero (punto 4).
+	b := vc.Brisa
+	brisa := 1.0
+	for _, grupo := range aguaceros {
+		for i := range grupo {
+			a := &grupo[i]
+			antes := a.Inicio - b.AntesMinutos
+			switch {
+			case t >= antes && t < a.Inicio:
+				brisa = math.Max(brisa, cuentas.Mezcla(1, b.Factor, tramo(antes, a.Inicio, t)))
+			case t >= a.Inicio && t < a.Inicio+b.AflojaMinutos:
+				brisa = math.Max(brisa, cuentas.Mezcla(b.Factor, 1, tramo(a.Inicio, a.Inicio+b.AflojaMinutos, t)))
+			}
+			if a.conFuerte {
+				ini, fin := a.Inicio+a.fuerteIni, a.Inicio+a.fuerteFin
+				if t >= ini-b.AflojaMinutos && t < fin+b.AflojaMinutos {
+					x := math.Min(tramo(ini-b.AflojaMinutos, ini, t), tramo(fin+b.AflojaMinutos, fin, t))
+					brisa = math.Max(brisa, cuentas.Mezcla(1, b.Factor, x))
+				}
+			}
+		}
+	}
+	if brisa > 1 {
+		fuerza = math.Max(fuerza, float64(base*brisa))
+	}
+	return fuerza, rumbo
+}

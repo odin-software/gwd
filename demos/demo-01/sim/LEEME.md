@@ -1,0 +1,113 @@
+# La simulación del Demo 1
+
+Los tres sistemas del Demo 1 (tiempo, clima y mojarse) corriendo como servidor en Go, según el encargo m-0005. Deja los datos del contrato, versión 3 (`vault/demos/demo-01-contrato.md`), y atiende las órdenes del taller.
+
+## Levantarla
+
+```sh
+./servir.sh                         # arranca a la hora real de Santo Domingo, ritmo 1
+./servir.sh -ir-a 2026-08-15T14:00  # arranca en ese momento
+PUERTO=8125 ./servir.sh             # otro puerto (por defecto 8124)
+```
+
+Escucha en `127.0.0.1` y en la dirección de Tailscale de la máquina, nunca en `0.0.0.0` (D-0018), y escribe las direcciones completas al arrancar. Además de los datos, sirve la vista (`/vista/`) y el contrato (`/contrato/`) desde la carpeta del demo, así que la vista se puede abrir en el mismo servidor.
+
+## Cómo le pide los datos la vista
+
+Todo es JSON o CSV por HTTP. La simulación decide su paso: la vista no debe suponer uno. Cada respuesta trae el momento exacto.
+
+### `GET /estado`
+
+Los datos de este momento y cómo está el reloj del taller.
+
+```sh
+curl http://127.0.0.1:8124/estado
+```
+
+```json
+{
+  "datos": {
+    "momento": "2026-09-07T15:00",
+    "sol_altura": 53.04, "sol_rumbo": 254.61,
+    "lluvia": 0, "nubes": 0.43, "temperatura": 32.51,
+    "viento_fuerza": 7.07, "viento_rumbo": 135.9,
+    "mojado": 0,
+    "lluvia_cerca": [ { "rumbo": 148, "distancia": 13.87, "fuerza": 1.84 } ]
+  },
+  "reloj": { "pausado": true, "ritmo": 1, "momento_exacto": "2026-09-07T15:00:00.000", "instante_ms": 1788807600000 }
+}
+```
+
+- `datos` son los nueve valores del contrato con sus nombres, unidades y rangos, más la lista `lluvia_cerca` (vacía casi siempre, nunca ausente), ordenada de la más cerca a la más lejos.
+- `momento` va al minuto, como en el contrato. `reloj.momento_exacto` lleva segundos y milésimas, para quien quiera mover cosas entre minuto y minuto.
+- Los valores van redondeados: sol a 0.01°, lluvia a 0.01 mm/h, nubes a 0.001, temperatura a 0.01 °C, viento a 0.01 km/h y 0.1°, mojado a 0.001.
+
+### `GET /flujo` (Server-Sent Events)
+
+Empuja el mismo JSON de `/estado` cada segundo, y enseguida después de cada orden. Con `?cada=200` empuja cada 200 ms (de 100 a 60 000).
+
+```js
+const flujo = new EventSource('http://127.0.0.1:8124/flujo?cada=500');
+flujo.onmessage = (e) => { const { datos, reloj } = JSON.parse(e.data); /* pintar */ };
+```
+
+```sh
+curl -N http://127.0.0.1:8124/flujo
+```
+
+### `GET /dia?fecha=AAAA-MM-DD&paso=10` y `GET /dia-cerca?fecha=…&paso=10`
+
+Un día entero, en CSV, con las mismas columnas que los días de ejemplo del contrato (`dia-de-ejemplo.csv` y `dia-de-ejemplo-lluvia-cerca.csv`). `paso` va en minutos, de 1 a 60. Como una fecha da siempre el mismo día, se puede pedir antes de llegar a ella.
+
+**Cambiar `datos.js` de la vista es cambiar una URL:** `cargarDiaDeEjemplo('/dia?fecha=2026-09-07')` lee este CSV igual que lee el del contrato. Para seguir el tiempo en vivo, la forma natural es `/flujo`.
+
+## Cómo le manda órdenes
+
+`POST /orden` con un JSON. Contesta con el mismo JSON de `/estado`, ya con la orden cumplida; si no la entiende, contesta 400 con `{"error": "..."}`.
+
+| Orden | JSON |
+|---|---|
+| `pausar` | `{"orden": "pausar"}` |
+| `seguir` | `{"orden": "seguir"}` |
+| `ritmo` | `{"orden": "ritmo", "valor": 600}` (veces más rápido que el tiempo real; 1 es la hora real) |
+| `ir_a` | `{"orden": "ir_a", "momento": "2026-08-15T15:40"}` (hora de Santo Domingo; también vale con segundos o solo la fecha) |
+
+```sh
+curl -X POST -d '{"orden":"ir_a","momento":"2026-08-15T15:40"}' http://127.0.0.1:8124/orden
+curl -X POST -d '{"orden":"ritmo","valor":600}' http://127.0.0.1:8124/orden
+```
+
+Saltar con `ir_a` da exactamente lo mismo que llegar dejando correr el tiempo, también para `mojado` (D-0020).
+
+**Desde otra página.** Si la vista se sirve desde otro puerto de la misma máquina (por ejemplo su `servir.sh`, en 8123), el servidor la deja leer y mandar órdenes. Páginas de otros sitios, no.
+
+## Cómo está hecha
+
+| Carpeta | Qué es |
+|---|---|
+| `comun/` | El lugar común: la pizarra donde cada sistema deja y lee datos por nombre. Ningún sistema importa a otro. |
+| `tiempo/` | El sistema de tiempo: el momento y el sol (fórmulas de NOAA). |
+| `clima/` | El sistema de clima: las cinco reglas de `vault/demos/demo-01-reglas-del-clima.md`. |
+| `mojarse/` | El sistema de mojarse, para una cosa (`vault/demos/demo-01-reglas-de-mojarse.md`). |
+| `mundo/` | Junta los sistemas en orden y lee la configuración. |
+| `servidor/` | HTTP y el reloj del taller. |
+| `azar/`, `cuentas/` | Sorteos que dependen solo de una llave, y cuentas que dan lo mismo en cualquier procesador. |
+| `medida/`, `cmd/medir` | Corre muchos años y pone lo simulado al lado de lo medido. |
+| `cmd/huella` | La huella de un año, para comprobar que dos máquinas dan lo mismo. |
+| `config/` | Los números (D-0022). |
+
+**La configuración.** `config/santo-domingo.json` es el mundo: dónde está (para el sol) y todos los números del clima. `config/lugar.json` son los ritmos del lugar que se moja. Cambiar un número es cambiar el JSON; el código no nombra ningún lugar. `config/armar_santo_domingo.py` deja escrito de dónde salió cada número la primera vez (desde los CSV del vault); el que vale es el JSON. En `config/pruebas/` hay un mundo inventado (dos ánimos, tres épocas, otro lugar) y un charco, que las pruebas cargan sin tocar el código.
+
+```sh
+go run ./cmd/sim -mundo config/pruebas/inventado.json -cosa config/pruebas/charco.json
+```
+
+**Las pruebas.** `go test ./...` corre las comprobaciones de las dos notas de reglas (150 años sorteados), el salto contra la llegada, la configuración inventada y la huella de enero de 2026, que tiene que dar igual en cualquier máquina.
+
+```sh
+go vet ./... && go test ./...
+go run ./cmd/medir -desde 2000 -hasta 2199     # tablas de lo simulado contra lo medido
+go run ./cmd/huella                            # huella de 2026
+```
+
+**Si se escriben cuentas nuevas:** cada producto que se suma va dentro de `float64(...)` (por ejemplo `a + float64(b*c)`), y los ángulos se sacan con `cuentas.Sen`, `cuentas.Cos`, etc., no con `math.Sin`. Si no, arm64 y amd64 dan días distintos en el último decimal. Está explicado en `cuentas/cuentas.go` y `cuentas/trig.go`, y la prueba de la huella lo vigila.
