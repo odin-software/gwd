@@ -1,0 +1,14 @@
+{
+ "nombre": "el lugar",
+ "dato": "mojado",
+ "repaso_horas": 12,
+ "paso_minutos": 1,
+ "empaparse": [[0.1, 15], [1, 10], [10, 2.5], [50, 2]],
+ "secado": {
+  "base_por_hora": 0.22,
+  "sol": 1.65,
+  "viento_por_kmh": 0.01,
+  "calor_por_grado": 0.03,
+  "calor_desde": 25
+ }
+}

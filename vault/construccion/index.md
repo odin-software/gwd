@@ -21,6 +21,10 @@ La wiki de la sesión `chief-of-staff`: lo que se construye, cómo se repartió 
 - Recibidos y en curso el 2026-12-08: [[m-0005-construir-la-simulacion-del-demo-1|m-0005 — Construir la simulación del Demo 1]] (cambió el mismo día: contrato v3, `lluvia_cerca`) ; [[m-0006-go-contra-rust-medido|m-0006 — Go contra Rust, medido]] respondido el 2026-12-08 con [[go-contra-rust|Go contra Rust, medido]] (merge `aa1cd40`).
 - Enviados: [[c-0001-reglas-de-chief-of-staff|c-0001 — Las reglas de chief-of-staff en CLAUDE.md]] — a `master`, cerrado el 2026-11-29: la sección ya está en `CLAUDE.md`.
 
+## Construido
+
+- [[demo-01-simulacion|La simulación del Demo 1]] — 2026-12-08, commit `b164f4a` (rama del worktree de `sim`, por revisar). Tiempo, clima y mojarse en Go, como servidor; lo medido al lado de lo simulado en 200 años; la misma huella en arm64 y amd64; cuatro cosas por decidir.
+
 ## Agentes
 
 - 2026-11-29: lanzados para m-0002, en Opus y en la carpeta principal (solo archivos nuevos): `estaciones` (t6b, observaciones por hora de NOAA), `satelite` (t6c, GPM IMERG y GHCN diario), `literatura` (t6d, estudios y ONAMET). Informes en `vault/construccion/investigacion/m-0002/`; datos en `vault/recursos/clima-santo-domingo/`. Los tres terminaron y se cerraron el mismo día. Después, `sintesis` (t6g) juntó los informes en la nota de fuentes; también cerrado.

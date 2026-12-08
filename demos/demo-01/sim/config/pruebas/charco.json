@@ -1,0 +1,14 @@
+{
+ "nombre": "un charco (inventado, para la prueba)",
+ "dato": "mojado",
+ "repaso_horas": 36,
+ "paso_minutos": 5,
+ "empaparse": [[0.1, 120], [1, 60], [10, 20], [50, 10]],
+ "secado": {
+  "base_por_hora": 0.03,
+  "sol": 0.25,
+  "viento_por_kmh": 0.002,
+  "calor_por_grado": 0.005,
+  "calor_desde": 25
+ }
+}
