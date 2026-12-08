@@ -1,7 +1,7 @@
 ---
 tipo: contrato
 demo: 1
-version: 1
+version: 2
 fecha: 2026-11-29
 duena: master
 ---
@@ -14,7 +14,7 @@ Esta nota es de `master`. Si a la vista le falta un dato, o a la simulación le 
 
 ## Los datos
 
-En cada momento existen estos ocho valores. Son los seis datos de la definición; el sol y el viento traen dos valores cada uno.
+En cada momento existen estos nueve valores: los seis datos de la definición (el sol y el viento traen dos valores cada uno) y `mojado`, agregado en la versión 2.
 
 | Nombre | Qué es | Unidad | Rango |
 |---|---|---|---|
@@ -26,10 +26,13 @@ En cada momento existen estos ocho valores. Son los seis datos de la definición
 | `temperatura` | Los grados que hace | Grados Celsius | Sin tope; en Santo Domingo, entre unos 18 y 36 |
 | `viento_fuerza` | Qué tan fuerte sopla. Cero es calma. | Kilómetros por hora | 0 en adelante |
 | `viento_rumbo` | De dónde viene el viento, igual que el rumbo del sol | Grados | 0 a 360 |
+| `mojado` | Qué tan mojado está el lugar: la azotea y lo que la rodea a la intemperie. 0 es seco; 1, empapado. | Fracción | 0 a 1 |
 
 Santo Domingo no cambia la hora en el año: siempre va cuatro horas detrás de la hora universal.
 
-Quién deja qué: el sistema de tiempo deja `momento`, `sol_altura` y `sol_rumbo`. El de clima deja los otros cinco.
+Quién deja qué: el sistema de tiempo deja `momento`, `sol_altura` y `sol_rumbo`. El de clima deja `lluvia`, `nubes`, `temperatura` y los dos del viento. El de mojarse deja `mojado` ([[d-0019-mojado-es-un-dato-de-cada-cosa|D-0019]]).
+
+`mojado` es un dato del lugar, no del cielo. Sigue alto un rato después de que escampa y baja con el sol, el viento y las horas. En el Demo 1 hay un solo valor para todo lo que se ve.
 
 ## Lo que el taller le puede pedir a la simulación
 
@@ -74,8 +77,11 @@ Para que la vista se pueda probar sin esperar a la simulación hay un día graba
 
 **No es un resultado de la simulación.** El sol está calculado con las fórmulas de NOAA para la posición de la estación. Lo demás lo escribió Claude a mano para tener algo que pintar: una mañana despejada, nubes que se cargan hacia la tarde, un aguacero de 15:20 a 16:10 y un viento del este-noreste. La temperatura va de 24.3 a 32.3, que son los promedios de agosto. Sirve para probar la vista, no para juzgar si el clima es creíble.
 
+La columna `mojado` también está escrita a mano, con una cuenta provisional: sube con la lluvia y baja más rápido con el sol alto que de noche. No es la regla del sistema, que está por definir.
+
 ## Historia
 
 - **Versión 1, 29 de noviembre de 2026.** La primera.
 - El mismo día se agregaron las órdenes del taller, después de que se escogió el medio de la vista.
 - El mismo día se corrigió la guía de la lluvia con las clases verificadas de la OMM. Los datos del contrato no cambiaron.
+- **Versión 2, 8 de diciembre de 2026.** Se agregó `mojado`, que deja el sistema de mojarse ([[d-0019-mojado-es-un-dato-de-cada-cosa|D-0019]]). El día de ejemplo ganó esa columna. La pregunta de `ir_a` quedó contestada en [[d-0020-el-clima-se-sortea-en-dos-pisos|D-0020]]: sí, ve el mismo día.

@@ -1,7 +1,7 @@
 ---
 tipo: pregunta
 fecha: 2026-11-29
-estado: abierta
+estado: decidida
 planteo: Claude, al leer la respuesta del encargo m-0002
 ---
 
@@ -42,4 +42,4 @@ Cuando los mundos tengan seres con memoria, casi todo será de la segunda clase.
 
 ## Estado
 
-Abierta.
+Decidida el 2026-12-08: el camino 2, con un ajuste que salió de Kendry (el piso del año decide el ánimo del día, no si llueve). Ver [[d-0020-el-clima-se-sortea-en-dos-pisos|D-0020]].

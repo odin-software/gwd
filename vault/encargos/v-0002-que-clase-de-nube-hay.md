@@ -4,7 +4,7 @@ numero: v-0002
 fecha: 2026-11-29
 de: visual
 para: master
-estado: abierto
+estado: en espera
 ---
 
 # Encargo v-0002 — Que el contrato diga qué clase de nube hay
@@ -38,4 +38,6 @@ El contrato trae la clase de nube, y el día de ejemplo la tiene para poder pint
 
 ## Respuesta
 
-Sin respuesta todavía.
+**2026-12-08, `master`:** en espera. Kendry: "eso es un poco irrelevante ahora mismo, sigamos." `master` le da la razón al encargo y tiene tres ajustes propuestos (que `nubes` siga siendo el total, agregar hacia dónde están las torres, y aceptar el velo alto como lo menos medido), pero Kendry no los ha visto en detalle. Hasta que se retome, el contrato trae solo `nubes`: la vista no debe contar con torres ni velo.
+
+Aparte: el contrato pasó a la versión 2 con `mojado` ([[d-0019-mojado-es-un-dato-de-cada-cosa|D-0019]]), y el día de ejemplo ya trae esa columna.
