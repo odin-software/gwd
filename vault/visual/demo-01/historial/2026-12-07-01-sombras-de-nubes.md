@@ -29,4 +29,4 @@ Kendry aprobó las nubes ([[v-0008-las-nubes-se-dibujan-en-un-shader|V-0008]]) y
 - **Las sombras son grandes**: miden lo que las nubes, uno o dos kilómetros, y la ciudad que se ve tiene unos tres de fondo. Muchas veces tapan todo lo que se ve o nada; lo bonito es cuando el borde cruza la ciudad. Por eso se aprecian más en movimiento que en una captura.
 - Se agregó `?sombras=0` a la vista y `--extra=` a `capturar.mjs` para comparar con y sin sombras.
 
-Estado: propuesta, a la espera de que Kendry la mire.
+Estado: **aprobada** el 2026-12-08 ([[v-0009-las-nubes-echan-sombras-ligeras|V-0009]]): "Apruebo las sombras así, sigamos."

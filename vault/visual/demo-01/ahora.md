@@ -1,7 +1,7 @@
 ---
 tipo: visual-ahora
 demo: 1
-fecha: 2026-12-07
+fecha: 2026-12-08
 ---
 
 # Demo 1 — Lo visual, ahora
@@ -18,6 +18,7 @@ fecha: 2026-12-07
 - Three.js en una página web: [[v-0005-el-medio-es-threejs-en-la-web|V-0005]].
 - El taller y la temperatura: [[v-0006-el-taller-y-la-temperatura|V-0006]].
 - Las nubes, en un shader con luz suave: [[v-0008-las-nubes-se-dibujan-en-un-shader|V-0008]] (reemplaza a V-0007). Kendry, 2026-12-07: "apruebo las nubes como están ahora".
+- Las sombras de las nubes, ligeras: [[v-0009-las-nubes-echan-sombras-ligeras|V-0009]].
 
 ## Ahora
 
@@ -25,7 +26,7 @@ fecha: 2026-12-07
 
 ## Por decidir
 
-- **El cielo** ([[cielo|ficha]]), primer elemento. Las nubes están aprobadas. **Ahora: sus sombras sobre la ciudad, ligeras** (Kendry: "Podemos con las sombras, lijeras"). La clase de nube la está viendo `master` (encargo [[v-0002-que-clase-de-nube-hay|v-0002]]); las torres y el velo alto esperan esa respuesta.
+- **El cielo** ([[cielo|ficha]]), primer elemento. Las nubes y sus sombras están aprobadas. **Por decidir: lo siguiente.** Recomendación de Claude: la noche del cielo (estrellas, el resplandor de la ciudad), que hoy está vacía. La clase de nube la está viendo `master` (encargo [[v-0002-que-clase-de-nube-hay|v-0002]]); las torres y el velo alto esperan esa respuesta.
 
 ## Pendiente del contrato
 

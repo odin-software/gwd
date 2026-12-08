@@ -57,5 +57,5 @@ Kendry aprobó pedirle a `master` que el contrato separe las nubes en tres, como
 - Referencias: fotos del cielo de Kendry y la [[lamina-nubes|lámina de nubes]].
 - Primera versión, con esferas ([[2026-11-29-02-nubes|historial]]): Kendry la vio falsa.
 - **Segunda versión, nubes en un shader** ([[2026-12-01-01-nubes-de-verdad-y-arboleda|historial]]): **aprobada** el 2026-12-07 ([[v-0008-las-nubes-se-dibujan-en-un-shader|V-0008]]).
-- **En curso: las sombras de las nubes sobre la ciudad**, ligeras (pedido de Kendry).
+- **Las sombras de las nubes sobre la ciudad**, ligeras: **aprobadas** el 2026-12-08 ([[v-0009-las-nubes-echan-sombras-ligeras|V-0009]]).
 - Falta: las torres y el velo alto (esperan el contrato), la noche.
