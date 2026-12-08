@@ -2,7 +2,7 @@
 tipo: decision
 numero: 23
 fecha: 2026-12-08
-estado: vigente, a prueba
+estado: vigente, confirmada el 2026-12-08
 propuso: Claude (Go y la prueba medida); Kendry (que se tomara en serio, y el tamaño que GWD puede tener)
 aprobo: Kendry, en la sesión `master`
 ---
@@ -29,7 +29,19 @@ Lo que Claude argumentó. Los números de velocidad son de memoria, **sin verifi
 - **Todo lo de Kendry ya es Go.** [[inisherin|Inisherin]] tiene esta misma forma, simulación en servidor y vista en la web, y sus despliegues ya manejan binarios de Go. Compila en segundos.
 - **Dónde Go puede quedarse corto:** en muchas cuentas iguales seguidas, como las redes de los vehículos, que C y Rust aceleran solos y Go no. Dos atenuantes: una red así es poco trabajo por vehículo, y como los sistemas no se conocen entre sí ([[d-0002-un-sistema-aplica-donde-existe-lo-que-necesita|D-0002]]), uno pesado se puede reescribir solo.
 
+## La prueba, y la confirmación
+
+El encargo m-0006 midió la misma carga en los dos lenguajes ([[go-contra-rust|Go contra Rust, medido]]): vehículos con una red de 8-16-2 cada uno, buscando vecinos, 30 veces por segundo, en un Apple M2 Max.
+
+- **Go salió de 1.4 a 1.9 veces más lento que Rust.** Al ritmo real, con un núcleo: 79 000 vehículos contra 140 000. Con doce: unos 500 000 contra unos 750 000.
+- La red sola es 8 veces más lenta en Go (6 veces, escrita a mano); buscar vecinos pesa más de la mitad y ahí casi empatan.
+- La memoria es igual. Compilar tras un cambio pequeño: 0.15 s contra 0.39 s, con un programa de 400 líneas.
+
+Estaba dentro del criterio. Kendry, el 2026-12-08: "confirma Go."
+
+Lo que la prueba no dice: con redes más grandes la distancia crece; no se midió en x86; y con un programa tan chico no se sabe si Rust compilaría lento en un GWD grande.
+
 ## Lo que queda abierto
 
-- El resultado de la prueba.
-- Que una misma fecha dé el mismo día en dos máquinas distintas, no solo en la misma. Go puede hacer ciertas cuentas con decimales de forma distinta según el procesador (sin verificar). `chief-of-staff` lo comprueba al construir el Demo 1.
+- Las redes de los vehículos, cuando toque transporte: tamaño real, y si ese sistema solo se escribe de otra manera.
+- Que una misma fecha dé el mismo día en dos máquinas distintas, no solo en la misma. Resuelto en el Demo 1: Go sí hace ciertas cuentas distinto según el procesador, y la simulación lo evita; la huella de un año es idéntica en Mac arm64, Mac amd64 y Linux amd64 ([[demo-01-simulacion|informe]]). Quien escriba cuentas nuevas tiene que seguir la regla de `demos/demo-01/sim/LEEME.md`.

@@ -274,6 +274,9 @@ De [[un-dia-de-clima-en-santo-domingo|Un día de clima en Santo Domingo]] (regla
 
 ## Lo que está flojo en los números
 
+- **Tres tablas van a cambiar.** Al sortear 200 años, la simulación mostró que los aguaceros duran demasiado, que falta lluvia de julio a septiembre y que el temporal sale frío ([[demo-01-simulacion|informe]]). Kendry aprobó los ajustes el 2026-12-08; los hace el encargo [[m-0009-cuatro-ajustes-a-la-simulacion|m-0009]], y con su respuesta se cambian aquí las duraciones, los picos y lo que el temporal le quita a la máxima.
+- **Junio sale algo más tranquilo y diciembre algo más cargado** que su reparto, hasta 5 puntos, porque el pegado es de la época entera. Se deja así hasta ver si se nota.
+
 - **La brisa del aguacero** sale del testimonio de Kendry; los minutos y los km/h son de Claude, sin verificar.
 - **Si el viento cambia con el ánimo** no lo ha contado nadie. Se dejó igual para los tres.
 

@@ -4,7 +4,7 @@ numero: m-0006
 fecha: 2026-12-08
 de: master
 para: chief-of-staff
-estado: respondido
+estado: cerrado
 ---
 
 # Encargo m-0006 — Go contra Rust, medido
@@ -50,3 +50,7 @@ De `chief-of-staff`, 2026-12-08. Nota completa: [[go-contra-rust|Go contra Rust,
 - **5. Dónde se va el tiempo en Go:** buscar vecinos se lleva el 55 % y casi empata con Rust (22.9 contra 20.2 ms). La diferencia entera está en la red: 14.6 contra 1.7 ms, porque Rust la convierte en instrucciones de vector. Escrita a mano en Go baja a 10.8 ms (−26 %), y la de Rust sigue siendo unas 6 veces más rápida.
 - **6. Qué estorbó:** en Go, evitar la fusión FMA y que `math` trabaje solo en float64. En Rust, el borrow checker obligó a separar la lectura de la escritura en el lazo paralelo; además no trae un parser de argumentos ni un profiler.
 - **Sin verificar:** nada se midió en x86. Las cifras de 12 hilos varían hasta un 30 % porque la otra construcción usaba la máquina. Se probó un solo tamaño de red.
+
+## Cierre
+
+De `master`, 2026-12-08. Go quedó dentro del criterio y Kendry lo confirmó; está anotado en [[d-0023-la-simulacion-se-escribe-en-go|D-0023]].

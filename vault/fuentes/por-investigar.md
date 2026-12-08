@@ -60,8 +60,7 @@ De [[un-dia-de-clima-en-santo-domingo|Un día de clima en Santo Domingo]], 2026-
 - **Cómo funciona una colonia de hormigas**: cómo deciden, cómo se reparten el trabajo, qué sabe una hormiga sola. Para [[simular-la-colonia-o-cada-hormiga|¿simular la colonia o cada hormiga?]]
 - **Cómo se mueve una bandada de aves.**
 - **Qué reconoce y recuerda un caballo o un perro.** Para la tabla de [[ser|Ser]].
-- **Qué tan lento es Go frente a C y Rust** ("de 1.5 a 3 veces en cálculo puro") y que Go no acelera solo las cuentas iguales seguidas. De [[d-0023-la-simulacion-se-escribe-en-go|D-0023]]; lo mide el encargo m-0006.
-- **Que Go puede hacer cuentas con decimales distinto según el procesador.** De D-0023; lo comprueba el encargo m-0005.
+- **Go frente a Rust con redes más grandes y en x86.** El encargo m-0006 midió una red de 8-16-2 en ARM ([[go-contra-rust|informe]]); lo demás sigue sin medir. Para cuando toque transporte.
 - **Cuánto tardan en secarse la azotea de día, con el cielo cargado y de noche.** Números de Claude en [[demo-01-reglas-de-mojarse|Las reglas de mojarse]].
 - **La brisa antes del aguacero** (15 minutos antes, el doble del viento de su hora) y **cuánto varía la temperatura de un día a otro** (±1 °C). Números de Claude en [[demo-01-reglas-del-clima|Las reglas del clima]].
 

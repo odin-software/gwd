@@ -29,11 +29,12 @@ El nombre es provisional. La idea completa, en palabras de Kendry, está en [[vi
 - [[v-0002-que-clase-de-nube-hay|Encargo v-0002 — Que el contrato diga qué clase de nube hay]] — de `visual` para `master`. En espera desde el 2026-12-08, por decisión de Kendry.
 - [[m-0003-los-animos-del-dia|Encargo m-0003 — Los ánimos del día, contados]] — de `master` para `chief-of-staff`. Cerrado: la respuesta es [[animos-del-dia|Los ánimos del día, contados]].
 - [[m-0004-las-nubes-por-animo-y-hora|Encargo m-0004 — Las nubes por ánimo y hora]] — de `master` para `chief-of-staff`. Cerrado: la respuesta es [[nubes-por-animo-y-hora|Las nubes por ánimo y hora]].
-- [[m-0005-construir-la-simulacion-del-demo-1|Encargo m-0005 — Construir la simulación del Demo 1]] — de `master` para `chief-of-staff`. Respondido: la simulación está en `main`; el informe es [[demo-01-simulacion|La simulación del Demo 1]]. Quedan cuatro ajustes por decidir.
-- [[m-0006-go-contra-rust-medido|Encargo m-0006 — Go contra Rust, medido]] — de `master` para `chief-of-staff`. Respondido: [[go-contra-rust|Go contra Rust, medido]]. Falta el sí de Kendry para confirmar Go.
+- [[m-0005-construir-la-simulacion-del-demo-1|Encargo m-0005 — Construir la simulación del Demo 1]] — de `master` para `chief-of-staff`. Cerrado: la simulación está en `main`; el informe es [[demo-01-simulacion|La simulación del Demo 1]].
+- [[m-0006-go-contra-rust-medido|Encargo m-0006 — Go contra Rust, medido]] — de `master` para `chief-of-staff`. Cerrado: [[go-contra-rust|Go contra Rust, medido]].
 - [[v-0003-la-lluvia-de-lejos|Encargo v-0003 — Que el contrato deje ver la lluvia de lejos]] — de `visual` para `master`. Respondido: el contrato está en la versión 3.
 - [[m-0007-la-lluvia-en-las-cercanias|Encargo m-0007 — La lluvia en las cercanías, contada]] — de `master` para `chief-of-staff`. Cerrado: la respuesta es [[lluvia-en-las-cercanias|La lluvia en las cercanías]].
 - [[m-0008-conectar-la-vista-a-la-simulacion|Encargo m-0008 — Conectar la vista a la simulación]] — de `master` para `visual`. Abierto.
+- [[m-0009-cuatro-ajustes-a-la-simulacion|Encargo m-0009 — Los cuatro ajustes a la simulación del Demo 1]] — de `master` para `chief-of-staff`. Abierto.
 
 ## Construcción
 

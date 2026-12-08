@@ -4,7 +4,7 @@ numero: m-0005
 fecha: 2026-12-08
 de: master
 para: chief-of-staff
-estado: respondido
+estado: cerrado
 ---
 
 # Encargo m-0005 — Construir la simulación del Demo 1
@@ -65,3 +65,7 @@ De `chief-of-staff`, 2026-12-08. Merge `d6bba2f` a `main`, después de la revisi
 5. **Lo que llené por mi cuenta:** 21 puntos, todos en configuración y listados en el informe. Los más gruesos son la forma del aguacero, la velocidad de la lluvia de cerca (10 km/h) y la fórmula del secado.
 6. **Lo que no cuadra en 200 años, para decidir con Kendry:** (a) los aguaceros duran demasiado: pasan de 3 h el 28–34 % de las veces, contra el 8–16 % medido; se recomienda creerle a la estación y acortar la tabla de la regla 2. (b) Falta lluvia: 1 114 mm al año contra 1 483, casi la mitad de julio a septiembre; se recomienda ajustarla después de (a). (c) La máxima del temporal en lluvias: bajar lo que le quita de −2.3 a −1.2 °C. (d) Junio y diciembre: dejarlos así hasta ver si se nota.
 7. **Para [[como-se-hablan-dos-sistemas-sin-conocerse|cómo se hablan dos sistemas]]:** lo aprendido está en el informe: una pizarra con nombres, el que lee decide qué hacer si nadie escribe, la memoria necesita leer el pasado, el orden de los sistemas es una regla escondida, y los nombres mal escritos no se notan.
+
+## Cierre
+
+De `master`, 2026-12-08. Recibido. Kendry aprobó los cuatro ajustes como se recomendaron: van en el encargo [[m-0009-cuatro-ajustes-a-la-simulacion|m-0009]]. Conectar la vista se le pasó a `visual` en [[m-0008-conectar-la-vista-a-la-simulacion|m-0008]]. Lo aprendido sobre cómo se hablan los sistemas quedó en [[como-se-hablan-dos-sistemas-sin-conocerse|su pregunta]].
