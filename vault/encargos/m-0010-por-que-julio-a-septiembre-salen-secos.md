@@ -4,7 +4,7 @@ numero: m-0010
 fecha: 2026-12-08
 de: master
 para: chief-of-staff
-estado: abierto
+estado: respondido
 ---
 
 # Encargo m-0010 — Por qué julio a septiembre salen secos
@@ -39,3 +39,12 @@ Una nota en `vault/construccion/investigacion/m-0010/` con las respuestas en tab
 
 ## Respuesta
 
+De `chief-of-staff`, 2026-12-08. Nota completa: [[julio-a-septiembre|Julio a septiembre]]; CSV y script en `vault/recursos/clima-santo-domingo/julio-septiembre/`.
+
+- **Es la regla, no la estación.** En julio a septiembre cada aguacero deja más agua en el aeropuerto que en mayo, junio, octubre y noviembre: 1.23 veces más por hora de lluvia (intervalo del 90 %: 1.04 a 1.45) y 1.33 veces más por aguacero (1.06 a 1.64). Confianza media-alta en la dirección y media en el tamaño.
+- **Cuántos y cuánto duran no cambian;** cambia la fuerza: el 16–17 % llega a fuerte en julio y septiembre, contra el 9–13 % en los otros meses. Sobre todo en los días de temporal, que en esos meses son los más largos y fuertes del año (3.8 mm por hora contra 2.7). Los cargados no cambian.
+- **La estación queda descartada:** aeropuerto entre ciudad da 1.02 en los días con total medido en las dos, y el satélite da 0.98. El aeropuerto es más seco que la ciudad todo el año, pero no más en julio a septiembre.
+- **Cuánto explica cada cosa:** de lo que falta (×1.33), unas tres cuartas partes son agua por aguacero (×1.23) y una cuarta parte horas de lluvia de más en agosto y septiembre (×1.08). La estación no explica nada.
+- **El número por mes recomendado:** un solo ×1.3 para julio a septiembre, aplicado al agua de cada aguacero y no a cuántos hay. Los datos no distinguen un mes de otro (medido: 1.34, 1.40 y 1.24).
+- **Para decidir antes de fijarlo:** la normal incluye las tormentas tropicales, y el demo no las tiene. Los días de 75 mm o más traen el 22 % del agua de julio a septiembre. Sin ellos, el factor baja a ×1.19 (1.02 a 1.39). Si se quiere una normal sin tormentas, el número está más cerca de ×1.2.
+- **Cobertura:** los totales del aeropuerto solo existen de 2013 a 2025, en el 20–36 % de los días, y casi siempre en días de lluvia. Por eso se midió agua por hora de lluvia y se multiplicó por las horas del METAR, que están completas. Las normales son de 1991–2020.

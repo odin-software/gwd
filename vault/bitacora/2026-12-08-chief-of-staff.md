@@ -33,3 +33,7 @@ Kendry preguntó cómo iba la simulación. Claude contestó que no había códig
 ## 7. m-0009, los cuatro ajustes
 
 `master` mandó [[m-0009-cuatro-ajustes-a-la-simulacion|m-0009]], con los cuatro ajustes aprobados por Kendry. Lo hizo el agente `ajustes`. La revisión pidió arreglar dos pruebas que pasaban solo con los años sorteados de hoy. Claude corrió las pruebas e hizo el merge (`b07c95c`). Siguen secos julio a septiembre (72–74 % de su normal): queda para `master` con Kendry.
+
+## 8. m-0010, julio a septiembre
+
+`master` cerró m-0009 (el reparto por mes pasa a 4 puntos, y 6 en junio y diciembre; la prueba se ajusta la próxima vez que se toque la simulación) y mandó [[m-0010-por-que-julio-a-septiembre-salen-secos|m-0010]]. El agente `julio-sep` encontró que es la regla: en julio a septiembre cada aguacero deja unas 1.3 veces más agua; la diferencia entre estaciones queda descartada. Queda para `master` con Kendry si el factor es ×1.3 o ×1.2 (sin tormentas tropicales).

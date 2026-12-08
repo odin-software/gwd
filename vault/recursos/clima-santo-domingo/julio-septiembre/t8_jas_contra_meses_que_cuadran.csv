@@ -1,0 +1,6 @@
+,jul_sep_entre_meses_que_cuadran,ic90_lo,ic90_hi
+"mm por hora de lluvia, todos los días",1.229,1.039,1.449
+"mm por aguacero, todos los días",1.326,1.060,1.641
+"mm por hora de lluvia, sin días de 75 mm o más",1.187,1.023,1.385
+"mm por aguacero, sin días de 75 mm o más",1.190,1.008,1.414
+"aeropuerto/ciudad, días pareados",1.017,0.803,1.270

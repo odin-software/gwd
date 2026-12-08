@@ -1,0 +1,13 @@
+animo,grupo,dias,aguaceros_por_dia,dur_media_h,pct_fuerte,horas_lluvia_dia
+Tranquilo,seca (dic-abr),1930,0.142,1.229,1.455,0.200
+Tranquilo,may-jun,657,0.280,1.205,3.261,0.411
+Tranquilo,jul-sep,762,0.176,1.244,0.746,0.274
+Tranquilo,oct-nov,481,0.210,1.190,3.960,0.314
+Cargado,seca (dic-abr),811,0.850,1.430,7.837,1.406
+Cargado,may-jun,317,0.798,1.535,8.696,1.379
+Cargado,jul-sep,804,0.845,1.492,13.402,1.448
+Cargado,oct-nov,532,0.891,1.478,12.236,1.494
+De temporal,seca (dic-abr),280,1.379,2.231,9.585,3.386
+De temporal,may-jun,151,1.576,3.142,14.706,5.358
+De temporal,jul-sep,152,1.934,3.822,24.490,8.033
+De temporal,oct-nov,145,2.069,3.490,15.667,7.566
