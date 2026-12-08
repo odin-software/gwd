@@ -1,0 +1,55 @@
+---
+titulo: La lluvia
+tipo: elemento
+demo: 1
+estado: en-curso
+orden: 2
+resumen: Que se distinga no llueve, llovizna y aguacero, y que el aguacero se vea llegar, caer y pasar.
+---
+
+# La lluvia
+
+Segundo elemento del Demo 1. Kendry lo escogió el 2026-12-08 ("dale, vamos con la lluvia"), después de que Claude revisara qué tan bien enseña la vista cada dato del contrato: la lluvia era de lo más flojo, y el aguacero es el momento en que más se ve trabajar el sistema.
+
+## Qué tiene que dejar notar
+
+De la tabla de la [[direccion|dirección]]:
+
+- **Si llueve, llovizna o aguacero.** La lluvia, el pretil mojado y lo lejano que se borra.
+- **La época**, en parte: cuánta lluvia hay.
+
+El dato es `lluvia`, en milímetros por hora ([[demo-01-contrato|contrato]]), leído con las clases de la OMM: ligera (menos de 2.5), moderada (2.5 a 10), fuerte (10 a 50) y violenta (más de 50).
+
+## Cómo es la lluvia en Santo Domingo
+
+Lo que encontró la investigación del clima ([[un-dia-de-clima-en-santo-domingo|Un día de clima en Santo Domingo]], preguntas 1 y 2):
+
+- **Llueve de tarde**, de 13:00 a 19:00. La mañana es lo más seco.
+- **Casi todo el tiempo que llueve, llueve poco**: la mediana es de 1 a 1.2 mm/h. El agua la traen pocos ratos fuertes.
+- **Un aguacero fuerte sube rápido y baja despacio**: empieza flojo, pasa por fuerte y termina flojo. El rato fuerte dura una hora o menos, dentro de un episodio de 2 o 3 horas.
+
+## Cómo se ve hoy
+
+La lluvia sigue siendo la de la maqueta: rayas que caen delante de la cámara.
+
+| 15:20, moderada (2.8 mm/h) | 15:40, fuerte (28 mm/h) | 16:10, ligera (0.2 mm/h) |
+|---|---|---|
+| ![[lluvia-v0-15h20.jpg]] | ![[lluvia-v0-15h40.jpg]] | ![[lluvia-v0-16h10.jpg]] |
+
+Lo que Claude ve:
+
+1. **La llovizna y la lluvia moderada no se ven.** A las 15:20 y a las 16:10 solo se nota el cielo gris.
+2. **El aguacero son rayas parejas encima de la imagen**: todas del mismo tamaño, como si estuvieran a la misma distancia. La lluvia de verdad se ve como capas, más finas y más juntas a lo lejos, hasta volverse una cortina gris.
+3. **Con el aguacero, la ciudad sigue clara y verde.** Los árboles de adelante conservan su verde de día soleado. Un aguacero apaga la luz y le quita contraste a todo.
+4. **En el pico se ven pedazos de cielo azul.**
+5. **No se ve llegar.** La lluvia se prende de golpe, sin cortina que se acerque.
+6. **El pretil no se moja.** Eso espera el dato `mojado` ([[que-le-falta-al-contrato-del-demo-1|¿Qué le falta al contrato?]]).
+
+## Referencias
+
+[[referencias-lluvia|Referencias de la lluvia]]: catorce imágenes, con lo que Claude ve en ellas. Falta que Kendry diga qué le gusta de cada una.
+
+## Estado
+
+- Antes: `recursos/visual/demo-01/lluvia/pruebas/lluvia-v0-*.jpg`.
+- Ahora: las referencias.

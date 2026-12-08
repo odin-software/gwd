@@ -26,7 +26,8 @@ fecha: 2026-12-08
 
 ## Por decidir
 
-- **El cielo** ([[cielo|ficha]]), primer elemento. Las nubes y sus sombras están aprobadas. **Por decidir: lo siguiente.** Recomendación de Claude: la noche del cielo (estrellas, el resplandor de la ciudad), que hoy está vacía. La clase de nube la está viendo `master` (encargo [[v-0002-que-clase-de-nube-hay|v-0002]]); las torres y el velo alto esperan esa respuesta.
+- **El cielo** ([[cielo|ficha]]), primer elemento. Las nubes y sus sombras están aprobadas. Falta la noche, que queda para después.
+- **La lluvia** ([[lluvia|ficha]]), segundo elemento, desde el 2026-12-08: Kendry la puso antes que la noche porque lo que importa es enseñar el sistema, y la lluvia era de lo más flojo. **Ahora: las referencias.** La clase de nube la está viendo `master` (encargo [[v-0002-que-clase-de-nube-hay|v-0002]]); las torres y el velo alto esperan esa respuesta.
 
 ## Pendiente del contrato
 
