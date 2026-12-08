@@ -196,6 +196,43 @@ export const glslNubes = /* glsl */`
   }
 `;
 
+// --- Las sombras de las nubes sobre la ciudad.
+//
+// Cada punto de la escena mira hacia el sol y lee cuánta nube hay en la capa, con el mismo
+// ruido que dibuja el cielo: la sombra cae donde está su nube y se mueve con ella. Solo se
+// apaga parte de la luz directa del sol; la del cielo sigue llegando. Ligeras, por pedido de
+// Kendry (2026-12-07).
+const glslSombra = /* glsl */`
+  uniform highp sampler3D ruidoNubes;
+  uniform vec2 corrimiento;
+  uniform float evolucion;
+  uniform float cobertura;
+  uniform float baseNubes;
+  uniform float grosorNubes;
+  uniform vec3 solSombra;       // hacia el sol, normalizado
+  uniform float fuerzaSombra;   // cuánto apaga el sol la sombra más densa (0 a 1)
+  varying vec3 vMundoNube;
+
+  // Cuánta nube hay a la altura h (0 base, 1 cima) sobre la línea hacia el sol. La misma
+  // forma que densidadNube, sin el detalle: la sombra sale de bordes blandos.
+  float nubeHaciaSol(vec3 p, float h) {
+    float y = baseNubes + grosorNubes * h;
+    vec3 q = p + solSombra * ((y - p.y) / max(solSombra.y, 0.08));
+    vec3 r = vec3(q.x + corrimiento.x, y * 1.3, q.z + corrimiento.y);
+    float forma = texture(ruidoNubes, r / 9000.0 + vec3(0.0, evolucion, 0.0)).r;
+    float umbral = mix(0.63, 0.17, cobertura) + 0.34 * h;
+    return clamp((forma * smoothstep(0.0, 0.07, h) - umbral) / max(1.0 - umbral, 1e-4), 0.0, 1.0);
+  }
+
+  float sombraDeNubes(vec3 p) {
+    if (fuerzaSombra < 0.001) return 1.0;
+    float d = nubeHaciaSol(p, 0.12) + nubeHaciaSol(p, 0.3) + nubeHaciaSol(p, 0.5);
+    return 1.0 - fuerzaSombra * smoothstep(0.0, 0.5, d);
+  }
+`;
+
+const FUERZA_SOMBRA = 0.5;
+
 export function crearNubes() {
   const uniforms = {
     ruidoNubes: { value: crearRuido() },
@@ -208,8 +245,36 @@ export function crearNubes() {
     ambienteArriba: { value: new THREE.Color() },
     ambienteAbajo: { value: new THREE.Color() },
   };
+  const uniformsSombra = {
+    ...uniforms,
+    solSombra: { value: new THREE.Vector3(0, 1, 0) },
+    fuerzaSombra: { value: 0 },
+  };
   const corrimiento = new THREE.Vector2();
   let evolucion = 0;
+
+  // Le pone a un material de la escena las sombras de las nubes sobre la luz del sol.
+  function sombrear(material) {
+    material.onBeforeCompile = (shader) => {
+      Object.assign(shader.uniforms, uniformsSombra);
+      shader.vertexShader = shader.vertexShader
+        .replace('#include <common>', '#include <common>\nvarying vec3 vMundoNube;')
+        .replace('#include <project_vertex>', `#include <project_vertex>
+          vec4 puntoNube = vec4(transformed, 1.0);
+          #ifdef USE_INSTANCING
+            puntoNube = instanceMatrix * puntoNube;
+          #endif
+          vMundoNube = (modelMatrix * puntoNube).xyz;`);
+      shader.fragmentShader = shader.fragmentShader
+        .replace('#include <common>', '#include <common>\n' + glslSombra)
+        .replace('#include <lights_fragment_end>', `#include <lights_fragment_end>
+          float sombraNube = sombraDeNubes(vMundoNube);
+          reflectedLight.directDiffuse *= sombraNube;
+          reflectedLight.directSpecular *= sombraNube;`);
+    };
+    material.customProgramCacheKey = () => 'sombra-de-nubes';
+    material.needsUpdate = true;
+  }
 
   // segundosSimulados: cuánto avanzó el reloj de la simulación desde el cuadro anterior.
   function actualizar(d, colores, haciaSol, claridadDelDia, segundosSimulados) {
@@ -238,7 +303,13 @@ export function crearNubes() {
     const noche = 1 - claridadDelDia;
     uniforms.ambienteArriba.value.copy(cielo).multiplyScalar(0.62 - 0.2 * lluvia).addScalar(0.02 * noche);
     uniforms.ambienteAbajo.value.copy(cielo).multiplyScalar(0.36 - 0.2 * lluvia).addScalar(0.012 * noche);
+
+    // Las sombras: se borran con el sol bajo (son largas y difusas) y con el cielo tapado
+    // (ya no hay sol que cortar).
+    uniformsSombra.solSombra.value.copy(haciaSol).normalize();
+    uniformsSombra.fuerzaSombra.value = FUERZA_SOMBRA
+      * THREE.MathUtils.smoothstep(d.sol_altura, 3, 15) * (1 - colores.tapado);
   }
 
-  return { uniforms, actualizar, base: BASE };
+  return { uniforms, actualizar, sombrear, base: BASE };
 }

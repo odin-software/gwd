@@ -1,6 +1,6 @@
 // Saca capturas de la vista a varias horas, con Chrome sin ventana.
 //
-//   node herramientas/capturar.mjs <carpeta-de-salida> [horas...] [--panel] [--fps] [--escala=2] [--tamano=1600x900]
+//   node herramientas/capturar.mjs <carpeta-de-salida> [horas...] [--panel] [--fps] [--escala=2] [--tamano=1600x900] [--extra=sombras=0]
 //
 // Necesita la vista servida en http://127.0.0.1:8123/vista/ (ver servir.sh).
 // Por defecto: 06:00 08:00 12:00 15:40 18:30 19:10 22:00 (el día de ejemplo es el 15 de agosto).
@@ -15,6 +15,7 @@ const salida = args.find((a) => !a.startsWith('--') && !/^\d/.test(a));
 const horas = args.filter((a) => /^\d{1,2}:\d{2}$/.test(a));
 const conPanel = args.includes('--panel');
 const medirFps = args.includes('--fps');
+const extra = (args.find((a) => a.startsWith('--extra=')) || '--extra=').slice(8); // más parámetros, p. ej. --extra=sombras=0
 const escala = Number((args.find((a) => a.startsWith('--escala=')) || '--escala=1').split('=')[1]);
 const tamano = (args.find((a) => a.startsWith('--tamano=')) || '--tamano=1600x900').split('=')[1];
 const [ancho, alto] = tamano.split('x').map(Number);
@@ -51,7 +52,7 @@ try {
   await enviar('Runtime.enable');
   await enviar('Emulation.setDeviceMetricsOverride', { width: ancho, height: alto, deviceScaleFactor: escala, mobile: false });
   for (const hora of lista) {
-    const url = `http://127.0.0.1:8123/vista/?hora=${hora}&ritmo=0&panel=${conPanel ? 1 : 0}`;
+    const url = `http://127.0.0.1:8123/vista/?hora=${hora}&ritmo=0&panel=${conPanel ? 1 : 0}${extra ? '&' + extra : ''}`;
     await enviar('Page.enable');
     await enviar('Page.navigate', { url });
     for (let i = 0; i < 40; i++) { await esperar(250); if (await evaluar('window.vista && window.vista.listo')) break; }

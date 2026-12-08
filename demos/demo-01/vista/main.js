@@ -5,6 +5,7 @@
 //   ?hora=15:40   empieza a esa hora (si no, a la hora real de Santo Domingo)
 //   ?ritmo=60     velocidad inicial; ritmo=0 deja el tiempo quieto
 //   ?panel=0      sin el panel del taller
+//   ?sombras=0    sin las sombras de las nubes, para comparar
 
 import * as THREE from 'three';
 import { cargarDiaDeEjemplo, datosEn } from './datos.js';
@@ -48,6 +49,10 @@ camara.rotation.x = THREE.MathUtils.degToRad(3.5); // un poco hacia arriba: más
 const partes = crearEscena();
 const nubes = crearNubes();
 const cielo = crearCielo(nubes);
+// Las nubes echan sombra sobre todo lo que recibe la luz del sol.
+partes.escena.traverse((o) => {
+  if (o.material?.isMeshLambertMaterial && parametros.get('sombras') !== '0') nubes.sombrear(o.material);
+});
 partes.escena.add(cielo.malla);
 const lluvia = crearLluvia();
 partes.escena.add(lluvia.objeto);
