@@ -39,4 +39,4 @@ Parches de borde suave (b1), arriba primero; lo último en secarse es la parte b
 - **En la simulación, mojado llega a 1 en minutos** cuando empieza a llover: las gotas y las franjas duran poco. Se ven mejor a ritmo lento.
 - `?mojado=0.5&secando=1` fuerza el estado, para comparar.
 
-Estado: para que Kendry lo mire.
+Estado: aprobado por Kendry ("Sí"), [[v-0010-la-lluvia-se-ve-de-lejos-y-moja-el-muro|V-0010]].

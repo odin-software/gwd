@@ -19,6 +19,7 @@ fecha: 2026-12-08
 - El taller y la temperatura: [[v-0006-el-taller-y-la-temperatura|V-0006]].
 - Las nubes, en un shader con luz suave: [[v-0008-las-nubes-se-dibujan-en-un-shader|V-0008]] (reemplaza a V-0007). Kendry, 2026-12-07: "apruebo las nubes como están ahora".
 - Las sombras de las nubes, ligeras: [[v-0009-las-nubes-echan-sombras-ligeras|V-0009]].
+- La lluvia de lejos y el muro mojado: [[v-0010-la-lluvia-se-ve-de-lejos-y-moja-el-muro|V-0010]]. Kendry, 2026-12-08: "Sí."
 
 ## Ahora
 
@@ -27,8 +28,8 @@ fecha: 2026-12-08
 ## Por decidir
 
 - **El cielo** ([[cielo|ficha]]), primer elemento. Las nubes y sus sombras están aprobadas. Falta la noche, que queda para después.
-- **La lluvia** ([[lluvia|ficha]]), segundo elemento, desde el 2026-12-08: Kendry la puso antes que la noche porque lo que importa es enseñar el sistema, y la lluvia era de lo más flojo. **Ahora: las referencias.** El encargo [[v-0002-que-clase-de-nube-hay|v-0002]] (la clase de nube) quedó en espera por decisión de Kendry: no hay torres ni velo alto por ahora.
+- **El viento**, tercer elemento, desde el 2026-12-08: hoy solo lo dicen las ramas y las nubes, y se lee flojo. **Ahora: las referencias.** El contrato trae `viento_fuerza` (en la simulación, de 1 a 25 km/h) y `viento_rumbo`.
 
 ## Pendiente del contrato
 
-Lo que la imagen quiere y el contrato todavía no trae ([[que-le-falta-al-contrato-del-demo-1|¿Qué le falta al contrato?]]): qué tan claro está el aire y **la lluvia que viene de lejos**. Esta última toca ahora, con la lluvia: las referencias muestran la cortina que se ve llegar. Ya llegó `mojado` (versión 2, [[d-0019-mojado-es-un-dato-de-cada-cosa|D-0019]]).
+Lo que la imagen quiere y el contrato todavía no trae ([[que-le-falta-al-contrato-del-demo-1|¿Qué le falta al contrato?]]): qué tan claro está el aire. La lluvia que viene de lejos ya llegó (`lluvia_cerca`, versión 3), y `mojado` (versión 2, [[d-0019-mojado-es-un-dato-de-cada-cosa|D-0019]]).
