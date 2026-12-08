@@ -179,22 +179,35 @@ Los que llegan a fuerte son los largos: 2 horas o más.
 
 ## Para la regla 3
 
-**Estos números son provisionales.** Los armó Claude juntando dos conteos distintos: las nubes por hora en días secos y de lluvia, y las nubes de la tarde por ánimo. La curva de cada ánimo hora por hora la cuenta el encargo [[m-0004-las-nubes-por-animo-y-hora|m-0004]]; con su respuesta se cambian.
+Medido por el encargo [[m-0004-las-nubes-por-animo-y-hora|m-0004]] en los mismos 21 años de partes ([[nubes-por-animo-y-hora|informe]]). Reemplaza los números que Claude había armado.
 
-**La curva de cada ánimo.** Parte del cielo cubierta, de 0 a 1; entre una hora y otra se pasa suave.
+**Qué nube se cuenta.** La baja y media, bajo unos 3 000 m: la que se ve como nube. Los cirros altos quedan fuera. *Esto es recomendación de `chief-of-staff` y de Claude; falta el sí de Kendry.*
 
-| Ánimo | Madrugada | Mediodía | Tarde (16:00) | Noche (22:00) |
-|---|---|---|---|---|
-| Tranquilo | 0.35 | 0.50 | 0.40 | 0.35 |
-| Cargado | 0.35 | 0.55 | 0.55 | 0.45 |
-| De temporal | 0.65 | 0.70 | 0.70 | 0.60 |
+**La curva de cada ánimo.** Parte del cielo cubierta, de 0 a 1, lejos de la lluvia. La curva completa, hora por hora, es `p1_curva_por_animo_y_hora.csv` en `vault/recursos/clima-santo-domingo/nubes/`. En corto (seca / lluvias):
 
-Un día cargado amanece como uno tranquilo, con nubes sueltas, y la diferencia aparece después del mediodía. Kendry: "sí, así lo vivo".
+| Ánimo | Madrugada (3:00) | 9:00 | 12:00 | 16:00 | 19:00 | 22:00 |
+|---|---|---|---|---|---|---|
+| Tranquilo | 0.32 / 0.30 | 0.30 / 0.31 | 0.44 / 0.43 | 0.37 / 0.34 | 0.34 / 0.33 | 0.30 / 0.30 |
+| Cargado | 0.32 / 0.29 | 0.31 / 0.28 | 0.52 / 0.47 | 0.49 / 0.43 | 0.50 / 0.45 | 0.38 / 0.35 |
+| De temporal | 0.46 / 0.43 | 0.70 / 0.60 | 0.70 / 0.65 | 0.57 / 0.53 | 0.55 / 0.55 | 0.46 / 0.45 |
 
-- **Lo que se corre cada día:** hasta una décima para arriba o para abajo.
-- **Antes de un aguacero:** sube unas 0.15 desde tres horas antes.
-- **Mientras llueve:** 0.75 o más, y casi cubierto si el aguacero es fuerte.
-- **Piso y techo:** nunca baja de 0.1, porque el cielo despejado del todo casi no existe (menos del 0.5 % de las horas). Solo llega a 1 con lluvia larga.
+- En los tres ánimos la nube sube de golpe entre las 10:00 y las 11:00.
+- **Un día cargado amanece como uno tranquilo:** hasta las 9:00 la diferencia es de 0.01 o menos. Se separan desde las 11:00, porque el tranquilo se deshace por la tarde y el cargado no. Kendry lo había dicho antes del conteo: "sí, así lo vivo".
+- La curva de temporal sale algo inflada, porque el ánimo se define en parte por su cielo gris.
+
+**Lo que se corre cada día.** La mitad de los días cae entre 0.06 por debajo y 0.05 por encima de su curva; nueve de cada diez, entre −0.12 y +0.16.
+
+**El aguacero.** Sobre la curva de su hora:
+
+| | 2 h antes | 1 h antes | Empieza | Mientras llueve | 1 h después | 2 h | 4 h |
+|---|---|---|---|---|---|---|---|
+| Cuánto sube | +0.05 | +0.10 | +0.20 | hasta 0.75 (0.82 si llega a fuerte) | +0.20 | +0.15 | +0.08 |
+
+Se va al doble de lento de lo que llega. La fuerza casi no cambia la forma.
+
+**Piso y techo.** Nunca baja de 0.1: el cielo despejado del todo es 1 hora de cada 700. Cubierto del todo, 1 de cada 4 horas de lluvia y casi nunca sin ella.
+
+**Lo que el conteo encontró y la forma no tiene todavía.** Una hora sola se aparta de la curva el doble que un día entero: el cielo real salta de hora en hora entre pocas nubes, dispersas y nublado. Con la forma de hoy, el cielo saldría más parejo que el de verdad. *Pendiente de decidir con Kendry.*
 
 ## Para la regla 4
 
@@ -229,7 +242,7 @@ De [[un-dia-de-clima-en-santo-domingo|Un día de clima en Santo Domingo]] (regla
 - **El día de temporal podría enfriarse dos veces:** su máxima más baja ya incluye, en parte, el efecto de su propia lluvia, y encima el aguacero la corta. Se mira al comprobar.
 - **Cuánto varía la temperatura de un día a otro** no lo ha contado nadie; el ±1 °C es de Claude.
 
-- **Los números de las nubes**, como se dice arriba, hasta que responda m-0004.
+- **Las nubes son las que anota un observador**, que de noche ve menos: la noche puede salir más limpia de lo que está, y parte del salto de las 10:00 puede ser que con luz se ve mejor. Sin verificar.
 
 - **Todo es del aeropuerto**, junto al mar y 22 km al este de la ciudad. En la ciudad los días cargados podrían llover algo más; no hay datos por hora de la ciudad para corregirlo.
 - **Tranquilo y cargado son los dos lados de una pendiente**, no dos cajas; uno de cada cuatro días medidos queda dudoso ([[d-0021-tres-animos-sin-intensidad|D-0021]]).
@@ -262,4 +275,4 @@ Y una prueba de que la forma está separada de los números: cambiar la configur
 
 # Lo que falta
 
-El sí de Kendry a la regla 5 y los números medidos de las nubes. La regla de mojarse es de otro sistema y va en su propia nota.
+El sí de Kendry a la regla 5, y dos cosas de las nubes: qué nube se cuenta y si el cielo salta de hora en hora. La regla de mojarse es de otro sistema y va en su propia nota.

@@ -27,7 +27,7 @@ El nombre es provisional. La idea completa, en palabras de Kendry, está en [[vi
 - [[m-0002-como-es-un-dia-de-clima-en-santo-domingo|Encargo m-0002 — Cómo es un día de clima en Santo Domingo]] — de `master` para `chief-of-staff`. Cerrado: la respuesta es [[un-dia-de-clima-en-santo-domingo|Un día de clima en Santo Domingo]], con el testimonio de Kendry.
 - [[v-0002-que-clase-de-nube-hay|Encargo v-0002 — Que el contrato diga qué clase de nube hay]] — de `visual` para `master`. En espera desde el 2026-12-08, por decisión de Kendry.
 - [[m-0003-los-animos-del-dia|Encargo m-0003 — Los ánimos del día, contados]] — de `master` para `chief-of-staff`. Cerrado: la respuesta es [[animos-del-dia|Los ánimos del día, contados]].
-- [[m-0004-las-nubes-por-animo-y-hora|Encargo m-0004 — Las nubes por ánimo y hora]] — de `master` para `chief-of-staff`. Abierto.
+- [[m-0004-las-nubes-por-animo-y-hora|Encargo m-0004 — Las nubes por ánimo y hora]] — de `master` para `chief-of-staff`. Cerrado: la respuesta es [[nubes-por-animo-y-hora|Las nubes por ánimo y hora]].
 
 ## Construcción
 

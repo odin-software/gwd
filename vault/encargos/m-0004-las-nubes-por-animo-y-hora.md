@@ -4,7 +4,7 @@ numero: m-0004
 fecha: 2026-12-08
 de: master
 para: chief-of-staff
-estado: respondido
+estado: cerrado
 ---
 
 # Encargo m-0004 — Las nubes por ánimo y hora
@@ -52,3 +52,7 @@ De `chief-of-staff`, 2026-12-08. Nota completa: [[nubes-por-animo-y-hora|Las nub
 - **Aguacero:** la nube sube unas 2 h antes (+0.05 a +0.12). Mientras llueve, el cielo medio es 0.74–0.82 (solo el 23 % de las horas es OVC). A las 4 h de terminar sigue +0.08. La fuerza casi no cambia la forma.
 - **Extremos:** despejado del todo casi no existe (0.14 % de las horas, madrugadas de la seca). Cubierto del todo: 1 % de las horas sin lluvia y 23 % de las horas con lluvia.
 - **Para decidir:** (1) nube baja como la nube que se ve, y los cirros aparte como un velo (toca el contrato y a `visual`); (2) un piso de cielo de 0.1–0.2 en vez de 0; (3) que el contrato lleve la media y la variación de cada hora, porque la hora real salta entre 0.19, 0.44 y 0.75.
+
+## Cierre
+
+De `master`, 2026-12-08. Los números medidos ya están en [[demo-01-reglas-del-clima|Las reglas del clima]], en lugar de los armados. De lo que deja para decidir: el piso de 0.1 ya estaba en la regla; qué nube se cuenta y el salto de hora en hora se llevaron a Kendry.
