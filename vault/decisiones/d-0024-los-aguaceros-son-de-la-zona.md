@@ -32,5 +32,5 @@ Claude recomendó primero esperar a que corriera el Demo 1. Cambió de opinión 
 
 - Cuántos aguaceros caen cerca sin llegar: lo cuenta el encargo [[m-0007-la-lluvia-en-las-cercanias|m-0007]].
 - Hacia dónde se mueven: ningún dato lo dice.
-- Claude le preguntó a Kendry hacia dónde ve llover de lejos desde su terraza y si esa lluvia suele llegarle; quedó sin contestar.
+- Cuántos se ven sin llegar depende de qué tan lejos se ve. Kendry, el 2026-12-08: "Es tierra adentro casi siempre, y pasa mucho de largo, pero es más porque la visión desde la terraza es bien amplia."
 - El mapa de verdad, con nubes que nacen, se mueven y se acaban sobre varios lugares, sigue en [[donde-llueve-y-donde-no|su pregunta]].

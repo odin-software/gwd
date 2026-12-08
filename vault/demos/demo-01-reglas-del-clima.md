@@ -190,6 +190,7 @@ Los que llegan a fuerte son los largos: 2 horas o más.
 - **Los que no llegan:** uno por día en los días cargados y de temporal, ninguno en los tranquilos. De Claude, hasta que responda m-0007.
 - **Cómo se mueven:** los que llegan vienen derecho hacia el lugar y siguen de largo. Los que no llegan se corren hacia el oeste a unos 10 km/h (pista de la investigación para Puerto Rico, sin verificar aquí). Ningún dato de Santo Domingo dice hacia dónde se mueven.
 - **Hasta dónde se ven:** 30 km. De Claude, sin verificar; los partes anotan "en las cercanías" lo que está de 8 a 16 km.
+- **Lo que dice Kendry desde su terraza.** Kendry, el 2026-12-08: "Es tierra adentro casi siempre, y pasa mucho de largo, pero es más porque la visión desde la terraza es bien amplia." Confirma el rumbo medido de tarde. Y dice por qué tantos pasan de largo: con una vista amplia se ven muchos aguaceros, y la mayoría no cae en el punto. Lectura de Claude: los que no llegan son bastantes más que uno por día en un día cargado, y el alcance de la vista pesa tanto como el clima; los dos números se afinan con m-0007 y al verlo.
 
 ## Para la regla 3
 
