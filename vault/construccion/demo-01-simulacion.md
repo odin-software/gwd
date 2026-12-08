@@ -209,3 +209,18 @@ La máxima del temporal pasa ahora a 0.3 °C. La hora de la lluvia pide que de 1
 | El mundo inventado con el charco, 2026 | `735480056e82a4c927af1dd19385de6298164ed5572ba1c8d9c7ddd7214d717d` |
 
 La del mundo inventado no cambió con m-0009: ya era esa en `main`. La `b6d4919f…` de la tabla de arriba no corresponde a `main`; se debió de sacar antes de un arreglo posterior.
+
+## Anexo del 2026-12-08: el agua de cada aguacero por mes (m-0011)
+
+Lo de arriba se queda como estaba. El encargo [[m-0011-el-agua-de-cada-aguacero-por-mes|m-0011]] agregó el punto 7 de la regla 2 en el commit `0d50078`: la configuración puede traer `agua_por_mes` (doce números; si falta, 1), que multiplica todo lo que llueve un aguacero. Santo Domingo lleva 1.2 en julio, agosto y septiembre. No cambia cuántos aguaceros hay, a qué hora ni cuánto duran. El detalle está en [[agua-por-mes|El agua de cada aguacero, por mes]]; la medida completa, en el anexo de [[medir-200-anios|Lo simulado al lado de lo medido]].
+
+| | Antes | Después | Normal |
+|---|---|---|---|
+| Julio, agosto, septiembre | 122, 142, 143 mm | 142, 168, 166 mm | 157, 195, 192 mm |
+| Julio a septiembre | 75 % | 87 % | |
+| El año | 1 347 mm | 1 423 mm (96 %) | 1 483 mm |
+| Aguaceros de julio a septiembre que pasan de 10 mm/h | 14–15 % | 23–26 % | `+RA` de la estación: 12–17 % |
+
+Dos cosas de la forma que no dice la regla y quedan para `master`: el número vale a mitad de mes y se pasa de un mes a otro de a poco, como la temperatura (junio y octubre llevan algo de agua de más en su borde); y nada pasa del pico más alto de las clases, 50 mm/h. Lo que falta en julio a septiembre son las tormentas tropicales, que el demo deja fuera.
+
+El reparto de los ánimos por mes se comprueba ahora a 4 puntos (6 en junio y diciembre). Todas las pruebas pasan en cuatro tramos de 150 años. Cambiaron las huellas de 2026 (`689263b7…`), de 2031 (`a0d01f40…`) y de agosto (`d33f36a3…`), iguales en darwin/arm64 y darwin/amd64; las de enero y del mundo inventado no cambiaron.

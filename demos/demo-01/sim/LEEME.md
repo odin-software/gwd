@@ -98,13 +98,13 @@ La orden tiene que ir con `Content-Type: application/json` (si no, 415) y sin na
 | `cmd/huella` | La huella de un año, para comprobar que dos máquinas dan lo mismo. |
 | `config/` | Los números (D-0022). |
 
-**La configuración.** `config/santo-domingo.json` es el mundo: dónde está (para el sol) y todos los números del clima. `config/lugar.json` son los ritmos del lugar que se moja. Cambiar un número es cambiar el JSON; el código no nombra ningún lugar. `config/armar_santo_domingo.py` deja escrito de dónde salió cada número la primera vez (desde los CSV del vault); el que vale es el JSON. En `config/pruebas/` hay un mundo inventado (dos ánimos, tres épocas, otro lugar) y un charco, que las pruebas cargan sin tocar el código.
+**La configuración.** `config/santo-domingo.json` es el mundo: dónde está (para el sol) y todos los números del clima. `lluvia.agua_por_mes` (doce números, opcional) multiplica el agua de cada aguacero según el mes; si falta, vale 1. `config/lugar.json` son los ritmos del lugar que se moja. Cambiar un número es cambiar el JSON; el código no nombra ningún lugar. `config/armar_santo_domingo.py` deja escrito de dónde salió cada número la primera vez (desde los CSV del vault); el que vale es el JSON. En `config/pruebas/` hay un mundo inventado (dos ánimos, tres épocas, otro lugar) y un charco, que las pruebas cargan sin tocar el código.
 
 ```sh
 go run ./cmd/sim -mundo config/pruebas/inventado.json -cosa config/pruebas/charco.json
 ```
 
-**Las pruebas.** `go test ./...` corre las comprobaciones de las dos notas de reglas (150 años sorteados; desde m-0009, también la duración de los aguaceros y la lluvia de cada mes), el salto contra la llegada (valores, `lluvia_cerca` y momento), la configuración inventada, las huellas de enero y de agosto de 2026, que tienen que dar igual en cualquier máquina, y el servidor (órdenes, Host, Origin, parámetros y CSV).
+**Las pruebas.** `go test ./...` corre las comprobaciones de las dos notas de reglas (150 años sorteados; desde m-0009, también la duración de los aguaceros y la lluvia de cada mes; desde m-0011, el agua de cada aguacero por mes, también con el mundo inventado), el salto contra la llegada (valores, `lluvia_cerca` y momento), la configuración inventada, las huellas de enero y de agosto de 2026, que tienen que dar igual en cualquier máquina, y el servidor (órdenes, Host, Origin, parámetros y CSV).
 
 ```sh
 go vet ./... && go test ./...
