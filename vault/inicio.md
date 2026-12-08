@@ -19,7 +19,7 @@ El nombre es provisional. La idea completa, en palabras de Kendry, está en [[vi
 
 - [[demo-01-tiempo-y-clima|Demo 1 — Tiempo y clima de Santo Domingo]] — definición aprobada.
 - [[demo-01-contrato|Demo 1 — El contrato]] — los datos que la simulación deja y la vista lee.
-- [[demo-01-reglas-del-clima|Demo 1 — Las reglas del clima]] — se aprueban una por una; van cuatro. Separa la forma, que es del sistema, de la configuración de Santo Domingo.
+- [[demo-01-reglas-del-clima|Demo 1 — Las reglas del clima]] — se aprueban una por una; van las cinco del clima. Separa la forma, que es del sistema, de la configuración de Santo Domingo.
 
 ## Encargos
 

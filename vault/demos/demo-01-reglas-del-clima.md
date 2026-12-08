@@ -3,7 +3,7 @@ tipo: reglas
 demo: 1
 fecha: 2026-12-08
 duena: master
-estado: en construcción (cuatro reglas aprobadas; la del viento espera el sí de Kendry)
+estado: en construcción (cinco reglas aprobadas)
 ---
 
 # Demo 1 — Las reglas del clima
@@ -68,7 +68,7 @@ Aprobada por Kendry el 2026-12-08.
 
 ## Regla 5 — El viento
 
-Propuesta por Claude el 2026-12-08. Kendry contestó la pregunta de la ráfaga; **falta su sí a la regla**.
+Aprobada por Kendry el 2026-12-08: después de contestar la pregunta de la ráfaga, dijo de seguir con lo que venía.
 
 1. **Cada hora del día tiene su viento de costumbre:** de dónde viene y qué tan fuerte. La configuración trae esa curva para cada época.
 2. **El rumbo gira por un lado fijo.** Para ir del viento de una hora al de otra, pasa por el rumbo que diga la configuración y no por el camino más corto.
@@ -275,4 +275,4 @@ Y una prueba de que la forma está separada de los números: cambiar la configur
 
 # Lo que falta
 
-El sí de Kendry a la regla 5, y dos cosas de las nubes: qué nube se cuenta y si el cielo salta de hora en hora. La regla de mojarse es de otro sistema y va en su propia nota.
+Dos cosas de las nubes: qué nube se cuenta y si el cielo salta de hora en hora. La regla de mojarse es de otro sistema y va en su propia nota.
