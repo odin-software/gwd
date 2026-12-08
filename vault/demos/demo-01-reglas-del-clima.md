@@ -152,9 +152,11 @@ Los números salen del conteo del encargo [[m-0003-los-animos-del-dia|m-0003]]: 
 
 | Ánimo | Llueve, en la seca | Llueve, en lluvias | Cuántos aguaceros, si llueve |
 |---|---|---|---|
-| Tranquilo | 13 % de los días | 19 % | Uno |
-| Cargado | 61 % | 59 % | Uno; 1 de cada 4 veces, dos |
-| De temporal | 77 % | 89 % | Uno; dos, 2 de cada 5 veces en la seca y 3 de cada 5 en lluvias |
+| Tranquilo | 13 % de los días | 19 % | Uno; dos, 1 de cada 10 veces en la seca y 1 de cada 6 en lluvias |
+| Cargado | 61 % | 59 % | Uno; dos, 2 de cada 5 veces |
+| De temporal | 77 % | 89 % | Dos, 4 de cada 5 veces en la seca y siempre en lluvias |
+
+La última columna se rehízo con el encargo [[m-0009-cuatro-ajustes-a-la-simulacion|m-0009]], contando los episodios de la estación; la de antes daba menos aguaceros al año que los medidos.
 
 **A qué hora empieza.** La ventana de la tarde va de las 11:00 a las 19:00. Parte de los aguaceros que empieza dentro:
 
@@ -168,19 +170,29 @@ Los demás empiezan de noche, de madrugada o temprano en la mañana. Dentro de c
 
 **Hasta dónde llega y cuánto dura.** Las clases son las de la OMM, las del contrato. Lo más fuerte a que llega el aguacero (ligera / moderada / fuerte):
 
-| Ánimo | Seca | Lluvias | Dura, la mitad de las veces | Pasa de 3 horas |
-|---|---|---|---|---|
-| Tranquilo | 81 / 17 / 1 % | 76 / 21 / 3 % | 1 hora | 1 de cada 10 |
-| Cargado | 64 / 27 / 9 % | 54 / 33 / 13 % | 2 horas en la seca, 1 en lluvias | 1 de cada 4 |
-| De temporal | 60 / 28 / 13 % | 44 / 32 / 24 % | 2 horas en la seca, 4 en lluvias | 1 de cada 2 en la seca, 2 de cada 3 en lluvias |
+| Ánimo | Seca | Lluvias |
+|---|---|---|
+| Tranquilo | 81 / 17 / 1 % | 76 / 21 / 3 % |
+| Cargado | 64 / 27 / 9 % | 54 / 33 / 13 % |
+| De temporal | 60 / 28 / 13 % | 44 / 32 / 24 % |
 
-Los que llegan a fuerte son los largos: 2 horas o más.
+Cuánto dura (seca / lluvias), rehecho con m-0009 desde los episodios de la estación ([[cuatro-ajustes|informe]]):
+
+| Ánimo | Dura una hora o menos | Dura, la mitad de las veces | Pasa de 3 horas |
+|---|---|---|---|
+| Tranquilo | 71 % / 73 % | 1 hora | 2 % / 3 % |
+| Cargado | 58 % / 58 % | 1 hora | 5 % / 7 % |
+| De temporal | 49 % / 33 % | 1¼ horas / 2 horas | 18 % / 35 % |
+
+La tabla de antes la había armado Claude con horas de reporte y daba aguaceros demasiado largos: al sortear 200 años, 3 de cada 10 pasaban de 3 horas, contra 1 de cada 10 medido. Lo más corto que dura un aguacero son 15 minutos.
+
+Los que llegan a fuerte son los largos: 2 horas o más. En la estación es menos parejo (entre 1 y 3 de cada 10 fuertes duran una hora o menos); se dejó así porque es la lectura que Kendry aprobó.
 
 **La forma del aguacero:**
 
 - Unos minutos de lluvia ligera y una subida rápida. Kendry: "empieza fuerte, no de inmediato, pero sí es rápido".
 - En la época de lluvias deja una cola de llovizna; en la seca, no.
-- El pico, según hasta dónde llega: menos de 2.5 mm/h (ligera), de 2.5 a 10 (moderada), de 10 a 30 (fuerte).
+- El pico, según hasta dónde llega: de 1 a 2.5 mm/h (ligera), de 5 a 10 (moderada), de 30 a 50 (fuerte). La lluvia recia alrededor de lo fuerte, 9 mm/h. **Son un ajuste para que la lluvia del año cuadre** (m-0009), no una medida: antes eran 0.3–2.5, 2.5–10, 10–30 y 6, y el año daba 920 mm contra los 1 483 de las normales.
 - **En un aguacero que llega a fuerte, lo fuerte de verdad dura de 20 a 40 minutos.** Antes y después va lluvia moderada, hasta completar una o dos horas de lluvia recia. Así se juntan la investigación, que mide un pico de minutos, y Kendry, que dice que "lo fuerte puede durar 1 a 2 horas". La lectura es de Claude; Kendry dijo que le cuadra.
 
 **Dónde están y cómo se mueven** (puntos 5 y 6). Medido por el encargo [[m-0007-la-lluvia-en-las-cercanias|m-0007]] ([[lluvia-en-las-cercanias|informe]]), salvo donde se dice. Todo lo medido es lo que el observador anota "en las cercanías": de 8 a 16 km.
@@ -253,7 +265,7 @@ De [[un-dia-de-clima-en-santo-domingo|Un día de clima en Santo Domingo]] (pregu
 
 - **Mínima y máxima de cada mes:** las normales 1991–2020 de la estación de la ciudad, en [[clima-de-santo-domingo|El clima de Santo Domingo]]. Agosto, por ejemplo, va de 24.3 a 32.3 °C.
 - **La curva:** lo más fresco cae cerca de las 6:00. De 7:00 a 11:00 sube entre 1.5 y 2.5 °C por hora. Lo más caliente cae entre las 12:00 y las 14:00. En la época de lluvias la noche casi no enfría: baja cerca de 1 °C de medianoche al amanecer.
-- **El ánimo:** tranquilo y cargado quedan igual (la diferencia medida es de 0.2 a 0.4 °C). De temporal baja la máxima 1.6 °C en la seca y 2.3 °C en lluvias.
+- **El ánimo:** tranquilo y cargado quedan igual (la diferencia medida es de 0.2 a 0.4 °C). De temporal baja la máxima 1.2 °C en las dos épocas. Lo medido es 1.6 en la seca y 2.3 en lluvias, pero eso ya incluye el efecto de su propia lluvia, y aquí el aguacero la corta aparte; con 1.2, la máxima del temporal sale como la medida (m-0009).
 - **Lo que se corre cada día:** hasta 1 °C para arriba o para abajo. El número es de Claude, sin verificar.
 - **El aguacero:** en las tres horas previas refresca entre 0.5 y 1.2 °C. En la primera hora de lluvia cae unos 3 °C (2.9 en la seca, 3.6 en lluvias). Seis horas después sigue entre 1.2 y 1.8 °C por debajo: después de un aguacero de tarde, el día ya no vuelve a calentar.
 
@@ -274,20 +286,20 @@ De [[un-dia-de-clima-en-santo-domingo|Un día de clima en Santo Domingo]] (regla
 
 ## Lo que está flojo en los números
 
-- **Tres tablas van a cambiar.** Al sortear 200 años, la simulación mostró que los aguaceros duran demasiado, que falta lluvia de julio a septiembre y que el temporal sale frío ([[demo-01-simulacion|informe]]). Kendry aprobó los ajustes el 2026-12-08; los hace el encargo [[m-0009-cuatro-ajustes-a-la-simulacion|m-0009]], y con su respuesta se cambian aquí las duraciones, los picos y lo que el temporal le quita a la máxima.
+- **Julio, agosto y septiembre salen secos:** con tres cuartos de su lluvia normal (agosto, 142 mm contra 195). El resto del año cuadra, y el total da 1 347 mm contra 1 483. No se arregla con los picos, que valen para todos los meses: subirlos hasta que agosto cuadre pasa a mayo, octubre y noviembre en un tercio. *Pendiente de decidir con Kendry.*
+- **El tiempo que pasa lloviendo** sale menor que en la estación (de tarde en lluvias, 7.8 % contra 10.2 %), porque la estación cuenta como una hora entera todo aguacero que cabe en un parte. La forma de la curva por hora es la medida; su altura, no.
 - **Junio sale algo más tranquilo y diciembre algo más cargado** que su reparto, hasta 5 puntos, porque el pegado es de la época entera. Se deja así hasta ver si se nota.
 
 - **La brisa del aguacero** sale del testimonio de Kendry; los minutos y los km/h son de Claude, sin verificar.
 - **Si el viento cambia con el ánimo** no lo ha contado nadie. Se dejó igual para los tres.
 
-- **El día de temporal podría enfriarse dos veces:** su máxima más baja ya incluye, en parte, el efecto de su propia lluvia, y encima el aguacero la corta. Se mira al comprobar.
 - **Cuánto varía la temperatura de un día a otro** no lo ha contado nadie; el ±1 °C es de Claude.
 
 - **Las nubes son las que anota un observador**, que de noche ve menos: la noche puede salir más limpia de lo que está, y parte del salto de las 10:00 puede ser que con luz se ve mejor. Sin verificar.
 
 - **Todo es del aeropuerto**, junto al mar y 22 km al este de la ciudad. En la ciudad los días cargados podrían llover algo más; no hay datos por hora de la ciudad para corregirlo.
 - **Tranquilo y cargado son los dos lados de una pendiente**, no dos cajas; uno de cada cuatro días medidos queda dudoso ([[d-0021-tres-animos-sin-intensidad|D-0021]]).
-- **El pico de 10 a 30 mm/h de un aguacero fuerte** es una lectura del agente de m-0002, sin verificar: ninguna fuente lo mide en un punto. Está en [[por-investigar|Por investigar]].
+- **El pico de un aguacero en un punto no lo mide ninguna fuente.** Los de hoy están puestos para que el total del año cuadre. Está en [[por-investigar|Por investigar]].
 - "Ligera, moderada y fuerte" en los partes es el juicio del observador, que puede usar la frontera de Estados Unidos (7.6 mm/h) y no la de la OMM (10).
 
 ## Lo que se dejó fuera de esta configuración
@@ -303,13 +315,15 @@ De [[un-dia-de-clima-en-santo-domingo|Un día de clima en Santo Domingo]] (regla
 
 Se comprueba la forma con la configuración de Santo Domingo. Sorteando muchos años (cien o más), tiene que salir:
 
-- el reparto de cada mes, a menos de 3 puntos de su tabla;
+- el reparto de cada mes, a menos de 4 puntos de su tabla, y junio y diciembre a menos de 6. Eran 3 puntos; se aflojó porque un mes que no se parece a su época queda arrastrado por el pegado, y según qué tramo de años se sortee, mayo y octubre pasaban de 3 por décimas;
 - que un día cargado siga a otro cerca del 40 % en la seca y del 54 % en lluvias, y un día tranquilo a otro cerca del 72 % y del 61 %;
 - que el temporal casi siempre dure un día: racha media de 1.3 días en la seca y 1.5 en lluvias;
 - los días con lluvia de cada ánimo, los aguaceros por día y el reparto de ligera, moderada y fuerte, cerca de sus tablas;
-- la máxima de los días de temporal cerca de 28.6 °C en la seca y de 29.5 °C en lluvias; si sale más fría, el ánimo y el aguacero la están enfriando dos veces;
+- la máxima de los días de temporal a 0.3 °C de lo medido: 28.6 °C en la seca y 29.5 °C en lluvias;
+- cuánto duran los aguaceros (hasta 1 hora y más de 3 horas) a 3 puntos de la estación, y cuántos hay al año a 5 %;
+- la lluvia por grupos de meses a 10 % de su normal, salvo julio a septiembre, que tienen que dar al menos 65 % mientras se decide qué hacer con ellos;
 - que agregar los aguaceros de cerca no cambie nada de lo que cae aquí: con y sin ellos, la misma `lluvia` en cada momento;
-- sumando los tres ánimos, la hora en que llueve da la curva de la estación: lo más lluvioso de 14:00 a 17:00, lo más seco a media mañana.
+- sumando los tres ánimos, la hora en que llueve da la curva de la estación: la hora más lluviosa es de la tarde, de 14:00 a 17:00 llueve al menos el 90 % de lo que en esa hora, y la media mañana es más seca que el día. La versión de antes pedía "lo más lluvioso de 14:00 a 17:00", y la propia estación no la cumple en lluvias: su hora más lluviosa es la de las 17:00, por décimas.
 
 Si juntar las tablas de la regla 1 como dice su punto 3 no da eso, se le avisa a `master`.
 

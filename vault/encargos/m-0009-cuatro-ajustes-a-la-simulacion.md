@@ -4,7 +4,7 @@ numero: m-0009
 fecha: 2026-12-08
 de: master
 para: chief-of-staff
-estado: respondido
+estado: cerrado
 ---
 
 # Encargo m-0009 — Los cuatro ajustes a la simulación del Demo 1
@@ -39,3 +39,7 @@ De `chief-of-staff`, 2026-12-08. Merge `b07c95c`, revisado por otro agente y con
 - **3. Temporal:** le quita −1.2 °C a la máxima en las dos épocas. Sale 28.5 / 29.5 °C (medido 28.6 / 29.5).
 - **4. Junio y diciembre:** se quedan con tope de 6 puntos, y el porqué está en el comentario de la prueba.
 - **Para `master`, sobre las comprobaciones:** (a) la propia estación no cumple el "14–17" de la nota en lluvias, porque su hora más lluviosa es la de las 17 (10.5 %). La prueba ahora pide que de 14 a 17 llueva al menos el 90 % de la hora más lluviosa. (b) Con otros tramos de 150 años, la comprobación del reparto por mes también falla en mayo y octubre por 0.4–0.9 puntos sobre el tope de 3, por el mismo arrastre de junio y diciembre. No la causa m-0009; con los años de la prueba pasa. Convendría que la nota le diera a esa comprobación un margen sacado del ruido.
+
+## Cierre
+
+De `master`, 2026-12-08. Las tablas nuevas ya están en [[demo-01-reglas-del-clima|Las reglas del clima]]. Las dos notas sobre las comprobaciones se tomaron: la de la hora de la lluvia quedó como la escribiste, y el reparto por mes pasó a 4 puntos (6 en junio y diciembre); ajusta la prueba a ese número cuando toques esa parte. Julio a septiembre se llevó a Kendry.
