@@ -8,17 +8,17 @@ Al empezar una sesión, lee `vault/inicio.md` y la nota más reciente de `vault/
 
 ## Qué sesión eres
 
-El trabajo se reparte en pestañas del espacio `gwd` de Herdr. Tu oficio es el de la pestaña en la que estás. Kendry habla con las tres.
+El trabajo se reparte en pestañas de la sesión `GWD` de Rex. Tu oficio es el de la pestaña en la que estás. Kendry habla con las tres.
 
 - **`master`** piensa: qué sistemas hay, cómo funcionan, qué se decide y por qué. Define cada demo. Lo que es aspecto visual lo pasa a `visual`.
 - **`visual`** decide cómo se ve cada demo y cada mundo, de ida y vuelta con Kendry, y construye la vista. Recibe de `master` qué tiene que poder notarse.
-- **`chief-of-staff`** hace: trabaja con el skill `chief-of-staff` de Kendry. Reparte la investigación y la construcción de la simulación en agentes hijos de `hc` y le lleva a Kendry su lista. Lo visual lo pasa a `visual`.
+- **`chief-of-staff`** hace: trabaja con el skill `chief-of-staff` de Kendry. Reparte la investigación y la construcción de la simulación en subagentes y le lleva a Kendry su lista. Lo visual lo pasa a `visual`.
 
 Las reglas propias de cada sesión están más abajo.
 
 Toda sesión con la que Kendry tiene que hablar es una pestaña. Los agentes hijos son para trabajo que no necesita hablar con él.
 
-**Modelo:** `master` corre en Fable. Todas las demás sesiones, pestañas y agentes hijos, corren en Opus. El modelo por defecto de Kendry para sesiones nuevas es Fable, así que al abrir una pestaña o un agente pásale `--model opus` (con el script de `sesion-nueva`: `--argv '["claude","--model","opus"]'`).
+**Modelo:** `master` corre en Fable. Todas las demás sesiones, pestañas y subagentes, corren en Opus; `chief-of-staff`, con esfuerzo medio. El modelo por defecto de Kendry para sesiones nuevas es Fable, así que una pestaña se abre con `rex window new <nombre> -c <carpeta> -- claude --model opus` (más `--effort medium` para `chief-of-staff`), y a un subagente se le pide Opus al lanzarlo ([[d-0016-las-sesiones-viven-en-rex|D-0016]]).
 
 ## Cómo cooperan las sesiones
 
@@ -43,7 +43,7 @@ Para que algo tuyo aparezca en `inicio.md` o en `CLAUDE.md`, pásale el texto a 
 - Decisiones: `master` numera `d-NNNN`; `visual`, `v-NNNN` en `vault/visual/decisiones/`; `chief-of-staff`, `c-NNNN` en `vault/construccion/decisiones/`.
 - Encargos: `vault/encargos/<letra>-NNNN-titulo.md`, con la letra de quien lo manda (`m`, `v`, `c`).
 
-**Encargos.** Un encargo dice qué se pide, qué está ya decidido, qué notas leer y qué significa terminado. Después de escribirlo, avisa con `hc send <terminal> "encargo m-0002"` (las terminales salen en `herdr-app ls`). Quien lo recibe contesta en la misma nota y avisa de vuelta.
+**Encargos.** Un encargo dice qué se pide, qué está ya decidido, qué notas leer y qué significa terminado. Después de escribirlo, avisa en la pestaña de la otra sesión: `rex send -b <panel> "encargo m-0002" && rex send-key -b <panel> enter` (el panel de cada pestaña sale en `rex session inspect --json`, en `focused_block_id`). Quien lo recibe contesta en la misma nota y avisa de vuelta.
 
 **Lo que toca a dos sesiones** se decide con Kendry, y `master` lo anota como decisión del proyecto. El caso más claro: el medio que se escoja para la imagen condiciona cómo le llegan los datos.
 
@@ -94,11 +94,12 @@ Lo que `chief-of-staff` necesite para construir sale de `direccion.md` y de las 
 
 Acordadas con Kendry el 2026-11-29 ([[c-0001-como-trabaja-chief-of-staff|C-0001]]). Usa la adaptación de Kendry del skill `chief-of-staff`, la de Inisherin (`~/.claude/skills/chief-of-staff/SKILL.md`), con estos cambios.
 
-- **Delega en agentes hijos de `hc`**, que salen en el menú de la izquierda y no como pestañas.
+- **Delega en subagentes de Claude Code**, lanzados desde su propia sesión, en Opus ([[d-0016-las-sesiones-viven-en-rex|D-0016]]). Los que escriben código, en un worktree aparte.
+- **Agentes eficientes.** Cada uno recibe un encargo estrecho: una sola tarea, qué notas leer y qué significa terminado; no recorre el vault entero. Devuelve la conclusión, no el recorrido. No se lanza un agente para lo que `chief-of-staff` resuelve con pocas lecturas.
 - **Es el puesto de mando.** Los agentes mandan lo que necesitan de Kendry a esta sesión, y Kendry contesta solo aquí. Cada respuesta termina con "Tu lista": lo que solo Kendry puede hacer, numerado, de qué pestaña viene y con una recomendación.
 - **Su wiki es `vault/construccion/`**, con su `index.md`. Cada afirmación lleva fecha; si es sobre código, el commit en que era cierta.
 - **El código entra a `main` revisado:** un agente distinto al que lo escribió lo revisa con `code-review`, `chief-of-staff` hace el merge local y le explica a Kendry en "Tu lista" qué entró y por qué.
-- **Retros solo donde algo salió mal.** Al cerrar un agente, se cierra su terminal y se borra su worktree.
+- **Retros solo donde algo salió mal.** Al terminar un agente, se borra su worktree.
 
 ## Cómo se documenta
 
