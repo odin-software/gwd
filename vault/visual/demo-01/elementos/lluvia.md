@@ -43,7 +43,7 @@ Lo que Claude ve:
 3. **Con el aguacero, la ciudad sigue clara y verde.** Los árboles de adelante conservan su verde de día soleado. Un aguacero apaga la luz y le quita contraste a todo.
 4. **En el pico se ven pedazos de cielo azul.**
 5. **No se ve llegar.** La lluvia se prende de golpe, sin cortina que se acerque.
-6. **El pretil no se moja.** Eso espera el dato `mojado` ([[que-le-falta-al-contrato-del-demo-1|¿Qué le falta al contrato?]]).
+6. **El pretil no se moja.** Desde el 2026-12-08 el contrato (versión 2) trae `mojado`, de 0 a 1, y el día de ejemplo ya tiene esa columna ([[d-0019-mojado-es-un-dato-de-cada-cosa|D-0019]]). Lo deja el sistema de mojarse, no el clima. La vista todavía no lo lee (`datos.js`).
 
 ## Referencias
 

@@ -27,8 +27,8 @@ fecha: 2026-12-08
 ## Por decidir
 
 - **El cielo** ([[cielo|ficha]]), primer elemento. Las nubes y sus sombras están aprobadas. Falta la noche, que queda para después.
-- **La lluvia** ([[lluvia|ficha]]), segundo elemento, desde el 2026-12-08: Kendry la puso antes que la noche porque lo que importa es enseñar el sistema, y la lluvia era de lo más flojo. **Ahora: las referencias.** La clase de nube la está viendo `master` (encargo [[v-0002-que-clase-de-nube-hay|v-0002]]); las torres y el velo alto esperan esa respuesta.
+- **La lluvia** ([[lluvia|ficha]]), segundo elemento, desde el 2026-12-08: Kendry la puso antes que la noche porque lo que importa es enseñar el sistema, y la lluvia era de lo más flojo. **Ahora: las referencias.** El encargo [[v-0002-que-clase-de-nube-hay|v-0002]] (la clase de nube) quedó en espera por decisión de Kendry: no hay torres ni velo alto por ahora.
 
 ## Pendiente del contrato
 
-Lo que la imagen quiere y el contrato todavía no trae ([[que-le-falta-al-contrato-del-demo-1|¿Qué le falta al contrato?]]): qué tan mojado está todo (lo propone `master`), qué tan claro está el aire y la lluvia que viene de lejos (se piden al llegar a esos elementos).
+Lo que la imagen quiere y el contrato todavía no trae ([[que-le-falta-al-contrato-del-demo-1|¿Qué le falta al contrato?]]): qué tan claro está el aire y **la lluvia que viene de lejos**. Esta última toca ahora, con la lluvia: las referencias muestran la cortina que se ve llegar. Ya llegó `mojado` (versión 2, [[d-0019-mojado-es-un-dato-de-cada-cosa|D-0019]]).

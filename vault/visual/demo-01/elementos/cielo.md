@@ -58,4 +58,4 @@ Kendry aprobó pedirle a `master` que el contrato separe las nubes en tres, como
 - Primera versión, con esferas ([[2026-11-29-02-nubes|historial]]): Kendry la vio falsa.
 - **Segunda versión, nubes en un shader** ([[2026-12-01-01-nubes-de-verdad-y-arboleda|historial]]): **aprobada** el 2026-12-07 ([[v-0008-las-nubes-se-dibujan-en-un-shader|V-0008]]).
 - **Las sombras de las nubes sobre la ciudad**, ligeras: **aprobadas** el 2026-12-08 ([[v-0009-las-nubes-echan-sombras-ligeras|V-0009]]).
-- Falta: las torres y el velo alto (esperan el contrato), la noche.
+- Falta: la noche. Las torres y el velo alto **quedan en espera**: Kendry puso en pausa el encargo v-0002 el 2026-12-08 ("eso es un poco irrelevante ahora mismo"), y la vista no cuenta con ellos.
