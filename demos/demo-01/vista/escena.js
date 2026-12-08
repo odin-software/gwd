@@ -3,6 +3,7 @@
 // Nada de esto es la forma final: es para probar el encuadre y la luz.
 
 import * as THREE from 'three';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
 export const MIRADA = 310;        // rumbo del centro del cuadro (V-0003)
 export const OJO = 1.6;           // altura de los ojos sobre el piso de la azotea
@@ -13,13 +14,46 @@ const COLORES_FACHADA = ['#e9dfbf', '#efe7cf', '#d9e6ee', '#f2f0ea', '#e8d6b0', 
 const COLOR_TECHO = '#c9c6bd';
 const COLOR_MURO = '#9a5548';
 const COLOR_TINACO = '#26282b';
-const COLOR_TOLDO = '#1f5a3e';
+// Los toldos de lona: verdes, azules, alguno vino o crema, como en las calles de la ciudad.
+const COLORES_TOLDO = ['#1f5a3e', '#1f5a3e', '#24507a', '#6e2a2a', '#d8cfb4'];
+const COLOR_METAL = '#3a3d40';
 const COLOR_VIDRIO = '#2b333d';
 const COLOR_LUZ_VENTANA = '#ffcf7a';
 const COLORES_ARBOL = ['#3d6b35', '#4a7a3a', '#365f2f', '#557f3c'];
 const COLOR_SUELO = '#7c7b68';
 
 // Hacia dónde queda un rumbo, en el plano.
+// El toldo, en metros, con el origen arriba en la pared y +Z saliendo de ella.
+function geometriaDeToldo() {
+  const ANCHO = 1.7;
+  const SALE = 0.8; // cuánto sale de la pared
+  const BAJA = 0.55; // cuánto baja la lona de la pared a la punta
+  const FALDON = 0.2;
+  const m2 = ANCHO / 2;
+  // La lona: la parte inclinada, el faldón y los dos cachetes, en una sola malla.
+  const v = [];
+  const cuad = (a, b, c, d) => v.push(...a, ...b, ...c, ...a, ...c, ...d);
+  cuad([-m2, 0, 0], [m2, 0, 0], [m2, -BAJA, SALE], [-m2, -BAJA, SALE]);
+  cuad([-m2, -BAJA, SALE], [m2, -BAJA, SALE], [m2, -BAJA - FALDON, SALE + 0.01], [-m2, -BAJA - FALDON, SALE + 0.01]);
+  for (const x of [-m2, m2]) v.push(x, 0, 0, x, -BAJA, SALE, x, -BAJA, 0); // cachete: triángulo contra la pared
+  const lona = new THREE.BufferGeometry();
+  lona.setAttribute('position', new THREE.Float32BufferAttribute(v, 3));
+  lona.computeVertexNormals();
+  // El metal: la barra en la pared y los dos brazos.
+  const barra = new THREE.BoxGeometry(ANCHO + 0.06, 0.05, 0.05).translate(0, 0, 0.025);
+  const brazos = [-m2 + 0.03, m2 - 0.03].map((x) => {
+    const abajo = new THREE.Vector3(x, -BAJA - 0.35, 0.02);
+    const punta = new THREE.Vector3(x, -BAJA, SALE - 0.02);
+    const largo = abajo.distanceTo(punta);
+    const g = new THREE.CylinderGeometry(0.018, 0.018, largo, 4);
+    const medio = abajo.clone().add(punta).multiplyScalar(0.5);
+    g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), punta.clone().sub(abajo).normalize()));
+    return g.translate(medio.x, medio.y, medio.z);
+  });
+  const metal = mergeGeometries([barra.toNonIndexed(), ...brazos.map((g) => g.toNonIndexed())]);
+  return { lona, metal };
+}
+
 export function direccionDeRumbo(rumbo) {
   const r = THREE.MathUtils.degToRad(rumbo);
   return new THREE.Vector3(Math.sin(r), 0, -Math.cos(r));
@@ -170,6 +204,8 @@ function geometriaDePencas() {
 export function crearEscena() {
   const escena = new THREE.Scene();
   const azar = azarConSemilla(2026);
+  // Los detalles que se agregan después sacan de otro azar: así no mueven la ciudad.
+  const azarDetalle = azarConSemilla(1844);
   const adelante = direccionDeRumbo(MIRADA);
   const derecha = new THREE.Vector3(-adelante.z, 0, adelante.x);
 
@@ -239,6 +275,7 @@ export function crearEscena() {
         distancia,
         tinaco: azar() < 0.7,
         toldos: distancia < 160 && azar() < 0.6,
+        colorToldo: COLORES_TOLDO[Math.floor(azarDetalle() * COLORES_TOLDO.length)],
       });
     }
   }
@@ -299,7 +336,7 @@ export function crearEscena() {
             : new THREE.Vector3(e.x + e.ancho / 2 + 0.03, y, e.z + t * largo);
           const giro = cara === 'sur' ? 0 : Math.PI / 2;
           ventanas.push({ pos, giro, encendida: azar() < 0.35 });
-          if (e.toldos && azar() < 0.7) toldos.push({ pos: pos.clone().setY(y + 0.95), giro, cara });
+          if (e.toldos && azar() < 0.7) toldos.push({ pos: pos.clone().setY(y + 0.95), giro, cara, color: e.colorToldo });
         }
       }
     }
@@ -323,18 +360,26 @@ export function crearEscena() {
   llenar(apagadas, matVidrio);
   llenar(encendidas, matEncendida);
 
-  const mallaToldos = new THREE.InstancedMesh(
-    new THREE.BoxGeometry(1.6, 0.06, 0.8).translate(0, 0, 0.4).rotateX(0.45),
-    new THREE.MeshLambertMaterial({ color: COLOR_TOLDO }),
-    toldos.length,
-  );
-  mallaToldos.castShadow = true;
+  // Un toldo de lona como los de aquí: la lona inclinada, dos cachetes de lado, un faldón que
+  // cuelga adelante, y el armazón de metal: una barra pegada a la pared y dos brazos que bajan
+  // de las puntas de adelante a la pared. Sin el armazón parecía una tabla flotando (Kendry).
+  const { lona, metal } = geometriaDeToldo();
+  const matLona = new THREE.MeshLambertMaterial({ color: '#ffffff', side: THREE.DoubleSide });
+  const matMetal = new THREE.MeshLambertMaterial({ color: COLOR_METAL });
+  const mallaLonas = new THREE.InstancedMesh(lona, matLona, toldos.length);
+  const mallaMetal = new THREE.InstancedMesh(metal, matMetal, toldos.length);
+  mallaLonas.castShadow = true;
+  mallaLonas.receiveShadow = true;
   toldos.forEach((t, i) => {
     q.setFromAxisAngle(new THREE.Vector3(0, 1, 0), t.giro);
     m.compose(t.pos, q, new THREE.Vector3(1, 1, 1));
-    mallaToldos.setMatrixAt(i, m);
+    mallaLonas.setMatrixAt(i, m);
+    mallaMetal.setMatrixAt(i, m);
+    // Cada edificio, su color de toldo; uno que otro distinto.
+    const color = azarDetalle() < 0.85 ? t.color : COLORES_TOLDO[Math.floor(azarDetalle() * COLORES_TOLDO.length)];
+    mallaLonas.setColorAt(i, c.set(color).multiplyScalar(0.9 + azarDetalle() * 0.15));
   });
-  escena.add(mallaToldos);
+  escena.add(mallaLonas, mallaMetal);
 
   // --- Árboles y palmas: decorado que se mueve con el viento
   const copa = geometriaDeCopa(azar);
