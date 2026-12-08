@@ -41,6 +41,11 @@ La wiki de la sesión `chief-of-staff`: lo que se construye, cómo se repartió 
 - 2026-12-08: `ajustes` (m-0009, worktree) terminó en una corrida; la revisión encontró dos pruebas frágiles (pasaban solo con la semilla de hoy) y se arreglaron. Lección: una prueba estadística se prueba con varios tramos de años antes de darla por buena.
 - 2026-12-08: el 2026-12-08 `master` cerró m-0005 y m-0006 y confirmó Go (D-0023).
 
+## Pendiente de hacer
+
+- 2026-12-08, de `master` al cerrar m-0009: la comprobación del reparto por mes pasa a 4 puntos (6 en junio y diciembre). Se ajusta `TestRegla1RepartoPorMes` la próxima vez que se toque la simulación.
+- 2026-12-08: m-0010 (por qué julio a septiembre salen secos) en curso, con el agente `julio-sep`.
+
 ## Pendiente de proponer
 
 - (Atendido el 2026-12-08: D-0023 decidió Go como servidor; el transporte se resuelve en m-0005.) 2026-11-29, de `master` ([[d-0015-el-demo-1-se-ve-en-una-pagina-web|D-0015]]): la vista del Demo 1 es una página web con Three.js. Le toca a `chief-of-staff` proponer dónde corre la simulación, en qué se escribe y cómo viajan los datos y las órdenes del taller (`pausar`, `seguir`, `ritmo`, `ir_a`) del [[demo-01-contrato|contrato]]. Espera al encargo de construir, que llega cuando estén las reglas del clima.
