@@ -10,6 +10,7 @@ import (
 	"time"
 
 	"gwd/demo-01/sim/clima"
+	"gwd/demo-01/sim/cuentas"
 	"gwd/demo-01/sim/mundo"
 )
 
@@ -67,7 +68,7 @@ func TestAguaDelMesEnElMundoInventado(t *testing.T) {
 		if (a.Lluvia > 0) != (b.Lluvia > 0) || len(a.LluviaCerca) != len(b.LluviaCerca) {
 			t.Fatalf("%v: el agua del mes cambió cuándo llueve: %+v contra %+v", t0, a, b)
 		}
-		if b.Lluvia < a.Lluvia || b.Lluvia > math.Max(2*a.Lluvia, techo) || b.Lluvia > techo {
+		if b.Lluvia < a.Lluvia || b.Lluvia > 2*a.Lluvia || b.Lluvia > techo {
 			t.Fatalf("%v: con agua llueve %.3f, sin agua %.3f, techo %.0f", t0, b.Lluvia, a.Lluvia, techo)
 		}
 		if a.Lluvia > 0 {
@@ -87,7 +88,9 @@ func TestAguaDelMesEnElMundoInventado(t *testing.T) {
 		t.Errorf("junio con el doble de agua: %.1f mm, sin ella %.1f", mmCon[time.June], mmSin[time.June])
 	}
 
-	// Los aguaceros de cada día son los mismos, con su agua.
+	// Los aguaceros de cada día son los mismos, con su agua: la del día en que empiezan, mezclada
+	// entre dos mitades de mes (la misma cuenta que entreMeses, escrita aparte).
+	revisados := 0
 	for d := time.Date(2026, 1, 1, 0, 0, 0, 0, zona); d.Year() == 2026; d = d.AddDate(0, 0, 1) {
 		pa := sin.PlanDelDia(d.Year(), int(d.Month()), d.Day())
 		pb := con.PlanDelDia(d.Year(), int(d.Month()), d.Day())
@@ -99,14 +102,26 @@ func TestAguaDelMesEnElMundoInventado(t *testing.T) {
 			if x.Inicio != y.Inicio || x.Duracion != y.Duracion || x.Clase != y.Clase || x.Pico != y.Pico {
 				t.Fatalf("%v: cambió un aguacero: %+v contra %+v", d, x, y)
 			}
-			if x.Agua != 1 || y.Agua < 1 || y.Agua > 2 {
-				t.Fatalf("%v: agua %.3f sin y %.3f con", d, x.Agua, y.Agua)
+			if x.Agua != 1 {
+				t.Fatalf("%v: sin agua_por_mes el agua es %v", d, x.Agua)
 			}
-			if d.Month() == time.June && d.Day() == 15 && y.Agua != 2 {
-				t.Errorf("a mitad de junio el agua debería ser la de junio: %.3f", y.Agua)
+			if e := aguaEsperada(agua, d); y.Agua != e {
+				t.Fatalf("%v: agua %v, esperada %v", d, y.Agua, e)
 			}
+			revisados++
 		}
 	}
+	if revisados == 0 {
+		t.Fatal("no se revisó el agua de ningún aguacero de aquí")
+	}
+}
+
+// aguaEsperada: cada mes vale su número a mitad de mes, y entre dos mitades se va en línea recta.
+func aguaEsperada(agua []float64, d time.Time) float64 {
+	dias := float64(time.Date(d.Year(), d.Month()+1, 1, 0, 0, 0, 0, time.UTC).Sub(time.Date(d.Year(), d.Month(), 1, 0, 0, 0, 0, time.UTC)).Hours() / 24)
+	pos := float64(d.Month()-1) + (float64(d.Day())-0.5)/dias - 0.5
+	i := int(math.Floor(pos))
+	return cuentas.Mezcla(agua[(i+12)%12], agua[(i+13)%12], pos-float64(i))
 }
 
 // agua_por_mes trae doce números mayores que cero, o ninguno.

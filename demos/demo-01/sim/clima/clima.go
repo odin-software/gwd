@@ -341,8 +341,10 @@ func (c *Clima) minMax(d *Dia) (float64, float64) {
 }
 
 // aguaDelDia da el multiplicador del agua de los aguaceros de un día (regla 2, punto 7),
-// pasando suave de un mes al siguiente como la temperatura: el número de un mes vale a mitad de
-// mes. Si los dos meses valen 1, da 1 exacto.
+// pasando suave de un mes al siguiente como la temperatura: el número de un mes vale justo a
+// mitad de mes, y entre dos mitades se va en línea recta. En los meses de 30 días la mitad cae
+// entre el 15 y el 16, así que ningún día lleva justo el número del mes (con 1 y 2 a los lados,
+// el 15 y el 16 de junio dan 1.98). Si los dos meses valen 1, da 1 exacto.
 func (c *Clima) aguaDelDia(d *Dia) float64 {
 	a, b, f := entreMeses(d)
 	return cuentas.Mezcla(c.agua[a], c.agua[b], f)
