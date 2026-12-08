@@ -13,7 +13,7 @@ import { crearEscena, direccionDelSol, MIRADA, OJO } from './escena.js';
 import { crearCielo, coloresDelMomento, claridad, horizonteHacia } from './cielo.js';
 import { crearLluvia } from './lluvia.js';
 import { crearNubes } from './nubes.js';
-import { crearCortina, glslCortina, visibilidadConLluvia } from './cortina.js';
+import { crearCortina, glslAguaceros, glslCortina, visibilidadConLluvia } from './cortina.js';
 import { crearTaller } from './taller.js';
 
 const parametros = new URLSearchParams(location.search);
@@ -70,6 +70,7 @@ partes.montanas.material.onBeforeCompile = (shader) => {
       uniform float evolucion;
       uniform float baseNubes;
       uniform vec3 haciaSolMontana;
+      ${glslAguaceros}
       ${glslCortina}`)
     .replace('#include <opaque_fragment>', `#include <opaque_fragment>
       vec4 lluviaLejos = cortinaEn(cameraPosition, normalize(vMundoMontana - cameraPosition), 1.0e9, haciaSolMontana);
@@ -131,7 +132,7 @@ function pintar(d, segundos, dt, segundosSimulados) {
   // La luz del cielo rellena las sombras: azul de día, casi nada de noche.
   partes.luzDelCielo.color.copy(colores.cenit).lerp(new THREE.Color('#ffffff'), 0.35);
   // Desde abajo rebota la luz de la ciudad (techos y paredes claras): sin ella, todo lo que
-  // está a la sombra, como el pretil de tarde, queda casi negro.
+  // está a la sombra, como el muro de tarde, queda casi negro.
   partes.luzDelCielo.groundColor.set('#b3a58f').multiplyScalar(0.25 + 0.75 * dia01 * (1 - 0.5 * colores.tapado));
   partes.luzDelCielo.intensity = (0.15 + 2.6 * dia01) * (1 - 0.5 * oscuro); // three divide esta luz entre pi: hay que darle más
 

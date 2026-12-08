@@ -38,7 +38,7 @@ Viejo San Juan, desde arriba: árboles cerca, palmas, ciudad baja, montañas en 
 | | |
 |---|---|
 | ![[a-despues-calle-mojada-habana.jpg]] | ![[a-lluvia-sobre-techo-salpicaduras.jpg]] |
-| La Habana, recién escampado: charcos que reflejan las fachadas. — Rinaldo Wurglitsch, CC BY 2.0, [Commons](https://commons.wikimedia.org/wiki/File:After_Rain,_Havana,_Cuba_(9422511540).jpg) | Gotas que salpican un techo plano. Desde la azotea, sería el piso o el borde del pretil. — W.carter, CC0, [Commons](https://commons.wikimedia.org/wiki/File:Purple_rain_on_roof.jpg) |
+| La Habana, recién escampado: charcos que reflejan las fachadas. — Rinaldo Wurglitsch, CC BY 2.0, [Commons](https://commons.wikimedia.org/wiki/File:After_Rain,_Havana,_Cuba_(9422511540).jpg) | Gotas que salpican un techo plano. Desde la azotea, sería el piso o el borde del muro. — W.carter, CC0, [Commons](https://commons.wikimedia.org/wiki/File:Purple_rain_on_roof.jpg) |
 
 ## B. Llovizna y aguacero en la misma vista
 

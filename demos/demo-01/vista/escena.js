@@ -11,7 +11,7 @@ const PISO = 3;                   // alto de un piso
 
 const COLORES_FACHADA = ['#e9dfbf', '#efe7cf', '#d9e6ee', '#f2f0ea', '#e8d6b0', '#d6d0c2', '#efd9a8', '#cfe0d8'];
 const COLOR_TECHO = '#c9c6bd';
-const COLOR_PRETIL = '#9a5548';
+const COLOR_MURO = '#9a5548';
 const COLOR_TINACO = '#26282b';
 const COLOR_TOLDO = '#1f5a3e';
 const COLOR_VIDRIO = '#2b333d';
@@ -182,7 +182,7 @@ export function crearEscena() {
   suelo.receiveShadow = true;
   escena.add(suelo);
 
-  // --- La azotea y su pretil
+  // --- La azotea y su muro
   const azotea = new THREE.Mesh(
     new THREE.BoxGeometry(16, 0.3, 16),
     new THREE.MeshLambertMaterial({ color: '#b9a99a' }),
@@ -191,15 +191,15 @@ export function crearEscena() {
   azotea.receiveShadow = true;
   escena.add(azotea);
 
-  const pretil = new THREE.Mesh(
+  const muro = new THREE.Mesh(
     new THREE.BoxGeometry(18, 1.2, 0.22),
-    new THREE.MeshLambertMaterial({ color: COLOR_PRETIL }),
+    new THREE.MeshLambertMaterial({ color: COLOR_MURO }),
   );
-  pretil.position.copy(adelante.clone().multiplyScalar(2.6)).setY(0.6);
-  pretil.lookAt(pretil.position.clone().add(adelante));
-  pretil.castShadow = true;
-  pretil.receiveShadow = true;
-  escena.add(pretil);
+  muro.position.copy(adelante.clone().multiplyScalar(2.6)).setY(0.6);
+  muro.lookAt(muro.position.clone().add(adelante));
+  muro.castShadow = true;
+  muro.receiveShadow = true;
+  escena.add(muro);
 
   // --- Los edificios, los tinacos, los toldos y las ventanas
   const edificios = [];
@@ -217,7 +217,7 @@ export function crearEscena() {
       const r = azar();
       // Como en las fotos: la ciudad es una alfombra de árboles con edificios que asoman.
       // Cada celda es o arboleda o edificio, nunca las dos: así ningún árbol sale de un techo.
-      // Pegado a la azotea solo hay árboles, que asoman por encima del pretil.
+      // Pegado a la azotea solo hay árboles, que asoman por encima del muro.
       const arboleda = distancia < 30 ? r < 0.9 : r < (lejos ? 0.55 : 0.56);
       if (arboleda) {
         const cuantos = distancia < 350 ? 2 + Math.floor(azar() * 2) : 1 + Math.floor(azar() * 1.5);

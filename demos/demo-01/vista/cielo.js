@@ -4,7 +4,7 @@
 
 import * as THREE from 'three';
 import { glslNubes } from './nubes.js';
-import { glslCortina } from './cortina.js';
+import { glslAguaceros, glslCortina } from './cortina.js';
 
 // Colores por altura del sol, en grados. Primera pasada, a ojo, con las fotos de la azotea
 // para el mediodía. Se afinan cuando se trabaje el elemento "cielo".
@@ -99,6 +99,7 @@ export function crearCielo(nubes, cortina) {
       uniform vec3 haciaSol;
       uniform float tapado;
       varying vec3 vDir;
+      ${glslAguaceros}
       ${glslNubes}
       ${glslCortina}
       // Cuando el sol está bajo, el horizonte es cálido solo de su lado; del otro lado

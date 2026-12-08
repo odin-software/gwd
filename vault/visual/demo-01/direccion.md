@@ -14,7 +14,7 @@ Lo que tiene que saber quien construya la vista del [[demo-01-tiempo-y-clima|Dem
 - **Una azotea de Santo Domingo, sobre techos bajos**, con la de la casa de Kendry como referencia ([[v-0001-el-demo-1-se-mira-desde-una-azotea|V-0001]], fotos en [[referencias|Referencias]]).
 - **Se mira más o menos al noroeste**, con el centro del cuadro hacia 310° y unos 65° de ancho ([[v-0003-la-vista-mira-al-noroeste|V-0003]]).
 - **De cerca a lejos** ([[v-0002-el-encuadre-del-demo-1|V-0002]]):
-  1. El pretil terracota de la azotea, abajo. Se moja, se seca y cambia con la luz: es el testigo.
+  1. El muro terracota de la azotea, abajo. Se moja, se seca y cambia con la luz: es el testigo. (Se llama **el muro**. Antes las notas decían "pretil"; Kendry, 2026-12-08: "deja de llamarle pretil a esa vaina".)
   2. Techos y edificios de tres o cuatro pisos: tinacos negros, toldos verdes, rejas, aires acondicionados, antenas.
   3. Árboles y palmas, como [[decorado|decorado]]: se mueven con el viento, no crecen ni cambian con el año.
   4. La ciudad media: edificios de cuatro o cinco pisos, postes y cables.
@@ -52,6 +52,6 @@ De la definición del demo. Cada elemento dice en su ficha cuál de estos cumple
 |---|---|
 | La hora: madrugada, mañana, mediodía, tarde, noche | La luz del sol y sus sombras, el color del cielo, las ventanas encendidas de noche |
 | La época: seca o de lluvias | Cuánta nube y cuánta lluvia; las torres de nubes de la tarde tierra adentro; la puesta del sol entra en el cuadro en verano y no en invierno |
-| Si llueve, llovizna o aguacero | La lluvia, el pretil mojado, lo lejano que se borra |
+| Si llueve, llovizna o aguacero | La lluvia, el muro mojado, lo lejano que se borra |
 | Despejado o cubierto | El cielo y la luz |
 | Si hay viento | Palmas, árboles, toldos, cables y nubes que se mueven |

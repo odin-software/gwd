@@ -37,7 +37,7 @@ Usa Chrome sin ventana, espera a que la vista pinte y avisa si la página tuvo e
 |---|---|
 | `main.js` | Arranca todo; el reloj; pinta cada cuadro con los datos del momento |
 | `datos.js` | Lee el día de ejemplo y da los ocho datos del contrato en cualquier minuto. Cuando exista la simulación, es lo único que cambia. |
-| `escena.js` | La escena: la azotea, el pretil, la ciudad, la arboleda y las palmas, las montañas medidas y las luces |
+| `escena.js` | La escena: la azotea, el muro, la ciudad, la arboleda y las palmas, las montañas medidas y las luces |
 | `cielo.js` | El fondo del cielo y los colores de cada momento |
 | `nubes.js` | Las nubes: una capa que el shader del cielo atraviesa paso a paso, con ruido 3D y sombra propia |
 | `cortina.js` | La lluvia vista de lejos: una cortina por aguacero (la de aquí y las de `lluvia_cerca`), dentro del cielo y delante de las montañas |

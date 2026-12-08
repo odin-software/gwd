@@ -22,7 +22,7 @@ Tres fotos que tomó Kendry el 29 de noviembre de 2026, cerca de las 11 de la ma
 
 **En planos, de cerca a lejos:**
 
-1. **El pretil de la azotea**, terracota, ocupa el tercio de abajo. Es el marco de la escena.
+1. **El muro de la azotea**, terracota, ocupa el tercio de abajo. Es el marco de la escena.
 2. **Lo cercano**: edificios de tres o cuatro pisos, color crema, celeste y blanco, con toldos verdes, rejas en las ventanas, aires acondicionados, tinacos negros, antenas parabólicas, matas en los balcones y paneles solares.
 3. **Árboles y palmas** que tapan casi todo el plano medio.
 4. **La ciudad media**: edificios de apartamentos de cuatro o cinco pisos, postes de luz con muchos cables, una bomba de gasolina, vallas y una obra con la tierra al aire.
@@ -32,7 +32,7 @@ Tres fotos que tomó Kendry el 29 de noviembre de 2026, cerca de las 11 de la ma
 **Lo que sirve para el demo:**
 
 - **Las montañas** son un regalo. Dejan ver qué tan claro está el aire, y la lluvia se puede ver llegar desde lejos antes de caer encima.
-- **El pretil** se moja y se seca, y su color cambia mucho con la luz. Es un buen testigo, siempre en el mismo lugar.
+- **El muro** se moja y se seca, y su color cambia mucho con la luz. Es un buen testigo, siempre en el mismo lugar.
 - **El viento** tiene dónde notarse: las palmas, los árboles, los cables y los toldos.
 - **Los tinacos, las rejas y los toldos** dicen "Santo Domingo" sin necesitar un lugar famoso.
 

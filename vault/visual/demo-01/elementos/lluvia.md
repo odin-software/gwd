@@ -15,7 +15,7 @@ Segundo elemento del Demo 1. Kendry lo escogió el 2026-12-08 ("dale, vamos con 
 
 De la tabla de la [[direccion|dirección]]:
 
-- **Si llueve, llovizna o aguacero.** La lluvia, el pretil mojado y lo lejano que se borra.
+- **Si llueve, llovizna o aguacero.** La lluvia, el muro mojado y lo lejano que se borra.
 - **La época**, en parte: cuánta lluvia hay.
 
 El dato es `lluvia`, en milímetros por hora ([[demo-01-contrato|contrato]]), leído con las clases de la OMM: ligera (menos de 2.5), moderada (2.5 a 10), fuerte (10 a 50) y violenta (más de 50).
@@ -43,7 +43,7 @@ Lo que Claude ve:
 3. **Con el aguacero, la ciudad sigue clara y verde.** Los árboles de adelante conservan su verde de día soleado. Un aguacero apaga la luz y le quita contraste a todo.
 4. **En el pico se ven pedazos de cielo azul.**
 5. **No se ve llegar.** La lluvia se prende de golpe, sin cortina que se acerque.
-6. **El pretil no se moja.** Desde el 2026-12-08 el contrato (versión 2) trae `mojado`, de 0 a 1, y el día de ejemplo ya tiene esa columna ([[d-0019-mojado-es-un-dato-de-cada-cosa|D-0019]]). Lo deja el sistema de mojarse, no el clima. La vista todavía no lo lee (`datos.js`).
+6. **El muro no se moja.** Desde el 2026-12-08 el contrato (versión 2) trae `mojado`, de 0 a 1, y el día de ejemplo ya tiene esa columna ([[d-0019-mojado-es-un-dato-de-cada-cosa|D-0019]]). Lo deja el sistema de mojarse, no el clima. La vista todavía no lo lee (`datos.js`).
 
 ## Referencias
 
@@ -55,4 +55,12 @@ Lo que Claude ve:
 - Referencias escogidas por Kendry: Manhattan, Tobago y el chubasco de Brisbane. Lo que tiene que sentirse es la distancia.
 - **La lluvia de lejos**: contestada por `master` con `lluvia_cerca` (contrato versión 3, [[v-0003-la-lluvia-de-lejos|v-0003]]).
 - **Primera versión** ([[2026-12-08-01-la-lluvia-se-ve-de-lejos|historial]]): cortinas de cada aguacero, el gris que borra lo lejano y apaga la luz, rayas finas solo cerca. Para que Kendry la mire.
-- Falta: el pretil mojado (`mojado`), y quizá la nube oscura sobre cada aguacero.
+- Kendry, 2026-12-08: la cortina lejana "se ve como muy abajo"; lo demás, "todo bien". Arreglado: la cortina cuelga de una nube cargada y oscura.
+- Falta: el muro mojado (`mojado`).
+
+### Reglas
+
+- **La lluvia se ve como velo, no como rayas.** Las rayas, finas y solo cerca; la llovizna no hace rayas.
+- **Cada aguacero está donde dice el contrato**; la vista solo pone su tamaño y su forma.
+- **Una cortina siempre cuelga de una nube que se ve de lluvia**: cargada y oscura por debajo. Si no, se lee como humo (Kendry).
+- **Gris frío**, sin el pardo de Bangalore.

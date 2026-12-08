@@ -122,6 +122,14 @@ export const glslNubes = /* glsl */`
     return c + (clamp(v, a, b) - a) / max(b - a, 1e-4) * (d - c);
   }
 
+  // 0 lejos de los aguaceros; 1 sobre uno fuerte.
+  float cargaDeLluvia(vec2 p) {
+    if (cuantosAguaceros == 0) return 0.0;
+    vec2 uv = p / (2.0 * mitadMapa) + 0.5;
+    if (any(lessThan(uv, vec2(0.0))) || any(greaterThan(uv, vec2(1.0)))) return 0.0;
+    return texture(mapaCarga, uv).r;
+  }
+
   float densidadNube(vec3 p, bool conDetalle) {
     float h = (p.y - baseNubes) / grosorNubes;
     if (h < 0.0 || h > 1.0) return 0.0;
@@ -131,6 +139,8 @@ export const glslNubes = /* glsl */`
     // núcleos más fuertes llegan arriba.
     float perfil = smoothstep(0.0, 0.07, h);
     float umbral = mix(0.63, 0.17, cobertura) + 0.34 * h;   // más arriba, solo los núcleos: cúpulas
+    // Sobre un aguacero la nube se carga: de ahí cuelga la cortina.
+    if (conDetalle) umbral -= 0.3 * cargaDeLluvia(p.xz);
     float d = remapear(forma * perfil, umbral, 1.0, 0.0, 1.0);
     if (conDetalle && d > 0.0) {
       float detalle = texture(ruidoNubes, q / 1500.0 + vec3(0.0, evolucion * 3.0, 0.0)).g;
@@ -178,7 +188,9 @@ export const glslNubes = /* glsl */`
         float polvo = 1.0 - exp(-d * 6.0);
         float h = (p.y - baseNubes) / grosorNubes;
         vec3 ambiente = mix(ambienteAbajo, ambienteArriba, smoothstep(0.0, 0.6, h));
-        vec3 c = luzSolNubes * luzQueLlega * fase * mix(0.6, 1.0, polvo) + ambiente;
+        // Una nube de lluvia es oscura por debajo: el agua no deja pasar la luz.
+        float carga = cargaDeLluvia(p.xz);
+        vec3 c = (luzSolNubes * luzQueLlega * fase * mix(0.6, 1.0, polvo) + ambiente) * (1.0 - 0.6 * carga * (1.0 - 0.6 * h));
         float a = exp(-d * 0.11 * paso);
         color += T * (1.0 - a) * c;
         T *= a;
