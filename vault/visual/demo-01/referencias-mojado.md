@@ -24,11 +24,11 @@ Se ve sobre todo **el muro**: un plano grande y de frente, en el tercio de abajo
 
 ## B. Secándose, y lo que queda
 
-| | |
-|---|---|
-| ![[b-concreto-secandose-parches.jpg]] | ![[b-concreto-secandose-bordes-suaves.jpg]] |
-| Parches claros que crecen y se comen lo oscuro. — Mr Thinktank, CC BY 2.0, [Flickr](https://www.flickr.com/photos/34621580@N00/4047822241) | Manchas mojadas de borde suave rodeadas de lo ya seco. — Daniel Kulinski, CC BY-NC-SA 2.0, [Flickr](https://www.flickr.com/photos/7729940@N06/24259002839) |
-| ![[b-santo-domingo-el-conde-despues-de-la-lluvia.jpg]] | ![[b-venecia-pared-roja-marcas-de-agua.jpg]] |
+|                                                                                                                                                                                                                                                                  |                                                                                                                                                                                                             |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| ![[b-concreto-secandose-parches.jpg]]                                                                                                                                                                                                                            | ![[b-concreto-secandose-bordes-suaves.jpg]]                                                                                                                                                                 |
+| Parches claros que crecen y se comen lo oscuro. — Mr Thinktank, CC BY 2.0, [Flickr](https://www.flickr.com/photos/34621580@N00/4047822241)                                                                                                                       | Manchas mojadas de borde suave rodeadas de lo ya seco. — Daniel Kulinski, CC BY-NC-SA 2.0, [Flickr](https://www.flickr.com/photos/7729940@N06/24259002839)                                                  |
+| ![[b-santo-domingo-el-conde-despues-de-la-lluvia.jpg]]                                                                                                                                                                                                           | ![[b-venecia-pared-roja-marcas-de-agua.jpg]]                                                                                                                                                                |
 | **Santo Domingo**, calle El Conde, recién escampado: piso con charcos y parches secándose, fachadas terracota y crema. — -wuppertaler, CC BY 4.0, [Commons](https://commons.wikimedia.org/wiki/File:DOM_Santo_Domingo,_Ciudad_Colonial,_Calle_El_Conde_0005.jpg) | Repello rojo con las marcas que deja el agua al secarse. Es el color más cercano a nuestro muro. — LBM1948, CC BY-SA 4.0, [Commons](https://commons.wikimedia.org/wiki/File:Venecia,_paredes_(1984)_02.jpg) |
 
 ## C. Azoteas y bordes
@@ -56,6 +56,10 @@ Se ve sobre todo **el muro**: un plano grande y de frente, en el tercio de abajo
 
 ## Pregunta para Kendry
 
-¿Qué te gusta de cada una? ¿Cuál se parece más a como se ve tu muro después de un aguacero?
+¿Qué te gusta de cada una? ¿Cuál se parece más a como se ve tu muro después de un aguacero? a1,  b1, c4, d1
 
 **Recomendación de Claude:** la combinación de Bilodeau y Hasui. El muro se oscurece y se pone más rojo con `mojado`. Al mojarse, el agua entra en franjas desde arriba; al secarse, se va aclarando en parches de borde suave, empezando por arriba. El borde de arriba lleva un brillo simple del cielo mientras está empapado.
+
+### Lo que escogió Kendry (2026-12-08)
+
+"a1, b1, c4, d1": el muro empapado con franjas desde arriba (Bilodeau), los parches que se secan (Thinktank), las primeras gotas que se van uniendo (Chiot's Run) y la terraza de Hasui (el mismo tono más oscuro, con un brillo simple). Es la recomendación de Claude, más las primeras gotas: el muro se moja empezando por manchas sueltas, no de golpe.
