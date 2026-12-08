@@ -31,6 +31,8 @@ Al definirlo apareció algo: tiempo y clima son dos [[sistema|sistemas]] distint
 
 Así que este demo ya trae la primera relación entre dos sistemas, en su forma más pequeña: el clima lee lo que el tiempo deja, y el tiempo no sabe que el clima existe.
 
+**Desde el 8 de diciembre de 2026 son tres.** Se sumó **mojarse**: lee la lluvia, el sol y el viento, y deja qué tan mojado está el lugar. El clima no sabe que existe ([[d-0019-mojado-es-un-dato-de-cada-cosa|D-0019]]). El contrato trae `mojado` desde su versión 2.
+
 ## Lo que cada sistema deja en el lugar común
 
 Esta es la parte que más le importa al motor. Es la lista de datos que cualquier otro sistema podrá leer después, sin que tiempo ni clima sepan quién los lee.
