@@ -56,7 +56,7 @@ Lo que Claude ve:
 - **La lluvia de lejos**: contestada por `master` con `lluvia_cerca` (contrato versión 3, [[v-0003-la-lluvia-de-lejos|v-0003]]).
 - **Primera versión** ([[2026-12-08-01-la-lluvia-se-ve-de-lejos|historial]]): cortinas de cada aguacero, el gris que borra lo lejano y apaga la luz, rayas finas solo cerca. Para que Kendry la mire.
 - Kendry, 2026-12-08: la cortina lejana "se ve como muy abajo"; lo demás, "todo bien". Arreglado: la cortina cuelga de una nube cargada y oscura.
-- Falta: el muro mojado (`mojado`).
+- **Ahora: el muro mojado** (`mojado`). Kendry no tiene foto; referencias en [[referencias-mojado|Referencias de lo mojado]]. Antes: `recursos/visual/demo-01/mojado/pruebas/mojado-v0-*.jpg` (con la simulación, 27 de septiembre de 2026).
 
 ### Reglas
 
