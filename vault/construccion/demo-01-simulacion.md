@@ -193,14 +193,14 @@ Lo de arriba es cierto en `b164f4a` y se queda como estaba. Kendry aprobó las c
 | Lluvia del año | 1 114 mm | 1 347 mm | 1 483 mm |
 | Julio a septiembre | 96, 110, 117 mm | 122, 142, 143 mm | 157, 195, 192 mm |
 | Máxima del temporal, seca / lluvias | 28.2 / 28.6 °C | 28.5 / 29.5 °C | 28.6 / 29.5 °C |
-| Hora más lluviosa | 16:00 a 18:00 | 15:00 | 14:00 a 17:00 |
+| Hora más lluviosa | 16:00 a 18:00 | 15:00 | 15:00 en la seca, 17:00 en lluvias |
 
 1. **Los aguaceros** duran lo que cuenta la estación: la tabla por ánimo sale ahora de los episodios de la estación con el ánimo del día (antes la había armado Claude). También hay más por día con lluvia, contados igual. Los fuertes siguen durando al menos 2 horas.
 2. **La lluvia del año:** los picos subieron dentro de cada clase (ligera 1–2.5, moderada 5–10, fuerte 30–50 mm/h, lluvia recia 9). Es un ajuste para que el total cuadre. Cuadran la seca, mayo, junio, octubre y noviembre; **julio a septiembre se quedan en tres cuartos**, y ningún pico los arregla sin pasarse en los otros meses. Queda para decidir, con una recomendación en la nota.
 3. **El temporal** le quita 1.2 °C a la máxima en las dos épocas (antes 1.6 y 2.3).
 4. **Junio y diciembre** se dejan así; la prueba lo dice.
 
-Las pruebas que pasaban con margen ancho (la máxima del temporal, la hora de la lluvia) pasan ahora con el de la nota, y hay dos nuevas: la duración y la lluvia de cada mes. Las huellas cambiaron con la configuración y dan lo mismo en darwin/arm64, darwin/amd64 y linux/amd64:
+La máxima del temporal pasa ahora a 0.3 °C. La hora de la lluvia pide que de 14:00 a 17:00 llueva al menos el 90 % de la hora más lluviosa; el "lo más lluvioso de 14:00 a 17:00" de la nota no lo cumple ni la estación en lluvias (su hora más lluviosa es la de las 17:00), y queda dicho para `master`. Hay dos pruebas nuevas: la duración y la lluvia por grupos de meses. Todas pasan en cuatro tramos de 150 años, salvo el reparto de los ánimos por mes, de antes de m-0009, que en otros tramos sale a 3.5 puntos en mayo y octubre. Las huellas cambiaron con la configuración y dan lo mismo en darwin/arm64, darwin/amd64 y linux/amd64:
 
 | Corrida | Huella |
 |---|---|

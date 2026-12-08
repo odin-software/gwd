@@ -168,8 +168,13 @@ func TestRegla4MaximaDelTemporal(t *testing.T) {
 
 // Sumando los ánimos, lo más lluvioso cae de 14:00 a 17:00 y la media mañana es más seca que el
 // promedio del día. (La estación dice que en la seca lo más seco es la madrugada, no la media
-// mañana; la prueba pide lo que se cumple en las dos épocas.) Hasta m-0009 los aguaceros duraban
-// de más y el pico se corría hasta las 18:00; con las duraciones de la estación vuelve a su sitio.
+// mañana; la prueba pide lo que se cumple en las dos épocas.)
+//
+// No se pide que la hora más lluviosa caiga justo de 14 a 17: la tarde es casi pareja de 14:00 a
+// 19:00, y la propia estación tiene su hora más lluviosa de lluvias a las 17:00 (10.5 % contra
+// 10.1 a 10.2 % de 14 a 16), así que no pasaría esa prueba. Se pide que de 14:00 a 17:00 llueva
+// al menos el 90 % de la hora más lluviosa (la estación: 96 % en lluvias y 93 % en la seca), y
+// que la hora más lluviosa sea de la tarde (de 12 a 19).
 func TestRegla2HoraDeLaLluvia(t *testing.T) {
 	m, r := santoDomingo(t)
 	for e := range m.Clima.Config().Epocas {
@@ -182,8 +187,11 @@ func TestRegla2HoraDeLaLluvia(t *testing.T) {
 				mejor = h
 			}
 		}
-		if mejor < 14 || mejor > 16 {
+		if mejor < 12 || mejor > 19 {
 			t.Errorf("%s: la hora más lluviosa empieza a las %d", m.Clima.NombreEpoca(e), mejor)
+		}
+		if tramo := (p[14] + p[15] + p[16]) / 3; tramo < 0.90*p[mejor] {
+			t.Errorf("%s: de 14:00 a 17:00 llueve %.4f, la hora más lluviosa %.4f", m.Clima.NombreEpoca(e), tramo, p[mejor])
 		}
 		if manana := (p[9] + p[10] + p[11]) / 3; manana >= total {
 			t.Errorf("%s: la media mañana (%.3f) no es más seca que el día (%.3f)", m.Clima.NombreEpoca(e), manana, total)
@@ -214,35 +222,41 @@ func TestRegla2CuantoDura(t *testing.T) {
 	}
 }
 
-// La lluvia de cada mes, a 15 % de las normales 1991-2020, y la del año a 10 %. Es el ajuste de
-// los picos de m-0009, que se hizo para eso (el pico en un punto no está medido).
+// La lluvia, por grupos de meses, a 10 % de las normales 1991-2020. Es el ajuste de los picos
+// de m-0009, que se hizo para eso (el pico en un punto no está medido).
 //
-// Julio, agosto y septiembre no cuadran: salen con tres cuartos de su normal. Sus ánimos son
-// menos tormentosos que los de octubre (menos temporal) y aun así la normal llueve más, así que
-// subir los picos, que valen igual para todos los meses, no los arregla sin pasarse en los demás.
-// Es lo que m-0009 dejó para decidir; la prueba les pide al menos 65 %, para que no empeoren.
+// Se mira por grupos y no mes por mes porque un mes de la seca, en 150 años, se mueve hasta un
+// 15 % de una corrida a otra (cuatro tramos de 150 años: enero de 56 a 66 mm, marzo de 58 a 65).
+// Por grupos, esos mismos cuatro tramos quedan a menos de 4 % uno de otro: la seca (diciembre a
+// abril) da de 95 a 102 % de su normal, y mayo, junio, octubre y noviembre de 99 a 104 %. El 10 %
+// deja lugar al azar y sigue viendo un cambio de verdad.
+//
+// Julio, agosto y septiembre no cuadran: salen con tres cuartos de su normal (72 a 74 % en los
+// cuatro tramos). Sus ánimos son menos tormentosos que los de octubre (menos temporal) y aun así
+// la normal llueve más, así que subir los picos, que valen igual para todos los meses, no los
+// arregla sin pasarse en los demás. Es lo que m-0009 dejó para decidir; la prueba les pide al
+// menos 65 %, para que no empeoren. Por eso tampoco se mira el año entero, que lleva esa falta.
 func TestRegla2LluviaDelMes(t *testing.T) {
 	_, r := santoDomingo(t)
 	normal := []float64{68, 59, 54, 86, 151, 119, 157, 195, 192, 177, 148, 77}
-	cortos := map[int]bool{6: true, 7: true, 8: true} // julio a septiembre
-	anio, anioNormal := 0.0, 0.0
-	for mes := 0; mes < 12; mes++ {
-		mm := r.MmMes[mes] / float64(r.Anios)
-		anio += mm
-		anioNormal += normal[mes]
-		parte := mm / normal[mes]
-		if cortos[mes] {
-			if parte < 0.65 || parte > 1.15 {
-				t.Errorf("mes %d: %.0f mm, normal %.0f", mes+1, mm, normal[mes])
-			}
-			continue
-		}
-		if math.Abs(parte-1) > 0.15 {
-			t.Errorf("mes %d: %.0f mm, normal %.0f", mes+1, mm, normal[mes])
-		}
+	grupos := []struct {
+		nombre       string
+		meses        []int // de 1 a 12
+		desde, hasta float64
+	}{
+		{"la seca (diciembre a abril)", []int{12, 1, 2, 3, 4}, 0.90, 1.10},
+		{"mayo, junio, octubre y noviembre", []int{5, 6, 10, 11}, 0.90, 1.10},
+		{"julio a septiembre", []int{7, 8, 9}, 0.65, 1.10},
 	}
-	if math.Abs(anio/anioNormal-1) > 0.10 {
-		t.Errorf("el año: %.0f mm, normal %.0f", anio, anioNormal)
+	for _, g := range grupos {
+		mm, n := 0.0, 0.0
+		for _, mes := range g.meses {
+			mm += r.MmMes[mes-1] / float64(r.Anios)
+			n += normal[mes-1]
+		}
+		if parte := mm / n; parte < g.desde || parte > g.hasta {
+			t.Errorf("%s: %.0f mm, normal %.0f (%.0f %%)", g.nombre, mm, n, 100*parte)
+		}
 	}
 }
 

@@ -70,18 +70,17 @@ for f in leer("animos/dias_animo.csv")[1:]:
     dia_animo[f[0]] = a
     dias_de[(a, f[1])] += 1
 dur_de = {(a, e): [] for a in ANIMOS for e in EPOCAS}
-dias_con = {(a, e): set() for a in ANIMOS for e in EPOCAS}
 _ep = leer("estaciones/q2_episodios.csv")
 for f in _ep[1:]:
     fecha, e = f[_ep[0].index("inicio")][:10], f[_ep[0].index("epoca")]
     if fecha in dia_animo:
         a = dia_animo[fecha]
         dur_de[(a, e)].append(float(f[_ep[0].index("dur_min")]))
-        dias_con[(a, e)].add(fecha)
 
 # Cuántos aguaceros por día: la simulación da uno o dos a los días con lluvia (llueve, de la
 # regla), así que "segundo" sale de los episodios por día de la estación. Con más de dos por
-# día (temporal en lluvias, 2.09 por día con lluvia), se queda en 1 y falta un poco.
+# día con lluvia (temporal en lluvias: 1.86 por día del ánimo entre 0.89 de días con lluvia de
+# la regla da 2.09), se queda en 1 y falta un poco.
 segundo = {a: tuple(r(min(1.0, max(0.0, len(dur_de[(a, e)]) / dias_de[(a, e)] / llueve[a][i] - 1)), 2)
                     for i, e in enumerate(EPOCAS)) for a in ANIMOS}
 

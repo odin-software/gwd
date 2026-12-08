@@ -51,15 +51,15 @@ Ojo: en la estación, de 10 a 35 % de los episodios que llegan a fuerte duran un
 
 **Cuántos aguaceros por día con lluvia.** Los días con lluvia de cada ánimo (`llueve`) quedan como estaban. Lo que cambia es cuántos caen en un día con lluvia, contados con los mismos episodios de la estación:
 
-| Ánimo | Antes ("Cuántos aguaceros, si llueve") | Ahora: dos, en la seca / en lluvias | La estación, por día con lluvia |
+| Ánimo | Antes ("Cuántos aguaceros, si llueve") | Ahora: dos, en la seca / en lluvias | La estación: aguaceros por día del ánimo entre la parte de días con lluvia de la regla |
 |---|---|---|---|
-| Tranquilo | Uno | 1 de cada 10 / 1 de cada 6 | 1.14 / 1.22 |
-| Cargado | Uno; dos, 1 de cada 4 | 2 de cada 5 / 2 de cada 5 (0.39 / 0.44) | 1.42 / 1.46 |
-| De temporal | Dos, 2 de cada 5 (seca) y 3 de cada 5 (lluvias) | 4 de cada 5 / siempre | 1.84 / 2.20 |
+| Tranquilo | Uno | 1 de cada 10 / 1 de cada 6 | 1.09 / 1.16 |
+| Cargado | Uno; dos, 1 de cada 4 | 2 de cada 5 / 2 de cada 5 (0.39 / 0.44) | 1.39 / 1.44 |
+| De temporal | Dos, 2 de cada 5 (seca) y 3 de cada 5 (lluvias) | 4 de cada 5 / siempre | 1.79 / 2.09 |
 
-La simulación da uno o dos aguaceros por día, no más. En temporal de lluvias la estación cuenta 2.2 por día con lluvia; con dos siempre faltan cerca de 2 aguaceros al año. No vale la pena cambiar la forma por eso. Con esto el número de aguaceros quedó como lo medido (68 y 140 al año) sin tocar nada más, que era el primer paso del punto 2.
+La simulación da uno o dos aguaceros por día, no más. En temporal de lluvias la estación cuenta 1.86 aguaceros por día del ánimo; con el 89 % de días con lluvia de la regla, harían falta 2.09 por día con lluvia. Con dos siempre faltan cerca de 2 aguaceros al año. No vale la pena cambiar la forma por eso. Con esto el número de aguaceros quedó como lo medido (68 y 140 al año) sin tocar nada más, que era el primer paso del punto 2.
 
-**La hora de la lluvia vuelve a su sitio.** La hora más lluviosa sale a las 15:00 en las dos épocas. La prueba ahora pide que caiga de 14:00 a 17:00, como dice la nota. En lluvias la tarde sale casi pareja de 14:00 a 19:00 (7.6 a 7.9 % del tiempo), igual que en la estación (9.7 a 10.5 %, con el máximo a las 17:00): la prueba pasa, pero con poco margen.
+**La hora de la lluvia vuelve a su sitio.** La hora más lluviosa sale a las 15:00 en las dos épocas. En lluvias la tarde sale casi pareja de 14:00 a 19:00 (7.6 a 7.9 % del tiempo), igual que en la estación (9.7 a 10.5 %). **Para `master`: la propia estación no cumple el "lo más lluvioso de 14:00 a 17:00" de la nota de reglas en lluvias:** su hora más lluviosa es la de las 17:00 (10.5 %, contra 10.1 a 10.2 % de 14 a 16). Por eso la prueba no pide la hora exacta (ganaba por 0.1 o 0.2 puntos y cambiaba con el tramo de años), sino que de 14:00 a 17:00 llueva al menos el 90 % de la hora más lluviosa (la estación: 96 % en lluvias y 93 % en la seca), que esa hora sea de la tarde (12 a 19) y que la media mañana sea más seca que el día. Recomiendo decirlo así en la nota de reglas.
 
 ## 2. La lluvia del año
 
@@ -120,9 +120,9 @@ Se dejan como están. La prueba les pide 6 puntos en vez de 3, y el comentario d
 En `clima/reglas_test.go`, con 150 años:
 
 - **La máxima del temporal** pasa a 0.3 °C (antes, 1.2).
-- **La hora más lluviosa** tiene que caer de 14:00 a 17:00 (antes, hasta las 18:00, y bastaba con que la tarde lloviera el 85 % de esa hora).
+- **La hora de la lluvia:** de 14:00 a 17:00 tiene que llover al menos el 90 % de la hora más lluviosa (antes, 85 %), y esa hora tiene que ser de la tarde.
 - **Nueva: cuánto dura.** Hasta 1 hora y más de 3 horas, a 3 puntos de la estación; aguaceros al año, a 5 %.
-- **Nueva: la lluvia del mes.** Cada mes a 15 % de su normal y el año a 10 %; julio a septiembre, al menos 65 %.
+- **Nueva: la lluvia por grupos de meses.** La seca, y mayo, junio, octubre y noviembre, a 10 % de su normal; julio a septiembre, al menos 65 %. Mes por mes no sirve: en 150 años un mes de la seca se mueve hasta 15 % según el tramo de años, y por grupos menos de 4 %. Las tres pruebas de la lluvia y la del temporal pasan en cuatro tramos de 150 años (2000, 2200, 2400 y 2600).
 - **Junio y diciembre**, aflojados con el porqué.
 
 `go vet ./...`, `go test ./...` y `go test -race ./...` pasan, también `go test ./...` compilado para amd64 bajo Rosetta.
@@ -142,8 +142,9 @@ La del mundo inventado ya era `7354800…` en `main` antes de este cambio; el in
 ## Lo que sigue sin cuadrar
 
 - **Julio a septiembre**, a tres cuartos de su normal (arriba, con la recomendación). Es lo único que queda para decidir.
-- **El tiempo lloviendo** sale menor que el de la estación (en lluvias, de tarde, 7.8 % contra 10.2 %). La estación cuenta como "una hora" todo aguacero que cae en un solo reporte, y la simulación reparte esos entre 15 y 60 minutos. La forma de la curva es la medida; su altura, no. No hay comprobación que lo pida.
-- **Temporal en lluvias** tiene dos aguaceros por día con lluvia, y la estación cuenta 2.2 (unos 2 aguaceros al año de menos).
+- **El tiempo lloviendo** sale menor que el de la estación (en lluvias, de tarde, 7.8 % contra 10.2 %). La estación cuenta como "una hora" todo aguacero que cae en un solo reporte, y en la simulación los de una hora o menos duran de 15 a 60 minutos: cerca de la mitad de todos cae de 45 a 60 minutos (en la tabla de tranquilo en la seca, la parte salta de 0.18 a los ¾ de hora a 0.71 a la hora), y el resto, más corto, sale de los reportes especiales de la estación. La forma de la curva es la medida; su altura, no. No hay comprobación que lo pida.
+- **Temporal en lluvias** tiene dos aguaceros por día con lluvia, y la estación pediría 2.09 (unos 2 aguaceros al año de menos).
 - **Los fuertes** duran al menos 2 horas, más parejo que en la estación (arriba).
 - **Junio y diciembre**, como estaban, por decisión de Kendry.
+- **El reparto de los ánimos por mes** (prueba de antes de m-0009, que m-0009 no toca) pasa en el tramo 2000–2149 pero no en otros: en 2200, 2400 y 2600 mayo u octubre salen a 3.4–3.9 puntos de su tabla (el tope es 3). Es el mismo arrastre del pegado que en junio y diciembre; queda para `master`.
 - Las máximas y mínimas de cada mes siguen unas décimas por debajo de las normales; no era parte del encargo.
