@@ -4,6 +4,7 @@
 
 import * as THREE from 'three';
 import { glslNubes } from './nubes.js';
+import { glslCortina } from './cortina.js';
 
 // Colores por altura del sol, en grados. Primera pasada, a ojo, con las fotos de la azotea
 // para el mediodía. Se afinan cuando se trabaje el elemento "cielo".
@@ -19,6 +20,7 @@ const PALETA = [
 ];
 
 const GRIS_NUBLADO = new THREE.Color('#9aa3ad');
+const GRIS_AGUACERO = new THREE.Color('#6c747e'); // gris frío, sin el pardo de Bangalore
 const GRIS_NUBLADO_NOCHE = new THREE.Color('#151922');
 
 function colorEnPaleta(altura, clave) {
@@ -43,9 +45,12 @@ export function claridad(altura) {
 export function coloresDelMomento(d) {
   // Las nubes ya se dibujan una por una: el gris de todo el cielo solo entra cuando está casi cubierto.
   const cubierto = THREE.MathUtils.smoothstep(d.nubes, 0.6, 1.0);
-  const lluvia = THREE.MathUtils.clamp(d.lluvia / 20, 0, 1);
-  const gris = GRIS_NUBLADO_NOCHE.clone().lerp(GRIS_NUBLADO, claridad(d.sol_altura));
-  const tapado = Math.min(1, cubierto * 0.85 + lluvia * 0.4);
+  // Qué tanto se nota la lluvia, de 0 a 1: la llovizna ya cuenta y un aguacero de 15 mm/h
+  // casi llega al tope. Las clases de la OMM van de 2.5 en 2.5 a 10 y a 50 mm/h: la vista
+  // mira la fuerza en escala de veces, no de milímetros.
+  const lluvia = 1 - Math.exp(-d.lluvia / 5);
+  const gris = GRIS_NUBLADO_NOCHE.clone().lerp(GRIS_NUBLADO.clone().lerp(GRIS_AGUACERO, lluvia), claridad(d.sol_altura));
+  const tapado = Math.min(1, cubierto * 0.85 + lluvia * 0.7);
 
   const cenit = colorEnPaleta(d.sol_altura, 'cenit').lerp(gris.clone().multiplyScalar(0.85), tapado);
   const horizonte = colorEnPaleta(d.sol_altura, 'horizonte').lerp(gris, tapado);
@@ -65,7 +70,7 @@ export function horizonteHacia(colores, haciaSol, rumbo) {
   return colores.horizonte.clone().lerp(mezcla, bajo * (1 - colores.tapado));
 }
 
-export function crearCielo(nubes) {
+export function crearCielo(nubes, cortina) {
   const material = new THREE.ShaderMaterial({
     side: THREE.BackSide,
     depthWrite: false,
@@ -77,6 +82,7 @@ export function crearCielo(nubes) {
       haciaSol: { value: new THREE.Vector3(0, 1, 0) },
       tapado: { value: 0 },
       ...nubes.uniforms,
+      ...cortina.uniforms,
     },
     vertexShader: /* glsl */`
       varying vec3 vDir;
@@ -94,6 +100,7 @@ export function crearCielo(nubes) {
       uniform float tapado;
       varying vec3 vDir;
       ${glslNubes}
+      ${glslCortina}
       // Cuando el sol está bajo, el horizonte es cálido solo de su lado; del otro lado
       // queda un azul claro con apenas un toque rosado (lectura de Claude, sin verificar).
       vec3 horizonteHacia(vec3 dir) {
@@ -121,6 +128,9 @@ export function crearCielo(nubes) {
         // Las nubes, delante del cielo.
         vec4 nube = nubesEn(cameraPosition, dir, normalize(haciaSol), horiz);
         color = color * (1.0 - nube.a) + nube.rgb;
+        // La lluvia, delante de las nubes: cae de su base.
+        vec4 lluvia = cortinaEn(cameraPosition, dir, 1.0e9, normalize(haciaSol));
+        color = color * (1.0 - lluvia.a) + lluvia.rgb;
         gl_FragColor = vec4(color, 1.0);
         #include <colorspace_fragment>
       }`,

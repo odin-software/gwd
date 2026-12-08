@@ -65,6 +65,9 @@ De [[un-dia-de-clima-en-santo-domingo|Un día de clima en Santo Domingo]], 2026-
 - **Cuánto tardan en secarse la azotea de día, con el cielo cargado y de noche.** Números de Claude en [[demo-01-reglas-de-mojarse|Las reglas de mojarse]].
 - **La brisa antes del aguacero** (15 minutos antes, el doble del viento de su hora) y **cuánto varía la temperatura de un día a otro** (±1 °C). Números de Claude en [[demo-01-reglas-del-clima|Las reglas del clima]].
 
+- **Cuánto se ve a través de la lluvia según los mm/h** (de `visual`, 2026-12-08). La vista usa unos 10 km con 1 mm/h, unos 2 km con 10 y menos de 1 km con 30 (`demos/demo-01/vista/cortina.js`).
+- **De qué tamaño es un aguacero visto desde lejos, y a qué altura está la base de su nube** en Santo Domingo (de `visual`, 2026-12-08). La vista usa 2.2 km de radio y la base de la capa de cúmulos.
+
 ## Ya estudiado
 
 - [[one-page-designs-stone-librande|One-Page Designs (Stone Librande)]] — 2026-11-29.

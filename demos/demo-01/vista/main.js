@@ -8,11 +8,12 @@
 //   ?sombras=0    sin las sombras de las nubes, para comparar
 
 import * as THREE from 'three';
-import { cargarDiaDeEjemplo, datosEn } from './datos.js';
+import { cargarDiaDeEjemplo, datosEn, cargarLluviaCerca, lluviaCercaEn } from './datos.js';
 import { crearEscena, direccionDelSol, MIRADA, OJO } from './escena.js';
 import { crearCielo, coloresDelMomento, claridad, horizonteHacia } from './cielo.js';
 import { crearLluvia } from './lluvia.js';
 import { crearNubes } from './nubes.js';
+import { crearCortina, glslCortina, visibilidadConLluvia } from './cortina.js';
 import { crearTaller } from './taller.js';
 
 const parametros = new URLSearchParams(location.search);
@@ -48,7 +49,33 @@ camara.rotation.x = THREE.MathUtils.degToRad(3.5); // un poco hacia arriba: más
 
 const partes = crearEscena();
 const nubes = crearNubes();
-const cielo = crearCielo(nubes);
+const cortina = crearCortina();
+const cielo = crearCielo(nubes, cortina);
+// La lluvia de lejos también pasa delante de las montañas.
+partes.montanas.material.onBeforeCompile = (shader) => {
+  Object.assign(shader.uniforms, cortina.uniforms, {
+    ruidoNubes: nubes.uniforms.ruidoNubes, corrimiento: nubes.uniforms.corrimiento,
+    evolucion: nubes.uniforms.evolucion, baseNubes: nubes.uniforms.baseNubes,
+    haciaSolMontana: { value: new THREE.Vector3(0, 1, 0) },
+  });
+  cortina.haciaSolMontana = shader.uniforms.haciaSolMontana;
+  shader.vertexShader = shader.vertexShader
+    .replace('#include <common>', '#include <common>\nvarying vec3 vMundoMontana;')
+    .replace('#include <project_vertex>', '#include <project_vertex>\nvMundoMontana = (modelMatrix * vec4(transformed, 1.0)).xyz;');
+  shader.fragmentShader = shader.fragmentShader
+    .replace('#include <common>', `#include <common>
+      varying vec3 vMundoMontana;
+      uniform highp sampler3D ruidoNubes;
+      uniform vec2 corrimiento;
+      uniform float evolucion;
+      uniform float baseNubes;
+      uniform vec3 haciaSolMontana;
+      ${glslCortina}`)
+    .replace('#include <opaque_fragment>', `#include <opaque_fragment>
+      vec4 lluviaLejos = cortinaEn(cameraPosition, normalize(vMundoMontana - cameraPosition), 1.0e9, haciaSolMontana);
+      gl_FragColor.rgb = gl_FragColor.rgb * (1.0 - lluviaLejos.a) + lluviaLejos.rgb;`);
+};
+partes.montanas.material.needsUpdate = true;
 // Las nubes echan sombra sobre todo lo que recibe la luz del sol.
 partes.escena.traverse((o) => {
   if (o.material?.isMeshLambertMaterial && parametros.get('sombras') !== '0') nubes.sombrear(o.material);
@@ -71,6 +98,7 @@ window.addEventListener('resize', ajustarTamano);
 ajustarTamano();
 
 const dia = await cargarDiaDeEjemplo('../contrato/dia-de-ejemplo.csv');
+const lluviaCerca = await cargarLluviaCerca('../contrato/dia-de-ejemplo-lluvia-cerca.csv');
 const taller = crearTaller(reloj, { mostrar: parametros.get('panel') !== '0' });
 if (parametros.get('panel') === '1') taller.aparecer();
 
@@ -84,6 +112,13 @@ function pintar(d, segundos, dt, segundosSimulados) {
 
   cielo.actualizar(colores, haciaSol);
   nubes.actualizar(d, colores, haciaSol, dia01, segundosSimulados);
+
+  // Las cortinas: la lluvia de aquí y los aguaceros que se ven y no caen aquí.
+  const fuerzaSol = THREE.MathUtils.smoothstep(d.sol_altura, -3, 6);
+  cortina.actualizar(d.lluvia, lluviaCercaEn(lluviaCerca, d.minuto), colores, fuerzaSol, dia01);
+  if (cortina.haciaSolMontana) cortina.haciaSolMontana.value.copy(haciaSol);
+  // Un aguacero apaga la luz: casi de noche en el pico. 0 sin lluvia; 0.3 con 2.8 mm/h; casi 1 con 28.
+  const oscuro = 1 - Math.exp(-d.lluvia / 8);
   // Lo que se ve de frente se tiñe del horizonte que hay de frente, no del lado del sol.
   const horizonteDeFrente = horizonteHacia(colores, haciaSol, MIRADA);
 
@@ -91,22 +126,25 @@ function pintar(d, segundos, dt, segundosSimulados) {
   const sobreHorizonte = THREE.MathUtils.smoothstep(d.sol_altura, -1, 6);
   partes.sol.position.copy(partes.sol.target.position).add(haciaSol.clone().multiplyScalar(500));
   partes.sol.color.copy(colores.luz);
-  partes.sol.intensity = 2.6 * sobreHorizonte * (1 - 0.85 * colores.tapado);
+  partes.sol.intensity = 2.6 * sobreHorizonte * (1 - 0.85 * colores.tapado) * (1 - 0.9 * oscuro);
 
   // La luz del cielo rellena las sombras: azul de día, casi nada de noche.
   partes.luzDelCielo.color.copy(colores.cenit).lerp(new THREE.Color('#ffffff'), 0.35);
   // Desde abajo rebota la luz de la ciudad (techos y paredes claras): sin ella, todo lo que
   // está a la sombra, como el pretil de tarde, queda casi negro.
   partes.luzDelCielo.groundColor.set('#b3a58f').multiplyScalar(0.25 + 0.75 * dia01 * (1 - 0.5 * colores.tapado));
-  partes.luzDelCielo.intensity = 0.15 + 2.6 * dia01; // three divide esta luz entre pi: hay que darle más
+  partes.luzDelCielo.intensity = (0.15 + 2.6 * dia01) * (1 - 0.5 * oscuro); // three divide esta luz entre pi: hay que darle más
 
   // La distancia se tiñe del color del horizonte. Con lluvia, se cierra.
-  partes.escena.fog.color.copy(horizonteDeFrente);
-  partes.escena.fog.density = 0.0009 + colores.tapado * 0.0008 + colores.lluvia * 0.006;
+  partes.escena.fog.color.copy(horizonteDeFrente).lerp(cortina.uniforms.colorCortina.value, colores.lluvia);
+  // Con lluvia, lo lejano se borra a la distancia que se ve a través de ella: con niebla
+  // exponencial al cuadrado, a esa distancia queda un 5 % (densidad = 1.73 / visibilidad).
+  const neblina = 0.0009 + colores.tapado * 0.0008;
+  partes.escena.fog.density = Math.hypot(neblina, 1.73 / visibilidadConLluvia(d.lluvia));
 
   // Las montañas: color de atmósfera, se borran con la bruma y con la lluvia.
   const montana = colorMontanaNoche.clone().lerp(colorMontana, dia01);
-  const borrado = 0.25 + colores.tapado * 0.4 + colores.lluvia * 0.6;
+  const borrado = 0.25 + colores.tapado * 0.4; // la lluvia las borra con la cortina
   partes.montanas.material.color.copy(montana).lerp(horizonteDeFrente, Math.min(1, borrado));
 
   // Las ventanas encendidas se notan cuando oscurece.
@@ -127,7 +165,8 @@ function cuadro(ahora) {
   const d = datosEn(dia, reloj.minuto);
   pintar(d, ahora / 1000, dt, segundosSimulados);
   taller.actualizar(d);
+  window.vista.cuadros++;
   requestAnimationFrame(cuadro);
 }
 requestAnimationFrame(cuadro);
-window.vista = { reloj, partes, camara, listo: true };
+window.vista = { reloj, partes, camara, listo: true, cuadros: 0 };

@@ -1,5 +1,6 @@
-// La lluvia de la maqueta: rayas que caen delante de la cámara, más o menos según
-// los milímetros por hora del contrato, inclinadas por el viento. Provisional.
+// Las rayas de lluvia: solo las gotas cercanas, finas y tenues. Lo que dice cuánto llueve
+// es el gris que borra lo lejano (cortina.js y la niebla); en las fotos de referencia las
+// gotas solo se ven cerca y contra algo oscuro. La llovizna no hace rayas.
 
 import * as THREE from 'three';
 import { direccionDeRumbo } from './escena.js';
@@ -12,7 +13,7 @@ export function crearLluvia() {
   for (let i = 0; i < GOTAS; i++) {
     semillas.push({
       x: (Math.random() - 0.5) * 70,
-      z: -2 - Math.random() * 60,
+      z: -2 - Math.random() * 28,
       y: Math.random() * 40 - 15,
       v: 9 + Math.random() * 3,
       umbral: Math.random(),
@@ -29,8 +30,9 @@ export function crearLluvia() {
   marco.add(lineas);
 
   function actualizar(dt, d, camara) {
-    const fuerza = THREE.MathUtils.clamp(d.lluvia / 30, 0, 1);
-    lineas.visible = d.lluvia > 0.05;
+    // Desde 1.5 mm/h aparecen las primeras; con 30 mm/h, todas.
+    const fuerza = THREE.MathUtils.clamp(Math.log(Math.max(d.lluvia, 0.01) / 1.5) / Math.log(20), 0, 1);
+    lineas.visible = fuerza > 0;
     if (!lineas.visible) return;
     marco.position.copy(camara.position);
     marco.rotation.set(0, camara.rotation.y, 0);
@@ -38,14 +40,14 @@ export function crearLluvia() {
     // El viento en el marco de la cámara.
     const vLocal = viento.clone().applyAxisAngle(new THREE.Vector3(0, 1, 0), -camara.rotation.y);
     const largo = 0.6 + fuerza * 0.6;
-    material.opacity = 0.18 + fuerza * 0.35;
+    material.opacity = 0.1 + fuerza * 0.2;
     for (let i = 0; i < GOTAS; i++) {
       const g = semillas[i];
       g.y -= g.v * dt;
       g.x += vLocal.x * dt * 3;
       g.z += vLocal.z * dt * 3;
-      if (g.y < -15) { g.y += 40; g.x = (Math.random() - 0.5) * 70; g.z = -2 - Math.random() * 60; }
-      const activa = g.umbral < 0.08 + fuerza * 0.92;
+      if (g.y < -15) { g.y += 40; g.x = (Math.random() - 0.5) * 70; g.z = -2 - Math.random() * 28; }
+      const activa = g.umbral < 0.05 + fuerza * 0.95;
       const k = i * 6;
       if (!activa) { posiciones.fill(0, k, k + 6); continue; }
       posiciones[k] = g.x;

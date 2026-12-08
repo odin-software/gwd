@@ -55,8 +55,9 @@ try {
     const url = `http://127.0.0.1:8123/vista/?hora=${hora}&ritmo=0&panel=${conPanel ? 1 : 0}${extra ? '&' + extra : ''}`;
     await enviar('Page.enable');
     await enviar('Page.navigate', { url });
-    for (let i = 0; i < 40; i++) { await esperar(250); if (await evaluar('window.vista && window.vista.listo')) break; }
-    await esperar(1500);
+    // Espera a que la vista haya pintado de verdad: la primera vez, compilar los shaders tarda.
+    for (let i = 0; i < 80; i++) { await esperar(250); if (await evaluar('window.vista && window.vista.cuadros > 10')) break; }
+    await esperar(1000);
     if (medirFps) {
       const fps = await (await enviar('Runtime.evaluate', { awaitPromise: true, returnByValue: true, expression:
         'new Promise(r => { let n = 0; const t0 = performance.now(); const f = () => { n++; if (performance.now() - t0 < 3000) requestAnimationFrame(f); else r(n / ((performance.now() - t0) / 1000)); }; requestAnimationFrame(f); })' })).result?.result?.value;

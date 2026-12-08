@@ -53,5 +53,6 @@ Lo que Claude ve:
 
 - Antes: `recursos/visual/demo-01/lluvia/pruebas/lluvia-v0-*.jpg`.
 - Referencias escogidas por Kendry: Manhattan, Tobago y el chubasco de Brisbane. Lo que tiene que sentirse es la distancia.
-- **La lluvia de lejos** la pide el encargo [[v-0003-la-lluvia-de-lejos|v-0003]] a `master`.
-- **Ahora**: lo que sale de los datos de hoy. El gris que se acerca y apaga la luz, las rayas finas solo cerca, y la cortina que se aleja al escampar.
+- **La lluvia de lejos**: contestada por `master` con `lluvia_cerca` (contrato versión 3, [[v-0003-la-lluvia-de-lejos|v-0003]]).
+- **Primera versión** ([[2026-12-08-01-la-lluvia-se-ve-de-lejos|historial]]): cortinas de cada aguacero, el gris que borra lo lejano y apaga la luz, rayas finas solo cerca. Para que Kendry la mire.
+- Falta: el pretil mojado (`mojado`), y quizá la nube oscura sobre cada aguacero.

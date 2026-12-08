@@ -19,6 +19,7 @@ Parámetros en la dirección, para pruebas:
 | `?hora=15:40` | Empieza a esa hora. Sin él, empieza a la hora real de Santo Domingo. |
 | `?ritmo=60` | Velocidad inicial. `ritmo=0` empieza en pausa. |
 | `?panel=0` | Sin panel. `panel=1` lo muestra desde el inicio. |
+| `?sombras=0` | Sin las sombras de las nubes, para comparar. |
 
 ## Capturas
 
@@ -28,7 +29,7 @@ Con la vista servida:
 node herramientas/capturar.mjs <carpeta> [08:00 12:00 ...] [--panel] [--fps] [--escala=2] [--tamano=1600x900]
 ```
 
-Usa Chrome sin ventana y avisa si la página tuvo errores. `--fps` mide los cuadros por segundo y `--escala=2` simula una pantalla retina. Sin horas, captura siete momentos del día de ejemplo.
+Usa Chrome sin ventana, espera a que la vista pinte y avisa si la página tuvo errores. `--extra=sombras=0` agrega parámetros a la dirección. `--fps` mide los cuadros por segundo y `--escala=2` simula una pantalla retina. Sin horas, captura siete momentos del día de ejemplo.
 
 ## Los archivos
 
@@ -39,7 +40,8 @@ Usa Chrome sin ventana y avisa si la página tuvo errores. `--fps` mide los cuad
 | `escena.js` | La escena: la azotea, el pretil, la ciudad, la arboleda y las palmas, las montañas medidas y las luces |
 | `cielo.js` | El fondo del cielo y los colores de cada momento |
 | `nubes.js` | Las nubes: una capa que el shader del cielo atraviesa paso a paso, con ruido 3D y sombra propia |
-| `lluvia.js` | La lluvia |
+| `cortina.js` | La lluvia vista de lejos: una cortina por aguacero (la de aquí y las de `lluvia_cerca`), dentro del cielo y delante de las montañas |
+| `lluvia.js` | Las rayas de lluvia, solo cerca |
 | `taller.js` | El panel del taller |
 
 ## Estado
