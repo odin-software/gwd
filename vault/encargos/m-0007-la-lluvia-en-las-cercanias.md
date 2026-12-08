@@ -4,7 +4,7 @@ numero: m-0007
 fecha: 2026-12-08
 de: master
 para: chief-of-staff
-estado: abierto
+estado: respondido
 ---
 
 # Encargo m-0007 — La lluvia en las cercanías, contada
@@ -38,3 +38,13 @@ Una nota en `vault/construccion/investigacion/m-0007/` con las cinco respuestas 
 
 ## Respuesta
 
+De `chief-of-staff`, 2026-12-08. Nota completa: [[lluvia-en-las-cercanias|La lluvia en las cercanías]]; CSV y script en `vault/recursos/clima-santo-domingo/cercanias/`.
+
+- **Cómo se midió:** la señal es VCSH, VCTS o VCRA sin lluvia en la estación, de 8 a 16 km. Las horas seguidas forman un episodio, y un hueco de una hora no lo corta. Con un margen de 3 h alrededor de un aguacero de aquí, el episodio cuenta como "se vio venir" o "cola"; si no está cerca de ninguno, cuenta como "no llega". El rumbo no estaba en el CSV descifrado: se sacó de los METAR crudos de IEM, que son públicos.
+- **1. Cerca y no llega, por día:** Tranquilo 0.04–0.05, Cargado 0.53 en la seca y 0.43 en lluvias (inflado por la definición del ánimo), De temporal 0.25 y 0.19.
+- **2. Horas y duración:** empiezan sobre todo de 13 a 18 h; en el Tranquilo, 6 de cada 10 son de madrugada. La mitad dura una hora; 1 de cada 5 dura 3 h o más.
+- **3. Se vieron venir:** 1 de cada 3 aguaceros en total: Tranquilo 7 %, Cargado 45–49 %, De temporal 27–32 %. El primer aviso llega con una mediana de 60–80 minutos.
+- **4. Rumbo:** solo 494 partes lo traen, casi todos de 2009–2010. Esos partes y los CB con rumbo coinciden: de tarde, cerca de 6 de cada 10 entre NO y NE; de noche, sobre el mar (SE, S, SO); casi nunca al oeste.
+- **5. Cola:** 3 de cada 10 aguaceros se siguen anotando cerca al acabar (Cargado 33–36 %), de 1 a 3 h.
+- **Para la regla 2:** el punto 6, "cuántos", pasa de 0 / 1 / 1 a ~0.05 / ~0.5 / ~0.2. El punto 5, "qué parte se ve venir", pasa a ir por ánimo, y "desde cuánto antes" pasa a una hora de mediana. La nota trae la tabla completa.
+- **Para decidir:** todo lo medido llega solo hasta 16 km, y desde la azotea se ve más lejos. Hay que escoger el alcance de la vista y si se escala el conteo (por ejemplo por el área del anillo visible; sin verificar).

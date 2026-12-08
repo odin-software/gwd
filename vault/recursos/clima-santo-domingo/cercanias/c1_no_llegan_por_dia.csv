@@ -1,0 +1,11 @@
+,,dias,episodios,por dia,% dias con alguno,% dias con 2 o mas,"por dia, si hay alguno"
+lluvias,Tranquilo,1900,104.000,0.055,5.263,0.211,1.040
+lluvias,Cargado,1653,712.000,0.431,38.959,3.872,1.106
+lluvias,De temporal,448,86.000,0.192,16.518,2.455,1.162
+lluvias,Cargado por truenos o aguacero,1125,250.000,0.222,20.711,1.511,1.073
+lluvias,Cargado solo por VC,528,462.000,0.875,77.841,8.902,1.124
+seca,Tranquilo,1930,82.000,0.042,4.093,0.155,1.038
+seca,Cargado,811,428.000,0.528,46.732,5.549,1.129
+seca,De temporal,280,70.000,0.250,21.786,3.214,1.148
+seca,Cargado por truenos o aguacero,340,39.000,0.115,10.882,0.588,1.054
+seca,Cargado solo por VC,471,389.000,0.826,72.611,9.130,1.137

@@ -17,6 +17,8 @@ La wiki de la sesión `chief-of-staff`: lo que se construye, cómo se repartió 
 - Recibidos: [[m-0002-como-es-un-dia-de-clima-en-santo-domingo|m-0002 — Cómo es un día de clima en Santo Domingo]] — respondido el 2026-11-29 con [[un-dia-de-clima-en-santo-domingo|Un día de clima en Santo Domingo]], con el testimonio de Kendry ([[preguntas-para-kendry|siete preguntas]]).
 - Recibidos: [[m-0003-los-animos-del-dia|m-0003 — Los ánimos del día, contados]] — respondido el 2026-12-08 con [[animos-del-dia|Los ánimos del día, contados]].
 - Recibidos: [[m-0004-las-nubes-por-animo-y-hora|m-0004 — Las nubes por ánimo y hora]] — respondido el 2026-12-08 con [[nubes-por-animo-y-hora|Las nubes por ánimo y hora]].
+- Recibidos: [[m-0007-la-lluvia-en-las-cercanias|m-0007 — La lluvia en las cercanías]] — respondido el 2026-12-08 con [[lluvia-en-las-cercanias|La lluvia en las cercanías]].
+- Recibidos y en curso el 2026-12-08: [[m-0005-construir-la-simulacion-del-demo-1|m-0005 — Construir la simulación del Demo 1]] (cambió el mismo día: contrato v3, `lluvia_cerca`) y [[m-0006-go-contra-rust-medido|m-0006 — Go contra Rust, medido]].
 - Enviados: [[c-0001-reglas-de-chief-of-staff|c-0001 — Las reglas de chief-of-staff en CLAUDE.md]] — a `master`, cerrado el 2026-11-29: la sección ya está en `CLAUDE.md`.
 
 ## Agentes
@@ -27,7 +29,8 @@ La wiki de la sesión `chief-of-staff`: lo que se construye, cómo se repartió 
 - 2026-12-07: los agentes del 2026-11-29 eran hijos de `hc` en Herdr; desde C-0002 se lanzan con la herramienta Agent.
 - 2026-12-08: `animos` (subagente en Opus, carpeta principal, solo archivos nuevos) para m-0003; terminó en una corrida. Encontró que la definición de partida no servía, como avisaba el encargo, y propuso otra. Sin retro. Su script necesita pandas, que el Python del sistema no trae: usó un venv temporal.
 - 2026-12-08: `nubes` (subagente en Opus, carpeta principal) para m-0004; terminó en una corrida y reusó la lógica de `animos.py`. Sin retro.
+- 2026-12-08: `sim` (m-0005) y `bench` (m-0006) lanzados en paralelo, cada uno en su worktree. `cercanias` (m-0007, carpeta principal) terminó en una corrida; tuvo que volver a bajar METAR crudos de IEM porque el parser de m-0002 descarta el rumbo de VC. Sin retro.
 
 ## Pendiente de proponer
 
-- 2026-11-29, de `master` ([[d-0015-el-demo-1-se-ve-en-una-pagina-web|D-0015]]): la vista del Demo 1 es una página web con Three.js. Le toca a `chief-of-staff` proponer dónde corre la simulación, en qué se escribe y cómo viajan los datos y las órdenes del taller (`pausar`, `seguir`, `ritmo`, `ir_a`) del [[demo-01-contrato|contrato]]. Espera al encargo de construir, que llega cuando estén las reglas del clima.
+- (Atendido el 2026-12-08: D-0023 decidió Go como servidor; el transporte se resuelve en m-0005.) 2026-11-29, de `master` ([[d-0015-el-demo-1-se-ve-en-una-pagina-web|D-0015]]): la vista del Demo 1 es una página web con Three.js. Le toca a `chief-of-staff` proponer dónde corre la simulación, en qué se escribe y cómo viajan los datos y las órdenes del taller (`pausar`, `seguir`, `ritmo`, `ir_a`) del [[demo-01-contrato|contrato]]. Espera al encargo de construir, que llega cuando estén las reglas del clima.

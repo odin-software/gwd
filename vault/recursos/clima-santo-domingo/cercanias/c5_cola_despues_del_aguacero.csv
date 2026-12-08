@@ -1,0 +1,9 @@
+,,aguaceros,% con cola (VC al acabar),cola mediana (min),cola p75 (min),cola p90 (min),% con VC en las 3 h siguientes
+lluvias,Tranquilo,400.000,15.250,60.000,60.000,120.000,19.000
+lluvias,Cargado,1285.000,32.918,60.000,120.000,180.000,41.012
+lluvias,De temporal,630.000,27.302,60.000,120.000,180.000,35.873
+lluvias,todos,2315.000,28.337,60.000,120.000,180.000,35.810
+seca,Tranquilo,271.000,13.284,60.000,60.000,120.000,16.605
+seca,Cargado,623.000,36.276,60.000,120.000,180.000,48.154
+seca,De temporal,295.000,31.525,60.000,120.000,180.000,40.339
+seca,todos,1189.000,29.857,60.000,120.000,180.000,39.024

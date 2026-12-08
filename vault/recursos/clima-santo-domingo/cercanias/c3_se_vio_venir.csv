@@ -1,0 +1,13 @@
+,,,aguaceros,% visto venir (VC en 3 h),anticipacion mediana (min),% del aviso con menos de 1 h,% con 2 h o mas,% con CB o TCU en 3 h,anticipacion mediana CB/TCU (min)
+todos,seca,Tranquilo,271.000,7.749,60.000,52.381,42.857,17.712,156.500
+todos,seca,Cargado,626.000,51.917,80.000,42.769,44.615,37.061,139.000
+todos,seca,De temporal,295.000,34.237,60.000,53.465,40.594,30.508,157.500
+todos,lluvias,Tranquilo,400.000,8.000,60.000,59.375,34.375,68.250,180.000
+todos,lluvias,Cargado,1292.000,47.059,95.500,41.283,48.849,83.591,160.000
+todos,lluvias,De temporal,633.000,33.649,90.000,45.540,47.887,87.994,180.000
+limpios,seca,Tranquilo,259.000,6.950,60.000,61.111,33.333,17.375,147.000
+limpios,seca,Cargado,551.000,49.365,70.000,46.691,40.441,34.301,132.000
+limpios,seca,De temporal,248.000,32.258,60.000,58.750,35.000,28.226,147.500
+limpios,lluvias,Tranquilo,367.000,6.540,60.000,70.833,20.833,66.213,180.000
+limpios,lluvias,Cargado,1117.000,44.852,79.000,45.309,43.513,81.558,157.000
+limpios,lluvias,De temporal,455.000,27.473,60.000,56.800,33.600,85.495,180.000
