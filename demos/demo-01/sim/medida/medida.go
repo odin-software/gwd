@@ -25,11 +25,15 @@ type Resultado struct {
 	Clases                                    [][][]int // [ánimo][época][clase]
 	DurCorta, DurLarga, DurMuyLarga, DurTotal []int     // por época: <=1 h, >3 h, >6 h
 
-	MmMes         [12]float64 // mm totales por mes (todos los años)
-	DiasLluvia01  [12]int     // días con al menos 0.1 mm
-	DiasLluvia1   [12]int     // días con al menos 1 mm
-	HoraLloviendo [][24]int   // [época] muestras con lluvia > 0
-	HoraMuestras  [][24]int
+	MmMes [12]float64 // mm totales por mes (todos los años)
+	// Por mes, aguaceros de aquí, y cuántos llegan a 7.6 y a 10 mm/h (la frontera de fuerte de
+	// Estados Unidos y la de la OMM), con el agua del mes.
+	AguacerosMes, Llegan76Mes, Llegan10Mes [12]int
+	PicoMaximo                             float64   // lo más fuerte que llovió en una muestra
+	DiasLluvia01                           [12]int   // días con al menos 0.1 mm
+	DiasLluvia1                            [12]int   // días con al menos 1 mm
+	HoraLloviendo                          [][24]int // [época] muestras con lluvia > 0
+	HoraMuestras                           [][24]int
 
 	MaxSumaAnimo   [][]float64 // suma de máximas por ánimo y época
 	MaxMes, MinMes [12]float64
@@ -134,6 +138,13 @@ func Correr(c *clima.Clima, zona *time.Location, desde, hasta int, paso int) *Re
 				r.VistosIrse[a][e]++
 			}
 			r.Clases[a][e][ag.Clase]++
+			r.AguacerosMes[mes]++
+			if p := c.PicoAlcanzado(&ag); p >= 10 {
+				r.Llegan10Mes[mes]++
+				r.Llegan76Mes[mes]++
+			} else if p >= 7.6 {
+				r.Llegan76Mes[mes]++
+			}
 			r.DurTotal[e]++
 			if ag.Duracion <= 60 {
 				r.DurCorta[e]++
@@ -153,6 +164,7 @@ func Correr(c *clima.Clima, zona *time.Location, desde, hasta int, paso int) *Re
 			s := c.Estado(t)
 			h := m / 60
 			mm += s.Lluvia * float64(paso) / 60
+			r.PicoMaximo = math.Max(r.PicoMaximo, s.Lluvia)
 			maxT = math.Max(maxT, s.Temperatura)
 			minT = math.Min(minT, s.Temperatura)
 			r.HoraMuestras[e][h]++

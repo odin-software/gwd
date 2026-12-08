@@ -741,6 +741,20 @@
      "nivel_recio": 9
     }
    ],
+   "agua_por_mes": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1.2,
+    1.2,
+    1.2,
+    1,
+    1,
+    1
+   ],
    "forma": {
     "entrada_minutos": 5,
     "nivel_entrada": 0.8,

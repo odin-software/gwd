@@ -22,6 +22,7 @@ La wiki de la sesión `chief-of-staff`: lo que se construye, cómo se repartió 
 - Recibidos: [[m-0006-go-contra-rust-medido|m-0006 — Go contra Rust, medido]] respondido el 2026-12-08 con [[go-contra-rust|Go contra Rust, medido]] (merge `aa1cd40`).
 - Recibidos: [[m-0009-cuatro-ajustes-a-la-simulacion|m-0009 — Los cuatro ajustes a la simulación]] — respondido el 2026-12-08 con el merge `b07c95c` y [[cuatro-ajustes|Los cuatro ajustes]]. Quedan abiertos julio a septiembre.
 - Recibidos: [[m-0010-por-que-julio-a-septiembre-salen-secos|m-0010 — Por qué julio a septiembre salen secos]] — respondido el 2026-12-08 con [[julio-a-septiembre|Julio a septiembre]]: es la regla (más agua por aguacero), no la estación.
+- Recibidos: [[m-0011-el-agua-de-cada-aguacero-por-mes|m-0011 — El agua de cada aguacero, por mes]] — hecho el 2026-12-08 en el commit `0d50078` (falta revisión y merge), con [[agua-por-mes|El agua de cada aguacero, por mes]]: julio a septiembre al 87 % de su normal, el año al 96 %.
 - Enviados: [[c-0001-reglas-de-chief-of-staff|c-0001 — Las reglas de chief-of-staff en CLAUDE.md]] — a `master`, cerrado el 2026-11-29: la sección ya está en `CLAUDE.md`.
 
 ## Construido
@@ -45,7 +46,7 @@ La wiki de la sesión `chief-of-staff`: lo que se construye, cómo se repartió 
 
 ## Pendiente de hacer
 
-- 2026-12-08, de `master` al cerrar m-0009: la comprobación del reparto por mes pasa a 4 puntos (6 en junio y diciembre). Se ajusta `TestRegla1RepartoPorMes` la próxima vez que se toque la simulación.
+- (Hecho el 2026-12-08 con m-0011, commit `0d50078`.) 2026-12-08, de `master` al cerrar m-0009: la comprobación del reparto por mes pasa a 4 puntos (6 en junio y diciembre). Se ajusta `TestRegla1RepartoPorMes` la próxima vez que se toque la simulación.
 
 ## Pendiente de proponer
 

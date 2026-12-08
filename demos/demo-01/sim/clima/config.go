@@ -42,6 +42,9 @@ type Lluvia struct {
 	Clases   []Clase                               `json:"clases"`
 	Forma    Forma                                 `json:"forma"`
 	Sitio    Sitio                                 `json:"sitio"`
+	// Punto 7: por mes (12 números, de enero a diciembre), cuánto se multiplica el agua que deja
+	// cada aguacero. Si falta, vale 1 todo el año. No cambia cuántos hay ni cuánto duran.
+	AguaPorMes []float64 `json:"agua_por_mes,omitempty"`
 }
 
 type LluviaDeUnAnimo struct {
@@ -221,6 +224,14 @@ func (c *Config) Validar() error {
 	for _, cl := range c.Lluvia.Clases {
 		if (cl.LoFuerteMinutos == nil) != (cl.RecioMinutos == nil) {
 			return fmt.Errorf("clima: la clase %s necesita lo_fuerte_minutos y recio_minutos juntos", cl.Nombre)
+		}
+	}
+	if n := len(c.Lluvia.AguaPorMes); n != 0 && n != 12 {
+		return fmt.Errorf("clima: agua_por_mes necesita 12 números (o ninguno)")
+	}
+	for i, x := range c.Lluvia.AguaPorMes {
+		if !(x > 0) {
+			return fmt.Errorf("clima: agua_por_mes, mes %d: debe ser mayor que 0", i+1)
 		}
 	}
 	if c.Nubes.NudoMinutos <= 0 || c.Viento.Movimiento.NudoMinutos <= 0 {

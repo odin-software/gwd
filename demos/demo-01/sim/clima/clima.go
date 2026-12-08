@@ -26,6 +26,8 @@ type Clima struct {
 	pegado      [][][]float64       // [época][ayer][hoy]
 	lluvia      [][]LluviaDeUnAnimo // [ánimo][época]
 	enVentana   [24]bool
+	agua        [12]float64 // regla 2, punto 7: el multiplicador de cada mes (1 si no viene)
+	techo       float64     // lo más fuerte que puede llover: el pico más alto de las clases
 
 	mu    sync.Mutex
 	anios map[int][]uint8
@@ -54,6 +56,15 @@ func Nuevo(cfg *Config, semilla uint64) (*Clima, error) {
 	}
 	for h := 0; h < 24; h++ {
 		c.enVentana[h] = horaEn(h, cfg.Lluvia.Ventana.Desde, cfg.Lluvia.Ventana.Hasta)
+	}
+	for m := range c.agua {
+		c.agua[m] = 1
+		if len(cfg.Lluvia.AguaPorMes) == 12 {
+			c.agua[m] = cfg.Lluvia.AguaPorMes[m]
+		}
+	}
+	for _, cl := range cfg.Lluvia.Clases {
+		c.techo = math.Max(c.techo, cl.Pico[1])
 	}
 	return c, nil
 }
@@ -142,8 +153,28 @@ func (c *Clima) EpocaDeMes(mes int) int { return c.epocaDeMes[mes] }
 
 // ---- Regla 2, punto 4: la forma de un aguacero ------------------------------------------
 
-// intensidad da los mm/h de un aguacero tau minutos después de que empieza.
+// intensidad da los mm/h de un aguacero tau minutos después de que empieza: su forma, con el
+// agua del mes (punto 7) encima.
 func (c *Clima) intensidad(a *Aguacero, tau float64) float64 {
+	return c.conAgua(a, c.forma(a, tau))
+}
+
+// conAgua le pone a un nivel de la forma el agua del mes: todo el aguacero más recio en la misma
+// proporción, desde la entrada hasta la cola. Lo fuerte no pasa del pico más alto que traen las
+// clases (el techo), así que en los meses de más agua lo fuerte llega a ese techo más a menudo, y
+// la lluvia moderada más recia pasa a veces de la frontera de fuerte. Con agua 1 no cambia nada.
+func (c *Clima) conAgua(a *Aguacero, v float64) float64 {
+	if a.Agua == 1 {
+		return v
+	}
+	return math.Min(float64(v*a.Agua), c.techo)
+}
+
+// PicoAlcanzado es lo más fuerte que llueve un aguacero, con el agua del mes.
+func (c *Clima) PicoAlcanzado(a *Aguacero) float64 { return c.conAgua(a, a.Pico) }
+
+// forma da los mm/h de la forma de un aguacero tau minutos después de que empieza (punto 4).
+func (c *Clima) forma(a *Aguacero, tau float64) float64 {
 	D := a.Duracion
 	if tau < 0 || tau >= D {
 		return 0
@@ -221,13 +252,13 @@ func (c *Clima) lluviaCerca(t float64, aqui [][]Aguacero, noLlegan [][]Aguacero)
 				falta := a.Inicio - t
 				dist := float64(si.VelocidadLlegadaKmh*falta) / 60
 				f := cuentas.Mezcla(si.FuerzaAlVenir[0], si.FuerzaAlVenir[1], tramo(a.Inicio-a.venir, a.Inicio, t))
-				agregar(a.VieneDe, dist, float64(f*a.Pico))
+				agregar(a.VieneDe, dist, float64(f*c.PicoAlcanzado(a)))
 			}
 			if t >= a.Fin() && t < a.Fin()+a.vida {
 				// Ya pasó: se aleja mientras le quede vida.
 				dist := float64(a.seVaKmh*(t-a.Fin())) / 60
 				f := cuentas.Mezcla(si.FuerzaAlIrse[0], si.FuerzaAlIrse[1], tramo(a.Fin(), a.Fin()+a.vida, t))
-				agregar(a.seVaRumbo, dist, float64(f*a.Pico))
+				agregar(a.seVaRumbo, dist, float64(f*c.PicoAlcanzado(a)))
 			}
 		}
 	}
@@ -292,16 +323,31 @@ func (c *Clima) nubes(t float64, aguaceros [][]Aguacero) float64 {
 
 // ---- Regla 4: la temperatura -------------------------------------------------------------
 
-// minMax da la mínima y la máxima de un día, pasando suave de un mes al siguiente: cada mes
-// vale su número a mitad de mes, y entre dos mitades se va en línea recta.
-func (c *Clima) minMax(d *Dia) (float64, float64) {
-	tc := c.cfg.Temperatura
+// entreMeses dice, para pasar suave de un mes al siguiente, entre qué dos meses cae un día
+// (índices de 0 a 11) y qué tanto va del primero al segundo: cada mes vale su número a mitad de
+// mes, y entre dos mitades se va en línea recta. Sale solo de la fecha.
+func entreMeses(d *Dia) (int, int, float64) {
 	dias := float64(diaAbs(d.Anio, d.Mes+1, 1) - diaAbs(d.Anio, d.Mes, 1))
 	pos := float64(d.Mes-1) + (float64(d.Fecha)-0.5)/dias - 0.5
 	i := int(math.Floor(pos))
-	f := pos - float64(i)
-	a, b := (i+12)%12, (i+13)%12
+	return (i + 12) % 12, (i + 13) % 12, pos - float64(i)
+}
+
+// minMax da la mínima y la máxima de un día, pasando suave de un mes al siguiente.
+func (c *Clima) minMax(d *Dia) (float64, float64) {
+	tc := c.cfg.Temperatura
+	a, b, f := entreMeses(d)
 	return cuentas.Mezcla(tc.MinimaPorMes[a], tc.MinimaPorMes[b], f), cuentas.Mezcla(tc.MaximaPorMes[a], tc.MaximaPorMes[b], f)
+}
+
+// aguaDelDia da el multiplicador del agua de los aguaceros de un día (regla 2, punto 7),
+// pasando suave de un mes al siguiente como la temperatura: el número de un mes vale justo a
+// mitad de mes, y entre dos mitades se va en línea recta. En los meses de 30 días la mitad cae
+// entre el 15 y el 16, así que ningún día lleva justo el número del mes (con 1 y 2 a los lados,
+// el 15 y el 16 de junio dan 1.98). Si los dos meses valen 1, da 1 exacto.
+func (c *Clima) aguaDelDia(d *Dia) float64 {
+	a, b, f := entreMeses(d)
+	return cuentas.Mezcla(c.agua[a], c.agua[b], f)
 }
 
 func (c *Clima) temperaturaNudo(k int64) float64 {

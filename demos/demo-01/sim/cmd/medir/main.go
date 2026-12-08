@@ -145,6 +145,22 @@ func main() {
 	fmt.Printf("| año | %.0f / %.0f | %.0f | %.0f | %.0f |\n", totMm, totN, totD1, totD01, totND)
 	fmt.Println()
 
+	fmt.Println("### Hasta dónde llegan, por mes (regla 2, punto 7)")
+	fmt.Println()
+	fmt.Println("Con el agua del mes. Llegan a fuerte (m-0010, `+RA` de la estación): ene 6, feb 7, mar 6, abr 11, may 9, jun 9, jul 16, ago 12, sep 17, oct 13, nov 12, dic 5 %.")
+	fmt.Println()
+	fmt.Println("| Mes | Agua (mitad de mes) | Aguaceros al mes | Llegan a 7.6 mm/h | Llegan a 10 mm/h |")
+	fmt.Println("|---|---|---|---|---|")
+	for mes := 0; mes < 12; mes++ {
+		agua := 1.0
+		if len(cfg.Lluvia.AguaPorMes) == 12 {
+			agua = cfg.Lluvia.AguaPorMes[mes]
+		}
+		fmt.Printf("| %s | %.2f | %.1f | %.1f %% | %.1f %% |\n", meses[mes], agua, float64(r.AguacerosMes[mes])/anios,
+			100*medida.Parte(r.Llegan76Mes[mes], r.AguacerosMes[mes]), 100*medida.Parte(r.Llegan10Mes[mes], r.AguacerosMes[mes]))
+	}
+	fmt.Printf("\nLo más fuerte que llovió en una muestra: %.2f mm/h.\n\n", r.PicoMaximo)
+
 	fmt.Println("### A qué hora llueve: parte de las horas en que está lloviendo (simulado / estación), en %")
 	fmt.Println()
 	fmt.Println("| Hora | " + strings.Join(nombresEpocas(c, ne), " | ") + " |")

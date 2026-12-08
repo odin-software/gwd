@@ -52,7 +52,8 @@ type Dia struct {
 type Aguacero struct {
 	Inicio, Duracion float64
 	Clase            int
-	Pico             float64 // mm/h
+	Pico             float64 // mm/h, el de la forma, sin el agua del mes
+	Agua             float64 // regla 2, punto 7: cuánto se multiplica su agua (el del día en que empieza)
 	epoca            int
 	cola             float64 // minutos de cola al final
 	// Solo la clase con "lo fuerte" (minutos desde el inicio).
@@ -248,6 +249,7 @@ func (c *Clima) sortearAguacero(d *Dia, grupo, k uint64, cercano bool) Aguacero 
 		Duracion: dur,
 		Clase:    clase,
 		Pico:     cuentas.Mezcla(cl.Pico[0], cl.Pico[1], azar.U(s, grupo, ePico, D, k)),
+		Agua:     c.aguaDelDia(d),
 		epoca:    d.Epoca,
 	}
 	a.cola = float64(lc.Forma.Cola[c.nombreEpoca[d.Epoca]] * dur)
