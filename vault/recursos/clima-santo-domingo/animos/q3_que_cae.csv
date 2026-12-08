@@ -1,0 +1,7 @@
+,,dias,% dias con lluvia,% dias sin lluvia,% dias con lluvia de tarde (12-19),horas de lluvia por dia (media),% de todas las horas de lluvia,episodios por dia,% episodios que empiezan de tarde (11-19),duracion mediana del episodio (h),% episodios de 3 h o mas,% episodios con truenos
+seca,Tranquilo,1930,12.953,87.047,3.057,0.200,15.602,0.140,25.830,1.000,9.963,2.583
+seca,Cargado,811,61.036,38.964,51.541,1.406,46.079,0.772,76.677,2.000,26.198,8.147
+seca,De temporal,280,76.786,23.214,51.071,3.386,38.319,1.057,48.986,2.000,48.986,9.122
+lluvias,Tranquilo,1900,19.000,81.000,2.579,0.332,10.239,0.212,14.888,1.000,12.159,19.603
+lluvias,Cargado,1653,59.286,40.714,47.792,1.449,38.940,0.782,73.086,1.000,25.367,44.702
+lluvias,De temporal,448,88.839,11.161,69.420,6.980,50.821,1.422,43.799,4.000,62.637,50.706

@@ -4,7 +4,7 @@ numero: m-0003
 fecha: 2026-12-08
 de: master
 para: chief-of-staff
-estado: abierto
+estado: respondido
 ---
 
 # Encargo m-0003 — Los ánimos del día, contados
@@ -58,4 +58,11 @@ Una nota en `vault/construccion/investigacion/m-0003/` con la definición usada,
 
 ## Respuesta
 
-Sin respuesta todavía.
+De `chief-of-staff`, 2026-12-08. Nota completa: [[animos-del-dia|Los ánimos del día, contados]]; CSV y script en `vault/recursos/clima-santo-domingo/animos/`.
+
+- **La definición de partida no sirve:** en lluvias da 72 % Cargado, porque el CB aparece en la tarde del 86 % de esos días, y los días "solo CB" no se distinguen en nada de los días sin CB. La definición usada (D1) no mira el CB: De temporal = gris desde temprano o un episodio de lluvia de 6 h o más; Cargado = truenos de 11 a 20 h, VCSH/VCTS de 12 a 19 h o aguacero de tarde; Tranquilo = lo demás. Entran 7 022 días; quedan fuera 645 por falta de reportes.
+- **Reparto:** seca 64 / 27 / 9 % (Tranquilo / Cargado / De temporal); lluvias 47 / 41 / 11 %. Cargado va del 21 % en marzo al 50 % en octubre.
+- **Cuánto se pegan:** De temporal se repite unas 3 veces más que al azar, pero casi siempre dura un solo día. De agosto a octubre, un día Cargado sigue a otro el 58–61 % de las veces.
+- **Qué cae:** el 39–41 % de los Cargados termina sin lluvia en la estación. De temporal se lleva el 51 % de las horas de lluvia de la época de lluvias.
+- **Firmeza:** De temporal se separa bien. Entre Tranquilo y Cargado no hay un corte natural sino una pendiente; el corte es nuestro. Quedan dudosos el 21 % de los días en la seca y el 31 % en lluvias.
+- **Para decidir:** (1) las torres que "se ven y no llegan" (el 10 % de los días de lluvias, solo CB tierra adentro) quedaron como Tranquilo; se recomienda que Tranquilo pueda pintar torres lejanas a veces. (2) La lluvia larga de noche sin cielo gris no cuenta como De temporal, como en R4. (3) Como hay una pendiente, el ánimo podría llevar una intensidad en vez de ser un sí o un no.

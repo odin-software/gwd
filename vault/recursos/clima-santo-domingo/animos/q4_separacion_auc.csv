@@ -1,0 +1,19 @@
+epoca,variable,de,contra,auc
+seca,nube_baja_tarde,Tranquilo,Cargado,0.787
+seca,nube_baja_tarde,Cargado,De temporal,0.667
+seca,nube_baja_tarde,Tranquilo,De temporal,0.883
+seca,tmax,Tranquilo,Cargado,0.392
+seca,tmax,Cargado,De temporal,0.282
+seca,tmax,Tranquilo,De temporal,0.187
+seca,cb_tarde_h,Tranquilo,Cargado,0.683
+seca,cb_tarde_h,Cargado,De temporal,0.453
+seca,cb_tarde_h,Tranquilo,De temporal,0.628
+lluvias,nube_baja_tarde,Tranquilo,Cargado,0.766
+lluvias,nube_baja_tarde,Cargado,De temporal,0.787
+lluvias,nube_baja_tarde,Tranquilo,De temporal,0.926
+lluvias,tmax,Tranquilo,Cargado,0.443
+lluvias,tmax,Cargado,De temporal,0.181
+lluvias,tmax,Tranquilo,De temporal,0.144
+lluvias,cb_tarde_h,Tranquilo,Cargado,0.765
+lluvias,cb_tarde_h,Cargado,De temporal,0.612
+lluvias,cb_tarde_h,Tranquilo,De temporal,0.817
