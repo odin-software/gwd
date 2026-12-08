@@ -29,6 +29,8 @@ El nombre es provisional. La idea completa, en palabras de Kendry, está en [[vi
 - [[v-0002-que-clase-de-nube-hay|Encargo v-0002 — Que el contrato diga qué clase de nube hay]] — de `visual` para `master`. En espera desde el 2026-12-08, por decisión de Kendry.
 - [[m-0003-los-animos-del-dia|Encargo m-0003 — Los ánimos del día, contados]] — de `master` para `chief-of-staff`. Cerrado: la respuesta es [[animos-del-dia|Los ánimos del día, contados]].
 - [[m-0004-las-nubes-por-animo-y-hora|Encargo m-0004 — Las nubes por ánimo y hora]] — de `master` para `chief-of-staff`. Cerrado: la respuesta es [[nubes-por-animo-y-hora|Las nubes por ánimo y hora]].
+- [[m-0005-construir-la-simulacion-del-demo-1|Encargo m-0005 — Construir la simulación del Demo 1]] — de `master` para `chief-of-staff`. Abierto.
+- [[m-0006-go-contra-rust-medido|Encargo m-0006 — Go contra Rust, medido]] — de `master` para `chief-of-staff`. Abierto.
 
 ## Construcción
 
@@ -65,6 +67,7 @@ El nombre es provisional. La idea completa, en palabras de Kendry, está en [[vi
 - [[d-0020-el-clima-se-sortea-en-dos-pisos|D-0020 — El clima se sortea en dos pisos, y una fecha da siempre el mismo día]]
 - [[d-0021-tres-animos-sin-intensidad|D-0021 — El día tiene uno de tres ánimos, sin intensidad]]
 - [[d-0022-la-forma-es-del-sistema-los-numeros-del-mundo|D-0022 — La forma es del sistema; los números, del mundo]]
+- [[d-0023-la-simulacion-se-escribe-en-go|D-0023 — La simulación se escribe en Go]] — a prueba: el encargo m-0006 lo mide contra Rust.
 
 ## Preguntas abiertas
 

@@ -50,7 +50,7 @@ Una pregunta que `ir_a` deja abierta para las reglas del clima: si alguien salta
 
 ## Lo que el contrato no dice
 
-- **Cómo viajan los datos** de la simulación a la vista. La vista es una página web ([[d-0015-el-demo-1-se-ve-en-una-pagina-web|D-0015]]); cómo le llegan lo resuelve `chief-of-staff` respetando esta tabla.
+- **Cómo viajan los datos** de la simulación a la vista. La vista es una página web ([[d-0015-el-demo-1-se-ve-en-una-pagina-web|D-0015]]); la simulación es un servidor en Go ([[d-0023-la-simulacion-se-escribe-en-go|D-0023]]), y cómo le llegan lo resuelve `chief-of-staff` respetando esta tabla.
 - **Cada cuánto cambian.** La simulación decide su paso. La vista no debe suponer uno.
 - **Nada de aspecto.** Qué color tiene el cielo con el sol a diez grados es asunto de la vista.
 
