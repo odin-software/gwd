@@ -82,6 +82,20 @@ type Forma struct {
 	FraccionDelPico float64            `json:"fraccion_del_pico"` // dónde cae el pico, parte de la duración
 	Cola            map[string]float64 `json:"cola"`              // por época, parte de la duración
 	NivelCola       float64            `json:"nivel_cola"`        // mm/h
+	// En un aguacero corto, la entrada y la subida no pasan de esta parte de la duración.
+	EntradaParteMaxima float64 `json:"entrada_parte_maxima"`
+	SubidaParteMaxima  float64 `json:"subida_parte_maxima"`
+	// En la clase con "lo fuerte": minutos para subir y bajar de lo recio a lo fuerte, dónde
+	// cae lo fuerte dentro de lo recio (parte desde el comienzo) y cuántos minutos de bajada
+	// quedan como mínimo después de lo recio.
+	FuerteRampaMinutos  float64 `json:"fuerte_rampa_minutos"`
+	FuerteDentroDeRecio float64 `json:"fuerte_dentro_de_recio"`
+	BajadaMinimaMinutos float64 `json:"bajada_minima_minutos"`
+}
+
+// entradaYSubida da los minutos de entrada y de subida de un aguacero que dura d minutos.
+func (f Forma) entradaYSubida(d float64) (float64, float64) {
+	return min(f.EntradaMinutos, float64(f.EntradaParteMaxima*d)), min(f.SubidaMinutos, float64(f.SubidaParteMaxima*d))
 }
 
 // Sitio: regla 2, puntos 5 y 6.

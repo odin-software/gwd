@@ -205,6 +205,9 @@ config = {
                 "subida_minutos": 10, "nivel_tras_subida": 0.6,
                 "fraccion_del_pico": 0.43,
                 "cola": {"seca": 0.0, "lluvias": 0.25}, "nivel_cola": 0.4,
+                "entrada_parte_maxima": 0.1, "subida_parte_maxima": 0.15,
+                "fuerte_rampa_minutos": 3, "fuerte_dentro_de_recio": 0.4,
+                "bajada_minima_minutos": 10,
             },
             "sitio": {
                 # Una hora la mitad de las veces; 4 de cada 10, dos horas o más. El mínimo

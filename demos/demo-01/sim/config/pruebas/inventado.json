@@ -402,7 +402,12 @@
      "primavera": 0.1,
      "verano": 0.0
     },
-    "nivel_cola": 0.1
+    "nivel_cola": 0.1,
+    "entrada_parte_maxima": 0.2,
+    "subida_parte_maxima": 0.3,
+    "fuerte_rampa_minutos": 10,
+    "fuerte_dentro_de_recio": 0.5,
+    "bajada_minima_minutos": 30
    },
    "sitio": {
     "venir_desde_horas": [

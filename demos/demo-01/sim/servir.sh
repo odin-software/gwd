@@ -32,4 +32,4 @@ else
   echo "Sin Tailscale: solo en 127.0.0.1"
 fi
 
-exec .bin/sim -escuchar "$DIRECCIONES" -carpeta .. "$@"
+exec .bin/sim -escuchar "$DIRECCIONES" -nombre "$NOMBRE_TS" -carpeta .. "$@"

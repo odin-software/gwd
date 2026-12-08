@@ -101,7 +101,8 @@ func Sol(instanteMs int64, lat, lon float64) (altura, rumbo float64) {
 	if solar < 0 {
 		solar += 1440
 	}
-	angulo := solar/4 - 180
+	// float64(...): Go cambia /4 por *0.25 y podría juntarlo con la resta en arm64.
+	angulo := float64(solar/4) - 180
 
 	cz := float64(sen(lat)*sen(decl)) + float64(float64(cos(lat)*cos(decl))*cos(angulo))
 	cz = math.Max(-1, math.Min(1, cz))

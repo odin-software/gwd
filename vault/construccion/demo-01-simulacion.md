@@ -27,11 +27,11 @@ Los números están en archivos aparte ([[d-0022-la-forma-es-del-sistema-los-num
 
 | Qué significa terminado | Cómo quedó |
 |---|---|
-| Pasan las comprobaciones de las dos notas de reglas | Sí, como pruebas de `go test`. Dos pasan con una tolerancia más ancha y queda anotado por qué (abajo, "Lo que hay que decidir"). |
+| Pasan las comprobaciones de las dos notas de reglas | Sí, como pruebas de `go test`. Tres pasan con una tolerancia más ancha y queda anotado por qué (abajo, "Lo que hay que decidir"): el reparto de junio y diciembre (hasta 6 puntos), la máxima del temporal (±1.2 °C) y la hora de la lluvia (el pico puede caer de 14:00 a 18:00, no de 14:00 a 17:00). Las nubes (regla 3) y el viento (regla 5) no tienen prueba propia: se midieron con `cmd/medir` y lo medido está abajo. |
 | Una configuración inventada no pide tocar el código | Sí. Un mundo inventado (otro lugar, dos ánimos, tres épocas, otras tablas) y un charco en vez del lugar corren con el mismo código, y hay pruebas que los cargan. |
 | Una fecha da el mismo día en dos máquinas | Sí, bit por bit, en tres: Mac arm64, Mac amd64 (Rosetta) y Linux amd64 (Docker). Abajo, cómo. |
 | El servidor corre y la vista puede leerlo | Sí, probado con `curl`: datos, flujo, las cuatro órdenes y la vista servida desde el mismo puerto. Conectar la vista es de `visual`. |
-| `go vet` y `go test ./...` pasan | Sí, también compiladas para amd64. |
+| `go vet` y `go test ./...` pasan | Sí, también con `-race` y compiladas para amd64. El servidor tiene sus pruebas (`servidor/servidor_test.go`): las órdenes del reloj, las órdenes malas, el Host y el Origin, `?cada`, `?fecha`, `?paso` y la forma de los CSV. |
 
 ## Una fecha da el mismo día en cualquier máquina
 
@@ -51,7 +51,7 @@ Entre máquinas costó más, y es lo que [[d-0023-la-simulacion-se-escribe-en-go
 | 2031, cada 7 minutos | `eebf65cb9dd70ac3106916162af36b15b82c21b69ff1e7c3b766f7122bdc063f` |
 | El mundo inventado con el charco, 2026 | `b6d4919f31c80ff06967e23726f5bde18a1c26db18d10e5404142ba099bdf1be` |
 
-Salen de `go run ./cmd/huella`. Se probó en darwin/arm64 y darwin/amd64 con Go 1.24.2, y en linux/amd64 con Go 1.24.13. La prueba `TestHuellaDeEnero` guarda la huella de enero de 2026: si un día da otra en alguna máquina, falla.
+Salen de `go run ./cmd/huella`. Se probó en darwin/arm64 y darwin/amd64 con Go 1.24.2, y en linux/amd64 con Go 1.24.13. Las pruebas `TestHuellaDeEnero` y `TestHuellaDeAgosto` guardan las huellas de enero y de agosto de 2026 (agosto pasa por lo fuerte y por la lluvia de cerca): si un día dan otra en alguna máquina, fallan. Las dos pasan compiladas para amd64 bajo Rosetta.
 
 Lo que no se probó: Windows y otros procesadores (por ejemplo, los de 32 bits). Y quien agregue cuentas nuevas tiene que seguir la regla de `float64(...)`; la prueba de la huella lo vigila solo si corre en las dos clases de máquina.
 
@@ -111,7 +111,9 @@ Donde una regla dejaba un hueco, puse lo más simple. Todo está en la configura
    - Entra con 5 minutos a 0.8 mm/h y sube en 10 minutos al 60 % del pico.
    - Llega al pico al 43 % de la duración y baja en línea recta.
    - En la época de lluvias, el último cuarto es cola de llovizna a 0.4 mm/h.
-   - En uno fuerte, la lluvia recia va a 6 mm/h y lo fuerte cae en el primer 40 % de ella, con 3 minutos para subir y 3 para bajar.
+   - En uno fuerte, la lluvia recia va a 6 mm/h y lo fuerte cae en el primer 40 % de ella, con 3 minutos para subir y 3 para bajar, y después de lo recio quedan al menos 10 minutos de bajada.
+   - En un aguacero corto, la entrada no pasa del 10 % de la duración ni la subida del 15 %.
+   - Todos estos números están en la configuración (`lluvia.forma`), no en el código.
 6. Dos aguaceros del mismo día se sortean sin mirarse y pueden pisarse; manda el más fuerte.
 
 **Lluvia de cerca**
@@ -151,7 +153,8 @@ Donde una regla dejaba un hueco, puse lo más simple. Todo está en la configura
 
 **Sol y servidor**
 20. El sol usa las fórmulas de NOAA sin la corrección del aire, en la posición de la estación 78486 (18.4733 N, 69.8706 O). Se aparta del día de ejemplo del contrato unas décimas de grado; el día de ejemplo debe de usar otra posición o la corrección.
-21. El servidor empuja cada segundo. Deja leer y mandar órdenes a páginas de la misma máquina (otro puerto), no a otros sitios.
+21. El servidor empuja cada segundo. Solo escucha en una IP escrita como número que sea de la máquina (127.0.0.1) o de Tailscale (100.64.0.0/10); cualquier otra la rechaza al arrancar, y vuelve a mirar dónde quedó escuchando. Solo atiende peticiones dirigidas a 127.0.0.1, localhost, ::1, su IP de Tailscale o su nombre de MagicDNS (así otra página no puede hablarle cambiando su DNS). Una página puede leer y mandar órdenes solo si está servida desde uno de esos nombres, en cualquier puerto; a las demás les contesta 403. Las órdenes tienen que ir con `Content-Type: application/json` y sin nada después del JSON, para que un formulario de otro sitio no pueda mandarlas.
+22. `lluvia_cerca` se filtra después de redondear: si la distancia o la fuerza quedan en 0, el aguacero no sale, y un rumbo que redondea a 360 sale como 0.
 
 ## Lo que hay que decidir
 
@@ -168,7 +171,7 @@ Lo que enseñó construirlo, para [[como-se-hablan-dos-sistemas-sin-conocerse|¿
 
 - **El lugar común es una pizarra con nombres.** Cada sistema dice qué nombres lee y cuáles deja, y ninguno importa a otro: el clima no sabe que mojarse existe, y mojarse no sabe quién deja la lluvia. Lo prueba un mundo de prueba donde la lluvia la deja un "cielo de mentira": mojarse no notó la diferencia.
 - **Quien lee decide qué hacer si nadie escribe.** Sin clima, mojarse lee "no llueve" y "noche" y nunca se moja; el mundo sigue. Esa decisión vive en el que lee, no en un lugar central.
-- **Un sistema con memoria necesita leer el pasado del lugar común.** Mojarse pide "la pizarra como estaba hace 3 horas". Aquí sale fácil porque el tiempo y el clima son cuentas de la fecha y se pueden recalcular. Si dos sistemas con memoria se leyeran uno al otro, no alcanzaría: habría que guardar la historia.
+- **Un sistema con memoria necesita leer el pasado del lugar común.** Mojarse pide la pizarra de cada minuto de las últimas 12 a 18 horas. Aquí sale fácil porque el tiempo y el clima son cuentas de la fecha y se pueden recalcular. Si dos sistemas con memoria se leyeran uno al otro, no alcanzaría: habría que guardar la historia. Y cuesta: cada cosa que se moja repasa sus horas por su cuenta, así que con varias cosas mojándose el trabajo crece con el número de cosas por el de minutos repasados, y si una leyera a otra, crecería al cuadrado. Con una sola cosa no se nota; con varias habrá que guardar la historia o compartir el repaso.
 - **El orden sigue siendo una regla escondida.** Mojarse corre después del clima porque así los puso `mundo/mundo.go`. Es lo mismo que se vio en Inisherin con los forasteros. Podría deducirse de lo que cada uno lee y deja; hoy no se deduce.
 - **Los nombres son texto, y un error de tipeo no se nota:** el que lee recibe su valor de reemplazo. Al arrancar se podría revisar que cada nombre que un sistema lee lo deje otro, y avisar si no.
 - **No todo es un número.** `lluvia_cerca` es una lista de cosas con sus propios datos, y la pizarra necesitó un segundo tipo de casilla para listas.

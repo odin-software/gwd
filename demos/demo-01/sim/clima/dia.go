@@ -253,18 +253,17 @@ func (c *Clima) sortearAguacero(d *Dia, grupo, k uint64, cercano bool) Aguacero 
 	a.cola = float64(lc.Forma.Cola[c.nombreEpoca[d.Epoca]] * dur)
 	if cl.LoFuerteMinutos != nil {
 		f := lc.Forma
-		E := math.Min(f.EntradaMinutos, float64(0.1*dur))
-		S := math.Min(f.SubidaMinutos, float64(0.15*dur))
+		E, S := f.entradaYSubida(dur)
 		F := cuentas.Mezcla(cl.LoFuerteMinutos[0], cl.LoFuerteMinutos[1], azar.U(s, grupo, eFuerte, D, k))
 		R := cuentas.Mezcla(cl.RecioMinutos[0], cl.RecioMinutos[1], azar.U(s, grupo, eRecio, D, k))
-		// Lo recio cabe dentro del aguacero, dejando al menos 10 minutos para la bajada.
-		R = math.Min(R, dur-E-S-a.cola-10)
+		// Lo recio cabe dentro del aguacero, dejando la bajada mínima.
+		R = math.Min(R, dur-E-S-a.cola-f.BajadaMinimaMinutos)
 		F = math.Min(F, R)
 		if F > 0 {
 			a.conFuerte = true
 			a.recioFin = E + S + R
-			// Lo fuerte va en el primer 40 % de lo recio, para que el pico caiga antes de la mitad.
-			a.fuerteIni = E + S + float64((R-F)*0.4)
+			// Lo fuerte va hacia el comienzo de lo recio, para que el pico caiga antes de la mitad.
+			a.fuerteIni = E + S + float64((R-F)*f.FuerteDentroDeRecio)
 			a.fuerteFin = a.fuerteIni + F
 		}
 	}

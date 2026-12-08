@@ -37,7 +37,7 @@ func TestSaltarDaLoMismoQueLlegar(t *testing.T) {
 	}
 	desde := inicio.Add(6 * time.Hour).UnixMilli()
 	hasta := inicio.Add(30 * time.Hour).UnixMilli()
-	revisados, mojados := 0, 0
+	revisados, mojados, conCerca := 0, 0, 0
 	for i, ms := 0, desde; ms < hasta; i, ms = i+1, ms+37_000 {
 		a := llegando.En(ms)
 		if i%20 != 0 {
@@ -45,18 +45,35 @@ func TestSaltarDaLoMismoQueLlegar(t *testing.T) {
 		}
 		saltando, _ := mundo.Cargar(rutaSD, rutaLugar)
 		b := saltando.En(ms)
+		if !a.Momento.Equal(b.Momento) || len(a.Valores) != len(b.Valores) {
+			t.Fatalf("%v: momento o valores distintos", time.UnixMilli(ms).In(zona))
+		}
 		for k, v := range a.Valores {
 			if b.Valores[k] != v {
 				t.Fatalf("%v: %s llegando %v, saltando %v", time.UnixMilli(ms).In(zona), k, v, b.Valores[k])
+			}
+		}
+		la, lb := a.Listas["lluvia_cerca"], b.Listas["lluvia_cerca"]
+		if len(la) != len(lb) {
+			t.Fatalf("%v: lluvia_cerca llegando %d, saltando %d", time.UnixMilli(ms).In(zona), len(la), len(lb))
+		}
+		for j := range la {
+			for k, v := range la[j] {
+				if lb[j][k] != v {
+					t.Fatalf("%v: lluvia_cerca[%d].%s llegando %v, saltando %v", time.UnixMilli(ms).In(zona), j, k, v, lb[j][k])
+				}
 			}
 		}
 		revisados++
 		if a.Valores["mojado"] > 0 {
 			mojados++
 		}
+		if len(la) > 0 {
+			conCerca++
+		}
 	}
-	if mojados == 0 {
-		t.Fatalf("en %d momentos revisados nunca estuvo mojado: la prueba no prueba nada", revisados)
+	if mojados == 0 || conCerca == 0 {
+		t.Fatalf("en %d momentos revisados, mojado %d y con lluvia cerca %d: la prueba no prueba todo", revisados, mojados, conCerca)
 	}
 }
 

@@ -150,8 +150,7 @@ func (c *Clima) intensidad(a *Aguacero, tau float64) float64 {
 	}
 	f := c.cfg.Lluvia.Forma
 	P := a.Pico
-	E := math.Min(f.EntradaMinutos, float64(0.1*D))
-	S := math.Min(f.SubidaMinutos, float64(0.15*D))
+	E, S := f.entradaYSubida(D)
 	L0 := math.Min(f.NivelEntrada, P)
 	if tau < E {
 		return L0
@@ -165,9 +164,9 @@ func (c *Clima) intensidad(a *Aguacero, tau float64) float64 {
 			return cuentas.Mezcla(L0, recio, tramo(E, E+S, tau))
 		case tau < a.recioFin:
 			if tau >= a.fuerteIni && tau < a.fuerteFin {
-				// Lo fuerte de verdad, con tres minutos para subir y tres para bajar.
-				sube := tramo(a.fuerteIni, a.fuerteIni+3, tau)
-				baja := tramo(a.fuerteFin, a.fuerteFin-3, tau)
+				// Lo fuerte de verdad, con su rampa para subir y para bajar.
+				sube := tramo(a.fuerteIni, a.fuerteIni+f.FuerteRampaMinutos, tau)
+				baja := tramo(a.fuerteFin, a.fuerteFin-f.FuerteRampaMinutos, tau)
 				return cuentas.Mezcla(recio, P, math.Min(sube, baja))
 			}
 			return recio

@@ -10,7 +10,7 @@ Los tres sistemas del Demo 1 (tiempo, clima y mojarse) corriendo como servidor e
 PUERTO=8125 ./servir.sh             # otro puerto (por defecto 8124)
 ```
 
-Escucha en `127.0.0.1` y en la dirección de Tailscale de la máquina, nunca en `0.0.0.0` (D-0018), y escribe las direcciones completas al arrancar. Además de los datos, sirve la vista (`/vista/`) y el contrato (`/contrato/`) desde la carpeta del demo, así que la vista se puede abrir en el mismo servidor.
+Escucha en `127.0.0.1` y en la dirección de Tailscale de la máquina, nunca en `0.0.0.0` (D-0018): `-escuchar` solo acepta IPs escritas como número que sean de la máquina o de Tailscale (100.64.0.0/10), y escribe las direcciones completas al arrancar. Además de los datos, sirve la vista (`/vista/`) y el contrato (`/contrato/`) desde la carpeta del demo, así que la vista se puede abrir en el mismo servidor.
 
 ## Cómo le pide los datos la vista
 
@@ -73,13 +73,15 @@ Un día entero, en CSV, con las mismas columnas que los días de ejemplo del con
 | `ir_a` | `{"orden": "ir_a", "momento": "2026-08-15T15:40"}` (hora de Santo Domingo; también vale con segundos o solo la fecha) |
 
 ```sh
-curl -X POST -d '{"orden":"ir_a","momento":"2026-08-15T15:40"}' http://127.0.0.1:8124/orden
-curl -X POST -d '{"orden":"ritmo","valor":600}' http://127.0.0.1:8124/orden
+curl -X POST -H 'Content-Type: application/json' -d '{"orden":"ir_a","momento":"2026-08-15T15:40"}' http://127.0.0.1:8124/orden
+curl -X POST -H 'Content-Type: application/json' -d '{"orden":"ritmo","valor":600}' http://127.0.0.1:8124/orden
 ```
 
 Saltar con `ir_a` da exactamente lo mismo que llegar dejando correr el tiempo, también para `mojado` (D-0020).
 
-**Desde otra página.** Si la vista se sirve desde otro puerto de la misma máquina (por ejemplo su `servir.sh`, en 8123), el servidor la deja leer y mandar órdenes. Páginas de otros sitios, no.
+La orden tiene que ir con `Content-Type: application/json` (si no, 415) y sin nada después del JSON (si no, 400).
+
+**Desde otra página.** El servidor solo atiende peticiones dirigidas a `127.0.0.1`, `localhost`, `[::1]`, su IP de Tailscale o su nombre de MagicDNS (que `servir.sh` le pasa con `-nombre`); con otro `Host` contesta 403. Una página servida desde cualquiera de esos nombres, en cualquier puerto (por ejemplo la vista con su `servir.sh`, en 8123), puede leer y mandar órdenes: vale `http://localhost:8123` hablándole a `http://127.0.0.1:8124` y al revés. Páginas de otros sitios reciben 403.
 
 ## Cómo está hecha
 
@@ -102,7 +104,7 @@ Saltar con `ir_a` da exactamente lo mismo que llegar dejando correr el tiempo, t
 go run ./cmd/sim -mundo config/pruebas/inventado.json -cosa config/pruebas/charco.json
 ```
 
-**Las pruebas.** `go test ./...` corre las comprobaciones de las dos notas de reglas (150 años sorteados), el salto contra la llegada, la configuración inventada y la huella de enero de 2026, que tiene que dar igual en cualquier máquina.
+**Las pruebas.** `go test ./...` corre las comprobaciones de las dos notas de reglas (150 años sorteados), el salto contra la llegada (valores, `lluvia_cerca` y momento), la configuración inventada, las huellas de enero y de agosto de 2026, que tienen que dar igual en cualquier máquina, y el servidor (órdenes, Host, Origin, parámetros y CSV).
 
 ```sh
 go vet ./... && go test ./...

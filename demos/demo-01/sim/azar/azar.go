@@ -36,7 +36,7 @@ func Llave(semilla uint64, partes ...uint64) uint64 {
 
 // Uniforme da un número en [0, 1) a partir de la llave. La conversión es exacta.
 func Uniforme(llave uint64) float64 {
-	return float64(mezclar(llave)>>11) * (1.0 / 9007199254740992.0)
+	return float64(float64(mezclar(llave)>>11) * (1.0 / 9007199254740992.0))
 }
 
 // U es Uniforme de la llave hecha con la semilla y las partes.
@@ -53,7 +53,7 @@ func Normal(semilla uint64, partes ...uint64) float64 {
 	s += Uniforme(k ^ 2)
 	s += Uniforme(k ^ 3)
 	s += Uniforme(k ^ 4)
-	return (s - 2) * 1.7320508075688772
+	return float64((s - 2) * 1.7320508075688772)
 }
 
 // Entero pasa un número con signo a una parte de la llave.

@@ -6,7 +6,9 @@ package servidor
 import (
 	"encoding/json"
 	"fmt"
+	"io"
 	"math"
+	"mime"
 	"net"
 	"net/http"
 	"net/url"
@@ -24,14 +26,28 @@ type Servidor struct {
 	mundo   *mundo.Mundo
 	reloj   *Reloj
 	carpeta string // demos/demo-01, para servir la vista y el contrato
+	hosts   map[string]bool
 
 	mu     sync.Mutex
 	avisos map[chan struct{}]bool
 }
 
-// Nuevo arma el servidor. carpeta puede ir vacía para no servir archivos.
-func Nuevo(m *mundo.Mundo, r *Reloj, carpeta string) *Servidor {
-	return &Servidor{mundo: m, reloj: r, carpeta: carpeta, avisos: map[chan struct{}]bool{}}
+// Nuevo arma el servidor. carpeta puede ir vacía para no servir archivos. hosts son los
+// nombres por los que se le puede hablar (su IP de Tailscale y su nombre de MagicDNS), además
+// de 127.0.0.1, localhost y ::1, que valen siempre.
+func Nuevo(m *mundo.Mundo, r *Reloj, carpeta string, hosts ...string) *Servidor {
+	s := &Servidor{mundo: m, reloj: r, carpeta: carpeta, avisos: map[chan struct{}]bool{},
+		hosts: map[string]bool{"127.0.0.1": true, "localhost": true, "::1": true}}
+	for _, h := range hosts {
+		if h = normalizarHost(h); h != "" {
+			s.hosts[h] = true
+		}
+	}
+	return s
+}
+
+func normalizarHost(h string) string {
+	return strings.TrimSuffix(strings.ToLower(strings.Trim(h, "[]")), ".")
 }
 
 // Manejador da las rutas.
@@ -48,20 +64,31 @@ func (s *Servidor) Manejador() http.Handler {
 		mux.Handle("GET /vista/", fs)
 		mux.Handle("GET /contrato/", fs)
 	}
-	return conOrigen(mux)
+	return s.guardia(mux)
 }
 
-// conOrigen deja que una página servida desde la misma máquina (otro puerto, por ejemplo el
-// servir.sh de la vista) lea y mande órdenes. Otras páginas no.
-func conOrigen(h http.Handler) http.Handler {
+// guardia deja pasar solo lo que viene de esta máquina o de los equipos de Kendry:
+//   - el Host tiene que ser uno de los nombres permitidos (así una página de otro sitio no
+//     puede hablarle cambiando su DNS para que apunte aquí);
+//   - si trae Origin (una página web), la página tiene que estar servida desde uno de esos
+//     nombres, en cualquier puerto (por ejemplo el servir.sh de la vista en el 8123). A esas
+//     páginas se les deja leer y mandar órdenes; a las demás se les contesta 403.
+func (s *Servidor) guardia(h http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if !s.hosts[normalizarHost(hostSinPuerto(r.Host))] {
+			errorJSON(w, http.StatusForbidden, "este servidor no atiende ese nombre")
+			return
+		}
 		if o := r.Header.Get("Origin"); o != "" {
-			if u, err := url.Parse(o); err == nil && u.Hostname() == hostSinPuerto(r.Host) {
-				w.Header().Set("Access-Control-Allow-Origin", o)
-				w.Header().Set("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
-				w.Header().Set("Access-Control-Allow-Headers", "Content-Type")
-				w.Header().Set("Vary", "Origin")
+			u, err := url.Parse(o)
+			if err != nil || !s.hosts[normalizarHost(u.Hostname())] {
+				errorJSON(w, http.StatusForbidden, "esa página no puede hablarle a la simulación")
+				return
 			}
+			w.Header().Set("Access-Control-Allow-Origin", o)
+			w.Header().Set("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
+			w.Header().Set("Access-Control-Allow-Headers", "Content-Type")
+			w.Header().Set("Vary", "Origin")
 		}
 		h.ServeHTTP(w, r)
 	})
@@ -133,9 +160,16 @@ func DatosDe(p *comun.Pizarra) Datos {
 		LluviaCerca:  []Cercano{},
 	}
 	for _, e := range p.Listas["lluvia_cerca"] {
-		d.LluviaCerca = append(d.LluviaCerca, Cercano{
-			Rumbo: redondear(e["rumbo"], 1), Distancia: redondear(e["distancia"], 2), Fuerza: redondear(e["fuerza"], 2),
-		})
+		c := Cercano{Rumbo: redondear(e["rumbo"], 1), Distancia: redondear(e["distancia"], 2), Fuerza: redondear(e["fuerza"], 2)}
+		// Ya redondeado tiene que seguir en el contrato: distancia y fuerza mayores que 0, rumbo
+		// de 0 a menos de 360.
+		if c.Distancia <= 0 || c.Fuerza <= 0 {
+			continue
+		}
+		if c.Rumbo >= 360 {
+			c.Rumbo = 0
+		}
+		d.LluviaCerca = append(d.LluviaCerca, c)
 	}
 	return d
 }
@@ -235,11 +269,20 @@ type Orden struct {
 }
 
 func (s *Servidor) orden(w http.ResponseWriter, r *http.Request) {
+	// Solo JSON: un formulario de otra página no puede mandar este tipo sin pedir permiso antes.
+	if tipo, _, err := mime.ParseMediaType(r.Header.Get("Content-Type")); err != nil || tipo != "application/json" {
+		errorJSON(w, http.StatusUnsupportedMediaType, "la orden va en JSON, con Content-Type: application/json")
+		return
+	}
 	var o Orden
 	d := json.NewDecoder(http.MaxBytesReader(w, r.Body, 4096))
 	d.DisallowUnknownFields()
 	if err := d.Decode(&o); err != nil {
 		errorJSON(w, http.StatusBadRequest, "la orden no se entiende: "+err.Error())
+		return
+	}
+	if _, err := d.Token(); err != io.EOF {
+		errorJSON(w, http.StatusBadRequest, "después de la orden no va nada más")
 		return
 	}
 	switch o.Orden {
