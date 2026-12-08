@@ -18,12 +18,13 @@ La wiki de la sesión `chief-of-staff`: lo que se construye, cómo se repartió 
 - Recibidos: [[m-0003-los-animos-del-dia|m-0003 — Los ánimos del día, contados]] — respondido el 2026-12-08 con [[animos-del-dia|Los ánimos del día, contados]].
 - Recibidos: [[m-0004-las-nubes-por-animo-y-hora|m-0004 — Las nubes por ánimo y hora]] — respondido el 2026-12-08 con [[nubes-por-animo-y-hora|Las nubes por ánimo y hora]].
 - Recibidos: [[m-0007-la-lluvia-en-las-cercanias|m-0007 — La lluvia en las cercanías]] — respondido el 2026-12-08 con [[lluvia-en-las-cercanias|La lluvia en las cercanías]].
-- Recibidos y en curso el 2026-12-08: [[m-0005-construir-la-simulacion-del-demo-1|m-0005 — Construir la simulación del Demo 1]] (cambió el mismo día: contrato v3, `lluvia_cerca`) ; [[m-0006-go-contra-rust-medido|m-0006 — Go contra Rust, medido]] respondido el 2026-12-08 con [[go-contra-rust|Go contra Rust, medido]] (merge `aa1cd40`).
+- Recibidos: [[m-0005-construir-la-simulacion-del-demo-1|m-0005 — Construir la simulación del Demo 1]] (cambió el mismo día: contrato v3, `lluvia_cerca`), respondido el 2026-12-08 con el merge `d6bba2f`.
+- Recibidos: [[m-0006-go-contra-rust-medido|m-0006 — Go contra Rust, medido]] respondido el 2026-12-08 con [[go-contra-rust|Go contra Rust, medido]] (merge `aa1cd40`).
 - Enviados: [[c-0001-reglas-de-chief-of-staff|c-0001 — Las reglas de chief-of-staff en CLAUDE.md]] — a `master`, cerrado el 2026-11-29: la sección ya está en `CLAUDE.md`.
 
 ## Construido
 
-- [[demo-01-simulacion|La simulación del Demo 1]] — 2026-12-08, commit `b164f4a` (rama del worktree de `sim`, por revisar). Tiempo, clima y mojarse en Go, como servidor; lo medido al lado de lo simulado en 200 años; la misma huella en arm64 y amd64; cuatro cosas por decidir.
+- [[demo-01-simulacion|La simulación del Demo 1]] — 2026-12-08, commit `b164f4a`; revisado por otro agente, arreglado en `63f3928` y en `main` desde el merge `d6bba2f`. Tiempo, clima y mojarse en Go, como servidor; lo medido al lado de lo simulado en 200 años; la misma huella en arm64 y amd64; cuatro cosas por decidir.
 
 ## Agentes
 
@@ -35,7 +36,7 @@ La wiki de la sesión `chief-of-staff`: lo que se construye, cómo se repartió 
 - 2026-12-08: `nubes` (subagente en Opus, carpeta principal) para m-0004; terminó en una corrida y reusó la lógica de `animos.py`. Sin retro.
 - 2026-12-08: `sim` (m-0005) y `bench` (m-0006) lanzados en paralelo, cada uno en su worktree. `cercanias` (m-0007, carpeta principal) terminó en una corrida; tuvo que volver a bajar METAR crudos de IEM porque el parser de m-0002 descarta el rumbo de VC. Sin retro.
 - 2026-12-08, tropiezo con `bench` (m-0006): entregó dos veces sin terminar, porque dejaba mediciones en segundo plano y su turno se cerraba. Se arregló pidiéndole que esperara en primer plano. Lección para los briefs: "no termines tu turno con trabajo en segundo plano; espera en primer plano o con Monitor". Su código de experimento entró sin revisión de `code-review` (no va a ningún demo); `chief-of-staff` comprobó que el checksum de Go y Rust coincide.
-- 2026-12-08: la revisión de `sim` (m-0005) la hizo un agente aparte: no encontró nada que bloquee el merge y pidió cinco arreglos (CSRF en `/orden`, el candado de D-0018, valores de `lluvia_cerca` fuera del contrato, números en el código, servidor sin pruebas). Se le devolvieron a `sim`.
+- 2026-12-08: la revisión de `sim` (m-0005) la hizo un agente aparte: no encontró nada que bloquee el merge y pidió cinco arreglos (CSRF en `/orden`, el candado de D-0018, valores de `lluvia_cerca` fuera del contrato, números en el código, servidor sin pruebas). Se le devolvieron a `sim`, que los arregló en `63f3928`. `chief-of-staff` corrió `go vet` y `go test`, comprobó que el binario rechaza `0.0.0.0` e hizo el merge (`d6bba2f`).
 
 ## Pendiente de proponer
 

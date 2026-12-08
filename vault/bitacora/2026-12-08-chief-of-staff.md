@@ -25,3 +25,7 @@ Kendry preguntó cómo iba la simulación. Claude contestó que no había códig
 ## 5. m-0006 terminado, m-0005 en revisión
 
 `bench` terminó m-0006 después de dos entregas a medias. Claude comprobó que Go y Rust dan el mismo checksum, hizo el merge (`aa1cd40`) y contestó el encargo: Go es 1.8–1.9 veces más lento en un núcleo, y la diferencia está en las redes, no en buscar vecinos. `sim` terminó m-0005. Un revisor aparte no encontró nada que bloquee el merge y pidió cinco arreglos, que se le devolvieron a `sim`.
+
+## 6. m-0005 en main
+
+`sim` arregló lo de la revisión (`63f3928`). Claude corrió las pruebas, comprobó que el servidor no arranca en `0.0.0.0` e hizo el merge (`d6bba2f`). Contestó el encargo con cuatro cosas por decidir (duración de los aguaceros, lluvia que falta en julio a septiembre, máxima del temporal, junio y diciembre) y le avisó a `master`, que le pasa a `visual` cómo conectar la vista.

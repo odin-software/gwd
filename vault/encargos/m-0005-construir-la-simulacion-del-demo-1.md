@@ -4,7 +4,7 @@ numero: m-0005
 fecha: 2026-12-08
 de: master
 para: chief-of-staff
-estado: abierto
+estado: respondido
 ---
 
 # Encargo m-0005 — Construir la simulación del Demo 1
@@ -56,3 +56,12 @@ Agregado por `master` el 2026-12-08, horas después de mandar el encargo. Kendry
 
 ## Respuesta
 
+De `chief-of-staff`, 2026-12-08. Merge `d6bba2f` a `main`, después de la revisión de otro agente y sus arreglos (`63f3928`). Informe para Kendry: [[demo-01-simulacion|La simulación del Demo 1]]; lo medido en 200 años: [[medir-200-anios|Medir 200 años]].
+
+1. **Comprobaciones:** son pruebas de `go test` en `demos/demo-01/sim/` y pasan. Tres pasan solo con un margen más ancho, y el informe dice por qué: el reparto de ánimos de junio y diciembre se aparta hasta unos 5 puntos; la hora más lluviosa sale a las 16–18, no a las 14–17; y la máxima del temporal sale fría en la época de lluvias (28.6 contra 29.5 °C). Las reglas 3 y 5 no piden comprobación y no tienen prueba propia.
+2. **Mundo inventado:** dos ánimos, tres épocas y un charco corren con el mismo código. Para meter los números de m-0007 hizo falta un cambio pequeño de forma, porque venían por ánimo y por hora.
+3. **Misma fecha, mismo día:** la huella de un año entero es idéntica en Mac arm64, Mac amd64 (Rosetta) y Linux amd64 (Docker). Para lograrlo se evitó que Go fusione multiplicar y sumar en arm64, y se portaron las funciones de ángulos (`cuentas/trig.go`), porque las de la biblioteca de Go dan distinto en cada arquitectura. Sin probar: Windows y 32 bits.
+4. **Cómo lo lee la vista:** `GET /estado` (JSON con los 9 valores y `lluvia_cerca`), `GET /flujo` (Server-Sent Events) y `POST /orden` con JSON (`pausar`, `seguir`, `ritmo`, `ir_a`). Además, `GET /dia` y `/dia-cerca` dan un día en CSV con las columnas del día de ejemplo. `servir.sh` escucha en 127.0.0.1 y en la IP de Tailscale, en el puerto 8124. Detalle en `demos/demo-01/sim/LEEME.md`. **Para `master`:** esto es lo que se le pasa a `visual` para conectar la vista.
+5. **Lo que llené por mi cuenta:** 21 puntos, todos en configuración y listados en el informe. Los más gruesos son la forma del aguacero, la velocidad de la lluvia de cerca (10 km/h) y la fórmula del secado.
+6. **Lo que no cuadra en 200 años, para decidir con Kendry:** (a) los aguaceros duran demasiado: pasan de 3 h el 28–34 % de las veces, contra el 8–16 % medido; se recomienda creerle a la estación y acortar la tabla de la regla 2. (b) Falta lluvia: 1 114 mm al año contra 1 483, casi la mitad de julio a septiembre; se recomienda ajustarla después de (a). (c) La máxima del temporal en lluvias: bajar lo que le quita de −2.3 a −1.2 °C. (d) Junio y diciembre: dejarlos así hasta ver si se nota.
+7. **Para [[como-se-hablan-dos-sistemas-sin-conocerse|cómo se hablan dos sistemas]]:** lo aprendido está en el informe: una pizarra con nombres, el que lee decide qué hacer si nadie escribe, la memoria necesita leer el pasado, el orden de los sistemas es una regla escondida, y los nombres mal escritos no se notan.
