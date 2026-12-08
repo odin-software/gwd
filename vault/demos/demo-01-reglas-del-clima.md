@@ -212,7 +212,8 @@ Para los dos:
 
 - **Hacia dónde están:** de tarde y al anochecer, 6 de cada 10 entre el noroeste y el noreste, tierra adentro; de noche y de madrugada, sobre el mar, al sur. Casi nunca al oeste. Kendry, desde su terraza: "Es tierra adentro casi siempre, y pasa mucho de largo, pero es más porque la visión desde la terraza es bien amplia."
 - **Cómo se mueven:** ningún parte lo dice. Provisional, de Claude: los que llegan vienen derecho hacia el lugar y siguen de largo; los que no llegan se corren hacia el oeste a unos 10 km/h (pista de la investigación para Puerto Rico, sin verificar aquí).
-- **Hasta dónde se ven, y cuántos más hay por eso:** *pendiente de decidir con Kendry.* Lo medido llega a 16 km, y desde la terraza se ve más lejos.
+- **Hasta dónde se ven: 30 km.** Provisional, de Claude, sin verificar.
+- **Cuántos hay hasta ahí: el conteo medido por 3.5**, que es cuánto más terreno hay dentro de 30 km que dentro de 16. Vale para los que no llegan: uno o dos por día cargado (1.9 en la seca, 1.5 en lluvias), casi uno por día de temporal (0.9 / 0.7), y uno cada cinco o seis días tranquilos (0.18 / 0.14). Provisional: escalar por el terreno es razonamiento de Claude, no medida. Kendry, el 2026-12-08: "Sí, me cuadra, déjalo así provisional." Se afina al verlo correr.
 
 ## Para la regla 3
 

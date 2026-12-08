@@ -67,6 +67,8 @@ De [[un-dia-de-clima-en-santo-domingo|Un día de clima en Santo Domingo]], 2026-
 
 - **Cuánto se ve a través de la lluvia según los mm/h** (de `visual`, 2026-12-08). La vista usa unos 10 km con 1 mm/h, unos 2 km con 10 y menos de 1 km con 30 (`demos/demo-01/vista/cortina.js`).
 - **De qué tamaño es un aguacero visto desde lejos, y a qué altura está la base de su nube** en Santo Domingo (de `visual`, 2026-12-08). La vista usa 2.2 km de radio y la base de la capa de cúmulos.
+- **Hasta dónde se ve llover desde una azotea** (30 km) y que los aguaceros a la vista crecen con el terreno que se ve (por 3.5). Números de Claude en [[demo-01-reglas-del-clima|Las reglas del clima]].
+- **Hacia dónde se mueven los aguaceros en Santo Domingo.** Ningún parte lo dice; se usa una pista de Puerto Rico.
 
 ## Ya estudiado
 
