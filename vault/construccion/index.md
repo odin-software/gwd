@@ -9,7 +9,8 @@ La wiki de la sesión `chief-of-staff`: lo que se construye, cómo se repartió 
 
 ## Decisiones
 
-- [[c-0001-como-trabaja-chief-of-staff|C-0001 — Cómo trabaja chief-of-staff en GWD]] — 2026-11-29. Adaptación de Inisherin con ajustes; merge revisado; retros solo tras tropiezos.
+- [[c-0001-como-trabaja-chief-of-staff|C-0001 — Cómo trabaja chief-of-staff en GWD]] — 2026-11-29. Adaptación de Inisherin con ajustes; merge revisado; retros solo tras tropiezos. Desde el 2026-12-07, lo de `hc` lo reemplaza C-0002.
+- [[c-0002-subagentes-en-vez-de-hc|C-0002 — Subagentes de Claude Code en vez de `hc`]] — 2026-12-07. Baja [[d-0016-las-sesiones-viven-en-rex|D-0016]]: pestaña de Rex, subagentes en Opus (worktree si escriben código), encargos estrechos, avisos con `rex send`.
 
 ## Encargos
 
@@ -20,6 +21,8 @@ La wiki de la sesión `chief-of-staff`: lo que se construye, cómo se repartió 
 
 - 2026-11-29: lanzados para m-0002, en Opus y en la carpeta principal (solo archivos nuevos): `estaciones` (t6b, observaciones por hora de NOAA), `satelite` (t6c, GPM IMERG y GHCN diario), `literatura` (t6d, estudios y ONAMET). Informes en `vault/construccion/investigacion/m-0002/`; datos en `vault/recursos/clima-santo-domingo/`. Los tres terminaron y se cerraron el mismo día. Después, `sintesis` (t6g) juntó los informes en la nota de fuentes; también cerrado.
 - Tropiezos del 2026-11-29: `satelite` necesitó una cuenta de NASA Earthdata (Kendry la creó; credenciales en `~/.netrc`), se detuvo por el límite de uso de 5 horas y siguió solo, y la descarga de IMERG 2024 se trancó en el servidor de NASA, así que la cortó. No hizo falta retro: ninguno de los tres cambia cómo se lanzan los agentes.
+
+- 2026-12-07: los agentes del 2026-11-29 eran hijos de `hc` en Herdr; desde C-0002 se lanzan con la herramienta Agent.
 
 ## Pendiente de proponer
 
