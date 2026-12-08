@@ -54,9 +54,12 @@ func epocas(c *clima.Clima) (seca, lluvias int) {
 	return c.EpocaDeMes(1), c.EpocaDeMes(8)
 }
 
-// El reparto de cada mes, a menos de 3 puntos de su tabla.
+// El reparto de cada mes, a menos de 4 puntos de su tabla (la nota de reglas, "Cómo se
+// comprueba"). Eran 3 puntos; master lo aflojó a 4 con m-0011 porque, según qué tramo de años
+// se sortee, mayo y octubre pasaban de 3 por décimas (de 3.3 a 3.9 en los tramos de 2200, 2400 y
+// 2600): es el mismo arrastre del pegado que se explica abajo, más chico.
 //
-// Junio y diciembre se dejan fuera de esos 3 puntos: Kendry lo decidió el 2026-12-08 (encargo
+// Junio y diciembre se dejan fuera de esos 4 puntos: Kendry lo decidió el 2026-12-08 (encargo
 // m-0009, punto 4). Salen a unos 5 puntos (junio, más tranquilo que la tabla) y 3.5 (diciembre,
 // más cargado) porque la tabla de pegado es de la época entera, y un mes cuyo reparto se aparta
 // del de su época (junio es más tranquilo que el resto de lluvias; diciembre, más cargado que el
@@ -71,7 +74,7 @@ func TestRegla1RepartoPorMes(t *testing.T) {
 		for a := range cfg.Animos {
 			s := medida.Parte(r.DiasMesAnimo[mes][a], r.DiasMes[mes])
 			d := math.Abs(s - cfg.RepartoPorMes[mes][a])
-			tope := 0.03
+			tope := 0.04
 			if conocidos[mes] {
 				tope = 0.06
 			}
@@ -231,11 +234,15 @@ func TestRegla2CuantoDura(t *testing.T) {
 // abril) da de 95 a 102 % de su normal, y mayo, junio, octubre y noviembre de 99 a 104 %. El 10 %
 // deja lugar al azar y sigue viendo un cambio de verdad.
 //
-// Julio, agosto y septiembre no cuadran: salen con tres cuartos de su normal (72 a 74 % en los
-// cuatro tramos). Sus ánimos son menos tormentosos que los de octubre (menos temporal) y aun así
-// la normal llueve más, así que subir los picos, que valen igual para todos los meses, no los
-// arregla sin pasarse en los demás. Es lo que m-0009 dejó para decidir; la prueba les pide al
-// menos 65 %, para que no empeoren. Por eso tampoco se mira el año entero, que lleva esa falta.
+// Julio, agosto y septiembre llevan el agua del mes (regla 2, punto 7, m-0011): cada aguacero deja
+// 1.2 veces el agua de los otros meses, lo que midió m-0010 en el aeropuerto sin los días de
+// tormenta tropical. Con eso salen al 85 a 87 % de su normal en los cuatro tramos (sin él, al 72 a
+// 75 %). No llegan al 100 % a propósito: la normal 1991-2020 incluye las tormentas tropicales
+// (los días de 75 mm o más traen el 22 % del agua de esos meses), y el demo las deja fuera; lo
+// que falta son ellas. Además el 1.2 se va y viene de a poco desde la mitad de junio y hasta la
+// mitad de octubre, así que el promedio de los tres meses es algo menos de 1.2. La prueba pide
+// de 80 a 95 %: más de lo que daban sin el agua del mes (75 % como mucho) y menos que la normal
+// entera, que pediría las tormentas. El año no se mira solo: sale al 95 a 97 % por la misma falta.
 func TestRegla2LluviaDelMes(t *testing.T) {
 	_, r := santoDomingo(t)
 	normal := []float64{68, 59, 54, 86, 151, 119, 157, 195, 192, 177, 148, 77}
@@ -246,7 +253,7 @@ func TestRegla2LluviaDelMes(t *testing.T) {
 	}{
 		{"la seca (diciembre a abril)", []int{12, 1, 2, 3, 4}, 0.90, 1.10},
 		{"mayo, junio, octubre y noviembre", []int{5, 6, 10, 11}, 0.90, 1.10},
-		{"julio a septiembre", []int{7, 8, 9}, 0.65, 1.10},
+		{"julio a septiembre", []int{7, 8, 9}, 0.80, 0.95},
 	}
 	for _, g := range grupos {
 		mm, n := 0.0, 0.0
@@ -257,6 +264,33 @@ func TestRegla2LluviaDelMes(t *testing.T) {
 		if parte := mm / n; parte < g.desde || parte > g.hasta {
 			t.Errorf("%s: %.0f mm, normal %.0f (%.0f %%)", g.nombre, mm, n, 100*parte)
 		}
+	}
+}
+
+// Con el agua del mes, julio a septiembre llegan a fuerte más a menudo que mayo, junio, octubre y
+// noviembre, que es lo que midió m-0010 (16, 12 y 17 % de los aguaceros contra 9 a 13 %: 1.4
+// veces). La simulación cuenta los que pasan de 10 mm/h (la frontera de la OMM) y pide al menos
+// 1.25 veces; da cerca de 1.5. Y nada pasa del pico más alto de las clases, 50 mm/h.
+func TestRegla2AguaDelMes(t *testing.T) {
+	m, r := santoDomingo(t)
+	parte := func(meses ...int) float64 {
+		n, f := 0, 0
+		for _, mes := range meses {
+			n += r.AguacerosMes[mes-1]
+			f += r.Llegan10Mes[mes-1]
+		}
+		return medida.Parte(f, n)
+	}
+	jas, otros := parte(7, 8, 9), parte(5, 6, 10, 11)
+	if jas < 1.25*otros {
+		t.Errorf("julio a septiembre llegan a 10 mm/h el %.1f %%, los otros meses de lluvias el %.1f %%", 100*jas, 100*otros)
+	}
+	techo := 0.0
+	for _, cl := range m.Clima.Config().Lluvia.Clases {
+		techo = math.Max(techo, cl.Pico[1])
+	}
+	if r.PicoMaximo > techo || techo > 50 {
+		t.Errorf("llovió %.2f mm/h; el techo es %.0f y no pasa de 50", r.PicoMaximo, techo)
 	}
 }
 

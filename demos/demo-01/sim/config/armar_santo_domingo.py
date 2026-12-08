@@ -257,6 +257,13 @@ config = {
                 {"nombre": "fuerte", "pico": [30, 50], "duracion_minima_horas": FUERTE_MINIMA_HORAS,
                  "lo_fuerte_minutos": [20, 40], "recio_minutos": [60, 120], "nivel_recio": 9},
             ],
+            # Regla 2, punto 7 (m-0011): en julio a septiembre cada aguacero deja 1.2 veces el
+            # agua de los otros meses. Lo midió m-0010 en el aeropuerto: 1.23 por hora de lluvia,
+            # 1.19 sin los días de 75 mm o más (vault/construccion/investigacion/m-0010/
+            # julio-a-septiembre.md). Es 1.2 y no 1.3 porque la normal trae las tormentas
+            # tropicales, que el demo deja fuera; lo que falte para la normal son ellas. Un solo
+            # número para todos los ánimos. Decidido por master y Kendry el 2026-12-08.
+            "agua_por_mes": [1, 1, 1, 1, 1, 1, 1.2, 1.2, 1.2, 1, 1, 1],
             "forma": {
                 "entrada_minutos": 5, "nivel_entrada": 0.8,
                 "subida_minutos": 10, "nivel_tras_subida": 0.6,

@@ -20,8 +20,10 @@ import (
 const huellaEnero2026 = "082b32ca3a1b8336ec14a9e2c06377f7f6aba88ac69fb3eba57d92c1f3d1d7f1"
 
 // La de agosto de 2026 pasa por la época de lluvias: aguaceros con lo fuerte, mojado y lluvia
-// de cerca. Se sacó igual, en las tres máquinas.
-const huellaAgosto2026 = "e23f600579002cae983dfe6949f4f5b37ebd1d0e36ce0381b38c2e2484abd35e"
+// de cerca. Se sacó igual, en las tres máquinas. Volvió a cambiar con m-0011 (el agua del mes,
+// 2026-12-08), y dio lo mismo en darwin/arm64 y darwin/amd64; la de enero no cambió, porque enero
+// tiene agua 1.
+const huellaAgosto2026 = "d33f36a3e280ef5909faeca89349a08b0a1019aef278310b822f47180c79d306"
 
 func TestHuellaDeEnero(t *testing.T) {
 	if got, _, _ := huella(t, 1); got != huellaEnero2026 {
