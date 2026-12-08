@@ -439,6 +439,7 @@ export function crearEscena() {
     sol,
     luzDelCielo: cielo,
     montanas,
+    muro,
     ventanasEncendidas: matEncendida,
     colorVidrio: new THREE.Color(COLOR_VIDRIO),
     colorLuzVentana: new THREE.Color(COLOR_LUZ_VENTANA),

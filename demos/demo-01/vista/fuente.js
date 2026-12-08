@@ -36,6 +36,7 @@ async function fuenteDeEjemplo(reloj) {
   const cerca = await cargarLluviaCerca('../contrato/dia-de-ejemplo-lluvia-cerca.csv');
   return {
     tipo: 'ejemplo',
+    ocupada: () => false,
     fecha: () => dia.fecha,
     datos: (minuto) => datosEn(dia, minuto),
     lluviaCerca: (minuto) => lluviaCercaEn(cerca, minuto, 10),
@@ -86,12 +87,18 @@ async function fuenteDeSimulacion(base, reloj) {
     cargar(sumarDias(fecha, 1)); // el día siguiente, antes de llegar
   }
 
+  let pendientes = 0; // órdenes que todavía no se ven en la vista (un salto carga un día)
   async function orden(cuerpo) {
-    const r = await fetch(`${base}/orden`, {
-      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(cuerpo),
-    });
-    if (r.ok) await seguirReloj((await r.json()).reloj);
-    else console.warn('La simulación no aceptó la orden', cuerpo, await r.text());
+    pendientes++;
+    try {
+      const r = await fetch(`${base}/orden`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(cuerpo),
+      });
+      if (r.ok) await seguirReloj((await r.json()).reloj);
+      else console.warn('La simulación no aceptó la orden', cuerpo, await r.text());
+    } finally {
+      pendientes--;
+    }
   }
 
   await seguirReloj((await (await fetch(`${base}/estado`)).json()).reloj);
@@ -100,6 +107,7 @@ async function fuenteDeSimulacion(base, reloj) {
 
   return {
     tipo: 'sim',
+    ocupada: () => pendientes > 0,
     fecha: () => fecha,
     datos: (minuto) => {
       const d = datosEn(listo(fecha).dia, minuto);

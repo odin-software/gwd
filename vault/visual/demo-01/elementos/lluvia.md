@@ -56,7 +56,7 @@ Lo que Claude ve:
 - **La lluvia de lejos**: contestada por `master` con `lluvia_cerca` (contrato versión 3, [[v-0003-la-lluvia-de-lejos|v-0003]]).
 - **Primera versión** ([[2026-12-08-01-la-lluvia-se-ve-de-lejos|historial]]): cortinas de cada aguacero, el gris que borra lo lejano y apaga la luz, rayas finas solo cerca. Para que Kendry la mire.
 - Kendry, 2026-12-08: la cortina lejana "se ve como muy abajo"; lo demás, "todo bien". Arreglado: la cortina cuelga de una nube cargada y oscura.
-- **Ahora: el muro mojado** (`mojado`). Kendry no tiene foto; referencias en [[referencias-mojado|Referencias de lo mojado]]. Antes: `recursos/visual/demo-01/mojado/pruebas/mojado-v0-*.jpg` (con la simulación, 27 de septiembre de 2026).
+- **El muro mojado**, primera versión ([[2026-12-08-02-el-muro-se-moja|historial]]): se moja en gotas y franjas desde arriba y se seca en parches, arriba primero. Para que Kendry lo mire.
 
 ### Reglas
 
@@ -64,3 +64,5 @@ Lo que Claude ve:
 - **Cada aguacero está donde dice el contrato**; la vista solo pone su tamaño y su forma.
 - **Una cortina siempre cuelga de una nube que se ve de lluvia**: cargada y oscura por debajo. Si no, se lee como humo (Kendry).
 - **Gris frío**, sin el pardo de Bangalore.
+- **Mojado es el mismo color, más oscuro y más intenso.** Nada azul sobre el rojo mojado: lo vuelve morado.
+- **Nada se moja ni se seca parejo**: se moja en gotas y franjas desde arriba; se seca en parches, arriba primero.

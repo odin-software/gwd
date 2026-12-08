@@ -9,6 +9,7 @@
 //   Con la simulación, ?fecha, ?hora y ?ritmo se le mandan como órdenes: cambian su reloj.
 //   ?panel=0      sin el panel del taller
 //   ?sombras=0    sin las sombras de las nubes, para comparar
+//   ?mojado=0.5   fuerza qué tan mojado está el muro (y ?secando=1 para verlo secándose), para comparar
 
 import * as THREE from 'three';
 import { crearFuente } from './fuente.js';
@@ -18,6 +19,7 @@ import { crearLluvia } from './lluvia.js';
 import { crearNubes } from './nubes.js';
 import { crearCortina, glslAguaceros, glslCortina, visibilidadConLluvia } from './cortina.js';
 import { crearTaller } from './taller.js';
+import { mojarMuro } from './mojado.js';
 
 const parametros = new URLSearchParams(location.search);
 
@@ -84,6 +86,9 @@ partes.montanas.material.needsUpdate = true;
 partes.escena.traverse((o) => {
   if (o.material?.isMeshLambertMaterial && parametros.get('sombras') !== '0') nubes.sombrear(o.material);
 });
+// El muro se moja (va después de las sombras: usa lo que ellas le ponen al shader).
+if (parametros.get('sombras') === '0') nubes.sombrear(partes.muro.material);
+const muroMojado = mojarMuro(partes.muro, partes.derecha);
 partes.escena.add(cielo.malla);
 const lluvia = crearLluvia();
 partes.escena.add(lluvia.objeto);
@@ -163,6 +168,12 @@ function pintar(d, segundos, dt, segundosSimulados) {
   const noche = 1 - THREE.MathUtils.smoothstep(d.sol_altura, -6, 2);
   partes.ventanasEncendidas.color.copy(partes.colorVidrio).lerp(partes.colorLuzVentana, noche);
 
+  if (parametros.has('mojado')) {
+    const m = Number(parametros.get('mojado'));
+    muroMojado.actualizar(m, parametros.get('secando') === '1' ? m + 0.1 : m - 0.1, colores, 1);
+  } else {
+    muroMojado.actualizar(d.mojado ?? 0, fuente.datos(reloj.minuto - 10).mojado ?? 0, colores, dt);
+  }
   partes.moverArboles(dt, d);
   lluvia.actualizar(dt, d, camara);
   render.render(partes.escena, camara);
@@ -182,4 +193,4 @@ function cuadro(ahora) {
   requestAnimationFrame(cuadro);
 }
 requestAnimationFrame(cuadro);
-window.vista = { reloj, partes, camara, fuente: fuente.tipo, listo: true, cuadros: 0 };
+window.vista = { reloj, partes, camara, fuente: fuente.tipo, fecha: () => fuente.fecha(), ocupada: () => fuente.ocupada(), listo: true, cuadros: 0 };

@@ -56,13 +56,15 @@ try {
     await enviar('Page.enable');
     await enviar('Page.navigate', { url });
     // Espera a que la vista haya pintado de verdad: la primera vez, compilar los shaders tarda.
-    for (let i = 0; i < 80; i++) { await esperar(250); if (await evaluar('window.vista && window.vista.cuadros > 10')) break; }
+    // Y, con la simulación, a que sus órdenes (el salto a la fecha y la hora) ya se vean.
+    for (let i = 0; i < 80; i++) { await esperar(250); if (await evaluar('window.vista && window.vista.cuadros > 10 && !window.vista.ocupada()')) break; }
     await esperar(1000);
     if (medirFps) {
       const fps = await (await enviar('Runtime.evaluate', { awaitPromise: true, returnByValue: true, expression:
         'new Promise(r => { let n = 0; const t0 = performance.now(); const f = () => { n++; if (performance.now() - t0 < 3000) requestAnimationFrame(f); else r(n / ((performance.now() - t0) / 1000)); }; requestAnimationFrame(f); })' })).result?.result?.value;
       console.log(`${hora}: ${fps?.toFixed(1)} cuadros por segundo`);
     }
+    if (process.env.DEPURAR) console.log(hora, await evaluar('JSON.stringify({minuto: vista.reloj.minuto, fecha: vista.fecha && vista.fecha(), cuadros: vista.cuadros})'));
     const foto = await enviar('Page.captureScreenshot', { format: 'png' });
     const nombre = `vista-${hora.replace(':', 'h')}.png`;
     writeFileSync(join(salida, nombre), Buffer.from(foto.result.data, 'base64'));

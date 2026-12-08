@@ -26,6 +26,7 @@ Parámetros en la dirección, para pruebas:
 | `?fuente=sim` o `?fuente=ejemplo` | De dónde salen los datos. Sin él: la simulación si responde en el mismo servidor; si no, el día de ejemplo. `&sim=http://127.0.0.1:8124` apunta a una simulación en otro servidor. |
 | `?fecha=2026-09-27` | Con la simulación, salta a esa fecha. Con la simulación, `fecha`, `hora` y `ritmo` se le mandan como órdenes: cambian su reloj para todos. |
 | `?sombras=0` | Sin las sombras de las nubes, para comparar. |
+| `?mojado=0.5` | Fuerza qué tan mojado está el muro; con `&secando=1`, como si se estuviera secando. Para comparar. |
 
 ## Capturas
 
@@ -35,7 +36,7 @@ Con la vista servida:
 node herramientas/capturar.mjs <carpeta> [08:00 12:00 ...] [--panel] [--fps] [--escala=2] [--tamano=1600x900]
 ```
 
-Con la simulación: `--extra='fuente=sim&sim=http://127.0.0.1:8124&fecha=2026-09-27'` (ojo: mueve su reloj). Usa Chrome sin ventana, espera a que la vista pinte y avisa si la página tuvo errores. `--extra=sombras=0` agrega parámetros a la dirección. `--fps` mide los cuadros por segundo y `--escala=2` simula una pantalla retina. Sin horas, captura siete momentos del día de ejemplo.
+Con la simulación: `--extra='fuente=sim&sim=http://127.0.0.1:8124&fecha=2026-09-27'` (ojo: mueve su reloj). Usa Chrome sin ventana, espera a que la vista pinte y avisa si la página tuvo errores. De vez en cuando Chrome sin ventana devuelve una captura negra: se repite. `--extra=sombras=0` agrega parámetros a la dirección. `--fps` mide los cuadros por segundo y `--escala=2` simula una pantalla retina. Sin horas, captura siete momentos del día de ejemplo.
 
 ## Los archivos
 
@@ -49,6 +50,7 @@ Con la simulación: `--extra='fuente=sim&sim=http://127.0.0.1:8124&fecha=2026-09
 | `nubes.js` | Las nubes: una capa que el shader del cielo atraviesa paso a paso, con ruido 3D y sombra propia |
 | `cortina.js` | La lluvia vista de lejos: una cortina por aguacero (la de aquí y las de `lluvia_cerca`), dentro del cielo y delante de las montañas |
 | `lluvia.js` | Las rayas de lluvia, solo cerca |
+| `mojado.js` | El muro mojado: el dato `mojado`, repartido en gotas, franjas y parches |
 | `taller.js` | El panel del taller |
 
 ## Estado
