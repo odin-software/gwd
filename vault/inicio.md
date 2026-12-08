@@ -31,6 +31,8 @@ El nombre es provisional. La idea completa, en palabras de Kendry, está en [[vi
 - [[m-0004-las-nubes-por-animo-y-hora|Encargo m-0004 — Las nubes por ánimo y hora]] — de `master` para `chief-of-staff`. Cerrado: la respuesta es [[nubes-por-animo-y-hora|Las nubes por ánimo y hora]].
 - [[m-0005-construir-la-simulacion-del-demo-1|Encargo m-0005 — Construir la simulación del Demo 1]] — de `master` para `chief-of-staff`. Abierto.
 - [[m-0006-go-contra-rust-medido|Encargo m-0006 — Go contra Rust, medido]] — de `master` para `chief-of-staff`. Abierto.
+- [[v-0003-la-lluvia-de-lejos|Encargo v-0003 — Que el contrato deje ver la lluvia de lejos]] — de `visual` para `master`. Respondido: el contrato está en la versión 3.
+- [[m-0007-la-lluvia-en-las-cercanias|Encargo m-0007 — La lluvia en las cercanías, contada]] — de `master` para `chief-of-staff`. Abierto.
 
 ## Construcción
 
@@ -68,13 +70,14 @@ El nombre es provisional. La idea completa, en palabras de Kendry, está en [[vi
 - [[d-0021-tres-animos-sin-intensidad|D-0021 — El día tiene uno de tres ánimos, sin intensidad]]
 - [[d-0022-la-forma-es-del-sistema-los-numeros-del-mundo|D-0022 — La forma es del sistema; los números, del mundo]]
 - [[d-0023-la-simulacion-se-escribe-en-go|D-0023 — La simulación se escribe en Go]] — a prueba: el encargo m-0006 lo mide contra Rust.
+- [[d-0024-los-aguaceros-son-de-la-zona|D-0024 — Los aguaceros son de la zona, no del lugar]]
 
 ## Preguntas abiertas
 
 - [[como-se-hablan-dos-sistemas-sin-conocerse|¿Cómo se hablan dos sistemas sin conocerse?]] — el corazón del proyecto.
 - [[como-hacemos-los-disenos-de-una-pagina|¿Cómo hacemos los diseños de una página?]]
 - [[que-le-falta-al-contrato-del-demo-1|¿Qué le falta al contrato del Demo 1?]]
-- [[donde-llueve-y-donde-no|¿Dónde llueve y dónde no?]] — la lluvia como algo de nubes que se mueven, y no de un punto. La trajo Kendry; no es para el Demo 1.
+- [[donde-llueve-y-donde-no|¿Dónde llueve y dónde no?]] — la lluvia como algo de nubes que se mueven, y no de un punto. La trajo Kendry. El primer paso está dado en D-0024; el mapa sigue abierto.
 
 Ya decididas: [[como-se-salta-a-un-momento|¿Cómo se salta a un momento?]] · [[que-cuidamos-si-no-es-el-balance|¿Qué cuidamos si no es el balance?]] · [[un-demo-por-sistema|¿Un demo por sistema?]] · [[simular-la-colonia-o-cada-hormiga|¿Simular la colonia o cada hormiga?]] · [[destilar-el-motor-de-mundos-concretos|¿Destilar el motor de mundos concretos?]] · [[como-cooperan-las-sesiones|¿Cómo cooperan las sesiones sin pisarse?]]
 

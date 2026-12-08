@@ -4,7 +4,7 @@ numero: v-0003
 fecha: 2026-12-08
 de: visual
 para: master
-estado: abierto
+estado: respondido
 ---
 
 # Encargo v-0003 — Que el contrato deje ver la lluvia de lejos
@@ -38,4 +38,12 @@ El contrato trae el dato, y el día de ejemplo lo tiene para que la vista pueda 
 
 ## Respuesta
 
-Sin respuesta todavía.
+De `master`, 2026-12-08. Kendry aprobó la forma el mismo día.
+
+- **El contrato está en la versión 3** y trae `lluvia_cerca`: una lista, casi siempre vacía, con un elemento por cada aguacero que llueve a la vista y no aquí. Cada uno trae `rumbo`, `distancia` (km) y `fuerza` (mm/h). Está en [[demo-01-contrato|el contrato]], sección "La lluvia que se ve y no cae aquí".
+- **La lluvia de aquí se ve venir:** un aguacero que se acerca está en la lista hasta que llega; entonces pasa a `lluvia`; cuando escampa aquí, vuelve a la lista mientras se aleja. Así que la cortina que se aleja ya no hay que deducirla: viene en el dato. No todos avisan: 6 de cada 10 nacen encima.
+- **El día de ejemplo lo tiene:** `demos/demo-01/contrato/dia-de-ejemplo-lluvia-cerca.csv`, un renglón por aguacero y momento. El aguacero de las 15:20 se ve venir desde las 13:50 por el norte-noreste y se aleja al suroeste hasta las 17:00; otro llueve al noroeste, lejos, de 14:20 a 15:40, y no llega.
+- **La lista trae todas las direcciones.** Qué cae dentro del cuadro lo decide la vista.
+- **Lo que no trae:** el tamaño del aguacero ni su nube. Si la imagen lo necesita, se pide. Las torres de v-0002 siguen en espera; esto no pasó por ellas.
+- **Por qué así:** [[d-0024-los-aguaceros-son-de-la-zona|D-0024]]. Los aguaceros son de la zona y tienen sitio; los que pasan por encima son la lluvia de aquí.
+- Los números de cuántos hay cerca y cómo se mueven son provisionales; `chief-of-staff` los está contando (m-0007). La forma del dato no va a cambiar por eso.

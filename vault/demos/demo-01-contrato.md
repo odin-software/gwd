@@ -1,7 +1,7 @@
 ---
 tipo: contrato
 demo: 1
-version: 2
+version: 3
 fecha: 2026-11-29
 duena: master
 ---
@@ -14,7 +14,7 @@ Esta nota es de `master`. Si a la vista le falta un dato, o a la simulación le 
 
 ## Los datos
 
-En cada momento existen estos nueve valores: los seis datos de la definición (el sol y el viento traen dos valores cada uno) y `mojado`, agregado en la versión 2.
+En cada momento existen estos nueve valores: los seis datos de la definición (el sol y el viento traen dos valores cada uno) y `mojado`, agregado en la versión 2. Desde la versión 3 hay además una lista, `lluvia_cerca`, que va aparte, más abajo.
 
 | Nombre | Qué es | Unidad | Rango |
 |---|---|---|---|
@@ -31,6 +31,20 @@ En cada momento existen estos nueve valores: los seis datos de la definición (e
 Santo Domingo no cambia la hora en el año: siempre va cuatro horas detrás de la hora universal.
 
 Quién deja qué: el sistema de tiempo deja `momento`, `sol_altura` y `sol_rumbo`. El de clima deja `lluvia`, `nubes`, `temperatura` y los dos del viento. El de mojarse deja `mojado` ([[d-0019-mojado-es-un-dato-de-cada-cosa|D-0019]]).
+
+### La lluvia que se ve y no cae aquí
+
+Agregado en la versión 3 ([[d-0024-los-aguaceros-son-de-la-zona|D-0024]]). `lluvia_cerca` es una lista: un elemento por cada aguacero que está lloviendo a la vista y no sobre el lugar. Casi siempre está vacía. La deja el sistema de clima.
+
+| De cada aguacero | Qué es | Unidad | Rango |
+|---|---|---|---|
+| `rumbo` | Hacia dónde está, igual que el rumbo del sol | Grados | 0 a 360 |
+| `distancia` | Qué tan lejos está del lugar | Kilómetros | Más de 0, hasta donde se ve |
+| `fuerza` | Con qué fuerza llueve allá | Milímetros por hora | Más de 0 |
+
+- Un aguacero que viene hacia aquí aparece en la lista mientras se acerca. Cuando llega, sale de la lista y pasa a ser `lluvia`. Cuando deja de caer aquí, vuelve a la lista mientras se aleja.
+- La lista dice lo que hay en todas las direcciones. Qué cae dentro del cuadro lo sabe la vista.
+- No dice el tamaño del aguacero ni su nube; eso es aspecto, hasta que haga falta.
 
 `mojado` es un dato del lugar, no del cielo. Sigue alto un rato después de que escampa y baja con el sol, el viento y las horas. En el Demo 1 hay un solo valor para todo lo que se ve.
 
@@ -77,6 +91,8 @@ Para que la vista se pueda probar sin esperar a la simulación hay un día graba
 
 **No es un resultado de la simulación.** El sol está calculado con las fórmulas de NOAA para la posición de la estación. Lo demás lo escribió Claude a mano para tener algo que pintar: una mañana despejada, nubes que se cargan hacia la tarde, un aguacero de 15:20 a 16:10 y un viento del este-noreste. La temperatura va de 24.3 a 32.3, que son los promedios de agosto. Sirve para probar la vista, no para juzgar si el clima es creíble.
 
+La lluvia de cerca de ese día va en un archivo aparte, al lado: `dia-de-ejemplo-lluvia-cerca.csv`, con un renglón por aguacero y momento (`momento`, `rumbo`, `distancia`, `fuerza`); un momento sin renglones tiene la lista vacía. También escrito a mano: el aguacero de las 15:20 se ve venir desde las 13:50 por el norte-noreste y se aleja hacia el suroeste hasta las 17:00, y otro llueve al noroeste, a más de 20 km, de 14:20 a 15:40, y nunca llega.
+
 La columna `mojado` también está escrita a mano, con una cuenta provisional: sube con la lluvia y baja más rápido con el sol alto que de noche. No es la regla del sistema, que está por definir.
 
 ## Historia
@@ -85,4 +101,5 @@ La columna `mojado` también está escrita a mano, con una cuenta provisional: s
 - El mismo día se agregaron las órdenes del taller, después de que se escogió el medio de la vista.
 - El mismo día se corrigió la guía de la lluvia con las clases verificadas de la OMM. Los datos del contrato no cambiaron.
 - **Aclaración del 8 de diciembre de 2026, sin cambiar de versión.** `nubes` cuenta la nube baja y media; los cirros quedan fuera por ahora (regla 3 de [[demo-01-reglas-del-clima|Las reglas del clima]]).
+- **Versión 3, 8 de diciembre de 2026.** Se agregó `lluvia_cerca`, pedida por `visual` en el encargo [[v-0003-la-lluvia-de-lejos|v-0003]] ([[d-0024-los-aguaceros-son-de-la-zona|D-0024]]). El día de ejemplo ganó un archivo para ella.
 - **Versión 2, 8 de diciembre de 2026.** Se agregó `mojado`, que deja el sistema de mojarse ([[d-0019-mojado-es-un-dato-de-cada-cosa|D-0019]]). El día de ejemplo ganó esa columna. La pregunta de `ir_a` quedó contestada en [[d-0020-el-clima-se-sortea-en-dos-pisos|D-0020]]: sí, ve el mismo día.

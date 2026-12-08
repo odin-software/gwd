@@ -120,4 +120,5 @@ El encargo [[v-0002-que-clase-de-nube-hay|v-0002]] de `visual` trae otra salida:
 Abierta en dos de tres.
 
 - **Lo mojado: decidido el 2026-12-08**, de otra forma que las dos de arriba. Kendry hizo ver que un individuo también puede estar mojado; `mojado` quedó como dato de cada cosa, con mojarse como sistema: [[d-0019-mojado-es-un-dato-de-cada-cosa|D-0019]]. El contrato lo trae desde la versión 2.
-- **El aire** y **la lluvia que viene** siguen abiertas. La segunda depende del encargo v-0002, que Kendry dejó en espera el 2026-12-08.
+- **La lluvia que viene** quedó decidida el 2026-12-08: el contrato trae `lluvia_cerca` desde la versión 3 ([[d-0024-los-aguaceros-son-de-la-zona|D-0024]]). No pasó por las torres del encargo v-0002, que sigue en espera.
+- **El aire** sigue abierta.

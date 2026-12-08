@@ -32,9 +32,9 @@ Aprobada por Kendry el 2026-12-08 ([[d-0021-tres-animos-sin-intensidad|D-0021]])
 3. **El ánimo de hoy se sortea mirando el de ayer.** La configuración trae, para cada época del año, una tabla de pegado: cuántas veces más o menos probable es cada ánimo de hoy que su parte del mes, según el de ayer. La probabilidad de cada ánimo es su parte del mes por el número de la tabla, y se ajustan para que sumen 1. (Esta forma de juntar las dos tablas la propuso Claude; no la midió nadie.)
 4. **El sorteo sale del año.** Con el año como semilla se decide de una vez el ánimo de todos sus días, en orden. El primer día mira al último del año anterior, que sale del sorteo de ese año. Una misma fecha del mismo año da siempre el mismo ánimo.
 
-## Regla 2 — El piso del día: qué cae aquí
+## Regla 2 — El piso del día: los aguaceros de la zona
 
-Aprobada por Kendry el 2026-12-08.
+Aprobada por Kendry el 2026-12-08. Los puntos 5 y 6 se agregaron el mismo día ([[d-0024-los-aguaceros-son-de-la-zona|D-0024]]).
 
 Todo se sortea con la fecha como semilla, sabiendo ya el ánimo del día. Una misma fecha da siempre los mismos aguaceros. La configuración trae, para cada ánimo y cada época:
 
@@ -43,7 +43,12 @@ Todo se sortea con la fecha como semilla, sabiendo ya el ánimo del día. Una mi
 3. **Hasta dónde llega y cuánto dura.** El reparto entre las clases de fuerza, y la duración de cada una.
 4. **La forma de un aguacero**, la misma para todos: una entrada corta, una subida rápida, el pico antes de la mitad y una bajada lenta, con o sin cola. La configuración trae el pico de cada clase y cuánto dura lo más fuerte.
 
-Un día al que su ánimo le daba lluvia probable y el sorteo no le da aguacero es el día que amenaza y no cumple.
+5. **Cada aguacero tiene un sitio:** a qué rumbo y a qué distancia del lugar está, y se mueve. Los que caen aquí están encima a su hora. La configuración trae qué parte de ellos se ve venir, desde cuánto antes y desde dónde; el resto nace encima. Cuando dejan de caer aquí, se alejan mientras les quede vida.
+6. **Hay aguaceros que caen cerca y no llegan.** La configuración trae cuántos, a qué horas, hacia dónde, cómo se mueven y hasta qué distancia se ven.
+
+Los puntos 1 a 4 sortean lo que cae aquí, y no cambian: lo medido en el punto sigue saliendo en el punto. Lo que llueve a la vista sin caer aquí sale en `lluvia_cerca`.
+
+Un día al que su ánimo le daba lluvia probable y el sorteo no le da aguacero es el día que amenaza y no cumple. Con el punto 6, ese día puede ver llover cerca.
 
 ## Regla 3 — Las nubes
 
@@ -83,7 +88,7 @@ El ánimo no toca el viento.
 Lo que Claude ve hoy; debe haber más.
 
 - **Lo que cae es agua.** No hay nieve ni granizo, ni una regla que decida cuál según la temperatura.
-- **El clima es de un punto.** No se mueve por un mapa ni llueve allá antes que aquí ([[que-le-falta-al-contrato-del-demo-1|la lluvia que viene]]). Kendry propuso que la lluvia sea de nubes que se mueven; está en [[donde-llueve-y-donde-no|¿Dónde llueve y dónde no?]], con lo que sobreviviría de estas reglas y lo que se reemplazaría.
+- **El clima es el de alrededor de un punto.** Los aguaceros tienen sitio y se mueven ([[d-0024-los-aguaceros-son-de-la-zona|D-0024]]), pero se sortean para un solo lugar: no hay mapa ni dos lugares que compartan el mismo cielo. El paso completo está en [[donde-llueve-y-donde-no|¿Dónde llueve y dónde no?]].
 - **El día es la unidad.** Un clima donde lo que manda dura semanas (un monzón, un invierno) quizá pide otro piso encima.
 - **Un año no se parece más a otro que por azar.** No hay años secos ni lluviosos.
 - **La temperatura es la del aire, no cómo se siente.** No hay humedad, así que no hay bochorno. Kendry, el 2026-12-08: después de un aguacero de tarde "queda más bochorno que antes. Pero eso no me importa tanto." La humedad queda como candidata a entrar al contrato más adelante, sin prisa.
@@ -178,6 +183,14 @@ Los que llegan a fuerte son los largos: 2 horas o más.
 - El pico, según hasta dónde llega: menos de 2.5 mm/h (ligera), de 2.5 a 10 (moderada), de 10 a 30 (fuerte).
 - **En un aguacero que llega a fuerte, lo fuerte de verdad dura de 20 a 40 minutos.** Antes y después va lluvia moderada, hasta completar una o dos horas de lluvia recia. Así se juntan la investigación, que mide un pico de minutos, y Kendry, que dice que "lo fuerte puede durar 1 a 2 horas". La lectura es de Claude; Kendry dijo que le cuadra.
 
+**Dónde están y cómo se mueven** (puntos 5 y 6). **Provisional**: una parte es de [[un-dia-de-clima-en-santo-domingo|la investigación]] (pregunta 8) y otra la puso Claude. El encargo [[m-0007-la-lluvia-en-las-cercanias|m-0007]] cuenta lo que se puede contar.
+
+- **Los que se ven venir:** 4 de cada 10 aguaceros de aquí, desde hora y media antes (medido, sin separar por ánimo). Los otros 6 nacen encima.
+- **Hacia dónde están** (medido en las nubes de tormenta): de tarde, tierra adentro, al norte, noreste y noroeste; de noche y de mañana, sobre el mar, al sur, suroeste y sureste.
+- **Los que no llegan:** uno por día en los días cargados y de temporal, ninguno en los tranquilos. De Claude, hasta que responda m-0007.
+- **Cómo se mueven:** los que llegan vienen derecho hacia el lugar y siguen de largo. Los que no llegan se corren hacia el oeste a unos 10 km/h (pista de la investigación para Puerto Rico, sin verificar aquí). Ningún dato de Santo Domingo dice hacia dónde se mueven.
+- **Hasta dónde se ven:** 30 km. De Claude, sin verificar; los partes anotan "en las cercanías" lo que está de 8 a 16 km.
+
 ## Para la regla 3
 
 Medido por el encargo [[m-0004-las-nubes-por-animo-y-hora|m-0004]] en los mismos 21 años de partes ([[nubes-por-animo-y-hora|informe]]). Reemplaza los números que Claude había armado.
@@ -268,6 +281,7 @@ Se comprueba la forma con la configuración de Santo Domingo. Sorteando muchos a
 - que el temporal casi siempre dure un día: racha media de 1.3 días en la seca y 1.5 en lluvias;
 - los días con lluvia de cada ánimo, los aguaceros por día y el reparto de ligera, moderada y fuerte, cerca de sus tablas;
 - la máxima de los días de temporal cerca de 28.6 °C en la seca y de 29.5 °C en lluvias; si sale más fría, el ánimo y el aguacero la están enfriando dos veces;
+- que agregar los aguaceros de cerca no cambie nada de lo que cae aquí: con y sin ellos, la misma `lluvia` en cada momento;
 - sumando los tres ánimos, la hora en que llueve da la curva de la estación: lo más lluvioso de 14:00 a 17:00, lo más seco a media mañana.
 
 Si juntar las tablas de la regla 1 como dice su punto 3 no da eso, se le avisa a `master`.

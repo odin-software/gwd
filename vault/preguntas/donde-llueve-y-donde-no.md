@@ -1,7 +1,7 @@
 ---
 tipo: pregunta
 fecha: 2026-12-08
-estado: abierta
+estado: abierta (primer paso dado)
 planteo: Kendry, a partir de una conversación con visual
 ---
 
@@ -41,3 +41,9 @@ Si un día el clima pasa a ser de nubes que se mueven:
 - **Cómo se reparte la lluvia en el espacio.** Nubes sueltas que nacen, se mueven y se acaban, o un campo continuo. Sin investigar.
 
 Kendry dijo que sí a anotarlo así el 2026-12-08.
+
+## El primer paso, el mismo día
+
+Horas después llegó el encargo [[v-0003-la-lluvia-de-lejos|v-0003]] de `visual`, y Claude cambió su recomendación de esperar. Quedó decidido en [[d-0024-los-aguaceros-son-de-la-zona|D-0024]]: los aguaceros tienen sitio y se mueven, los que pasan por encima son la lluvia de aquí, y el contrato trae la lluvia que se ve y no cae. No es el truco que se temía más arriba: los aguaceros de cerca son los mismos objetos que los de aquí.
+
+Sigue abierto lo grande: un mapa, dos lugares bajo el mismo cielo, y nubes que nacen y se acaban.

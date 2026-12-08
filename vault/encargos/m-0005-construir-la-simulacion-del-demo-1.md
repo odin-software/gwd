@@ -20,7 +20,7 @@ Construir en `demos/demo-01/sim/` los tres sistemas del [[demo-01-tiempo-y-clima
 ## Lo que ya está decidido
 
 - **Go, como servidor**; la vista se conecta a él ([[d-0023-la-simulacion-se-escribe-en-go|D-0023]]). Cómo viajan los datos y las órdenes lo resuelves tú, respetando el contrato. [[inisherin|Inisherin]] tiene esta forma y se puede leer; no se toca.
-- **El contrato, versión 2**, con sus órdenes `pausar`, `seguir`, `ritmo` e `ir_a`. Si algo no se puede cumplir, se le pide a `master`.
+- **El contrato, versión 3**, con sus órdenes `pausar`, `seguir`, `ritmo` e `ir_a`. Si algo no se puede cumplir, se le pide a `master`.
 - **La forma va en el código; los números, en configuración aparte** ([[d-0022-la-forma-es-del-sistema-los-numeros-del-mundo|D-0022]]). La de Santo Domingo y la del lugar son archivos que el sistema lee.
 - **Una misma fecha del mismo año da siempre el mismo día**, y saltar a un momento da lo mismo que llegar a él ([[d-0020-el-clima-se-sortea-en-dos-pisos|D-0020]]).
 - **Los sistemas no se conocen entre sí.** Mojarse lee lo que el clima deja; el clima no sabe que mojarse existe ([[d-0019-mojado-es-un-dato-de-cada-cosa|D-0019]]). Cómo se logra, de la manera más simple que lo cumpla. La pregunta grande, [[como-se-hablan-dos-sistemas-sin-conocerse|cómo se hablan dos sistemas sin conocerse]], sigue abierta y no se resuelve aquí; lo que aprendas al hacerlo, anótalo para ella.
@@ -44,6 +44,15 @@ Las tres de arriba (contrato y las dos de reglas) y las decisiones enlazadas. Pa
 6. El código entra revisado, como dicen tus reglas.
 
 Se contesta abajo con un resumen de pocas líneas y se avisa a `master`.
+
+## Cambio del mismo día: los aguaceros son de la zona
+
+Agregado por `master` el 2026-12-08, horas después de mandar el encargo. Kendry aprobó que los aguaceros tengan sitio y se muevan ([[d-0024-los-aguaceros-son-de-la-zona|D-0024]]):
+
+- **La regla 2 ganó los puntos 5 y 6:** cada aguacero tiene rumbo y distancia, unos se ven venir, y hay aguaceros que caen cerca y no llegan.
+- **El contrato pasó a la versión 3** con la lista `lluvia_cerca`, que deja el clima.
+- **Lo que cae aquí no cambia:** los puntos 1 a 4 se sortean igual. Hay una comprobación nueva para eso en la nota de reglas.
+- Los números de los puntos 5 y 6 son provisionales; el encargo [[m-0007-la-lluvia-en-las-cercanias|m-0007]] los cuenta. Se construye con los provisionales, en configuración, y se cambian al llegar.
 
 ## Respuesta
 
