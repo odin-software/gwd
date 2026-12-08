@@ -56,6 +56,7 @@ El nombre es provisional. La idea completa, en palabras de Kendry, está en [[vi
 - [[d-0015-el-demo-1-se-ve-en-una-pagina-web|D-0015 — El Demo 1 se ve en una página web, hecha con Three.js]]
 - [[d-0016-las-sesiones-viven-en-rex|D-0016 — Las sesiones viven en Rex, y `chief-of-staff` delega en subagentes]]
 - [[d-0017-cada-tema-en-su-pestana|D-0017 — Cada tema, en su pestaña]]
+- [[d-0018-lo-que-se-prueba-se-ve-por-tailscale|D-0018 — Lo que se prueba se puede ver por Tailscale]]
 
 ## Preguntas abiertas
 
