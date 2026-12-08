@@ -3,7 +3,7 @@ tipo: reglas
 demo: 1
 fecha: 2026-12-08
 duena: master
-estado: en construcción (una regla aprobada)
+estado: en construcción (dos reglas aprobadas)
 ---
 
 # Demo 1 — Las reglas del clima
@@ -85,6 +85,59 @@ Si juntar las tablas como en el punto 3 no da eso, se le avisa a `master`.
 
 Son del aeropuerto, junto al mar y 22 km al este de la ciudad. En la ciudad los días cargados podrían llover algo más; no hay datos por hora de la ciudad para corregirlo.
 
-## Regla 2 — El piso del día
+## Regla 2 — El piso del día: qué cae aquí
 
-Por definir.
+Aprobada por Kendry el 2026-12-08. Los números salen del mismo conteo ([[animos-del-dia|informe de m-0003]], pregunta 3) y, para la forma, de [[un-dia-de-clima-en-santo-domingo|Un día de clima en Santo Domingo]] (pregunta 2 y regla candidata R5) con el testimonio de Kendry.
+
+Todo se sortea con la fecha como semilla, sabiendo ya el ánimo del día. Una misma fecha da siempre los mismos aguaceros.
+
+**1. ¿Llueve aquí hoy, y cuántas veces?**
+
+| Ánimo | Llueve, en la seca | Llueve, en lluvias | Cuántos aguaceros, si llueve |
+|---|---|---|---|
+| Tranquilo | 13 % de los días | 19 % | Uno |
+| Cargado | 61 % | 59 % | Uno; 1 de cada 4 veces, dos |
+| De temporal | 77 % | 89 % | Uno; dos, 2 de cada 5 veces en la seca y 3 de cada 5 en lluvias |
+
+Un día cargado al que el sorteo no le da aguacero es el día que amenaza y no cumple.
+
+**2. A qué hora empieza cada uno.** Parte de los aguaceros que empieza de tarde, entre las 11:00 y las 19:00:
+
+| Ánimo | Seca | Lluvias |
+|---|---|---|
+| Tranquilo | 26 % | 15 % |
+| Cargado | 77 % | 73 % |
+| De temporal | 49 % | 44 % |
+
+Los demás empiezan fuera de esa ventana: de noche, de madrugada o temprano en la mañana. Dentro de cada ventana, la hora sigue la curva por hora de la estación ([[un-dia-de-clima-en-santo-domingo|pregunta 1]]): de tarde, lo más probable es de 14:00 a 17:00; fuera, la madrugada pesa más que la media mañana. Esa curva no está contada por ánimo; si al verlo hace falta, se cuenta.
+
+**3. Hasta dónde llega y cuánto dura.** Lo más fuerte a que llega el aguacero (ligera / moderada / fuerte):
+
+| Ánimo | Seca | Lluvias | Dura, la mitad de las veces | Pasa de 3 horas |
+|---|---|---|---|---|
+| Tranquilo | 81 / 17 / 1 % | 76 / 21 / 3 % | 1 hora | 1 de cada 10 |
+| Cargado | 64 / 27 / 9 % | 54 / 33 / 13 % | 2 horas en la seca, 1 en lluvias | 1 de cada 4 |
+| De temporal | 60 / 28 / 13 % | 44 / 32 / 24 % | 2 horas en la seca, 4 en lluvias | 1 de cada 2 en la seca, 2 de cada 3 en lluvias |
+
+Los que llegan a fuerte son los largos: 2 horas o más.
+
+**4. La forma de un aguacero.** La misma para todos:
+
+- Unos minutos de lluvia ligera y una subida rápida. Kendry: "empieza fuerte, no de inmediato, pero sí es rápido".
+- El pico cae antes de la mitad del aguacero, y la bajada es lenta. En la época de lluvias deja una cola de llovizna.
+- El pico, según hasta dónde llega: menos de 2.5 mm/h (ligera), de 2.5 a 10 (moderada), de 10 a 30 (fuerte).
+- **En un aguacero que llega a fuerte, lo fuerte de verdad dura de 20 a 40 minutos.** Antes y después va lluvia moderada, hasta completar una o dos horas de lluvia recia. Así se juntan la investigación, que mide un pico de minutos, y Kendry, que dice que "lo fuerte puede durar 1 a 2 horas". La lectura es de Claude; Kendry dijo que le cuadra.
+
+### Lo que está flojo
+
+- **El pico de 10 a 30 mm/h de un aguacero fuerte** es una lectura del agente de m-0002, sin verificar: ninguna fuente lo mide en un punto. Está en [[por-investigar|Por investigar]].
+- "Ligera, moderada y fuerte" en los partes es el juicio del observador, que puede usar la frontera de Estados Unidos (7.6 mm/h) y no la de la OMM (10).
+- Como en la regla 1, todo es del aeropuerto.
+
+### Cómo se comprueba
+
+Sorteando muchos años: los días con lluvia de cada ánimo, los aguaceros por día y el reparto de ligera, moderada y fuerte salen cerca de las tablas. Y sumando los tres ánimos con el reparto de la regla 1, la hora en que llueve da la curva de la estación: lo más lluvioso de 14:00 a 17:00, lo más seco a media mañana.
+
+## Lo que falta
+
+Las nubes, la temperatura y el viento, cada una con su regla.
