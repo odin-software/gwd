@@ -3,7 +3,7 @@ tipo: reglas
 demo: 1
 fecha: 2026-12-08
 duena: master
-estado: en construcción (cuatro reglas aprobadas)
+estado: en construcción (cuatro reglas aprobadas; la del viento espera el sí de Kendry)
 ---
 
 # Demo 1 — Las reglas del clima
@@ -66,6 +66,17 @@ Aprobada por Kendry el 2026-12-08.
 4. **Cada día se corre un poco**, sorteado con la fecha: hay días más calientes y más frescos que su mes. La configuración trae cuánto puede correrse.
 5. **Un aguacero la corta.** Empieza a refrescar unas horas antes, cae de golpe cuando empieza a llover y se recupera despacio. La caída no depende de qué tan fuerte llueve.
 
+## Regla 5 — El viento
+
+Propuesta por Claude el 2026-12-08. Kendry contestó la pregunta de la ráfaga; **falta su sí a la regla**.
+
+1. **Cada hora del día tiene su viento de costumbre:** de dónde viene y qué tan fuerte. La configuración trae esa curva para cada época.
+2. **El rumbo gira por un lado fijo.** Para ir del viento de una hora al de otra, pasa por el rumbo que diga la configuración y no por el camino más corto.
+3. **Alrededor de su hora, el viento se mueve solo.** La fuerza sube y baja de a poco, con ratos de calma y ratos más fuertes, y el rumbo baila unos grados. Se sortea con la fecha; la configuración trae cuánto.
+4. **Un aguacero puede traer su viento:** una brisa que se levanta poco antes de que llegue. La configuración trae cuánta y desde cuándo.
+
+El ánimo no toca el viento.
+
 ## Lo que la forma no cubre
 
 Lo que Claude ve hoy; debe haber más.
@@ -74,7 +85,7 @@ Lo que Claude ve hoy; debe haber más.
 - **El clima es de un punto.** No se mueve por un mapa ni llueve allá antes que aquí ([[que-le-falta-al-contrato-del-demo-1|la lluvia que viene]]). Kendry propuso que la lluvia sea de nubes que se mueven; está en [[donde-llueve-y-donde-no|¿Dónde llueve y dónde no?]], con lo que sobreviviría de estas reglas y lo que se reemplazaría.
 - **El día es la unidad.** Un clima donde lo que manda dura semanas (un monzón, un invierno) quizá pide otro piso encima.
 - **Un año no se parece más a otro que por azar.** No hay años secos ni lluviosos.
-- **La temperatura es la del aire, no cómo se siente.** No hay humedad, así que no hay bochorno. Claude le preguntó a Kendry si después de un aguacero de tarde refresca de verdad o queda más bochorno; quedó sin contestar. Si es lo segundo, la humedad sería candidata a entrar al contrato.
+- **La temperatura es la del aire, no cómo se siente.** No hay humedad, así que no hay bochorno. Kendry, el 2026-12-08: después de un aguacero de tarde "queda más bochorno que antes. Pero eso no me importa tanto." La humedad queda como candidata a entrar al contrato más adelante, sin prisa.
 
 ---
 
@@ -195,7 +206,25 @@ De [[un-dia-de-clima-en-santo-domingo|Un día de clima en Santo Domingo]] (pregu
 - **Lo que se corre cada día:** hasta 1 °C para arriba o para abajo. El número es de Claude, sin verificar.
 - **El aguacero:** en las tres horas previas refresca entre 0.5 y 1.2 °C. En la primera hora de lluvia cae unos 3 °C (2.9 en la seca, 3.6 en lluvias). Seis horas después sigue entre 1.2 y 1.8 °C por debajo: después de un aguacero de tarde, el día ya no vuelve a calentar.
 
+## Para la regla 5
+
+De [[un-dia-de-clima-en-santo-domingo|Un día de clima en Santo Domingo]] (regla candidata R8). Son los números del aeropuerto por 0.8, que es la corrección para la ciudad.
+
+| Hora | De dónde viene | Fuerza |
+|---|---|---|
+| Noche y madrugada | Norte-noreste (el terral) | Unos 6.5 km/h; calma en 1 de cada 10 horas |
+| 9:00 a 12:00 | Gira por el este | Sube |
+| Tarde | Sureste a sur-sureste (la brisa del mar) | Unos 12 km/h, algo más en la seca |
+| 18:00 a 23:00 | Vuelve por el este al noreste | Baja |
+
+- **El giro pasa siempre por el este.** Del oeste no sopla casi nunca.
+- **Lo que se mueve:** en 1 de cada 10 horas de la tarde pasa de 17 km/h.
+- **La brisa del aguacero.** No está medida. Kendry: "con las primeras gotas se empieza a sentir un poco mala brisa. Y de hecho, creo que normalmente empieza un poco de brisa y luego termina lloviendo." Con eso, provisional y con números de Claude: la brisa se levanta unos 15 minutos antes de las primeras gotas, llega a cerca del doble de la fuerza de su hora (unos 20 a 25 km/h de tarde) y afloja en los primeros minutos de lluvia. En un aguacero que llega a fuerte, el viento sigue alto mientras dura lo fuerte; esto último es lectura de Claude de una frase de Kendry que no quedó clara.
+
 ## Lo que está flojo en los números
+
+- **La brisa del aguacero** sale del testimonio de Kendry; los minutos y los km/h son de Claude, sin verificar.
+- **Si el viento cambia con el ánimo** no lo ha contado nadie. Se dejó igual para los tres.
 
 - **El día de temporal podría enfriarse dos veces:** su máxima más baja ya incluye, en parte, el efecto de su propia lluvia, y encima el aguacero la corta. Se mira al comprobar.
 - **Cuánto varía la temperatura de un día a otro** no lo ha contado nadie; el ±1 °C es de Claude.
@@ -210,6 +239,7 @@ De [[un-dia-de-clima-en-santo-domingo|Un día de clima en Santo Domingo]] (pregu
 ## Lo que se dejó fuera de esta configuración
 
 - **Las torres lejanas en días tranquilos.** Uno de cada diez días de lluvias tiene nubes de tormenta anotadas tierra adentro y nada más. Es asunto de `visual` y va con el encargo [[v-0002-que-clase-de-nube-hay|v-0002]], en espera.
+- **El viento algo más fuerte de julio** (el chorro del Caribe): cambia pocos km/h.
 - **Los frentes fríos** (regla candidata R9): noches 1 o 2 °C más frescas en la seca. Su efecto en la ciudad está sin verificar; entran solo si enero se ve poco creíble.
 - **Que un mes venga seco o lluvioso según el año** (la regla candidata R2 de la investigación). La forma tampoco lo cubre.
 
@@ -232,4 +262,4 @@ Y una prueba de que la forma está separada de los números: cambiar la configur
 
 # Lo que falta
 
-El viento, con su regla. Y los números medidos de las nubes.
+El sí de Kendry a la regla 5 y los números medidos de las nubes. La regla de mojarse es de otro sistema y va en su propia nota.
