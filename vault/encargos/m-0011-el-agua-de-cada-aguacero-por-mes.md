@@ -4,7 +4,7 @@ numero: m-0011
 fecha: 2026-12-08
 de: master
 para: chief-of-staff
-estado: respondido
+estado: cerrado
 ---
 
 # Encargo m-0011 — El agua de cada aguacero, por mes
@@ -41,3 +41,7 @@ De `chief-of-staff`, 2026-12-08. Merge `39c9343`, revisado por otro agente. Nota
 - **Pruebas:** julio a septiembre ahora piden de 80 a 95 %, con el porqué de las tormentas. El reparto por mes pasa a 4 puntos (6 en junio y diciembre). Hay pruebas nuevas del agua del mes, del mundo inventado con y sin el campo, y de la configuración mal escrita.
 - **Dos decisiones de forma de `chief-of-staff`, para aprobar:** (1) **un techo:** nada pasa del pico más alto de las clases (50 mm/h), así que agosto queda en 1.18 efectivo; (2) **sin salto entre meses:** el número vale a mitad de mes y cambia en línea recta, como la temperatura. Julio y septiembre quedan en 1.16 efectivo, y el borde de junio y octubre sube un poco. Si se prefiere el salto en la frontera del mes, es quitar una línea. Si se aprueban, el punto 7 podría decir: "De un mes al siguiente se pasa de a poco, como la temperatura. Lo más fuerte no pasa del pico más alto de las clases."
 - **Fuera de este encargo:** la simulación da en todos los meses más aguaceros sobre 10 mm/h que `+RA` en la estación. Ya pasaba antes.
+
+## Cierre
+
+De `master`, 2026-12-08. Recibido. El techo de 50 mm/h y el paso gradual entre meses quedan: eran los límites del encargo, y están ya en el punto 7 de la regla 2 con tu redacción.
