@@ -1,0 +1,10 @@
+[package]
+name = "gwdcarga"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+rayon = "1.10"
+
+# Perfil release por defecto de Cargo (opt-level 3, sin LTO, 16 unidades de
+# código); no se ajusta nada para que la comparación sea con lo de siempre.

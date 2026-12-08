@@ -1,0 +1,26 @@
+File: gwdcarga
+Type: cpu
+Time: 2026-12-08 16:27:59 AST
+Duration: 6.21s, Total samples = 5.53s (89.08%)
+Showing nodes accounting for 5.44s, 98.37% of 5.53s total
+Dropped 11 nodes (cum <= 0.03s)
+      flat  flat%   sum%        cum   cum%
+     2.85s 51.54% 51.54%      2.89s 52.26%  main.(*mundo).sentir
+     1.01s 18.26% 69.80%      1.86s 33.63%  main.pensar
+     0.96s 17.36% 87.16%      0.96s 17.36%  main.suave (inline)
+     0.30s  5.42% 92.59%      0.49s  8.86%  main.(*mundo).mover
+     0.12s  2.17% 94.76%      0.12s  2.17%  main.(*mundo).rehacerRejilla
+     0.07s  1.27% 96.02%      0.07s  1.27%  main.mul (inline)
+     0.04s  0.72% 96.75%      5.28s 95.48%  main.(*mundo).rango
+     0.04s  0.72% 97.47%      0.04s  0.72%  runtime.memmove
+     0.02s  0.36% 97.83%      0.04s  0.72%  runtime.(*timers).check
+     0.01s  0.18% 98.01%      0.07s  1.27%  runtime.findRunnable
+     0.01s  0.18% 98.19%      0.13s  2.35%  runtime.newstack
+     0.01s  0.18% 98.37%      0.03s  0.54%  runtime.wakep
+         0     0% 98.37%      5.40s 97.65%  main.(*mundo).paso
+         0     0% 98.37%      5.40s 97.65%  main.main
+         0     0% 98.37%      0.12s  2.17%  runtime.gopreempt_m (inline)
+         0     0% 98.37%      0.12s  2.17%  runtime.goschedImpl
+         0     0% 98.37%      5.40s 97.65%  runtime.main
+         0     0% 98.37%      0.12s  2.17%  runtime.morestack
+         0     0% 98.37%      0.08s  1.45%  runtime.schedule

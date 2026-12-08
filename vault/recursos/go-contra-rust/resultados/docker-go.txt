@@ -1,0 +1,23 @@
+compilar_cero_seg=9.61778
+lang=go red=lazo-sin-fma n=1000 hilos=1 pasos=3000 ms_paso=0.3676 veces_real=90.67 suma=a8e16412ee930cdf
+lang=go red=lazo-sin-fma n=10000 hilos=1 pasos=600 ms_paso=3.8319 veces_real=8.70 suma=70bd6701150b8f5f
+lang=go red=lazo-sin-fma n=25000 hilos=1 pasos=200 ms_paso=9.7236 veces_real=3.43 suma=e9a0c6ebbe56727c
+lang=go red=lazo-sin-fma n=50000 hilos=1 pasos=200 ms_paso=19.8455 veces_real=1.68 suma=0ac6c9338f4cdb53
+lang=go red=lazo-sin-fma n=100000 hilos=1 pasos=100 ms_paso=39.4420 veces_real=0.85 suma=97a1baedbb5951a7
+lang=go red=lazo-sin-fma n=200000 hilos=1 pasos=40 ms_paso=81.6814 veces_real=0.41 suma=b01444ce178db286
+lang=go red=lazo-sin-fma n=1000 hilos=1 pasos=3000 ms_paso=0.3597 veces_real=92.67 suma=a8e16412ee930cdf
+lang=go red=lazo-sin-fma n=10000 hilos=1 pasos=600 ms_paso=3.8439 veces_real=8.67 suma=70bd6701150b8f5f
+lang=go red=lazo-sin-fma n=25000 hilos=1 pasos=200 ms_paso=9.7255 veces_real=3.43 suma=e9a0c6ebbe56727c
+lang=go red=lazo-sin-fma n=50000 hilos=1 pasos=200 ms_paso=19.5289 veces_real=1.71 suma=0ac6c9338f4cdb53
+lang=go red=lazo-sin-fma n=100000 hilos=1 pasos=100 ms_paso=39.6284 veces_real=0.84 suma=97a1baedbb5951a7
+lang=go red=lazo-sin-fma n=200000 hilos=1 pasos=40 ms_paso=81.2580 veces_real=0.41 suma=b01444ce178db286
+lang=go red=lazo-sin-fma n=1000 hilos=1 pasos=3000 ms_paso=0.3597 veces_real=92.66 suma=a8e16412ee930cdf
+lang=go red=lazo-sin-fma n=10000 hilos=1 pasos=600 ms_paso=3.8094 veces_real=8.75 suma=70bd6701150b8f5f
+lang=go red=lazo-sin-fma n=25000 hilos=1 pasos=200 ms_paso=9.7024 veces_real=3.44 suma=e9a0c6ebbe56727c
+lang=go red=lazo-sin-fma n=50000 hilos=1 pasos=200 ms_paso=19.6051 veces_real=1.70 suma=0ac6c9338f4cdb53
+lang=go red=lazo-sin-fma n=100000 hilos=1 pasos=100 ms_paso=39.5854 veces_real=0.84 suma=97a1baedbb5951a7
+lang=go red=lazo-sin-fma n=200000 hilos=1 pasos=40 ms_paso=86.0004 veces_real=0.39 suma=b01444ce178db286
+cabe n=500000
+cabe n=1000000
+no cabe n=1500000 (salida 137)
+pico_memoria_cgroup=1073745920
