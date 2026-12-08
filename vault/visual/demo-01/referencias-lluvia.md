@@ -72,3 +72,13 @@ No se encontraron capturas de lluvia de Tchia, Firewatch, Sable ni Kentucky Rout
 ## Pregunta para Kendry
 
 ¿Qué te gusta de cada una? Si tienes que escoger, ¿cuál se acerca más a como debe sentirse un aguacero desde la azotea?
+
+Mira, esta entre Manhattan, tobago y como se ve chubasco.
+Lo de Bangalore basicamente nunca pasa aqui, lo del color. Realmente desde la azotea si se siente como esa distancia de que en otro lugar esta lloviendo muchisimo y donde estoy tal vez no, o tal vez se ve oscuro tambien.
+
+### Lo que Claude toma de la respuesta (2026-12-08)
+
+- **Escogió:** Manhattan (la cortina que cae de la nube y borra media ciudad), Tobago (una cortina sola, con el color de la hora) y el chubasco de Brisbane (el velo que se come el horizonte de un lado).
+- **Descartó** el color de Bangalore, la luz amarilla verdosa y el cielo pardo: "basicamente nunca pasa aqui".
+- **Lo que tiene que sentirse es la distancia**: que en otro lugar está lloviendo muchísimo y donde uno está tal vez no; o que también se ve oscuro aquí.
+- San Juan, la que recomendó Claude, no la nombró: queda como encuadre, no como guía.
