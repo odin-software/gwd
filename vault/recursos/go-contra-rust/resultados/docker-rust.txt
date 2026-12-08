@@ -1,0 +1,23 @@
+compilar_cero_seg=2.8916
+lang=rust red=iter n=1000 hilos=1 pasos=3000 ms_paso=0.2025 veces_real=164.63 suma=a8e16412ee930cdf
+lang=rust red=iter n=10000 hilos=1 pasos=600 ms_paso=2.1809 veces_real=15.28 suma=70bd6701150b8f5f
+lang=rust red=iter n=25000 hilos=1 pasos=200 ms_paso=5.5568 veces_real=6.00 suma=e9a0c6ebbe56727c
+lang=rust red=iter n=50000 hilos=1 pasos=200 ms_paso=11.4989 veces_real=2.90 suma=0ac6c9338f4cdb53
+lang=rust red=iter n=100000 hilos=1 pasos=100 ms_paso=25.0108 veces_real=1.33 suma=97a1baedbb5951a7
+lang=rust red=iter n=200000 hilos=1 pasos=40 ms_paso=55.8567 veces_real=0.60 suma=b01444ce178db286
+lang=rust red=iter n=1000 hilos=1 pasos=3000 ms_paso=0.2019 veces_real=165.10 suma=a8e16412ee930cdf
+lang=rust red=iter n=10000 hilos=1 pasos=600 ms_paso=2.1649 veces_real=15.40 suma=70bd6701150b8f5f
+lang=rust red=iter n=25000 hilos=1 pasos=200 ms_paso=5.6203 veces_real=5.93 suma=e9a0c6ebbe56727c
+lang=rust red=iter n=50000 hilos=1 pasos=200 ms_paso=11.6663 veces_real=2.86 suma=0ac6c9338f4cdb53
+lang=rust red=iter n=100000 hilos=1 pasos=100 ms_paso=24.9418 veces_real=1.34 suma=97a1baedbb5951a7
+lang=rust red=iter n=200000 hilos=1 pasos=40 ms_paso=55.9285 veces_real=0.60 suma=b01444ce178db286
+lang=rust red=iter n=1000 hilos=1 pasos=3000 ms_paso=0.2014 veces_real=165.48 suma=a8e16412ee930cdf
+lang=rust red=iter n=10000 hilos=1 pasos=600 ms_paso=2.1525 veces_real=15.49 suma=70bd6701150b8f5f
+lang=rust red=iter n=25000 hilos=1 pasos=200 ms_paso=5.6240 veces_real=5.93 suma=e9a0c6ebbe56727c
+lang=rust red=iter n=50000 hilos=1 pasos=200 ms_paso=12.0116 veces_real=2.78 suma=0ac6c9338f4cdb53
+lang=rust red=iter n=100000 hilos=1 pasos=100 ms_paso=24.9271 veces_real=1.34 suma=97a1baedbb5951a7
+lang=rust red=iter n=200000 hilos=1 pasos=40 ms_paso=60.2794 veces_real=0.55 suma=b01444ce178db286
+cabe n=500000
+cabe n=1000000
+no cabe n=1500000 (salida 137)
+pico_memoria_cgroup=1073741824
