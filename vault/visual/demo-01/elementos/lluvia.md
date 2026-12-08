@@ -52,4 +52,6 @@ Lo que Claude ve:
 ## Estado
 
 - Antes: `recursos/visual/demo-01/lluvia/pruebas/lluvia-v0-*.jpg`.
-- Ahora: las referencias.
+- Referencias escogidas por Kendry: Manhattan, Tobago y el chubasco de Brisbane. Lo que tiene que sentirse es la distancia.
+- **La lluvia de lejos** la pide el encargo [[v-0003-la-lluvia-de-lejos|v-0003]] a `master`.
+- **Ahora**: lo que sale de los datos de hoy. El gris que se acerca y apaga la luz, las rayas finas solo cerca, y la cortina que se aleja al escampar.
