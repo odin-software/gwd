@@ -125,6 +125,8 @@ Lo que queda para mirar cuando se vea correr, sin tocar todavía:
 
 - **El grande cambia de sitio unas 60 veces al día** (el chico, unas 32). Se calienta en la piedra hasta 40, se va, se enfría hasta 34, vuelve. El "36" no lo devuelve al sol: solo dice cuándo deja de mandar el calor. Si se ve nervioso, se ajusta con números (el ritmo del cuerpo, lo que suma el sol) antes que con otro punto en la lista ([[d-0030-numero-curva-o-variante|D-0030]]).
 - **El chico pasa de 38 °C en 54 de 3660 días**, en olas de calor: la grieta misma pasa de 38 y no le queda sitio más fresco. No es que escoja mal. El 38 es de Claude; puede que el número esté bajo o que una grieta de verdad sea más fresca.
+- **El grande tiene la piedra solo unos 5 minutos** (mediana) antes de que el chico se la pida: el chico sale de la grieta ya en condición de pedir. Se alarga con un número (desde cuánto pide el chico). Medido con [[m-0020-dos-cambios-a-notar-y-reaccionar|m-0020]].
+- **Al salir, los dos se enfrían unos 4 °C:** dejan la grieta a unos 27 °C por una piedra que al amanecer está a 22. Se arregla con un número (cuánto sol hace falta para salir).
 - **De junio a septiembre, al mediodía se va primero el grande**, no el chico: a esa hora el chico ya suele estar comiendo o guardado.
 
 Lecturas de `chief-of-staff` que `master` dejó como están: el que pide y pierde tampoco vuelve a pedir en 10 minutos; con el mismo tamaño se queda el que está; desplegar y ceder se ven un minuto; al volver de comer va a la cosa más cerca del medio de su "a gusto"; no hay margen para cambiar de sitio; la lluvia no apura a la grieta; "dos tercios en tanto" es literal.
