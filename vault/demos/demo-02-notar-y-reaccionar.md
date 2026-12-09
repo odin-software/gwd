@@ -39,9 +39,15 @@ En el Demo 1 los datos van en una sola dirección: el clima no sabe del muro, el
   - El chico se calienta más rápido que el grande.
   - Así, el clima cambia quién gana: una mañana normal el espinoso llega primero y el chuckwalla lo desplaza después; una mañana nublada el chuckwalla no sale; un día muy caliente el espinoso se va solo; una tormenta lo reordena todo.
   - Fuera a propósito: que el chico se resista, las persecuciones y las peleas.
+- **El calor de cada sitio lo calcula un sistema aparte, del mundo: "el calor de las cosas".** No sabe que existen lagartos. Lee el clima (aire, sol, nubes, lluvia) y le deja a cada sitio cuánto sol le da y qué tan caliente está su superficie, con memoria: la piedra tarda en calentarse y en enfriarse. Lo que trae cada sitio (hacia dónde mira, qué le tapa el sol, qué tan gruesa es la piedra) va en la configuración. Los seres solo lo leen. Propuesta de Claude; Kendry: "Sí."
+- **Los sistemas del Demo 2 son cuatro:** tiempo (el mismo), clima (el mismo código con los números de Tucson), el calor de las cosas (nuevo) y notar y reaccionar (nuevo). Mojarse queda apagado.
+
+## Una observación para después
+
+Kendry preguntó si mojarse es un sistema parecido al calor de las cosas. Sí: los dos leen el clima y le dejan a cada cosa un dato que sube con una causa y baja solo, a su ritmo. Puede que sean la misma forma con otros números. No se juntan ahora: primero se construye el segundo y se ve qué se repite de verdad.
 
 ## Lo que falta decidir
 
-- Qué datos por sitio gana el contrato (si le da el sol, qué tan caliente está la piedra, la temperatura del refugio, quién lo ocupa y cuántos caben) y qué sistema los calcula.
+- Cómo queda escrito en el contrato: los datos de cada sitio (sol, calor, cuántos caben, quién está) y los de cada ser.
 - Cómo decide un ser entre dos cosas que quiere a la vez.
 - Qué tiene que poder notarse en la vista. Eso va a `visual` cuando la definición esté.
