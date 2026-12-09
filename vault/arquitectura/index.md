@@ -17,7 +17,9 @@ La wiki de la sesión `arquitecto` ([[d-0029-una-pestana-para-la-arquitectura|D-
 
 ## Decisiones
 
-Las de esta sesión van en `decisiones/`, numeradas `a-NNNN`. Todavía no hay.
+Las de esta sesión van en `decisiones/`, numeradas `a-NNNN`.
+
+- [[a-0001-como-se-enchufa-una-variante|A-0001 — Cómo se enchufa una variante de una regla]] — 2026-12-09. Baja D-0030 al código: `"manera"` en la configuración, lista fija en el paquete del sistema, mismos datos que el sistema; se construye con la primera variante real.
 
 ## Para mirar más adelante
 

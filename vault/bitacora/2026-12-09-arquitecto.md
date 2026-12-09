@@ -11,3 +11,7 @@ Le avisé a `chief-of-staff` que siga así para terminar m-0017 y que no reorgan
 ## 2. Notas
 
 Creé `vault/arquitectura/`: [[arquitectura/index|el índice]], [[como-esta-organizado-hoy|Cómo está organizado todo hoy]] y la [[propuesta-el-motor-aparte-de-los-demos|propuesta del motor aparte de los demos]], para Kendry.
+
+## 3. D-0030 y la primera decisión
+
+`master` avisó de [[d-0030-numero-curva-o-variante|D-0030]]: lo que cambia entre mundos se resuelve con un número, luego una curva, y al final otra variante de la regla que escoge la configuración. Cómo se enchufan las variantes es de `arquitecto`. Lo decidí en [[a-0001-como-se-enchufa-una-variante|A-0001]]: un nombre en la configuración, una lista fija en el paquete del sistema, los mismos datos que el sistema, y el mecanismo se construye con la primera variante real. No hizo falta preguntarle a Kendry: deshacerla cuesta poco mientras no haya variantes.
