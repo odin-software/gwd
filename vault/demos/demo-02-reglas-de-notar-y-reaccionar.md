@@ -93,7 +93,7 @@ Para los dos, de Claude:
 - **Alcance:** las cuatro cosas del lugar. Pasar de una a otra no toma tiempo que se note.
 - **A qué tiende el cuerpo** (regla 2): al `calor` de la cosa donde está. Fuera del lugar, a la temperatura del aire.
 - **De noche y con lluvia** se resguarda en la grieta.
-- **Cuándo cede** (regla 5): cede el que no está en condición de pedir. Si los dos lo están, cede el de menor tamaño. El que cedió no vuelve a pedir ese sitio en 10 minutos.
+- **Cuándo cede** (regla 5): cede el que no está en condición de pedir. Si los dos lo están, cede el de menor tamaño. Esto es forma más que número: lo puso Claude y Kendry lo aprobó el 2026-12-09 ("sí, está bien por ahora"). El que cedió no vuelve a pedir ese sitio en 10 minutos.
 - **Si llegan a la vez** a un sitio vacío, lo toma el de mayor tamaño.
 - **Comer** (lo último de la lista): después de 30 minutos a gusto, se va del lugar entre 20 y 40 minutos, sorteado. Su sitio queda libre.
 
