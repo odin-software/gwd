@@ -1,0 +1,66 @@
+--- sim/clima/clima.go
++++ sim/clima/clima.go
+@@ -8,6 +8,7 @@
+ 
+ import (
+ 	"math"
++	"os"
+ 	"sort"
+ 	"sync"
+ 	"time"
+@@ -448,8 +449,15 @@
+ 			a := &grupo[i]
+ 			perfil := c.cfg.Temperatura.Aguacero[c.nombreEpoca[a.epoca]]
+ 			x := cuentas.Tabla(perfil, t-a.Inicio)
++			if modoCorte == "formula" && x < 0 {
++				x *= math.Max(c.posicion(t), c.posicion(a.Inicio))
++			}
+ 			if c.cortePorHora != nil {
+-				x = float64(x * c.parteDelCorte(a))
++				f := c.parteDelCorte(a)
++				if modoCorte == "mayor" {
++					f = math.Max(f, c.parteEn(a.epoca, t))
++				}
++				x = float64(x * f)
+ 			}
+ 			corte = math.Min(corte, x)
+ 		}
+@@ -460,6 +468,15 @@
+ // parteDelCorte da qué parte del corte le toca a un aguacero según la hora del día en que empieza
+ // (punto 5): la configuración trae un número por hora en punto, y entre dos horas se va en línea
+ // recta. Sale solo del aguacero, así que no depende de por dónde se llegó.
++var modoCorte = os.Getenv("GWD_MODO")
++
++func (c *Clima) parteEn(e int, t float64) float64 {
++	curva := c.cortePorHora[e]
++	m := t - float64(math.Floor(t/1440)*1440)
++	h := int(math.Floor(m / 60))
++	return cuentas.Mezcla(curva[h%24], curva[(h+1)%24], (m-float64(h*60))/60)
++}
++
+ func (c *Clima) parteDelCorte(a *Aguacero) float64 {
+ 	curva := c.cortePorHora[a.epoca]
+ 	m := a.Inicio - float64(math.Floor(a.Inicio/1440)*1440) // minutos desde la medianoche
+@@ -528,3 +545,22 @@
+ 	}
+ 	return fuerza, rumbo
+ }
++
++func (c *Clima) extremosDelDia(t float64) (float64, float64) {
++	abs := int64(math.Floor(t / 1440))
++	d := c.dia(abs)
++	lo, hi := c.minMax(d)
++	e := c.nombreEpoca[d.Epoca]
++	hi += c.cfg.Temperatura.AnimoEnLaMaxima[e][c.cfg.Animos[d.Animo]]
++	return lo + d.desvioTemp, hi + d.desvioTemp
++}
++
++func (c *Clima) posicion(t float64) float64 {
++	k := int64(math.Floor(t / 60))
++	v := cuentas.Mezcla(c.temperaturaNudo(k), c.temperaturaNudo(k+1), (t-float64(k*60))/60)
++	lo, hi := c.extremosDelDia(t)
++	if hi <= lo {
++		return 1
++	}
++	return cuentas.Limitar((v-lo)/(hi-lo), 0, 1)
++}
