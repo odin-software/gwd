@@ -12,8 +12,8 @@ import (
 	"log"
 	"strings"
 
-	"gwd/demo-01/sim/medida"
-	"gwd/demo-01/sim/mundo"
+	"gwd/demo-01/sim/armar"
+	"gwd/motor/clima/medida"
 )
 
 var meses = []string{"ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"}
@@ -37,7 +37,7 @@ func main() {
 	paso := flag.Int("paso", 10, "minutos entre muestras")
 	flag.Parse()
 
-	m, err := mundo.Cargar(*rutaMundo)
+	m, err := armar.Cargar(*rutaMundo)
 	if err != nil {
 		log.Fatal(err)
 	}

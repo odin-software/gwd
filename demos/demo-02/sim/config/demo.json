@@ -1,6 +1,6 @@
 {
- "nota": "Las rutas van desde esta carpeta. El clima de Tucson es el del Demo 1 (D-0026); el lugar es el del contrato.",
- "mundo": "../../../demo-01/sim/config/tucson.json",
+ "nota": "Las rutas van desde esta carpeta. El clima es el del motor con los números de Tucson (D-0026); el lugar es el del contrato.",
+ "mundo": "tucson.json",
  "lugar": "../../contrato/lugar.json",
  "calor": "calor.json",
  "notar": "entes.json",

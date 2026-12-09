@@ -12,7 +12,7 @@ import (
 	"time"
 
 	"gwd/demo-02/sim/armar"
-	"gwd/demo-02/sim/nombres"
+	"gwd/motor/nombres"
 )
 
 func main() {

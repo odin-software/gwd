@@ -1,0 +1,37 @@
+# El motor
+
+Los sistemas de GWD y lo que comparten, aparte de los demos (A-0002, encargo a-0001, 2026-12-09). Un sistema vive aquí desde que nace, aunque solo lo use un demo: vivir aquí no lo declara general, dice que no es de ningún lugar. Los números de cada mundo están en el demo que lo usa (`demos/<demo>/sim/config/`).
+
+Dos partes en la misma carpeta:
+
+- **La simulación:** el módulo Go `gwd/motor` (`go.mod` aquí). Cada demo lo trae con `replace gwd/motor => ../../../motor`.
+- **La vista:** `vista/` (de `visual`): `cielo.js`, `nubes.js`, `cortina.js`, `rumbos.js` y `servir.py`. Go no la mira. Las vistas de los demos la importan como `/motor/vista/...`.
+
+## Qué hay
+
+| Paquete | Qué es |
+|---|---|
+| `comun` | La pizarra: cada sistema deja y lee datos por nombre; ningún sistema importa a otro. |
+| `tiempo` | El momento y el sol (fórmulas de NOAA). |
+| `clima` | Las reglas del clima. `clima/medida` lo corre muchos años y cuenta lo que contaron los informes; `clima/corte_por_hora.py` saca la curva del corte del aguacero por hora para los guiones que arman la configuración de cada lugar. |
+| `mojarse` | Mojarse, para una cosa. |
+| `calor` | El calor de las cosas. |
+| `notar` | Notar y reaccionar. |
+| `nombres` | Cómo se llaman en la pizarra los datos de cada cosa y de cada ente (`cosa:<id>:<dato>`, `ente:<id>:<dato>`). |
+| `tender` | Acercarse a un valor a su ritmo, con cuentas que dan lo mismo en cualquier procesador. |
+| `lugar` | Lee el archivo del lugar (cosas, dónde están, qué les tapa el sol, cuántos caben). |
+| `azar`, `cuentas` | Sorteos que dependen solo de una llave, y cuentas que dan lo mismo en arm64 y amd64. |
+| `mundo` | `Mundo` corre los sistemas en orden; `Config` es el archivo de un mundo; `LeerJSON` lee sin aceptar nombres desconocidos. Qué sistemas lleva cada mundo lo decide el `armar` de cada demo. |
+| `taller` | Lo que comparten los servidores de los demos y no es de ningún contrato: el reloj del taller, dónde se escucha (solo 127.0.0.1 o Tailscale, D-0018), la guardia de Host y Origin, y servir `/vista/`, `/contrato/` y `/motor/vista/` sin dejar subir de carpeta (v-0004). |
+
+## Las reglas
+
+- El motor no lee archivos de ningún demo, y no importa ningún demo (`grep -r 'gwd/demo-0' motor/` no da nada).
+- Sus pruebas usan mundos de prueba propios: `config/pruebas/inventado.json` (dos ánimos, tres épocas, otro lugar) y `config/pruebas/charco.json`. Las que miden Santo Domingo o Tucson están en su demo.
+- **Si se escriben cuentas nuevas:** cada producto que se suma va dentro de `float64(...)`, los ángulos salen de `cuentas` (no de `math.Sin`), y las potencias y exponenciales de `tender.Exp`. Si no, arm64 y amd64 dan días distintos en el último decimal. Las huellas de cada demo lo vigilan.
+
+```sh
+go vet ./... && go test ./...
+```
+
+Cambiar algo aquí cambia todos los demos que lo usan: después de tocar un sistema, correr también las pruebas y las huellas de cada demo (`demos/demo-01/sim`, `demos/demo-02/sim`).

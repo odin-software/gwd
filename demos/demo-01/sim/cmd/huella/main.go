@@ -17,7 +17,7 @@ import (
 	"sort"
 	"time"
 
-	"gwd/demo-01/sim/mundo"
+	"gwd/demo-01/sim/armar"
 	"gwd/demo-01/sim/servidor"
 )
 
@@ -29,7 +29,7 @@ func main() {
 	volcar := flag.Bool("volcar", false, "escribir cada valor exacto (para buscar dónde difieren dos máquinas)")
 	flag.Parse()
 
-	m, err := mundo.Cargar(*rutaMundo, *rutaCosa)
+	m, err := armar.Cargar(*rutaMundo, *rutaCosa)
 	if err != nil {
 		log.Fatal(err)
 	}

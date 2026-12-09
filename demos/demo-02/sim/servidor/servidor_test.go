@@ -164,3 +164,24 @@ func TestDiasEnCSV(t *testing.T) {
 		t.Errorf("paso 0: %d", w.Code)
 	}
 }
+
+// Sirve la vista, el contrato y /motor/vista/ (motor/taller, como el Demo 1), y nada de fuera de
+// esas carpetas: una ruta con ".." da 404 (v-0004).
+func TestArchivosDeLaVista(t *testing.T) {
+	m, err := armar.Cargar("../config/demo.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	// Desde aquí (sim/servidor), la carpeta del demo es ../.. y motor/vista, ../../../../motor/vista.
+	h := Nuevo(m, NuevoReloj(time.Now), "../..").ConMotorVista("../../../../motor/vista").Manejador()
+	for _, ruta := range []string{"/motor/vista/cielo.js", "/vista/main.js", "/contrato/lugar.json"} {
+		if w := pedir(h, "GET", ruta, "", nil); w.Code != 200 {
+			t.Errorf("%s: %d", ruta, w.Code)
+		}
+	}
+	for _, ruta := range []string{"/motor/vista/%2e%2e/%2e%2e/CLAUDE.md", "/motor/vista/..%2f..%2fCLAUDE.md", "/CLAUDE.md", "/vault/inicio.md"} {
+		if w := pedir(h, "GET", ruta, "", nil); w.Code != http.StatusNotFound {
+			t.Errorf("%s: %d (esperaba 404)", ruta, w.Code)
+		}
+	}
+}

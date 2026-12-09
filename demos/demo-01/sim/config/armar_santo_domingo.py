@@ -14,7 +14,7 @@ Fuentes (todas dentro del repositorio):
 - vault/recursos/clima-santo-domingo/estaciones/q11_temperatura_dia_seco.csv (día seco, m-0016).
 - vault/fuentes/clima-de-santo-domingo.md (normales 1991-2020, copiadas abajo).
 - vault/recursos/m-0018/caida_santo_domingo.csv (el corte del aguacero por hora, m-0019; ver
-  corte_por_hora.py).
+  motor/clima/corte_por_hora.py).
 
 Uso, desde la raíz del repositorio:  python3 demos/demo-01/sim/config/armar_santo_domingo.py
 """
@@ -25,10 +25,12 @@ import os
 import sys
 from collections import Counter
 
-sys.dont_write_bytecode = True  # que importar corte_por_hora no deje __pycache__ en config/
-import corte_por_hora  # noqa: E402
-
 RAIZ = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "..", ".."))
+
+# La curva del corte por hora es del clima, no de un lugar: vive en motor/clima (A-0002).
+sys.dont_write_bytecode = True  # que importar corte_por_hora no deje __pycache__ en motor/clima/
+sys.path.insert(0, os.path.join(RAIZ, "motor", "clima"))
+import corte_por_hora  # noqa: E402
 REC = os.path.join(RAIZ, "vault", "recursos", "clima-santo-domingo")
 EPOCAS = ["seca", "lluvias"]
 ANIMOS = ["tranquilo", "cargado", "temporal"]

@@ -9,8 +9,17 @@ import (
 	"testing"
 	"time"
 
-	"gwd/demo-01/sim/comun"
-	"gwd/demo-01/sim/mundo"
+	"gwd/demo-01/sim/armar"
+	"gwd/motor/clima"
+	"gwd/motor/comun"
+	"gwd/motor/mundo"
+	"gwd/motor/tiempo"
+)
+
+// El mundo inventado y el charco son los mundos de prueba del motor.
+const (
+	rutaInventado = "../../../../motor/config/pruebas/inventado.json"
+	rutaCharco    = "../../../../motor/config/pruebas/charco.json"
 )
 
 // banco arma un servidor con el mundo inventado y un reloj que solo avanza cuando el test lo
@@ -24,7 +33,7 @@ type banco struct {
 
 func nuevoBanco(t *testing.T) *banco {
 	t.Helper()
-	m, err := mundo.Cargar("../config/pruebas/inventado.json", "../config/pruebas/charco.json")
+	m, err := armar.Cargar(rutaInventado, rutaCharco)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -292,15 +301,31 @@ func TestRayosSoloSiElMundoLosTrae(t *testing.T) {
 	}
 }
 
-// Con un mundo que trae rayos (Tucson), /dia agrega la columna rayos al final.
+// Con un mundo que trae rayos, /dia agrega la columna rayos al final. Tucson vive en el Demo 2
+// (A-0002): aquí es Santo Domingo con rayos en todos los aguaceros, armado en la prueba.
 func TestDiaConRayos(t *testing.T) {
-	m, err := mundo.Cargar("../config/tucson.json")
+	var cfg mundo.Config
+	if err := mundo.LeerJSON("../config/santo-domingo.json", &cfg); err != nil {
+		t.Fatal(err)
+	}
+	rayos := &clima.Rayos{CercaKm: 16, Parte: map[string]map[string]float64{}}
+	for _, a := range cfg.Clima.Animos {
+		rayos.Parte[a] = map[string]float64{}
+		for _, e := range cfg.Clima.Epocas {
+			rayos.Parte[a][e.Nombre] = 1
+		}
+	}
+	cfg.Clima.Lluvia.Rayos = rayos
+	ti, err := tiempo.Nuevo(cfg.Tiempo)
 	if err != nil {
 		t.Fatal(err)
 	}
-	if m.Clima.Config().Lluvia.Rayos == nil {
-		t.Skip("tucson.json no trae rayos")
+	c, err := clima.Nuevo(cfg.Clima, cfg.Semilla)
+	if err != nil {
+		t.Fatal(err)
 	}
+	m := mundo.Nuevo(cfg.Nombre, ti, c)
+	m.Tiempo, m.Clima = ti, c
 	srv := Nuevo(m, NuevoReloj(time.Now), "", "100.101.102.103", "")
 	r := httptest.NewRequest("GET", "/dia?fecha=2026-07-20&paso=60", nil)
 	r.Host = "127.0.0.1:8124"
@@ -335,7 +360,7 @@ func pedirCrudo(t *testing.T, h http.Handler, ruta string) *httptest.ResponseRec
 // /motor/vista/ sirve los archivos de motor/vista del repositorio, y nada de fuera de esa carpeta
 // (encargo v-0004): ni el CLAUDE.md, ni el vault, ni la carpeta del demo.
 func TestMotorVista(t *testing.T) {
-	m, err := mundo.Cargar("../config/pruebas/inventado.json", "../config/pruebas/charco.json")
+	m, err := armar.Cargar(rutaInventado, rutaCharco)
 	if err != nil {
 		t.Fatal(err)
 	}
