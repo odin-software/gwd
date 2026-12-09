@@ -24,12 +24,12 @@ fecha: 2026-12-08
 
 ## Ahora
 
-**La maqueta está hecha** ([[2026-11-29-01-maqueta|historial]]): la escena completa en bloques, con la luz del sol, la lluvia y el panel del taller moviendo el día de ejemplo. Se abre con `demos/demo-01/vista/servir.sh` y http://127.0.0.1:8123/vista/. No se pide aprobar: es para probar el encuadre y tener la línea del día.
+**Lo visual del Demo 1 queda aquí por ahora** (Kendry, 2026-12-08): "creo que el demo da a ver los sistemas". Se ven el sol, las nubes y sus sombras, la lluvia de lejos y de cerca, lo mojado y el viento. La temperatura sigue solo en el panel ([[v-0006-el-taller-y-la-temperatura|V-0006]]): ni el aire que tiembla ni el vapor se notan desde la azotea (Kendry).
 
 ## Por decidir
 
 - **El cielo** ([[cielo|ficha]]), primer elemento. Las nubes y sus sombras están aprobadas. Falta la noche, que queda para después.
-- **Siguiente, por escoger con Kendry.** La noche (del cielo) es lo que queda; Kendry no la ve mal. El faldón de los toldos se queda quieto (Kendry: "lo podemos dejar así"). La velocidad, medida con la vista cerrada en otros navegadores: 60 cuadros por segundo en retina a toda hora del día de ejemplo.
+- **Si se retoma:** La noche (del cielo) es lo que queda; Kendry no la ve mal. El faldón de los toldos se queda quieto (Kendry: "lo podemos dejar así"). La velocidad, medida con la vista cerrada en otros navegadores: 60 cuadros por segundo en retina a toda hora del día de ejemplo.
 
 ## Pendiente del contrato
 
