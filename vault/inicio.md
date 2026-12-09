@@ -40,7 +40,7 @@ El nombre es provisional. La idea completa, en palabras de Kendry, está en [[vi
 - [[m-0008-conectar-la-vista-a-la-simulacion|Encargo m-0008 — Conectar la vista a la simulación]] — de `master` para `visual`. Cerrado: la vista lee la simulación.
 - [[m-0013-como-se-ve-el-demo-2|Encargo m-0013 — Cómo se ve el Demo 2, y el archivo del lugar]] — de `master` para `visual`. Abierto.
 - [[m-0015-el-vault-en-el-celular|Encargo m-0015 — Ver el vault desde el celular]] — de `master` para `chief-of-staff`. Cerrado: [[lector-del-vault|El lector del vault]], en http://rambo-studio.taila7c6cd.ts.net:8125/.
-- [[m-0017-construir-el-demo-2|Encargo m-0017 — Construir la simulación del Demo 2]] — de `master` para `chief-of-staff`. Abierto.
+- [[m-0017-construir-el-demo-2|Encargo m-0017 — Construir la simulación del Demo 2]] — de `master` para `chief-of-staff`. Respondido: [[demo-02-simulacion|La simulación del Demo 2]], puerto 8127. Quedan puntos de forma por decidir con Kendry.
 - [[m-0019-el-corte-del-aguacero-por-hora|Encargo m-0019 — El corte del aguacero, por hora]] — de `master` para `chief-of-staff`. Abierto.
 - [[m-0018-cuanto-enfria-un-aguacero-de-noche|Encargo m-0018 — Cuánto enfría un aguacero de noche]] — de `master` para `chief-of-staff`. Cerrado: de tarde enfría mucho, de noche casi nada.
 - [[m-0016-tres-cambios-al-clima|Encargo m-0016 — Tres cambios al clima]] — de `master` para `chief-of-staff`. Cerrado: [[tres-cambios|Tres cambios al clima]]. Los rayos salen en 39 tardes, no 59; las noches con aguacero enfrían de más (m-0018).
@@ -53,6 +53,7 @@ El nombre es provisional. La idea completa, en palabras de Kendry, está en [[vi
 ## Construcción
 
 - [[construccion/index|La wiki de `chief-of-staff`]], en `vault/construccion/`: cómo trabaja esa sesión y lo que va aprendiendo al construir.
+- [[arquitectura/index|La wiki de `arquitecto`]], en `vault/arquitectura/`: cómo está organizado el software de GWD y sus decisiones `a-NNNN`. El motor va aparte de los demos, en `motor/` (A-0002).
 
 ## Conceptos
 
