@@ -31,7 +31,7 @@ Responde el [[m-0019-el-corte-del-aguacero-por-hora|encargo m-0019]], con [[d-00
 - **Los datos:** `vault/recursos/m-0018/caida_<lugar>.csv`, la salida de m-0018. Aguaceros aislados (sin lluvia en las 12 horas antes), contra el día seco de D-0028, por la hora en que empiezan y por k, las horas después.
 - **Para cada hora de inicio h:** se juntan los aguaceros que empiezan a h−1, h y h+1 (una hora sola tiene pocos casos) y se busca el número que, multiplicado por el corte de la configuración, más se parece a lo medido en k = 1, 2, 3, 4 y 6 (mínimos cuadrados, pesando por casos).
 - **Por qué no solo la primera hora:** se probó (variante `k1`, abajo). Un aguacero de mañana enfría poco al caer, pero el día que sube después queda frío; con solo la primera hora ese frío se pierde, y la máxima de los días de temporal sube (Santo Domingo, lluvias, 29.7 a 29.8; monzón de Tucson, 31.9 a 32.3; medido 29.5 y 31.6).
-- **Se divide por lo mismo medido en la ventana del corte** (de 9 a 17 en Santo Domingo, de 11 a 20 en Tucson: con esos aguaceros se midió `temperatura.aguacero`). Así, en esa ventana la curva vale 1 en promedio y el corte de la configuración sigue diciendo lo mismo.
+- **Se divide por lo mismo medido en la ventana del corte** (de 9 a 17 en Santo Domingo, de 11 a 20 en Tucson: con esos aguaceros se midió `temperatura.aguacero`). Así, en esa ventana el ajuste (agrupado y pesado por casos) vale 1 y el corte de la configuración sigue diciendo casi lo mismo; el promedio simple de los valores en la ventana es ~0.96 en Santo Domingo, ~1.05 en el monzón de Tucson y ~0.91 en su invierno (aclaración de la revisión, 2026-12-09).
 - **Lo negativo vale 0.** De noche en Santo Domingo, y de noche en el invierno de Tucson, la temperatura tras un aguacero no baja: sube unas décimas (noches nubladas).
 - **La primavera de Tucson lleva la curva del monzón.** Tiene de 1 a 11 aguaceros aislados por hora de inicio; su curva sola sale con saltos de 0 a 1.8 de una hora a la siguiente.
 
@@ -156,3 +156,9 @@ Iguales en darwin/arm64 y darwin/amd64. La cuenta nueva (`parteDelCorte`) envuel
 
 - Que el frío del día después de un aguacero de mañana sea del aguacero y no de que esos días son de temporal (lo mismo que en m-0018). La curva se lleva una parte (ajusta hasta k = 6) y el ajuste del temporal en lluvias se lleva otra.
 - Que la primavera de Tucson se parezca al monzón por hora. No hay casos para decirlo.
+
+## Aclaraciones de la revisión (2026-12-09)
+
+- Las máximas se mueven ±0.1 °C en algunos meses (Santo Domingo junio y agosto) sin cambiar la distancia máxima a la normal (0.3). La máxima de temporal del invierno de Tucson baja 0.2 (16.0–16.5 → 15.8–16.3); el invierno está fuera del Demo 2.
+- Ninguna prueba de comportamiento comprueba la interpolación entre horas ni el paso de 23 a 0; hoy solo lo cuidan las huellas fijas.
+

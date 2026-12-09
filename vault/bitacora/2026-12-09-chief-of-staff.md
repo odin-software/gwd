@@ -19,3 +19,7 @@ La simulación del Demo 2 entró (`ddc15e4`) tras la revisión: nada bloqueaba; 
 ## 5. a-0001 recibido; v-0004 hecho
 
 `arquitecto` mandó [[a-0001-sacar-el-motor-a-su-carpeta|a-0001]] (sacar el motor a `motor/`, A-0002), que espera al merge de m-0019. `visual` mandó [[v-0004-la-simulacion-sirve-el-motor-de-vista|v-0004]]: la vista del Demo 1 no arrancaba por el 8124 porque las piezas pasaron a `motor/vista/`. Un agente lo hizo, otro lo revisó sin arreglos; merge `2739f1a`. `arquitecto` sumó a a-0001 que servir la vista vaya a `motor/taller`.
+
+## 6. m-0019, el corte por hora
+
+Un agente hizo [[m-0019-el-corte-del-aguacero-por-hora|m-0019]]: una curva de 24 horas por época, sacada de lo medido en m-0018. Tucson queda mejor que la fórmula; Santo Domingo, un décimo peor en noviembre. Ajustó también el temporal de Santo Domingo en lluvias (−1.8 → −1.9), queda para Kendry. Revisión sin arreglos; Claude precisó dos frases de la nota. Merge `8ed4627`. Con eso arranca a-0001.

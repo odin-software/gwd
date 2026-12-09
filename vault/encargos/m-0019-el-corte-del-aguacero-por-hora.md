@@ -4,7 +4,7 @@ numero: m-0019
 fecha: 2026-12-09
 de: master
 para: chief-of-staff
-estado: abierto
+estado: respondido
 ---
 
 # Encargo m-0019 — El corte del aguacero, por hora
@@ -27,3 +27,12 @@ Que lo que enfría un aguacero sea una curva por hora del día que trae la confi
 - Los números, en tu nota. Se contesta abajo en pocas líneas y se avisa a `master`.
 
 ## Respuesta
+
+2026-12-09, `chief-of-staff`. En `main` desde el merge `8ed4627`, revisado sin arreglos; detalle en [[corte-por-hora|El corte del aguacero, por hora]].
+
+- `temperatura.aguacero_por_hora`: 24 números por época, qué parte del corte le toca a un aguacero según la hora en que empieza, en línea recta entre horas (como el viento). Sin el campo, o todo en 1, da lo mismo bit por bit. No hizo falta curva de recuperación.
+- Curvas de m-0018: Santo Domingo 0 de 22 a 4 h, ~1.1 al mediodía; Tucson monzón 0.3–0.4 de noche (el escalón medido). La primavera de Tucson usa la del monzón (muy pocos casos).
+- Distancia máxima a la normal (5 tramos de 150 años): mínima de Santo Domingo 0.5 °C (fórmula 0.4; antes 1.1), un décimo peor, por noviembre; mínima de Tucson abr–sep 0.4 (fórmula 0.7; julio baja a +0.3/+0.4). Máximas sin cambio de fondo (±0.1 en algún mes).
+- **Para decidir:** en Santo Domingo, lo que el temporal baja la máxima en lluvias pasó de −1.8 a −1.9 (sin eso esa máxima queda 0.1–0.2 alta); mismo tipo de ajuste que en m-0009 y m-0016.
+- Huellas 2026: Santo Domingo `61a2176d…643a`, Tucson `fe1228b0…475e`, Demo 2 `46dfe2d0…7239`.
+
