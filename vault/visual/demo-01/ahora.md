@@ -29,7 +29,7 @@ fecha: 2026-12-08
 ## Por decidir
 
 - **El cielo** ([[cielo|ficha]]), primer elemento. Las nubes y sus sombras están aprobadas. Falta la noche, que queda para después.
-- **Siguiente, por escoger con Kendry.** Pendientes: la noche (del cielo), el faldón de los toldos con el viento, y volver a medir la velocidad con la vista cerrada en otros navegadores.
+- **Siguiente, por escoger con Kendry.** La noche (del cielo) es lo que queda; Kendry no la ve mal. El faldón de los toldos se queda quieto (Kendry: "lo podemos dejar así"). La velocidad, medida con la vista cerrada en otros navegadores: 60 cuadros por segundo en retina a toda hora del día de ejemplo.
 
 ## Pendiente del contrato
 

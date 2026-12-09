@@ -22,7 +22,7 @@ Entran aquí también los árboles y los toldos: son lo que el viento mueve, y K
 - **Toldos** armados, con lona, cachetes, faldón y brazos ([[2026-12-08-03-los-toldos-se-agarran|historial]]).
 - **Árboles, ráfagas, palmas peinadas y ropa tendida**, primera versión ([[2026-12-08-04-el-viento-se-lee|historial]]); las copas dejaron de cambiar de color y las palmas son de coco ([[2026-12-08-05-copas-quietas-y-palmas|historial]]); los árboles se doblan ([[2026-12-08-06-los-arboles-se-doblan|historial]]).
 - **Aprobado**, 2026-12-08: [[v-0011-el-viento-se-ve-en-la-forma|V-0011]]. Kendry: "Eso está perfecto!!"
-- Queda, chico: que el faldón de los toldos se mueva con el viento.
+- El faldón de los toldos se queda quieto: Kendry, "lo podemos dejar así".
 
 ### Reglas
 
