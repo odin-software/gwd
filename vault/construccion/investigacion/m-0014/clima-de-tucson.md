@@ -30,7 +30,7 @@ Se bajaron, con el método de Santo Domingo ([[estaciones|m-0002]]), los partes 
 
 Los partes de Estados Unidos traen tres cosas que los de Santo Domingo no tenían, y se aprovecharon:
 
-- **La lluvia de cada hora**, en centésimas de pulgada. Con ella se mide cuánta agua deja cada aguacero, en vez de ajustarla. Se comprobó contra la lluvia diaria oficial del mismo aeropuerto (GHCN): la correlación día a día es 0.97 y los promedios por mes salen iguales. Esa lluvia diaria también se bajó y se guardó.
+- **La lluvia de cada hora**, en centésimas de pulgada. Con ella se mide cuánta agua deja cada aguacero, en vez de ajustarla. Se comprobó contra la lluvia diaria oficial del mismo aeropuerto (GHCN): la correlación día a día es 0.97, y los promedios por mes se parecen: de abril a septiembre, a 10 % o menos (julio 74.5 mm contra 74.4, agosto 43.8 contra 45.8, junio 7.9 contra 7.3); en invierno hay un mes que se va (febrero, 21.1 contra 16.8). Esa lluvia diaria también se bajó y se guardó.
 - **Los rayos**: "rayos a lo lejos" (`LTG DSNT`, con su rumbo), "tormenta en las cercanías" (`VCTS`) y "tormenta aquí" (`TS`). Los pone un sensor automático. **En 2005 y 2006 casi no reporta** (70 y 81 partes con rayos al año, contra 400 a 800 desde 2007; de noche dice `TSNO`, "sensor de tormentas apagado"). Con esos dos años, julio salía la mitad de cargado. Por eso los ánimos y todo lo que depende de ellos se cuentan de 2007 a 2025.
 - **La temperatura en décimas**, que da curvas más finas.
 
@@ -43,7 +43,7 @@ Una diferencia que importa: **la nube es la de un aparato, no la de un observado
 **Sirven los tres**, con el mismo criterio de Santo Domingo ([[animos-del-dia|m-0003]]) y un solo cambio: la ventana de la tarde va corrida al horario de Tucson. Las tormentas de aquí empiezan de 13:00 a 22:00, con lo más fuerte de 15:00 a 20:00 (en Santo Domingo, de 11:00 a 19:00). El criterio queda así:
 
 - **De temporal:** gris desde temprano (nube media o baja cubriendo más de la mitad del cielo 4 de cada 6 horas de la mañana y la mitad de las horas de luz) o una lluvia de 6 horas o más.
-- **Cargado:** tormenta aquí o en las cercanías (de 8 a 16 km) de 12:00 a 22:00, o un aguacero que empieza de 13:00 a 21:00 y dura 2 horas o llega a moderado.
+- **Cargado:** tormenta aquí o en las cercanías (`VC`, de 8 a 16 km) de 12:00 a 22:00, o un aguacero que empieza de 13:00 a 21:00 y dura 2 horas o llega a moderado.
 - **Tranquilo:** lo demás.
 
 Cuántos días de cada uno, de abril a septiembre (2007–2025):
@@ -63,7 +63,7 @@ Lo que eso dice:
 - **El cargado es el día de monzón.** 95 de cada 100 días cargados tienen rayos a la vista de tarde. Llueve aquí 2 de cada 3 (67 %); el otro tercio amenaza y no cumple, como en Santo Domingo.
 - **El de temporal casi sobra.** De abril a septiembre son unos 4 días al año. En el monzón, 8 de cada 10 entran por una lluvia larga, no por gris (restos de tormentas grandes de la noche, o de huracanes del Pacífico; sin verificar cuáles). En primavera son días grises y frescos de algún frente tardío (16 días en 19 años). No hace falta un ánimo nuevo: el polvo y los rayos no son de un día entero, y lo demás cabe.
 
-**Qué tan firme es la frontera tranquilo–cargado.** Con la ventana de Santo Domingo (12:00–19:00), julio sale 40 % cargado en vez de 42 %: casi igual. Pero **si se cuentan los rayos lejanos** (`LTG DSNT`, más de 18 km) como señal, julio y agosto pasan a 65 % cargados: 4 de cada 10 días tranquilos de julio tienen rayos a lo lejos de tarde. Se dejó el criterio de Santo Domingo (tormenta a menos de 16 km), que es el que tiene el mismo alcance que la lluvia de cerca. Es una decisión de `master`; ver "Lo que hay que decidir".
+**Qué tan firme es la frontera tranquilo–cargado.** Con la ventana de Santo Domingo (12:00–19:00), julio sale 40 % cargado en vez de 42 %: casi igual. Pero **si se cuentan los rayos lejanos** (`LTG DSNT`, más de 16 km) como señal, julio y agosto pasan a 65 % cargados: 4 de cada 10 días tranquilos de julio tienen rayos a lo lejos de tarde. Se dejó el criterio de Santo Domingo (tormenta a menos de 16 km), que es el que tiene el mismo alcance que la lluvia de cerca. Es una decisión de `master`; ver "Lo que hay que decidir".
 
 **El pegado** se saca igual que en Santo Domingo, con medio caso de más en cada casilla para que un paso que no se vio nunca (en primavera, de temporal a cargado) no quede imposible. En el monzón, un cargado sigue a otro el 51 % de las veces y un tranquilo a otro el 74 %; en primavera, el tranquilo se repite el 96 %.
 
@@ -107,7 +107,7 @@ Los números grandes de primavera son porque el cargado y el temporal son muy ra
 
 **Cuánto dura.** Como en Santo Domingo desde m-0009: de los episodios de la estación (un hueco seco de menos de 60 minutos no corta), por ánimo y época. En el monzón, 54 % dura una hora o menos y 11 % pasa de tres horas; en primavera, 62 % y 8 %. **Lo fuerte de Tucson dura menos**: 28 % de los aguaceros que llegan a fuerte duran una hora o menos, y la mitad menos de dos. La regla de Santo Domingo ("los que llegan a fuerte duran 2 horas o más") aquí es 1 hora.
 
-**La forma y el agua.** Aquí está lo único que no se pudo contar directo, igual que en Santo Domingo: el pico de un aguacero en un punto. Los partes dicen cuánta agua dejó cada hora: un aguacero fuerte de Tucson deja 12 mm en promedio, uno moderado 3, uno ligero 0.3 (casi nada: la mitad no alcanza a medirse). La hora más lluviosa de uno fuerte deja 5 mm la mitad de las veces, 15 mm 1 de cada 10, y lo más que dejó una hora en 19 años fueron 36 mm. Con eso como guía, los picos quedan:
+**La forma y el agua.** Aquí está lo único que no se pudo contar directo, igual que en Santo Domingo: el pico de un aguacero en un punto. Los partes dicen cuánta agua dejó cada hora: un aguacero fuerte de Tucson deja 12 mm en promedio, uno moderado 3, uno ligero 0.3 (casi nada: la mitad no alcanza a medirse). La hora más lluviosa de uno fuerte deja 5 mm la mitad de las veces, 15 mm 1 de cada 10, y lo más que dejó una hora en 21 años fueron 36 mm. Con eso como guía, los picos quedan:
 
 - ligera de 0.3 a 1.2 mm/h; moderada de 2.5 a 5; fuerte de 25 a 60;
 - en un fuerte, lo fuerte de verdad dura de 8 a 18 minutos, dentro de 15 a 40 minutos de lluvia recia a 4.5 mm/h;
@@ -128,7 +128,7 @@ Los números grandes de primavera son porque el cargado y el temporal son muy ra
 - **Con los rayos lejanos como vara, se ve venir mucho más**: 95 % de los aguaceros de tarde de un día cargado del monzón tuvo rayos a la vista en las 3 horas antes. Se dejó la vara de Santo Domingo; es la misma decisión de arriba.
 - Los que no llegan: casi todos de 13:00 a 20:00 en días cargados, una hora la mitad de las veces, tres horas 1 de cada 10.
 - **Hacia dónde**: los rumbos de los rayos lejanos están repartidos casi parejo, con algo más al sureste y al sur de tarde (16 % y 15 %, contra 9 % al norte y al noroeste). Van en la configuración como ocho abanicos con esos pesos. Son rumbos vistos desde el aeropuerto, no desde los Tucson Mountains, que quedan unos 20 km al oeste-noroeste.
-- **Cómo se mueven**: los partes que lo dicen (216 en 19 años) apuntan a cualquier lado; la media, débil, hacia el norte. La velocidad (10 km/h) y el alcance (30 km) son los de Santo Domingo, sin verificar aquí.
+- **Cómo se mueven**: los partes que lo dicen (216 en 21 años) apuntan a cualquier lado; la media, débil, hacia el norte. La velocidad (10 km/h) y el alcance (30 km) son los de Santo Domingo, sin verificar aquí.
 
 ### Regla 3
 
@@ -180,13 +180,13 @@ Medido en la serie, de abril a septiembre (2007–2025), de lo que más pesa a l
 
 **El monzón por semanas. Pesa poco.** Se temía que el monzón, que llega en rachas y pausas de semanas, no cupiera en una cadena de un día. Medido: si hace k días fue cargado, la probabilidad de cargado hoy baja con k casi igual en la estación y en la regla 1 (de 2 a 7 días, a 2 o 3 puntos). Lo que hace el reparto por mes ya lo cubre. Queda un resto de 2 a 4 puntos más de pegado a 8–14 días en la estación.
 
-**Las ráfagas de tormenta. Pesa medio.** Unos 14 días al año de abril a septiembre (5 en julio) alguna ráfaga pasa de 65 km/h, y unos 4 pasan de 80. Tres de cada cuatro vienen con tormenta; las otras, sobre todo en abril y mayo, son días de viento sin lluvia. La simulación no da nada así: su viento de tarde más fuerte, con la brisa del aguacero, anda por 35 a 40 km/h. Pediría una ráfaga corta con la tormenta, o con la que pasa cerca.
+**Las ráfagas de tormenta. Pesa medio.** Unos 14 días al año de abril a septiembre (5 en julio) alguna ráfaga pasa de 65 km/h, y unos 4 pasan de 80. En 6 de cada 10 de esos días llovió en el aeropuerto (165 de 270); los otros, sobre todo en abril y mayo, son días de viento sin lluvia aquí. La simulación no da nada así: su viento de tarde más fuerte, con la brisa del aguacero, anda por 35 a 40 km/h. Pediría una ráfaga corta con la tormenta, o con la que pasa cerca.
 
-**Las tormentas secas encima. Pesa poco.** Unas 5 tardes al año hay tormenta a menos de 9 km (`TS`) sin una gota en el aeropuerto en todo el día (2.7 en agosto). La forma ya tiene "amenaza y no cumple" y la lluvia de cerca; lo que no tiene es el trueno.
+**Las tormentas secas encima. Pesa poco.** Unas 5 tardes al año hay tormenta a menos de 8 km (`TS`) sin una gota en el aeropuerto en todo el día (2.7 en agosto). La forma ya tiene "amenaza y no cumple" y la lluvia de cerca; lo que no tiene es el trueno.
 
 **La nube que no ve el ceilómetro. Pesa para cómo se ve.** Las curvas de nube de Tucson salen muy bajas (un día cargado de monzón, 0.15 de cielo cubierto a las 19:00) porque el aparato solo mira hacia arriba: una torre de tormenta a 20 km, que es lo que se ve de tarde en el monzón, no la cuenta. No es un problema de la forma sino de la medida. Si `visual` necesita más nube, habría que medirla con satélite o fotos; sin verificar.
 
-**Lo que no se puede contar con esta estación.** La virga: 4 días en 19 años, porque el aparato no la reporta. El polvo: 9 días en 19 años, por la misma razón (la fuente de m-0012 cuenta 2 a 3 muros de polvo al año en Phoenix). El granizo: 1 día. Estos tres siguen "sin verificar" en Tucson.
+**Lo que no se puede contar con esta estación.** La virga: 4 días en 19 años, porque el aparato no la reporta. El polvo: 11 días en 19 años, por la misma razón (la fuente de m-0012 cuenta 2 a 3 muros de polvo al año en Phoenix). El granizo: 1 día. Estos tres siguen "sin verificar" en Tucson.
 
 **Lo que sí cabe, para que no se pierda.** La lluvia de madrugada: unos 7 días al año de abril a septiembre empieza a llover de 0:00 a 7:00, con 10 a 20 % del agua de julio a septiembre. La forma la da: la curva de horas es la medida, y la simulación tiene lloviendo 2.1 % de las horas de la madrugada en el monzón contra 2.3 % en la estación. Las tormentas de noche, igual. El agua que llega por el arroyo desde la sierra no se midió.
 
@@ -232,7 +232,7 @@ Tres cosas, y se dicen porque no son medidas:
 
 ## 6. Los rayos
 
-Una tarde "con rayos a la vista" es una con rayos lejanos (`LTG DSNT`, más de 18 km), tormenta en las cercanías (`VCTS`, 9 a 18 km) o tormenta aquí (`TS`) en algún parte de 12:00 a 22:00. Días por mes, en promedio de 2007 a 2025:
+Una tarde "con rayos a la vista" es una con rayos lejanos (`LTG DSNT`, más de 16 km), tormenta en las cercanías (`VCTS`, 8 a 16 km) o tormenta aquí (`TS`, menos de 8 km) en algún parte de 12:00 a 22:00. Días por mes, en promedio de 2007 a 2025:
 
 | Mes | Tardes con rayos | Con lluvia aquí esa tarde | Sin lluvia aquí en todo el día | Solo rayos lejanos | Noches con rayos |
 |---|---|---|---|---|---|
@@ -246,7 +246,7 @@ Una tarde "con rayos a la vista" es una con rayos lejanos (`LTG DSNT`, más de 1
 
 - **Dos de cada tres días de julio y agosto tienen rayos a la vista de tarde.** En más de la mitad de esos, no llueve en el aeropuerto.
 - **Los rayos sin lluvia aquí son más que con lluvia** desde agosto: es el "se ve llover lejos" de Tucson.
-- **Un tercio de las tardes con rayos solo tienen rayos lejanos**, sin tormenta a menos de 18 km. Esas son las que la vara de "lluvia de cerca" (30 km) deja fuera.
+- **Un tercio de las tardes con rayos solo tienen rayos lejanos**, sin tormenta a menos de 16 km. Esas son las que la vara de "lluvia de cerca" (30 km) deja fuera.
 - **Por ánimo**: 95 % de los días cargados tienen rayos de tarde (casi por definición), 26 % de los de temporal y 8 % de los tranquilos.
 - En una tarde con rayos, se ven 4 horas o más la mitad de las veces.
 
@@ -313,7 +313,7 @@ Consultadas el 2026-12-08.
 
 ## Sin verificar
 
-- **Qué ve el sensor de rayos y a qué distancia.** Se leyó `TS` como "a menos de 5 millas náuticas", `VCTS` como "de 5 a 10" y `LTG DSNT` como "de 10 a 30" (9, 18 y 55 km). Es lo que Claude recuerda del sistema automático de rayos de las estaciones de EE. UU.; no se leyó la fuente.
+- **Qué ve el sensor de rayos y a qué distancia.** Se leyó `TS` como "a menos de 5 millas", `VCTS` como "de 5 a 10" y `LTG DSNT` como "de 10 a 30", y se pasaron a km como millas terrestres (8, 16 y 48 km), que es lo que dice el `VC` de los METAR. Si el sensor de rayos cuenta en millas náuticas, serían 9, 18 y 55 km. Es lo que Claude recuerda del sistema automático de rayos de las estaciones de EE. UU.; no se leyó la fuente.
 - Que `TSNO` en 2005 y 2006 sea "sensor de tormentas apagado" y que por eso falten rayos esos años (la falta sí está medida).
 - Que el ceilómetro solo vea hasta 12 000 pies y solo encima (lo que se ve en los datos es que nunca hay capas más altas).
 - Que Arizona no cambie de hora en verano (UTC−7 todo el año). Lo usaba ya m-0012.
