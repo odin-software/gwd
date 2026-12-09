@@ -51,6 +51,23 @@ type Resultado struct {
 	NoLlegan      [][]int // aguaceros de cerca que no llegan
 	CercaMuestras [][]int // [ánimo][época] muestras con algo en lluvia_cerca
 	MuestrasAnimo [][]int
+
+	// Los rayos (regla 2, punto 7, el de los rayos), por mes, contados como en m-0014: una tarde
+	// es de 12:00 a 22:00.
+	TardesRayos        [12]int // tardes con rayos distinto de no en alguna muestra
+	TardesRayosLluvia  [12]int // de esas, con lluvia aquí esa tarde
+	TardesRayosSecas   [12]int // de esas, sin lluvia aquí en todo el día
+	TardesSoloLejos    [12]int // de esas, sin rayos cerca en toda la tarde
+	TardesAlgoALaVista [12]int // tardes con lluvia aquí o algo en lluvia_cerca (con o sin rayos)
+
+	// La máxima de cada día, en orden, para ver cuánto se parece a la de ayer (regla 4, punto 4).
+	Maximas []DiaMedido
+}
+
+// DiaMedido es lo que se guarda de cada día.
+type DiaMedido struct {
+	Mes, Fecha int // mes de 1 a 12
+	Max, Mm    float64
 }
 
 func matriz(a, b int) [][]int {
@@ -159,6 +176,7 @@ func Correr(c *clima.Clima, zona *time.Location, desde, hasta int, paso int) *Re
 		lejosDeLluvia := len(ayer.Aqui) == 0 && len(p.Aqui) == 0 && len(pm.Aqui) == 0
 
 		mm, maxT, minT := 0.0, -100.0, 100.0
+		rayosTarde, cercaTarde, lluviaTarde, vistaTarde := false, false, false, false
 		for m := 0; m < 1440; m += paso {
 			t := dia.Add(time.Duration(m) * time.Minute)
 			s := c.Estado(t)
@@ -190,6 +208,12 @@ func Correr(c *clima.Clima, zona *time.Location, desde, hasta int, paso int) *Re
 			if len(s.LluviaCerca) > 0 {
 				r.CercaMuestras[a][e]++
 			}
+			if h >= 12 && h < 22 {
+				rayosTarde = rayosTarde || s.Rayos != clima.RayosNo
+				cercaTarde = cercaTarde || s.Rayos == clima.RayosCerca
+				lluviaTarde = lluviaTarde || s.Lluvia > 0
+				vistaTarde = vistaTarde || s.Lluvia > 0 || len(s.LluviaCerca) > 0
+			}
 		}
 		r.MmMes[mes] += mm
 		if mm >= 0.1 {
@@ -198,6 +222,22 @@ func Correr(c *clima.Clima, zona *time.Location, desde, hasta int, paso int) *Re
 		if mm >= 1 {
 			r.DiasLluvia1[mes]++
 		}
+		if rayosTarde {
+			r.TardesRayos[mes]++
+			if lluviaTarde {
+				r.TardesRayosLluvia[mes]++
+			}
+			if mm == 0 {
+				r.TardesRayosSecas[mes]++
+			}
+			if !cercaTarde {
+				r.TardesSoloLejos[mes]++
+			}
+		}
+		if vistaTarde {
+			r.TardesAlgoALaVista[mes]++
+		}
+		r.Maximas = append(r.Maximas, DiaMedido{Mes: mes + 1, Fecha: dia.Day(), Max: maxT, Mm: mm})
 		r.MaxSumaAnimo[a][e] += maxT
 		r.MaxMes[mes] += maxT
 		r.MinMes[mes] += minT
@@ -212,4 +252,50 @@ func Parte(a, b int) float64 {
 		return 0
 	}
 	return float64(a) / float64(b)
+}
+
+// ConAyer cuenta cuánto se parece la máxima de un día a la de ayer, como lo cuenta
+// vault/recursos/sonora/clima/serie/maxima_con_ayer.py en la estación: la máxima como desvío de
+// la media de su quincena (la de todos los años de la corrida), en pares de días seguidos con los
+// dos días en los meses que diga cuenta (y, si secos, los dos sin lluvia). Da la correlación, el
+// salto medio de un día al siguiente y cuántos pares hubo.
+func (r *Resultado) ConAyer(cuenta func(mes int) bool, secos bool) (corr, salto float64, pares int) {
+	quincena := func(d DiaMedido) int {
+		q := (d.Mes - 1) * 2
+		if d.Fecha > 15 {
+			q++
+		}
+		return q
+	}
+	var suma [24]float64
+	var n [24]int
+	for _, d := range r.Maximas {
+		suma[quincena(d)] += d.Max
+		n[quincena(d)]++
+	}
+	desvio := func(d DiaMedido) float64 { return d.Max - suma[quincena(d)]/float64(n[quincena(d)]) }
+	var x, y []float64
+	for i := 1; i < len(r.Maximas); i++ {
+		hoy, ayer := r.Maximas[i], r.Maximas[i-1]
+		if !cuenta(hoy.Mes) || !cuenta(ayer.Mes) || (secos && (hoy.Mm > 0 || ayer.Mm > 0)) {
+			continue
+		}
+		x, y = append(x, desvio(hoy)), append(y, desvio(ayer))
+		salto += math.Abs(desvio(hoy) - desvio(ayer))
+	}
+	if len(x) < 2 {
+		return 0, 0, len(x)
+	}
+	mx, my := 0.0, 0.0
+	for i := range x {
+		mx, my = mx+x[i], my+y[i]
+	}
+	mx, my = mx/float64(len(x)), my/float64(len(y))
+	var sxy, sxx, syy float64
+	for i := range x {
+		sxy += (x[i] - mx) * (y[i] - my)
+		sxx += (x[i] - mx) * (x[i] - mx)
+		syy += (y[i] - my) * (y[i] - my)
+	}
+	return sxy / math.Sqrt(sxx*syy), salto / float64(len(x)), len(x)
 }

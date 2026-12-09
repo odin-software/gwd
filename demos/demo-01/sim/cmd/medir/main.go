@@ -249,6 +249,46 @@ func main() {
 				pct(medida.Parte(r.CercaMuestras[a][e], r.MuestrasAnimo[a][e])))
 		}
 	}
+	fmt.Println()
+
+	fmt.Println("### La máxima con la de ayer (regla 4, punto 4)")
+	fmt.Println()
+	fmt.Printf("Arrastre de la configuración: %g. Contado como `maxima_con_ayer.py` en la estación de Tucson (2005-2025: abril a septiembre 0.71; abril a junio 0.69; julio a septiembre 0.73).\n\n", cfg.Temperatura.ArrastreDelDia)
+	fmt.Println("| Días | Correlación con ayer | Salto medio, °C | Pares |")
+	fmt.Println("|---|---|---|---|")
+	for _, f := range []struct {
+		nombre string
+		desde  int
+		hasta  int
+		secos  bool
+	}{{"ene-dic, todos", 1, 12, false}, {"abr-sep, todos", 4, 9, false}, {"abr-sep, los dos secos", 4, 9, true},
+		{"abr-jun, todos", 4, 6, false}, {"jul-sep, todos", 7, 9, false}} {
+		corr, salto, n := r.ConAyer(func(m int) bool { return m >= f.desde && m <= f.hasta }, f.secos)
+		fmt.Printf("| %s | %.2f | %.2f | %d |\n", f.nombre, corr, salto, n)
+	}
+	fmt.Println()
+
+	if cfg.Lluvia.Rayos != nil {
+		fmt.Println("### Los rayos, por mes (tardes de 12:00 a 22:00, al año)")
+		fmt.Println()
+		fmt.Println("| Mes | Tardes con rayos | Con lluvia aquí esa tarde | Sin lluvia aquí en todo el día | Solo lejos | Tardes con algo a la vista |")
+		fmt.Println("|---|---|---|---|---|---|")
+		var tot [5]float64
+		for mes := 0; mes < 12; mes++ {
+			v := [5]float64{float64(r.TardesRayos[mes]) / anios, float64(r.TardesRayosLluvia[mes]) / anios,
+				float64(r.TardesRayosSecas[mes]) / anios, float64(r.TardesSoloLejos[mes]) / anios,
+				float64(r.TardesAlgoALaVista[mes]) / anios}
+			if mes >= 3 && mes <= 8 {
+				for i := range tot {
+					tot[i] += v[i]
+				}
+			}
+			fmt.Printf("| %s | %.1f | %.1f | %.1f | %.1f | %.1f |\n", meses[mes], v[0], v[1], v[2], v[3], v[4])
+		}
+		fmt.Printf("| **abr-sep** | **%.1f** | **%.1f** | **%.1f** | **%.1f** | **%.1f** |\n", tot[0], tot[1], tot[2], tot[3], tot[4])
+		fmt.Println()
+		fmt.Println("Estación de Tucson (m-0014, 2007-2025), abril a septiembre: 58.7 tardes con rayos; 23.7 con lluvia aquí esa tarde; 30.2 sin lluvia aquí en todo el día; 23.8 solo con rayos lejanos.")
+	}
 }
 
 func nombresEpocas(c interface{ NombreEpoca(int) string }, ne int) []string {

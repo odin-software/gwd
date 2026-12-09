@@ -17,6 +17,7 @@ import (
 	"sync"
 	"time"
 
+	"gwd/demo-01/sim/clima"
 	"gwd/demo-01/sim/comun"
 	"gwd/demo-01/sim/mundo"
 )
@@ -115,6 +116,9 @@ type Datos struct {
 	VientoRumbo  float64   `json:"viento_rumbo"`
 	Mojado       float64   `json:"mojado"`
 	LluviaCerca  []Cercano `json:"lluvia_cerca"`
+	// Rayos es del contrato del Demo 2 (no, lejos o cerca). Solo va si el mundo trae rayos, así
+	// el Demo 1 queda igual.
+	Rayos string `json:"rayos,omitempty"`
 }
 
 type Cercano struct {
@@ -158,6 +162,9 @@ func DatosDe(p *comun.Pizarra) Datos {
 		VientoRumbo:  redondear(v["viento_rumbo"], 1),
 		Mojado:       redondear(v["mojado"], 3),
 		LluviaCerca:  []Cercano{},
+	}
+	if r, ok := v["rayos"]; ok {
+		d.Rayos = clima.NombreRayos(int(r))
 	}
 	for _, e := range p.Listas["lluvia_cerca"] {
 		c := Cercano{Rumbo: redondear(e["rumbo"], 1), Distancia: redondear(e["distancia"], 2), Fuerza: redondear(e["fuerza"], 2)}
@@ -350,11 +357,21 @@ func (s *Servidor) dia(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	var b strings.Builder
-	b.WriteString("momento,sol_altura,sol_rumbo,lluvia,nubes,temperatura,viento_fuerza,viento_rumbo,mojado\n")
+	// La columna rayos va solo si el mundo trae rayos (Demo 2), al final.
+	_, conRayos := s.mundo.En(inicio.UnixMilli()).Valores["rayos"]
+	b.WriteString("momento,sol_altura,sol_rumbo,lluvia,nubes,temperatura,viento_fuerza,viento_rumbo,mojado")
+	if conRayos {
+		b.WriteString(",rayos")
+	}
+	b.WriteString("\n")
 	for m := 0; m < 1440; m += paso {
 		d := DatosDe(s.mundo.En(inicio.Add(time.Duration(m) * time.Minute).UnixMilli()))
-		fmt.Fprintf(&b, "%s,%g,%g,%g,%g,%g,%g,%g,%g\n", d.Momento, d.SolAltura, d.SolRumbo, d.Lluvia,
+		fmt.Fprintf(&b, "%s,%g,%g,%g,%g,%g,%g,%g,%g", d.Momento, d.SolAltura, d.SolRumbo, d.Lluvia,
 			d.Nubes, d.Temperatura, d.VientoFuerza, d.VientoRumbo, d.Mojado)
+		if conRayos {
+			b.WriteString("," + d.Rayos)
+		}
+		b.WriteString("\n")
 	}
 	w.Header().Set("Content-Type", "text/csv; charset=utf-8")
 	_, _ = w.Write([]byte(b.String()))

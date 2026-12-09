@@ -29,6 +29,7 @@ var (
 	eVenir      = azar.Etiqueta("sitio-venir")
 	eIrse       = azar.Etiqueta("sitio-irse")
 	eCerca      = azar.Etiqueta("cerca")
+	eRayos      = azar.Etiqueta("rayos")
 	eNubesDia   = azar.Etiqueta("nubes-dia")
 	eNubesHora  = azar.Etiqueta("nubes-hora")
 	eTempDia    = azar.Etiqueta("temperatura-dia")
@@ -54,6 +55,7 @@ type Aguacero struct {
 	Clase            int
 	Pico             float64 // mm/h, el de la forma, sin el agua del mes
 	Agua             float64 // regla 2, punto 7: cuánto se multiplica su agua (el del día en que empieza)
+	Rayos            bool    // regla 2, punto 7 (el de los rayos): si trae rayos
 	epoca            int
 	cola             float64 // minutos de cola al final
 	// Solo la clase con "lo fuerte" (minutos desde el inicio).
@@ -180,6 +182,9 @@ func (c *Clima) dia(abs int64) *Dia {
 		if azar.U(s, eIrse, D, uint64(k)) < l.SeVenIrse {
 			a.vida = float64(60 * cuentas.Tabla(si.VidaAlIrseHoras, azar.U(s, eVida, D, uint64(k))))
 		}
+		if c.rayos != nil {
+			a.Rayos = azar.U(s, eRayos, D, uint64(k)) < c.rayos[d.Animo][d.Epoca]
+		}
 		d.Aqui = append(d.Aqui, a)
 	}
 
@@ -190,6 +195,9 @@ func (c *Clima) dia(abs int64) *Dia {
 	}
 	for k := 0; k < nc; k++ {
 		if a, ok := c.sortearCercano(d, uint64(k)); ok {
+			if c.rayos != nil {
+				a.Rayos = azar.U(s, eRayos, eCerca, D, uint64(k)) < c.rayos[d.Animo][d.Epoca]
+			}
 			d.Cerca = append(d.Cerca, a)
 		}
 	}

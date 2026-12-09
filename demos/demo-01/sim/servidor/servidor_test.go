@@ -274,3 +274,45 @@ func TestLluviaCercaRedondeadaSigueEnElContrato(t *testing.T) {
 		t.Fatalf("%+v", d.LluviaCerca)
 	}
 }
+
+// rayos (contrato del Demo 2) va en el JSON solo si el mundo lo deja, con su nombre.
+func TestRayosSoloSiElMundoLosTrae(t *testing.T) {
+	p := comun.Nueva(0)
+	j, _ := json.Marshal(DatosDe(p))
+	if strings.Contains(string(j), "rayos") {
+		t.Fatalf("sin rayos en la pizarra, el JSON los trae: %s", j)
+	}
+	for v, nombre := range map[float64]string{0: "no", 1: "lejos", 2: "cerca"} {
+		p.Valores["rayos"] = v
+		j, _ := json.Marshal(DatosDe(p))
+		if !strings.Contains(string(j), `"rayos":"`+nombre+`"`) {
+			t.Fatalf("rayos %v: %s", v, j)
+		}
+	}
+}
+
+// Con un mundo que trae rayos (Tucson), /dia agrega la columna rayos al final.
+func TestDiaConRayos(t *testing.T) {
+	m, err := mundo.Cargar("../config/tucson.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if m.Clima.Config().Lluvia.Rayos == nil {
+		t.Skip("tucson.json no trae rayos")
+	}
+	srv := Nuevo(m, NuevoReloj(time.Now), "", "100.101.102.103", "")
+	r := httptest.NewRequest("GET", "/dia?fecha=2026-07-20&paso=60", nil)
+	r.Host = "127.0.0.1:8124"
+	w := httptest.NewRecorder()
+	srv.Manejador().ServeHTTP(w, r)
+	filas := strings.Split(strings.TrimSuffix(w.Body.String(), "\n"), "\n")
+	if w.Code != 200 || !strings.HasSuffix(filas[0], ",mojado,rayos") || len(filas) != 25 {
+		t.Fatalf("%d, encabezado %q, %d filas", w.Code, filas[0], len(filas))
+	}
+	for _, f := range filas[1:] {
+		c := strings.Split(f, ",")
+		if r := c[len(c)-1]; len(c) != 10 || (r != "no" && r != "lejos" && r != "cerca") {
+			t.Fatalf("fila %q", f)
+		}
+	}
+}
