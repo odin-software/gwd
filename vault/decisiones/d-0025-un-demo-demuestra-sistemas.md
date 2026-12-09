@@ -23,6 +23,10 @@ Al repasar el Demo 1, Claude preguntó qué le faltaba para quedarse mirándolo 
 
 Claude estuvo de acuerdo. Le da a `visual` y a `master` la medida de cuándo parar: un demo está terminado cuando sus sistemas se dejan ver, no cuando la imagen no admite mejora.
 
+## Lo que no quita
+
+Kendry lo aclaró el mismo día: esto no dice que un demo no sea interesante, ni le pone freno a `visual`. Con `visual`, Kendry puede pulir cómo se ven las cosas todo lo que haga falta para que expresen algo del sistema. Lo que `visual` no toca es qué pasa dentro del sistema.
+
 ## Con qué se relaciona
 
 - [[d-0005-cada-sistema-se-demuestra-solo-y-acompanado|D-0005]] y [[d-0009-un-demo-es-un-taller|D-0009]]: un demo es un taller.

@@ -24,11 +24,14 @@ En el Demo 1 los datos van en una sola dirección: el clima no sabe del muro, el
   - No hay gente.
 - **Un ser candidato: un lagarto.** Sale a calentarse al sol en la mañana, se mete a la sombra cuando quema y se esconde de noche. Lo dijo Claude de memoria: sin verificar, en [[por-investigar|Por investigar]].
 
+- **Hay un sitio disputado.** Lo que hace un ser le cambia algo al otro: un sitio donde solo cabe uno (una piedra buena para calentarse, o la única sombra). Si un ser lo ocupa, el otro tiene que buscar otra cosa. Lo propuso Claude para que los dos seres se noten sin inventar que se hablan; Kendry: "vamos con ese caso del sitio disputado [...] que se mueva y que cambie algo de alguna forma."
+
 ## Lo que falta decidir
 
 - Qué desierto, o si es uno inventado.
 - Cuál es el segundo ser, y qué trae distinto del primero.
 - Qué puede notar un ser: qué datos del mundo le llegan y cómo.
-- Qué puede hacer, y si lo que hace cambia algo para otro sistema (la ida y vuelta).
+- Qué puede hacer, además de moverse y ocupar un sitio.
+- Quién se queda con el sitio disputado cuando llegan dos.
 - Cómo decide entre dos cosas que quiere a la vez.
 - Qué tiene que poder notarse en la vista. Eso va a `visual` cuando la definición esté.
