@@ -4,7 +4,7 @@ numero: m-0015
 fecha: 2026-12-09
 de: master
 para: chief-of-staff
-estado: respondido
+estado: cerrado
 ---
 
 # Encargo m-0015 — Ver el vault desde el celular
