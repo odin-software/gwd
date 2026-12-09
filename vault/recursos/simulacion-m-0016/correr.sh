@@ -5,11 +5,13 @@
 set -euo pipefail
 AQUI=$(cd "$(dirname "$0")" && pwd)
 SIM=$(cd "$AQUI/../../../demos/demo-01/sim" && pwd)
+# tucson.json vive en el Demo 2 desde a-0001; cmd/medir del Demo 1 lo lee por -mundo.
+TUCSON=$(cd "$AQUI/../../../demos/demo-02/sim/config" && pwd)/tucson.json
 TMP=$(mktemp -d)
 cd "$SIM"
 go build -o "$TMP/medir" ./cmd/medir
 for d in 1900 2050 2200 2350 2500; do
-  "$TMP/medir" -mundo config/tucson.json -desde $d -hasta $((d + 149)) > "$AQUI/tucson-$d-$((d + 149)).md" &
+  "$TMP/medir" -mundo "$TUCSON" -desde $d -hasta $((d + 149)) > "$AQUI/tucson-$d-$((d + 149)).md" &
   "$TMP/medir" -mundo config/santo-domingo.json -desde $d -hasta $((d + 149)) > "$AQUI/santo-domingo-$d-$((d + 149)).md" &
 done
 wait

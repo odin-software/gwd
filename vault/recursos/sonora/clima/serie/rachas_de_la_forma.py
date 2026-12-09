@@ -2,7 +2,7 @@
 
 Sortea muchos años de ánimos con la regla 1 tal como está escrita (reparto del mes por la tabla
 de pegado de la época, ajustado para sumar 1; vault/demos/demo-01-reglas-del-clima.md) y con los
-números de demos/demo-01/sim/config/tucson.json, y cuenta lo mismo que se cuenta en la estación
+números de demos/demo-02/sim/config/tucson.json (antes en el Demo 1), y cuenta lo mismo que se cuenta en la estación
 (tablas/a_dias_animo.csv): si hace k días fue cargado, qué tan seguido hoy también.
 
 No es la simulación de Go: es la misma regla escrita en Python, para contar algo que cmd/medir no
