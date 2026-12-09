@@ -50,6 +50,6 @@ Kendry preguntó si mojarse es un sistema parecido al calor de las cosas. Sí: l
 
 ## Lo que falta decidir
 
-- Los números de [[demo-02-reglas-de-notar-y-reaccionar|notar y reaccionar]]; su forma está aprobada, igual que las [[demo-02-reglas-del-calor-de-las-cosas|reglas del calor de las cosas]].
+- Nada de las reglas: las del [[demo-02-reglas-del-calor-de-las-cosas|calor de las cosas]] y las de [[demo-02-reglas-de-notar-y-reaccionar|notar y reaccionar]] tienen forma aprobada y números provisionales. Los construye `chief-of-staff`: encargo [[m-0017-construir-el-demo-2|m-0017]].
 - Los números del clima de Tucson ya están ([[m-0014-el-clima-de-tucson-contado|m-0014]]) y sus cuatro decisiones también ([[d-0028-lo-que-tucson-le-cambio-al-clima|D-0028]]). Falta construir los tres cambios: encargo [[m-0016-tres-cambios-al-clima|m-0016]].
 - Cómo se ve, y dónde está cada cosa: encargo [[m-0013-como-se-ve-el-demo-2|m-0013]] a `visual`.

@@ -24,7 +24,7 @@ El nombre es provisional. La idea completa, en palabras de Kendry, está en [[vi
 - [[demo-02-notar-y-reaccionar|Demo 2 — Notar y reaccionar, en un lugar seco y caliente]] — en definición.
 - [[demo-02-contrato|Demo 2 — El contrato]] — versión 1, aprobada.
 - [[demo-02-reglas-del-calor-de-las-cosas|Demo 2 — Las reglas del calor de las cosas]] — forma aprobada; números provisionales hasta verlos correr.
-- [[demo-02-reglas-de-notar-y-reaccionar|Demo 2 — Las reglas de notar y reaccionar]] — forma aprobada; números por decidir.
+- [[demo-02-reglas-de-notar-y-reaccionar|Demo 2 — Las reglas de notar y reaccionar]] — forma aprobada; números provisionales hasta verlos correr.
 
 ## Encargos
 
@@ -40,6 +40,7 @@ El nombre es provisional. La idea completa, en palabras de Kendry, está en [[vi
 - [[m-0008-conectar-la-vista-a-la-simulacion|Encargo m-0008 — Conectar la vista a la simulación]] — de `master` para `visual`. Cerrado: la vista lee la simulación.
 - [[m-0013-como-se-ve-el-demo-2|Encargo m-0013 — Cómo se ve el Demo 2, y el archivo del lugar]] — de `master` para `visual`. Abierto.
 - [[m-0015-el-vault-en-el-celular|Encargo m-0015 — Ver el vault desde el celular]] — de `master` para `chief-of-staff`. Cerrado: [[lector-del-vault|El lector del vault]], en http://rambo-studio.taila7c6cd.ts.net:8125/.
+- [[m-0017-construir-el-demo-2|Encargo m-0017 — Construir la simulación del Demo 2]] — de `master` para `chief-of-staff`. Abierto.
 - [[m-0016-tres-cambios-al-clima|Encargo m-0016 — Tres cambios al clima]] — de `master` para `chief-of-staff`. Abierto: la temperatura que arrastra la de ayer, la mínima y máxima de un día seco, y el dato `rayos`.
 - [[m-0014-el-clima-de-tucson-contado|Encargo m-0014 — El clima de Tucson, contado]] — de `master` para `chief-of-staff`. Cerrado: [[clima-de-tucson|El clima de Tucson]]. La forma aguantó sin tocar el código; las cuatro decisiones, en [[d-0028-lo-que-tucson-le-cambio-al-clima|D-0028]].
 - [[m-0012-el-desierto-de-sonora|Encargo m-0012 — El desierto de Sonora]] — de `master` para `chief-of-staff`. Cerrado: [[el-desierto-de-sonora|El desierto de Sonora]]. Recomienda los Tucson Mountains, y el chuckwalla con el lagarto espinoso.

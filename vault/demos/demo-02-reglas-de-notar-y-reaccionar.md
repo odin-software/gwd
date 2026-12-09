@@ -2,7 +2,7 @@
 tipo: reglas
 demo: 2
 fecha: 2026-12-09
-estado: forma aprobada; números por decidir
+estado: forma aprobada; números provisionales
 duena: master
 ---
 
@@ -73,4 +73,41 @@ Lo que hace que un ente empiece algo y lo que hace que lo deje no son el mismo n
 
 # Los números (de cada ente)
 
-Por decidir: para el chuckwalla y para el lagarto espinoso, sus umbrales de calor, el ritmo de su cuerpo, su alcance, cuándo puede pedir y cuándo cede, y sus márgenes.
+Provisionales. Kendry, el 2026-12-09, al ver los de calor: "ya esos son cuestiones de datos reales, si así son con esos animales, pues ok, luego con el comportamiento visual y eso vemos." Con eso, Claude puso el resto sin pedir el sí número por número; se ajustan al verlos correr.
+
+Lo **medido** sale de [[el-desierto-de-sonora|El desierto de Sonora]]. Lo demás es de Claude, sin verificar.
+
+| | Chuckwalla | Lagarto espinoso | De dónde |
+|---|---|---|---|
+| Tamaño (para comparar entre entes) | 2 | 1 | Medido que uno es mucho mayor; la escala es de Claude |
+| Anda frío por debajo de | 34 °C | 29 °C | Medido |
+| A gusto entre | 34 y 39 °C | 29 y 35 °C | Medido |
+| Deja el sol a | 40 °C | 36 °C | Claude |
+| Vuelve al sol cuando baja a | 36 °C | 32 °C | Claude |
+| No pasa nunca de | 42 °C | 38 °C | 42 medido; 38 de Claude |
+| Ritmo del cuerpo (llega a dos tercios en) | 15 min | 4 min | Claude |
+| Puede pedir desde | 31 °C | 26 °C | Claude: tres grados antes de estar a gusto |
+
+Para los dos, de Claude:
+
+- **Alcance:** las cuatro cosas del lugar. Pasar de una a otra no toma tiempo que se note.
+- **A qué tiende el cuerpo** (regla 2): al `calor` de la cosa donde está. Fuera del lugar, a la temperatura del aire.
+- **De noche y con lluvia** se resguarda en la grieta.
+- **Cuándo cede** (regla 5): cede el que no está en condición de pedir. Si los dos lo están, cede el de menor tamaño. El que cedió no vuelve a pedir ese sitio en 10 minutos.
+- **Si llegan a la vez** a un sitio vacío, lo toma el de mayor tamaño.
+- **Comer** (lo último de la lista): después de 30 minutos a gusto, se va del lugar entre 20 y 40 minutos, sorteado. Su sitio queda libre.
+
+## Lo que tiene que salir
+
+No está escrito en ninguna regla; tiene que salir de ellas:
+
+- **Mañana fresca:** los dos salen fríos. El grande toma la piedra buena; el chico se calienta más rápido en otro sitio, puede pedir antes de que el grande pueda contestar, y se queda con la piedra un rato. Cuando el grande entra en calor, la pide y el chico cede.
+- **Mañana caliente:** los dos salen de la grieta ya en condición de pedir. El grande se queda con la piedra todo el rato.
+- **Mediodía:** el chico se va del sol primero. En los días más calientes los dos terminan en la grieta.
+- **Nunca** un ente pasa de su máximo, y de noche los dos están en la grieta.
+
+## Lo que está flojo
+
+- **Cómo se llevan la regla 3 y la 5.** En la lista, "ceder" va debajo de "no andar frío". Claude lo lee así: la regla 5 decide quién pierde el sitio, y el que lo pierde escoge con su lista entre los demás; `manda` dice `ceder` mientras se mueve por eso. Si al correrlo no se entiende, se vuelve a hablar.
+- **El cuerpo tiende al calor de la piedra**, sin contar el sol que le da directo al ente. Es más simple; puede que el ente caliente demasiado despacio o demasiado rápido.
+- Los ritmos del cuerpo y los 10 y 30 minutos no vienen de ninguna fuente.
