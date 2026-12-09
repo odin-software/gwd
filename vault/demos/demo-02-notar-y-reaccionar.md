@@ -51,5 +51,5 @@ Kendry preguntó si mojarse es un sistema parecido al calor de las cosas. Sí: l
 ## Lo que falta decidir
 
 - Las reglas del calor de las cosas y las de notar y reaccionar, una por una, como se hizo con el clima.
-- Los números del clima de Tucson: encargo [[m-0014-el-clima-de-tucson-contado|m-0014]].
+- Los números del clima de Tucson ya están ([[m-0014-el-clima-de-tucson-contado|m-0014]]) y sus cuatro decisiones también ([[d-0028-lo-que-tucson-le-cambio-al-clima|D-0028]]). Falta construir los tres cambios: encargo [[m-0016-tres-cambios-al-clima|m-0016]].
 - Cómo se ve, y dónde está cada cosa: encargo [[m-0013-como-se-ve-el-demo-2|m-0013]] a `visual`.

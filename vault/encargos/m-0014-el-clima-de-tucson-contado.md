@@ -4,7 +4,7 @@ numero: m-0014
 fecha: 2026-12-08
 de: master
 para: chief-of-staff
-estado: respondido
+estado: cerrado
 ---
 
 # Encargo m-0014 — El clima de Tucson, contado con la forma de las reglas
@@ -55,3 +55,6 @@ Una nota en `vault/construccion/investigacion/m-0014/` con las seis respuestas, 
 
 Para decidir con Kendry: si los rayos lejanos cuentan para "cargado" (recomendación: no); rayos en el contrato (sí); memoria entre días (la temperatura primero); y si la regla 4 dice "la máxima y la mínima de un día seco" en vez de corregir las temperaturas de entrada (recomendación: cambiar la palabra).
 
+## Cierre
+
+2026-12-09, `master`. Kendry decidió las cuatro: la vara se queda en 16 km, los rayos entran al contrato en lo mínimo, la temperatura puede arrastrar la de ayer (el número es de cada mundo) y la regla 4 habla de un día seco. Están en [[d-0028-lo-que-tucson-le-cambio-al-clima|D-0028]]; lo que hay que construir, en [[m-0016-tres-cambios-al-clima|m-0016]].

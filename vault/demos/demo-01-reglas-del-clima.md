@@ -47,6 +47,8 @@ Todo se sortea con la fecha como semilla, sabiendo ya el ánimo del día. Una mi
 6. **Hay aguaceros que caen cerca y no llegan.** La configuración trae cuántos, a qué horas, hacia dónde, cómo se mueven y hasta qué distancia se ven.
 7. **El agua de cada aguacero puede cambiar con el mes.** La configuración puede traer, por mes, un número que multiplica el agua que deja cada aguacero; si no lo trae, vale 1. No cambia cuántos hay ni cuánto duran. De un mes al siguiente se pasa de a poco, como la temperatura. Lo más fuerte no pasa del pico más alto de las clases. (Estas dos últimas las puso `chief-of-staff` al construirlo, dentro de los límites del encargo m-0011; `master` las aceptó y se le contaron a Kendry.)
 
+7. **Un aguacero puede traer rayos.** La configuración dice qué parte los trae. El sistema solo dice si hay rayos y si están cerca o lejos; no cuenta cada uno ([[d-0028-lo-que-tucson-le-cambio-al-clima|D-0028]], agregado el 2026-12-09; hasta que se construya, [[m-0016-tres-cambios-al-clima|m-0016]]).
+
 Los puntos 1 a 4 sortean lo que cae aquí, y no cambian: lo medido en el punto sigue saliendo en el punto. Lo que llueve a la vista sin caer aquí sale en `lluvia_cerca`.
 
 Un día al que su ánimo le daba lluvia probable y el sorteo no le da aguacero es el día que amenaza y no cumple. Con el punto 6, ese día puede ver llover cerca.
@@ -67,10 +69,10 @@ El punto 4 hace que la lluvia se vea venir sin anunciar nada: el cielo se carga 
 
 Aprobada por Kendry el 2026-12-08.
 
-1. **Cada mes tiene su mínima y su máxima.** Las trae la configuración, y de un mes al siguiente se pasa suave, sin salto el día 1.
+1. **Cada mes tiene su mínima y su máxima, las de un día seco.** Las trae la configuración, y de un mes al siguiente se pasa suave, sin salto el día 1. La lluvia enfría a partir de ahí (punto 5), una sola vez ([[d-0028-lo-que-tucson-le-cambio-al-clima|D-0028]]).
 2. **El día sigue una curva entre las dos.** La configuración dice a qué hora cae lo más fresco, a qué hora lo más caliente y qué tan rápido sube y baja.
 3. **El ánimo mueve la máxima.** La configuración trae cuánto, para cada ánimo y época.
-4. **Cada día se corre un poco**, sorteado con la fecha: hay días más calientes y más frescos que su mes. La configuración trae cuánto puede correrse.
+4. **Cada día se corre un poco**, sorteado con la fecha: hay días más calientes y más frescos que su mes. La configuración trae cuánto puede correrse, y **cuánto de lo que se corrió ayer arrastra hoy**: con cero, cada día sale por su cuenta; con más, los días calientes y los frescos vienen en racha ([[d-0028-lo-que-tucson-le-cambio-al-clima|D-0028]]).
 5. **Un aguacero la corta.** Empieza a refrescar unas horas antes, cae de golpe cuando empieza a llover y se recupera despacio. La caída no depende de qué tan fuerte llueve.
 
 ## Regla 5 — El viento
@@ -269,7 +271,8 @@ De [[un-dia-de-clima-en-santo-domingo|Un día de clima en Santo Domingo]] (pregu
 - **Mínima y máxima de cada mes:** las normales 1991–2020 de la estación de la ciudad, en [[clima-de-santo-domingo|El clima de Santo Domingo]]. Agosto, por ejemplo, va de 24.3 a 32.3 °C.
 - **La curva:** lo más fresco cae cerca de las 6:00. De 7:00 a 11:00 sube entre 1.5 y 2.5 °C por hora. Lo más caliente cae entre las 12:00 y las 14:00. En la época de lluvias la noche casi no enfría: baja cerca de 1 °C de medianoche al amanecer.
 - **El ánimo:** tranquilo y cargado quedan igual (la diferencia medida es de 0.2 a 0.4 °C). De temporal baja la máxima 1.2 °C en las dos épocas. Lo medido es 1.6 en la seca y 2.3 en lluvias, pero eso ya incluye el efecto de su propia lluvia, y aquí el aguacero la corta aparte; con 1.2, la máxima del temporal sale como la medida (m-0009).
-- **Lo que se corre cada día:** hasta 1 °C para arriba o para abajo. El número es de Claude, sin verificar.
+- **Lo que se corre cada día:** hasta 1 °C para arriba o para abajo. El número es de Claude, sin verificar. **Lo que arrastra de ayer:** cero.
+- **Pendiente:** la mínima y la máxima de arriba son las normales, que traen dentro los días de lluvia. Hay que volver a sacarlas como las de un día seco ([[m-0016-tres-cambios-al-clima|m-0016]]).
 - **El aguacero:** en las tres horas previas refresca entre 0.5 y 1.2 °C. En la primera hora de lluvia cae unos 3 °C (2.9 en la seca, 3.6 en lluvias). Seis horas después sigue entre 1.2 y 1.8 °C por debajo: después de un aguacero de tarde, el día ya no vuelve a calentar.
 
 ## Para la regla 5

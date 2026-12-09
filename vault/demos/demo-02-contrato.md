@@ -1,7 +1,7 @@
 ---
 tipo: contrato
 demo: 2
-version: 1
+version: 2
 fecha: 2026-12-08
 duena: master
 ---
@@ -18,6 +18,7 @@ Igual que en el [[demo-01-contrato|contrato del Demo 1]], con los mismos nombres
 
 - `momento` es la hora de Tucson. Arizona no cambia la hora en el año: siempre va siete horas detrás de la hora universal (sin verificar; está en "Sin verificar" de [[el-desierto-de-sonora|El desierto de Sonora]]).
 - `temperatura` es la del aire. En Tucson, de abril a septiembre, entre unos 5 y 45 grados.
+- **`rayos`** es nuevo de este demo: `no`, `lejos` o `cerca`. `cerca` es una tormenta con rayos a menos de 16 km; `lejos`, más allá y a la vista. Es solo para verse: ningún ente reacciona a ellos, y cuándo destella cada uno lo pone la vista ([[d-0028-lo-que-tucson-le-cambio-al-clima|D-0028]]).
 - **No hay `mojado`**: el sistema de mojarse está apagado en este demo.
 
 Los dejan el sistema de tiempo y el de clima, los mismos del Demo 1.
@@ -94,3 +95,4 @@ Lo mismo que en el Demo 1: `pausar`, `seguir`, `ritmo` e `ir_a`.
 ## Historia
 
 - **Versión 1, 8 de diciembre de 2026.** La primera, aprobada por Kendry.
+- **Versión 2, 9 de diciembre de 2026.** Entra `rayos` en lo del cielo ([[d-0028-lo-que-tucson-le-cambio-al-clima|D-0028]]).
