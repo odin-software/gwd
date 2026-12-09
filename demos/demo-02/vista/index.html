@@ -7,8 +7,10 @@
 <style>
   html, body { margin: 0; height: 100%; background: #0b0e14; overflow: hidden; }
   #lienzo { display: block; width: 100vw; height: 100vh; }
-  #taller { position: fixed; left: 12px; bottom: 12px; margin: 0; padding: 8px 10px; border-radius: 8px;
-    background: rgba(16, 20, 28, 0.62); color: #eef1f5; font: 11px/1.45 ui-monospace, Menlo, monospace; white-space: pre; }
+  #caja { position: fixed; left: 12px; bottom: 12px; padding: 8px 10px; border-radius: 8px; background: rgba(16, 20, 28, 0.62); }
+  #controles { display: flex; gap: 6px; margin-bottom: 6px; font: 12px system-ui, sans-serif; }
+  #controles button, #controles select, #controles input { font: inherit; }
+  #taller { margin: 0; color: #eef1f5; font: 11px/1.45 ui-monospace, Menlo, monospace; white-space: pre; }
 </style>
 <script type="importmap">
 { "imports": {
@@ -19,7 +21,20 @@
 </head>
 <body>
 <canvas id="lienzo"></canvas>
-<pre id="taller"></pre>
+<div id="caja">
+  <div id="controles">
+    <button id="pausa" type="button">Pausa</button>
+    <select id="ritmo" aria-label="Velocidad">
+      <option value="1">Tiempo real</option>
+      <option value="60">Un día en 24 min</option>
+      <option value="360">Un día en 4 min</option>
+    </select>
+    <input id="fecha" type="date" min="2026-04-01" max="2026-09-30" aria-label="Fecha">
+    <input id="hora" type="time" aria-label="Hora">
+    <button id="ir" type="button">Ir</button>
+  </div>
+  <pre id="taller"></pre>
+</div>
 <script type="module" src="main.js"></script>
 </body>
 </html>

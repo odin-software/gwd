@@ -95,7 +95,22 @@ const aPlano = (a) => {
 
 // El panel del taller: lo que no se pinta (V-0006), como texto.
 const panel = document.getElementById('taller');
-if (parametros.get('panel') === '0') panel.remove();
+if (parametros.get('panel') === '0') document.getElementById('caja').remove();
+// Los controles: órdenes a la simulación (las ve todo el que mira).
+const $ = (id) => document.getElementById(id);
+if (fuente.tipo !== 'sim') $('controles').remove();
+else {
+  $('pausa').onclick = () => fuente.orden({ orden: reloj.pausado ? 'seguir' : 'pausar' });
+  $('ritmo').onchange = (e) => fuente.orden({ orden: 'ritmo', valor: Number(e.target.value) });
+  $('ir').onclick = () => {
+    const f = $('fecha').value || fuente.fecha();
+    const h = $('hora').value || '06:00';
+    fuente.orden({ orden: 'ir_a', momento: `${f}T${h}` });
+  };
+  $('fecha').value = fuente.fecha();
+  $('hora').value = '06:00';
+  $('ritmo').value = String(reloj.ritmo);
+}
 let ultimoPanel = 0;
 function escribirPanel(d) {
   if (!panel.isConnected || performance.now() - ultimoPanel < 250) return;
@@ -107,6 +122,7 @@ function escribirPanel(d) {
   for (const c of d.cosas || []) lineas.push(`${c.nombre.padEnd(13)} sol ${c.sol.toFixed(2)}  ${c.calor.toFixed(1).padStart(5)} °C  ${c.entes.join(', ')}`);
   for (const e of d.entes || []) lineas.push(`${e.nombre.padEnd(11)} ${e.donde.padEnd(13)} ${e.hace.padEnd(13)} ${e.calor.toFixed(1).padStart(5)} °C  manda ${e.manda}${e.ante ? `  ante ${e.ante}` : ''}`);
   panel.textContent = lineas.join('\n');
+  if ($('pausa')) $('pausa').textContent = reloj.pausado ? 'Seguir' : 'Pausa';
 }
 
 const colorSierra = new THREE.Color('#7d7f9e');
