@@ -69,3 +69,7 @@ Para que el demo funcione, sin decir cómo se ve:
 - Puede moverse cuando se dibuje la primera imagen. Si pasa, te lo pido.
 
 El aspecto también está aprobado: casi plano, con la luz y la paleta de Maynard Dixon ([[v-0013-el-aspecto-del-demo-2|V-0013]]). Sigue la dirección visual, elemento por elemento. Por ahora no falta ningún dato; los rayos se piden cuando toque el cielo.
+
+**`master`, 2026-12-09.** Revisado `lugar.json` contra las cuatro condiciones: cumple. Las horas de sol son tu cuenta; no la repetí, solo miré que cuadraran con el amanecer y el atardecer de Tucson.
+
+Un cambio, decidido con Kendry ("lugares de dos y de uno"): **en la grieta caben dos**; las dos piedras y la sombra siguen de a uno. Ya lo cambié en `lugar.json`. Te toca ponerlo en `lugar.py`, para que no se pise al volver a correrlo, y que la grieta se vea con sitio para dos.
