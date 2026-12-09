@@ -1,5 +1,5 @@
 // Demo 2 — la vista. Primera pasada: el rincón, la luz del sol de Tucson y el cielo del
-// Demo 1 (mismo código, otra configuración: D-0026). Sin lagartos y sin simulación todavía:
+// motor (motor/vista/, el mismo del Demo 1 con otra configuración: D-0026, A-0002). Sin lagartos y sin simulación todavía:
 // el sol sale de sol.js y el resto del cielo de los parámetros.
 //
 // Parámetros, para capturas y pruebas:
@@ -12,9 +12,9 @@
 import * as THREE from 'three';
 import { crearEscena, direccionDelSol, MIRADA, CAMARA } from './escena.js';
 import { diaDelAno, solEn } from './sol.js';
-import { crearCielo, coloresDelMomento, claridad, horizonteHacia } from '../../demo-01/vista/cielo.js';
-import { crearNubes } from '../../demo-01/vista/nubes.js';
-import { crearCortina } from '../../demo-01/vista/cortina.js';
+import { crearCielo, coloresDelMomento, claridad, horizonteHacia } from '/motor/vista/cielo.js';
+import { crearNubes } from '/motor/vista/nubes.js';
+import { crearCortina } from '/motor/vista/cortina.js';
 
 const parametros = new URLSearchParams(location.search);
 const fecha = parametros.get('fecha') || '2026-07-20';

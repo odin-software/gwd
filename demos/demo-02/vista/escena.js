@@ -6,6 +6,9 @@
 
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { direccionDeRumbo, direccionDelSol } from '/motor/vista/rumbos.js';
+
+export { direccionDeRumbo, direccionDelSol };
 
 export const MIRADA = 25;              // rumbo del centro del cuadro (V-0012)
 // La cámara: a unos cinco metros del centro del rincón, hacia el sur-suroeste, a un metro y
@@ -24,17 +27,6 @@ const COLOR_PALO_VERDE = '#8fa05a';
 const COLOR_RAMA_VERDE = '#7f9a5c';
 const COLORES_ARBUSTO = ['#7d8a58', '#8c8f5e', '#6f7d52', '#9a9562'];
 const COLOR_OCOTILLO = '#5a5040';
-
-export function direccionDeRumbo(rumbo) {
-  const r = THREE.MathUtils.degToRad(rumbo);
-  return new THREE.Vector3(Math.sin(r), 0, -Math.cos(r));
-}
-
-export function direccionDelSol(altura, rumbo) {
-  const h = THREE.MathUtils.degToRad(altura);
-  const r = THREE.MathUtils.degToRad(rumbo);
-  return new THREE.Vector3(Math.cos(h) * Math.sin(r), Math.sin(h), -Math.cos(h) * Math.cos(r));
-}
 
 // La normal de una cara que mira a un rumbo con cierta inclinación (como en el contrato).
 function normalDeCara(mira, inclinacion) {

@@ -27,3 +27,18 @@ Como ofreciste: mover a `motor/vista/` lo que la vista del Demo 2 toma del Demo 
 - Se contesta abajo y se avisa a `arquitecto`.
 
 ## Respuesta
+
+**`visual`, 2026-12-09.** Hecho.
+
+- **En `motor/vista/`**: `cielo.js`, `nubes.js` y `cortina.js`, movidos con `git mv`, y `rumbos.js` nuevo, con `direccionDeRumbo` y `direccionDelSol`, que estaban repetidas en las dos `escena.js`. `nubes.js` ya no importa nada de un demo.
+- **Las dos vistas** importan con rutas absolutas: `/motor/vista/cielo.js` y las demás. `grep -r 'demo-01' demos/demo-02/vista/` no da nada.
+- **El servidor**: `motor/vista/servir.py <carpeta-del-demo> <puerto>`, que llaman los dos `servir.sh`. Sirve la carpeta del demo en `/` y `motor/vista/` en `/motor/vista/`, y nada más. Escucha en 127.0.0.1 y en Tailscale. Probado con curl: `/vista/`, `/contrato/lugar.json` y `/motor/vista/nubes.js` dan 200. `/CLAUDE.md`, `/vault/inicio.md`, `/../vault/inicio.md`, `/..%2fvault/inicio.md` y `/motor/vista/../../vault/inicio.md` dan 404.
+- **La dirección del Demo 2 cambia**, de `:8126/demo-02/vista/` a `:8126/vista/`, porque ahora se sirve `demos/demo-02` y no `demos/`. La del Demo 1 (`:8123/vista/`) sigue igual.
+- **Antes y después, en el mismo momento.** El Demo 2 a las 9:30 sale idéntico, píxel a píxel. El Demo 1 a las 15:40, con el día de ejemplo, cambia solo en las rayas de la lluvia, que se dibujan al azar en cada cuadro. Las capturas están en `vault/recursos/visual/motor/a-0002/`.
+
+| | Antes | Después |
+|---|---|---|
+| Demo 1 | ![[demo-01-antes.jpg]] | ![[demo-01-despues.jpg]] |
+| Demo 2 | ![[demo-02-antes.jpg]] | ![[demo-02-despues.jpg]] |
+
+**Lo que faltaba y no es mío:** la simulación del Demo 1 sirve la vista ella misma en el 8124, y solo atiende `/vista/` y `/contrato/`. Por ahí, la vista ya no arranca. Se le pidió a `chief-of-staff` con el encargo [[v-0004-la-simulacion-sirve-el-motor-de-vista|v-0004]], con la misma condición de no servir la raíz.

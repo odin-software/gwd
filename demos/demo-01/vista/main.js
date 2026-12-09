@@ -15,10 +15,10 @@
 import * as THREE from 'three';
 import { crearFuente } from './fuente.js';
 import { crearEscena, direccionDelSol, MIRADA, OJO } from './escena.js';
-import { crearCielo, coloresDelMomento, claridad, horizonteHacia } from './cielo.js';
+import { crearCielo, coloresDelMomento, claridad, horizonteHacia } from '/motor/vista/cielo.js';
 import { crearLluvia } from './lluvia.js';
-import { crearNubes } from './nubes.js';
-import { crearCortina, glslAguaceros, glslCortina, visibilidadConLluvia } from './cortina.js';
+import { crearNubes } from '/motor/vista/nubes.js';
+import { crearCortina, glslAguaceros, glslCortina, visibilidadConLluvia } from '/motor/vista/cortina.js';
 import { crearTaller } from './taller.js';
 import { mojarMuro } from './mojado.js';
 import { pintarCopas, peinarPalmas } from './copas.js';
