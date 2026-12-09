@@ -1,0 +1,437 @@
+// El rincón del Demo 2: unas rocas en los Tucson Mountains, mirando a las Catalinas (V-0012).
+// Medidas en metros. El norte es -Z y el este es +X, como en el Demo 1. El suelo del rincón
+// está en y = 0. Las cuatro cosas del contrato salen de demos/demo-02/contrato/lugar.json:
+// cada una se dibuja con su cara plana justo donde el archivo dice, mirando a donde dice.
+// Primera pasada: para probar el encuadre y la luz, sin lagartos.
+
+import * as THREE from 'three';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+
+export const MIRADA = 25;              // rumbo del centro del cuadro (V-0012)
+// La cámara: a unos cinco metros del centro del rincón, hacia el sur-suroeste, a un metro y
+// pico del suelo.
+export const CAMARA = (() => {
+  const r = THREE.MathUtils.degToRad(MIRADA);
+  return new THREE.Vector3(-5 * Math.sin(r), 1.15, 5 * Math.cos(r));
+})();
+
+// Colores de Dixon (V-0013): piedra volcánica con barniz del desierto, grava ocre, verdes grises.
+const COLORES_PIEDRA = ['#7a4f3e', '#6e4636', '#835a45', '#6a4a3f', '#8a5f48'];
+const COLOR_GRAVA = '#b89a72';
+const COLOR_LADERA = '#a88a66';
+const COLOR_SAGUARO = '#5f7a4a';
+const COLOR_PALO_VERDE = '#8fa05a';
+const COLOR_RAMA_VERDE = '#7f9a5c';
+const COLORES_ARBUSTO = ['#7d8a58', '#8c8f5e', '#6f7d52', '#9a9562'];
+const COLOR_OCOTILLO = '#5a5040';
+
+export function direccionDeRumbo(rumbo) {
+  const r = THREE.MathUtils.degToRad(rumbo);
+  return new THREE.Vector3(Math.sin(r), 0, -Math.cos(r));
+}
+
+export function direccionDelSol(altura, rumbo) {
+  const h = THREE.MathUtils.degToRad(altura);
+  const r = THREE.MathUtils.degToRad(rumbo);
+  return new THREE.Vector3(Math.cos(h) * Math.sin(r), Math.sin(h), -Math.cos(h) * Math.cos(r));
+}
+
+// La normal de una cara que mira a un rumbo con cierta inclinación (como en el contrato).
+function normalDeCara(mira, inclinacion) {
+  const i = THREE.MathUtils.degToRad(inclinacion);
+  return direccionDeRumbo(mira).multiplyScalar(Math.sin(i)).setY(Math.cos(i)).normalize();
+}
+
+// Del contrato (este, norte, arriba) a la escena.
+const aEscena = ([e, n, z]) => new THREE.Vector3(e, z, -n);
+
+function azarConSemilla(semilla) {
+  let a = semilla >>> 0;
+  return () => {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+// --- El terreno. Se baja hacia el norte y el noreste, al valle; a la izquierda sube un
+// estribo de la sierra con saguaros. Sin ciudad: el valle es desierto (inspiración, no copia).
+function alturaDelTerreno(x, z) {
+  const norte = -z;
+  const lejos = Math.hypot(x, z);
+  // El rincón, casi plano, con un poco de vaivén.
+  let h = 0.06 * Math.sin(x * 0.9) * Math.cos(z * 0.7);
+  // Después de unos 12 m, la ladera baja hacia el valle.
+  const baja = THREE.MathUtils.smoothstep(lejos, 10, 60);
+  h -= baja * (0.09 * Math.max(0, norte) + 0.05 * Math.max(0, x));
+  // El valle: plano a unos 180 m por debajo.
+  h = Math.max(h, -180 + 6 * Math.sin(x * 0.002) * Math.cos(z * 0.0017));
+  // El estribo de la izquierda: una loma que sube al oeste y al noroeste.
+  const ladoOeste = THREE.MathUtils.smoothstep(-x, 15, 120);
+  const estribo = 34 * ladoOeste * Math.exp(-Math.pow((norte - 260) / 380, 2))
+    * (0.85 + 0.15 * Math.sin(norte * 0.013) + 0.08 * Math.sin(x * 0.03));
+  h = Math.max(h, estribo - 8);
+  // Arrugas para que no sea un plano liso.
+  h += baja * (2.2 * Math.sin(x * 0.045 + z * 0.02) + 1.3 * Math.cos(z * 0.06 - x * 0.03));
+  return h;
+}
+
+function crearTerreno(lado, pasos, color) {
+  const g = new THREE.PlaneGeometry(lado, lado, pasos, pasos).rotateX(-Math.PI / 2);
+  const p = g.attributes.position;
+  for (let i = 0; i < p.count; i++) p.setY(i, alturaDelTerreno(p.getX(i), p.getZ(i)));
+  g.computeVertexNormals();
+  return new THREE.Mesh(g, new THREE.MeshLambertMaterial({ color }));
+}
+
+// --- Las sierras lejanas, como silueta: [rumbo, grados sobre el horizonte]. Las Catalinas
+// quedan al noreste a unos 40 km y suben unos 1900 m sobre este sitio: unos 3°. Las
+// Tortolitas, al norte, son más bajas. Perfil a ojo (sin verificar contra el relieve).
+const SIERRAS = [
+  [-60, 0.3], [-30, 0.5], [-10, 0.9], [0, 1.2], [8, 1.0], [16, 0.7], [24, 0.6], [30, 1.1],
+  [36, 1.9], [42, 2.6], [47, 3.0], [52, 2.8], [58, 2.3], [63, 2.6], [70, 2.0], [78, 1.4],
+  [86, 1.7], [95, 1.2], [110, 0.7],
+];
+
+function crearSierras() {
+  const R = 7000;
+  const posiciones = [];
+  const indices = [];
+  const pasos = 340;
+  const desde = -60, hasta = 110;
+  const elevacion = (rumbo) => {
+    for (let i = 0; i < SIERRAS.length - 1; i++) {
+      const [r0, e0] = SIERRAS[i];
+      const [r1, e1] = SIERRAS[i + 1];
+      if (rumbo >= r0 && rumbo <= r1) {
+        const t = (rumbo - r0) / (r1 - r0);
+        // Un poco de dientes, como crestas de roca.
+        return e0 + (e1 - e0) * t + 0.12 * Math.sin(rumbo * 1.7) * Math.sin(rumbo * 0.43);
+      }
+    }
+    return 0;
+  };
+  for (let i = 0; i <= pasos; i++) {
+    const rumbo = desde + ((hasta - desde) * i) / pasos;
+    const e = THREE.MathUtils.degToRad(elevacion(rumbo));
+    const dir = direccionDeRumbo(rumbo).multiplyScalar(R);
+    posiciones.push(dir.x, -400, dir.z, dir.x, Math.tan(e) * R + CAMARA.y, dir.z);
+    if (i < pasos) {
+      const a = i * 2;
+      indices.push(a, a + 2, a + 1, a + 1, a + 2, a + 3);
+    }
+  }
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(posiciones, 3));
+  geo.setIndex(indices);
+  const malla = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color: '#7d7f9e', fog: false, side: THREE.DoubleSide }));
+  malla.renderOrder = 0;
+  return malla;
+}
+
+// --- Una piedra: una bola deformada, más ancha que alta, hundida en el suelo. Si trae
+// cara, se le corta con un plano: queda una cara plana donde se pone un ente.
+function geometriaDePiedra(azar, { radio = [1, 0.7, 1], detalle = 3, cara = null } = {}) {
+  const g = new THREE.IcosahedronGeometry(1, detalle);
+  const p = g.attributes.position;
+  // Lóbulos al azar: hacen la piedra redondeada pero irregular, como los peñascos volcánicos.
+  const lobulos = Array.from({ length: 6 }, () => ({
+    d: new THREE.Vector3(azar() - 0.5, azar() - 0.5, azar() - 0.5).normalize(),
+    f: 0.08 + azar() * 0.16,
+  }));
+  const v = new THREE.Vector3();
+  for (let i = 0; i < p.count; i++) {
+    v.fromBufferAttribute(p, i);
+    let r = 1;
+    for (const l of lobulos) r += l.f * Math.pow(Math.max(0, v.dot(l.d)), 3);
+    r += 0.03 * Math.sin(v.x * 9 + v.y * 5) * Math.cos(v.z * 7);
+    v.multiplyScalar(r).multiply(new THREE.Vector3(...radio));
+    p.setXYZ(i, v.x, v.y, v.z);
+  }
+  if (cara) {
+    // cara: { punto, normal } en coordenadas de la piedra. Lo que sobresale del plano se
+    // aplasta contra él.
+    for (let i = 0; i < p.count; i++) {
+      v.fromBufferAttribute(p, i);
+      const fuera = v.clone().sub(cara.punto).dot(cara.normal);
+      if (fuera > 0) v.addScaledVector(cara.normal, -fuera);
+      p.setXYZ(i, v.x, v.y, v.z);
+    }
+  }
+  const plana = g.toNonIndexed();
+  plana.computeVertexNormals();
+  return plana;
+}
+
+function materialDePiedra(color) {
+  return new THREE.MeshLambertMaterial({ color, flatShading: true });
+}
+
+// Pone una piedra en la escena para que su cara quede en `punto` mirando a `normal`.
+// centro: dónde va el centro de la piedra; radio: su tamaño.
+function piedraConCara(azar, centro, radio, punto, normal, color) {
+  const g = geometriaDePiedra(azar, { radio, cara: { punto: punto.clone().sub(centro), normal } });
+  const m = new THREE.Mesh(g, materialDePiedra(color));
+  m.position.copy(centro);
+  m.castShadow = m.receiveShadow = true;
+  return m;
+}
+
+function piedraSuelta(azar, centro, radio, color) {
+  const m = new THREE.Mesh(geometriaDePiedra(azar, { radio, detalle: 2 }), materialDePiedra(color));
+  m.position.copy(centro);
+  m.rotation.y = azar() * Math.PI * 2;
+  m.castShadow = m.receiveShadow = true;
+  return m;
+}
+
+// --- Las plantas
+function geometriaDeSaguaro(azar, alto) {
+  const radio = 0.2 + alto * 0.025;
+  const partes = [];
+  const columna = (r, largo) => {
+    const c = new THREE.CylinderGeometry(r, r * 1.05, largo, 10, 1, true).translate(0, largo / 2, 0);
+    const tapa = new THREE.SphereGeometry(r, 10, 5, 0, Math.PI * 2, 0, Math.PI / 2).translate(0, largo, 0);
+    return [c, tapa];
+  };
+  partes.push(...columna(radio, alto));
+  const brazos = alto > 4 ? 1 + Math.floor(azar() * 4) : 0;
+  for (let i = 0; i < brazos; i++) {
+    const giro = azar() * Math.PI * 2;
+    const desde = alto * (0.45 + azar() * 0.25);
+    const sale = 0.45 + azar() * 0.25;
+    const sube = alto * (0.2 + azar() * 0.2);
+    const r = radio * 0.75;
+    // El codo: un tramo horizontal y luego hacia arriba.
+    const codo = new THREE.CylinderGeometry(r, r, sale, 8, 1, true).rotateZ(Math.PI / 2).translate(sale / 2, desde, 0);
+    const [arriba, tapa] = columna(r, sube);
+    arriba.translate(sale, desde, 0);
+    tapa.translate(sale, desde, 0);
+    for (const g of [codo, arriba, tapa]) partes.push(g.rotateY(giro));
+  }
+  return mergeGeometries(partes.map((g) => g.toNonIndexed()));
+}
+
+function geometriaDeArbusto(azar, radio) {
+  const bolas = [];
+  const n = 5 + Math.floor(azar() * 4);
+  for (let i = 0; i < n; i++) {
+    const r = radio * (0.45 + azar() * 0.3);
+    const a = azar() * Math.PI * 2;
+    const d = radio * 0.55 * azar();
+    bolas.push(new THREE.IcosahedronGeometry(r, 1).scale(1, 0.75, 1)
+      .translate(Math.cos(a) * d, r * 0.6 + azar() * radio * 0.3, Math.sin(a) * d));
+  }
+  return mergeGeometries(bolas);
+}
+
+// El palo verde: tronco y ramas verdes, copa rala amarillo verdosa.
+function crearPaloVerde(azar, base, alto) {
+  const grupo = new THREE.Group();
+  grupo.position.copy(base);
+  const ramas = [];
+  const tronco = new THREE.CylinderGeometry(0.06, 0.1, alto * 0.45, 6).translate(0, alto * 0.22, 0);
+  ramas.push(tronco);
+  for (let i = 0; i < 5; i++) {
+    const largo = alto * (0.35 + azar() * 0.2);
+    const r = new THREE.CylinderGeometry(0.025, 0.05, largo, 5).translate(0, largo / 2, 0)
+      .rotateZ(0.5 + azar() * 0.5).rotateY(azar() * Math.PI * 2).translate(0, alto * 0.4, 0);
+    ramas.push(r);
+  }
+  const madera = new THREE.Mesh(mergeGeometries(ramas.map((g) => g.toNonIndexed())), new THREE.MeshLambertMaterial({ color: COLOR_RAMA_VERDE }));
+  madera.castShadow = true;
+  grupo.add(madera);
+  const copas = [];
+  for (let i = 0; i < 9; i++) {
+    const a = azar() * Math.PI * 2;
+    const d = alto * 0.35 * Math.sqrt(azar());
+    copas.push(new THREE.IcosahedronGeometry(alto * (0.13 + azar() * 0.08), 1).scale(1, 0.6, 1)
+      .translate(Math.cos(a) * d, alto * (0.72 + azar() * 0.22), Math.sin(a) * d));
+  }
+  const copa = new THREE.Mesh(mergeGeometries(copas), new THREE.MeshLambertMaterial({ color: COLOR_PALO_VERDE, flatShading: true }));
+  copa.castShadow = copa.receiveShadow = true;
+  grupo.add(copa);
+  return grupo;
+}
+
+function crearOcotillo(azar, base, alto) {
+  const varas = [];
+  for (let i = 0; i < 11; i++) {
+    const largo = alto * (0.7 + azar() * 0.3);
+    varas.push(new THREE.CylinderGeometry(0.012, 0.03, largo, 4).translate(0, largo / 2, 0)
+      .rotateZ(0.12 + azar() * 0.3).rotateY(azar() * Math.PI * 2));
+  }
+  const m = new THREE.Mesh(mergeGeometries(varas.map((g) => g.toNonIndexed())), new THREE.MeshLambertMaterial({ color: COLOR_OCOTILLO }));
+  m.position.copy(base);
+  m.castShadow = true;
+  return m;
+}
+
+export async function crearEscena(urlLugar) {
+  const lugar = await (await fetch(urlLugar)).json();
+  const cosas = Object.fromEntries(lugar.cosas.map((c) => [c.nombre, {
+    ...c, punto: aEscena(c.posicion), normal: normalDeCara(c.mira, c.inclinacion),
+  }]));
+
+  const escena = new THREE.Scene();
+  const azar = azarConSemilla(1912);
+  const color = () => COLORES_PIEDRA[Math.floor(azar() * COLORES_PIEDRA.length)];
+
+  // --- El suelo: el rincón con detalle; lo lejano, más grueso.
+  const cerca = crearTerreno(80, 160, COLOR_GRAVA);
+  cerca.receiveShadow = true;
+  escena.add(cerca);
+  const lejos = crearTerreno(9000, 300, COLOR_LADERA);
+  lejos.position.y = -0.05; // debajo del de cerca donde se enciman
+  escena.add(lejos);
+  const sierras = crearSierras();
+  escena.add(sierras);
+
+  // --- Las cuatro cosas del contrato.
+  const buena = cosas['piedra-buena'];
+  escena.add(piedraConCara(azar, buena.punto.clone().add(new THREE.Vector3(0.05, -0.5, 0.05)), [0.8, 0.62, 0.72], buena.punto, buena.normal, COLORES_PIEDRA[0]));
+
+  // La grieta: entre la piedra buena y otra al este, con una laja encima. Cabe para dos.
+  const grieta = cosas.grieta;
+  const alEste = grieta.punto.clone().add(new THREE.Vector3(0.86, 0.1, -0.1));
+  const piedraEste = piedraSuelta(azar, alEste, [0.68, 0.58, 0.95], COLORES_PIEDRA[1]);
+  piedraEste.rotation.y = 0; // sin giro al azar: su cara oeste es la pared de la grieta
+  escena.add(piedraEste);
+  const laja = piedraSuelta(azar, grieta.punto.clone().add(new THREE.Vector3(0.2, 0.52, -0.1)), [0.7, 0.14, 0.65], COLORES_PIEDRA[3]);
+  laja.rotation.set(0, 0, 0.12);
+  escena.add(laja);
+  // El fondo de la grieta: oscuro, para que se lea como hueco.
+  const hueco = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.45, 0.9), new THREE.MeshBasicMaterial({ color: '#1d1410' }));
+  hueco.position.copy(grieta.punto).add(new THREE.Vector3(0.08, -0.02, -0.15));
+  hueco.rotation.y = 0.2;
+  hueco.userData.sinSombraDeNubes = true;
+  escena.add(hueco);
+
+  // La piedra peor: una laja baja que mira al oeste-suroeste.
+  const peor = cosas['piedra-peor'];
+  escena.add(piedraConCara(azar, peor.punto.clone().add(new THREE.Vector3(0, -0.32, 0)), [0.75, 0.42, 0.6], peor.punto, peor.normal, COLORES_PIEDRA[2]));
+
+  // El peñasco alto, entre la peor y la sombra: le tapa la mañana a la peor y la tarde a la
+  // sombra. Es decorado: no está en el contrato.
+  const alto = new THREE.Vector3(-0.39, 0.95, -1.29);
+  escena.add(piedraSuelta(azar, alto.clone().setY(0.55), [1.0, 0.95, 0.85], COLORES_PIEDRA[4]));
+  // La saliente que da la sombra: una laja apoyada en el peñasco, volada hacia el noreste.
+  const sombra = cosas.sombra;
+  // Se apoya en el peñasco alto y en una piedra al norte-noreste de la sombra: un abrigo de
+  // roca. La del norte no le quita el sol de la mañana, que viene del este.
+  escena.add(piedraSuelta(azar, sombra.punto.clone().add(new THREE.Vector3(0.3, 0.35, -0.85)), [0.55, 0.75, 0.5], COLORES_PIEDRA[2]));
+  const saliente = piedraSuelta(azar, sombra.punto.clone().add(new THREE.Vector3(-0.25, 1.12, -0.05)), [0.62, 0.2, 0.78], COLORES_PIEDRA[3]);
+  saliente.rotation.set(0.06, 0, -0.1);
+  escena.add(saliente);
+
+  // --- Piedras sueltas alrededor, para que sea un rincón y no un escenario.
+  const sueltas = [
+    [-3.2, -2.6, 0.55], [-2.6, -3.4, 0.35], [4.2, -0.6, 0.5], [4.6, -1.8, 0.8], [2.6, -2.6, 0.4],
+    [-4.4, -0.3, 0.7], [0.3, -3.6, 0.25], [1.4, 3.0, 0.35], [-1.0, 2.0, 0.25], [5.5, -4.0, 0.9],
+    [-6.0, -3.5, 1.0], [-1.6, 0.4, 0.18], [0.7, 0.9, 0.15], [3.2, 2.6, 0.22],
+  ];
+  for (const [e, n, r] of sueltas) {
+    escena.add(piedraSuelta(azar, new THREE.Vector3(e, r * 0.25, -n), [r * 1.2, r * 0.8, r], color()));
+  }
+  // Piedritas: la grava gruesa del suelo.
+  const piedritas = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 0), materialDePiedra('#8a6a52'), 400);
+  const m = new THREE.Matrix4();
+  for (let i = 0; i < piedritas.count; i++) {
+    const x = (azar() - 0.5) * 22, z = -(azar() - 0.3) * 22;
+    const s = 0.03 + azar() * azar() * 0.12;
+    m.compose(new THREE.Vector3(x, alturaDelTerreno(x, z) + s * 0.2, z),
+      new THREE.Quaternion().setFromEuler(new THREE.Euler(azar() * 3, azar() * 3, azar() * 3)),
+      new THREE.Vector3(s * 1.3, s * 0.7, s));
+    piedritas.setMatrixAt(i, m);
+  }
+  piedritas.castShadow = piedritas.receiveShadow = true;
+  escena.add(piedritas);
+
+  // --- Plantas cerca: un saguaro grande a la izquierda, un palo verde detrás a la derecha,
+  // arbustos y un ocotillo.
+  const sag = new THREE.Mesh(geometriaDeSaguaro(azarConSemilla(7), 7.5), new THREE.MeshLambertMaterial({ color: COLOR_SAGUARO }));
+  sag.position.set(-6.5, alturaDelTerreno(-6.5, -9), -9);
+  sag.castShadow = sag.receiveShadow = true;
+  escena.add(sag);
+  escena.add(crearPaloVerde(azar, new THREE.Vector3(5.2, alturaDelTerreno(5.2, -5.5), -5.5), 3.6));
+  escena.add(crearOcotillo(azar, new THREE.Vector3(-4.8, alturaDelTerreno(-4.8, -4.2), -4.2), 3.2));
+  const arbustos = [[-2.8, -1.2, 0.45], [2.9, -3.6, 0.5], [6.5, -1.0, 0.6], [-5.5, 1.5, 0.5], [1.2, 3.2, 0.4], [-0.8, -5.5, 0.6], [4.2, 4.5, 0.55], [-7.5, -6.5, 0.7], [8.5, -7.0, 0.8]];
+  for (const [e, n, r] of arbustos) {
+    const g = geometriaDeArbusto(azar, r);
+    const a = new THREE.Mesh(g, new THREE.MeshLambertMaterial({ color: COLORES_ARBUSTO[Math.floor(azar() * COLORES_ARBUSTO.length)], flatShading: true }));
+    a.position.set(e, alturaDelTerreno(e, -n), -n);
+    a.castShadow = a.receiveShadow = true;
+    escena.add(a);
+  }
+
+  // --- La ladera y el estribo, salpicados de saguaros y arbustos, como en Gates Pass.
+  const geoSaguaro = [3, 5, 8, 11].map((s) => geometriaDeSaguaro(azarConSemilla(s), 6.5));
+  const geoArbusto = geometriaDeArbusto(azarConSemilla(5), 1);
+  const lejanos = geoSaguaro.map((g) => new THREE.InstancedMesh(g, new THREE.MeshLambertMaterial({ color: COLOR_SAGUARO }), 900));
+  const matorral = new THREE.InstancedMesh(geoArbusto, new THREE.MeshLambertMaterial({ color: COLORES_ARBUSTO[0] }), 3000);
+  const cuenta = lejanos.map(() => 0);
+  let nMatorral = 0;
+  const colorArbusto = new THREE.Color();
+  for (let i = 0; i < 9000; i++) {
+    const rumbo = MIRADA + (azar() - 0.5) * 120;
+    const d = 30 + Math.pow(azar(), 1.4) * 1600;
+    const dir = direccionDeRumbo(rumbo);
+    const x = dir.x * d, z = dir.z * d;
+    
+    const y = alturaDelTerreno(x, z);
+    if (azar() < 0.13) {
+      const k = Math.floor(azar() * lejanos.length);
+      if (cuenta[k] >= 900) continue;
+      const s = 0.6 + azar() * 0.6;
+      m.compose(new THREE.Vector3(x, y - 0.1, z), new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), azar() * 6.3), new THREE.Vector3(s, s, s));
+      lejanos[k].setMatrixAt(cuenta[k]++, m);
+    } else if (nMatorral < 3000) {
+      const s = 0.4 + azar() * 0.9;
+      m.compose(new THREE.Vector3(x, y - 0.1, z), new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), azar() * 6.3), new THREE.Vector3(s, s * 0.8, s));
+      matorral.setMatrixAt(nMatorral, m);
+      matorral.setColorAt(nMatorral, colorArbusto.set(COLORES_ARBUSTO[Math.floor(azar() * COLORES_ARBUSTO.length)]));
+      nMatorral++;
+    }
+  }
+  lejanos.forEach((l, k) => { l.count = cuenta[k]; l.castShadow = true; l.receiveShadow = true; escena.add(l); });
+  matorral.count = nMatorral;
+  matorral.castShadow = true;
+  escena.add(matorral);
+
+  // --- La luz: el sol, con sombras nítidas en el rincón (Dixon: sombras de borde duro).
+  const sol = new THREE.DirectionalLight('#ffffff', 2.6);
+  sol.castShadow = true;
+  sol.shadow.mapSize.set(4096, 4096);
+  const c = sol.shadow.camera;
+  c.left = -14; c.right = 14; c.top = 14; c.bottom = -14; c.near = 1; c.far = 120;
+  sol.shadow.bias = -0.0003;
+  sol.shadow.normalBias = 0.02;
+  sol.target.position.set(0.5, 0, -1);
+  escena.add(sol, sol.target);
+  const luzDelCielo = new THREE.HemisphereLight('#bcd4f0', '#b59a78', 0.9);
+  // Para comprobar que lo dibujado y lugar.json dicen lo mismo: ¿le llega el sol a una cosa?
+  const rayo = new THREE.Raycaster();
+  escena.add(luzDelCielo);
+  escena.fog = new THREE.FogExp2('#b4cdea', 0.00012);
+
+  function leDaElSol(nombre, haciaSol) {
+    const c = cosas[nombre];
+    rayo.set(c.punto.clone().addScaledVector(c.normal, 0.03), haciaSol);
+    rayo.far = 200;
+    if (c.normal.dot(haciaSol) <= 0) return false; // el sol le da por detrás a la cara
+    const golpes = rayo.intersectObjects(escena.children, true).filter((g) => g.object.isMesh && !g.object.material.isShaderMaterial && g.object !== sierras);
+    return golpes.length === 0;
+  }
+  function quienTapa(nombre, haciaSol) {
+    const c = cosas[nombre];
+    rayo.set(c.punto.clone().addScaledVector(c.normal, 0.03), haciaSol);
+    const g = rayo.intersectObjects(escena.children, true).find((g) => g.object.isMesh && !g.object.material.isShaderMaterial && g.object !== sierras);
+    if (!g) return null;
+    const p = new THREE.Vector3(); g.object.getWorldPosition(p);
+    return { objeto: g.object.isInstancedMesh ? 'instancias' : g.object.geometry.type, centro: p.toArray().map((v) => +v.toFixed(2)), golpe: g.point.toArray().map((v) => +v.toFixed(2)), distancia: +g.distance.toFixed(2) };
+  }
+
+  return { escena, sol, luzDelCielo, cosas, leDaElSol, quienTapa, sierras };
+}

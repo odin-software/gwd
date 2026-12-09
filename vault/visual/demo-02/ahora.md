@@ -17,7 +17,7 @@ Empieza con el encargo [[m-0013-como-se-ve-el-demo-2|m-0013]] de `master`: la di
 
 **El archivo del lugar está lleno** ([[lugar|El lugar del Demo 2]]) y se le avisó a `master` para que lo revise.
 
-Sigue la primera imagen: el rincón con las piedras, la sierra y el cielo del Demo 1, sin lagartos, para comprobar el encuadre.
+**La primera imagen del rincón**, para comprobar el encuadre: [[2026-12-09-01-primera-imagen|historial]]. Lo dibujado y `lugar.json` cuadran, con diferencias de media hora a lo sumo. Falta que Kendry la vea.
 
 ## Por decidir
 
