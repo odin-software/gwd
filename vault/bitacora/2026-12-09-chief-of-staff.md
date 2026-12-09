@@ -27,3 +27,7 @@ Un agente hizo [[m-0019-el-corte-del-aguacero-por-hora|m-0019]]: una curva de 24
 ## 7. a-0001, el motor en su carpeta
 
 Un agente mudó los sistemas a `motor/` (con `git mv`), con `taller` común para servir y guardar; otro lo revisó sin arreglos (16 huellas iguales en dos arquitecturas, ninguna prueba perdida). Merge `f763087`. Seis cosas que no cupieron limpio van a `arquitecto` en la respuesta. Dos guiones viejos de `vault/recursos` (m-0018, m-0019) quedan marcados para correr sobre `55fa5f4`. `master` cerró m-0017 y m-0019 y mandó [[m-0020-dos-cambios-a-notar-y-reaccionar|m-0020]], que arranca ahora.
+
+## 8. m-0020, dos cambios a notar y reaccionar
+
+Hecho y revisado sin arreglos; merge `3ee2778`. El grande llega primero el 100 % de las mañanas y el chico se la quita pidiéndosela el 97 %. Para mirar con la vista: al salir se enfrían ~4 °C y la mañana fresca dura minutos.
