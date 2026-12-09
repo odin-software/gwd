@@ -2,7 +2,7 @@
 tipo: reglas
 demo: 2
 fecha: 2026-12-08
-estado: forma aprobada; números propuestos, falta el sí de Kendry
+estado: forma aprobada; números aprobados como provisionales
 duena: master
 ---
 
@@ -56,7 +56,7 @@ Es casi la misma forma que [[demo-01-reglas-de-mojarse|mojarse]]: algo a lo que 
 
 ## Segunda parte: los números de los Tucson Mountains
 
-**Propuestos por Claude; falta el sí de Kendry.** Hay pocas mediciones y casi ninguna es de Tucson, así que se dan dos cosas: lo que tiene que salir, que viene de mediciones, y números para empezar, que son de Claude y se ajustan hasta que salga lo primero.
+Propuestos por Claude; Kendry los aprobó el 2026-12-08 como provisionales, hasta verlos correr. Hay pocas mediciones y casi ninguna es de Tucson, así que se dan dos cosas: lo que tiene que salir, que viene de mediciones, y números para empezar, que son de Claude y se ajustan hasta que salga lo primero.
 
 ### Lo que tiene que salir
 
@@ -91,3 +91,4 @@ La piedra buena y la peor son la misma roca: lo que las separa es dónde están 
 - Las mediciones son de Las Vegas (desierto de Mojave) y de piedra volcánica porosa; para la roca de los Tucson Mountains no hay números de sol y sombra lado a lado.
 - De la grieta casi no hay datos.
 - Todos los números para empezar son de Claude.
+- **Qué tan rápido enfría la lluvia a la piedra** no tiene ninguna medición y decide cuánto tardan los entes en volver a salir tras una tormenta. Es el número que Kendry tiene que mirar cuando corra.
