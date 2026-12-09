@@ -56,8 +56,10 @@ for f in sorted(glob.glob(os.path.join(IEM_DIR, "TUS_*.csv"))):
         if not c:
             continue
         t = datetime.strptime(r["valid"], "%Y-%m-%d %H:%M")
-        # El rutinario de Tucson sale a las :53; el resto son especiales.
-        reportes.setdefault(t, ("iem", c, t.minute != 53))
+        # El rutinario de Tucson sale a las :53 (hasta 2007, a las :55); el resto son especiales.
+        rutina = t.minute == 53 or (t.minute == 55 and t.year < 2008)
+        es_speci = r["metar"].lstrip().startswith("SPECI") or not rutina
+        reportes.setdefault(t, ("iem", c, es_speci))
 
 # ---------------------------------------------------------------- descifrar
 RUMBOS = ["N", "NE", "E", "SE", "S", "SW", "W", "NW"]
@@ -112,7 +114,7 @@ def descifrar(t, cuerpo_txt, es_speci):
         lluvia=0, intensidad="", tormenta=0, vc_lluvia=0, vc_ts=0, granizo=0,
         tiempo="", oscuro="", nubes_total="", nubes_bajas="", capas="",
         cb=0, tcu=0, cb_rumbos="",
-        ltg=0, ltg_dsnt=0, ltg_vc=0, ltg_rumbos="", virga=0, virga_rumbos="",
+        ltg=0, ltg_dsnt=0, ltg_rumbos="", virga=0, virga_rumbos="",
         pk_kt="", p_in="", rmk_ts="", mov="",
     )
     capas = []
@@ -207,10 +209,6 @@ def descifrar(t, cuerpo_txt, es_speci):
                     break
             if "DSNT" in cola:
                 d["ltg_dsnt"] = 1
-            if "VC" in cola or "OHD" in cola:
-                d["ltg_vc"] = 1
-            if not cola:
-                d["ltg_vc"] = 1  # 'LTG' solo: en la estación o cerca
             d["ltg_rumbos"] = " ".join(sorted(set(d["ltg_rumbos"].split()) | rumbos_de(cola)))
             continue
         if tok == "VIRGA":

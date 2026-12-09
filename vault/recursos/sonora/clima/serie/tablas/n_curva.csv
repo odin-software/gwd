@@ -4,13 +4,13 @@ invierno,Cargado,1,0.0964,0.1884,72
 invierno,Cargado,2,0.1063,0.1474,70
 invierno,Cargado,3,0.1215,0.2139,71
 invierno,Cargado,4,0.0929,0.1956,70
-invierno,Cargado,5,0.1133,0.1939,69
+invierno,Cargado,5,0.1117,0.1911,70
 invierno,Cargado,6,0.1405,0.2364,73
 invierno,Cargado,7,0.1250,0.1997,72
 invierno,Cargado,8,0.1066,0.1559,71
 invierno,Cargado,9,0.1250,0.1756,68
 invierno,Cargado,10,0.1086,0.1548,61
-invierno,Cargado,11,0.1193,0.1749,54
+invierno,Cargado,11,0.1205,0.1751,55
 invierno,Cargado,12,0.1171,0.1610,47
 invierno,Cargado,13,0.1708,0.1995,37
 invierno,Cargado,14,0.1459,0.2369,33
@@ -22,7 +22,7 @@ invierno,Cargado,19,0.2212,0.4425,13
 invierno,Cargado,20,0.2266,0.4103,16
 invierno,Cargado,21,0.2133,0.2868,17
 invierno,Cargado,22,0.2011,0.2936,23
-invierno,Cargado,23,0.1317,0.2166,28
+invierno,Cargado,23,0.1337,0.2156,29
 invierno,De temporal,0,0.3142,0.3812,153
 invierno,De temporal,1,0.3546,0.4044,147
 invierno,De temporal,2,0.3478,0.4116,142
@@ -34,43 +34,43 @@ invierno,De temporal,7,0.6854,0.7358,119
 invierno,De temporal,8,0.7460,0.7661,109
 invierno,De temporal,9,0.7506,0.7655,105
 invierno,De temporal,10,0.7175,0.7375,100
-invierno,De temporal,11,0.6194,0.6541,99
+invierno,De temporal,11,0.6146,0.6486,101
 invierno,De temporal,12,0.6528,0.6805,106
 invierno,De temporal,13,0.6102,0.6334,105
 invierno,De temporal,14,0.6204,0.6334,106
 invierno,De temporal,15,0.5981,0.6130,109
 invierno,De temporal,16,0.5099,0.5257,115
-invierno,De temporal,17,0.4858,0.5114,122
+invierno,De temporal,17,0.4854,0.5108,123
 invierno,De temporal,18,0.3756,0.4169,124
 invierno,De temporal,19,0.3693,0.3987,130
 invierno,De temporal,20,0.3667,0.3829,135
 invierno,De temporal,21,0.3197,0.3528,140
 invierno,De temporal,22,0.2484,0.2809,146
-invierno,De temporal,23,0.2925,0.3158,156
+invierno,De temporal,23,0.2907,0.3137,157
 invierno,Tranquilo,0,0.0373,0.0476,3008
 invierno,Tranquilo,1,0.0360,0.0465,3022
 invierno,Tranquilo,2,0.0360,0.0477,3024
 invierno,Tranquilo,3,0.0344,0.0493,3033
 invierno,Tranquilo,4,0.0378,0.0489,3033
-invierno,Tranquilo,5,0.0359,0.0482,3036
+invierno,Tranquilo,5,0.0359,0.0482,3042
 invierno,Tranquilo,6,0.0348,0.0442,3045
 invierno,Tranquilo,7,0.0302,0.0393,3050
 invierno,Tranquilo,8,0.0257,0.0336,3051
 invierno,Tranquilo,9,0.0185,0.0284,3051
 invierno,Tranquilo,10,0.0200,0.0292,3053
-invierno,Tranquilo,11,0.0203,0.0294,3047
+invierno,Tranquilo,11,0.0203,0.0293,3054
 invierno,Tranquilo,12,0.0269,0.0369,3062
 invierno,Tranquilo,13,0.0304,0.0411,3068
 invierno,Tranquilo,14,0.0339,0.0497,3075
 invierno,Tranquilo,15,0.0333,0.0492,3083
 invierno,Tranquilo,16,0.0388,0.0556,3086
-invierno,Tranquilo,17,0.0340,0.0534,3079
+invierno,Tranquilo,17,0.0340,0.0534,3085
 invierno,Tranquilo,18,0.0285,0.0485,3081
 invierno,Tranquilo,19,0.0330,0.0477,3079
 invierno,Tranquilo,20,0.0330,0.0506,3070
 invierno,Tranquilo,21,0.0349,0.0479,3069
 invierno,Tranquilo,22,0.0332,0.0481,3058
-invierno,Tranquilo,23,0.0336,0.0475,3045
+invierno,Tranquilo,23,0.0338,0.0477,3051
 monzon,Cargado,0,0.0277,0.0670,420
 monzon,Cargado,1,0.0170,0.0645,438
 monzon,Cargado,2,0.0294,0.0707,457

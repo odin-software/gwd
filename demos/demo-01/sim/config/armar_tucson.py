@@ -174,7 +174,7 @@ for a in ANIMOS:
         lluvia_animo[a][e]["no_llegan_por_dia"] = r(nl[(e, a)]["no_llegan_por_dia_30km"], 2)
         lluvia_animo[a][e]["no_llegan_hora"] = hora_no_llegan[a]
 
-# Hacia dónde: los rumbos de los rayos lejanos (LTG DSNT) de abril a septiembre, en ocho abanicos.
+# Hacia dónde: los rumbos de todos los rayos con rumbo (LTG, LTG DSNT, VC) de abril a septiembre, en ocho abanicos.
 rb = {(f["epoca"], f["franja"]): f for f in leer("c_rumbos_rayos.csv")}
 CENTRO = {"N": 0, "NE": 45, "E": 90, "SE": 135, "S": 180, "SW": 225, "W": 270, "NW": 315}
 

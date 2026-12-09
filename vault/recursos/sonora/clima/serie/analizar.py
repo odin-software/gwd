@@ -497,8 +497,6 @@ nlp = NL.groupby("fecha").size().reindex(C.index).fillna(0)
 c1n = pd.DataFrame({"dias": C.groupby(["epoca", "animo"]).size(),
                     "no_llegan_por_dia_16km": nlp.groupby([C["epoca"], C["animo"]]).mean()})
 c1n["no_llegan_por_dia_30km"] = c1n["no_llegan_por_dia_16km"] * 3.5
-# Los mismos días, contados con rayos lejanos sin lluvia aquí (otra vara, para comparar).
-lh = H["ltg_dsnt"].reindex(idx).fillna(0).to_numpy().astype(bool) & ~en_ep
 c1n = c1n.reindex(pd.MultiIndex.from_product([EPOCAS, ORDEN], names=["epoca", "animo"]))
 guardar(c1n, "c_no_llegan.csv")
 hn = pd.crosstab(NL["h_ini"], NL["animo"]).reindex(index=range(24), columns=ORDEN).fillna(0)
