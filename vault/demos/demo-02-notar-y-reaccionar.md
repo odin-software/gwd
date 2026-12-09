@@ -41,6 +41,7 @@ En el Demo 1 los datos van en una sola dirección: el clima no sabe del muro, el
   - Fuera a propósito: que el chico se resista, las persecuciones y las peleas.
 - **El calor de cada sitio lo calcula un sistema aparte, del mundo: "el calor de las cosas".** No sabe que existen lagartos. Lee el clima (aire, sol, nubes, lluvia) y le deja a cada sitio cuánto sol le da y qué tan caliente está su superficie, con memoria: la piedra tarda en calentarse y en enfriarse. Lo que trae cada sitio (hacia dónde mira, qué le tapa el sol, qué tan gruesa es la piedra) va en la configuración. Los seres solo lo leen. Propuesta de Claude; Kendry: "Sí."
 - **Los sistemas del Demo 2 son cuatro:** tiempo (el mismo), clima (el mismo código con los números de Tucson), el calor de las cosas (nuevo) y notar y reaccionar (nuevo). Mojarse queda apagado.
+- **Un ser decide con una lista en orden.** Cada ser trae lo que le importa, ordenado; manda lo primero que no está resuelto. El orden y los números son de cada ser y van en la configuración. Para los dos lagartos: (1) no pasarse de calor: a la sombra o a la grieta; (2) no andar frío: se queda en la grieta y sale cuando hay una piedra al sol que le sirva; (3) ceder ante quien se quita, si le hace el despliegue; (4) lo demás: ya caliente, comer o vigilar. Comer es solo irse un rato de la piedra y volver, sin hambre ni comida de verdad: es lo que deja libre la piedra. Propuesta de Claude, que la prefirió a sumar pesos porque en cada momento se puede decir por qué el ser está donde está; Kendry: "Sí, está bien."
 
 ## Una observación para después
 
@@ -49,5 +50,4 @@ Kendry preguntó si mojarse es un sistema parecido al calor de las cosas. Sí: l
 ## Lo que falta decidir
 
 - Cómo queda escrito en el contrato: los datos de cada sitio (sol, calor, cuántos caben, quién está) y los de cada ser.
-- Cómo decide un ser entre dos cosas que quiere a la vez.
 - Qué tiene que poder notarse en la vista. Eso va a `visual` cuando la definición esté.
