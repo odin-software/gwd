@@ -15,11 +15,11 @@ Empieza con el encargo [[m-0013-como-se-ve-el-demo-2|m-0013]] de `master`: la di
 
 ## Ahora
 
-**Los lagartos** (Kendry, 2026-12-09: "sería los lagartos, sí"). Las referencias están en [[referencias-lagartos|Referencias de los lagartos]], con dos preguntas: cómo se distinguen de un vistazo y cómo se mueven.
+**Los lagartos** (Kendry, 2026-12-09: "sería los lagartos, sí"). Las referencias están en [[referencias-lagartos|Referencias de los lagartos]], con dos preguntas: cómo se distinguen de un vistazo y cómo se mueven. Mientras tanto, la vista ya corre con la simulación y con lagartos provisionales ([[2026-12-09-02-lagartos-provisionales|historial]]). Desde la cámara baja casi no se ven.
 
 El encuadre de la [[2026-12-09-01-primera-imagen|primera imagen]] está bien (Kendry: "el encuadre está ok, pero necesitamos pulir mejor eso, y que tenga más sentido").
 
 ## Por decidir
 
-1. **Que el rincón tenga más sentido.** Lectura de Claude: hoy son bolas sueltas sobre arena plana, y la laja del abrigo parece un hongo. En Signal Hill (b1, b2) es un montón de peñascos apoyados unos en otros, que sale de una ladera de grava. Recomendación: rehacerlo así, con las cuatro cosas en el mismo sitio, después de los lagartos.
+1. **Que el rincón tenga más sentido, y desde dónde se mira.** Con los lagartos provisionales se vio que desde 1.15 m casi no se ven: las caras están en lo alto de las piedras. Lectura de Claude: hoy son bolas sueltas sobre arena plana, y la laja del abrigo parece un hongo. En Signal Hill (b1, b2) es un montón de peñascos apoyados unos en otros, que sale de una ladera de grava. Recomendación: rehacerlo así, con las cuatro cosas en el mismo sitio, después de los lagartos.
 2. **Cómo se deja ver qué tan caliente está cada piedra**: en la escena, en el panel del taller o en los dos.

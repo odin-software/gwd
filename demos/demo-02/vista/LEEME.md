@@ -4,7 +4,9 @@ El rincón de rocas en los Tucson Mountains ([[v-0012-el-encuadre-del-demo-2|V-0
 
 - `servir.sh`: sirve `demos/demo-02/` y `/motor/vista/` en http://127.0.0.1:8126/vista/ y en la dirección de Tailscale (D-0018), con `motor/vista/servir.py`. Nunca la raíz del repositorio.
 - `escena.js`: el terreno, las piedras, las plantas y la luz. Las cuatro cosas salen de `../contrato/lugar.json`.
-- `sol.js`: el sol de Tucson, mientras no haya simulación.
-- `main.js`: la cámara, el cielo y el cuadro. Parámetros: `?fecha=2026-07-20&hora=09:30&ritmo=60&nubes=0.2&viento=8`; para mirar de otro lado, `?ojo=x,y,z&mirada=grados&cabeceo=grados&ancho=grados`.
+- `fuente.js`: los datos de la simulación (`demos/demo-02/sim`, puerto 8127, por `/estado` y `/flujo`); si no responde, un cielo fijo con el sol de `sol.js`.
+- `lagartos.js`: los lagartos, **provisionales** (formas simples) hasta que se decida el elemento.
+- `sol.js`: el sol de Tucson.
+- `main.js`: la cámara, el cielo y el cuadro. Parámetros: `?fecha=2026-06-15&hora=09:30&ritmo=60` (con la simulación son órdenes: le cambian el reloj a todos), `?fuente=ejemplo&nubes=0.2&viento=8` sin simulación, `?panel=0`; para mirar de otro lado, `?ojo=x,y,z&mirada=grados&cabeceo=grados&ancho=grados`.
 - `herramientas/lugar.py`: arma `lugar.json` y cuenta las horas de sol de cada cosa.
 - `herramientas/capturar.mjs`: capturas a varias horas; `--evaluar='vista.horasDeSol("grieta","2026-06-21")'` compara lo dibujado con el archivo.

@@ -1,13 +1,15 @@
-// Demo 2 — la vista. Primera pasada: el rincón, la luz del sol de Tucson y el cielo del
-// motor (motor/vista/, el mismo del Demo 1 con otra configuración: D-0026, A-0002). Sin lagartos y sin simulación todavía:
-// el sol sale de sol.js y el resto del cielo de los parámetros.
+// Demo 2 — la vista. El rincón, la luz del sol de Tucson, el cielo del motor (motor/vista/,
+// el mismo del Demo 1 con otra configuración: D-0026, A-0002) y los lagartos PROVISIONALES,
+// con los datos de la simulación (demos/demo-02/sim, puerto 8127). Si la simulación no
+// responde, un cielo fijo y sin lagartos.
 //
 // Parámetros, para capturas y pruebas:
-//   ?fecha=2026-07-20   el día (por defecto, el 20 de julio)
-//   ?hora=08:30         la hora de Tucson (por defecto, la hora real de Tucson)
-//   ?ritmo=60           velocidad; ritmo=0 deja el tiempo quieto
-//   ?nubes=0.2          cuánta nube (0 a 1)
-//   ?viento=8           km/h, para que las nubes corran
+//   ?fecha=2026-07-20   el día (con la simulación, salta a esa fecha)
+//   ?hora=08:30         la hora de Tucson (con la simulación, salta a esa hora)
+//   ?ritmo=60           velocidad; ritmo=0 deja el tiempo quieto (con la simulación, son órdenes)
+//   ?fuente=ejemplo     sin simulación; entonces ?nubes=0.2 y ?viento=8 dan el cielo
+//   ?sim=http://...     otra dirección de la simulación
+//   ?panel=0            sin el panel del taller
 
 import * as THREE from 'three';
 import { crearEscena, direccionDelSol, MIRADA, CAMARA } from './escena.js';
@@ -15,10 +17,10 @@ import { diaDelAno, solEn } from './sol.js';
 import { crearCielo, coloresDelMomento, claridad, horizonteHacia } from '/motor/vista/cielo.js';
 import { crearNubes } from '/motor/vista/nubes.js';
 import { crearCortina } from '/motor/vista/cortina.js';
+import { crearFuente } from './fuente.js';
+import { crearLagartos } from './lagartos.js';
 
 const parametros = new URLSearchParams(location.search);
-const fecha = parametros.get('fecha') || '2026-07-20';
-const dia = diaDelAno(fecha);
 
 function minutoInicial() {
   const h = parametros.get('hora');
@@ -57,6 +59,7 @@ partes.escena.traverse((o) => {
   if (o.material?.isMeshLambertMaterial && !o.material.userData.sinSombraDeNubes) nubes.sombrear(o.material);
 });
 partes.escena.add(cielo.malla);
+const lagartos = crearLagartos(partes.escena, partes.cosas);
 
 function ajustarTamano() {
   const ancho = window.innerWidth;
@@ -71,18 +74,39 @@ function ajustarTamano() {
 window.addEventListener('resize', ajustarTamano);
 ajustarTamano();
 
-// Lo que daría la simulación, mientras no exista: el sol de verdad y un cielo fijo.
-function datos(minuto) {
-  const s = solEn(dia, minuto);
-  return {
-    minuto,
-    sol_altura: s.altura,
-    sol_rumbo: s.rumbo,
-    nubes: Number(parametros.get('nubes') ?? 0.15),
-    lluvia: 0,
-    viento_fuerza: Number(parametros.get('viento') ?? 8),
-    viento_rumbo: 200,
-  };
+const fuente = await crearFuente(parametros, reloj);
+if (fuente.tipo === 'sim') {
+  // Lo que pide la dirección se le manda a la simulación como órdenes.
+  const r = parametros.get('ritmo');
+  if (r === '0') await fuente.orden({ orden: 'pausar' });
+  else if (r) await fuente.orden({ orden: 'ritmo', valor: Number(r) });
+  if (parametros.get('hora') || parametros.get('fecha')) {
+    const m = Math.floor(parametros.get('hora') ? minutoInicial() : reloj.minuto);
+    const f = parametros.get('fecha') || fuente.fecha();
+    await fuente.orden({ orden: 'ir_a', momento: `${f}T${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}` });
+  }
+}
+
+// La lluvia de lejos: de rumbo y distancia al plano de la escena (km).
+const aPlano = (a) => {
+  const r = (a.rumbo * Math.PI) / 180;
+  return { x: Math.sin(r) * a.distancia, z: -Math.cos(r) * a.distancia, fuerza: a.fuerza };
+};
+
+// El panel del taller: lo que no se pinta (V-0006), como texto.
+const panel = document.getElementById('taller');
+if (parametros.get('panel') === '0') panel.remove();
+let ultimoPanel = 0;
+function escribirPanel(d) {
+  if (!panel.isConnected || performance.now() - ultimoPanel < 250) return;
+  ultimoPanel = performance.now();
+  const h = Math.floor(d.minuto / 60), m = Math.floor(d.minuto % 60);
+  const hora = `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
+  const lineas = [`${fuente.fecha()} ${hora}  ·  ${fuente.tipo === 'sim' ? `simulación, ritmo ${reloj.ritmo}${reloj.pausado ? ', en pausa' : ''}` : 'sin simulación'}`];
+  if (d.temperatura !== undefined) lineas.push(`aire ${d.temperatura.toFixed(1)} °C  ·  nubes ${d.nubes.toFixed(2)}  ·  rayos ${d.rayos}`);
+  for (const c of d.cosas || []) lineas.push(`${c.nombre.padEnd(13)} sol ${c.sol.toFixed(2)}  ${c.calor.toFixed(1).padStart(5)} °C  ${c.entes.join(', ')}`);
+  for (const e of d.entes || []) lineas.push(`${e.nombre.padEnd(11)} ${e.donde.padEnd(13)} ${e.hace.padEnd(13)} ${e.calor.toFixed(1).padStart(5)} °C  manda ${e.manda}${e.ante ? `  ante ${e.ante}` : ''}`);
+  panel.textContent = lineas.join('\n');
 }
 
 const colorSierra = new THREE.Color('#7d7f9e');
@@ -95,7 +119,7 @@ function pintar(d, dt, segundosSimulados) {
   cielo.actualizar(colores, haciaSol);
   nubes.actualizar(d, colores, haciaSol, dia01, segundosSimulados);
   const fuerzaSol = THREE.MathUtils.smoothstep(d.sol_altura, -3, 6);
-  cortina.actualizar(0, [], colores, fuerzaSol, dia01);
+  cortina.actualizar(d.lluvia || 0, (d.lluvia_cerca || []).map(aPlano), colores, fuerzaSol, dia01);
   const horizonteDeFrente = horizonteHacia(colores, haciaSol, MIRADA);
 
   const sobreHorizonte = THREE.MathUtils.smoothstep(d.sol_altura, -1, 4);
@@ -112,6 +136,8 @@ function pintar(d, dt, segundosSimulados) {
   const sierra = colorSierraNoche.clone().lerp(colorSierra, dia01);
   partes.sierras.material.color.copy(sierra).lerp(horizonteDeFrente, 0.35 + colores.tapado * 0.4);
 
+  lagartos.actualizar(d, dt);
+  escribirPanel(d);
   render.render(partes.escena, camara);
 }
 
@@ -121,7 +147,7 @@ function cuadro(ahora) {
   antes = ahora;
   const segundosSimulados = reloj.pausado ? 0 : dt * reloj.ritmo;
   reloj.minuto = (reloj.minuto + segundosSimulados / 60) % 1440;
-  pintar(datos(reloj.minuto), dt, segundosSimulados);
+  pintar(fuente.datos(reloj.minuto), dt, segundosSimulados);
   window.vista.cuadros++;
   requestAnimationFrame(cuadro);
 }
@@ -140,7 +166,7 @@ function horasDeSol(nombre, fechaPrueba) {
   const t = (m) => `${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')}`;
   return tramos.map(([a, b]) => `${t(a)}–${t(b)}`).join(', ') || 'nunca';
 }
-window.vista = { reloj, partes, camara, horasDeSol, listo: true, cuadros: 0, ocupada: () => false };
+window.vista = { reloj, partes, camara, lagartos, horasDeSol, fuente: fuente.tipo, fecha: () => fuente.fecha(), listo: true, cuadros: 0, ocupada: () => fuente.ocupada() };
 requestAnimationFrame(cuadro);
 window.vista.quienTapa = (nombre, fechaPrueba, hora) => {
   const s = solEn(diaDelAno(fechaPrueba), hora * 60);

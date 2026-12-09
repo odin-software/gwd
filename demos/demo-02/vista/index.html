@@ -7,6 +7,8 @@
 <style>
   html, body { margin: 0; height: 100%; background: #0b0e14; overflow: hidden; }
   #lienzo { display: block; width: 100vw; height: 100vh; }
+  #taller { position: fixed; left: 12px; bottom: 12px; margin: 0; padding: 8px 10px; border-radius: 8px;
+    background: rgba(16, 20, 28, 0.62); color: #eef1f5; font: 11px/1.45 ui-monospace, Menlo, monospace; white-space: pre; }
 </style>
 <script type="importmap">
 { "imports": {
@@ -17,6 +19,7 @@
 </head>
 <body>
 <canvas id="lienzo"></canvas>
+<pre id="taller"></pre>
 <script type="module" src="main.js"></script>
 </body>
 </html>
