@@ -26,7 +26,7 @@ Dos partes en la misma carpeta:
 
 ## Las reglas
 
-- El motor no lee archivos de ningún demo, y no importa ningún demo (`grep -r 'gwd/demo-0' motor/` no da nada).
+- El motor no lee archivos de ningún demo, y no importa ningún paquete de un demo: buscar `gwd/demo-` dentro de `motor/` no da nada en el código.
 - Sus pruebas usan mundos de prueba propios: `config/pruebas/inventado.json` (dos ánimos, tres épocas, otro lugar) y `config/pruebas/charco.json`. Las que miden Santo Domingo o Tucson están en su demo.
 - **Si se escriben cuentas nuevas:** cada producto que se suma va dentro de `float64(...)`, los ángulos salen de `cuentas` (no de `math.Sin`), y las potencias y exponenciales de `tender.Exp`. Si no, arm64 y amd64 dan días distintos en el último decimal. Las huellas de cada demo lo vigilan.
 
