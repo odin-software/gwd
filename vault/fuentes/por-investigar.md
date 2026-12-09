@@ -69,6 +69,7 @@ De [[un-dia-de-clima-en-santo-domingo|Un día de clima en Santo Domingo]], 2026-
 - **Hasta dónde se ve llover desde una azotea** (30 km) y que los aguaceros a la vista crecen con el terreno que se ve (por 3.5). Números de Claude en [[demo-01-reglas-del-clima|Las reglas del clima]].
 - **Hacia dónde se mueven los aguaceros en Santo Domingo.** Ningún parte lo dice; se usa una pista de Puerto Rico.
 - **Que varios lagartos comparten una misma grieta.** De memoria de Claude, 2026-12-09; con eso se recomendó que en la grieta del Demo 2 quepan dos.
+- **Si la simulación y la vista de un demo caben en una máquina chica** (una Raspberry Pi o parecida) dentro de un marco con pantalla táctil. Para el terrario de [[ecosistema|El ecosistema de GWD]], 2026-12-09.
 - **Microcontrôland, a fondo:** cómo están hechas las redes de sus habitantes y cómo se genera su periódico. Primera pasada en [[microcontroland|Microcontrôland]].
 - **Los números de notar y reaccionar que no están medidos** (a cuánto deja el sol cada lagarto y a cuánto vuelve, el máximo del espinoso, el ritmo de sus cuerpos, desde cuándo pueden desplegar). De Claude, en [[demo-02-reglas-de-notar-y-reaccionar|Las reglas de notar y reaccionar]], 2026-12-09.
 - **Los números para empezar del calor de las cosas** (cuánto sol deja pasar un cielo cubierto, desde qué altura calienta de lleno, el ritmo de una piedra, de una grieta, y cuánto enfría la lluvia). De Claude, en [[demo-02-reglas-del-calor-de-las-cosas|Las reglas del calor de las cosas]], 2026-12-08.

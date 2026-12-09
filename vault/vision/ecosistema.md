@@ -30,6 +30,20 @@ Nada de aquí es un compromiso ni cambia la regla de un demo a la vez. Es el map
 | **El mundo alrededor del mundo** | Almanaque, mapa, récords, instituciones. | De Microcontrôland | Idea. Fácil de hacer de más; para cuando haya un mundo que lo merezca. |
 | **La landing, gwd.systems** | La puerta. | Kendry | La trabaja en otro lugar, con [[brief-para-gwd-systems|el brief]]. |
 
+## El terrario, más de cerca
+
+Kendry, el 2026-12-09:
+
+> "Porque podría ser hasta un portacuadro que de verdad esté corriendo lo que se vea dentro y la interacción sea simplemente que el usuario pueda darle para ver detalles en una pantalla touch y así."
+
+Lo que Claude ve en eso:
+
+- **Encaja con la visión tal cual:** quien mira puede acercarse, pero nunca interviene. Tocar para ver detalles es acercarse.
+- **El detalle ya existe.** El contrato del Demo 2 trae `manda` y `calor` para el taller, "para ver por qué el ente está donde está". Tocar un lagarto y ver eso es el taller, puesto en la mano de quien mira.
+- **El cuadro corre el mundo**, no muestra un video ni lo recibe de afuera. Que la simulación y la vista quepan en una máquina chica dentro de un marco está sin verificar.
+
+Por decidir: si cada cuadro es un mundo único o una ventana al mismo mundo.
+
 ## Las palabras de Kendry
 
 > "Todas las cosas, mientras encajen con la visión de GWD. Yo incluso quisiera que hasta pueda ser una herramienta en que alguien describa un mundo y se le pueda generar, aunque falte lo visual o algo. Pero sí quiero que hablemos y veamos qué cosas vacanas más podemos hacer, porque hasta por ejemplo de que creemos micro ecosistemas con animales full simulados, tiene mucho sentido y así, son muchas posibilidades."
