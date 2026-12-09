@@ -179,6 +179,10 @@ type Temperatura struct {
 	// menos de 1. Si falta, vale 0.
 	ArrastreDelDia float64                 `json:"arrastre_del_dia,omitempty"`
 	Aguacero       map[string][][2]float64 `json:"aguacero"` // época: minutos desde que empieza, grados
+	// Punto 5: por época, 24 números, uno por hora del día (de 0:00 a 23:00): qué parte de
+	// Aguacero corta un aguacero que empieza a esa hora. Entre dos horas se pasa en línea recta.
+	// Si falta, vale 1 a toda hora.
+	AguaceroPorHora map[string][]float64 `json:"aguacero_por_hora,omitempty"`
 }
 
 // Viento: regla 5.
@@ -290,6 +294,16 @@ func (c *Config) Validar() error {
 		}
 		if len(c.Temperatura.Aguacero[n]) == 0 {
 			return fmt.Errorf("clima: falta el efecto del aguacero en la temperatura de %s", n)
+		}
+		if ph := c.Temperatura.AguaceroPorHora; ph != nil {
+			if len(ph[n]) != 24 {
+				return fmt.Errorf("clima: aguacero_por_hora de %s necesita 24 números", n)
+			}
+			for h, x := range ph[n] {
+				if !(x >= 0) {
+					return fmt.Errorf("clima: aguacero_por_hora de %s, hora %d: no puede ser negativo", n, h)
+				}
+			}
 		}
 		v, ok := c.Viento.PorEpoca[n]
 		if !ok || len(v.Fuerza) != 24 || len(v.Rumbo) != 24 || len(v.Calma) != 24 {

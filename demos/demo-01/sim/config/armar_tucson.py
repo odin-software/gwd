@@ -10,6 +10,8 @@ Fuentes (todas dentro del repositorio):
   KTUS 2005-2025 (vault/construccion/investigacion/m-0014/clima-de-tucson.md).
 - Normales 1991-2020 de KTUS (vault/construccion/investigacion/m-0012/lugar-y-clima.md), llevadas a
   las de un día seco con tablas/t_dia_seco.csv (m-0016).
+- vault/recursos/m-0018/caida_tucson.csv (el corte del aguacero por hora, m-0019; ver
+  corte_por_hora.py).
 
 Las épocas: primavera (abr-jun) y monzón (jul-sep), que son las del Demo 2, e invierno (oct-mar).
 El invierno está fuera del demo: se cuenta con el mismo método para que la simulación corra el año
@@ -21,7 +23,11 @@ import csv
 import json
 import math
 import os
+import sys
 from collections import defaultdict
+
+sys.dont_write_bytecode = True  # que importar corte_por_hora no deje __pycache__ en config/
+import corte_por_hora  # noqa: E402
 
 RAIZ = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "..", ".."))
 TAB = os.path.join(RAIZ, "vault", "recursos", "sonora", "clima", "serie", "tablas")
@@ -297,6 +303,13 @@ for e in EPOCAS:
     aguacero_t[e] = [[-240, 0.0], [-180, r(a[-3], 2)], [-120, r(a[-2], 2)], [-60, r(a[-1], 2)], [0, r(a[-1], 2)],
                      [30, r(a[1], 2)], [60, r(a[1], 2)], [120, r(a[2], 2)], [180, r(a[3], 2)], [240, r(a[4], 2)],
                      [360, r(a[6], 2)], [480, r(a[8], 2)], [720, r(a[12], 2)], [1080, 0.0]]
+# Regla 4, punto 5 (D-0030, m-0019): qué parte de ese corte le toca a un aguacero según la hora en
+# que empieza. El corte se midió con los que empiezan de 11:00 a 20:00; ahí la curva vale 1 en
+# promedio. En el monzón, de noche queda en 0.3 a 0.4: el escalón de 1.5 a 2 °C de las noches de
+# Tucson. La primavera tiene pocos aguaceros aislados (de 1 a 11 por hora de inicio) y lleva la
+# curva del monzón. El invierno, la suya: de noche, 0 (corte_por_hora.py).
+aguacero_por_hora = corte_por_hora.curvas(RAIZ, "tucson", aguacero_t, range(11, 21))
+aguacero_por_hora["primavera"] = aguacero_por_hora["monzon"]
 
 # --- Regla 5 ---------------------------------------------------------------------
 vv = defaultdict(dict)
@@ -377,6 +390,7 @@ config = {
             "desvio_del_dia": DESVIO_TEMPERATURA,
             "arrastre_del_dia": ARRASTRE_TEMPERATURA,
             "aguacero": aguacero_t,
+            "aguacero_por_hora": aguacero_por_hora,
         },
         "viento": {
             # El aeropuerto tal cual (Santo Domingo llevaba 0.8 por la ciudad; aquí no hay

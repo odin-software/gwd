@@ -119,11 +119,11 @@ go run ./cmd/dia -fecha 2026-06-15 -paso 10  # un día a ojo
 
 `go test ./...` corre: saltar contra llegar (con el lugar del contrato y con el inventado, cruzando el reinicio); volver atrás; que el reinicio no se note; que en ninguna cosa haya más entes de los que caben; que una hora de reinicio de día no se acepte; las comprobaciones de la configuración de los entes; que lo repasado de las cosas se olvide siempre igual; las palabras del mundo inventado; las huellas de una semana de abril y una de agosto de 2026; lo que tiene que salir, sobre tres tramos de años (2026-27, 2150-51, 2400-01); la regla 1 y las reglas 2 a 4 con un mundo de mentira; y el servidor (contrato, órdenes, temporada, Host, Origin y CSV).
 
-**Huella de la temporada 2026**, cada 10 minutos, igual en darwin/arm64 y darwin/amd64 (Rosetta), Go 1.24.2, el 2026-12-09:
+**Huella de la temporada 2026**, cada 10 minutos, igual en darwin/arm64 y darwin/amd64 (Rosetta), Go 1.24.2, el 2026-12-09 (otra vez el mismo día con m-0019, el corte del aguacero por hora del clima del Demo 1):
 
 ```
-huella exacta:     4df296853d52556bea0befb8eabaa41325ec51d079bd73deb6032ee342cbbb94
-huella redondeada: 2e4e51ca3af565c982732a6354e233d9885d839e4abd0739cfded688f03287cc
+huella exacta:     46dfe2d092416d699b7c1ef49c6ffb6e87d56079f503b6f536e0ccfbb92e7239
+huella redondeada: 2999cbf98520e6347589beae3a750d811231389c917d0a3ffd6df5721f470a59
 ```
 
 **Si se escriben cuentas nuevas:** igual que en el Demo 1, cada producto que se suma va dentro de `float64(...)`, y los ángulos salen de `cuentas` del Demo 1. Las potencias y exponenciales, de `tender.Exp`, no de `math.Exp` ni `math.Pow`.
