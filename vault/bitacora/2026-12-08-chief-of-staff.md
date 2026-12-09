@@ -45,3 +45,7 @@ Kendry preguntó cómo iba la simulación. Claude contestó que no había códig
 ## 10. m-0012, el desierto de Sonora
 
 `master` mandó [[m-0012-el-desierto-de-sonora|m-0012]], investigación para el Demo 2, aprobada por Kendry. Dos agentes en paralelo: uno el lugar y el clima (puntos 1–3), otro los seres y la piedra (4–6); el segundo juntó las dos partes en [[el-desierto-de-sonora|El desierto de Sonora]], la nota que Kendry lee. Claude corrigió una línea (KTUS tiene partes desde 1928 en el archivo, pero solo se comprobaron completos desde 1995). Recomendado: Tucson Mountains con KTUS; chuckwalla y lagarto espinoso. desertmuseum.org bloqueó las lecturas automáticas: queda para leer a mano.
+
+## 11. m-0014, el clima de Tucson contado
+
+`master` cerró m-0012 (Kendry aprobó Tucson Mountains y chuckwalla + espinoso, y dejó un comentario en la nota, commit `ba01208`) y mandó [[m-0014-el-clima-de-tucson-contado|m-0014]]. Un agente en worktree bajó KTUS 2005–2025, armó `armar_tucson.py` → `tucson.json` sin tocar Go, y escribió [[clima-de-tucson|El clima de Tucson]]. Revisó otro agente: sin errores de cálculo; partes de IEM a las :55 de 2005–2007 mal clasificados y frases de la nota que no cuadraban; arreglado sin cambiar números principales. El skill `code-review` corrió desde la carpeta principal y no vio la rama: el revisor lo hizo a mano. Claude hizo el merge (`a28c614`); pruebas pasan y la huella de 2026 sigue en `689263b7…8c23`.

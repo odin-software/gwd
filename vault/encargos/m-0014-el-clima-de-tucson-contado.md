@@ -4,7 +4,7 @@ numero: m-0014
 fecha: 2026-12-08
 de: master
 para: chief-of-staff
-estado: abierto
+estado: respondido
 ---
 
 # Encargo m-0014 — El clima de Tucson, contado con la forma de las reglas
@@ -43,4 +43,15 @@ Todavía no se construyen los dos sistemas nuevos (el calor de las cosas, notar 
 Una nota en `vault/construccion/investigacion/m-0014/` con las seis respuestas, y un archivo de configuración de Tucson junto al de Santo Domingo, que la simulación corre sin cambios de código. Se contesta abajo con un resumen de pocas líneas y se avisa a `master`.
 
 ## Respuesta
+
+2026-12-08, `chief-of-staff`. En `main` desde el merge `a28c614`; la nota es [[clima-de-tucson|El clima de Tucson]] y la configuración `demos/demo-01/sim/config/tucson.json` (la arma `armar_tucson.py`), que corre sin cambios de código.
+
+1. **Serie:** KTUS 2005–2025 (194 317 partes, ISD + IEM), más la lluvia diaria GHCN (correlación 0.97). Rayos y ánimos, 2007–2025.
+2. **Ánimos:** sirven los tres, con la ventana de la tarde en 13–22. Tranquilo 97 % en abril–mayo; cargado ~41 % en julio–agosto; de temporal ~4 días al año.
+3. **Números de las cinco reglas:** en la nota. Cambian respecto de Santo Domingo: aguaceros fuertes más cortos, enfriamiento por aguacero ~7.7 °C que dura la noche, más variación de un día a otro (hasta 4 °C), viento sureste de noche y oeste de tarde.
+4. **No cupo:** la variación entre años (la estación 1.5× la simulación), la memoria de la temperatura entre días (correlación 0.6–0.7), ráfagas >65 km/h (~14 días al año), tormentas secas encima (~5 tardes). Virga, polvo y granizo no se pueden contar con esta estación.
+5. **Simulación contra estación** (5 tramos de 150 años): julio 69–79 mm contra 74, agosto 46–50 contra 46, septiembre 26–28 contra 28.5; temperaturas a ≤0.3 °C.
+6. **Rayos:** ~59 tardes al año con rayos a la vista de abril a septiembre; en ~24 llueve en el aeropuerto, en ~30 no cae nada en el día.
+
+Para decidir con Kendry: si los rayos lejanos cuentan para "cargado" (recomendación: no); rayos en el contrato (sí); memoria entre días (la temperatura primero); y si la regla 4 dice "la máxima y la mínima de un día seco" en vez de corregir las temperaturas de entrada (recomendación: cambiar la palabra).
 
