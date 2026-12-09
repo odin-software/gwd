@@ -1,0 +1,86 @@
+{
+  "cosas": [
+    {
+      "nombre": "piedra-buena",
+      "caben": 1,
+      "posicion": [
+        1.43,
+        -0.01,
+        1.0
+      ],
+      "mira": 115,
+      "inclinacion": 25,
+      "tapa": [
+        {
+          "desde": 200,
+          "hasta": 330,
+          "altura": 8
+        },
+        {
+          "desde": 280,
+          "hasta": 325,
+          "altura": 20
+        }
+      ]
+    },
+    {
+      "nombre": "piedra-peor",
+      "caben": 1,
+      "posicion": [
+        -1.69,
+        1.12,
+        0.45
+      ],
+      "mira": 250,
+      "inclinacion": 15,
+      "tapa": [
+        {
+          "desde": 200,
+          "hasta": 330,
+          "altura": 8
+        },
+        {
+          "desde": 45,
+          "hasta": 120,
+          "altura": 40
+        }
+      ]
+    },
+    {
+      "nombre": "grieta",
+      "caben": 1,
+      "posicion": [
+        2.28,
+        -0.07,
+        0.3
+      ],
+      "mira": 115,
+      "inclinacion": 90,
+      "tapa": [
+        {
+          "desde": 0,
+          "hasta": 360,
+          "altura": 90
+        }
+      ]
+    },
+    {
+      "nombre": "sombra",
+      "caben": 1,
+      "posicion": [
+        0.86,
+        1.37,
+        0.1
+      ],
+      "mira": 90,
+      "inclinacion": 0,
+      "tapa": [
+        {
+          "desde": 120,
+          "hasta": 330,
+          "altura": 85
+        }
+      ]
+    }
+  ]
+}

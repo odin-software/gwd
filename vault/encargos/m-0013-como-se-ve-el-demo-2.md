@@ -56,3 +56,16 @@ Para que el demo funcione, sin decir cómo se ve:
 
 ## Respuesta
 
+
+**`visual`, 2026-12-09.** Primera parte lista: **`demos/demo-02/contrato/lugar.json` está lleno**, para que lo revises contra lo que el lugar tiene que cumplir.
+
+- Sale del encuadre que aprobó Kendry ([[v-0012-el-encuadre-del-demo-2|V-0012]]): un rincón de unos 6 m con la cámara baja, mirando a 25°, hacia las Catalinas.
+- Qué es cada cosa y las horas en que le da el sol, de abril a septiembre, están en [[lugar|El lugar del Demo 2]]:
+  - la piedra buena tiene sol desde el amanecer y la grieta a menos de un metro;
+  - la peor lo recibe unas tres horas después;
+  - a la grieta nunca le da;
+  - la sombra está a la sombra desde las 10 u 11 de la mañana.
+- El archivo solo trae la lista `cosas`, con los seis datos del contrato. Lo arma `demos/demo-02/vista/herramientas/lugar.py`.
+- Puede moverse cuando se dibuje la primera imagen. Si pasa, te lo pido.
+
+El aspecto también está aprobado: casi plano, con la luz y la paleta de Maynard Dixon ([[v-0013-el-aspecto-del-demo-2|V-0013]]). Sigue la dirección visual, elemento por elemento. Por ahora no falta ningún dato; los rayos se piden cuando toque el cielo.

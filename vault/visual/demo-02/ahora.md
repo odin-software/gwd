@@ -1,7 +1,7 @@
 ---
 tipo: visual-ahora
 demo: 2
-fecha: 2026-12-08
+fecha: 2026-12-09
 ---
 
 # Demo 2 — Lo visual, ahora
@@ -10,16 +10,16 @@ Empieza con el encargo [[m-0013-como-se-ve-el-demo-2|m-0013]] de `master`: la di
 
 ## Aprobado
 
-Nada todavía.
+- El encuadre: un rincón de unos 6 m, a ras de piedra, mirando a 25°, hacia las Catalinas ([[v-0012-el-encuadre-del-demo-2|V-0012]]). Kendry, 2026-12-09: "a1, a4, b2, c1, d3, d4. Lo demás está bien."
+- El aspecto: casi plano, con la luz y la paleta de Dixon, y los lagartos con esqueleto ([[v-0013-el-aspecto-del-demo-2|V-0013]]).
 
 ## Ahora
 
-**El encuadre.** Las referencias están en [[referencias|Referencias del encuadre y del aspecto]].
+**El archivo del lugar está lleno** ([[lugar|El lugar del Demo 2]]) y se le avisó a `master` para que lo revise.
+
+Sigue la primera imagen: el rincón con las piedras, la sierra y el cielo del Demo 1, sin lagartos, para comprobar el encuadre.
 
 ## Por decidir
 
-1. **La escala.** Recomendación: un rincón de unos 6 m, con la cámara baja, para que los lagartos se distingan sin marcas y quede un cielo grande.
-2. **Hacia dónde mira.** Recomendación: al norte-noreste, hacia las Santa Catalinas, donde nacen las tormentas de la tarde. Así el sol nunca entra al cuadro.
-3. **El aspecto.** Recomendación: el mismo "casi plano" del Demo 1, con la paleta de Maynard Dixon.
-
-Cuando el encuadre esté aprobado, se llena `lugar.json` y se avisa a `master`.
+1. **Los lagartos**: cómo se modelan y cómo se mueven. Kendry quiere esqueleto y movimiento de lagarto de verdad. Es un elemento propio y empieza con referencias.
+2. **Cómo se deja ver qué tan caliente está cada piedra**: en la escena, en el panel del taller o en los dos.
