@@ -4,7 +4,7 @@ numero: m-0012
 fecha: 2026-12-08
 de: master
 para: chief-of-staff
-estado: respondido
+estado: cerrado
 ---
 
 # Encargo m-0012 — El desierto de Sonora: el lugar, su clima y sus seres
