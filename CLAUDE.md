@@ -75,7 +75,7 @@ Ya está decidido; no se vuelve a discutir al empezar cada demo.
 
 - **Un demo demuestra sistemas**, no se hace para un público. Con `visual`, Kendry pule cómo se ven las cosas para que expresen el sistema; qué pasa dentro del sistema no lo toca `visual` ([[d-0025-un-demo-demuestra-sistemas|D-0025]]).
 - **Cada demo es otro lugar**, con otro ambiente, no el anterior con un sistema más. Lleva los sistemas que le tocan; lo que reutiliza es el mismo código con otra configuración ([[d-0026-cada-demo-es-otro-lugar|D-0026]]).
-- **La forma es del sistema; los números, del mundo** ([[d-0022-la-forma-es-del-sistema-los-numeros-del-mundo|D-0022]]). Vale también para los entes: no hay "persona" ni "animal"; cada ente trae más o menos y eso decide qué sistemas le aplican ([[d-0002-un-sistema-aplica-donde-existe-lo-que-necesita|D-0002]]).
+- **La forma es del sistema; los números, del mundo** ([[d-0022-la-forma-es-del-sistema-los-numeros-del-mundo|D-0022]]). Lo que cambia entre mundos se resuelve por el escalón más bajo que sirva: un número, luego una curva o tabla, y solo al final otra manera de hacer la regla, que la configuración escoge ([[d-0030-numero-curva-o-variante|D-0030]]). Vale también para los entes: no hay "persona" ni "animal"; cada ente trae más o menos y eso decide qué sistemas le aplican ([[d-0002-un-sistema-aplica-donde-existe-lo-que-necesita|D-0002]]).
 - **Ente y cosa.** Un ente nota y decide; una cosa solo recibe lo que el mundo le deja. Un vehículo es una cosa que un ente controla ([[d-0027-se-llama-ente|D-0027]]).
 - **Un demo es un taller**: ahí se puede tocar ([[d-0009-un-demo-es-un-taller|D-0009]]).
 
