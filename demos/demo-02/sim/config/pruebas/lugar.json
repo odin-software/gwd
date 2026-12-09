@@ -1,0 +1,8 @@
+{
+ "cosas": [
+  {"nombre": "losa", "caben": 2, "posicion": [0, 0, 0], "mira": 180, "inclinacion": 10, "tapa": []},
+  {"nombre": "alero", "caben": 1, "posicion": [1, 0, 0], "mira": 0, "inclinacion": 0, "tapa": [{"desde": 90, "hasta": 270, "altura": 80}]},
+  {"nombre": "cueva", "caben": 3, "posicion": [2, 0, 0], "mira": 0, "inclinacion": 90, "tapa": [{"desde": 0, "hasta": 360, "altura": 90}]},
+  {"nombre": "repisa", "caben": 1, "posicion": [3, 0, 0], "mira": 270, "inclinacion": 30, "tapa": [{"desde": 300, "hasta": 60, "altura": 15}]}
+ ]
+}
