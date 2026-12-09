@@ -68,6 +68,7 @@ De [[un-dia-de-clima-en-santo-domingo|Un día de clima en Santo Domingo]], 2026-
 - **De qué tamaño es un aguacero visto desde lejos, y a qué altura está la base de su nube** en Santo Domingo (de `visual`, 2026-12-08). La vista usa 2.2 km de radio y la base de la capa de cúmulos.
 - **Hasta dónde se ve llover desde una azotea** (30 km) y que los aguaceros a la vista crecen con el terreno que se ve (por 3.5). Números de Claude en [[demo-01-reglas-del-clima|Las reglas del clima]].
 - **Hacia dónde se mueven los aguaceros en Santo Domingo.** Ningún parte lo dice; se usa una pista de Puerto Rico.
+- **Cómo se comporta un lagarto de desierto a lo largo del día** (sale al sol en la mañana, busca sombra cuando quema, se esconde de noche). Lo dijo Claude de memoria al proponer el [[demo-02-notar-y-reaccionar|Demo 2]], 2026-12-08.
 
 ## Ya estudiado
 

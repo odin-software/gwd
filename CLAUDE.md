@@ -66,6 +66,15 @@ Estas mandan sobre la preferencia global de Kendry de trabajo autónomo.
 - **Al paso.** Un tema a la vez. Explica el qué y el porqué, espera el sí de Kendry, y entonces actúa.
 - **Un demo a la vez.** Se define uno pequeño, se hace, se aprende, y con eso se define el siguiente.
 
+## Qué es un demo
+
+Ya está decidido; no se vuelve a discutir al empezar cada demo.
+
+- **Un demo demuestra sistemas**, no se hace para un público. Se pule hasta que se vea bien cómo interactúan, y hasta ahí ([[d-0025-un-demo-demuestra-sistemas|D-0025]]).
+- **Cada demo es otro lugar**, con otro ambiente, no el anterior con un sistema más. Lleva los sistemas que le tocan; lo que reutiliza es el mismo código con otra configuración ([[d-0026-cada-demo-es-otro-lugar|D-0026]]).
+- **La forma es del sistema; los números, del mundo** ([[d-0022-la-forma-es-del-sistema-los-numeros-del-mundo|D-0022]]). Vale también para los seres: no hay "persona" ni "animal"; cada ser trae más o menos cosas y eso decide qué sistemas le aplican ([[d-0002-un-sistema-aplica-donde-existe-lo-que-necesita|D-0002]]).
+- **Un demo es un taller**: ahí se puede tocar ([[d-0009-un-demo-es-un-taller|D-0009]]).
+
 ## Reglas de `visual`
 
 Acordadas con Kendry el 2026-11-29 ([[d-0013-como-se-trabaja-lo-visual|D-0013]], escrita antes de que cada sesión tuviera su numeración). Toman el método visual de Inisherin, sin lo que estaba atado a Godot ni a su Mesa.

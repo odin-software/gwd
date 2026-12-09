@@ -21,6 +21,7 @@ El nombre es provisional. La idea completa, en palabras de Kendry, está en [[vi
 - [[demo-01-contrato|Demo 1 — El contrato]] — los datos que la simulación deja y la vista lee.
 - [[demo-01-reglas-del-clima|Demo 1 — Las reglas del clima]] — se aprueban una por una; las cinco aprobadas. Separa la forma, que es del sistema, de la configuración de Santo Domingo.
 - [[demo-01-reglas-de-mojarse|Demo 1 — Las reglas de mojarse]] — forma aprobada; los números son provisionales hasta verlos correr.
+- [[demo-02-notar-y-reaccionar|Demo 2 — Notar y reaccionar, en un lugar seco y caliente]] — en definición.
 
 ## Encargos
 
@@ -75,6 +76,8 @@ El nombre es provisional. La idea completa, en palabras de Kendry, está en [[vi
 - [[d-0022-la-forma-es-del-sistema-los-numeros-del-mundo|D-0022 — La forma es del sistema; los números, del mundo]]
 - [[d-0023-la-simulacion-se-escribe-en-go|D-0023 — La simulación se escribe en Go]] — a prueba: el encargo m-0006 lo mide contra Rust.
 - [[d-0024-los-aguaceros-son-de-la-zona|D-0024 — Los aguaceros son de la zona, no del lugar]]
+- [[d-0025-un-demo-demuestra-sistemas|D-0025 — Un demo demuestra sistemas; no se hace para un público]]
+- [[d-0026-cada-demo-es-otro-lugar|D-0026 — Cada demo es otro lugar, no el anterior con más sistemas]]
 
 ## Preguntas abiertas
 
