@@ -44,4 +44,4 @@ Kendry escogió las referencias ([[referencias-viento|nota]]): Gauguin para los 
 - `?viento=25` fuerza el viento en copas, palmas y ropa, para comparar; `?copas=viejas`, las copas sin pintar.
 - Sigue a 60 cuadros por segundo en retina.
 
-Estado: para que Kendry lo mire, moviéndose.
+Estado: aprobado por Kendry, [[v-0011-el-viento-se-ve-en-la-forma|V-0011]].

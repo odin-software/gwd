@@ -19,6 +19,7 @@ fecha: 2026-12-08
 - El taller y la temperatura: [[v-0006-el-taller-y-la-temperatura|V-0006]].
 - Las nubes, en un shader con luz suave: [[v-0008-las-nubes-se-dibujan-en-un-shader|V-0008]] (reemplaza a V-0007). Kendry, 2026-12-07: "apruebo las nubes como están ahora".
 - Las sombras de las nubes, ligeras: [[v-0009-las-nubes-echan-sombras-ligeras|V-0009]].
+- El viento, los árboles como masas y los toldos: [[v-0011-el-viento-se-ve-en-la-forma|V-0011]]. Kendry, 2026-12-08: "Eso está perfecto!!"
 - La lluvia de lejos y el muro mojado: [[v-0010-la-lluvia-se-ve-de-lejos-y-moja-el-muro|V-0010]]. Kendry, 2026-12-08: "Sí."
 
 ## Ahora
@@ -28,7 +29,7 @@ fecha: 2026-12-08
 ## Por decidir
 
 - **El cielo** ([[cielo|ficha]]), primer elemento. Las nubes y sus sombras están aprobadas. Falta la noche, que queda para después.
-- **El viento**, tercer elemento, desde el 2026-12-08: con los árboles y los toldos ([[viento|ficha]]). Kendry escogió las referencias; primera versión hecha ([[2026-12-08-04-el-viento-se-lee|historial]]), para que la mire. El contrato trae `viento_fuerza` (en la simulación, de 1 a 25 km/h) y `viento_rumbo`.
+- **Siguiente, por escoger con Kendry.** Pendientes: la noche (del cielo), el faldón de los toldos con el viento, y volver a medir la velocidad con la vista cerrada en otros navegadores.
 
 ## Pendiente del contrato
 

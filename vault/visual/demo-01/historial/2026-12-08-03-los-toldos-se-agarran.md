@@ -25,4 +25,4 @@ El toldo era una tabla inclinada, sin grosor visible, flotando sobre la ventana:
 - **Los detalles nuevos sacan de otro azar**: la primera prueba movió la ciudad entera, porque los sorteos de colores corrían la secuencia de la que salen los edificios. **Regla nueva:** lo que se agregue a la escena sortea con su propio azar.
 - Sigue a 60 cuadros por segundo en retina.
 
-Estado: para que Kendry lo mire. Falta, con el viento: que el faldón se mueva.
+Estado: aprobado con el viento, [[v-0011-el-viento-se-ve-en-la-forma|V-0011]]. Falta que el faldón se mueva.

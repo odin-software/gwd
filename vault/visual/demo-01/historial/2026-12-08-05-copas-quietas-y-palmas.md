@@ -48,4 +48,4 @@ Las pencas ya no reciben la sombra de las nubes. En una palma casi no se nota, y
 
 - **No se pudo medir bien la velocidad.** A las 16:30 del día de ejemplo dio 45 cuadros por segundo, pero el código anterior medido en el mismo momento dio lo mismo. Algo más estaba usando la tarjeta de video: probablemente la vista abierta en el navegador de Kendry. Hay que volver a medir con ella cerrada.
 
-Estado: para que Kendry lo mire.
+Estado: aprobado por Kendry, [[v-0011-el-viento-se-ve-en-la-forma|V-0011]].

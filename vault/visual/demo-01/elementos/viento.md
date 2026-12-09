@@ -2,7 +2,7 @@
 tipo: visual-elemento
 demo: 1
 elemento: viento
-estado: en-trabajo
+estado: aprobado
 ---
 
 # El viento
@@ -20,7 +20,9 @@ Entran aquí también los árboles y los toldos: son lo que el viento mueve, y K
 ## Estado
 
 - **Toldos** armados, con lona, cachetes, faldón y brazos ([[2026-12-08-03-los-toldos-se-agarran|historial]]).
-- **Árboles, ráfagas, palmas peinadas y ropa tendida**, primera versión ([[2026-12-08-04-el-viento-se-lee|historial]]). Para que Kendry lo mire.
+- **Árboles, ráfagas, palmas peinadas y ropa tendida**, primera versión ([[2026-12-08-04-el-viento-se-lee|historial]]); las copas dejaron de cambiar de color y las palmas son de coco ([[2026-12-08-05-copas-quietas-y-palmas|historial]]); los árboles se doblan ([[2026-12-08-06-los-arboles-se-doblan|historial]]).
+- **Aprobado**, 2026-12-08: [[v-0011-el-viento-se-ve-en-la-forma|V-0011]]. Kendry: "Eso está perfecto!!"
+- Queda, chico: que el faldón de los toldos se mueva con el viento.
 
 ### Reglas
 
@@ -29,4 +31,5 @@ Entran aquí también los árboles y los toldos: son lo que el viento mueve, y K
 - **Las copas son masas**, no bolas lisas: luz en dos o tres tonos, borde quebrado, verdes muy distintos entre un árbol y otro.
 - **Pocas palmas**: Santo Domingo tiene más variedad que la playa (Kendry).
 - **Lo que se agrega a la escena sortea con su propio azar**, para no mover la ciudad.
+- **El viento se ve en la forma, no en el color.** Lo que se pinta sobre algo que se mueve va pegado a él.
 - **El movimiento va en segundos de verdad**: el taller adelantado no acelera las hojas ni la ropa.

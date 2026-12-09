@@ -34,4 +34,4 @@ Dos cuadros con 1.2 s de diferencia: la cúpula del centro y las de abajo cambia
 
 **Regla nueva:** el viento se ve en la forma, no en el color. Lo que el viento le hace al color (el envés) va atado a cuando la forma se mueve.
 
-Estado: para que Kendry lo mire, moviéndose.
+Estado: aprobado por Kendry, [[v-0011-el-viento-se-ve-en-la-forma|V-0011]].
