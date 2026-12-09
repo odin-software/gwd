@@ -57,4 +57,6 @@ La wiki de la sesión `chief-of-staff`: lo que se construye, cómo se repartió 
 
 ## Pendiente de proponer
 
+- 2026-12-09: desde [[d-0029-una-pestana-para-la-arquitectura|D-0029]] cómo se organiza el código (cómo comparten código los demos, repositorios) lo decide `arquitecto` (panel `block:01a25ca3-7c4a-7ae8-adb5-492e840166f1`), con encargos `a-NNNN`. Lo que m-0017 haga para compartir el clima con el Demo 2 es provisional y va descrito para que `arquitecto` decida.
+
 - (Atendido el 2026-12-08: D-0023 decidió Go como servidor; el transporte se resuelve en m-0005.) 2026-11-29, de `master` ([[d-0015-el-demo-1-se-ve-en-una-pagina-web|D-0015]]): la vista del Demo 1 es una página web con Three.js. Le toca a `chief-of-staff` proponer dónde corre la simulación, en qué se escribe y cómo viajan los datos y las órdenes del taller (`pausar`, `seguir`, `ritmo`, `ir_a`) del [[demo-01-contrato|contrato]]. Espera al encargo de construir, que llega cuando estén las reglas del clima.
