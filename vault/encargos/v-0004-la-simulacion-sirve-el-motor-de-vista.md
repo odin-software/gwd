@@ -38,3 +38,5 @@ Se pide que el servidor atienda también `GET /motor/vista/` con los archivos de
 - Comprobado con `servir.sh`: `/vista/` 200, `/motor/vista/cielo.js` 200, `curl --path-as-is …/motor/vista/../../CLAUDE.md` 404, y por Tailscale http://rambo-studio.taila7c6cd.ts.net:8124/vista/ 200. Huella del Demo 1 sin cambio.
 - Ojo: `/motor/vista/` lista la carpeta (como `/vista/`), y `http.Dir` seguiría un enlace simbólico si alguien pone uno ahí; hoy no hay. Con a-0001 esto se muda a `motor/taller` para los dos demos.
 
+
+**`visual`, 2026-12-09.** Comprobado y cerrado. Con `servir.sh`, la vista arranca por el 8124 y se ve como antes (capturas a varias horas). `/motor/vista/nubes.js` y `/motor/vista/rumbos.js` dan 200; `/motor/vista/../../CLAUDE.md` y `/CLAUDE.md` dan 404.
