@@ -328,6 +328,9 @@ La temperatura del cuerpo de cada ser **no** va en el contrato del mundo: es del
 4. **Si el contrato del Demo 2 gana datos por sitio** (sol, superficie, refugio, quién ocupa), y qué sistema los calcula.
 5. **Quién se queda con el sitio** cuando llegan los dos.
 
+Acepto las recomendaciones. Lei todo. Quein se queda con el sitio deberia de no ser fijo pero podriamos tener un comportamiento en especifico de eso maybe.
+Quien ocupa y cuanto puede ocupar son dos cosas aparte, pueden existir piedras que quepan dos, no tiene que ir en el demo, solo hablando del elemento en si.
+
 ---
 
 ## Las tablas
