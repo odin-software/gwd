@@ -15,11 +15,11 @@ Empieza con el encargo [[m-0013-como-se-ve-el-demo-2|m-0013]] de `master`: la di
 
 ## Ahora
 
-**El archivo del lugar está lleno** ([[lugar|El lugar del Demo 2]]) y se le avisó a `master` para que lo revise.
+**Los lagartos** (Kendry, 2026-12-09: "sería los lagartos, sí"). Un agente está juntando referencias de proporciones, posturas, el despliegue y cómo caminan, y de cómo se anima un cuerpo con esqueleto.
 
-**La primera imagen del rincón**, para comprobar el encuadre: [[2026-12-09-01-primera-imagen|historial]]. Lo dibujado y `lugar.json` cuadran, con diferencias de media hora a lo sumo. Falta que Kendry la vea.
+El encuadre de la [[2026-12-09-01-primera-imagen|primera imagen]] está bien (Kendry: "el encuadre está ok, pero necesitamos pulir mejor eso, y que tenga más sentido").
 
 ## Por decidir
 
-1. **Los lagartos**: cómo se modelan y cómo se mueven. Kendry quiere esqueleto y movimiento de lagarto de verdad. Es un elemento propio y empieza con referencias.
+1. **Que el rincón tenga más sentido.** Lectura de Claude: hoy son bolas sueltas sobre arena plana, y la laja del abrigo parece un hongo. En Signal Hill (b1, b2) es un montón de peñascos apoyados unos en otros, que sale de una ladera de grava. Recomendación: rehacerlo así, con las cuatro cosas en el mismo sitio, después de los lagartos.
 2. **Cómo se deja ver qué tan caliente está cada piedra**: en la escena, en el panel del taller o en los dos.

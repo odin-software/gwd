@@ -12,7 +12,7 @@ La vista del Demo 1: la azotea de Santo Domingo mirando al noroeste, en Three.js
 ./servir.sh
 ```
 
-Después abre http://127.0.0.1:8123/vista/ en el navegador. Si la máquina tiene Tailscale, `servir.sh` escucha también en su dirección de Tailscale y la imprime al arrancar (en el Studio, http://rambo-studio.taila7c6cd.ts.net:8123/vista/), para verla desde la laptop o el celular. Nunca escucha en `0.0.0.0` ([[d-0018-lo-que-se-prueba-se-ve-por-tailscale|D-0018]]). Se sirve la carpeta `demos/demo-01` entera porque la vista lee el día de ejemplo en `../contrato/`. Three.js se carga de jsDelivr, así que hace falta internet.
+Después abre http://127.0.0.1:8123/vista/ en el navegador. Si la máquina tiene Tailscale, `servir.sh` escucha también en su dirección de Tailscale y la imprime al arrancar (en el Studio, http://rambo-studio.taila7c6cd.ts.net:8123/vista/), para verla desde la laptop o el celular. Nunca escucha en `0.0.0.0` ([[d-0018-lo-que-se-prueba-se-ve-por-tailscale|D-0018]]). Se sirven la carpeta `demos/demo-01` (la vista lee el día de ejemplo en `../contrato/`) y las piezas de vista del motor en `/motor/vista/`, con `motor/vista/servir.py`; nunca la raíz del repositorio. Three.js se carga de jsDelivr, así que hace falta internet.
 
 Mueve el ratón para que aparezca el panel del taller. La línea del día se arrastra.
 
@@ -48,9 +48,9 @@ Con la simulación: `--extra='fuente=sim&sim=http://127.0.0.1:8124&fecha=2026-09
 | `fuente.js` | De dónde salen los datos: la simulación (días enteros por `/dia` y `/dia-cerca`, el reloj por `/flujo`, las órdenes por `/orden`) o el día de ejemplo |
 | `datos.js` | Lee un día en CSV (el de ejemplo o el de la simulación) y da los datos del contrato en cualquier minuto, interpolados; también `lluvia_cerca` |
 | `escena.js` | La escena: la azotea, el muro, la ciudad, la arboleda y las palmas, las montañas medidas y las luces |
-| `cielo.js` | El fondo del cielo y los colores de cada momento |
-| `nubes.js` | Las nubes: una capa que el shader del cielo atraviesa paso a paso, con ruido 3D y sombra propia |
-| `cortina.js` | La lluvia vista de lejos: una cortina por aguacero (la de aquí y las de `lluvia_cerca`), dentro del cielo y delante de las montañas |
+| `/motor/vista/cielo.js` | El fondo del cielo y los colores de cada momento |
+| `/motor/vista/nubes.js` | Las nubes: una capa que el shader del cielo atraviesa paso a paso, con ruido 3D y sombra propia |
+| `/motor/vista/cortina.js` | La lluvia vista de lejos: una cortina por aguacero (la de aquí y las de `lluvia_cerca`), dentro del cielo y delante de las montañas |
 | `lluvia.js` | Las rayas de lluvia, solo cerca |
 | `copas.js` | Las copas pintadas como masas (Gauguin), las ráfagas que las aclaran y las palmas peinadas |
 | `ropa.js` | La ropa tendida en algunas azoteas, que se abre con el viento |

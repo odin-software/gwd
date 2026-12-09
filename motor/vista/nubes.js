@@ -13,7 +13,7 @@
 // y el velo alto esperan el encargo v-0002; la vista no lo decide sola.
 
 import * as THREE from 'three';
-import { direccionDeRumbo } from './escena.js';
+import { direccionDeRumbo } from './rumbos.js';
 
 // Medidas de la capa, en metros. Base de los cúmulos de buen tiempo en el trópico: unos
 // 600 a 1000 m (sin verificar para Santo Domingo).

@@ -5,6 +5,9 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { crearRopa } from './ropa.js';
+import { direccionDeRumbo, direccionDelSol } from '/motor/vista/rumbos.js';
+
+export { direccionDeRumbo, direccionDelSol };
 
 export const MIRADA = 310;        // rumbo del centro del cuadro (V-0003)
 export const OJO = 1.6;           // altura de los ojos sobre el piso de la azotea
@@ -25,7 +28,6 @@ const COLOR_LUZ_VENTANA = '#ffcf7a';
 const COLORES_ARBOL = ['#2f5a2c', '#3d6b35', '#4a7a3a', '#365f2f', '#557f3c', '#62803a', '#6f8c3c', '#2e5a48', '#3f6a50', '#86913e'];
 const COLOR_SUELO = '#7c7b68';
 
-// Hacia dónde queda un rumbo, en el plano.
 // El toldo, en metros, con el origen arriba en la pared y +Z saliendo de ella.
 function geometriaDeToldo() {
   const ANCHO = 1.7;
@@ -55,18 +57,6 @@ function geometriaDeToldo() {
   });
   const metal = mergeGeometries([barra.toNonIndexed(), ...brazos.map((g) => g.toNonIndexed())]);
   return { lona, metal };
-}
-
-export function direccionDeRumbo(rumbo) {
-  const r = THREE.MathUtils.degToRad(rumbo);
-  return new THREE.Vector3(Math.sin(r), 0, -Math.cos(r));
-}
-
-// Hacia dónde está el sol, como vector de largo 1.
-export function direccionDelSol(altura, rumbo) {
-  const h = THREE.MathUtils.degToRad(altura);
-  const r = THREE.MathUtils.degToRad(rumbo);
-  return new THREE.Vector3(Math.cos(h) * Math.sin(r), Math.sin(h), -Math.cos(h) * Math.cos(r));
 }
 
 // Azar con semilla, para que la maqueta salga igual cada vez.
