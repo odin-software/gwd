@@ -209,27 +209,45 @@ function geometriaDeCopa(azar, forma) {
   return unir(partes);
 }
 
-// Las pencas de una palma: hojas largas que salen del cogollo y se doblan hacia abajo.
+// Las pencas de una palma de coco: cada una es un nervio que sube, se arquea y cae, con
+// folíolos colgando a los dos lados, como un peine (Homer, d4). Dos coronas: las de arriba
+// suben, las de abajo caen; y una o dos secas, colgando. Antes eran nueve tablas lisas, y
+// Kendry dijo que se veían mal.
 function geometriaDePencas() {
+  const azar = azarConSemilla(31);
   const pos = [], colores = [];
-  const N = 9;
-  for (let k = 0; k < N; k++) {
-    const a = (k / N) * Math.PI * 2 + (k % 2) * 0.2;
-    const caida = k % 2 === 0 ? 0.55 : 0.3;
-    const dx = Math.cos(a), dz = Math.sin(a);
-    const px = -dz, pz = dx;  // de lado
-    // Tres tramos: sube un poco, se abre y cae en la punta.
-    const tramo = [[0, 0.1, 0.05], [0.4, 0.28, 0.2], [0.75, 0.1, 0.17], [1.0, -caida, 0.02]];
-    for (let t = 0; t < tramo.length - 1; t++) {
-      const [l0, y0, w0] = tramo[t];
-      const [l1, y1, w1] = tramo[t + 1];
-      const A = [dx * l0 + px * w0, y0, dz * l0 + pz * w0];
-      const B = [dx * l0 - px * w0, y0, dz * l0 - pz * w0];
-      const C = [dx * l1 + px * w1, y1, dz * l1 + pz * w1];
-      const D = [dx * l1 - px * w1, y1, dz * l1 - pz * w1];
-      pos.push(...A, ...B, ...C, ...B, ...D, ...C);
-      const v = 0.75 + t * 0.12;
-      for (let q = 0; q < 6; q++) colores.push(v, v, v * 0.92);
+  const tri = (a, b, c, col) => { pos.push(...a, ...b, ...c); for (let q = 0; q < 3; q++) colores.push(...col); };
+  const pencas = [];
+  for (let k = 0; k < 9; k++) pencas.push({ a: (k / 9) * Math.PI * 2 + azar() * 0.3, sube: 0.55 + azar() * 0.25, cae: 0.75 + azar() * 0.3, largo: 0.85 + azar() * 0.2, seca: false });
+  for (let k = 0; k < 7; k++) pencas.push({ a: ((k + 0.5) / 7) * Math.PI * 2 + azar() * 0.3, sube: 0.15 + azar() * 0.15, cae: 1.0 + azar() * 0.3, largo: 0.95 + azar() * 0.15, seca: false });
+  for (let k = 0; k < 2; k++) pencas.push({ a: azar() * Math.PI * 2, sube: -0.3, cae: 1.6, largo: 0.7, seca: true });
+  for (const p of pencas) {
+    const dx = Math.cos(p.a), dz = Math.sin(p.a);
+    const sx = -dz, sz = dx; // de lado
+    // Verde de cada penca, un poco distinto; las secas, amarillo pardo (multiplica el verde del árbol).
+    const base = p.seca ? [2.3, 1.45, 0.95] : [0.85 + azar() * 0.25, 0.9 + azar() * 0.2, 0.8 + azar() * 0.15];
+    const punto = (l) => [dx * l * p.largo, p.sube * l - (p.sube + p.cae) * l * l * 0.8, dz * l * p.largo];
+    const N = 9;
+    for (let n = 0; n < N; n++) {
+      const l0 = n / N, l1 = (n + 1) / N;
+      const A = punto(l0), B = punto(l1);
+      // El nervio, una cinta fina.
+      const w = 0.025 * (1 - l0);
+      tri([A[0] + sx * w, A[1], A[2] + sz * w], [A[0] - sx * w, A[1], A[2] - sz * w], B, base.map((v) => v * 0.8));
+      if (n < 1) continue;
+      // Los folíolos: dos a cada lado por tramo, colgando hacia abajo y afuera, más cortos en la punta.
+      for (const lado of [-1, 1]) {
+        for (const m of [0, 0.5]) {
+          const l = l0 + (l1 - l0) * m;
+          const P = punto(l);
+          const Q = punto(Math.min(1, l + 0.05));
+          const largo = (p.seca ? 0.22 : 0.3) * (1 - 0.55 * l) + 0.06;
+          const caida = p.seca ? 0.9 : 0.55 + 0.25 * l;
+          const punta = [P[0] + (sx * lado * (1 - caida * 0.5) + dx * 0.35) * largo, P[1] - caida * largo, P[2] + (sz * lado * (1 - caida * 0.5) + dz * 0.35) * largo];
+          const luz = 0.9 + 0.25 * l + (azar() - 0.5) * 0.12;
+          tri(P, Q, punta, base.map((v) => v * luz));
+        }
+      }
     }
   }
   const g = new THREE.BufferGeometry();
@@ -428,6 +446,8 @@ export function crearEscena() {
   const tronco = new THREE.CylinderGeometry(0.16, 0.24, 1, 6).translate(0, 0.5, 0);
   const matCopa = new THREE.MeshLambertMaterial({ color: '#ffffff', vertexColors: true });
   const matPencas = new THREE.MeshLambertMaterial({ color: '#ffffff', vertexColors: true, side: THREE.DoubleSide });
+  // Sin sombra de nubes: en una palma casi no se ve, y sus folíolos encimados la hacían cara.
+  matPencas.userData.sinSombraDeNubes = true;
   const matTronco = new THREE.MeshLambertMaterial({ color: '#6a5646' });
   const copas = arboles.filter((a) => !a.palma);
   const palmas = arboles.filter((a) => a.palma);

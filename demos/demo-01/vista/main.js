@@ -86,7 +86,7 @@ partes.montanas.material.onBeforeCompile = (shader) => {
 partes.montanas.material.needsUpdate = true;
 // Las nubes echan sombra sobre todo lo que recibe la luz del sol.
 partes.escena.traverse((o) => {
-  if (o.material?.isMeshLambertMaterial && parametros.get('sombras') !== '0') nubes.sombrear(o.material);
+  if (o.material?.isMeshLambertMaterial && !o.material.userData.sinSombraDeNubes && parametros.get('sombras') !== '0') nubes.sombrear(o.material);
 });
 // El muro se moja (va después de las sombras: usa lo que ellas le ponen al shader).
 if (parametros.get('sombras') === '0') nubes.sombrear(partes.muro.material);

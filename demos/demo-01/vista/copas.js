@@ -25,8 +25,19 @@ export function pintarCopas(material) {
     if (!shader.vertexShader.includes('vMundoNube')) {
       throw new Error('Las copas necesitan las sombras de las nubes (vMundoNube y ruidoNubes)');
     }
+    // El patrón de la copa va pegado al árbol, no al mundo: si no, cuando el árbol se mece, la
+    // copa corre por debajo del patrón y parece que cambia de color (Kendry, 2026-12-08).
+    shader.vertexShader = shader.vertexShader
+      .replace('#include <common>', '#include <common>\nvarying vec3 vCopa;')
+      .replace('#include <begin_vertex>', `#include <begin_vertex>
+        #ifdef USE_INSTANCING
+          vCopa = mat3(instanceMatrix) * transformed + float(gl_InstanceID) * vec3(17.3, 5.1, 11.7);
+        #else
+          vCopa = transformed;
+        #endif`);
     shader.fragmentShader = shader.fragmentShader
       .replace('#include <common>', `#include <common>
+        varying vec3 vCopa;
         uniform float rafagaTiempo;
         uniform vec2 haciaDondeSopla;
         uniform float fuerzaRafagas;
@@ -35,16 +46,16 @@ export function pintarCopas(material) {
         // El ruido medido va casi todo de 0.2 a 0.56 (r): se estira a 0..1.
         #define RC(p) smoothstep(0.2, 0.56, texture(ruidoNubes, p).r)
         // Grupos de hojas de un metro, más o menos.
-        float grupo = RC(vMundoNube / 2.3);
-        float grupoFino = RC(vMundoNube / 0.9 + 0.37);
+        float grupo = RC(vCopa / 2.3);
+        float grupoFino = RC(vCopa / 0.9 + 0.37);
         // Dentro de la copa el verde cambia: unas manchas más amarillas, otras más azules.
         diffuseColor.rgb *= mix(vec3(0.9, 0.97, 1.08), vec3(1.1, 1.07, 0.82), grupo);`)
       .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
         // Cada grupo de hojas mira hacia su lado: así la luz cae a manchas y no en degradado.
         vec3 torcer = vec3(
-          RC(vMundoNube / 2.4 + vec3(0.1, 0.0, 0.0)),
-          RC(vMundoNube / 2.4 + vec3(0.0, 0.43, 0.0)),
-          RC(vMundoNube / 2.4 + vec3(0.0, 0.0, 0.71))) - 0.5;
+          RC(vCopa / 2.4 + vec3(0.1, 0.0, 0.0)),
+          RC(vCopa / 2.4 + vec3(0.0, 0.43, 0.0)),
+          RC(vCopa / 2.4 + vec3(0.0, 0.0, 0.71))) - 0.5;
         vec3 normalLisa = normal;
         normal = normalize(normal + 0.75 * torcer);
         // El borde de la copa se quiebra en grupos: donde la copa se ve de canto, se recorta.
@@ -58,13 +69,14 @@ export function pintarCopas(material) {
           tono = mix(tono, 1.15, smoothstep(0.55, 0.7, ndl) * 0.5);
           reflectedLight.directDiffuse *= ndl > 0.0 ? clamp(tono / max(ndl, 0.12), 0.0, 4.0) : 0.0;
         #endif
-        // Las ráfagas: manchas de unos 15 m que corren con el viento. Donde pasa una, las
-        // hojas del lado de donde sopla se voltean y muestran el envés, más claro y más gris.
+        // Las ráfagas: manchas de unos 6 m que corren con el viento. Donde pasa una, las hojas
+        // del borde de donde sopla se voltean y muestran el envés, más claro y más gris. Solo el
+        // borde y en manchas: si aclara el árbol entero, se lee como que cambia de color.
         vec2 corre = vMundoNube.xz - haciaDondeSopla * velocidadRafagas * rafagaTiempo;
-        float rafaga = smoothstep(0.45, 0.85, RC(vec3(corre / 16.0, 0.83 + rafagaTiempo * 0.004)));
-        vec3 normalMundo = (vec4(normal, 0.0) * viewMatrix).xyz;
-        float barlovento = smoothstep(-0.2, 0.6, dot(normalMundo.xz, -haciaDondeSopla));
-        float enves = fuerzaRafagas * rafaga * barlovento;
+        float rafaga = smoothstep(0.55, 0.9, RC(vec3(corre / 6.5, 0.83)));
+        vec3 normalMundo = (vec4(normalLisa, 0.0) * viewMatrix).xyz;
+        float barlovento = smoothstep(0.35, 0.85, dot(normalMundo.xz, -haciaDondeSopla));
+        float enves = 0.6 * fuerzaRafagas * rafaga * barlovento * grupoFino;
         vec3 luzHoja = reflectedLight.directDiffuse + reflectedLight.indirectDiffuse;
         float brillo = dot(luzHoja, vec3(0.3, 0.55, 0.15));
         reflectedLight.indirectDiffuse += enves * (vec3(brillo) * vec3(0.95, 1.0, 0.85) * 0.55 + 0.02);`);
