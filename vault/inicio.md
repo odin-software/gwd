@@ -12,6 +12,7 @@ El nombre es provisional. La idea completa, en palabras de Kendry, está en [[vi
 ## Por dónde empezar
 
 - [[vision-fundacional|Visión fundacional]] — qué es esto y por qué.
+- [[ecosistema|El ecosistema de GWD]] — qué piezas puede tener además del motor: el terrario, el generador de mundos, el cuaderno de campo. En conversación.
 - [[las-tres-ideas|Las tres ideas]] — las tres partes del problema, de la más conocida a la más ambiciosa.
 - [[bitacora/2026-11-29|Bitácora del 29 de noviembre de 2026]] — la primera conversación, en orden.
 
@@ -95,6 +96,7 @@ El nombre es provisional. La idea completa, en palabras de Kendry, está en [[vi
 - [[d-0028-lo-que-tucson-le-cambio-al-clima|D-0028 — Lo que Tucson le cambió al clima]]
 - [[d-0029-una-pestana-para-la-arquitectura|D-0029 — Una pestaña para la arquitectura]]
 - [[d-0030-numero-curva-o-variante|D-0030 — Número, curva o variante: cómo se resuelve lo que cambia entre mundos]]
+- [[d-0031-gwd-es-primero-para-kendry|D-0031 — GWD es primero para que Kendry haga sus mundos]]
 
 ## Preguntas abiertas
 
