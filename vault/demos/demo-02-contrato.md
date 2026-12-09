@@ -1,14 +1,14 @@
 ---
 tipo: contrato
 demo: 2
-version: borrador
+version: 1
 fecha: 2026-12-08
 duena: master
 ---
 
-# Demo 2 — El contrato (borrador)
+# Demo 2 — El contrato
 
-Los datos que la simulación del [[demo-02-notar-y-reaccionar|Demo 2]] deja y la vista lee. **Es un borrador: falta el sí de Kendry.** Lo escribió Claude a partir de lo aprobado en la definición.
+Los datos que la simulación del [[demo-02-notar-y-reaccionar|Demo 2]] deja y la vista lee. Lo escribió Claude a partir de lo aprobado en la definición; Kendry lo aprobó el 2026-12-08 ("Sí, vamos"). Esta nota es de `master`: para cambiarla se pide con un encargo.
 
 Tiene tres partes: lo del cielo, lo de cada [[ente|cosa]] y lo de cada [[ente|ente]] ([[d-0027-se-llama-ente|D-0027]]).
 
@@ -70,4 +70,4 @@ Lo mismo que en el Demo 1: `pausar`, `seguir`, `ritmo` e `ir_a`.
 
 ## Historia
 
-- **Borrador, 8 de diciembre de 2026.**
+- **Versión 1, 8 de diciembre de 2026.** La primera, aprobada por Kendry.

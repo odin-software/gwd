@@ -22,7 +22,7 @@ El nombre es provisional. La idea completa, en palabras de Kendry, está en [[vi
 - [[demo-01-reglas-del-clima|Demo 1 — Las reglas del clima]] — se aprueban una por una; las cinco aprobadas. Separa la forma, que es del sistema, de la configuración de Santo Domingo.
 - [[demo-01-reglas-de-mojarse|Demo 1 — Las reglas de mojarse]] — forma aprobada; los números son provisionales hasta verlos correr.
 - [[demo-02-notar-y-reaccionar|Demo 2 — Notar y reaccionar, en un lugar seco y caliente]] — en definición.
-- [[demo-02-contrato|Demo 2 — El contrato]] — borrador; falta el sí de Kendry.
+- [[demo-02-contrato|Demo 2 — El contrato]] — versión 1, aprobada.
 
 ## Encargos
 
