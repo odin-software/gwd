@@ -54,7 +54,8 @@ AGUA_POR_MES = [1, 1, 1, 0.6, 1.4, 0.65, 1.22, 0.7, 0.85, 1, 1, 1]
 # puede contar (casi no hay temporal sin lluvia); se ajusta para que la máxima media de los días de
 # temporal dé la medida, con el corte del aguacero aparte (como Santo Domingo, m-0009).
 TEMPORAL_EN_LA_MAXIMA = {"primavera": -8.2, "monzon": -4.1, "invierno": -3.6}
-# Regla 4, punto 4: cuánto se corre un día, de −D a +D, parejo. Ver t_desvio_del_dia.csv: la
+# Regla 4, punto 4: cuánto se corre un día. Sin arrastre, de −D a +D, parejo; con arrastre, D es
+# la dispersión de un día (no un tope: con 0.7 un día llega a ~2.4·D, ver m-0016). Ver t_desvio_del_dia.csv: la
 # máxima de un día tranquilo sin lluvia se aparta de su quincena 2.2 °C (monzón) a 3.1 (primavera),
 # lo normal; con D = 4 se aparta 2.3.
 DESVIO_TEMPERATURA = 4.0

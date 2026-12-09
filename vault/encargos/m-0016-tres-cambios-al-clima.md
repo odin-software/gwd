@@ -4,7 +4,7 @@ numero: m-0016
 fecha: 2026-12-09
 de: master
 para: chief-of-staff
-estado: abierto
+estado: respondido
 ---
 
 # Encargo m-0016 — Tres cambios al clima, salidos de Tucson
@@ -38,3 +38,12 @@ Construir en el sistema de clima lo que Kendry aprobó en [[d-0028-lo-que-tucson
 - Los números nuevos, en tu nota, con de dónde salen. Se contesta abajo con un resumen de pocas líneas y se avisa a `master`.
 
 ## Respuesta
+
+2026-12-09, `chief-of-staff`. En `main` desde el merge `fe09ac3`; detalle en [[tres-cambios|Tres cambios al clima]].
+
+1. **Arrastre:** `temperatura.arrastre_del_dia`; sin él o en cero, todo da igual bit por bit. Saltar = llegar: no se guarda ayer, se suman los sorteos de los 20 días anteriores (peso 0.7^j). Tucson con 0.7: la máxima se parece a la de ayer 0.69–0.70 en días secos (estación 0.71). Ojo: `desvio_del_dia` deja de ser tope; un día puede correrse ~2.4 veces ese número. Si la regla 4 dice "cuánto puede correrse", habría que decir "cuánto se reparte".
+2. **Día seco:** sacados de nuevo los dos mundos, sin corrección aparte. Eso destapó algo: el corte del aguacero enfría de más las noches. Tucson: julio 0.6 °C alto de máxima, agosto–septiembre 1 °C bajo de mínima; Santo Domingo: mínimas 0.4–1.1 °C bajas. No se cumple "a 0.3 °C". Recomendación: medir en la estación cuánto enfría un aguacero de noche y, si es mucho menos, que el corte dependa de la hora (regla 4, punto 5).
+3. **Rayos:** `lluvia.rayos` (parte con rayos por época, `cerca_km` 16); solo Tucson. Salen 39 tardes con rayos (24 con lluvia aquí, 11 sin lluvia en el día), no 59: aun con todos los aguaceros con rayos el techo es 41. Faltan tormentas lejanas (30–50 km), no construidas. Haría falta un número de "tormentas lejanas por día" por ánimo y época. Recomendación: esperar a ver si 39 se ven pocas.
+
+También para decidir: los guiones pasan el promedio de cada mes al número de mitad de mes que lee la regla (aritmética, no ajuste; sin ella junio de Tucson sale 0.7 °C fresco); y en Santo Domingo lo que baja la máxima un día de temporal se reajustó a −1.4 / −1.8.
+
