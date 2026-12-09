@@ -510,7 +510,8 @@ export function crearEscena() {
     let ip = 0;
     for (const a of arboles) {
       const vaiven = Math.sin(fase + a.fase) * 0.5 + 0.5;
-      const empuje = fuerzaSuave * (a.palma ? 0.9 : 0.35) * (0.5 + 0.5 * vaiven);
+      // Las copas se doblan en su shader (copas.js); aquí solo se mueven las palmas.
+      const empuje = a.palma ? fuerzaSuave * 0.9 * (0.5 + 0.5 * vaiven) : 0;
       giro.setFromAxisAngle(eje, a.giro);
       if (a.palma) {
         lugar.set(a.x + haciaDonde.x * empuje, CALLE + a.altoTronco, a.z + haciaDonde.z * empuje);

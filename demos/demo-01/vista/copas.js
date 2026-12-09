@@ -28,20 +28,50 @@ export function pintarCopas(material) {
     // El patrón de la copa va pegado al árbol, no al mundo: si no, cuando el árbol se mece, la
     // copa corre por debajo del patrón y parece que cambia de color (Kendry, 2026-12-08).
     shader.vertexShader = shader.vertexShader
-      .replace('#include <common>', '#include <common>\nvarying vec3 vCopa;')
+      .replace('#include <common>', `#include <common>
+        varying vec3 vCopa;
+        varying float vRafaga;
+        uniform float rafagaTiempo;
+        uniform vec2 haciaDondeSopla;
+        uniform float fuerzaRafagas;
+        uniform float velocidadRafagas;`)
       .replace('#include <begin_vertex>', `#include <begin_vertex>
+        vRafaga = 0.0;
         #ifdef USE_INSTANCING
-          vCopa = mat3(instanceMatrix) * transformed + float(gl_InstanceID) * vec3(17.3, 5.1, 11.7);
+          mat3 formaCopa = mat3(instanceMatrix);
+          vCopa = formaCopa * transformed + float(gl_InstanceID) * vec3(17.3, 5.1, 11.7);
+          // El árbol se dobla con el viento: la copa se inclina más arriba que abajo, y cada
+          // grupo de hojas se mueve a su ritmo. Mover la copa entera de lado no se lee como
+          // viento (Kendry, 2026-12-08).
+          vec3 dondeArbol = instanceMatrix[3].xyz;
+          vec2 lado = vec2(-haciaDondeSopla.y, haciaDondeSopla.x);
+          // Las ráfagas: bandas anchas que corren con el viento por la ciudad (c2), y doblan
+          // más los árboles por donde pasan.
+          float avance = dot(dondeArbol.xz, haciaDondeSopla) - velocidadRafagas * rafagaTiempo;
+          float rafaga = 0.5 + 0.35 * sin(avance / 7.0) + 0.25 * sin(dot(dondeArbol.xz, lado) / 11.0 + rafagaTiempo * 0.23);
+          rafaga = smoothstep(0.35, 0.95, rafaga);
+          vRafaga = rafaga;
+          float alto = clamp((transformed.y + 1.0) * 0.5, 0.0, 1.0);
+          float radio = length(formaCopa[0]);
+          float semilla = float(gl_InstanceID) * 1.37;
+          float vaiven = sin(rafagaTiempo * 1.1 + semilla) * 0.5 + 0.5;
+          float inclina = fuerzaRafagas * radio * alto * alto * (0.06 + 0.1 * vaiven + 0.16 * rafaga);
+          // Los grupos de hojas: una onda que recorre la copa, más rápida y chica.
+          float hojas = sin(rafagaTiempo * (2.2 + 1.5 * fuerzaRafagas) + dot(vCopa, vec3(1.3, 0.8, 1.1)));
+          float tiembla = (0.03 + 0.07 * fuerzaRafagas * (0.5 + rafaga)) * radio * (0.3 + 0.7 * alto) * hojas;
+          vec3 mundo = vec3(haciaDondeSopla.x, 0.0, haciaDondeSopla.y) * (inclina + tiembla)
+                     + vec3(lado.x, 0.0, lado.y) * tiembla * 0.5
+                     + vec3(0.0, -0.3, 0.0) * inclina;
+          transformed += inverse(formaCopa) * mundo;
         #else
           vCopa = transformed;
         #endif`);
     shader.fragmentShader = shader.fragmentShader
       .replace('#include <common>', `#include <common>
         varying vec3 vCopa;
-        uniform float rafagaTiempo;
+        varying float vRafaga;
         uniform vec2 haciaDondeSopla;
-        uniform float fuerzaRafagas;
-        uniform float velocidadRafagas;`)
+        uniform float fuerzaRafagas;`)
       .replace('#include <color_fragment>', `#include <color_fragment>
         // El ruido medido va casi todo de 0.2 a 0.56 (r): se estira a 0..1.
         #define RC(p) smoothstep(0.2, 0.56, texture(ruidoNubes, p).r)
@@ -69,14 +99,12 @@ export function pintarCopas(material) {
           tono = mix(tono, 1.15, smoothstep(0.55, 0.7, ndl) * 0.5);
           reflectedLight.directDiffuse *= ndl > 0.0 ? clamp(tono / max(ndl, 0.12), 0.0, 4.0) : 0.0;
         #endif
-        // Las ráfagas: manchas de unos 6 m que corren con el viento. Donde pasa una, las hojas
-        // del borde de donde sopla se voltean y muestran el envés, más claro y más gris. Solo el
-        // borde y en manchas: si aclara el árbol entero, se lee como que cambia de color.
-        vec2 corre = vMundoNube.xz - haciaDondeSopla * velocidadRafagas * rafagaTiempo;
-        float rafaga = smoothstep(0.55, 0.9, RC(vec3(corre / 6.5, 0.83)));
+        // Donde pasa una ráfaga, las hojas del borde de donde sopla se voltean y muestran el envés,
+        // un poco más claro. Poco y solo ahí: si el color cambia solo, se lee como parpadeo.
+        float rafaga = vRafaga;
         vec3 normalMundo = (vec4(normalLisa, 0.0) * viewMatrix).xyz;
         float barlovento = smoothstep(0.35, 0.85, dot(normalMundo.xz, -haciaDondeSopla));
-        float enves = 0.6 * fuerzaRafagas * rafaga * barlovento * grupoFino;
+        float enves = 0.3 * fuerzaRafagas * rafaga * barlovento * grupoFino;
         vec3 luzHoja = reflectedLight.directDiffuse + reflectedLight.indirectDiffuse;
         float brillo = dot(luzHoja, vec3(0.3, 0.55, 0.15));
         reflectedLight.indirectDiffuse += enves * (vec3(brillo) * vec3(0.95, 1.0, 0.85) * 0.55 + 0.02);`);
@@ -93,7 +121,9 @@ export function pintarCopas(material) {
     const sopla = direccionDeRumbo(((d.viento_rumbo ?? 0) + 180) % 360);
     uniforms.haciaDondeSopla.value.set(sopla.x, sopla.z).normalize();
     uniforms.fuerzaRafagas.value = fuerzaSuave;
-    uniforms.velocidadRafagas.value = Math.max(1.5, kmh / 3.6);
+    // Las ráfagas corren más despacio que el viento: con su velocidad de verdad, sobre bandas
+    // de esta escala, la copa titila.
+    uniforms.velocidadRafagas.value = 0.8 + kmh / 12;
     uniforms.rafagaTiempo.value += dt;
   }
   return { actualizar };
