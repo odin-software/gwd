@@ -59,6 +59,8 @@ La wiki de la sesión `chief-of-staff`: lo que se construye, cómo se repartió 
 
 ## Pendiente de hacer
 
+- 2026-12-09, de [[a-0003-lo-que-no-cupo-limpio-en-la-mudanza|A-0003]]: la próxima vez que se toque ese código, (1) el comentario de `motor/lugar` sin nombrar el contrato del Demo 2 (va en m-0020) y (2) pasar a un mundo de prueba del motor las pruebas de forma que usan Santo Domingo (arrastre, rayos, mojarse con el lugar).
+
 - (Hecho el 2026-12-08 con m-0011, commit `0d50078`.) 2026-12-08, de `master` al cerrar m-0009: la comprobación del reparto por mes pasa a 4 puntos (6 en junio y diciembre). Se ajusta `TestRegla1RepartoPorMes` la próxima vez que se toque la simulación.
 
 ## Pendiente de proponer
