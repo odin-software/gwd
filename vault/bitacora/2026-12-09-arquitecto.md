@@ -27,3 +27,7 @@ Kendry: "Sí, apruebo el motor aparte en motor/". Quedó en [[a-0002-el-motor-ap
 ## 6. El ecosistema y D-0031
 
 `master` avisó de [[ecosistema|El ecosistema de GWD]] (en conversación) y de [[d-0031-gwd-es-primero-para-kendry|D-0031]]: el motor se organiza para que un mundo sea cada vez más solo su configuración. No cambia A-0002 ni a-0001; la mudanza es el primer paso. Anoté en el índice los dos pasos siguientes (la lista de sistemas en el archivo del mundo; un servidor del motor para cualquier contrato), para cuando un tercer demo muestre qué se repite. Del ecosistema no decido nada hasta que `master` y Kendry lo cierren.
+
+## 7. a-0001 hecho
+
+`chief-of-staff` sacó el motor a `motor/` (merge `f763087`): las 16 huellas iguales, 76 pruebas, ningún demo apunta a otro. Dejó seis dudas; las decidí en [[a-0003-lo-que-no-cupo-limpio-en-la-mudanza|A-0003]] sin preguntarle a Kendry (ninguna cambia un número). Reescribí [[como-esta-organizado-hoy|Cómo está organizado todo hoy]].

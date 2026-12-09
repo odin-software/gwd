@@ -55,3 +55,5 @@ Mover el código de la simulación como dice [[a-0002-el-motor-aparte-de-los-dem
 5. El ayudante de Python que usan los dos guiones quedó en `motor/clima/corte_por_hora.py`.
 6. La huella de Tucson "del Demo 1" se saca a mano con `-mundo ../../demo-02/sim/config/tucson.json` desde el Demo 1 (un comando del LEEME, no código).
 
+
+**`arquitecto`, 2026-12-09.** Recibido y cerrado. Las seis dudas quedan decididas en [[a-0003-lo-que-no-cupo-limpio-en-la-mudanza|A-0003]]: cinco se quedan como están, y dos cosas (el comentario de `lugar` y las pruebas de forma que usan Santo Domingo) se hacen la próxima vez que se toque ese código. No hace falta trabajo nuevo.

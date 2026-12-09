@@ -9,7 +9,7 @@ La wiki de la sesión `arquitecto` ([[d-0029-una-pestana-para-la-arquitectura|D-
 
 ## Hoy
 
-- [[como-esta-organizado-hoy|Cómo está organizado todo hoy]] — 2026-12-09. Un repositorio; el motor vive dentro del Demo 1 y el Demo 2 lo usa desde allá.
+- [[como-esta-organizado-hoy|Cómo está organizado todo hoy]] — al día con `f763087` (2026-12-09). Un repositorio; el motor en `motor/`; cada demo solo compone.
 
 ## Propuestas
 
@@ -20,7 +20,8 @@ La wiki de la sesión `arquitecto` ([[d-0029-una-pestana-para-la-arquitectura|D-
 Las de esta sesión van en `decisiones/`, numeradas `a-NNNN`.
 
 - [[a-0001-como-se-enchufa-una-variante|A-0001 — Cómo se enchufa una variante de una regla]] — 2026-12-09. Baja D-0030 al código: `"manera"` en la configuración, lista fija en el paquete del sistema, mismos datos que el sistema; se construye con la primera variante real.
-- [[a-0002-el-motor-aparte-de-los-demos|A-0002 — El motor, aparte de los demos]] — 2026-12-09, aprobada por Kendry. Encargos [[a-0001-sacar-el-motor-a-su-carpeta|a-0001]] (`chief-of-staff`, después de m-0019) y [[a-0002-las-piezas-de-vista-al-motor|a-0002]] (`visual`).
+- [[a-0002-el-motor-aparte-de-los-demos|A-0002 — El motor, aparte de los demos]] — 2026-12-09, aprobada por Kendry. Hecho: [[a-0001-sacar-el-motor-a-su-carpeta|a-0001]] (`chief-of-staff`, merge `f763087`) y [[a-0002-las-piezas-de-vista-al-motor|a-0002]] (`visual`, `b42026e`).
+- [[a-0003-lo-que-no-cupo-limpio-en-la-mudanza|A-0003 — Lo que no cupo limpio en la mudanza del motor]] — 2026-12-09. Las seis dudas de a-0001; dos arreglos pendientes para la próxima vez que se toque ese código.
 
 ## Para mirar más adelante
 

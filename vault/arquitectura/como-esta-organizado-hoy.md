@@ -6,7 +6,7 @@ fecha: 2026-12-09
 
 # Cómo está organizado todo hoy
 
-Foto del 2026-12-09, sobre `main` en `d1d7807` (la vista, al día con `b42026e`) y el worktree de m-0017 (`agent-af8711b7…`, sin commit todavía). Se actualiza cada vez que cambia la organización.
+Foto del 2026-12-09, al día con `main` en `612f63d` (después de [[a-0002-el-motor-aparte-de-los-demos|A-0002]]). Se actualiza cada vez que cambia la organización. La foto de antes de la mudanza está en la historia de git de esta nota (commit `7ab9db5`).
 
 ## Un repositorio
 
@@ -16,54 +16,52 @@ Todo vive en un solo repositorio privado, con el vault adentro ([[d-0012-un-solo
 gwd/
 ├── CLAUDE.md
 ├── vault/                 la memoria del proyecto (Obsidian)
-├── herramientas/lector/   el lector del vault (módulo Go propio: gwd/herramientas/lector)
+├── herramientas/lector/   el lector del vault (módulo Go gwd/herramientas/lector)
+├── motor/                 los sistemas y lo que comparten
+│   ├── go.mod             módulo Go gwd/motor
+│   ├── comun/ tiempo/ clima/ mojarse/ calor/ notar/
+│   ├── azar/ cuentas/ tender/ nombres/ lugar/ mundo/ taller/
+│   ├── config/pruebas/    mundos de prueba del motor
+│   └── vista/             cielo, nubes, cortina, rumbos y servir.py (de visual)
 └── demos/
-    ├── demo-01/
-    │   ├── contrato/      días de ejemplo en CSV
-    │   ├── sim/           módulo Go gwd/demo-01/sim
-    │   └── vista/         página web con Three.js
-    └── demo-02/
-        ├── contrato/      lugar.json
-        ├── sim/           módulo Go gwd/demo-02/sim (en construcción, m-0017)
-        └── vista/         página web con Three.js
+    └── demo-NN/
+        ├── contrato/
+        ├── sim/           módulo Go gwd/demo-NN/sim: armar, servidor, cmd, config, pruebas
+        └── vista/
 ```
 
-## La simulación del Demo 1 (`gwd/demo-01/sim`)
+## Las reglas que la sostienen
 
-Unas 5.000 líneas de Go. Por dentro ya está partida como un motor, aunque viva en la carpeta de un demo:
+- **Un sistema vive en `motor/` desde que nace.** Vivir ahí no lo declara general (D-0022): dice que no es de ningún lugar.
+- **Un demo solo compone:** qué sistemas lleva (`armar`), sus números (`sim/config/`), su servidor con las rutas de su contrato, sus medidas contra el lugar de verdad, su contrato y su vista.
+- **Ningún demo importa a otro ni lee sus archivos.** Cada `go.mod` de demo apunta solo a `gwd/motor` (`replace gwd/motor => ../../../motor`).
+- **El motor no lee archivos de los demos** ni importa sus paquetes. Sus pruebas usan `motor/config/pruebas/`.
+- **Lo que mide un sistema va con el sistema** (`motor/clima/medida`); lo que lo compara con un lugar de verdad, con su demo ([[a-0003-lo-que-no-cupo-limpio-en-la-mudanza|A-0003]]).
+- **Las variantes de una regla**, cuando lleguen, se escogen con `"manera"` en la configuración y viven en el paquete de su sistema ([[a-0001-como-se-enchufa-una-variante|A-0001]]). Hoy no hay ninguna.
 
-| Paquete | Qué es | ¿Sabe del Demo 1? |
+## El motor por dentro
+
+| Paquete | Qué es |
+|---|---|
+| `comun` | La pizarra: cada sistema deja y lee datos por nombre; ningún sistema importa a otro. Solo guarda números. |
+| `tiempo`, `clima`, `mojarse`, `calor`, `notar` | Los sistemas. |
+| `nombres` | Cómo se llaman en la pizarra los datos de cosas y entes (`cosa:<id>:<dato>`, `ente:<id>:<dato>`). |
+| `lugar` | El archivo del lugar: qué cosas hay, dónde, qué les tapa el sol, cuántos caben. |
+| `tender`, `azar`, `cuentas` | Lo que todos usan para dar lo mismo en cualquier máquina. |
+| `mundo` | Corre los sistemas en orden y lee JSON sin aceptar nombres desconocidos. |
+| `taller` | Lo común a los servidores: el reloj, dónde se escucha (D-0018), la guardia de Host y Origin, y servir `/vista/`, `/contrato/` y `/motor/vista/` sin subir de carpeta. |
+
+## Cómo se ve cada demo
+
+| Demo | Simulación | Vista sola |
 |---|---|---|
-| `comun` | La pizarra: cada sistema deja y lee datos por nombre; ningún sistema importa a otro. | No |
-| `tiempo` | El momento y el sol. | No |
-| `clima` | Las cinco reglas del clima. Corre Santo Domingo y Tucson sin cambiar código. | No |
-| `mojarse` | Mojarse, para una cosa. | No |
-| `azar`, `cuentas` | Sorteos por llave y cuentas que dan lo mismo en arm64 y amd64. | No |
-| `mundo` | `Mundo` (corre sistemas en orden), `LeerJSON`, y `Cargar`, que arma **el** Demo 1. | Solo `Cargar` |
-| `servidor` | HTTP, el reloj del taller y las guardias de D-0018. | Sí: las rutas y los datos son los del contrato del Demo 1 |
-| `medida`, `cmd/*` | Medir contra lo real, huellas, el binario. | Sí |
-| `config/` | Los números de Santo Domingo y de Tucson, y mundos de prueba. | Son los datos |
+| 1 | `:8124` (sirve también su vista) | `:8123/vista/` |
+| 2 | su `servir.sh` (sirve también su vista) | `:8126/vista/` |
 
-## La simulación del Demo 2 (`gwd/demo-02/sim`, en construcción)
+Las vistas importan lo común como `/motor/vista/...`. Ningún servidor sirve la raíz del repositorio.
 
-Su `go.mod` apunta al Demo 1 con `replace gwd/demo-01/sim => ../../demo-01/sim`. Así usa **el mismo código**, no una copia ([[d-0026-cada-demo-es-otro-lugar|D-0026]]):
+## Lo que queda flojo
 
-- De `demo-01`: `comun`, `tiempo`, `clima`, `azar`, `cuentas`, `mundo.Mundo` y `mundo.LeerJSON`, y el reloj del taller (`servidor.Reloj`).
-- Propios: `calor` (el calor de las cosas), `notar` (notar y reaccionar), `lugar`, `nombres`, `armar` (junta los cuatro sistemas), su `servidor` (mismo trato que el del Demo 1, con los datos de su contrato), `medida` y `cmd/*`.
-
-`nombres` fija una convención que es de todo el motor, no del demo: los datos de cada cosa y de cada ente van en la pizarra como `cosa:<id>:<dato>` y `ente:<id>:<dato>`, y lo que es texto va como número de orden, porque la pizarra solo guarda números.
-
-## Las vistas
-
-Desde el 2026-12-09 (commit `b42026e`, encargo [[a-0002-las-piezas-de-vista-al-motor|a-0002]]), lo que se repite vive en `motor/vista/`: `cielo.js`, `nubes.js`, `cortina.js` y `rumbos.js` (`direccionDeRumbo`, `direccionDelSol`). Las dos vistas lo importan como `/motor/vista/...`, y ninguna importa a la otra.
-
-`motor/vista/servir.py <carpeta-del-demo> <puerto>` sirve la carpeta del demo en `/` y `motor/vista/` en `/motor/vista/`, nada más, en 127.0.0.1 y Tailscale. Demo 1 en `:8123/vista/`, Demo 2 en `:8126/vista/`. La simulación del Demo 1 también sirve su vista (8124) y todavía no atiende `/motor/vista/`: está pedido en [[v-0004-la-simulacion-sirve-el-motor-de-vista|v-0004]].
-
-La regla de dónde se escucha (D-0018) queda escrita hoy tres veces: en los dos `cmd/sim/main.go` y en `servir.py`. Con `motor/taller` (A-0002) quedan dos, una en Go y otra en Python.
-
-## Lo que ya muestra la foto
-
-1. **El motor existe, pero vive dentro del Demo 1.** Los sistemas no nombran ningún lugar ([[d-0022-la-forma-es-del-sistema-los-numeros-del-mundo|D-0022]]); lo que los ata al Demo 1 es solo la carpeta.
-2. **Los demos empiezan a depender unos de otros.** Hoy el Demo 2 depende del Demo 1, en la simulación y en la vista. Si un Demo 3 lleva el calor de las cosas, dependería del Demo 2, y así en cadena.
-3. **Mezcla en dos paquetes.** `mundo` tiene una parte del motor (`Mundo`, `LeerJSON`) y una del Demo 1 (`Cargar`); `servidor` tiene el reloj y las guardias, que son de todos, y las rutas del contrato, que son de cada demo.
-4. **Cambiar el clima cambia los dos demos a la vez.** Es lo que se quiere (mismo código), y las huellas de Santo Domingo y Tucson en las pruebas del Demo 1 lo vigilan.
+- **La regla de dónde se escucha está dos veces:** en `motor/taller` (Go) y en `motor/vista/servir.py` (Python).
+- **Pendientes de [[a-0003-lo-que-no-cupo-limpio-en-la-mudanza|A-0003]]:** el comentario de `lugar` nombra al Demo 2; unas pruebas de forma siguen en el Demo 1 con Santo Domingo.
+- **Un mundo todavía no es solo su configuración** ([[d-0031-gwd-es-primero-para-kendry|D-0031]]): `armar` y el servidor de cada demo son código. Los pasos siguientes están en el [[arquitectura/index|índice]], para cuando un tercer demo muestre qué se repite.
