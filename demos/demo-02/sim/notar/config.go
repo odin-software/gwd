@@ -29,7 +29,8 @@ type Config struct {
 	// bastante corto para que un ente chico no se pase de calor entre un paso y otro.
 	PasoSegundos float64 `json:"paso_segundos"`
 	// La hora del lugar (0 a 23) en que todos los entes están en su resguardo y se empieza el
-	// repaso del día. Tiene que caer de noche en todos los días que corre el demo.
+	// repaso del día. Tiene que caer de noche (el sol por debajo de noche_si_sol_bajo_de) en todos
+	// los días que corre el demo: lo revisa armar al cargar, con el sol del lugar.
 	ReinicioHora int `json:"reinicio_hora"`
 	// Es de noche cuando el sol está por debajo de esta altura (grados).
 	NocheSiSolBajoDe float64 `json:"noche_si_sol_bajo_de"`
@@ -127,6 +128,7 @@ func (c *Config) Validar(l *lugar.Lugar) error {
 		return fmt.Errorf("notar: no hay entes")
 	}
 	vistos := map[string]bool{}
+	resguardos := map[string]int{} // cuántos entes tiene cada resguardo de noche
 	sitio := func(e, n string) error {
 		if l.Indice(n) < 0 {
 			return fmt.Errorf("notar: %s: la cosa %q no está en el lugar", e, n)
@@ -146,6 +148,22 @@ func (c *Config) Validar(l *lugar.Lugar) error {
 				return err
 			}
 		}
+		// Los sitios a los que lo manda su lista (el resguardo, el de sin sol) tienen que estar a su
+		// alcance: un ente no va a lo que no nota.
+		alcanza := func(n string) error {
+			if err := sitio(e.Nombre, n); err != nil {
+				return err
+			}
+			if len(e.Alcance) == 0 {
+				return nil
+			}
+			for _, a := range e.Alcance {
+				if a == n {
+					return nil
+				}
+			}
+			return fmt.Errorf("notar: %s: su lista lo manda a %s, que no está en su alcance", e.Nombre, n)
+		}
 		if e.Hace.AlSol == "" || e.Hace.Resguardado == "" || e.Hace.Pide == "" || e.Hace.Fuera == "" {
 			return fmt.Errorf("notar: %s: faltan palabras de hace", e.Nombre)
 		}
@@ -157,7 +175,7 @@ func (c *Config) Validar(l *lugar.Lugar) error {
 			tipos[p.Tipo] = true
 			switch p.Tipo {
 			case TipoResguardarse:
-				if err := sitio(e.Nombre, p.Sitio); err != nil {
+				if err := alcanza(p.Sitio); err != nil {
 					return err
 				}
 			case TipoNoPasarseDeCalor:
@@ -165,7 +183,7 @@ func (c *Config) Validar(l *lugar.Lugar) error {
 					return fmt.Errorf("notar: %s: baja_hasta no puede pasar de empieza_a", e.Nombre)
 				}
 			case TipoNoAndarFrio:
-				if err := sitio(e.Nombre, p.SinSolSeQuedaEn); err != nil {
+				if err := alcanza(p.SinSolSeQuedaEn); err != nil {
 					return err
 				}
 			case TipoCeder:
@@ -180,19 +198,24 @@ func (c *Config) Validar(l *lugar.Lugar) error {
 				return fmt.Errorf("notar: %s: tipo de punto desconocido %q", e.Nombre, p.Tipo)
 			}
 		}
-		// El repaso de cada día empieza con el ente en su resguardo de noche (ver Escribir).
-		r := -1
-		for i, p := range e.Lista {
-			if p.Tipo == TipoResguardarse && p.DeNoche {
-				r = i
-			}
+		// El repaso de cada día empieza con el ente en su resguardo de noche (ver Escribir). Para que
+		// eso sea lo que de verdad pasaba, de noche nada lo puede sacar de ahí: el punto de noche va
+		// primero en la lista, y en el resguardo caben todos los que lo tienen (abajo).
+		if len(e.Lista) == 0 || e.Lista[0].Tipo != TipoResguardarse || !e.Lista[0].DeNoche {
+			return fmt.Errorf("notar: %s: la lista empieza con un punto resguardarse con de_noche", e.Nombre)
 		}
-		if r < 0 {
-			return fmt.Errorf("notar: %s: la lista necesita un punto resguardarse con de_noche", e.Nombre)
-		}
+		resguardos[e.Lista[0].Sitio]++
 		if !tipos[TipoLoDemas] {
 			return fmt.Errorf("notar: %s: la lista necesita un punto lo_demas, que aplica siempre", e.Nombre)
 		}
 	}
+	for _, c := range l.Cosas {
+		if k := resguardos[c.Nombre]; k > c.Caben {
+			return fmt.Errorf("notar: %d entes se resguardan de noche en %s, y caben %d", k, c.Nombre, c.Caben)
+		}
+	}
 	return nil
 }
+
+// Resguardo da el nombre del sitio donde un ente pasa la noche (el del primer punto de su lista).
+func (e Ente) Resguardo() string { return e.Lista[0].Sitio }

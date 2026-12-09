@@ -14,7 +14,7 @@ Corre de abril a septiembre. Qué salió contra lo que piden las notas, y lo que
 ```sh
 ./servir.sh                         # arranca a la hora real de Tucson; fuera de abril a septiembre, el 1 de abril siguiente
 ./servir.sh -ir-a 2026-06-15T06:00  # arranca en ese momento
-PUERTO=8136 ./servir.sh             # otro puerto (por defecto 8126)
+PUERTO=8137 ./servir.sh             # otro puerto (por defecto 8127)
 ```
 
 Escucha en `127.0.0.1` y en la dirección de Tailscale de la máquina, nunca en `0.0.0.0` (D-0018), igual que el Demo 1, y escribe las direcciones completas al arrancar. Sirve también la vista (`/vista/`) y el contrato (`/contrato/`) desde `demos/demo-02`.
@@ -26,7 +26,7 @@ Las mismas rutas del Demo 1, con los datos de este contrato.
 ### `GET /estado` y `GET /flujo`
 
 ```sh
-curl http://127.0.0.1:8126/estado
+curl http://127.0.0.1:8127/estado
 ```
 
 ```json
@@ -99,7 +99,13 @@ Las mismas guardias de Host y Origin del Demo 1: una página servida desde `127.
 **Saltar da lo mismo que llegar (D-0020).**
 
 - *Las cosas* tienen memoria, como lo mojado del Demo 1, y se resuelven igual: se repasan paso a paso, de minuto en minuto, desde un ancla que depende solo del instante (cada 72 horas, al menos 144 antes), empezando a la temperatura del aire. Con 144 horas, lo que se inventa al empezar queda en menos de una diezmilésima en la grieta, la más lenta.
-- *Los entes* tienen dónde están, el calor del cuerpo, si están comiendo y a quién cedieron. Su día se repasa desde las 3 de la madrugada (`reinicio_hora`), cuando todos están en su resguardo porque de noche su lista lo manda. El cuerpo se pone al calor del resguardo, repasado tres horas antes para que lleve el mismo pequeño atraso de la noche verdadera. Desde ahí, cada 10 segundos (`paso_segundos`), cada ente nota y decide. Los sorteos salen de la semilla, el ente y el instante del paso. Una prueba comprueba, día por día en tres temporadas, que justo antes de las 3 los entes ya están en el resguardo y que su cuerpo no salta más de una millonésima de grado.
+- *Los entes* tienen dónde están, el calor del cuerpo, si están comiendo y a quién cedieron. Su día se repasa desde las 3 de la madrugada (`reinicio_hora`), cuando todos están en su resguardo porque de noche su lista lo manda. El cuerpo se pone al calor del resguardo, repasado tres horas antes para que lleve el mismo pequeño atraso de la noche verdadera. Desde ahí, cada 10 segundos (`paso_segundos`), cada ente nota y decide. Los sorteos salen de la semilla, el ente y el instante del paso. Una prueba comprueba, día por día en tres temporadas y con los dos lugares, que justo antes del reinicio los entes ya están en el resguardo y que su cuerpo no salta más de una cienmilésima de grado (en Tucson, menos de una millonésima).
+- *Lo que hace falta para que el reinicio valga* se revisa al cargar, y una configuración que no lo cumpla no arranca:
+  - el primer punto de la lista de cada ente es `resguardarse` con `de_noche`, así ningún punto lo saca del resguardo de noche;
+  - en cada resguardo caben todos los entes que pasan la noche ahí;
+  - el resguardo y el sitio de `sin_sol_se_queda_en` están en el `alcance` del ente;
+  - `reinicio_hora` cae de noche (sol por debajo de `noche_si_sol_bajo_de`) todos los días de la temporada, con el sol del lugar, en un año normal y en uno bisiesto.
+- Hay un solo estado de los entes en todo el sistema. Pedir un momento de otro día rehace ese día desde su reinicio, así que alternar entre dos días lejanos es lento, pero da lo mismo.
 - El paso de 10 segundos no es un número de los entes: es lo bastante corto para que el chico (que llega a dos tercios en 4 minutos) no se pase de calor entre un paso y otro.
 
 **Las pruebas.**
@@ -111,7 +117,7 @@ go run ./cmd/huella -anio 2026               # huella de la temporada 2026
 go run ./cmd/dia -fecha 2026-06-15 -paso 10  # un día a ojo
 ```
 
-`go test ./...` corre: saltar contra llegar (con el lugar del contrato y con el inventado, cruzando el reinicio); volver atrás; que el reinicio no se note; que en ninguna cosa haya más entes de los que caben; las palabras del mundo inventado; las huellas de una semana de abril y una de agosto de 2026; lo que tiene que salir, sobre tres tramos de años (2026-27, 2150-51, 2400-01); la regla 1 y las reglas 2 a 4 con un mundo de mentira; y el servidor (contrato, órdenes, temporada, Host, Origin y CSV).
+`go test ./...` corre: saltar contra llegar (con el lugar del contrato y con el inventado, cruzando el reinicio); volver atrás; que el reinicio no se note; que en ninguna cosa haya más entes de los que caben; que una hora de reinicio de día no se acepte; las comprobaciones de la configuración de los entes; que lo repasado de las cosas se olvide siempre igual; las palabras del mundo inventado; las huellas de una semana de abril y una de agosto de 2026; lo que tiene que salir, sobre tres tramos de años (2026-27, 2150-51, 2400-01); la regla 1 y las reglas 2 a 4 con un mundo de mentira; y el servidor (contrato, órdenes, temporada, Host, Origin y CSV).
 
 **Huella de la temporada 2026**, cada 10 minutos, igual en darwin/arm64 y darwin/amd64 (Rosetta), Go 1.24.2, el 2026-12-09:
 

@@ -1,11 +1,11 @@
 #!/bin/sh
-# Levanta la simulación del Demo 2 en http://127.0.0.1:8126/ y, si hay Tailscale, también en la
+# Levanta la simulación del Demo 2 en http://127.0.0.1:8127/ y, si hay Tailscale, también en la
 # dirección de Tailscale de esta máquina, para mirarla desde la laptop o el celular (D-0018).
 # Nunca en 0.0.0.0: el repositorio es privado.
 #
 # Uso: ./servir.sh [más opciones de sim, por ejemplo -ir-a 2026-06-15T06:00]
-# El puerto se cambia con PUERTO=8127 ./servir.sh
-PUERTO=${PUERTO:-8126}
+# El puerto se cambia con PUERTO=8137 ./servir.sh
+PUERTO=${PUERTO:-8127}
 cd "$(dirname "$0")" || exit 1
 
 GO=$(command -v go || echo /usr/local/go/bin/go)

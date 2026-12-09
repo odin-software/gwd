@@ -98,3 +98,29 @@ func TestLlegaDespacioYLaLluviaLaEnfria(t *testing.T) {
 		t.Errorf("3 horas después: %.2f, esperado %.2f", c, 60-(60-c0)/3)
 	}
 }
+
+// Lo repasado se olvida siempre igual: el tramo más lejos del que se pide, sin depender del
+// orden del mapa. Con repaso de 48 h, las anclas caen cada día y dos días antes del instante.
+func TestOlvidaSiempreElMasLejos(t *testing.T) {
+	for vuelta := 0; vuelta < 20; vuelta++ {
+		s := sistema(t)
+		pasado := func(inst int64) *comun.Pizarra {
+			p := comun.Nueva(inst)
+			p.Valores["temperatura"] = 30
+			return p
+		}
+		for _, d := range []int64{10, 13, 16, 19, 22, 4} {
+			s.Escribir(pasado(d*86400000), pasado)
+		}
+		// Anclas 8, 11, 14 y 17; al pedir la 20 se olvida la 8; al pedir la 2, la 20.
+		want := map[int64]bool{2: true, 11: true, 14: true, 17: true}
+		if len(s.tramos) != 4 {
+			t.Fatalf("quedaron %d tramos", len(s.tramos))
+		}
+		for k := range s.tramos {
+			if !want[k/s.medio] {
+				t.Fatalf("vuelta %d: quedó el ancla del día %d", vuelta, k/s.medio)
+			}
+		}
+	}
+}

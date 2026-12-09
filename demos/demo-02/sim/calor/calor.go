@@ -204,20 +204,19 @@ func (s *Sistema) repasar(ancla, hasta int64, pasado comun.Pasado) *tramo {
 	t := s.tramos[ancla]
 	if t == nil {
 		if len(s.tramos) >= 4 {
-			// Se olvida el más viejo.
-			viejo := ancla
+			// Se olvida el tramo más lejos del que se pide (si empatan, el más viejo). No depende
+			// del orden del mapa, y nunca es el que se pide, que todavía no está.
+			olvidar, lejos := int64(0), int64(-1)
 			for k := range s.tramos {
-				if k < viejo {
-					viejo = k
+				d := k - ancla
+				if d < 0 {
+					d = -d
+				}
+				if d > lejos || (d == lejos && k < olvidar) {
+					olvidar, lejos = k, d
 				}
 			}
-			if viejo == ancla {
-				for k := range s.tramos {
-					viejo = k
-					break
-				}
-			}
-			delete(s.tramos, viejo)
+			delete(s.tramos, olvidar)
 		}
 		t = &tramo{ancla: ancla}
 		e, _ := leer(pasado(ancla * s.pasoMs))

@@ -15,7 +15,7 @@ Commit `d60b256` (rama del worktree, sobre `main` en `5b21c20`, con m-0016 ya de
 
 ## En corto
 
-1. **Corre y deja el contrato completo:** lo del cielo (con `rayos` de m-0016), `cosas` y `entes`, con sus nombres, unidades y rangos, por `/estado`, `/flujo` y cuatro CSV de un día entero. Servidor en el 8126, solo en 127.0.0.1 y Tailscale.
+1. **Corre y deja el contrato completo:** lo del cielo (con `rayos` de m-0016), `cosas` y `entes`, con sus nombres, unidades y rangos, por `/estado`, `/flujo` y cuatro CSV de un día entero. Servidor en el 8127, solo en 127.0.0.1 y Tailscale.
 2. **El calor de las cosas** sale casi como pide la nota: la piedra peor, de lleno; la piedra buena queda un poco por debajo (19.4 °C sobre el aire contra 20 a 30) y tarda de más en enfriarse (12.7 h contra 9 a 11). La sombra queda pegada al aire y la grieta se mueve un tercio de lo que se mueve el aire.
 3. **Notar y reaccionar** da la mañana fresca casi todos los días: el chico tiene la piedra buena en el 98 % de las mañanas, y el grande se la quita. Pero **llega primero el chico, no el grande**, y **la mañana caliente casi no sale**: los dos vienen de cómo leí "una piedra al sol que le sirva". Con la otra lectura el grande llega primero siempre (probado, abajo). Es para decidir.
 4. **El espinoso pasa de su máximo** (38 °C) en uno de cada cien días, siempre en las olas de calor de julio. No es un error de cuentas: la grieta misma pasa de 38 (llega a 40.2). El chuckwalla nunca pasa de 42.
@@ -160,4 +160,22 @@ Lo que sigue es forma: dónde las reglas se podían leer de dos maneras o no dec
 12. **"Dos tercios en tanto"** se tomó literal: queda un tercio del camino en ese tiempo.
 13. **La temporada en el servidor:** `ir_a` fuera de abril a septiembre contesta 400; al pasar del 30 de septiembre salta al 1 de abril siguiente; a la hora real de diciembre arranca el 1 de abril de 2027.
 
-**Choque de puerto:** el 8126 lo tiene ocupado ahora mismo un `python -m http.server 8126`, levantado hoy a las 16:56 en 127.0.0.1 y en Tailscale; parece de otra sesión, quizá `visual`. No lo toqué. La simulación se probó en el 8136 (`PUERTO=8136 ./servir.sh`). Si el 8126 es de `visual`, alguna de las dos cambia de puerto.
+**Puerto:** la simulación va en el **8127**. El 8124 es la simulación del Demo 1, el 8125 el lector del vault y el 8126 la vista de `visual`.
+
+## Arreglos de la revisión (2026-12-09)
+
+La revisión no encontró nada que bloquee. Se arreglaron cuatro cosas, con pruebas:
+
+1. **Puerto 8127.**
+2. **Lo que hace falta para el reinicio de las 3 se revisa al cargar**, y una configuración que no lo cumpla no arranca:
+   - el punto `resguardarse` de noche va primero en la lista de cada ente, así ningún punto más arriba lo puede sacar de noche (es la forma barata de comprobarlo);
+   - en cada resguardo caben todos los que pasan la noche ahí;
+   - `reinicio_hora` cae de noche todos los días de la temporada, con el sol del lugar (un año normal y uno bisiesto).
+
+   La prueba de que el reinicio no se nota corre ahora también con el mundo inventado, y lee el resguardo de cada ente en vez de suponerlo. Con el ente inventado más lento (cuerpo de 30 minutos, reinicio a las 2) el cuerpo salta una millonésima de grado, así que el margen de la prueba pasó a una cienmilésima. Alargar el repaso previo del cuerpo lo habría achicado, pero habría cambiado la huella de Tucson.
+3. **El resguardo y el sitio de "sin sol" tienen que estar al alcance del ente**: se revisa al cargar.
+4. **El calor de las cosas olvida lo repasado siempre igual**: el tramo más lejos del que se pide (si empatan, el más viejo). Antes, en un caso, dependía del orden del mapa. Solo cambiaba cuánto se calculaba, no los valores.
+
+La huella de la temporada 2026 no cambió (`4df29685…bb94`).
+
+Queda como está, porque solo es cosa de velocidad: notar y reaccionar guarda un solo estado de los entes. Pedir un momento de otro día rehace ese día desde su reinicio, así que alternar entre dos días lejanos (por ejemplo, dos vistas mirando fechas distintas) es lento, pero da lo mismo.

@@ -101,9 +101,27 @@ func Cargar(rutaDemo string) (*Mundo, error) {
 	if err != nil {
 		return nil, err
 	}
+	if err := revisarReinicio(cn, cm.Tiempo, t, d.Temporada); err != nil {
+		return nil, fmt.Errorf("%s: %w", d.Notar, err)
+	}
 	m := mundo.Nuevo(cm.Nombre, t, c, ca, n)
 	m.Tiempo, m.Clima = t, c
 	return &Mundo{Mundo: m, Demo: d, Lugar: l, Calor: ca, Notar: n}, nil
+}
+
+// revisarReinicio comprueba que la hora de reinicio de los entes caiga de noche todos los días
+// de la temporada, en un año normal y en uno bisiesto (el sol se repite casi igual cada año).
+// Si no, el repaso del día empezaría con los entes en el resguardo cuando su lista los tendría
+// fuera, y el día saltaría a esa hora.
+func revisarReinicio(cn notar.Config, ct tiempo.Config, t *tiempo.Sistema, temp Temporada) error {
+	for _, anio := range []int{2026, 2028} {
+		for d := time.Date(anio, time.Month(temp.DesdeMes), 1, cn.ReinicioHora, 0, 0, 0, t.Zona()); int(d.Month()) <= temp.HastaMes && d.Year() == anio; d = d.AddDate(0, 0, 1) {
+			if alt, _ := tiempo.Sol(d.UnixMilli(), ct.Latitud, ct.Longitud); alt >= cn.NocheSiSolBajoDe {
+				return fmt.Errorf("reinicio_hora %d no cae de noche el %s (sol a %.1f grados)", cn.ReinicioHora, d.Format("01-02"), alt)
+			}
+		}
+	}
+	return nil
 }
 
 // En es la pizarra del mundo en un instante.

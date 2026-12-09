@@ -25,7 +25,7 @@ func armarServidor(t *testing.T) (*Servidor, http.Handler) {
 }
 
 func pedir(h http.Handler, metodo, ruta, cuerpo string, cabeceras map[string]string) *httptest.ResponseRecorder {
-	req := httptest.NewRequest(metodo, "http://127.0.0.1:8126"+ruta, strings.NewReader(cuerpo))
+	req := httptest.NewRequest(metodo, "http://127.0.0.1:8127"+ruta, strings.NewReader(cuerpo))
 	for k, v := range cabeceras {
 		if k == "Host" {
 			req.Host = v
@@ -125,10 +125,10 @@ func TestLaTemporadaDaLaVuelta(t *testing.T) {
 
 func TestGuardias(t *testing.T) {
 	_, h := armarServidor(t)
-	if w := pedir(h, "GET", "/estado", "", map[string]string{"Host": "malo.example:8126"}); w.Code != 403 {
+	if w := pedir(h, "GET", "/estado", "", map[string]string{"Host": "malo.example:8127"}); w.Code != 403 {
 		t.Errorf("Host ajeno: %d", w.Code)
 	}
-	if w := pedir(h, "GET", "/estado", "", map[string]string{"Host": "100.101.102.103:8126"}); w.Code != 200 {
+	if w := pedir(h, "GET", "/estado", "", map[string]string{"Host": "100.101.102.103:8127"}); w.Code != 200 {
 		t.Errorf("Host de Tailscale: %d", w.Code)
 	}
 	if w := pedir(h, "GET", "/estado", "", map[string]string{"Origin": "http://malo.example"}); w.Code != 403 {

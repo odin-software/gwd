@@ -5,7 +5,10 @@ import (
 	"encoding/binary"
 	"fmt"
 	"math"
+	"os"
+	"path/filepath"
 	"sort"
+	"strings"
 	"testing"
 	"time"
 
@@ -89,35 +92,74 @@ func TestVolverAtrasDaLoMismo(t *testing.T) {
 
 // El repaso de cada día empieza a la hora de reinicio con los entes en su resguardo y el cuerpo
 // al calor de ese sitio. Eso tiene que ser lo que ya pasaba: justo antes del reinicio todos los
-// entes están ahí y su cuerpo tiene, casi exacto, ese calor. Si no, el día saltaría a las 3.
+// entes están ahí y su cuerpo tiene, casi exacto, ese calor. Si no, el día saltaría a esa hora.
+// Se mira con el lugar del contrato y con el inventado. El cuerpo no puede saltar más de una
+// cienmilésima de grado (en Tucson salta menos de una millonésima; el ente inventado "uno", con
+// un cuerpo lento y el reinicio a las 2, salta una millonésima). La vista ve centésimas.
 func TestElReinicioNoSeNota(t *testing.T) {
-	m := cargar(t, rutaDemo)
-	zona := m.Tiempo.Zona()
-	cfg := m.Notar.Config()
-	revisados := 0
-	for _, anio := range []int{2026, 2077, 2213} {
-		for d := time.Date(anio, 4, 2, 0, 0, 0, 0, zona); d.Month() < 10; d = d.AddDate(0, 0, 1) {
-			antes := d.Add(time.Duration(cfg.ReinicioHora)*time.Hour - time.Millisecond).UnixMilli()
-			p := m.En(antes)
-			q := m.En(antes + 1)
-			for _, e := range cfg.Entes {
-				resguardo := e.Lista[0].Sitio
-				for _, x := range []*comun.Pizarra{p, q} {
-					if got := int(x.Valores[nombres.DeEnte(e.Nombre, nombres.Donde)]); got != m.Lugar.Indice(resguardo) {
-						t.Fatalf("%s %s: %s no está en %s antes del reinicio", d.Format("2006-01-02"), x.Momento.Format("15:04:05.000"), e.Nombre, resguardo)
+	for _, ruta := range []string{rutaDemo, rutaInventado} {
+		m := cargar(t, ruta)
+		zona := m.Tiempo.Zona()
+		cfg := m.Notar.Config()
+		tem := m.Demo.Temporada
+		revisados := 0
+		for _, anio := range []int{2026, 2077, 2213} {
+			for d := time.Date(anio, time.Month(tem.DesdeMes), 2, 0, 0, 0, 0, zona); int(d.Month()) <= tem.HastaMes; d = d.AddDate(0, 0, 1) {
+				antes := d.Add(time.Duration(cfg.ReinicioHora)*time.Hour - time.Millisecond).UnixMilli()
+				p := m.En(antes)
+				q := m.En(antes + 1)
+				for _, e := range cfg.Entes {
+					resguardo := e.Resguardo()
+					for _, x := range []*comun.Pizarra{p, q} {
+						if got := int(x.Valores[nombres.DeEnte(e.Nombre, nombres.Donde)]); got != m.Lugar.Indice(resguardo) {
+							t.Fatalf("%s %s %s: %s no está en %s antes del reinicio", ruta, d.Format("2006-01-02"), x.Momento.Format("15:04:05.000"), e.Nombre, resguardo)
+						}
+					}
+					cp := p.Valores[nombres.DeEnte(e.Nombre, nombres.Calor)]
+					cq := q.Valores[nombres.DeEnte(e.Nombre, nombres.Calor)]
+					if math.Abs(cp-cq) > 1e-5 {
+						t.Fatalf("%s %s: el cuerpo de %s salta en el reinicio: %.9f a %.9f", ruta, d.Format("2006-01-02"), e.Nombre, cp, cq)
 					}
 				}
-				cp := p.Valores[nombres.DeEnte(e.Nombre, nombres.Calor)]
-				cq := q.Valores[nombres.DeEnte(e.Nombre, nombres.Calor)]
-				if math.Abs(cp-cq) > 1e-6 {
-					t.Fatalf("%s: el cuerpo de %s salta en el reinicio: %.9f a %.9f", d.Format("2006-01-02"), e.Nombre, cp, cq)
-				}
+				revisados++
 			}
-			revisados++
+		}
+		if revisados < 300 {
+			t.Fatalf("%s: solo %d días", ruta, revisados)
 		}
 	}
-	if revisados < 500 {
-		t.Fatalf("solo %d días", revisados)
+}
+
+// Una hora de reinicio que no cae de noche todos los días de la temporada no se acepta.
+func TestReinicioDeDiaNoSeAcepta(t *testing.T) {
+	dir := t.TempDir()
+	copiar := func(de, a string, cambiar func(string) string) {
+		b, err := os.ReadFile(de)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(filepath.Join(dir, a), []byte(cambiar(string(b))), 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	igual := func(s string) string { return s }
+	abs, _ := filepath.Abs("../config")
+	copiar("../config/demo.json", "demo.json", func(s string) string {
+		s = strings.Replace(s, `"../../../demo-01/sim/config/tucson.json"`, `"`+filepath.Join(abs, "../../../demo-01/sim/config/tucson.json")+`"`, 1)
+		s = strings.Replace(s, `"../../contrato/lugar.json"`, `"`+filepath.Join(abs, "../../contrato/lugar.json")+`"`, 1)
+		return s
+	})
+	copiar("../config/calor.json", "calor.json", igual)
+	copiar("../config/entes.json", "entes.json", igual)
+	if _, err := armar.Cargar(filepath.Join(dir, "demo.json")); err != nil {
+		t.Fatalf("la copia sin cambios no carga: %v", err)
+	}
+	// A las 6 de la mañana de junio ya salió el sol en Tucson (sale hacia las 5:20).
+	copiar("../config/entes.json", "entes.json", func(s string) string {
+		return strings.Replace(s, `"reinicio_hora": 3`, `"reinicio_hora": 6`, 1)
+	})
+	if _, err := armar.Cargar(filepath.Join(dir, "demo.json")); err == nil || !strings.Contains(err.Error(), "no cae de noche") {
+		t.Fatalf("reinicio a las 6: %v", err)
 	}
 }
 

@@ -17,7 +17,7 @@ import (
 
 func main() {
 	rutaDemo := flag.String("demo", "config/demo.json", "configuración del demo")
-	escuchar := flag.String("escuchar", "127.0.0.1:8126", "direcciones donde escuchar, separadas por comas")
+	escuchar := flag.String("escuchar", "127.0.0.1:8127", "direcciones donde escuchar, separadas por comas")
 	carpeta := flag.String("carpeta", "..", "carpeta del demo (para servir /vista/ y /contrato/); vacía para no servir archivos")
 	irA := flag.String("ir-a", "", "arrancar en este momento (2026-08-15T15:40) en vez de la hora real")
 	nombre := flag.String("nombre", "", "nombre de MagicDNS de esta máquina, para aceptarlo como Host")
