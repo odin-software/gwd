@@ -37,12 +37,17 @@ El calor del ente tiende al del sitio donde está, a su ritmo. Es el mismo mecan
 
 Cada ente trae una lista de lo que le importa, en orden. Manda la primera que aplique en ese momento. En este demo:
 
-1. no pasarse de calor;
-2. no andar frío;
-3. ceder;
-4. lo demás (comer: irse un rato).
+1. resguardarse (de noche y con lluvia);
+2. no pasarse de calor;
+3. no andar frío;
+4. ceder;
+5. lo demás (comer: irse un rato).
 
 La lista y sus umbrales son del ente.
+
+**Resguardarse** entró como punto propio el 2026-12-09. Claude lo había puesto como un número suelto y al construirlo no cabía en ninguno de los cuatro; salía en los datos como `no_andar_frio`. Kendry: "Sí, que entre." Va de primero para que ningún otro punto saque al ente de noche. Cuándo se guarda cada ente es su número.
+
+**No andar frío** saca al ente de su resguardo cuando hay una cosa a la que le dé el sol, sin comparar calores. La frase de antes ("una piedra al sol que le sirva") se podía leer de dos maneras; Kendry escogió esta el 2026-12-09 ("Sí, la segunda"). Con ella sale primero el de mayor tamaño.
 
 ## Regla 4 — Escoge el sitio que más le sirve
 
@@ -83,8 +88,8 @@ Lo **medido** sale de [[el-desierto-de-sonora|El desierto de Sonora]]. Lo demás
 | Anda frío por debajo de | 34 °C | 29 °C | Medido |
 | A gusto entre | 34 y 39 °C | 29 y 35 °C | Medido |
 | Deja el sol a | 40 °C | 36 °C | Claude |
-| Vuelve al sol cuando baja a | 36 °C | 32 °C | Claude |
-| No pasa nunca de | 42 °C | 38 °C | 42 medido; 38 de Claude |
+| Deja de huir del calor cuando baja a | 36 °C | 32 °C | Claude |
+| No escoge pasar de | 42 °C | 38 °C | 42 medido; 38 de Claude |
 | Ritmo del cuerpo (llega a dos tercios en) | 15 min | 4 min | Claude |
 | Puede pedir desde | 31 °C | 26 °C | Claude: tres grados antes de estar a gusto |
 
@@ -92,7 +97,7 @@ Para los dos, de Claude:
 
 - **Alcance:** las cuatro cosas del lugar. Pasar de una a otra no toma tiempo que se note.
 - **A qué tiende el cuerpo** (regla 2): al `calor` de la cosa donde está. Fuera del lugar, a la temperatura del aire.
-- **De noche y con lluvia** se resguarda en la grieta.
+- **De noche y con lluvia** se resguarda en la grieta (el primer punto de su lista).
 - **Cuándo cede** (regla 5): cede el que no está en condición de pedir. Si los dos lo están, cede el de menor tamaño. Esto es forma más que número: lo puso Claude y Kendry lo aprobó el 2026-12-09 ("sí, está bien por ahora"). El que cedió no vuelve a pedir ese sitio en 10 minutos.
 - **Si llegan a la vez** a un sitio vacío, lo toma el de mayor tamaño.
 - **Comer** (lo último de la lista): después de 30 minutos a gusto, se va del lugar entre 20 y 40 minutos, sorteado. Su sitio queda libre.
@@ -102,12 +107,24 @@ Para los dos, de Claude:
 No está escrito en ninguna regla; tiene que salir de ellas:
 
 - **Mañana fresca:** los dos salen fríos. El grande toma la piedra buena; el chico se calienta más rápido en otro sitio, puede pedir antes de que el grande pueda contestar, y se queda con la piedra un rato. Cuando el grande entra en calor, la pide y el chico cede.
-- **Mañana caliente:** los dos salen de la grieta ya en condición de pedir. El grande se queda con la piedra todo el rato.
+- ~~**Mañana caliente:** el grande se queda con la piedra todo el rato.~~ No sale, y era una expectativa de más de Claude: sobre la piedra el grande pasa de 40 en minutos y la suelta.
 - **Mediodía:** el chico se va del sol primero. En los días más calientes los dos terminan en la grieta.
-- **Nunca** un ente pasa de su máximo, y de noche los dos están en la grieta.
+- **Nunca** un ente escoge un sitio que lo pase de su máximo, y de noche los dos están en la grieta.
 
 ## Lo que está flojo
 
 - **Cómo se llevan la regla 3 y la 5.** En la lista, "ceder" va debajo de "no andar frío". Claude lo lee así: la regla 5 decide quién pierde el sitio, y el que lo pierde escoge con su lista entre los demás; `manda` dice `ceder` mientras se mueve por eso. Si al correrlo no se entiende, se vuelve a hablar.
 - **El cuerpo tiende al calor de la piedra**, sin contar el sol que le da directo al ente. Es más simple; puede que el ente caliente demasiado despacio o demasiado rápido.
 - Los ritmos del cuerpo y los 10 y 30 minutos no vienen de ninguna fuente.
+
+## Cómo salió al construirlo
+
+`chief-of-staff`, 2026-12-09 ([[demo-02-simulacion|La simulación del Demo 2]], 20 temporadas). Con la lectura que escogió Kendry, el grande llega primero a la piedra todas las mañanas y el chico se la pide y la toma en el 97 %.
+
+Lo que queda para mirar cuando se vea correr, sin tocar todavía:
+
+- **El grande cambia de sitio unas 60 veces al día** (el chico, unas 32). Se calienta en la piedra hasta 40, se va, se enfría hasta 34, vuelve. El "36" no lo devuelve al sol: solo dice cuándo deja de mandar el calor. Si se ve nervioso, se ajusta con números (el ritmo del cuerpo, lo que suma el sol) antes que con otro punto en la lista ([[d-0030-numero-curva-o-variante|D-0030]]).
+- **El chico pasa de 38 °C en 54 de 3660 días**, en olas de calor: la grieta misma pasa de 38 y no le queda sitio más fresco. No es que escoja mal. El 38 es de Claude; puede que el número esté bajo o que una grieta de verdad sea más fresca.
+- **De junio a septiembre, al mediodía se va primero el grande**, no el chico: a esa hora el chico ya suele estar comiendo o guardado.
+
+Lecturas de `chief-of-staff` que `master` dejó como están: el que pide y pierde tampoco vuelve a pedir en 10 minutos; con el mismo tamaño se queda el que está; desplegar y ceder se ven un minuto; al volver de comer va a la cosa más cerca del medio de su "a gusto"; no hay margen para cambiar de sitio; la lluvia no apura a la grieta; "dos tercios en tanto" es literal.

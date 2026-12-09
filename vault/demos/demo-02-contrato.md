@@ -1,7 +1,7 @@
 ---
 tipo: contrato
 demo: 2
-version: 2
+version: 3
 fecha: 2026-12-08
 duena: master
 ---
@@ -48,7 +48,7 @@ Cuántos caben y quién está son dos datos aparte, como pidió Kendry. En el de
 | `hace` | Qué está haciendo, de lo que este ente puede hacer. | Texto: `se_asolea`, `se_resguarda`, `despliega`, `come` | |
 | `ante` | Ante quién despliega, o ante quién acaba de ceder: el `nombre` del otro ente. Casi siempre vacío. | Texto | |
 | `calor` | Qué tan caliente tiene el cuerpo. | Grados Celsius | Sin tope; en estos lagartos, entre unos 10 y 45 |
-| `manda` | Cuál punto de su lista manda ahora. Es para el taller: deja ver por qué el ente está donde está. | Texto: `no_pasarse_de_calor`, `no_andar_frio`, `ceder`, `lo_demas` | |
+| `manda` | Cuál punto de su lista manda ahora. Es para el taller: deja ver por qué el ente está donde está. | Texto: `resguardarse`, `no_pasarse_de_calor`, `no_andar_frio`, `ceder`, `lo_demas` | |
 
 - `calor` se llama igual en la cosa y en el ente a propósito: es lo mismo, qué tan caliente está.
 - Qué puede hacer un ente y qué le importa son de cada ente y van en la configuración. Otro ente traería otras palabras en `hace` y en `manda`.
@@ -96,3 +96,4 @@ Lo mismo que en el Demo 1: `pausar`, `seguir`, `ritmo` e `ir_a`.
 
 - **Versión 1, 8 de diciembre de 2026.** La primera, aprobada por Kendry.
 - **Versión 2, 9 de diciembre de 2026.** Entra `rayos` en lo del cielo ([[d-0028-lo-que-tucson-le-cambio-al-clima|D-0028]]).
+- **Versión 3, 9 de diciembre de 2026.** `manda` gana `resguardarse`: guardarse de noche o con lluvia ya no sale como `no_andar_frio` ([[demo-02-reglas-de-notar-y-reaccionar|regla 3]]).
