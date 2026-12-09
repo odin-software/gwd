@@ -9,6 +9,7 @@
 //   Con la simulación, ?fecha, ?hora y ?ritmo se le mandan como órdenes: cambian su reloj.
 //   ?panel=0      sin el panel del taller
 //   ?sombras=0    sin las sombras de las nubes, para comparar
+//   ?viento=25    fuerza el viento en las copas (km/h), para comparar
 //   ?mojado=0.5   fuerza qué tan mojado está el muro (y ?secando=1 para verlo secándose), para comparar
 
 import * as THREE from 'three';
@@ -20,6 +21,7 @@ import { crearNubes } from './nubes.js';
 import { crearCortina, glslAguaceros, glslCortina, visibilidadConLluvia } from './cortina.js';
 import { crearTaller } from './taller.js';
 import { mojarMuro } from './mojado.js';
+import { pintarCopas, peinarPalmas } from './copas.js';
 
 const parametros = new URLSearchParams(location.search);
 
@@ -89,6 +91,10 @@ partes.escena.traverse((o) => {
 // El muro se moja (va después de las sombras: usa lo que ellas le ponen al shader).
 if (parametros.get('sombras') === '0') nubes.sombrear(partes.muro.material);
 const muroMojado = mojarMuro(partes.muro, partes.derecha);
+if (parametros.get('sombras') === '0') nubes.sombrear(partes.materialCopas);
+const palmas = peinarPalmas(partes.materialPencas);
+partes.ropa.encadenar();
+const copas = parametros.get('copas') !== 'viejas' ? pintarCopas(partes.materialCopas) : { actualizar() {} };
 partes.escena.add(cielo.malla);
 const lluvia = crearLluvia();
 partes.escena.add(lluvia.objeto);
@@ -175,6 +181,10 @@ function pintar(d, segundos, dt, segundosSimulados) {
     muroMojado.actualizar(d.mojado ?? 0, fuente.datos(reloj.minuto - 10).mojado ?? 0, colores, dt);
   }
   partes.moverArboles(dt, d);
+  const dViento = parametros.has('viento') ? { ...d, viento_fuerza: Number(parametros.get('viento')) } : d;
+  copas.actualizar(dViento, dt);
+  palmas.actualizar(dViento, dt);
+  partes.ropa.actualizar(dViento, dt);
   lluvia.actualizar(dt, d, camara);
   render.render(partes.escena, camara);
 }

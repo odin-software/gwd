@@ -4,6 +4,7 @@
 
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { crearRopa } from './ropa.js';
 
 export const MIRADA = 310;        // rumbo del centro del cuadro (V-0003)
 export const OJO = 1.6;           // altura de los ojos sobre el piso de la azotea
@@ -19,7 +20,9 @@ const COLORES_TOLDO = ['#1f5a3e', '#1f5a3e', '#24507a', '#6e2a2a', '#d8cfb4'];
 const COLOR_METAL = '#3a3d40';
 const COLOR_VIDRIO = '#2b333d';
 const COLOR_LUZ_VENTANA = '#ffcf7a';
-const COLORES_ARBOL = ['#3d6b35', '#4a7a3a', '#365f2f', '#557f3c'];
+// Verdes muy distintos entre un árbol y otro, como en Gauguin: oscuros, oliva, azulados, y
+// alguno amarillento.
+const COLORES_ARBOL = ['#2f5a2c', '#3d6b35', '#4a7a3a', '#365f2f', '#557f3c', '#62803a', '#6f8c3c', '#2e5a48', '#3f6a50', '#86913e'];
 const COLOR_SUELO = '#7c7b68';
 
 // Hacia dónde queda un rumbo, en el plano.
@@ -145,26 +148,61 @@ function unir(geometrias) {
 
 // La copa de un árbol: un grumo de esferas, abombado y más oscuro por debajo, como las
 // copas de las fotos de la azotea. Mide más o menos 1 de radio.
-function geometriaDeCopa(azar) {
-  const bolas = [{ x: 0, y: 0, z: 0, r: 0.78 }];
-  for (let k = 0; k < 7; k++) {
-    const a = (k / 7) * Math.PI * 2 + azar() * 0.6;
-    const arriba = k % 2 === 0 ? 0.25 : -0.05;
-    bolas.push({ x: Math.cos(a) * 0.55, y: arriba + azar() * 0.2, z: Math.sin(a) * 0.55, r: 0.42 + azar() * 0.16 });
+// Una copa hecha de grupos de hojas, como las masas de Gauguin (Kendry escogió su Martinica,
+// [[referencias-viento]]): muchas bolas chicas alrededor de un centro, no unas pocas grandes.
+// Hay cuatro formas, como los árboles de la ciudad: redondo (mango), sombrilla (flamboyán,
+// almendro, caoba), alto (laurel) y ralo, con huecos. La copa mide más o menos 1 de radio.
+const FORMAS_DE_COPA = {
+  redondo: { escala: [1, 0.8, 1], peso: 0.38 },
+  sombrilla: { escala: [1.3, 0.68, 1.3], peso: 0.27 },
+  alto: { escala: [0.85, 1.08, 0.85], peso: 0.2 },
+  ralo: { escala: [1.05, 0.85, 1.05], peso: 0.15 },
+};
+function geometriaDeCopa(azar, forma) {
+  const bolas = [];
+  const enCascaron = (n, radio, rMin, rMax, yMin, yMax) => {
+    for (let k = 0; k < n; k++) {
+      const a = azar() * Math.PI * 2;
+      const y = yMin + azar() * (yMax - yMin);
+      const h = Math.sqrt(Math.max(0, 1 - y * y)) * radio;
+      bolas.push({ x: Math.cos(a) * h, y: y * radio, z: Math.sin(a) * h, r: rMin + azar() * (rMax - rMin) });
+    }
+  };
+  if (forma === 'redondo') {
+    bolas.push({ x: 0, y: 0, z: 0, r: 0.72 });
+    enCascaron(12, 0.62, 0.3, 0.44, -0.55, 0.95);
+  } else if (forma === 'sombrilla') {
+    // Una cúpula ancha y llena, no capas: como un flamboyán o un almendro.
+    bolas.push({ x: 0, y: 0, z: 0, r: 0.78 });
+    enCascaron(14, 0.62, 0.32, 0.44, -0.3, 0.9);
+  } else if (forma === 'alto') {
+    for (let k = 0; k < 3; k++) bolas.push({ x: 0, y: -0.35 + k * 0.35, z: 0, r: 0.66 - k * 0.06 });
+    enCascaron(12, 0.6, 0.28, 0.4, -0.6, 0.95);
+  } else {
+    // Ralo: grupos sueltos, con cielo entre ellos.
+    for (let k = 0; k < 6; k++) {
+      const a = (k / 6) * Math.PI * 2 + azar() * 0.5;
+      const cx = Math.cos(a) * 0.62, cz = Math.sin(a) * 0.62, cy = -0.2 + azar() * 0.6;
+      for (let q = 0; q < 3; q++) bolas.push({ x: cx + (azar() - 0.5) * 0.3, y: cy + (azar() - 0.5) * 0.25, z: cz + (azar() - 0.5) * 0.3, r: 0.18 + azar() * 0.12 });
+    }
+    bolas.push({ x: 0, y: 0.35, z: 0, r: 0.38 });
   }
-  bolas.push({ x: 0.1, y: 0.5, z: -0.05, r: 0.5 });
   const partes = bolas.map((b) => {
-    const g = new THREE.IcosahedronGeometry(b.r, 2);
-    g.translate(b.x, b.y, b.z);
+    // Con normales de esfera, una bola de pocas caras se ve redonda; y son muchas.
+    const g = new THREE.IcosahedronGeometry(b.r, 1);
     const p = g.attributes.position;
+    const n = g.attributes.normal;
     const colores = [];
     for (let i = 0; i < p.count; i++) {
-      const y = p.getY(i);
-      // Abajo, la sombra de la propia copa; un poco de variación para que no sea plástico.
-      const luz = 0.5 + 0.5 * THREE.MathUtils.smoothstep(y, -0.7, 0.8);
-      const v = luz * (0.92 + ((i * 7919) % 13) / 13 * 0.16);
-      colores.push(v, v, v);
+      // Normales de esfera, no de cara: sin facetas.
+      const nx = p.getX(i) / b.r, ny = p.getY(i) / b.r, nz = p.getZ(i) / b.r;
+      n.setXYZ(i, nx, ny, nz);
+      const x = p.getX(i) + b.x, y = p.getY(i) + b.y, z = p.getZ(i) + b.z;
+      // Abajo y adentro, la sombra de la propia copa.
+      const luz = (0.55 + 0.45 * THREE.MathUtils.smoothstep(y, -0.7, 0.8)) * (0.7 + 0.3 * THREE.MathUtils.smoothstep(Math.hypot(x, y, z), 0.35, 0.85));
+      colores.push(luz, luz, luz);
     }
+    g.translate(b.x, b.y, b.z);
     g.setAttribute('color', new THREE.Float32BufferAttribute(colores, 3));
     return g;
   });
@@ -258,7 +296,7 @@ export function crearEscena() {
       if (arboleda) {
         const cuantos = distancia < 350 ? 2 + Math.floor(azar() * 2) : 1 + Math.floor(azar() * 1.5);
         for (let k = 0; k < cuantos; k++) {
-          arboles.push({ x: centro.x + (azar() - 0.5) * 7, z: centro.z + (azar() - 0.5) * 7, distancia, palma: azar() < 0.08 });
+          arboles.push({ x: centro.x + (azar() - 0.5) * 7, z: centro.z + (azar() - 0.5) * 7, distancia, palma: azar() < 0.035 }); // pocas: aquí hay más variedad que palmas (Kendry)
         }
         continue;
       }
@@ -318,6 +356,10 @@ export function crearEscena() {
     mallaTinacos.setMatrixAt(i, m);
   });
   escena.add(mallaTinacos);
+
+  // La ropa tendida en algunas azoteas.
+  const ropa = crearRopa(cercanos, (e) => CALLE + e.alto + 0.25, azarConSemilla(77));
+  escena.add(ropa.objeto);
 
   // Ventanas y toldos en las dos caras que dan hacia la azotea: la del sur (+Z) y la del este (+X).
   const ventanas = [];
@@ -382,7 +424,6 @@ export function crearEscena() {
   escena.add(mallaLonas, mallaMetal);
 
   // --- Árboles y palmas: decorado que se mueve con el viento
-  const copa = geometriaDeCopa(azar);
   const pencas = geometriaDePencas();
   const tronco = new THREE.CylinderGeometry(0.16, 0.24, 1, 6).translate(0, 0.5, 0);
   const matCopa = new THREE.MeshLambertMaterial({ color: '#ffffff', vertexColors: true });
@@ -390,10 +431,22 @@ export function crearEscena() {
   const matTronco = new THREE.MeshLambertMaterial({ color: '#6a5646' });
   const copas = arboles.filter((a) => !a.palma);
   const palmas = arboles.filter((a) => a.palma);
-  const mallaCopas = new THREE.InstancedMesh(copa, matCopa, copas.length);
+  // Cada árbol, su forma (de otro azar: así no se mueve nada más).
+  for (const a of copas) {
+    let r = azarDetalle();
+    a.forma = Object.keys(FORMAS_DE_COPA).find((f) => (r -= FORMAS_DE_COPA[f].peso) < 0) ?? 'redondo';
+  }
+  const mallasCopa = {};
+  for (const forma of Object.keys(FORMAS_DE_COPA)) {
+    const estas = copas.filter((a) => a.forma === forma);
+    const malla = new THREE.InstancedMesh(geometriaDeCopa(azarDetalle, forma), matCopa, Math.max(1, estas.length));
+    malla.count = estas.length;
+    estas.forEach((a, i) => { a.indice = i; });
+    mallasCopa[forma] = malla;
+  }
   const mallaPencas = new THREE.InstancedMesh(pencas, matPencas, palmas.length);
   const mallaTroncos = new THREE.InstancedMesh(tronco, matTronco, arboles.length);
-  for (const malla of [mallaCopas, mallaPencas, mallaTroncos]) {
+  for (const malla of [...Object.values(mallasCopa), mallaPencas, mallaTroncos]) {
     malla.castShadow = true;
     malla.receiveShadow = true;
     malla.frustumCulled = false; // sus matrices cambian en cada cuadro
@@ -411,13 +464,14 @@ export function crearEscena() {
     }
     a.giro = azar() * Math.PI * 2;
     a.fase = azar() * Math.PI * 2;
-    a.verde = c.set(COLORES_ARBOL[Math.floor(azar() * COLORES_ARBOL.length)]).clone().multiplyScalar(0.9 + azar() * 0.2);
+    azar(); azar(); // los dos sorteos del color de antes, para no mover nada más
+    a.verde = c.set(COLORES_ARBOL[Math.floor(azarDetalle() * COLORES_ARBOL.length)]).clone().multiplyScalar(0.88 + azarDetalle() * 0.24);
     m.compose(new THREE.Vector3(a.x, CALLE, a.z), new THREE.Quaternion(), new THREE.Vector3(a.palma ? 1.3 : 1.6, a.altoTronco + (a.palma ? 0 : a.radioCopa * 0.5), a.palma ? 1.3 : 1.6));
     mallaTroncos.setMatrixAt(i, m);
   });
-  copas.forEach((a, i) => mallaCopas.setColorAt(i, a.verde));
+  copas.forEach((a) => mallasCopa[a.forma].setColorAt(a.indice, a.verde));
   palmas.forEach((a, i) => mallaPencas.setColorAt(i, a.verde));
-  escena.add(mallaCopas, mallaPencas, mallaTroncos);
+  escena.add(...Object.values(mallasCopa), mallaPencas, mallaTroncos);
 
   // El vaivén va al ritmo de los segundos de verdad, no del reloj de la simulación: aunque el
   // taller adelante el tiempo, una rama no se mueve más rápido. La fuerza del viento entra
@@ -433,7 +487,6 @@ export function crearEscena() {
     fuerzaSuave = fuerzaSuave === null ? fuerza : fuerzaSuave + (fuerza - fuerzaSuave) * Math.min(1, dt * 0.8);
     fase += dt * (0.9 + fuerzaSuave * 1.2);
     const haciaDonde = direccionDeRumbo((viento.viento_rumbo + 180) % 360);
-    let ic = 0;
     let ip = 0;
     for (const a of arboles) {
       const vaiven = Math.sin(fase + a.fase) * 0.5 + 0.5;
@@ -445,13 +498,14 @@ export function crearEscena() {
         m.compose(lugar, giro, tamano);
         mallaPencas.setMatrixAt(ip++, m);
       } else {
-        lugar.set(a.x + haciaDonde.x * empuje, CALLE + a.altoTronco + a.radioCopa * 0.75, a.z + haciaDonde.z * empuje);
-        tamano.set(a.radioCopa, a.radioCopa * 0.78, a.radioCopa);
+        const [ex, ey, ez] = FORMAS_DE_COPA[a.forma].escala;
+        lugar.set(a.x + haciaDonde.x * empuje, CALLE + a.altoTronco + a.radioCopa * 0.95 * ey, a.z + haciaDonde.z * empuje);
+        tamano.set(a.radioCopa * ex, a.radioCopa * ey, a.radioCopa * ez);
         m.compose(lugar, giro, tamano);
-        mallaCopas.setMatrixAt(ic++, m);
+        mallasCopa[a.forma].setMatrixAt(a.indice, m);
       }
     }
-    mallaCopas.instanceMatrix.needsUpdate = true;
+    for (const malla of Object.values(mallasCopa)) malla.instanceMatrix.needsUpdate = true;
     mallaPencas.instanceMatrix.needsUpdate = true;
   }
 
@@ -485,6 +539,9 @@ export function crearEscena() {
     luzDelCielo: cielo,
     montanas,
     muro,
+    materialCopas: matCopa,
+    materialPencas: matPencas,
+    ropa,
     ventanasEncendidas: matEncendida,
     colorVidrio: new THREE.Color(COLOR_VIDRIO),
     colorLuzVentana: new THREE.Color(COLOR_LUZ_VENTANA),

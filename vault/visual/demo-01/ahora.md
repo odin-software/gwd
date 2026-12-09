@@ -28,7 +28,7 @@ fecha: 2026-12-08
 ## Por decidir
 
 - **El cielo** ([[cielo|ficha]]), primer elemento. Las nubes y sus sombras están aprobadas. Falta la noche, que queda para después.
-- **El viento**, tercer elemento, desde el 2026-12-08: hoy solo lo dicen las ramas y las nubes, y se lee flojo. **Ahora: las referencias.** El contrato trae `viento_fuerza` (en la simulación, de 1 a 25 km/h) y `viento_rumbo`.
+- **El viento**, tercer elemento, desde el 2026-12-08: con los árboles y los toldos ([[viento|ficha]]). Kendry escogió las referencias; primera versión hecha ([[2026-12-08-04-el-viento-se-lee|historial]]), para que la mire. El contrato trae `viento_fuerza` (en la simulación, de 1 a 25 km/h) y `viento_rumbo`.
 
 ## Pendiente del contrato
 

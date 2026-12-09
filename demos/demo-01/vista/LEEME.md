@@ -26,6 +26,8 @@ Parámetros en la dirección, para pruebas:
 | `?fuente=sim` o `?fuente=ejemplo` | De dónde salen los datos. Sin él: la simulación si responde en el mismo servidor; si no, el día de ejemplo. `&sim=http://127.0.0.1:8124` apunta a una simulación en otro servidor. |
 | `?fecha=2026-09-27` | Con la simulación, salta a esa fecha. Con la simulación, `fecha`, `hora` y `ritmo` se le mandan como órdenes: cambian su reloj para todos. |
 | `?sombras=0` | Sin las sombras de las nubes, para comparar. |
+| `?viento=25` | Fuerza el viento (km/h) en copas, palmas y ropa. Para comparar. |
+| `?copas=viejas` | Las copas sin pintar. Para comparar. |
 | `?mojado=0.5` | Fuerza qué tan mojado está el muro; con `&secando=1`, como si se estuviera secando. Para comparar. |
 
 ## Capturas
@@ -50,6 +52,8 @@ Con la simulación: `--extra='fuente=sim&sim=http://127.0.0.1:8124&fecha=2026-09
 | `nubes.js` | Las nubes: una capa que el shader del cielo atraviesa paso a paso, con ruido 3D y sombra propia |
 | `cortina.js` | La lluvia vista de lejos: una cortina por aguacero (la de aquí y las de `lluvia_cerca`), dentro del cielo y delante de las montañas |
 | `lluvia.js` | Las rayas de lluvia, solo cerca |
+| `copas.js` | Las copas pintadas como masas (Gauguin), las ráfagas que las aclaran y las palmas peinadas |
+| `ropa.js` | La ropa tendida en algunas azoteas, que se abre con el viento |
 | `mojado.js` | El muro mojado: el dato `mojado`, repartido en gotas, franjas y parches |
 | `taller.js` | El panel del taller |
 
