@@ -15,7 +15,7 @@ Empieza con el encargo [[m-0013-como-se-ve-el-demo-2|m-0013]] de `master`: la di
 
 ## Ahora
 
-**Los lagartos** (Kendry, 2026-12-09: "sería los lagartos, sí"). Un agente está juntando referencias de proporciones, posturas, el despliegue y cómo caminan, y de cómo se anima un cuerpo con esqueleto.
+**Los lagartos** (Kendry, 2026-12-09: "sería los lagartos, sí"). Las referencias están en [[referencias-lagartos|Referencias de los lagartos]], con dos preguntas: cómo se distinguen de un vistazo y cómo se mueven.
 
 El encuadre de la [[2026-12-09-01-primera-imagen|primera imagen]] está bien (Kendry: "el encuadre está ok, pero necesitamos pulir mejor eso, y que tenga más sentido").
 

@@ -84,3 +84,10 @@ De [[un-dia-de-clima-en-santo-domingo|Un día de clima en Santo Domingo]], 2026-
 - [[inisherin|Inisherin]] — primera pasada, solo cómo se hablan sus piezas, 2026-11-29.
 - [[clima-de-santo-domingo|El clima de Santo Domingo]] — promedios mensuales, 2026-11-29.
 - [[un-dia-de-clima-en-santo-domingo|Un día de clima en Santo Domingo]] — encargo m-0002, hecho por `chief-of-staff`, 2026-11-29.
+
+## De `visual`, 2026-12-09 (los lagartos del Demo 2)
+
+- El texto de Berry (1974) sobre el chuckwalla: cuánto dura el cabeceo y cada cuánto lo hace.
+- Los datos del despliegue de *Sceloporus magister*: cuánto dura una tanda de "lagartijas" y cada cuánto la hace (Carpenter, años 60, sin verificar).
+- Un video libre de las lagartijas del espinoso o del cabeceo del chuckwalla.
+- Cuántos pasos por segundo dan estas dos especies al caminar.
