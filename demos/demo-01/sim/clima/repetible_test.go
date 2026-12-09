@@ -54,7 +54,8 @@ func igualDia(m *mundo.Mundo, zona *time.Location, anio int) string {
 
 func igual(a, b clima.Estado) bool {
 	if a.Lluvia != b.Lluvia || a.Nubes != b.Nubes || a.Temperatura != b.Temperatura ||
-		a.VientoFuerza != b.VientoFuerza || a.VientoRumbo != b.VientoRumbo || len(a.LluviaCerca) != len(b.LluviaCerca) {
+		a.VientoFuerza != b.VientoFuerza || a.VientoRumbo != b.VientoRumbo || a.Rayos != b.Rayos ||
+		len(a.LluviaCerca) != len(b.LluviaCerca) {
 		return false
 	}
 	for i := range a.LluviaCerca {

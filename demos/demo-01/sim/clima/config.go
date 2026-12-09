@@ -45,6 +45,18 @@ type Lluvia struct {
 	// Punto 7: por mes (12 números, de enero a diciembre), cuánto se multiplica el agua que deja
 	// cada aguacero. Si falta, vale 1 todo el año. No cambia cuántos hay ni cuánto duran.
 	AguaPorMes []float64 `json:"agua_por_mes,omitempty"`
+	// Punto 7, el de los rayos: si falta, el clima no dice nada de rayos.
+	Rayos *Rayos `json:"rayos,omitempty"`
+}
+
+// Rayos dice qué aguaceros traen rayos y desde dónde están cerca. El sistema solo dice si hay
+// rayos y si están cerca o lejos; no cuenta cada uno.
+type Rayos struct {
+	// Una tormenta con rayos está cerca hasta esta distancia (km); más allá, y a la vista, lejos.
+	CercaKm float64 `json:"cerca_km"`
+	// Para cada ánimo y cada época, qué parte de los aguaceros (los de aquí y los de cerca)
+	// trae rayos.
+	Parte map[string]map[string]float64 `json:"parte"`
 }
 
 type LluviaDeUnAnimo struct {
@@ -163,7 +175,10 @@ type Temperatura struct {
 	Curva           map[string][]float64          `json:"curva"` // época, 24 horas, de 0 (mínima) a 1 (máxima)
 	AnimoEnLaMaxima map[string]map[string]float64 `json:"animo_en_la_maxima"`
 	DesvioDelDia    float64                       `json:"desvio_del_dia"`
-	Aguacero        map[string][][2]float64       `json:"aguacero"` // época: minutos desde que empieza, grados
+	// Punto 4: cuánto de lo que se corrió ayer arrastra hoy, de 0 (cada día por su cuenta) a
+	// menos de 1. Si falta, vale 0.
+	ArrastreDelDia float64                 `json:"arrastre_del_dia,omitempty"`
+	Aguacero       map[string][][2]float64 `json:"aguacero"` // época: minutos desde que empieza, grados
 }
 
 // Viento: regla 5.
@@ -236,6 +251,22 @@ func (c *Config) Validar() error {
 	}
 	if c.Nubes.NudoMinutos <= 0 || c.Viento.Movimiento.NudoMinutos <= 0 {
 		return fmt.Errorf("clima: nudo_minutos debe ser mayor que 0")
+	}
+	if r := c.Lluvia.Rayos; r != nil {
+		if !(r.CercaKm > 0) {
+			return fmt.Errorf("clima: rayos.cerca_km debe ser mayor que 0")
+		}
+		for _, a := range c.Animos {
+			for _, e := range c.Epocas {
+				p, ok := r.Parte[a][e.Nombre]
+				if !ok || !(p >= 0 && p <= 1) {
+					return fmt.Errorf("clima: rayos.parte de %s en %s debe ir de 0 a 1", a, e.Nombre)
+				}
+			}
+		}
+	}
+	if a := c.Temperatura.ArrastreDelDia; !(a >= 0 && a < 1) {
+		return fmt.Errorf("clima: arrastre_del_dia debe ir de 0 a menos de 1")
 	}
 	if len(c.Temperatura.MinimaPorMes) != 12 || len(c.Temperatura.MaximaPorMes) != 12 {
 		return fmt.Errorf("clima: la temperatura necesita 12 mínimas y 12 máximas")

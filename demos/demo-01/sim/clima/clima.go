@@ -28,6 +28,11 @@ type Clima struct {
 	enVentana   [24]bool
 	agua        [12]float64 // regla 2, punto 7: el multiplicador de cada mes (1 si no viene)
 	techo       float64     // lo más fuerte que puede llover: el pico más alto de las clases
+	// Regla 4, punto 4: cuántos días hacia atrás mira el arrastre y la escala que deja la
+	// dispersión de un día como sin arrastre (ver desvioTemp).
+	diasAtras      int
+	escalaArrastre float64
+	rayos          [][]float64 // [ánimo][época]: parte de los aguaceros con rayos; nil si el mundo no trae rayos
 
 	mu    sync.Mutex
 	anios map[int][]uint8
@@ -66,13 +71,59 @@ func Nuevo(cfg *Config, semilla uint64) (*Clima, error) {
 	for _, cl := range cfg.Lluvia.Clases {
 		c.techo = math.Max(c.techo, cl.Pico[1])
 	}
+	if r := cfg.Lluvia.Rayos; r != nil {
+		for _, a := range cfg.Animos {
+			var fila []float64
+			for _, e := range cfg.Epocas {
+				fila = append(fila, r.Parte[a][e.Nombre])
+			}
+			c.rayos = append(c.rayos, fila)
+		}
+	}
+	if a := cfg.Temperatura.ArrastreDelDia; a > 0 {
+		// El día de j días atrás pesa a^j. Se mira hasta que eso baja de una milésima.
+		peso := 1.0
+		for peso >= 1e-3 {
+			peso = float64(peso * a)
+			c.diasAtras++
+		}
+		// La suma de a^(2j) para j de 0 a diasAtras, para que la dispersión quede como la de un día.
+		suma, p2 := 0.0, 1.0
+		for j := 0; j <= c.diasAtras; j++ {
+			suma += p2
+			p2 = float64(p2 * float64(a*a))
+		}
+		c.escalaArrastre = 1 / math.Sqrt(suma)
+	}
 	return c, nil
 }
 
 func (c *Clima) Nombre() string { return "clima" }
 func (c *Clima) Lee() []string  { return []string{"momento"} }
 func (c *Clima) Deja() []string {
-	return []string{"lluvia", "nubes", "temperatura", "viento_fuerza", "viento_rumbo", "lluvia_cerca"}
+	deja := []string{"lluvia", "nubes", "temperatura", "viento_fuerza", "viento_rumbo", "lluvia_cerca"}
+	if c.rayos != nil {
+		deja = append(deja, "rayos")
+	}
+	return deja
+}
+
+// Lo que vale rayos en la pizarra (regla 2, punto 7, el de los rayos).
+const (
+	RayosNo    = 0
+	RayosLejos = 1
+	RayosCerca = 2
+)
+
+// NombreRayos da el nombre de un valor de rayos: no, lejos o cerca.
+func NombreRayos(r int) string {
+	switch r {
+	case RayosLejos:
+		return "lejos"
+	case RayosCerca:
+		return "cerca"
+	}
+	return "no"
 }
 
 // Config da la configuración con que se armó.
@@ -90,6 +141,10 @@ func (c *Clima) Escribir(p *comun.Pizarra, _ comun.Pasado) {
 	p.Valores["temperatura"] = e.Temperatura
 	p.Valores["viento_fuerza"] = e.VientoFuerza
 	p.Valores["viento_rumbo"] = e.VientoRumbo
+	if c.rayos != nil {
+		// Solo los mundos que traen rayos los dejan: el Demo 1 no los tiene en su contrato.
+		p.Valores["rayos"] = float64(e.Rayos)
+	}
 	lista := make([]comun.Elemento, 0, len(e.LluviaCerca))
 	for _, l := range e.LluviaCerca {
 		lista = append(lista, comun.Elemento{"rumbo": l.Rumbo, "distancia": l.Distancia, "fuerza": l.Fuerza})
@@ -101,6 +156,8 @@ func (c *Clima) Escribir(p *comun.Pizarra, _ comun.Pasado) {
 type Estado struct {
 	Lluvia, Nubes, Temperatura, VientoFuerza, VientoRumbo float64
 	LluviaCerca                                           []Cercano
+	// RayosNo, RayosLejos o RayosCerca. Siempre RayosNo si el mundo no trae rayos.
+	Rayos int
 }
 
 // Cercano es un aguacero que llueve a la vista y no aquí.
@@ -128,12 +185,17 @@ func (c *Clima) Estado(m time.Time) Estado {
 	for _, grupo := range cerca[:2] {
 		for i := range grupo {
 			e.Lluvia = math.Max(e.Lluvia, c.intensidad(&grupo[i], t-grupo[i].Inicio))
+			if grupo[i].Rayos && t >= grupo[i].Inicio && t < grupo[i].Fin() {
+				e.Rayos = RayosCerca // llueve aquí con rayos
+			}
 		}
 	}
 	e.Nubes = c.nubes(t, cerca)
 	e.Temperatura = c.temperatura(t, cerca)
 	e.VientoFuerza, e.VientoRumbo = c.viento(t, cerca)
-	e.LluviaCerca = c.lluviaCerca(t, cerca, [][]Aguacero{ayer.Cerca, hoy.Cerca})
+	var rayos int
+	e.LluviaCerca, rayos = c.lluviaCerca(t, cerca, [][]Aguacero{ayer.Cerca, hoy.Cerca})
+	e.Rayos = max(e.Rayos, rayos)
 	return e
 }
 
@@ -236,17 +298,28 @@ func tramo(a, b, x float64) float64 {
 
 // ---- Regla 2, puntos 5 y 6: la lluvia que se ve y no cae aquí ---------------------------
 
-func (c *Clima) lluviaCerca(t float64, aqui [][]Aguacero, noLlegan [][]Aguacero) []Cercano {
+// lluviaCerca da la lista de lo que llueve a la vista y, si el mundo trae rayos, si alguno de
+// esos aguaceros los trae, cerca o lejos.
+func (c *Clima) lluviaCerca(t float64, aqui [][]Aguacero, noLlegan [][]Aguacero) ([]Cercano, int) {
 	si := c.cfg.Lluvia.Sitio
 	var lista []Cercano
+	rayos := RayosNo
+	var a *Aguacero
 	agregar := func(rumbo, dist, fuerza float64) {
 		if dist > 0 && dist <= si.AlcanceKm && fuerza > 0 {
 			lista = append(lista, Cercano{Rumbo: cuentas.Rumbo(rumbo), Distancia: dist, Fuerza: fuerza})
+			if a.Rayos {
+				if dist < c.cfg.Lluvia.Rayos.CercaKm {
+					rayos = RayosCerca
+				} else {
+					rayos = max(rayos, RayosLejos)
+				}
+			}
 		}
 	}
 	for _, grupo := range aqui {
 		for i := range grupo {
-			a := &grupo[i]
+			a = &grupo[i]
 			if a.Visto && t >= a.Inicio-a.venir && t < a.Inicio {
 				// Viene derecho hacia el lugar.
 				falta := a.Inicio - t
@@ -264,7 +337,7 @@ func (c *Clima) lluviaCerca(t float64, aqui [][]Aguacero, noLlegan [][]Aguacero)
 	}
 	for _, grupo := range noLlegan {
 		for i := range grupo {
-			a := &grupo[i]
+			a = &grupo[i]
 			tau := t - a.Inicio
 			if tau < 0 || tau >= a.Duracion {
 				continue
@@ -277,7 +350,7 @@ func (c *Clima) lluviaCerca(t float64, aqui [][]Aguacero, noLlegan [][]Aguacero)
 		}
 	}
 	sort.Slice(lista, func(i, j int) bool { return lista[i].Distancia < lista[j].Distancia })
-	return lista
+	return lista, rayos
 }
 
 // ---- Regla 3: las nubes ------------------------------------------------------------------

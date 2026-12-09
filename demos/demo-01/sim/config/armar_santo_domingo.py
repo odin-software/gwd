@@ -11,6 +11,7 @@ Fuentes (todas dentro del repositorio):
 - vault/recursos/clima-santo-domingo/estaciones/q2_episodios.csv (hora en que empiezan).
 - vault/recursos/clima-santo-domingo/estaciones/q5_*.csv (viento por hora, por 0.8).
 - vault/recursos/clima-santo-domingo/estaciones/q6_*.csv (curva de temperatura y aguacero).
+- vault/recursos/clima-santo-domingo/estaciones/q11_temperatura_dia_seco.csv (día seco, m-0016).
 - vault/fuentes/clima-de-santo-domingo.md (normales 1991-2020, copiadas abajo).
 
 Uso, desde la raíz del repositorio:  python3 demos/demo-01/sim/config/armar_santo_domingo.py
@@ -184,8 +185,31 @@ for f in p2d[1:]:
     movimiento[e][k] = r(math.sqrt(max(hora * hora - q["sd"] * q["sd"], 0.0)))
 
 # --- Regla 4 ---------------------------------------------------------------------
-maxima = [30.0, 30.0, 30.5, 30.9, 31.3, 31.9, 32.2, 32.3, 32.4, 32.0, 31.3, 30.6]
-minima = [21.2, 21.2, 21.7, 22.5, 23.5, 24.2, 24.2, 24.3, 24.1, 23.8, 22.9, 21.9]
+# Las normales 1991-2020 de la ciudad traen dentro los días de lluvia. La regla 4 lee las de un día
+# seco (D-0028): a cada normal se le suma cuánto más caliente (o fresco) es un día seco que el día
+# promedio de su mes en el aeropuerto, sin lluvia ni ese día ni el anterior (m-0016,
+# estaciones/q11_temperatura_dia_seco.csv, de dia_seco.py).
+normal_max = [30.0, 30.0, 30.5, 30.9, 31.3, 31.9, 32.2, 32.3, 32.4, 32.0, 31.3, 30.6]
+normal_min = [21.2, 21.2, 21.7, 22.5, 23.5, 24.2, 24.2, 24.3, 24.1, 23.8, 22.9, 21.9]
+q11 = leer("estaciones/q11_temperatura_dia_seco.csv")
+c11 = q11[0]
+seco_max = [float(f[c11.index("maxima_seco_menos_todos")]) for f in q11[1:]]
+seco_min = [float(f[c11.index("minima_seco_menos_todos")]) for f in q11[1:]]
+
+
+def mitad_de_mes(medias):
+    """El número de cada mes es el que vale a mitad de mes; entre dos mitades se va en línea recta
+    (regla 4, punto 1). Así, la media de un mes es 3/4 de su número más 1/8 de cada vecino, y en un
+    mes de pico (junio en Tucson) queda por debajo de lo medido. Se busca el número de mitad de mes
+    que da de media lo medido. Es la misma cuenta en los dos mundos (m-0016)."""
+    v = list(medias)
+    for _ in range(200):
+        v = [(medias[i] - 0.125 * (v[i - 1] + v[(i + 1) % 12])) / 0.75 for i in range(12)]
+    return [r(x, 1) for x in v]
+
+
+maxima = mitad_de_mes([a + b for a, b in zip(normal_max, seco_max)])
+minima = mitad_de_mes([a + b for a, b in zip(normal_min, seco_min)])
 q6 = leer("estaciones/q6_temperatura_por_hora.csv")
 c6 = q6[0]
 curva_t = {}
@@ -312,8 +336,10 @@ config = {
             "curva": curva_t,
             # Lo medido (regla 4) es −1.6 en la seca y −2.3 en lluvias, pero esa diferencia ya
             # incluye la lluvia del propio día, y aquí el aguacero la corta otra vez. Con m-0009 se
-            # baja hasta que la máxima de los días de temporal da la medida: 28.6 y 29.5 °C.
-            "animo_en_la_maxima": {"seca": {"temporal": -1.2}, "lluvias": {"temporal": -1.2}},
+            # baja hasta que la máxima de los días de temporal da la medida: 28.6 y 29.5 °C. Era
+            # −1.2 en las dos; con m-0016 la máxima de entrada es la de un día seco (más alta) y se
+            # volvió a ajustar: −1.4 y −1.8.
+            "animo_en_la_maxima": {"seca": {"temporal": -1.4}, "lluvias": {"temporal": -1.8}},
             "desvio_del_dia": 1.0,
             "aguacero": aguacero_t,
         },
