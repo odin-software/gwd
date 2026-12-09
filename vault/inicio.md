@@ -48,7 +48,7 @@ El nombre es provisional. La idea completa, en palabras de Kendry, está en [[vi
 
 - [[sistema|Sistema]]
 - [[mundo|Mundo]]
-- [[ser|Ser]]
+- [[ente|Ente]]
 - [[decorado|Decorado]]
 
 ## Decisiones
@@ -79,6 +79,7 @@ El nombre es provisional. La idea completa, en palabras de Kendry, está en [[vi
 - [[d-0024-los-aguaceros-son-de-la-zona|D-0024 — Los aguaceros son de la zona, no del lugar]]
 - [[d-0025-un-demo-demuestra-sistemas|D-0025 — Un demo demuestra sistemas; no se hace para un público]]
 - [[d-0026-cada-demo-es-otro-lugar|D-0026 — Cada demo es otro lugar, no el anterior con más sistemas]]
+- [[d-0027-se-llama-ente|D-0027 — Lo que nota y decide se llama ente; lo que no, cosa]]
 
 ## Preguntas abiertas
 
