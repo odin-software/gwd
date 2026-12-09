@@ -39,6 +39,7 @@ curl http://127.0.0.1:8124/estado
 ```
 
 - `datos` son los nueve valores del contrato con sus nombres, unidades y rangos, más la lista `lluvia_cerca` (vacía casi siempre, nunca ausente), ordenada de la más cerca a la más lejos.
+- `rayos` (`no`, `lejos` o `cerca`) es del contrato del Demo 2 y solo va si la configuración del mundo trae rayos (Tucson sí, Santo Domingo no). Sin él, el JSON es el del Demo 1.
 - `momento` va al minuto, como en el contrato. `reloj.momento_exacto` lleva segundos y milésimas, para quien quiera mover cosas entre minuto y minuto.
 - Los valores van redondeados: sol a 0.01°, lluvia a 0.01 mm/h, nubes a 0.001, temperatura a 0.01 °C, viento a 0.01 km/h y 0.1°, mojado a 0.001.
 
@@ -57,7 +58,7 @@ curl -N http://127.0.0.1:8124/flujo
 
 ### `GET /dia?fecha=AAAA-MM-DD&paso=10` y `GET /dia-cerca?fecha=…&paso=10`
 
-Un día entero, en CSV, con las mismas columnas que los días de ejemplo del contrato (`dia-de-ejemplo.csv` y `dia-de-ejemplo-lluvia-cerca.csv`). `paso` va en minutos, de 1 a 60. Como una fecha da siempre el mismo día, se puede pedir antes de llegar a ella.
+Un día entero, en CSV, con las mismas columnas que los días de ejemplo del contrato (`dia-de-ejemplo.csv` y `dia-de-ejemplo-lluvia-cerca.csv`). `paso` va en minutos, de 1 a 60. Como una fecha da siempre el mismo día, se puede pedir antes de llegar a ella. Si el mundo trae rayos, `/dia` agrega al final la columna `rayos`.
 
 **Cambiar `datos.js` de la vista es cambiar una URL:** `cargarDiaDeEjemplo('/dia?fecha=2026-09-07')` lee este CSV igual que lee el del contrato. Para seguir el tiempo en vivo, la forma natural es `/flujo`.
 
@@ -98,18 +99,23 @@ La orden tiene que ir con `Content-Type: application/json` (si no, 415) y sin na
 | `cmd/huella` | La huella de un año, para comprobar que dos máquinas dan lo mismo. |
 | `config/` | Los números (D-0022). |
 
-**La configuración.** `config/santo-domingo.json` es el mundo: dónde está (para el sol) y todos los números del clima. `lluvia.agua_por_mes` (doce números, opcional) multiplica el agua de cada aguacero según el mes; si falta, vale 1. `config/lugar.json` son los ritmos del lugar que se moja. Cambiar un número es cambiar el JSON; el código no nombra ningún lugar. `config/armar_santo_domingo.py` deja escrito de dónde salió cada número la primera vez (desde los CSV del vault); el que vale es el JSON. En `config/pruebas/` hay un mundo inventado (dos ánimos, tres épocas, otro lugar) y un charco, que las pruebas cargan sin tocar el código.
+**La configuración.** `config/santo-domingo.json` es el mundo: dónde está (para el sol) y todos los números del clima. `lluvia.agua_por_mes` (doce números, opcional) multiplica el agua de cada aguacero según el mes; si falta, vale 1. `temperatura.arrastre_del_dia` (opcional, de 0 a menos de 1) es cuánto de lo que se corrió la temperatura ayer arrastra hoy; si falta, o con 0, cada día sale por su cuenta, bit por bit como antes. `lluvia.rayos` (opcional) dice qué parte de los aguaceros trae rayos, por ánimo y época, y hasta cuántos km están `cerca`; si falta, el mundo no deja `rayos`. La mínima y la máxima de cada mes son las de un día seco (D-0028), a mitad de mes. `config/tucson.json` es el clima de Tucson (m-0014, m-0016), con su `config/armar_tucson.py`; los JSON salen siempre de los guiones, no se editan a mano. `config/lugar.json` son los ritmos del lugar que se moja. Cambiar un número es cambiar el JSON; el código no nombra ningún lugar. `config/armar_santo_domingo.py` deja escrito de dónde salió cada número (desde los CSV del vault). En `config/pruebas/` hay un mundo inventado (dos ánimos, tres épocas, otro lugar) y un charco, que las pruebas cargan sin tocar el código.
 
 ```sh
 go run ./cmd/sim -mundo config/pruebas/inventado.json -cosa config/pruebas/charco.json
 ```
 
-**Las pruebas.** `go test ./...` corre las comprobaciones de las dos notas de reglas (150 años sorteados; desde m-0009, también la duración de los aguaceros y la lluvia de cada mes; desde m-0011, el agua de cada aguacero por mes, también con el mundo inventado), el salto contra la llegada (valores, `lluvia_cerca` y momento), la configuración inventada, las huellas de enero y de agosto de 2026, que tienen que dar igual en cualquier máquina, y el servidor (órdenes, Host, Origin, parámetros y CSV).
+**Las pruebas.** `go test ./...` corre las comprobaciones de las dos notas de reglas (150 años sorteados; desde m-0009, también la duración de los aguaceros y la lluvia de cada mes; desde m-0011, el agua de cada aguacero por mes, también con el mundo inventado), el salto contra la llegada (valores, `lluvia_cerca` y momento), la configuración inventada, las huellas de enero y de agosto de 2026, que tienen que dar igual en cualquier máquina, y el servidor (órdenes, Host, Origin, parámetros y CSV). Desde m-0016, también el arrastre (con 0 da lo mismo que sin él; saltar es llegar; la correlación con ayer y la dispersión, en tres tramos), los rayos (sin rayos no hay dato; no cambian nada más; cerca y lejos según la distancia) y Tucson (la máxima con la de ayer y las tardes con rayos, en tres tramos).
+
+**Cómo se sigue la memoria sin romper el salto.** Lo que se corre la temperatura de un día no se guarda: se vuelve a sacar desde los sorteos de los días anteriores, que dependen solo de su fecha, mirando hacia atrás hasta que un día pesa menos de una milésima (con 0.7, 20 días). Así una fecha da lo mismo se llegue como se llegue (D-0020). La suma se escala para que un día se aparte de su mes lo mismo que sin arrastre.
 
 ```sh
 go vet ./... && go test ./...
 go run ./cmd/medir -desde 2000 -hasta 2199     # tablas de lo simulado contra lo medido
 go run ./cmd/huella                            # huella de 2026
+go run ./cmd/medir -mundo config/tucson.json    # lo mismo con Tucson (rayos y la máxima con la de ayer)
 ```
+
+Huellas exactas de 2026, cada 10 minutos, desde m-0016 (2026-12-09; iguales en darwin/arm64 y darwin/amd64): Santo Domingo `8fc93869f40b0ed8fd28075d4d549c74a9153bb120068f2b98f61be046ace997`, Tucson `9a72caa8935b9a5bddb7441b9a754eb38cf4725024c6c56d78ff2509d22f59f0`, el mundo inventado `735480056e82a4c927af1dd19385de6298164ed5572ba1c8d9c7ddd7214d717d` (no cambió).
 
 **Si se escriben cuentas nuevas:** cada producto que se suma va dentro de `float64(...)` (por ejemplo `a + float64(b*c)`), y los ángulos se sacan con `cuentas.Sen`, `cuentas.Cos`, etc., no con `math.Sin`. Si no, arm64 y amd64 dan días distintos en el último decimal. Está explicado en `cuentas/cuentas.go` y `cuentas/trig.go`, y la prueba de la huella lo vigila.
