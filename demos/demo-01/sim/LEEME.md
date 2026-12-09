@@ -12,6 +12,8 @@ PUERTO=8125 ./servir.sh             # otro puerto (por defecto 8124)
 
 Escucha en `127.0.0.1` y en la dirección de Tailscale de la máquina, nunca en `0.0.0.0` (D-0018): `-escuchar` solo acepta IPs escritas como número que sean de la máquina o de Tailscale (100.64.0.0/10), y escribe las direcciones completas al arrancar. Además de los datos, sirve la vista (`/vista/`) y el contrato (`/contrato/`) desde la carpeta del demo, así que la vista se puede abrir en el mismo servidor.
 
+También sirve `/motor/vista/` (el cielo, las nubes, las cortinas y los rumbos que la vista importa, encargo v-0004) desde la carpeta que diga `-motor-vista`: por defecto `../../../motor/vista`, la del repositorio vista desde `sim/`; vacía, no se sirve. Es lo único que sale de fuera de la carpeta del demo: nunca la raíz del repositorio ni el vault. Toda ruta con un tramo `..` (también escrito `%2e%2e` o `..%2f`) da 404, en cualquier ruta, sin redirigir.
+
 ## Cómo le pide los datos la vista
 
 Todo es JSON o CSV por HTTP. La simulación decide su paso: la vista no debe suponer uno. Cada respuesta trae el momento exacto.

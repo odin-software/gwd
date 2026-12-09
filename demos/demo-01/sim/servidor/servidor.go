@@ -27,7 +27,10 @@ type Servidor struct {
 	mundo   *mundo.Mundo
 	reloj   *Reloj
 	carpeta string // demos/demo-01, para servir la vista y el contrato
-	hosts   map[string]bool
+	// motorVista es la carpeta motor/vista del repositorio (el cielo, las nubes, las cortinas),
+	// que la vista importa como /motor/vista/. Vacía, no se sirve. Ver ConMotorVista.
+	motorVista string
+	hosts      map[string]bool
 
 	mu     sync.Mutex
 	avisos map[chan struct{}]bool
@@ -51,6 +54,14 @@ func normalizarHost(h string) string {
 	return strings.TrimSuffix(strings.ToLower(strings.Trim(h, "[]")), ".")
 }
 
+// ConMotorVista hace que el servidor atienda también /motor/vista/ con los archivos de esa
+// carpeta (motor/vista del repositorio). Solo esa carpeta: nunca la raíz del repositorio, para no
+// exponer el vault (encargo v-0004). Vacía, no se sirve.
+func (s *Servidor) ConMotorVista(carpeta string) *Servidor {
+	s.motorVista = carpeta
+	return s
+}
+
 // Manejador da las rutas.
 func (s *Servidor) Manejador() http.Handler {
 	mux := http.NewServeMux()
@@ -65,7 +76,25 @@ func (s *Servidor) Manejador() http.Handler {
 		mux.Handle("GET /vista/", fs)
 		mux.Handle("GET /contrato/", fs)
 	}
-	return s.guardia(mux)
+	if s.motorVista != "" {
+		// http.Dir no deja subir de su carpeta, y el mux redirige o rechaza las rutas con "..".
+		mux.Handle("GET /motor/vista/", http.StripPrefix("/motor/vista/", http.FileServer(http.Dir(s.motorVista))))
+	}
+	return s.guardia(sinSubir(mux))
+}
+
+// sinSubir contesta 404 a toda ruta con un tramo "..", también escrito %2e%2e o con %2f. Sin
+// esto el mux redirige a la ruta limpia; así nadie ve siquiera hacia dónde se intentó subir.
+func sinSubir(h http.Handler) http.Handler {
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		for _, tramo := range strings.FieldsFunc(r.URL.Path, func(c rune) bool { return c == '/' || c == '\\' }) {
+			if tramo == ".." {
+				http.NotFound(w, r)
+				return
+			}
+		}
+		h.ServeHTTP(w, r)
+	})
 }
 
 // guardia deja pasar solo lo que viene de esta máquina o de los equipos de Kendry:
