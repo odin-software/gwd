@@ -13,6 +13,8 @@ Fuentes (todas dentro del repositorio):
 - vault/recursos/clima-santo-domingo/estaciones/q6_*.csv (curva de temperatura y aguacero).
 - vault/recursos/clima-santo-domingo/estaciones/q11_temperatura_dia_seco.csv (día seco, m-0016).
 - vault/fuentes/clima-de-santo-domingo.md (normales 1991-2020, copiadas abajo).
+- vault/recursos/m-0018/caida_santo_domingo.csv (el corte del aguacero por hora, m-0019; ver
+  corte_por_hora.py).
 
 Uso, desde la raíz del repositorio:  python3 demos/demo-01/sim/config/armar_santo_domingo.py
 """
@@ -20,7 +22,11 @@ import csv
 import json
 import math
 import os
+import sys
 from collections import Counter
+
+sys.dont_write_bytecode = True  # que importar corte_por_hora no deje __pycache__ en config/
+import corte_por_hora  # noqa: E402
 
 RAIZ = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "..", ".."))
 REC = os.path.join(RAIZ, "vault", "recursos", "clima-santo-domingo")
@@ -229,6 +235,11 @@ for e in EPOCAS:
     aguacero_t[e] = [[-240, 0.0], [-180, a[-3]], [-120, a[-2]], [-60, a[-1]], [0, a[-1]],
                      [30, a[1]], [60, a[1]], [120, a[2]], [180, a[3]], [240, a[4]],
                      [300, a[5]], [360, a[6]], [720, 0.0]]
+# Regla 4, punto 5 (D-0030, m-0019): qué parte de ese corte le toca a un aguacero según la hora en
+# que empieza. El corte se midió con los que empiezan de 9:00 a 17:00; ahí la curva vale 1 en
+# promedio. De noche y de madrugada vale 0: en la estación, un aguacero que empieza de 22:00 a
+# 5:00 no baja la temperatura (corte_por_hora.py).
+aguacero_por_hora = corte_por_hora.curvas(RAIZ, "santo-domingo", aguacero_t, range(9, 18))
 
 # --- Regla 5 ---------------------------------------------------------------------
 q5f = leer("estaciones/q5_viento_fuerza_por_hora.csv")
@@ -338,10 +349,13 @@ config = {
             # incluye la lluvia del propio día, y aquí el aguacero la corta otra vez. Con m-0009 se
             # baja hasta que la máxima de los días de temporal da la medida: 28.6 y 29.5 °C. Era
             # −1.2 en las dos; con m-0016 la máxima de entrada es la de un día seco (más alta) y se
-            # volvió a ajustar: −1.4 y −1.8.
-            "animo_en_la_maxima": {"seca": {"temporal": -1.4}, "lluvias": {"temporal": -1.8}},
+            # volvió a ajustar: −1.4 y −1.8. Con m-0019 (el corte por hora), los aguaceros de noche y
+            # de madrugada ya no enfrían el día siguiente, y en lluvias la de temporal subió a 29.6
+            # a 29.7; con −1.9 vuelve a 29.5 a 29.6. La seca queda en 28.6 a 28.7 sin tocarla.
+            "animo_en_la_maxima": {"seca": {"temporal": -1.4}, "lluvias": {"temporal": -1.9}},
             "desvio_del_dia": 1.0,
             "aguacero": aguacero_t,
+            "aguacero_por_hora": aguacero_por_hora,
         },
         "viento": {
             "por_epoca": viento,
