@@ -82,5 +82,15 @@ Faltan los toldos de aluminio o zinc de las casas dominicanas: no apareció ning
 
 ## Pregunta para Kendry
 
-1. **Árboles:** ¿cuál se acerca más a cómo quieres las copas? Recomendación de Claude: e1 (Hasui) para la forma y la luz, con la variedad de verdes de e2 (Gauguin).
+1. **Árboles:** ¿cuál se acerca más a cómo quieres las copas? Recomend,ación de Claude: e1 (Hasui) para la forma y la luz, con la variedad de verdes de e2 (Gauguin).
 2. **Viento:** ¿qué señales te dicen "hay brisa" desde tu azotea? Recomendación de Claude: ropa tendida en algunas azoteas (a1, a2), las palmas peinadas (b1) y las copas que se aclaran al voltearse (b3). Humo solo si en tu barrio de verdad se ve.
+
+
+a1, c2, d4, e2, f1
+no sobre uses la palmera, si no es tan full en la playa, aqui en santo domingo hay mas variedad.
+### Lo que Claude toma de la respuesta (2026-12-08)
+
+- **Árboles: e2, Gauguin.** No Hasui: masas de dos o tres tonos con el borde quebrado, y mucha variedad de verdes entre un árbol y otro, alguno amarillento.
+- **No sobreusar la palma.** Kendry: "si no es tan full en la playa, aquí en Santo Domingo hay más variedad". Menos palmas, y árboles de formas distintas: redondos (mango), de sombrilla (flamboyán, almendro, caoba), altos (laurel), ralos.
+- **Viento:** a1, la ropa tendida que se abre hacia un lado; c2, las bandas de color que corren cuando el viento voltea las hojas (en nuestra escena, sobre las copas); d4, la palma de Homer con las pencas a un lado.
+- **Toldos: f1**, los de La Habana: capota con marco y faldilla recta. Ya se parecen; falta la faldilla con el viento.
