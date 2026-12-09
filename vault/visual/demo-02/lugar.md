@@ -15,7 +15,7 @@ El punto cero es el suelo en medio del rincón. Las posiciones van en metros hac
 - **La piedra peor**, a la izquierda: una laja baja, casi acostada, que mira al oeste-suroeste. Al lado, al este, tiene **el peñasco alto**, de unos 2 m. Es decorado y no está en el contrato, pero le tapa el sol de la mañana hasta que el sol pasa los 40° de altura.
 - **La sombra**, en el centro, un poco atrás: el pie del peñasco alto por el lado del noreste, debajo de una saliente. Le llega el sol de la mañana, que entra por el norte y el este. Desde las 10 u 11 le tapan el sol la saliente y el peñasco.
 - **La piedra buena**, a la derecha: un peñasco redondeado de un metro, con la cara de arriba inclinada 25° hacia el este-sureste, de frente al sol que sale y a la cámara.
-- **La grieta**, pegada a la derecha de la piedra buena, entre ella y otro peñasco: unos 85 cm de una a otra.
+- **La grieta**, pegada a la derecha de la piedra buena, entre ella y otro peñasco: unos 85 cm de una a otra. Es lo bastante honda para dos lagartos.
 - **Detrás de todo, al oeste y al suroeste, la cresta de la sierra**, que se come los últimos 8° del sol de la tarde.
 
 | Cosa | Dónde (E, N, arriba) | Mira | Inclinación | Qué le tapa el sol |
@@ -25,7 +25,7 @@ El punto cero es el suelo en medio del rincón. Las posiciones van en metros hac
 | `grieta` | 2.28, −0.07, 0.3 | 115° | 90° | Todo (0°–360°, hasta 90°) |
 | `sombra` | 0.86, 1.37, 0.1 | (acostada) | 0° | El peñasco y la saliente, del sureste al noroeste (120°–330°, hasta 85°) |
 
-Las cuatro caben de a uno.
+En la grieta caben dos; en las dos piedras y en la sombra, uno (cambio de `master` con Kendry, 2026-12-09: "lugares de dos y de uno"). La grieta se dibuja con sitio para los dos.
 
 ## A qué le da el sol
 

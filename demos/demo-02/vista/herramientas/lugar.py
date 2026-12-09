@@ -21,7 +21,7 @@ cosas=[
   "tapa":[cresta,{"desde":280,"hasta":325,"altura":20}]},
  {"nombre":"piedra-peor","caben":1,"posicion":mundo(-2.0,0.3,0.45),"mira":250,"inclinacion":15,
   "tapa":[cresta,{"desde":45,"hasta":120,"altura":40}]},
- {"nombre":"grieta","caben":1,"posicion":mundo(2.1,0.9,0.3),"mira":115,"inclinacion":90,
+ {"nombre":"grieta","caben":2,"posicion":mundo(2.1,0.9,0.3),"mira":115,"inclinacion":90,
   "tapa":[{"desde":0,"hasta":360,"altura":90}]},
  {"nombre":"sombra","caben":1,"posicion":mundo(0.2,1.6,0.1),"mira":90,"inclinacion":0,
   "tapa":[{"desde":120,"hasta":330,"altura":85}]},
