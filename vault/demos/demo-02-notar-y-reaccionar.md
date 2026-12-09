@@ -33,10 +33,15 @@ En el Demo 1 los datos van en una sola dirección: el clima no sabe del muro, el
 - **Quién se queda con el sitio no es fijo.** Kendry, en su comentario a la nota: "Quién se queda con el sitio debería de no ser fijo, pero podríamos tener un comportamiento en específico de eso."
 - **Quién ocupa un sitio y cuántos caben son dos cosas aparte.** Kendry: "pueden existir piedras que quepan dos, no tiene que ir en el demo, solo hablando del elemento en sí." O sea: cuántos caben es un dato del sitio; quién está es otro.
 - **Entra la mitad caliente del año, de abril a septiembre.** El invierno queda fuera: los dos lagartos lo pasan en grietas, y la lluvia de invierno (lloviznas de días) no cabe en la forma del clima. Entran la primavera seca y las tormentas de verano. Es un límite conocido: el demo no va a enero. Lo propuso Claude; Kendry: "Sí."
+- **Quién se queda con el sitio sale de lo que hace cada ser, no de una regla del sitio.** Propuesta de Claude con lo que trae la investigación; Kendry: "Sí, mejor."
+  - Ceder es del que cede: cada ser trae ante quién se quita. El espinoso se quita ante uno más grande que le hace el despliegue. El sitio solo sabe cuántos caben y quién está.
+  - Para desplegar hay que estar caliente: el chuckwalla no sale de la grieta hasta tener calor para moverse rápido.
+  - El chico se calienta más rápido que el grande.
+  - Así, el clima cambia quién gana: una mañana normal el espinoso llega primero y el chuckwalla lo desplaza después; una mañana nublada el chuckwalla no sale; un día muy caliente el espinoso se va solo; una tormenta lo reordena todo.
+  - Fuera a propósito: que el chico se resista, las persecuciones y las peleas.
 
 ## Lo que falta decidir
 
-- Cómo sale quién se queda con el sitio, sin que sea fijo.
 - Qué datos por sitio gana el contrato (si le da el sol, qué tan caliente está la piedra, la temperatura del refugio, quién lo ocupa y cuántos caben) y qué sistema los calcula.
 - Cómo decide un ser entre dos cosas que quiere a la vez.
 - Qué tiene que poder notarse en la vista. Eso va a `visual` cuando la definición esté.
