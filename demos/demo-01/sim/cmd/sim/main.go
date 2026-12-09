@@ -20,9 +20,15 @@ func main() {
 	rutaCosa := flag.String("cosa", "config/lugar.json", "configuración de la cosa que se moja")
 	escuchar := flag.String("escuchar", "127.0.0.1:8124", "direcciones donde escuchar, separadas por comas")
 	carpeta := flag.String("carpeta", "..", "carpeta del demo (para servir /vista/ y /contrato/); vacía para no servir archivos")
+	motorVista := flag.String("motor-vista", "../../../motor/vista", "carpeta motor/vista del repositorio (para servir /motor/vista/; desde sim/ es ../../../motor/vista); vacía para no servirla")
 	irA := flag.String("ir-a", "", "arrancar en este momento (2026-08-15T15:40) en vez de la hora real")
 	nombre := flag.String("nombre", "", "nombre de MagicDNS de esta máquina, para aceptarlo como Host")
 	flag.Parse()
+	if *motorVista != "" {
+		if fi, err := os.Stat(*motorVista); err != nil || !fi.IsDir() {
+			log.Printf("aviso: -motor-vista %q no es una carpeta; /motor/vista/ dará 404 y la vista no arrancará", *motorVista)
+		}
+	}
 
 	m, err := mundo.Cargar(*rutaMundo, *rutaCosa)
 	if err != nil {
@@ -60,7 +66,7 @@ func main() {
 		oyentes = append(oyentes, ln)
 		fmt.Fprintf(os.Stderr, "escuchando en http://%s/\n", ln.Addr())
 	}
-	h := servidor.Nuevo(m, reloj, *carpeta, hosts...).Manejador()
+	h := servidor.Nuevo(m, reloj, *carpeta, hosts...).ConMotorVista(*motorVista).Manejador()
 	errores := make(chan error, len(oyentes))
 	for _, ln := range oyentes {
 		srv := &http.Server{Handler: h, ReadHeaderTimeout: 10 * time.Second, ReadTimeout: 10 * time.Second, IdleTimeout: 2 * time.Minute}

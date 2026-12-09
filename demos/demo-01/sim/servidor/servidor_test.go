@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"net/http"
 	"net/http/httptest"
+	"net/url"
 	"strings"
 	"testing"
 	"time"
@@ -314,5 +315,61 @@ func TestDiaConRayos(t *testing.T) {
 		if r := c[len(c)-1]; len(c) != 10 || (r != "no" && r != "lejos" && r != "cerca") {
 			t.Fatalf("fila %q", f)
 		}
+	}
+}
+
+// pedirCrudo manda la ruta tal cual, sin limpiarla (como curl --path-as-is).
+func pedirCrudo(t *testing.T, h http.Handler, ruta string) *httptest.ResponseRecorder {
+	t.Helper()
+	u, err := url.ParseRequestURI(ruta)
+	if err != nil {
+		t.Fatal(err)
+	}
+	r := httptest.NewRequest("GET", "/", nil)
+	r.RequestURI, r.URL, r.Host = ruta, u, "127.0.0.1:8124"
+	w := httptest.NewRecorder()
+	h.ServeHTTP(w, r)
+	return w
+}
+
+// /motor/vista/ sirve los archivos de motor/vista del repositorio, y nada de fuera de esa carpeta
+// (encargo v-0004): ni el CLAUDE.md, ni el vault, ni la carpeta del demo.
+func TestMotorVista(t *testing.T) {
+	m, err := mundo.Cargar("../config/pruebas/inventado.json", "../config/pruebas/charco.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	// Desde aquí (sim/servidor), la carpeta del demo es ../.. y motor/vista, ../../../../motor/vista.
+	h := Nuevo(m, NuevoReloj(time.Now), "../..").ConMotorVista("../../../../motor/vista").Manejador()
+
+	w := pedirCrudo(t, h, "/motor/vista/cielo.js")
+	if w.Code != 200 || !strings.Contains(w.Header().Get("Content-Type"), "javascript") || w.Body.Len() == 0 {
+		t.Fatalf("cielo.js: %d %q, %d bytes", w.Code, w.Header().Get("Content-Type"), w.Body.Len())
+	}
+	if w := pedirCrudo(t, h, "/vista/main.js"); w.Code != 200 {
+		t.Fatalf("/vista/ dejó de servirse: %d", w.Code)
+	}
+	for _, ruta := range []string{
+		"/motor/vista/../../CLAUDE.md",
+		"/motor/vista/../../vault/inicio.md",
+		"/motor/vista/%2e%2e/%2e%2e/CLAUDE.md",
+		"/motor/vista/..%2f..%2fCLAUDE.md",
+		"/motor/vista/%2e%2e%2f%2e%2e%2fCLAUDE.md",
+		"/motor/vista/..%5c..%5cCLAUDE.md",
+		"/motor/vista/../../demos/demo-01/sim/go.mod",
+		"/vista/../../../CLAUDE.md",
+		"/CLAUDE.md",
+		"/motor/",
+		"/vault/inicio.md",
+	} {
+		if w := pedirCrudo(t, h, ruta); w.Code != http.StatusNotFound {
+			t.Errorf("%s: %d (esperaba 404)", ruta, w.Code)
+		}
+	}
+
+	// Con la carpeta vacía, /motor/vista/ no se sirve.
+	h = Nuevo(m, NuevoReloj(time.Now), "../..").ConMotorVista("").Manejador()
+	if w := pedirCrudo(t, h, "/motor/vista/cielo.js"); w.Code != http.StatusNotFound {
+		t.Fatalf("con la carpeta vacía, cielo.js dio %d", w.Code)
 	}
 }
