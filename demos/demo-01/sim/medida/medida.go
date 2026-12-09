@@ -37,6 +37,10 @@ type Resultado struct {
 
 	MaxSumaAnimo   [][]float64 // suma de máximas por ánimo y época
 	MaxMes, MinMes [12]float64
+	// Lo mismo en los días secos: sin aguacero aquí ni ese día ni el anterior (como dia_seco.py
+	// en las estaciones, m-0016).
+	MaxMesSeco, MinMesSeco [12]float64
+	DiasMesSeco            [12]int
 
 	NubesHora       [][][24]float64 // [ánimo][época] suma de nubes en días sin aguaceros cerca
 	NubesHoraN      [][][24]int
@@ -241,6 +245,11 @@ func Correr(c *clima.Clima, zona *time.Location, desde, hasta int, paso int) *Re
 		r.MaxSumaAnimo[a][e] += maxT
 		r.MaxMes[mes] += maxT
 		r.MinMes[mes] += minT
+		if len(p.Aqui) == 0 && len(ayer.Aqui) == 0 {
+			r.MaxMesSeco[mes] += maxT
+			r.MinMesSeco[mes] += minT
+			r.DiasMesSeco[mes]++
+		}
 		ayer = p
 	}
 	return r

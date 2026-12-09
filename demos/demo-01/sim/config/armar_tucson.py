@@ -8,7 +8,8 @@ cada número la primera vez. No se edita el JSON a mano: se cambia aquí y se vu
 Fuentes (todas dentro del repositorio):
 - vault/recursos/sonora/clima/serie/tablas/*.csv: los conteos de analizar.py sobre los METAR de
   KTUS 2005-2025 (vault/construccion/investigacion/m-0014/clima-de-tucson.md).
-- Normales 1991-2020 de KTUS (vault/construccion/investigacion/m-0012/lugar-y-clima.md).
+- Normales 1991-2020 de KTUS (vault/construccion/investigacion/m-0012/lugar-y-clima.md), llevadas a
+  las de un día seco con tablas/t_dia_seco.csv (m-0016).
 
 Las épocas: primavera (abr-jun) y monzón (jul-sep), que son las del Demo 2, e invierno (oct-mar).
 El invierno está fuera del demo: se cuenta con el mismo método para que la simulación corra el año
@@ -240,18 +241,31 @@ for k in ("antes", "despues"):
         p[1] = max(p[1], 0.0)
 
 # --- Regla 4 ---------------------------------------------------------------------
-# Normales 1991-2020 de KTUS (m-0012, lugar-y-clima.md).
+# Normales 1991-2020 de KTUS (m-0012, lugar-y-clima.md). Traen dentro los días de lluvia; la regla
+# 4 lee las de un día seco (D-0028). A cada normal se le suma cuánto más caliente (o fresco) es un
+# día seco que el día promedio de su mes en el mismo aeropuerto, sin lluvia ni ese día ni el
+# anterior (m-0016, t_dia_seco.csv, de dia_seco.py). Reemplaza la corrección de m-0014, que se había
+# sacado corriendo la simulación.
 normal_min = [4.9, 6.2, 8.9, 11.8, 16.6, 21.7, 24.6, 24.0, 21.3, 15.0, 8.8, 4.7]
 normal_max = [19.2, 20.7, 24.3, 28.3, 33.2, 38.4, 37.9, 37.0, 35.1, 30.2, 23.9, 18.6]
-# Lo que lee la simulación no son las normales tal cual: con ellas, la simulación daba el monzón
-# hasta 2.2 °C más fresco de noche y junio 1 °C más fresco de día. Dos causas: el corte de los
-# aguaceros, que en Tucson es de 7 a 8 °C y dura la noche entera (t_aguacero.csv), y el paso suave
-# de un mes a otro, que le baja el pico a junio. Se corrige el número de entrada para que lo que
-# sale (150 años) dé la normal; la corrección es lo que faltaba en la corrida de 150 años.
-CORRIGE_MIN = [0.7, 0.6, 0.6, -0.1, 0.1, 0.6, 2.5, 2.1, 1.7, 0.6, 0.3, 0.4]
-CORRIGE_MAX = [0.6, 0.4, 0.4, 0.1, 0.1, 1.0, 0.8, 0.7, 0.8, 0.6, 0.3, 0.1]
-minima = [r(a + b, 1) for a, b in zip(normal_min, CORRIGE_MIN)]
-maxima = [r(a + b, 1) for a, b in zip(normal_max, CORRIGE_MAX)]
+ds = leer("t_dia_seco.csv")
+seco_max = [float(f["maxima_seco_menos_todos"]) for f in ds]
+seco_min = [float(f["minima_seco_menos_todos"]) for f in ds]
+
+
+def mitad_de_mes(medias):
+    """El número de cada mes es el que vale a mitad de mes; entre dos mitades se va en línea recta
+    (regla 4, punto 1). Así, la media de un mes es 3/4 de su número más 1/8 de cada vecino, y en un
+    mes de pico (junio) queda por debajo de lo medido. Se busca el número de mitad de mes que da de
+    media lo medido. Es la misma cuenta en los dos mundos (m-0016)."""
+    v = list(medias)
+    for _ in range(200):
+        v = [(medias[i] - 0.125 * (v[i - 1] + v[(i + 1) % 12])) / 0.75 for i in range(12)]
+    return [r(x, 1) for x in v]
+
+
+maxima = mitad_de_mes([a + b for a, b in zip(normal_max, seco_max)])
+minima = mitad_de_mes([a + b for a, b in zip(normal_min, seco_min)])
 tc = leer("t_curva.csv")
 curva_t = {}
 for e in EPOCAS:

@@ -180,11 +180,14 @@ func main() {
 
 	fmt.Println("### Temperatura (simulado / normales)")
 	fmt.Println()
-	fmt.Println("| Mes | Máxima media | Mínima media |")
-	fmt.Println("|---|---|---|")
+	fmt.Println("Las normales son las de Santo Domingo. Los días secos no tienen aguacero aquí ni ese día ni el anterior; la configuración trae la máxima y la mínima de un día seco a mitad de mes.")
+	fmt.Println()
+	fmt.Println("| Mes | Máxima media | Mínima media | Máxima de los días secos | Mínima de los días secos |")
+	fmt.Println("|---|---|---|---|---|")
 	for mes := 0; mes < 12; mes++ {
-		n := float64(r.DiasMes[mes])
-		fmt.Printf("| %s | %.1f / %.1f | %.1f / %.1f |\n", meses[mes], r.MaxMes[mes]/n, normalMax[mes], r.MinMes[mes]/n, normalMin[mes])
+		n, ns := float64(r.DiasMes[mes]), float64(max(r.DiasMesSeco[mes], 1))
+		fmt.Printf("| %s | %.1f / %.1f | %.1f / %.1f | %.1f | %.1f |\n", meses[mes], r.MaxMes[mes]/n, normalMax[mes], r.MinMes[mes]/n, normalMin[mes],
+			r.MaxMesSeco[mes]/ns, r.MinMesSeco[mes]/ns)
 	}
 	fmt.Println()
 	for a := 0; a < na; a++ {
