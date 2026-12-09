@@ -23,6 +23,7 @@ La wiki de la sesión `chief-of-staff`: lo que se construye, cómo se repartió 
 - Recibidos: [[m-0009-cuatro-ajustes-a-la-simulacion|m-0009 — Los cuatro ajustes a la simulación]] — respondido el 2026-12-08 con el merge `b07c95c` y [[cuatro-ajustes|Los cuatro ajustes]]. Quedan abiertos julio a septiembre.
 - Recibidos: [[m-0010-por-que-julio-a-septiembre-salen-secos|m-0010 — Por qué julio a septiembre salen secos]] — respondido el 2026-12-08 con [[julio-a-septiembre|Julio a septiembre]]: es la regla (más agua por aguacero), no la estación.
 - Recibidos: [[m-0011-el-agua-de-cada-aguacero-por-mes|m-0011 — El agua de cada aguacero, por mes]] — hecho el 2026-12-08 en el commit `0d50078`, revisado (arreglo de una prueba en `bf7016d`) y en `main` desde el merge `39c9343`, con [[agua-por-mes|El agua de cada aguacero, por mes]]: julio a septiembre al 87 % de su normal, el año al 96 %.
+- Recibidos: [[m-0012-el-desierto-de-sonora|m-0012 — El desierto de Sonora]] — investigado el 2026-12-08 por dos agentes (lugar y clima; seres y piedra); nota para Kendry en [[el-desierto-de-sonora|El desierto de Sonora]], notas de trabajo en `investigacion/m-0012/`. Recomendado: Tucson Mountains con KTUS; chuckwalla y lagarto espinoso.
 - Recibidos: [[m-0010-por-que-julio-a-septiembre-salen-secos|m-0010]] cerrado por `master` el 2026-12-08: se escogió ×1.2 (sin tormentas tropicales).
 - Enviados: [[c-0001-reglas-de-chief-of-staff|c-0001 — Las reglas de chief-of-staff en CLAUDE.md]] — a `master`, cerrado el 2026-11-29: la sección ya está en `CLAUDE.md`.
 

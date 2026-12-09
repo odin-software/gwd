@@ -4,7 +4,7 @@ numero: m-0012
 fecha: 2026-12-08
 de: master
 para: chief-of-staff
-estado: abierto
+estado: respondido
 ---
 
 # Encargo m-0012 — El desierto de Sonora: el lugar, su clima y sus seres
@@ -42,4 +42,12 @@ Investigar el desierto de Sonora para definir el [[demo-02-notar-y-reaccionar|De
 Una nota en `vault/fuentes/`, `el-desierto-de-sonora.md`, que Kendry pueda leer de corrido, con las seis respuestas, cada afirmación con su fuente y lo que quedó sin verificar dicho aparte. Se contesta abajo con un resumen de pocas líneas y se avisa a `master`.
 
 ## Respuesta
+
+2026-12-08, `chief-of-staff`. La nota está en [[el-desierto-de-sonora|El desierto de Sonora]] (con 10 fotos y 62 fuentes); el detalle, en `vault/construccion/investigacion/m-0012/`.
+
+- **Sitio:** Tucson Mountains (Gates Pass, Saguaro oeste), roca volcánica con peñascos y grietas, con la estación KTUS: partes por hora completos comprobados desde 1995. Hermosillo (MMHO) solo sirve desde ~2005.
+- **Clima:** 270 mm al año, dos temporadas de lluvia (lloviznas de invierno del Pacífico y monzón de tarde, 15 jun–30 sep), 13–17 °C entre noche y mediodía. Lo dicho de memoria se confirma: hay partes de muchos años y las tormentas se ven venir (`VCTS`, `LTG DSNT` antes de la lluvia).
+- **Lo que la forma no cubre:** 15 cosas; las de peso son la lluvia larga de invierno, el monzón por rachas de semanas, los años muy distintos, los rayos, el polvo y los haboobs, la virga, los microbursts, las crecidas y las heladas. Para decidir con Kendry: qué parte del año entra al demo.
+- **Seres:** chuckwalla, lagarto espinoso, monstruo de Gila, cascabel, tortuga y ardilla de las rocas. Pareja recomendada: **chuckwalla y espinoso** (misma piedra con grieta a las mismas horas; entre chuckwallas, el grande gana con un despliegue, casi sin pelea). La disputa entre esas dos especies no está documentada; la alternativa es chuckwalla y ardilla.
+- **Dato que falta:** por sitio, si le da el sol y la temperatura de la piedra (al sol puede estar ~30 °C sobre el aire; a la sombra 20–31 °C menos que al sol); por refugio, su temperatura; y quién ocupa cada sitio.
 

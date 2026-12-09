@@ -41,3 +41,7 @@ Kendry preguntó cómo iba la simulación. Claude contestó que no había códig
 ## 9. m-0011, el agua de cada aguacero por mes
 
 `master` cerró m-0010 con ×1.2 y mandó [[m-0011-el-agua-de-cada-aguacero-por-mes|m-0011]]. Lo hizo el agente `agua-mes`. La revisión encontró una prueba que nunca se ejecutaba y se arregló. Claude corrió las pruebas en `main` e hizo el merge (`39c9343`). Julio a septiembre quedan en 87.5 % de su normal y el año en 96 %. Para `master`: el techo de 50 mm/h y el paso gradual entre meses.
+
+## 10. m-0012, el desierto de Sonora
+
+`master` mandó [[m-0012-el-desierto-de-sonora|m-0012]], investigación para el Demo 2, aprobada por Kendry. Dos agentes en paralelo: uno el lugar y el clima (puntos 1–3), otro los seres y la piedra (4–6); el segundo juntó las dos partes en [[el-desierto-de-sonora|El desierto de Sonora]], la nota que Kendry lee. Claude corrigió una línea (KTUS tiene partes desde 1928 en el archivo, pero solo se comprobaron completos desde 1995). Recomendado: Tucson Mountains con KTUS; chuckwalla y lagarto espinoso. desertmuseum.org bloqueó las lecturas automáticas: queda para leer a mano.
