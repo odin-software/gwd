@@ -1,7 +1,7 @@
-// Package armar junta los cuatro sistemas del Demo 2 en un mundo: tiempo y clima (el código del
-// Demo 1, con la configuración de Tucson), el calor de las cosas y notar y reaccionar. Mojarse
-// no entra: está apagado en este demo. Es lo único que sabe qué sistemas hay; los sistemas no se
-// conocen entre sí (D-0019).
+// Package armar junta los cuatro sistemas del Demo 2 en un mundo: tiempo y clima (del motor, con
+// la configuración de Tucson), el calor de las cosas y notar y reaccionar. Mojarse no entra: está
+// apagado en este demo. Es lo único que sabe qué sistemas hay; los sistemas vienen del motor y no
+// se conocen entre sí (D-0019, A-0002).
 package armar
 
 import (
@@ -9,13 +9,13 @@ import (
 	"path/filepath"
 	"time"
 
-	"gwd/demo-01/sim/clima"
-	"gwd/demo-01/sim/comun"
-	"gwd/demo-01/sim/mundo"
-	"gwd/demo-01/sim/tiempo"
-	"gwd/demo-02/sim/calor"
-	"gwd/demo-02/sim/lugar"
-	"gwd/demo-02/sim/notar"
+	"gwd/motor/calor"
+	"gwd/motor/clima"
+	"gwd/motor/comun"
+	"gwd/motor/lugar"
+	"gwd/motor/mundo"
+	"gwd/motor/notar"
+	"gwd/motor/tiempo"
 )
 
 // Demo es el archivo de arriba (config/demo.json): dónde están los demás y los meses que corre.

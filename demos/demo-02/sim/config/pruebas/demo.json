@@ -1,6 +1,6 @@
 {
  "nota": "Un lugar y unos entes inventados, para comprobar que el código no nombra ninguno (D-0022). El clima es el de Tucson.",
- "mundo": "../../../../demo-01/sim/config/tucson.json",
+ "mundo": "../tucson.json",
  "lugar": "lugar.json",
  "calor": "calor.json",
  "notar": "entes.json",

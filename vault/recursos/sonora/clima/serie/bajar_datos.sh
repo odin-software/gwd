@@ -28,6 +28,6 @@ curl -s -f -o "$AQUI/ghcn_diario_USW00023160.csv" "https://www.ncei.noaa.gov/acc
 PY=${PY:-python3}
 $PY -I "$AQUI/parsear_metar.py" "$W/raw" "$W/iem" "$AQUI/metar_ktus.csv.gz"
 $PY -I "$AQUI/analizar.py" "$AQUI/metar_ktus.csv.gz" "$AQUI/tablas"
-# Después de armar config/tucson.json (demos/demo-01/sim/config/armar_tucson.py):
-$PY -I "$AQUI/rachas_de_la_forma.py" "$AQUI/../../../../../demos/demo-01/sim/config/tucson.json" \
+# Después de armar config/tucson.json (demos/demo-02/sim/config/armar_tucson.py):
+$PY -I "$AQUI/rachas_de_la_forma.py" "$AQUI/../../../../../demos/demo-02/sim/config/tucson.json" \
   "$AQUI/tablas/a_dias_animo.csv" "$AQUI/tablas/f_rachas_estacion_contra_regla_1.csv"

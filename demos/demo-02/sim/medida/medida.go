@@ -14,8 +14,8 @@ import (
 	"time"
 
 	"gwd/demo-02/sim/armar"
-	"gwd/demo-02/sim/nombres"
-	"gwd/demo-02/sim/notar"
+	"gwd/motor/nombres"
+	"gwd/motor/notar"
 )
 
 // Serie es una temporada muestreada cada minuto.

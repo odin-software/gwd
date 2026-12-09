@@ -1,0 +1,100 @@
+// Package lugar lee el archivo del lugar del contrato del Demo 2
+// (demos/demo-02/contrato/lugar.json): qué cosas hay, dónde están, hacia dónde miran, qué les
+// tapa el sol y cuántos entes caben en cada una. El archivo es de master y de visual; la
+// simulación solo lo lee.
+package lugar
+
+import (
+	"fmt"
+
+	"gwd/motor/mundo"
+)
+
+// Lugar son las cosas del lugar, en el orden del archivo.
+type Lugar struct {
+	Cosas []Cosa `json:"cosas"`
+}
+
+// Cosa es un sitio donde un ente puede estar.
+type Cosa struct {
+	Nombre      string     `json:"nombre"`
+	Caben       int        `json:"caben"`
+	Posicion    [3]float64 `json:"posicion"`
+	Mira        float64    `json:"mira"`
+	Inclinacion float64    `json:"inclinacion"`
+	Tapa        []Tramo    `json:"tapa"`
+}
+
+// Tramo es un pedazo del horizonte que tapa el sol por debajo de una altura.
+type Tramo struct {
+	Desde  float64 `json:"desde"`
+	Hasta  float64 `json:"hasta"`
+	Altura float64 `json:"altura"`
+}
+
+// Leer lee y revisa el archivo.
+func Leer(ruta string) (*Lugar, error) {
+	var l Lugar
+	if err := mundo.LeerJSON(ruta, &l); err != nil {
+		return nil, err
+	}
+	if err := l.Validar(); err != nil {
+		return nil, fmt.Errorf("%s: %w", ruta, err)
+	}
+	return &l, nil
+}
+
+// Validar revisa los rangos del contrato.
+func (l *Lugar) Validar() error {
+	if len(l.Cosas) == 0 {
+		return fmt.Errorf("lugar: no hay cosas")
+	}
+	vistos := map[string]bool{}
+	for _, c := range l.Cosas {
+		if c.Nombre == "" || vistos[c.Nombre] {
+			return fmt.Errorf("lugar: cada cosa lleva un nombre, y no se repite (%q)", c.Nombre)
+		}
+		vistos[c.Nombre] = true
+		if c.Caben < 1 {
+			return fmt.Errorf("lugar: en %s cabe al menos uno", c.Nombre)
+		}
+		if c.Mira < 0 || c.Mira > 360 || c.Inclinacion < 0 || c.Inclinacion > 90 {
+			return fmt.Errorf("lugar: %s: mira va de 0 a 360 e inclinacion de 0 a 90", c.Nombre)
+		}
+		for _, t := range c.Tapa {
+			if t.Desde < 0 || t.Desde > 360 || t.Hasta < 0 || t.Hasta > 360 || t.Altura < 0 || t.Altura > 90 {
+				return fmt.Errorf("lugar: %s: un tramo de tapa está fuera de rango", c.Nombre)
+			}
+		}
+	}
+	return nil
+}
+
+// Indice da la posición de una cosa por su nombre, o -1.
+func (l *Lugar) Indice(nombre string) int {
+	for i, c := range l.Cosas {
+		if c.Nombre == nombre {
+			return i
+		}
+	}
+	return -1
+}
+
+// Tapado dice si algo le tapa el sol a la cosa cuando el sol está en ese rumbo y altura (hasta
+// la altura del tramo, incluida: un tramo de altura 90 lo tapa todo). Un
+// tramo va de desde a hasta en el sentido del reloj (si desde > hasta, pasa por el norte).
+func (c *Cosa) Tapado(rumbo, altura float64) bool {
+	for _, t := range c.Tapa {
+		if altura > t.Altura {
+			continue
+		}
+		if t.Desde <= t.Hasta {
+			if rumbo >= t.Desde && rumbo <= t.Hasta {
+				return true
+			}
+		} else if rumbo >= t.Desde || rumbo <= t.Hasta {
+			return true
+		}
+	}
+	return false
+}

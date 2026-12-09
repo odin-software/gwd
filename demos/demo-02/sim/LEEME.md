@@ -2,10 +2,12 @@
 
 Los cuatro sistemas del Demo 2 corriendo como servidor en Go, según el encargo m-0017. Deja los datos del contrato, versión 2 (`vault/demos/demo-02-contrato.md`), y atiende las órdenes del taller.
 
-- **Tiempo y clima:** el mismo código del Demo 1 con la configuración de Tucson (D-0026), con el arrastre de la temperatura y `rayos` de m-0016.
-- **El calor de las cosas** (`calor/`): `vault/demos/demo-02-reglas-del-calor-de-las-cosas.md`.
-- **Notar y reaccionar** (`notar/`): `vault/demos/demo-02-reglas-de-notar-y-reaccionar.md`.
+- **Tiempo y clima:** el mismo código que usa el Demo 1, del motor, con la configuración de Tucson (D-0026), con el arrastre de la temperatura y `rayos` de m-0016.
+- **El calor de las cosas** (`motor/calor/`): `vault/demos/demo-02-reglas-del-calor-de-las-cosas.md`.
+- **Notar y reaccionar** (`motor/notar/`): `vault/demos/demo-02-reglas-de-notar-y-reaccionar.md`.
 - **Mojarse** no entra: está apagado en este demo.
+
+Desde a-0001 (A-0002, 2026-12-09) los sistemas viven en el motor (`motor/`, módulo `gwd/motor`; ver `motor/LEEME.md`). Aquí queda solo la composición del Demo 2: `armar/`, los números (`config/`, también el clima de Tucson), el servidor con las rutas de su contrato, la medida, sus pruebas con Tucson y sus comandos. `go.mod` trae el motor con `replace gwd/motor => ../../../motor`; ya no importa el Demo 1.
 
 Corre de abril a septiembre. Qué salió contra lo que piden las notas, y lo que queda por decidir: `vault/construccion/demo-02-simulacion.md`.
 
@@ -17,7 +19,7 @@ Corre de abril a septiembre. Qué salió contra lo que piden las notas, y lo que
 PUERTO=8137 ./servir.sh             # otro puerto (por defecto 8127)
 ```
 
-Escucha en `127.0.0.1` y en la dirección de Tailscale de la máquina, nunca en `0.0.0.0` (D-0018), igual que el Demo 1, y escribe las direcciones completas al arrancar. Sirve también la vista (`/vista/`) y el contrato (`/contrato/`) desde `demos/demo-02`.
+Escucha en `127.0.0.1` y en la dirección de Tailscale de la máquina, nunca en `0.0.0.0` (D-0018), igual que el Demo 1, y escribe las direcciones completas al arrancar. Sirve también la vista (`/vista/`) y el contrato (`/contrato/`) desde `demos/demo-02`, y desde a-0001 `/motor/vista/` (lo que la vista importa del motor) desde la carpeta de `-motor-vista` (por defecto `../../../motor/vista`; vacía, no se sirve), así la vista abre en el mismo servidor. Nada más sale de fuera de la carpeta del demo, y toda ruta con un tramo `..` da 404 (v-0004). Todo eso es de `motor/taller`, igual que en el Demo 1.
 
 ## Cómo le pide los datos la vista
 
@@ -78,23 +80,21 @@ Las mismas guardias de Host y Origin del Demo 1: una página servida desde `127.
 
 | Carpeta | Qué es |
 |---|---|
-| `calor/` | El calor de las cosas. No sabe que hay entes. |
-| `notar/` | Notar y reaccionar. Lee lo que deja el calor de las cosas por su nombre en la pizarra, sin importar su código. |
-| `nombres/` | Los nombres de los datos de cada cosa y de cada ente en la pizarra: lo único que comparten los dos sistemas nuevos. |
-| `tender/` | El mecanismo que comparten la piedra y el cuerpo: acercarse a un valor a su ritmo ("dos tercios en tanto"), con cuentas que dan lo mismo en cualquier procesador. |
-| `lugar/` | Lee `contrato/lugar.json`. |
 | `armar/` | Junta los cuatro sistemas en orden y lee la configuración. |
-| `servidor/` | HTTP. El reloj del taller es el del Demo 1. |
+| `servidor/` | HTTP con las rutas y los datos del contrato del Demo 2. El reloj, las guardias y los archivos de la vista vienen de `motor/taller`. |
 | `medida/`, `cmd/medir` | Corre muchas temporadas y cuenta lo que piden las notas. |
+| `pruebas/clima/` | Las pruebas del clima con los números de Tucson (la máxima con la de ayer y las tardes con rayos; el corte por hora), que antes estaban en el Demo 1. Solo pruebas. |
 | `cmd/huella` | La huella de una temporada, para comprobar que dos máquinas dan lo mismo. |
 | `cmd/dia` | Un día como tabla, para mirarlo a ojo. |
-| `config/` | Los números (D-0022). |
+| `config/` | Los números (D-0022), con el clima de Tucson (`tucson.json` y `armar_tucson.py`). |
 
-**El código del Demo 1 se usa, no se copia.** `go.mod` dice `replace gwd/demo-01/sim => ../../demo-01/sim`: los paquetes `comun` (la pizarra), `tiempo`, `clima`, `azar`, `cuentas`, `mundo` y el reloj de `servidor` vienen de su carpeta, y lo que cambie allá llega aquí al compilar. No hace falta `go.work`. Lo que no se pudo usar tal cual es el HTTP del Demo 1, atado a su contrato: el de aquí repite sus guardias. Si un tercer demo vuelve a necesitarlas, conviene sacarlas a un paquete común (eso sería tocar el Demo 1).
+Del motor (`motor/`): `calor` (el calor de las cosas; no sabe que hay entes), `notar` (notar y reaccionar; lee lo que deja el calor por su nombre en la pizarra, sin importar su código), `nombres` (los nombres de los datos de cada cosa y de cada ente en la pizarra), `tender` (acercarse a un valor a su ritmo, "dos tercios en tanto", con cuentas que dan lo mismo en cualquier procesador), `lugar` (lee `contrato/lugar.json`), y los que ya usaba el Demo 1: `comun` (la pizarra), `tiempo`, `clima`, `azar`, `cuentas`, `mundo` y `taller`.
+
+**Ningún demo importa a otro.** Antes de a-0001 este `go.mod` traía el Demo 1 con un `replace`; ahora trae solo el motor, y lo que cambie en el clima llega a los dos demos al compilar. El HTTP de las rutas sigue siendo de cada demo, atado a su contrato; las guardias son una sola, en `motor/taller`.
 
 **La pizarra solo guarda números**, como en el Demo 1. Lo de cada cosa va como `cosa:<nombre>:sol` y `cosa:<nombre>:calor`; lo de cada ente, como `ente:<nombre>:donde`, `…:hace`, `…:ante`, `…:calor` y `…:manda`, con las palabras convertidas en su número de orden. `notar` las vuelve a palabras para la vista.
 
-**La configuración.** `config/demo.json` dice dónde está cada archivo (el clima es `demos/demo-01/sim/config/tucson.json`; el lugar, `demos/demo-02/contrato/lugar.json`), los meses que corre y, para la medida, qué cosa es cuál. `config/calor.json` trae los números del calor de las cosas, con un material por cosa. `config/entes.json` trae a cada ente: su tamaño, su ritmo, su lista en orden con los números de cada punto y sus palabras. Cambiar un número es cambiar el JSON. El código no nombra ningún lugar ni ningún ente: `config/pruebas/` es otro lugar con tres entes inventados y otras palabras, y las pruebas lo corren sin tocar el código.
+**La configuración.** `config/demo.json` dice dónde está cada archivo (el clima es `config/tucson.json`, que sale de `config/armar_tucson.py` y de `motor/clima/corte_por_hora.py`; el lugar, `demos/demo-02/contrato/lugar.json`), los meses que corre y, para la medida, qué cosa es cuál. `config/calor.json` trae los números del calor de las cosas, con un material por cosa. `config/entes.json` trae a cada ente: su tamaño, su ritmo, su lista en orden con los números de cada punto y sus palabras. Cambiar un número es cambiar el JSON. El código no nombra ningún lugar ni ningún ente: `config/pruebas/` es otro lugar con tres entes inventados y otras palabras, y las pruebas lo corren sin tocar el código.
 
 **Saltar da lo mismo que llegar (D-0020).**
 
@@ -117,13 +117,13 @@ go run ./cmd/huella -anio 2026               # huella de la temporada 2026
 go run ./cmd/dia -fecha 2026-06-15 -paso 10  # un día a ojo
 ```
 
-`go test ./...` corre: saltar contra llegar (con el lugar del contrato y con el inventado, cruzando el reinicio); volver atrás; que el reinicio no se note; que en ninguna cosa haya más entes de los que caben; que una hora de reinicio de día no se acepte; las comprobaciones de la configuración de los entes; que lo repasado de las cosas se olvide siempre igual; las palabras del mundo inventado; las huellas de una semana de abril y una de agosto de 2026; lo que tiene que salir, sobre tres tramos de años (2026-27, 2150-51, 2400-01); la regla 1 y las reglas 2 a 4 con un mundo de mentira; y el servidor (contrato, órdenes, temporada, Host, Origin y CSV).
+`go test ./...` corre: las pruebas del clima de Tucson (`pruebas/clima/`); saltar contra llegar (con el lugar del contrato y con el inventado, cruzando el reinicio); volver atrás; que el reinicio no se note; que en ninguna cosa haya más entes de los que caben; que una hora de reinicio de día no se acepte; las comprobaciones de la configuración de los entes; que lo repasado de las cosas se olvide siempre igual; las palabras del mundo inventado; las huellas de una semana de abril y una de agosto de 2026; lo que tiene que salir, sobre tres tramos de años (2026-27, 2150-51, 2400-01); la regla 1 y las reglas 2 a 4 con un mundo de mentira; y el servidor (contrato, órdenes, temporada, Host, Origin y CSV).
 
-**Huella de la temporada 2026**, cada 10 minutos, igual en darwin/arm64 y darwin/amd64 (Rosetta), Go 1.24.2, el 2026-12-09 (otra vez el mismo día con m-0019, el corte del aguacero por hora del clima del Demo 1):
+**Huella de la temporada 2026**, cada 10 minutos, igual en darwin/arm64 y darwin/amd64 (Rosetta), Go 1.24.2, el 2026-12-09 (otra vez el mismo día con m-0019, el corte del aguacero por hora del clima; y salió igual bit por bit, en las dos máquinas, después de sacar el motor a su carpeta con a-0001):
 
 ```
 huella exacta:     46dfe2d092416d699b7c1ef49c6ffb6e87d56079f503b6f536e0ccfbb92e7239
 huella redondeada: 2999cbf98520e6347589beae3a750d811231389c917d0a3ffd6df5721f470a59
 ```
 
-**Si se escriben cuentas nuevas:** igual que en el Demo 1, cada producto que se suma va dentro de `float64(...)`, y los ángulos salen de `cuentas` del Demo 1. Las potencias y exponenciales, de `tender.Exp`, no de `math.Exp` ni `math.Pow`.
+**Si se escriben cuentas nuevas:** igual que en el Demo 1, cada producto que se suma va dentro de `float64(...)`, y los ángulos salen de `motor/cuentas`. Las potencias y exponenciales, de `motor/tender` (`tender.Exp`), no de `math.Exp` ni `math.Pow`.

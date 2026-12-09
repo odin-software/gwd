@@ -1,7 +1,7 @@
 // Package servidor deja ver el mundo del Demo 2 por HTTP: los datos del contrato (versión 2), un
 // flujo que los empuja, las órdenes del taller y un día entero en CSV. Es el mismo trato que el
-// servidor del Demo 1 (mismas rutas y mismas guardias), con los datos de este contrato; el reloj
-// del taller es el del Demo 1. Ver LEEME.md.
+// servidor del Demo 1 (mismas rutas), con los datos de este contrato; el reloj, las guardias y
+// los archivos de la vista son del motor (motor/taller). Ver LEEME.md.
 package servidor
 
 import (
@@ -10,33 +10,34 @@ import (
 	"io"
 	"math"
 	"mime"
-	"net"
 	"net/http"
-	"net/url"
 	"strconv"
 	"strings"
 	"sync"
 	"time"
 
-	"gwd/demo-01/sim/clima"
-	"gwd/demo-01/sim/comun"
-	reloj1 "gwd/demo-01/sim/servidor"
 	"gwd/demo-02/sim/armar"
-	"gwd/demo-02/sim/nombres"
+	"gwd/motor/clima"
+	"gwd/motor/comun"
+	"gwd/motor/nombres"
+	"gwd/motor/taller"
 )
 
-// Reloj es el reloj del taller del Demo 1.
-type Reloj = reloj1.Reloj
+// Reloj es el reloj del taller, del motor.
+type Reloj = taller.Reloj
 
 // NuevoReloj arranca a la hora real, a ritmo 1.
-func NuevoReloj(ahora func() time.Time) *Reloj { return reloj1.NuevoReloj(ahora) }
+func NuevoReloj(ahora func() time.Time) *Reloj { return taller.NuevoReloj(ahora) }
 
 // Servidor atiende la vista.
 type Servidor struct {
 	mundo   *armar.Mundo
 	reloj   *Reloj
 	carpeta string // demos/demo-02, para servir la vista y el contrato
-	hosts   map[string]bool
+	// motorVista es la carpeta motor/vista del repositorio, que la vista importa como
+	// /motor/vista/. Vacía, no se sirve. Ver ConMotorVista.
+	motorVista string
+	hosts      []string
 
 	mu     sync.Mutex
 	avisos map[chan struct{}]bool
@@ -46,18 +47,15 @@ type Servidor struct {
 // por los que se le puede hablar (su IP de Tailscale y su nombre de MagicDNS), además de
 // 127.0.0.1, localhost y ::1, que valen siempre.
 func Nuevo(m *armar.Mundo, r *Reloj, carpeta string, hosts ...string) *Servidor {
-	s := &Servidor{mundo: m, reloj: r, carpeta: carpeta, avisos: map[chan struct{}]bool{},
-		hosts: map[string]bool{"127.0.0.1": true, "localhost": true, "::1": true}}
-	for _, h := range hosts {
-		if h = normalizarHost(h); h != "" {
-			s.hosts[h] = true
-		}
-	}
-	return s
+	return &Servidor{mundo: m, reloj: r, carpeta: carpeta, hosts: hosts, avisos: map[chan struct{}]bool{}}
 }
 
-func normalizarHost(h string) string {
-	return strings.TrimSuffix(strings.ToLower(strings.Trim(h, "[]")), ".")
+// ConMotorVista hace que el servidor atienda también /motor/vista/ con los archivos de esa
+// carpeta (motor/vista del repositorio). Solo esa carpeta: nunca la raíz del repositorio, para no
+// exponer el vault (encargo v-0004). Vacía, no se sirve.
+func (s *Servidor) ConMotorVista(carpeta string) *Servidor {
+	s.motorVista = carpeta
+	return s
 }
 
 // Manejador da las rutas.
@@ -71,43 +69,8 @@ func (s *Servidor) Manejador() http.Handler {
 	mux.HandleFunc("GET /dia-cerca", s.diaCSV(csvCerca))
 	mux.HandleFunc("GET /dia-cosas", s.diaCSV(csvCosas))
 	mux.HandleFunc("GET /dia-entes", s.diaCSV(csvEntes))
-	if s.carpeta != "" {
-		fs := http.FileServer(http.Dir(s.carpeta))
-		mux.Handle("GET /vista/", fs)
-		mux.Handle("GET /contrato/", fs)
-	}
-	return s.guardia(mux)
-}
-
-// guardia deja pasar solo lo que viene de esta máquina o de los equipos de Kendry, como en el
-// Demo 1: el Host tiene que ser uno de los nombres permitidos, y si trae Origin, la página tiene
-// que estar servida desde uno de esos nombres (en cualquier puerto).
-func (s *Servidor) guardia(h http.Handler) http.Handler {
-	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		if !s.hosts[normalizarHost(hostSinPuerto(r.Host))] {
-			errorJSON(w, http.StatusForbidden, "este servidor no atiende ese nombre")
-			return
-		}
-		if o := r.Header.Get("Origin"); o != "" {
-			u, err := url.Parse(o)
-			if err != nil || !s.hosts[normalizarHost(u.Hostname())] {
-				errorJSON(w, http.StatusForbidden, "esa página no puede hablarle a la simulación")
-				return
-			}
-			w.Header().Set("Access-Control-Allow-Origin", o)
-			w.Header().Set("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
-			w.Header().Set("Access-Control-Allow-Headers", "Content-Type")
-			w.Header().Set("Vary", "Origin")
-		}
-		h.ServeHTTP(w, r)
-	})
-}
-
-func hostSinPuerto(h string) string {
-	if host, _, err := net.SplitHostPort(h); err == nil {
-		return host
-	}
-	return h
+	taller.Archivos(mux, s.carpeta, s.motorVista)
+	return taller.Guardia(taller.SinSubir(mux), s.hosts...)
 }
 
 // ---- Lo que viaja -----------------------------------------------------------------------
@@ -258,35 +221,24 @@ func (s *Servidor) respuesta() Respuesta {
 	}
 }
 
-func escribirJSON(w http.ResponseWriter, codigo int, v any) {
-	w.Header().Set("Content-Type", "application/json; charset=utf-8")
-	w.Header().Set("Cache-Control", "no-store")
-	w.WriteHeader(codigo)
-	_ = json.NewEncoder(w).Encode(v)
-}
-
-func errorJSON(w http.ResponseWriter, codigo int, msg string) {
-	escribirJSON(w, codigo, map[string]string{"error": msg})
-}
-
 // ---- Rutas -------------------------------------------------------------------------------
 
 func (s *Servidor) estado(w http.ResponseWriter, r *http.Request) {
-	escribirJSON(w, http.StatusOK, s.respuesta())
+	taller.EscribirJSON(w, http.StatusOK, s.respuesta())
 }
 
 // flujo empuja la respuesta cada tanto (Server-Sent Events), y enseguida después de cada orden.
 func (s *Servidor) flujo(w http.ResponseWriter, r *http.Request) {
 	fl, ok := w.(http.Flusher)
 	if !ok {
-		errorJSON(w, http.StatusInternalServerError, "este servidor no puede empujar")
+		taller.ErrorJSON(w, http.StatusInternalServerError, "este servidor no puede empujar")
 		return
 	}
 	cada := 1000
 	if c := r.URL.Query().Get("cada"); c != "" {
 		n, err := strconv.Atoi(c)
 		if err != nil || n < 100 || n > 60000 {
-			errorJSON(w, http.StatusBadRequest, "cada va en milisegundos, de 100 a 60000")
+			taller.ErrorJSON(w, http.StatusBadRequest, "cada va en milisegundos, de 100 a 60000")
 			return
 		}
 		cada = n
@@ -342,18 +294,18 @@ type Orden struct {
 
 func (s *Servidor) orden(w http.ResponseWriter, r *http.Request) {
 	if tipo, _, err := mime.ParseMediaType(r.Header.Get("Content-Type")); err != nil || tipo != "application/json" {
-		errorJSON(w, http.StatusUnsupportedMediaType, "la orden va en JSON, con Content-Type: application/json")
+		taller.ErrorJSON(w, http.StatusUnsupportedMediaType, "la orden va en JSON, con Content-Type: application/json")
 		return
 	}
 	var o Orden
 	d := json.NewDecoder(http.MaxBytesReader(w, r.Body, 4096))
 	d.DisallowUnknownFields()
 	if err := d.Decode(&o); err != nil {
-		errorJSON(w, http.StatusBadRequest, "la orden no se entiende: "+err.Error())
+		taller.ErrorJSON(w, http.StatusBadRequest, "la orden no se entiende: "+err.Error())
 		return
 	}
 	if _, err := d.Token(); err != io.EOF {
-		errorJSON(w, http.StatusBadRequest, "después de la orden no va nada más")
+		taller.ErrorJSON(w, http.StatusBadRequest, "después de la orden no va nada más")
 		return
 	}
 	switch o.Orden {
@@ -363,26 +315,26 @@ func (s *Servidor) orden(w http.ResponseWriter, r *http.Request) {
 		s.reloj.Seguir()
 	case "ritmo":
 		if err := s.reloj.Ritmo(o.Valor); err != nil {
-			errorJSON(w, http.StatusBadRequest, err.Error())
+			taller.ErrorJSON(w, http.StatusBadRequest, err.Error())
 			return
 		}
 	case "ir_a":
 		t, err := s.leerMomento(o.Momento)
 		if err != nil {
-			errorJSON(w, http.StatusBadRequest, err.Error())
+			taller.ErrorJSON(w, http.StatusBadRequest, err.Error())
 			return
 		}
 		if !s.mundo.Demo.Temporada.Dentro(t) {
-			errorJSON(w, http.StatusBadRequest, s.fueraDeTemporada())
+			taller.ErrorJSON(w, http.StatusBadRequest, s.fueraDeTemporada())
 			return
 		}
 		s.reloj.IrA(t.UnixMilli())
 	default:
-		errorJSON(w, http.StatusBadRequest, "órdenes que hay: pausar, seguir, ritmo, ir_a")
+		taller.ErrorJSON(w, http.StatusBadRequest, "órdenes que hay: pausar, seguir, ritmo, ir_a")
 		return
 	}
 	s.avisar()
-	escribirJSON(w, http.StatusOK, s.respuesta())
+	taller.EscribirJSON(w, http.StatusOK, s.respuesta())
 }
 
 func (s *Servidor) fueraDeTemporada() string {
@@ -438,23 +390,23 @@ func (s *Servidor) diaCSV(forma formaCSV) http.HandlerFunc {
 		q := r.URL.Query()
 		f := q.Get("fecha")
 		if f == "" {
-			errorJSON(w, http.StatusBadRequest, "falta fecha=AAAA-MM-DD")
+			taller.ErrorJSON(w, http.StatusBadRequest, "falta fecha=AAAA-MM-DD")
 			return
 		}
 		inicio, err := time.ParseInLocation("2006-01-02", f, s.mundo.Tiempo.Zona())
 		if err != nil {
-			errorJSON(w, http.StatusBadRequest, "fecha debe ser como 2026-08-15")
+			taller.ErrorJSON(w, http.StatusBadRequest, "fecha debe ser como 2026-08-15")
 			return
 		}
 		if !s.mundo.Demo.Temporada.Dentro(inicio) {
-			errorJSON(w, http.StatusBadRequest, s.fueraDeTemporada())
+			taller.ErrorJSON(w, http.StatusBadRequest, s.fueraDeTemporada())
 			return
 		}
 		paso := 10
 		if p := q.Get("paso"); p != "" {
 			paso, err = strconv.Atoi(p)
 			if err != nil || paso < 1 || paso > 60 {
-				errorJSON(w, http.StatusBadRequest, "paso va en minutos, de 1 a 60")
+				taller.ErrorJSON(w, http.StatusBadRequest, "paso va en minutos, de 1 a 60")
 				return
 			}
 		}

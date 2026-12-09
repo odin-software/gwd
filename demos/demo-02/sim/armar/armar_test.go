@@ -12,9 +12,9 @@ import (
 	"testing"
 	"time"
 
-	"gwd/demo-01/sim/comun"
 	"gwd/demo-02/sim/armar"
-	"gwd/demo-02/sim/nombres"
+	"gwd/motor/comun"
+	"gwd/motor/nombres"
 )
 
 const (
@@ -145,7 +145,7 @@ func TestReinicioDeDiaNoSeAcepta(t *testing.T) {
 	igual := func(s string) string { return s }
 	abs, _ := filepath.Abs("../config")
 	copiar("../config/demo.json", "demo.json", func(s string) string {
-		s = strings.Replace(s, `"../../../demo-01/sim/config/tucson.json"`, `"`+filepath.Join(abs, "../../../demo-01/sim/config/tucson.json")+`"`, 1)
+		s = strings.Replace(s, `"tucson.json"`, `"`+filepath.Join(abs, "tucson.json")+`"`, 1)
 		s = strings.Replace(s, `"../../contrato/lugar.json"`, `"`+filepath.Join(abs, "../../contrato/lugar.json")+`"`, 1)
 		return s
 	})
