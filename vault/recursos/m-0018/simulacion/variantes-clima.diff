@@ -1,0 +1,91 @@
+--- sim/clima/clima.go	2026-12-09 16:51:16
++++ sim-copia/clima/clima.go	2026-12-09 16:59:59
+@@ -7,6 +7,7 @@
+ package clima
+ 
+ import (
++	"os"
+ 	"math"
+ 	"sort"
+ 	"sync"
+@@ -441,12 +442,79 @@
+ 		for i := range grupo {
+ 			a := &grupo[i]
+ 			perfil := c.cfg.Temperatura.Aguacero[c.nombreEpoca[a.epoca]]
+-			corte = math.Min(corte, cuentas.Tabla(perfil, t-a.Inicio))
++			x := cuentas.Tabla(perfil, t-a.Inicio)
++			if variante == "mayor" && x < 0 {
++				x *= math.Max(c.posicion(t), c.posicion(a.Inicio))
++			}
++			if variante == "inicio" && x < 0 {
++				x *= c.posicion(a.Inicio)
++			}
++			corte = math.Min(corte, x)
+ 		}
+ 	}
++	switch variante {
++	case "piso":
++		// El aguacero no la baja de la mínima del día.
++		lo := c.minimaDelDia(t)
++		return math.Max(v+corte, math.Min(v, lo))
++	case "curva":
++		// Corta en proporción a lo que la curva va sobre la mínima del día.
++		lo, hi := c.extremosDelDia(t)
++		f := 1.0
++		if hi > lo {
++			f = cuentas.Limitar((v-lo)/(hi-lo), 0, 1)
++		}
++		return v + corte*f
++	case "fraccion":
++		// Lo de la configuración es la parte de la altura sobre la mínima que se pierde.
++		return v + corte*c.alturaSeca(t)
++	}
+ 	return v + corte
++}
++
++var variante = os.Getenv("GWD_CORTE")
++
++// extremosDelDia da la mínima y la máxima de la curva del día en que cae t, con el ánimo y lo
++// que se corrió ese día.
++func (c *Clima) extremosDelDia(t float64) (float64, float64) {
++	abs := int64(math.Floor(t / 1440))
++	d := c.dia(abs)
++	lo, hi := c.minMax(d)
++	e := c.nombreEpoca[d.Epoca]
++	hi += c.cfg.Temperatura.AnimoEnLaMaxima[e][c.cfg.Animos[d.Animo]]
++	return lo + d.desvioTemp, hi + d.desvioTemp
+ }
+ 
++// alturaSeca da lo que la curva de un día seco va sobre su mínima a la hora t (sin el ánimo; lo
++// que se corrió el día sube la mínima y la máxima por igual).
++func (c *Clima) alturaSeca(t float64) float64 {
++	k := int64(math.Floor(t / 60))
++	a := func(k int64) float64 {
++		abs := int64(math.Floor(float64(k) / 24))
++		h := int(k - abs*24)
++		d := c.dia(abs)
++		lo, hi := c.minMax(d)
++		return (hi - lo) * c.cfg.Temperatura.Curva[c.nombreEpoca[d.Epoca]][h]
++	}
++	return cuentas.Mezcla(a(k), a(k+1), (t-float64(k*60))/60)
++}
++
++// posicion dice qué tan arriba va la curva en t, de 0 (la mínima del día) a 1 (la máxima).
++func (c *Clima) posicion(t float64) float64 {
++	k := int64(math.Floor(t / 60))
++	v := cuentas.Mezcla(c.temperaturaNudo(k), c.temperaturaNudo(k+1), (t-float64(k*60))/60)
++	lo, hi := c.extremosDelDia(t)
++	if hi <= lo {
++		return 1
++	}
++	return cuentas.Limitar((v-lo)/(hi-lo), 0, 1)
++}
++
++func (c *Clima) minimaDelDia(t float64) float64 {
++	lo, _ := c.extremosDelDia(t)
++	return lo
++}
++
+ // ---- Regla 5: el viento ------------------------------------------------------------------
+ 
+ func (c *Clima) vientoNudo(k int64) (float64, float64, string, int) {

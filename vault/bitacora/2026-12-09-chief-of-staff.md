@@ -7,3 +7,7 @@
 ## 2. m-0016, tres cambios al clima, y m-0017 en marcha
 
 `master` mandó [[m-0016-tres-cambios-al-clima|m-0016]] (D-0028) y, sin esperar, [[m-0017-construir-el-demo-2|m-0017]]. Un agente hizo m-0016: arrastre de la temperatura sin guardar estado (suma de sorteos de días anteriores, saltar = llegar), `rayos` solo en mundos que lo traen, y el día seco en los dos guiones. Al quitar la corrección de Tucson apareció que el corte del aguacero enfría de más las noches; los rayos llegan a 39 tardes porque faltan tormentas lejanas, que el encargo pedía no construir. La revisión no pidió arreglos de código; aclaró que `desvio_del_dia` ya no es tope con arrastre (corregido el comentario y la nota). Merge `fe09ac3`. Otro agente construye el Demo 2 en paralelo, sin tocar `demos/demo-01/`; se le pide rebasar sobre `fe09ac3`.
+
+## 3. m-0018, cuánto enfría un aguacero según la hora
+
+`master` cerró m-0016 (rayos en 39 tardes; la regla 4 ya dice que el desvío deja de ser tope) y mandó [[m-0018-cuanto-enfria-un-aguacero-de-noche|m-0018]]. Un agente midió: de noche casi no enfría (nada en Santo Domingo, 1.5–2 °C en Tucson). Propone que el corte se multiplique por lo alto que va el día; probado en una copia de la simulación fuera del repositorio, arregla las mínimas salvo julio de Tucson. Es forma: queda para Kendry con `master`.
