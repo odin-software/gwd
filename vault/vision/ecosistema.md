@@ -1,7 +1,7 @@
 ---
 tipo: vision
 fecha: 2026-12-09
-estado: en conversación
+estado: primera versión; se retoma después del Demo 2
 duena: master
 ---
 
@@ -43,6 +43,18 @@ Lo que Claude ve en eso:
 - **El cuadro corre el mundo**, no muestra un video ni lo recibe de afuera. Que la simulación y la vista quepan en una máquina chica dentro de un marco está sin verificar.
 
 **Cada cuadro es un mundo único.** Nace con su propia semilla; lo que pasa ahí solo pasa ahí. Claude lo recomendó porque es lo que lo vuelve una pieza y no una pantalla, y porque no se pierde la otra opción: un mundo "de todos" es uno cuya semilla se comparte, como el de la página. Kendry, el 2026-12-09: "Único efectivamente."
+
+## Lo que "full simulados" pide
+
+Si el mundo es único y vive en un objeto, tiene historia propia, y eso pide que las cosas empiecen y terminen. Claude lo partió en tres:
+
+1. **Comer de verdad:** plantas e insectos, buscar, pasar hambre. La cadena: la lluvia hace crecer la planta, la planta trae al insecto, el insecto alimenta al lagarto.
+2. **Nacer y morir:** el cuadro de diez años no muestra los mismos animales del primer día.
+3. **Que el año importe:** un año seco deja menos comida y menos crías.
+
+Kendry, el 2026-12-09, a cuál de las tres: "Las tres. Recuerda que estamos planeando a futuro en verdad. Nuestro foco real es el Demo 2 para seguir construyendo los sistemas."
+
+Quedan las tres como rumbo para los demos que vengan después del 2, sin orden decidido. Cada una sería un demo o varios.
 
 ## Las palabras de Kendry
 
