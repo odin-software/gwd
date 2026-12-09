@@ -53,13 +53,36 @@ Cuántos caben y quién está son dos datos aparte, como pidió Kendry. En el de
 - Qué puede hacer un ente y qué le importa son de cada ente y van en la configuración. Otro ente traería otras palabras en `hace` y en `manda`.
 - Cuando un ente cambia de sitio, `donde` cambia de golpe. El camino entre un sitio y otro lo pinta la vista.
 
+## El archivo del lugar
+
+Dónde está cada cosa y hacia dónde mira lo necesitan las dos: la simulación, para saber cuándo le da el sol; la vista, para dibujarla. Por eso va en un solo archivo, dentro del contrato:
+
+`demos/demo-02/contrato/lugar.json` (en la raíz del repositorio, fuera del vault)
+
+De cada cosa dice:
+
+| Dato | Qué es | Unidad |
+|---|---|---|
+| `nombre` | El mismo `nombre` de la lista `cosas` | Texto |
+| `caben` | Cuántos entes caben | Número entero |
+| `posicion` | Dónde está su centro: hacia el este, hacia el norte y hacia arriba, desde un punto del lugar | Metros, tres números |
+| `mira` | Hacia dónde mira la cara donde se pone un ente. 0 es el norte, 90 el este, igual que el rumbo del sol. | Grados, 0 a 360 |
+| `inclinacion` | Qué tan parada está esa cara. 0 es acostada, mirando al cielo; 90, una pared. | Grados, 0 a 90 |
+| `tapa` | Lo que le tapa el sol: una lista de tramos del horizonte, cada uno con `desde` y `hasta` (rumbos) y `altura` (por debajo de esa altura, el sol no le llega por ese lado). Una grieta se escribe con un solo tramo que lo tapa todo. | Grados |
+
+- **Lo llena `visual` primero, con Kendry**, porque el encuadre decide dónde van las piedras (encargo [[m-0013-como-se-ve-el-demo-2|m-0013]]). La simulación se adapta.
+- Como está en el contrato, es de `master`: una vez lleno, se cambia pidiéndolo.
+- Lo que el lugar tiene que cumplir para que el demo funcione: la piedra buena recibe el sol temprano y tiene la grieta al lado; la peor lo recibe más tarde, o menos; a la grieta nunca le da el sol; la sombra tiene sombra en las horas de más calor.
+- Lo que no es del lugar sino de la piedra (qué tan gruesa es, qué tan oscura) son números del sistema del calor de las cosas, y van en la configuración de la simulación.
+
+Kendry aprobó este reparto el 2026-12-08.
+
 ## Lo que el taller le puede pedir a la simulación
 
 Lo mismo que en el Demo 1: `pausar`, `seguir`, `ritmo` e `ir_a`.
 
 ## Lo que el contrato no dice
 
-- **Dónde está cada cosa en el espacio y hacia dónde mira.** La simulación lo necesita para saber cuándo le da el sol; la vista, para dibujarla. Tienen que decir lo mismo. Queda por decidir quién lo escribe primero: toca a `visual` y a `chief-of-staff`, así que se decide con Kendry.
 - **Nada de aspecto.** La postura del lagarto, su color o si se alza sobre las patas son asunto de la vista, que puede sacarlos de `hace` y de `calor`.
 - **Cómo viajan los datos y cada cuánto cambian**, igual que en el Demo 1.
 

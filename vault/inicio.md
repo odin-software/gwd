@@ -36,6 +36,8 @@ El nombre es provisional. La idea completa, en palabras de Kendry, está en [[vi
 - [[v-0003-la-lluvia-de-lejos|Encargo v-0003 — Que el contrato deje ver la lluvia de lejos]] — de `visual` para `master`. Respondido: el contrato está en la versión 3.
 - [[m-0007-la-lluvia-en-las-cercanias|Encargo m-0007 — La lluvia en las cercanías, contada]] — de `master` para `chief-of-staff`. Cerrado: la respuesta es [[lluvia-en-las-cercanias|La lluvia en las cercanías]].
 - [[m-0008-conectar-la-vista-a-la-simulacion|Encargo m-0008 — Conectar la vista a la simulación]] — de `master` para `visual`. Cerrado: la vista lee la simulación.
+- [[m-0013-como-se-ve-el-demo-2|Encargo m-0013 — Cómo se ve el Demo 2, y el archivo del lugar]] — de `master` para `visual`. Abierto.
+- [[m-0014-el-clima-de-tucson-contado|Encargo m-0014 — El clima de Tucson, contado]] — de `master` para `chief-of-staff`. Abierto.
 - [[m-0012-el-desierto-de-sonora|Encargo m-0012 — El desierto de Sonora]] — de `master` para `chief-of-staff`. Cerrado: [[el-desierto-de-sonora|El desierto de Sonora]]. Recomienda los Tucson Mountains, y el chuckwalla con el lagarto espinoso.
 - [[m-0009-cuatro-ajustes-a-la-simulacion|Encargo m-0009 — Los cuatro ajustes a la simulación del Demo 1]] — de `master` para `chief-of-staff`. Cerrado: [[cuatro-ajustes|Los cuatro ajustes]]. Queda julio a septiembre, que sale seco.
 - [[m-0010-por-que-julio-a-septiembre-salen-secos|Encargo m-0010 — Por qué julio a septiembre salen secos]] — de `master` para `chief-of-staff`. Cerrado: [[julio-a-septiembre|Julio a septiembre]].
