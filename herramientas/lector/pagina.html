@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex, nofollow">
+<title>{{.Titulo}} · GWD</title>
+<style>
+:root {
+  --fondo: #fbfaf7; --texto: #222; --suave: #6b6b6b; --borde: #dedad2; --tenue: #f1eee8;
+  --enlace: #1f5fa8; --roto: #a0a0a0; --marca: #fff3b0;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fondo: #1b1b1d; --texto: #e4e2de; --suave: #9a968f; --borde: #3a3a3e; --tenue: #26262a;
+    --enlace: #8ab4f0; --roto: #77746f; --marca: #5a4b10;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--fondo); color: var(--texto);
+  font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  overflow-wrap: break-word;
+}
+header {
+  position: sticky; top: 0; z-index: 2; background: var(--fondo);
+  border-bottom: 1px solid var(--borde); padding: .5rem 1rem;
+  display: flex; gap: .75rem; align-items: center; flex-wrap: wrap;
+}
+header a { color: var(--texto); text-decoration: none; font-weight: 600; }
+header form { flex: 1 1 10rem; display: flex; }
+header input {
+  width: 100%; font: inherit; font-size: 16px; padding: .3rem .6rem; border-radius: .5rem;
+  border: 1px solid var(--borde); background: var(--tenue); color: var(--texto);
+}
+main { max-width: 46rem; margin: 0 auto; padding: 1rem 1rem 4rem; }
+nav.migas { font-size: .85rem; color: var(--suave); margin-bottom: .5rem; }
+nav.migas a { color: var(--suave); }
+a { color: var(--enlace); }
+a.roto { color: var(--roto); text-decoration-style: dotted; }
+a.incrustado { display: inline-block; padding: .2rem .5rem; border: 1px solid var(--borde); border-radius: .4rem; }
+h1, h2, h3, h4 { line-height: 1.25; margin: 1.6em 0 .5em; }
+h1 { font-size: 1.7rem; margin-top: .3em; }
+h2 { font-size: 1.35rem; border-bottom: 1px solid var(--borde); padding-bottom: .2em; }
+h3 { font-size: 1.15rem; }
+img { max-width: 100%; height: auto; border-radius: .3rem; }
+p > img:only-child { display: block; margin: 0 auto; }
+em { color: inherit; }
+blockquote { margin: 1em 0; padding: .2em 1em; border-left: 3px solid var(--borde); color: var(--suave); }
+code { font: .88em ui-monospace, Menlo, monospace; background: var(--tenue); padding: .1em .3em; border-radius: .25rem; }
+pre { overflow-x: auto; background: var(--tenue); padding: .8rem; border-radius: .4rem; line-height: 1.4; }
+pre code { background: none; padding: 0; }
+div.tabla { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 1em 0; }
+table { border-collapse: collapse; font-size: .9rem; min-width: 100%; }
+th, td { border: 1px solid var(--borde); padding: .35rem .55rem; text-align: left; vertical-align: top; }
+th { background: var(--tenue); }
+td { min-width: 6rem; }
+hr { border: 0; border-top: 1px solid var(--borde); margin: 2em 0; }
+mark { background: var(--marca); color: inherit; }
+details.props { font-size: .8rem; color: var(--suave); margin-bottom: 1rem; }
+details.props summary { cursor: pointer; }
+details.props dl { display: grid; grid-template-columns: max-content 1fr; gap: 0 .8rem; margin: .4rem 0 0; }
+details.props dt { font-weight: 600; }
+details.props dd { margin: 0; }
+ul.lista { list-style: none; padding: 0; }
+ul.lista li { padding: .45rem 0; border-bottom: 1px solid var(--borde); }
+ul.lista small { display: block; color: var(--suave); }
+p.pie { margin-top: 3rem; font-size: .8rem; color: var(--suave); }
+p.pie a { color: var(--suave); }
+.footnotes { font-size: .9rem; }
+</style>
+</head>
+<body>
+<header>
+  <a href="/n/inicio">GWD</a>
+  <a href="/d/">Carpetas</a>
+  <form action="/buscar" method="get" role="search">
+    <input type="search" name="q" placeholder="Buscar notas" value="{{with .Busqueda}}{{.Consulta}}{{end}}" aria-label="Buscar">
+  </form>
+</header>
+<main>
+{{- if .Migas}}
+<nav class="migas">{{range $i, $m := .Migas}}{{if $i}} / {{end}}{{if $m.URL}}<a href="{{$m.URL}}">{{$m.Texto}}</a>{{else}}{{$m.Texto}}{{end}}{{end}}</nav>
+{{- end}}
+
+{{- with .Nota}}
+{{- if .Propiedades}}
+<details class="props"><summary>Propiedades</summary><dl>
+{{- range .Propiedades}}<dt>{{.Clave}}</dt><dd>{{.Valor}}</dd>{{end}}
+</dl></details>
+{{- end}}
+<article>
+{{.HTML}}
+</article>
+{{- end}}
+{{- if .Obsidian}}
+<p class="pie">{{.Nota.Ruta}} · <a href="{{.Obsidian}}">abrir en Obsidian</a></p>
+{{- end}}
+
+{{- with .Carpeta}}
+<h1>{{$.Titulo}}</h1>
+<ul class="lista">
+{{- range .Carpetas}}<li><a href="{{.URL}}">{{.Texto}}</a></li>{{end}}
+{{- range .Notas}}<li><a href="{{.URL}}">{{.Texto}}</a><small>{{.Detalle}}</small></li>{{end}}
+{{- range .Archivos}}<li><a href="{{.URL}}">{{.Texto}}</a></li>{{end}}
+</ul>
+{{- end}}
+
+{{- with .Busqueda}}
+<h1>Buscar</h1>
+{{- if .Consulta}}
+{{- if or .PorNombre .PorTexto .Archivos}}
+{{- with .PorNombre}}<h2>Por nombre o título</h2><ul class="lista">{{range .}}<li><a href="{{.URL}}">{{.Texto}}</a><small>{{.Detalle}}</small></li>{{end}}</ul>{{end}}
+{{- with .PorTexto}}<h2>En el texto</h2><ul class="lista">{{range .}}<li><a href="{{.URL}}">{{.Texto}}</a><small>{{.Detalle}}</small></li>{{end}}</ul>{{end}}
+{{- with .Archivos}}<h2>Archivos</h2><ul class="lista">{{range .}}<li><a href="{{.URL}}">{{.Texto}}</a><small>{{.Detalle}}</small></li>{{end}}</ul>{{end}}
+{{- else}}
+<p>Nada con «{{.Consulta}}».</p>
+{{- end}}
+{{- else}}
+<p>Escribe parte del nombre o del título de una nota. Con tres letras o más también se busca en el texto.</p>
+{{- end}}
+{{- end}}
+
+{{- with .Mensaje}}
+<h1>{{$.Titulo}}</h1>
+<p>{{.}}</p>
+{{- end}}
+</main>
+</body>
+</html>
