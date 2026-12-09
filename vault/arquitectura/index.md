@@ -1,0 +1,25 @@
+---
+tipo: indice
+sesion: arquitecto
+---
+
+# Arquitectura — índice
+
+La wiki de la sesión `arquitecto` ([[d-0029-una-pestana-para-la-arquitectura|D-0029]]): cómo se organiza el software de GWD por dentro. Qué piezas tiene GWD lo decide `master` con Kendry; aquí se decide cómo se organizan. El código lo escribe `chief-of-staff`.
+
+## Hoy
+
+- [[como-esta-organizado-hoy|Cómo está organizado todo hoy]] — 2026-12-09. Un repositorio; el motor vive dentro del Demo 1 y el Demo 2 lo usa desde allá.
+
+## Propuestas
+
+- [[propuesta-el-motor-aparte-de-los-demos|El motor, aparte de los demos]] — 2026-12-09. Espera a Kendry.
+
+## Decisiones
+
+Las de esta sesión van en `decisiones/`, numeradas `a-NNNN`. Todavía no hay.
+
+## Para mirar más adelante
+
+- La pizarra solo guarda números; el Demo 2 manda el texto como número de orden. Ver si aguanta con un tercer demo con entes.
+- Dónde caen la landing, lo narrativo y lo físico, cuando `master` y Kendry digan qué piezas tiene GWD.
