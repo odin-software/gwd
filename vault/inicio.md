@@ -23,6 +23,7 @@ El nombre es provisional. La idea completa, en palabras de Kendry, está en [[vi
 - [[demo-01-reglas-de-mojarse|Demo 1 — Las reglas de mojarse]] — forma aprobada; los números son provisionales hasta verlos correr.
 - [[demo-02-notar-y-reaccionar|Demo 2 — Notar y reaccionar, en un lugar seco y caliente]] — en definición.
 - [[demo-02-contrato|Demo 2 — El contrato]] — versión 1, aprobada.
+- [[demo-02-reglas-del-calor-de-las-cosas|Demo 2 — Las reglas del calor de las cosas]] — forma aprobada; números propuestos.
 
 ## Encargos
 
