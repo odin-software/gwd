@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo 2 — prueba de los lagartos</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #d9c4a0; overflow: hidden; }
+  #lienzo { display: block; width: 100vw; height: 100vh; }
+  #caja { position: fixed; left: 12px; bottom: 12px; padding: 8px 10px; border-radius: 8px; background: rgba(16, 20, 28, 0.62);
+    color: #eef1f5; font: 12px system-ui, sans-serif; display: flex; flex-wrap: wrap; gap: 6px; max-width: 95vw; }
+  #caja button { font: inherit; }
+  #caja button.activo { outline: 2px solid #f4c46a; }
+  #que { flex-basis: 100%; font: 11px ui-monospace, Menlo, monospace; }
+</style>
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+               "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }
+</script>
+</head>
+<body>
+<canvas id="lienzo"></canvas>
+<div id="caja">
+  <button data-modo="solo">Solo (cambia cada 6 s)</button>
+  <button data-modo="camina">Camina</button>
+  <button data-modo="se_asolea">Se asolea</button>
+  <button data-modo="despliega">Despliega</button>
+  <button data-modo="frio">Frío</button>
+  <button data-modo="se_resguarda">Se resguarda</button>
+  <button data-cam="cerca">Cerca</button>
+  <button data-cam="lejos">Como en la escena</button>
+  <div id="que"></div>
+</div>
+<script type="module" src="./prueba-lagartos.js"></script>
+</body>
+</html>
