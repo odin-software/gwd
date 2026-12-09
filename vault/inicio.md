@@ -90,6 +90,7 @@ El nombre es provisional. La idea completa, en palabras de Kendry, está en [[vi
 - [[d-0026-cada-demo-es-otro-lugar|D-0026 — Cada demo es otro lugar, no el anterior con más sistemas]]
 - [[d-0027-se-llama-ente|D-0027 — Lo que nota y decide se llama ente; lo que no, cosa]]
 - [[d-0028-lo-que-tucson-le-cambio-al-clima|D-0028 — Lo que Tucson le cambió al clima]]
+- [[d-0029-una-pestana-para-la-arquitectura|D-0029 — Una pestaña para la arquitectura]]
 
 ## Preguntas abiertas
 

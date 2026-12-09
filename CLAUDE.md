@@ -8,13 +8,14 @@ Al empezar una sesión, lee `vault/inicio.md` y la nota más reciente de `vault/
 
 ## Qué sesión eres
 
-El trabajo se reparte en pestañas de la sesión `GWD` de Rex. Tu oficio es el de la pestaña en la que estás. Kendry habla con las tres.
+El trabajo se reparte en pestañas de la sesión `GWD` de Rex. Tu oficio es el de la pestaña en la que estás. Kendry habla con las cuatro.
 
 - **`master`** piensa: qué sistemas hay, cómo funcionan, qué se decide y por qué. Define cada demo. Lo que es aspecto visual lo pasa a `visual`.
 - **`visual`** decide cómo se ve cada demo y cada mundo, de ida y vuelta con Kendry, y construye la vista. Recibe de `master` qué tiene que poder notarse.
 - **`chief-of-staff`** hace: trabaja con el skill `chief-of-staff` de Kendry. Reparte la investigación y la construcción de la simulación en subagentes y le lleva a Kendry su lista. Lo visual lo pasa a `visual`.
+- **`arquitecto`** decide cómo se organiza el software de GWD por dentro: los repositorios, dónde vive el motor y dónde cada mundo, cómo el mismo código sirve a varios demos. No escribe código: lo que decide lo construye `chief-of-staff`. Qué piezas tiene GWD se lo da `master` ([[d-0029-una-pestana-para-la-arquitectura|D-0029]]).
 
-A las tres se les llama **agentes permanentes**. Las reglas propias de cada una están más abajo.
+A las cuatro se les llama **agentes permanentes**. Las reglas propias de cada una están más abajo.
 
 Toda sesión con la que Kendry tiene que hablar es una pestaña. Los agentes hijos son para trabajo que no necesita hablar con él.
 
@@ -33,6 +34,7 @@ Las sesiones comparten el repositorio, no la memoria. Trabajan en la misma carpe
 | `vault/vision/`, `conceptos/`, `decisiones/d-*`, `preguntas/`, `demos/`, `inicio.md`, `CLAUDE.md`, y el contrato en `demos/<demo>/contrato/` | `master` |
 | `vault/visual/`, `vault/recursos/visual/` y la vista en `demos/<demo>/vista/` | `visual` |
 | La simulación en `demos/<demo>/sim/` y `vault/construccion/` | `chief-of-staff` |
+| `vault/arquitectura/` | `arquitecto` |
 | `vault/fuentes/` | Quien investiga: cada nota la escribe una sola sesión |
 
 Para que algo tuyo aparezca en `inicio.md` o en `CLAUDE.md`, pásale el texto a `master`.
@@ -40,8 +42,8 @@ Para que algo tuyo aparezca en `inicio.md` o en `CLAUDE.md`, pásale el texto a 
 **Lo que todas escriben se separa por sesión.**
 
 - Bitácora: `vault/bitacora/AAAA-MM-DD-<sesion>.md`.
-- Decisiones: `master` numera `d-NNNN`; `visual`, `v-NNNN` en `vault/visual/decisiones/`; `chief-of-staff`, `c-NNNN` en `vault/construccion/decisiones/`.
-- Encargos: `vault/encargos/<letra>-NNNN-titulo.md`, con la letra de quien lo manda (`m`, `v`, `c`).
+- Decisiones: `master` numera `d-NNNN`; `visual`, `v-NNNN` en `vault/visual/decisiones/`; `chief-of-staff`, `c-NNNN` en `vault/construccion/decisiones/`; `arquitecto`, `a-NNNN` en `vault/arquitectura/decisiones/`.
+- Encargos: `vault/encargos/<letra>-NNNN-titulo.md`, con la letra de quien lo manda (`m`, `v`, `c`, `a`).
 
 **Encargos.** Un encargo dice qué se pide, qué está ya decidido, qué notas leer y qué significa terminado. Después de escribirlo, avisa en la pestaña de la otra sesión: `rex send -b <panel> "encargo m-0002" && rex send-key -b <panel> enter` (el panel de cada pestaña sale en `rex session inspect --json`, en `focused_block_id`). Quien lo recibe contesta en la misma nota y avisa de vuelta.
 
@@ -113,6 +115,16 @@ Acordadas con Kendry el 2026-11-29 ([[c-0001-como-trabaja-chief-of-staff|C-0001]
 - **Su wiki es `vault/construccion/`**, con su `index.md`. Cada afirmación lleva fecha; si es sobre código, el commit en que era cierta.
 - **El código entra a `main` revisado:** un agente distinto al que lo escribió lo revisa con `code-review`, `chief-of-staff` hace el merge local y le explica a Kendry en "Tu lista" qué entró y por qué.
 - **Retros solo donde algo salió mal.** Al terminar un agente, se borra su worktree.
+
+## Reglas de `arquitecto`
+
+Acordadas con Kendry el 2026-12-09 ([[d-0029-una-pestana-para-la-arquitectura|D-0029]]).
+
+- **Decide la organización, no la escribe.** Cómo se parte el código, qué depende de qué, dónde vive cada cosa. El cambio en el código se le pide a `chief-of-staff` con un encargo.
+- **Recibe el "qué" decidido.** Qué piezas tiene GWD (el motor, los mundos, la landing, lo narrativo, lo físico) lo define `master` con Kendry. `arquitecto` decide cómo se organizan.
+- **Pocas preguntas, grandes.** Le trae a Kendry las decisiones que cuestan deshacer, cada una con su recomendación y su porqué en llano. Lo demás lo decide y lo anota.
+- **Mira lo que hay antes de proponer.** La organización sale de lo que los demos ya mostraron que se repite, no de lo que podría hacer falta.
+- **Su wiki es `vault/arquitectura/`**, con su `index.md` y una nota que diga cómo está organizado todo hoy.
 
 ## Cómo se documenta
 
