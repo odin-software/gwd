@@ -27,5 +27,5 @@ Claude estuvo de acuerdo: es más limpio, y el vehículo cae del lado de las cos
 
 ## Lo que queda abierto
 
-- Cómo un ente controla una cosa (el conductor y el carro): para cuando toque transporte.
+- Cómo un ente controla una cosa (el conductor y el carro): para cuando toque transporte. Una idea de Kendry, del mismo día: "puede ser que el ente que lo maneje use la red pequeña para controlarlo, algo así." O sea, la red neuronal pequeña sería la manera de manejar del ente, no una cosa del carro.
 - Las notas viejas dicen "ser". No se reescriben; [[ser|Ser]] apunta a [[ente|Ente]].
