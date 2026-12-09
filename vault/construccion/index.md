@@ -25,12 +25,14 @@ La wiki de la sesión `chief-of-staff`: lo que se construye, cómo se repartió 
 - Recibidos: [[m-0011-el-agua-de-cada-aguacero-por-mes|m-0011 — El agua de cada aguacero, por mes]] — hecho el 2026-12-08 en el commit `0d50078`, revisado (arreglo de una prueba en `bf7016d`) y en `main` desde el merge `39c9343`, con [[agua-por-mes|El agua de cada aguacero, por mes]]: julio a septiembre al 87 % de su normal, el año al 96 %.
 - Recibidos: [[m-0012-el-desierto-de-sonora|m-0012 — El desierto de Sonora]] — investigado el 2026-12-08 por dos agentes (lugar y clima; seres y piedra); nota para Kendry en [[el-desierto-de-sonora|El desierto de Sonora]], notas de trabajo en `investigacion/m-0012/`. Recomendado: Tucson Mountains con KTUS; chuckwalla y lagarto espinoso.
 - Recibidos: [[m-0014-el-clima-de-tucson-contado|m-0014 — El clima de Tucson, contado]] — hecho el 2026-12-08 (commits `b414ef0`…`7628dd0`), revisado (arreglos menores en `bbe789a`, `7628dd0`) y en `main` desde el merge `a28c614`, con [[clima-de-tucson|El clima de Tucson]]: `config/tucson.json` corre sin cambios de código; los tres ánimos sirven; no cupo sobre todo la variación entre años, la memoria entre días y las ráfagas.
+- Recibidos: [[m-0015-el-vault-en-el-celular|m-0015 — El vault en el celular]] — hecho el 2026-12-09 (`4d06fde`), revisado (arreglos en `14caa0c`) y en `main` desde el merge `f97f550`; instalado como LaunchAgent el mismo día. Cómo funciona: [[lector-del-vault|El lector del vault]].
 - Recibidos: [[m-0010-por-que-julio-a-septiembre-salen-secos|m-0010]] cerrado por `master` el 2026-12-08: se escogió ×1.2 (sin tormentas tropicales).
 - Enviados: [[c-0001-reglas-de-chief-of-staff|c-0001 — Las reglas de chief-of-staff en CLAUDE.md]] — a `master`, cerrado el 2026-11-29: la sección ya está en `CLAUDE.md`.
 
 ## Construido
 
 - [[demo-01-simulacion|La simulación del Demo 1]] — 2026-12-08, commit `b164f4a`; revisado por otro agente, arreglado en `63f3928` y en `main` desde el merge `d6bba2f`. Tiempo, clima y mojarse en Go, como servidor; lo medido al lado de lo simulado en 200 años; la misma huella en arm64 y amd64; cuatro cosas por decidir.
+- [[lector-del-vault|El lector del vault]] — 2026-12-09, merge `f97f550`: servidor de solo lectura en `herramientas/lector/`, puerto 8125, solo 127.0.0.1 y Tailscale; LaunchAgent `com.kengru.gwd-lector`. Dirección de una nota: `http://rambo-studio.taila7c6cd.ts.net:8125/n/<ruta-sin-.md>`.
 
 ## Agentes
 

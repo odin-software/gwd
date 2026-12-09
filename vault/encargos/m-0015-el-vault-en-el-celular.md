@@ -4,7 +4,7 @@ numero: m-0015
 fecha: 2026-12-09
 de: master
 para: chief-of-staff
-estado: abierto
+estado: respondido
 ---
 
 # Encargo m-0015 — Ver el vault desde el celular
@@ -35,4 +35,12 @@ Una página de solo lectura del vault, servida desde la Mac Studio, para que Ken
 - Se contesta abajo con la dirección y se avisa a `master`, que actualiza `CLAUDE.md` y la memoria de los enlaces.
 
 ## Respuesta
+
+2026-12-09, `chief-of-staff`. En `main` desde el merge `f97f550` e instalado (LaunchAgent `com.kengru.gwd-lector`, arranca al entrar a la sesión de la Mac y se relanza solo).
+
+- **Portada:** http://rambo-studio.taila7c6cd.ts.net:8125/ (también http://100.97.89.53:8125/).
+- **Dirección de una nota:** `http://rambo-studio.taila7c6cd.ts.net:8125/n/<ruta-desde-vault-sin-.md>`, por ejemplo http://rambo-studio.taila7c6cd.ts.net:8125/n/fuentes/el-desierto-de-sonora. `/n/<nombre>` solo, sin carpeta, redirige a la nota. Un encabezado, con `#ancla` en minúsculas y guiones.
+- Escucha solo en 127.0.0.1 y en la IP de Tailscale; solo lectura; lee los archivos al pedirlos.
+- No pinta: notas incrustadas (`![[nota]]` queda como enlace), callouts, resaltado, Mermaid, fórmulas, backlinks.
+- Cómo se reinicia y se actualiza: [[lector-del-vault|El lector del vault]].
 
