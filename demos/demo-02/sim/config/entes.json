@@ -12,7 +12,7 @@
    "pedir": {"desde": 31, "dura_minutos": 1},
    "margen_para_cambiar": 0,
    "lista": [
-    {"tipo": "resguardarse", "nombre": "no_andar_frio", "sitio": "grieta", "de_noche": true, "con_lluvia": true},
+    {"tipo": "resguardarse", "sitio": "grieta", "de_noche": true, "con_lluvia": true},
     {"tipo": "no_pasarse_de_calor", "empieza_a": 40, "baja_hasta": 36},
     {"tipo": "no_andar_frio", "bajo_de": 34, "sin_sol_se_queda_en": "grieta"},
     {"tipo": "ceder", "dura_minutos": 1, "no_vuelve_a_pedir_minutos": 10},
@@ -29,7 +29,7 @@
    "pedir": {"desde": 26, "dura_minutos": 1},
    "margen_para_cambiar": 0,
    "lista": [
-    {"tipo": "resguardarse", "nombre": "no_andar_frio", "sitio": "grieta", "de_noche": true, "con_lluvia": true},
+    {"tipo": "resguardarse", "sitio": "grieta", "de_noche": true, "con_lluvia": true},
     {"tipo": "no_pasarse_de_calor", "empieza_a": 36, "baja_hasta": 32},
     {"tipo": "no_andar_frio", "bajo_de": 29, "sin_sol_se_queda_en": "grieta"},
     {"tipo": "ceder", "dura_minutos": 1, "no_vuelve_a_pedir_minutos": 10},

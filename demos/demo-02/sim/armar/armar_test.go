@@ -115,6 +115,16 @@ func TestElReinicioNoSeNota(t *testing.T) {
 							t.Fatalf("%s %s %s: %s no está en %s antes del reinicio", ruta, d.Format("2006-01-02"), x.Momento.Format("15:04:05.000"), e.Nombre, resguardo)
 						}
 					}
+					// De noche manda el punto resguardarse, y manda dice su palabra (contrato v3: en
+					// Tucson, "resguardarse").
+					for _, ep := range m.Notar.EnPalabras(p) {
+						if ep.Nombre == e.Nombre && ep.Manda != e.Lista[0].Palabra() {
+							t.Fatalf("%s %s: antes del reinicio %s manda %q, no %q", ruta, d.Format("2006-01-02"), e.Nombre, ep.Manda, e.Lista[0].Palabra())
+						}
+					}
+					if ruta == rutaDemo && e.Lista[0].Palabra() != "resguardarse" {
+						t.Fatalf("%s: el resguardo de %s se llama %q en manda; el contrato dice resguardarse", ruta, e.Nombre, e.Lista[0].Palabra())
+					}
 					cp := p.Valores[nombres.DeEnte(e.Nombre, nombres.Calor)]
 					cq := q.Valores[nombres.DeEnte(e.Nombre, nombres.Calor)]
 					if math.Abs(cp-cq) > 1e-5 {
@@ -218,10 +228,11 @@ func TestNuncaCabenMasDeLosQueCaben(t *testing.T) {
 // mismo en darwin/amd64 (Rosetta) el
 // 2026-12-09. Si falla en otra máquina, una fecha no da el mismo día ahí; si falla en todas,
 // cambió algún sistema o la configuración (y hay que sacarla de nuevo a propósito). Cambió con
-// m-0019 (el corte del aguacero por hora en el clima de Tucson del Demo 1), el mismo día.
+// m-0019 (el corte del aguacero por hora en el clima de Tucson del Demo 1), el mismo día, y otra
+// vez con m-0020 (no andar frío ya no compara calores; iguales en arm64 y amd64).
 var huellas = map[string]string{
-	"2026-04-10": "a5735c1970991307becd250e91fe2c45fa8687b36258f638e8a6ac783aaac2ff",
-	"2026-08-10": "aec0afb00d7463d4a8f4eeb89a25ac3c92bc266a9b5d815cf8aeed3526f70ce2",
+	"2026-04-10": "65946814dae36a8d76db230ad3f9fc94d925ad4d01176c80575b828e3dfd2000",
+	"2026-08-10": "9c042420e0e9c7a58a8218f925c651e304d44fb286a4c94a8b177b1abb99b77b",
 }
 
 func TestHuella(t *testing.T) {

@@ -16,7 +16,7 @@ Dos partes en la misma carpeta:
 | `clima` | Las reglas del clima. `clima/medida` lo corre muchos años y cuenta lo que contaron los informes; `clima/corte_por_hora.py` saca la curva del corte del aguacero por hora para los guiones que arman la configuración de cada lugar. |
 | `mojarse` | Mojarse, para una cosa. |
 | `calor` | El calor de las cosas. |
-| `notar` | Notar y reaccionar. |
+| `notar` | Notar y reaccionar. Los tipos de punto de la lista son la forma; la palabra que se ve en `manda` es la del punto en la configuración (`nombre`, o su `tipo` si falta). |
 | `nombres` | Cómo se llaman en la pizarra los datos de cada cosa y de cada ente (`cosa:<id>:<dato>`, `ente:<id>:<dato>`). |
 | `tender` | Acercarse a un valor a su ritmo, con cuentas que dan lo mismo en cualquier procesador. |
 | `lugar` | Lee el archivo del lugar (cosas, dónde están, qué les tapa el sol, cuántos caben). |

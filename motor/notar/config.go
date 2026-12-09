@@ -10,16 +10,15 @@ import (
 // de cosa le importa a un ente. El orden, los números y la palabra que se ve en manda son del
 // ente (la configuración).
 const (
-	// Se resguarda en un sitio de noche o con lluvia ("De noche y con lluvia se resguarda en la
-	// grieta").
+	// Regla 3, punto 1: se resguarda en un sitio de noche o con lluvia.
 	TipoResguardarse = "resguardarse"
-	// Regla 3, punto 1, con el margen de la regla 6.
+	// Regla 3, punto 2, con el margen de la regla 6.
 	TipoNoPasarseDeCalor = "no_pasarse_de_calor"
-	// Regla 3, punto 2.
+	// Regla 3, punto 3.
 	TipoNoAndarFrio = "no_andar_frio"
-	// Regla 3, punto 3, con la regla 5.
+	// Regla 3, punto 4, con la regla 5.
 	TipoCeder = "ceder"
-	// Regla 3, punto 4: estar donde está y, a gusto un rato, irse a comer.
+	// Regla 3, punto 5: estar donde está y, a gusto un rato, irse a comer.
 	TipoLoDemas = "lo_demas"
 )
 
@@ -91,8 +90,9 @@ type Punto struct {
 	EmpiezaA  float64 `json:"empieza_a,omitempty"`
 	BajaHasta float64 `json:"baja_hasta,omitempty"`
 
-	// no_andar_frio: manda con el cuerpo por debajo de bajo_de. Va a la cosa al sol más
-	// caliente que su cuerpo; si no hay, a sin_sol_se_queda_en.
+	// no_andar_frio: manda con el cuerpo por debajo de bajo_de. Va a la más caliente de las
+	// cosas a las que les da el sol, sin comparar su calor con el del cuerpo; si no hay
+	// ninguna, a sin_sol_se_queda_en.
 	BajoDe          float64 `json:"bajo_de,omitempty"`
 	SinSolSeQuedaEn string  `json:"sin_sol_se_queda_en,omitempty"`
 
