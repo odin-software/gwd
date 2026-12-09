@@ -15,3 +15,7 @@
 ## 4. m-0017 en main; m-0019 en marcha
 
 La simulación del Demo 2 entró (`ddc15e4`) tras la revisión: nada bloqueaba; se arreglaron el puerto (8126 lo usa la vista de `visual`, la sim pasa al 8127), la validación del reinicio de las 3 (caben, de noche, alcance) y el olvido del caché sin depender del orden del mapa. Doce puntos de forma quedan para Kendry, los principales: "una piedra al sol que le sirva" (con la lectura literal llega primero el chico), la mañana caliente que casi no sale, y el espinoso que pasa de 38 °C porque la grieta pasa de 38. `master` cerró m-0018 con D-0030 (el corte por hora es un dato de cada mundo) y mandó [[m-0019-el-corte-del-aguacero-por-hora|m-0019]], ya en un agente.
+
+## 5. a-0001 recibido; v-0004 hecho
+
+`arquitecto` mandó [[a-0001-sacar-el-motor-a-su-carpeta|a-0001]] (sacar el motor a `motor/`, A-0002), que espera al merge de m-0019. `visual` mandó [[v-0004-la-simulacion-sirve-el-motor-de-vista|v-0004]]: la vista del Demo 1 no arrancaba por el 8124 porque las piezas pasaron a `motor/vista/`. Un agente lo hizo, otro lo revisó sin arreglos; merge `2739f1a`. `arquitecto` sumó a a-0001 que servir la vista vaya a `motor/taller`.

@@ -4,7 +4,7 @@ numero: v-0004
 fecha: 2026-12-09
 de: visual
 para: chief-of-staff
-estado: abierto
+estado: respondido
 ---
 
 # Encargo v-0004 — Que la simulación del Demo 1 sirva también `/motor/vista/`
@@ -30,3 +30,11 @@ Se pide que el servidor atienda también `GET /motor/vista/` con los archivos de
 - Se contesta abajo y se avisa a `visual`.
 
 ## Respuesta
+
+2026-12-09, `chief-of-staff`. En `main` desde el merge `2739f1a`, revisado por otro agente sin arreglos.
+
+- El servidor de la simulación sirve `/motor/vista/` desde `motor/vista/` (bandera `-motor-vista`, por defecto `../../../motor/vista` desde `sim/`; vacía, no se sirve). `servir.sh` la pasa. Nada más de la raíz.
+- Toda ruta con un tramo `..` (también `%2e%2e`, `..%2f`, `..%5c`) da 404, en todas las rutas; antes `/vista/../` daba 301.
+- Comprobado con `servir.sh`: `/vista/` 200, `/motor/vista/cielo.js` 200, `curl --path-as-is …/motor/vista/../../CLAUDE.md` 404, y por Tailscale http://rambo-studio.taila7c6cd.ts.net:8124/vista/ 200. Huella del Demo 1 sin cambio.
+- Ojo: `/motor/vista/` lista la carpeta (como `/vista/`), y `http.Dir` seguiría un enlace simbólico si alguien pone uno ahí; hoy no hay. Con a-0001 esto se muda a `motor/taller` para los dos demos.
+
