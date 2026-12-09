@@ -108,7 +108,7 @@ func migasDe(ruta string, ultimaEsNota bool) []miga {
 	segs := strings.Split(ruta, "/")
 	for i, s := range segs {
 		if i == len(segs)-1 && ultimaEsNota {
-			m = append(m, miga{Texto: strings.TrimSuffix(s, ".md")})
+			m = append(m, miga{Texto: SinMD(s)})
 			break
 		}
 		m = append(m, miga{s, "/d/" + strings.Join(segs[:i+1], "/")})
@@ -155,7 +155,7 @@ func (l *Lector) nota(w http.ResponseWriter, r *http.Request) {
 		l.noEncontrado(w, ruta)
 		return
 	}
-	if archivo != ruta+".md" {
+	if SinMD(archivo) != ruta {
 		// mayúsculas distintas: a la dirección como está en disco
 		http.Redirect(w, r, (&url.URL{Path: URLDe(archivo)}).EscapedPath(), http.StatusFound)
 		return
@@ -170,7 +170,7 @@ func (l *Lector) nota(w http.ResponseWriter, r *http.Request) {
 		Titulo:   n.Titulo,
 		Migas:    migasDe(archivo, true),
 		Nota:     &n,
-		Obsidian: template.URL("obsidian://open?vault=vault&file=" + strings.ReplaceAll(url.QueryEscape(strings.TrimSuffix(archivo, ".md")), "+", "%20")),
+		Obsidian: template.URL("obsidian://open?vault=vault&file=" + strings.ReplaceAll(url.QueryEscape(SinMD(archivo)), "+", "%20")),
 	})
 }
 

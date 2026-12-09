@@ -15,7 +15,7 @@ Respuesta al encargo [[m-0015-el-vault-en-el-celular|m-0015]]: una página de so
 - Escucha en el puerto **8125**, solo en `127.0.0.1` y en la IP de Tailscale de la Mac; nunca en `0.0.0.0` ([[d-0018-lo-que-se-prueba-se-ve-por-tailscale|D-0018]]). Si se le pide otra dirección, no arranca. Al arrancar le pregunta a Tailscale su IP y su nombre; si Tailscale no está conectado, sale con error y launchd lo reintenta a los 30 segundos.
 - Solo contesta a los nombres de la Mac (`127.0.0.1`, `localhost`, la IP y el nombre de Tailscale). A cualquier otro nombre le contesta 403.
 - Lee los archivos en cada pedido: una nota recién escrita se ve al recargar. No escribe nada en el vault.
-- Corre como LaunchAgent `com.kengru.gwd-lector`, que arranca al entrar a la sesión de la Mac y se relanza si se cae. El registro está en `~/Library/Logs/gwd-lector.log`.
+- Corre como LaunchAgent `com.kengru.gwd-lector`, que arranca cuando Kendry entra a su sesión de la Mac, no al encenderla: después de reiniciar, la Mac tiene que llegar a la sesión (con el inicio de sesión automático, o entrando a mano) para que el lector corra. Se relanza solo si se cae. El registro está en `~/Library/Logs/gwd-lector.log`.
 
 ## Cómo se instala, se reinicia y se quita
 
@@ -47,7 +47,7 @@ Por ejemplo, `vault/fuentes/el-desierto-de-sonora.md` es `http://rambo-studio.ta
 
 ## Lo que muestra
 
-- Encabezados, tablas (se deslizan de lado en el celular), citas, listas, código, notas al pie, tachado, listas de tareas, el HTML suelto que traen las notas (como `<br>` en las tablas).
+- Encabezados, tablas (se deslizan de lado en el celular), citas, listas, código, notas al pie, tachado, listas de tareas, una lista corta del HTML suelto que traen las notas (como `<br>` en las tablas, `<sup>`, `<details>`). Las demás etiquetas (`<meta>`, `<iframe>`, `<form>`, `<script>`…) salen como texto, y los comentarios `<!-- -->` no se ven.
 - `[[nota]]`, `[[nota|texto]]`, `[[nota#encabezado]]`, `[[#encabezado]]` y `[[nota\|texto]]` dentro de una tabla. Un enlace a una nota que no existe se ve apagado y lleva a la búsqueda.
 - `![[foto.jpg]]` y `![[foto.jpg|300]]` (también `|300x200`). Las imágenes nunca pasan del ancho de la pantalla.
 - Los enlaces e imágenes de markdown con ruta relativa: `[texto](../otra.md)`, `![](../recursos/foto.jpg)`.
@@ -65,7 +65,7 @@ El 2026-12-09 se recorrieron las 154 notas del vault por el lector: todas abren,
 - No incrusta una nota dentro de otra: `![[otra-nota]]` queda como un enlace marcado con ↳.
 - No pinta: los *callouts* (`> [!note]`), el resaltado `==así==`, los comentarios `%%así%%` (se ven), las etiquetas `#tag` como enlaces, las fórmulas (`$…$`), los diagramas Mermaid, los enlaces a un bloque (`#^id`), ni los backlinks o el grafo. Hoy ninguna nota del vault usa callouts, resaltado ni comentarios.
 - No escribe ni edita. No tiene contraseña: lo protege que solo se llega por Tailscale.
-- No ve la carpeta `.obsidian` ni nada que empiece con punto, ni sigue enlaces simbólicos (`os.Root` no deja salir del vault).
+- No ve la carpeta `.obsidian` ni nada que empiece con punto, ni abre nada a través de un enlace simbólico, aunque apunte dentro del vault (`os.Root`, además, no deja salir de él).
 - Si la IP de Tailscale de la Mac cambia, hay que reiniciarlo (`launchctl kickstart -k …`).
 
 ## Pruebas

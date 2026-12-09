@@ -62,6 +62,9 @@ func (v *Vault) Abrir(ruta string) (*os.File, error) {
 	if limpia == "" {
 		return nil, fs.ErrNotExist
 	}
+	if err := v.sinEnlaces(limpia); err != nil {
+		return nil, err
+	}
 	f, err := v.root.Open(limpia)
 	if err != nil {
 		return nil, err
@@ -83,8 +86,27 @@ func (v *Vault) EsCarpeta(ruta string) bool {
 	if limpia == "" {
 		return true
 	}
+	if v.sinEnlaces(limpia) != nil {
+		return false
+	}
 	info, err := v.root.Stat(limpia)
 	return err == nil && info.IsDir()
+}
+
+// sinEnlaces rechaza la ruta si alguno de sus tramos es un enlace simbólico, aunque apunte
+// dentro del vault: así un enlace a .obsidian no la deja ver, como tampoco la ve el índice.
+func (v *Vault) sinEnlaces(limpia string) error {
+	segs := strings.Split(limpia, "/")
+	for i := range segs {
+		info, err := v.root.Lstat(strings.Join(segs[:i+1], "/"))
+		if err != nil {
+			return err
+		}
+		if info.Mode()&fs.ModeSymlink != 0 {
+			return errRutaNoPermitida
+		}
+	}
+	return nil
 }
 
 // Indice es la lista de archivos del vault en un momento. Se arma en cada pedido: el vault
@@ -210,7 +232,15 @@ func (ix *Indice) elegir(cands []string, carpeta string) (string, bool) {
 
 // Nombre es el nombre de una nota sin carpeta ni .md.
 func Nombre(ruta string) string {
-	return strings.TrimSuffix(path.Base(ruta), ".md")
+	return SinMD(path.Base(ruta))
+}
+
+// SinMD quita la extensión .md, escrita como sea (.md, .MD, .Md).
+func SinMD(ruta string) string {
+	if strings.HasSuffix(strings.ToLower(ruta), ".md") {
+		return ruta[:len(ruta)-3]
+	}
+	return ruta
 }
 
 // URLDe es la dirección estable de una nota: /n/<ruta sin .md>. Un archivo que no es nota

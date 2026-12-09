@@ -14,7 +14,7 @@ import (
 	"github.com/yuin/goldmark/ast"
 	"github.com/yuin/goldmark/extension"
 	"github.com/yuin/goldmark/parser"
-	"github.com/yuin/goldmark/renderer/html"
+	"github.com/yuin/goldmark/renderer"
 	"github.com/yuin/goldmark/text"
 	"github.com/yuin/goldmark/util"
 )
@@ -40,9 +40,9 @@ var md = goldmark.New(
 		parser.WithInlineParsers(util.Prioritized(&enlaceObsidian{}, 199)),
 		parser.WithASTTransformers(util.Prioritized(&enlacesRelativos{}, 100)),
 	),
-	// Las notas traen HTML suelto (sobre todo <br> en tablas), como lo permite Obsidian. Se
-	// deja pasar; la página se sirve con una política que no deja correr scripts.
-	goldmark.WithRendererOptions(html.WithUnsafe()),
+	// Las notas traen HTML suelto (sobre todo <br> en tablas), como lo permite Obsidian. Pasa
+	// solo una lista corta de etiquetas (ver sanearHTML); lo demás se ve como texto.
+	goldmark.WithRendererOptions(renderer.WithNodeRenderers(util.Prioritized(&htmlSuelto{}, 100))),
 )
 
 // Pintar convierte el texto de una nota en HTML. ruta es la de la nota dentro del vault.
@@ -344,4 +344,69 @@ func resolverRelativo(dest, desde string, ix *Indice) (string, bool) {
 		nuevo += "#" + Ancla(ancla)
 	}
 	return nuevo, true
+}
+
+// ---- HTML suelto dentro de las notas ---------------------------------------------------------
+
+// htmlSuelto pinta el HTML que traen las notas, pasándolo por sanearHTML.
+type htmlSuelto struct{}
+
+func (*htmlSuelto) RegisterFuncs(reg renderer.NodeRendererFuncRegisterer) {
+	reg.Register(ast.KindRawHTML, func(w util.BufWriter, fuente []byte, n ast.Node, entrando bool) (ast.WalkStatus, error) {
+		if entrando {
+			var b strings.Builder
+			segs := n.(*ast.RawHTML).Segments
+			for i := 0; i < segs.Len(); i++ {
+				s := segs.At(i)
+				b.Write(s.Value(fuente))
+			}
+			_, _ = w.WriteString(sanearHTML(b.String()))
+		}
+		return ast.WalkSkipChildren, nil
+	})
+	reg.Register(ast.KindHTMLBlock, func(w util.BufWriter, fuente []byte, n ast.Node, entrando bool) (ast.WalkStatus, error) {
+		if entrando {
+			bloque := n.(*ast.HTMLBlock)
+			var b strings.Builder
+			for i := 0; i < bloque.Lines().Len(); i++ {
+				s := bloque.Lines().At(i)
+				b.Write(s.Value(fuente))
+			}
+			if bloque.HasClosure() {
+				b.Write(bloque.ClosureLine.Value(fuente))
+			}
+			_, _ = w.WriteString(sanearHTML(b.String()))
+		}
+		return ast.WalkSkipChildren, nil
+	})
+}
+
+// etiquetasPermitidas son las únicas etiquetas de HTML que una nota puede traer. Las que podrían
+// llevarse la página a otro lado o cargar algo (meta, base, link, iframe, object, embed, form,
+// script, style…) no están: salen escritas como texto.
+var etiquetasPermitidas = map[string]bool{
+	"br": true, "sup": true, "sub": true, "details": true, "summary": true, "kbd": true,
+	"span": true, "div": true, "img": true, "b": true, "i": true, "u": true, "s": true,
+	"em": true, "strong": true, "small": true, "mark": true, "abbr": true, "del": true,
+	"ins": true, "p": true, "hr": true, "code": true, "pre": true, "ul": true, "ol": true,
+	"li": true, "blockquote": true, "figure": true, "figcaption": true, "center": true,
+}
+
+var (
+	reComentarioHTML = regexp.MustCompile(`(?s)<!--.*?-->`)
+	reEtiqueta       = regexp.MustCompile(`</?([a-zA-Z][a-zA-Z0-9-]*)\b[^>]*>?`)
+)
+
+// sanearHTML quita los comentarios (Obsidian no los muestra) y escapa toda etiqueta que no esté
+// en la lista. Los atributos de las permitidas no corren nada: la página no deja correr scripts
+// ni cargar imágenes de afuera.
+func sanearHTML(s string) string {
+	s = reComentarioHTML.ReplaceAllString(s, "")
+	return reEtiqueta.ReplaceAllStringFunc(s, func(t string) string {
+		nombre := strings.ToLower(reEtiqueta.FindStringSubmatch(t)[1])
+		if etiquetasPermitidas[nombre] && strings.HasSuffix(t, ">") {
+			return t
+		}
+		return template.HTMLEscapeString(t)
+	})
 }

@@ -1,9 +1,12 @@
 #!/bin/sh
-# Instala el lector del vault como LaunchAgent: arranca al entrar a la sesión de la Mac y se
-# relanza solo si se cae. Correrlo otra vez recompila y reinicia (así se actualiza).
+# Instala el lector del vault como LaunchAgent: arranca al entrar a la sesión de la Mac (no al
+# encenderla) y se relanza solo si se cae. Correrlo otra vez recompila y reinicia (así se
+# actualiza).
 #
 #   ./instalar.sh           compila, instala y arranca
 #   ./instalar.sh --quitar  lo detiene y borra el LaunchAgent
+#   ./instalar.sh --plist BINARIO VAULT LOG
+#                           solo escribe el plist en la salida (lo usan las pruebas)
 #
 # Se corre desde la carpeta principal del repositorio (no desde un worktree): el LaunchAgent
 # apunta al vault que está junto a este script.
@@ -14,12 +17,28 @@ PLIST="$HOME/Library/LaunchAgents/$ETIQUETA.plist"
 LOG="$HOME/Library/Logs/gwd-lector.log"
 DOMINIO="gui/$(id -u)"
 
-if [ "${1:-}" = "--quitar" ]; then
-  launchctl bootout "$DOMINIO/$ETIQUETA" 2>/dev/null || true
-  rm -f "$PLIST"
-  echo "Quitado."
-  exit 0
-fi
+# Cada ruta va dentro del XML del plist (se escapan & < >) y del reemplazo de sed (se escapan
+# \ | &), así que sirve cualquier nombre de carpeta.
+para_plist() {
+  printf '%s' "$1" | sed -e 's/&/\&amp;/g' -e 's/</\&lt;/g' -e 's/>/\&gt;/g' -e 's/[\\|&]/\\&/g'
+}
+
+# armar_plist BINARIO VAULT LOG: escribe el plist en la salida.
+armar_plist() {
+  sed -e "s|__BINARIO__|$(para_plist "$1")|" -e "s|__VAULT__|$(para_plist "$2")|" \
+    -e "s|__LOG__|$(para_plist "$3")|g" "$AQUI/$ETIQUETA.plist.plantilla"
+}
+
+case "${1:-}" in
+  --quitar)
+    launchctl bootout "$DOMINIO/$ETIQUETA" 2>/dev/null || true
+    rm -f "$PLIST"
+    echo "Quitado."
+    exit 0 ;;
+  --plist)
+    armar_plist "$2" "$3" "$4"
+    exit 0 ;;
+esac
 
 VAULT=$(cd "$AQUI/../../vault" && pwd)
 [ -f "$VAULT/inicio.md" ] || { echo "No encuentro el vault en $VAULT" >&2; exit 1; }
@@ -35,8 +54,7 @@ mkdir -p "$AQUI/.bin"
 BINARIO="$AQUI/.bin/lector"
 
 mkdir -p "$HOME/Library/LaunchAgents" "$HOME/Library/Logs"
-sed -e "s|__BINARIO__|$BINARIO|" -e "s|__VAULT__|$VAULT|" -e "s|__LOG__|$LOG|g" \
-  "$AQUI/$ETIQUETA.plist.plantilla" > "$PLIST"
+armar_plist "$BINARIO" "$VAULT" "$LOG" > "$PLIST"
 plutil -lint "$PLIST" >/dev/null
 
 launchctl bootout "$DOMINIO/$ETIQUETA" 2>/dev/null || true
