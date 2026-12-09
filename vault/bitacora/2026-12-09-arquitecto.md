@@ -23,3 +23,7 @@ Kendry: "Sí, apruebo el motor aparte en motor/". Quedó en [[a-0002-el-motor-ap
 ## 5. a-0002 hecho
 
 `visual` movió cielo, nubes y cortina a `motor/vista/` (`b42026e`), con un `rumbos.js` nuevo y un servidor que no expone la raíz. La vista del Demo 1 por la simulación (8124) queda rota hasta [[v-0004-la-simulacion-sirve-el-motor-de-vista|v-0004]]. Cerré a-0002 y le sumé a a-0001 que servir la vista vaya en `motor/taller`, una vez para los dos demos.
+
+## 6. El ecosistema y D-0031
+
+`master` avisó de [[ecosistema|El ecosistema de GWD]] (en conversación) y de [[d-0031-gwd-es-primero-para-kendry|D-0031]]: el motor se organiza para que un mundo sea cada vez más solo su configuración. No cambia A-0002 ni a-0001; la mudanza es el primer paso. Anoté en el índice los dos pasos siguientes (la lista de sistemas en el archivo del mundo; un servidor del motor para cualquier contrato), para cuando un tercer demo muestre qué se repite. Del ecosistema no decido nada hasta que `master` y Kendry lo cierren.
