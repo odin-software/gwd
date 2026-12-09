@@ -15,3 +15,7 @@ Creé `vault/arquitectura/`: [[arquitectura/index|el índice]], [[como-esta-orga
 ## 3. D-0030 y la primera decisión
 
 `master` avisó de [[d-0030-numero-curva-o-variante|D-0030]]: lo que cambia entre mundos se resuelve con un número, luego una curva, y al final otra variante de la regla que escoge la configuración. Cómo se enchufan las variantes es de `arquitecto`. Lo decidí en [[a-0001-como-se-enchufa-una-variante|A-0001]]: un nombre en la configuración, una lista fija en el paquete del sistema, los mismos datos que el sistema, y el mecanismo se construye con la primera variante real. No hizo falta preguntarle a Kendry: deshacerla cuesta poco mientras no haya variantes.
+
+## 4. El motor aparte, aprobado
+
+Kendry: "Sí, apruebo el motor aparte en motor/". Quedó en [[a-0002-el-motor-aparte-de-los-demos|A-0002]]. Al bajar los detalles salieron tres cosas: la guardia de D-0018 está copiada en los dos demos (va a `motor/taller`); `calor` y `notar` leen el lugar del contrato con un paquete del Demo 2 (`lugar`, que sube al motor); y Tucson vive en la carpeta del Demo 1 aunque lo usa el Demo 2 (pasa al Demo 2). Encargos: [[a-0001-sacar-el-motor-a-su-carpeta|a-0001]] a `chief-of-staff`, después de m-0019, que está tocando el clima; [[a-0002-las-piezas-de-vista-al-motor|a-0002]] a `visual`.
