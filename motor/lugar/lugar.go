@@ -1,7 +1,6 @@
-// Package lugar lee el archivo del lugar del contrato del Demo 2
-// (demos/demo-02/contrato/lugar.json): qué cosas hay, dónde están, hacia dónde miran, qué les
-// tapa el sol y cuántos entes caben en cada una. El archivo es de master y de visual; la
-// simulación solo lo lee.
+// Package lugar lee el archivo del lugar que trae el contrato de un demo (un JSON con la lista
+// de cosas): qué cosas hay, dónde están, hacia dónde miran, qué les tapa el sol y cuántos entes
+// caben en cada una. El archivo es del contrato; la simulación solo lo lee.
 package lugar
 
 import (

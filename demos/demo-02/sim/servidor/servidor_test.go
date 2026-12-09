@@ -79,7 +79,7 @@ func TestEstadoTraeElContrato(t *testing.T) {
 		}
 	}
 	hace := map[string]bool{"se_asolea": true, "se_resguarda": true, "despliega": true, "come": true}
-	manda := map[string]bool{"no_pasarse_de_calor": true, "no_andar_frio": true, "ceder": true, "lo_demas": true}
+	manda := map[string]bool{"resguardarse": true, "no_pasarse_de_calor": true, "no_andar_frio": true, "ceder": true, "lo_demas": true}
 	for _, e := range d.Entes {
 		if !nombres[e.Donde] || !hace[e.Hace] || !manda[e.Manda] {
 			t.Errorf("ente fuera de rango: %+v", e)

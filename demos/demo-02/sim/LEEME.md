@@ -1,6 +1,6 @@
 # La simulación del Demo 2
 
-Los cuatro sistemas del Demo 2 corriendo como servidor en Go, según el encargo m-0017. Deja los datos del contrato, versión 2 (`vault/demos/demo-02-contrato.md`), y atiende las órdenes del taller.
+Los cuatro sistemas del Demo 2 corriendo como servidor en Go, según el encargo m-0017. Deja los datos del contrato, versión 3 (`vault/demos/demo-02-contrato.md`), y atiende las órdenes del taller.
 
 - **Tiempo y clima:** el mismo código que usa el Demo 1, del motor, con la configuración de Tucson (D-0026), con el arrastre de la temperatura y `rayos` de m-0016.
 - **El calor de las cosas** (`motor/calor/`): `vault/demos/demo-02-reglas-del-calor-de-las-cosas.md`.
@@ -54,7 +54,7 @@ curl http://127.0.0.1:8127/estado
 
 - Lo del cielo, con los nombres, unidades y redondeos del Demo 1, más `rayos` (`no`, `lejos` o `cerca`). No hay `mojado`.
 - `cosas` va en el orden de `contrato/lugar.json`. `sol` a 0.001, `calor` a 0.01 °C. `entes` de cada cosa sale de dónde está cada ente.
-- `entes` va en el orden de `config/entes.json`. `donde` es el nombre de una cosa o `fuera`; `ante` es el nombre del otro ente o vacío. Las palabras de `hace` y `manda` las trae cada ente en su configuración.
+- `entes` va en el orden de `config/entes.json`. `donde` es el nombre de una cosa o `fuera`; `ante` es el nombre del otro ente o vacío. Las palabras de `hace` y `manda` las trae cada ente en su configuración; la de `manda` es la de su punto (`nombre`, o si falta, su `tipo`). En Tucson son las cinco del contrato v3: de noche y con lluvia, `resguardarse` (m-0020).
 - `/flujo` empuja lo mismo cada segundo (`?cada=200` para 200 ms) y enseguida después de cada orden.
 
 ### Un día entero en CSV
@@ -117,13 +117,15 @@ go run ./cmd/huella -anio 2026               # huella de la temporada 2026
 go run ./cmd/dia -fecha 2026-06-15 -paso 10  # un día a ojo
 ```
 
-`go test ./...` corre: las pruebas del clima de Tucson (`pruebas/clima/`); saltar contra llegar (con el lugar del contrato y con el inventado, cruzando el reinicio); volver atrás; que el reinicio no se note; que en ninguna cosa haya más entes de los que caben; que una hora de reinicio de día no se acepte; las comprobaciones de la configuración de los entes; que lo repasado de las cosas se olvide siempre igual; las palabras del mundo inventado; las huellas de una semana de abril y una de agosto de 2026; lo que tiene que salir, sobre tres tramos de años (2026-27, 2150-51, 2400-01); la regla 1 y las reglas 2 a 4 con un mundo de mentira; y el servidor (contrato, órdenes, temporada, Host, Origin y CSV).
+`go test ./...` corre: las pruebas del clima de Tucson (`pruebas/clima/`); saltar contra llegar (con el lugar del contrato y con el inventado, cruzando el reinicio); volver atrás; que el reinicio no se note; que en ninguna cosa haya más entes de los que caben; que una hora de reinicio de día no se acepte; las comprobaciones de la configuración de los entes; que lo repasado de las cosas se olvide siempre igual; las palabras del mundo inventado; las huellas de una semana de abril y una de agosto de 2026; lo que tiene que salir, sobre tres tramos de años (2026-27, 2150-51, 2400-01); la regla 1 y las reglas 2 a 4 con un mundo de mentira; que no andar frío va a una cosa al sol sin comparar su calor con el del cuerpo y que de noche `manda` dice `resguardarse` (`motor/notar`, m-0020); que el grande llega primero a la piedra buena y el chico se la toma pidiéndosela; y el servidor (contrato, órdenes, temporada, Host, Origin y CSV).
 
-**Huella de la temporada 2026**, cada 10 minutos, igual en darwin/arm64 y darwin/amd64 (Rosetta), Go 1.24.2, el 2026-12-09 (otra vez el mismo día con m-0019, el corte del aguacero por hora del clima; y salió igual bit por bit, en las dos máquinas, después de sacar el motor a su carpeta con a-0001):
+**Huella de la temporada 2026**, cada 10 minutos, igual en darwin/arm64 y darwin/amd64 (Rosetta), Go 1.24.2, desde m-0020 (2026-12-09: no andar frío ya no compara calores):
 
 ```
-huella exacta:     46dfe2d092416d699b7c1ef49c6ffb6e87d56079f503b6f536e0ccfbb92e7239
-huella redondeada: 2999cbf98520e6347589beae3a750d811231389c917d0a3ffd6df5721f470a59
+huella exacta:     f8e6c39c2d5779b42f4ff7b6aab2ee7b0f29dff0748951e00e2c82ab315dcb54
+huella redondeada: 399a5a8e3d1d1f2df44680a9d9539ae089a75c74e4f25e5420abe1904f5e73f2
 ```
+
+Antes de m-0020 (m-0019 y a-0001, el mismo día): exacta `46dfe2d0…7239`, redondeada `2999cbf9…0a59`. Que `manda` diga `resguardarse` no cambia la huella: la pizarra guarda el número del punto, no su palabra.
 
 **Si se escriben cuentas nuevas:** igual que en el Demo 1, cada producto que se suma va dentro de `float64(...)`, y los ángulos salen de `motor/cuentas`. Las potencias y exponenciales, de `motor/tender` (`tender.Exp`), no de `math.Exp` ni `math.Pow`.

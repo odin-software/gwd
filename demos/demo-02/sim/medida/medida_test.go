@@ -103,6 +103,23 @@ func TestLoQueTieneQueSalir(t *testing.T) {
 		if float64(quita) < 0.8*float64(len(dias)) {
 			t.Errorf("%v: la mañana fresca (el chico la tiene, el grande se la quita) salió %d de %d días", tramo, quita, len(dias))
 		}
+		// La mañana fresca tal como la cuenta la nota (m-0020): el grande llega primero a la piedra
+		// buena y el chico se la toma pidiéndosela. En 2026-2045 y 2200-2219 sale el 100 % y el 97 %.
+		grandePrimero, pidio := 0, 0
+		for _, d := range dias {
+			if len(d.Secuencia) > 0 && d.Secuencia[0] == r.Grande {
+				grandePrimero++
+			}
+			if d.ChicoPidio {
+				pidio++
+			}
+		}
+		if float64(grandePrimero) < 0.95*float64(len(dias)) {
+			t.Errorf("%v: el grande llegó primero a la piedra buena solo %d de %d mañanas", tramo, grandePrimero, len(dias))
+		}
+		if float64(pidio) < 0.85*float64(len(dias)) {
+			t.Errorf("%v: el chico tomó la piedra pidiéndosela al grande solo %d de %d mañanas", tramo, pidio, len(dias))
+		}
 		// Nunca pasa de su máximo, salvo cuando ni la grieta queda por debajo (ver la nota).
 		for i, e := range m.Notar.Config().Entes {
 			encima, conGrieta := 0, 0

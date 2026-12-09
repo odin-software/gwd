@@ -415,9 +415,11 @@ func (s *Sistema) decidirUno(i int, k int64, w mundo) {
 		vale = func(c int) float64 { return -w.calor[c] }
 		lista = append(lista, e.alcance...)
 	case TipoNoAndarFrio:
+		// Sale cuando hay una cosa a la que le dé el sol, sin comparar su calor con el del cuerpo
+		// (Kendry, 2026-12-09, m-0020); entre esas, la más caliente.
 		vale = func(c int) float64 { return w.calor[c] }
 		for _, c := range e.alcance {
-			if w.sol[c] > 0 && w.calor[c] > st.Calor {
+			if w.sol[c] > 0 {
 				lista = append(lista, c)
 			}
 		}
