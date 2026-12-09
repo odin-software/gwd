@@ -26,10 +26,11 @@ En el Demo 1 los datos van en una sola dirección: el clima no sabe del muro, el
 
 - **Hay un sitio disputado.** Lo que hace un ser le cambia algo al otro: un sitio donde solo cabe uno (una piedra buena para calentarse, o la única sombra). Si un ser lo ocupa, el otro tiene que buscar otra cosa. Lo propuso Claude para que los dos seres se noten sin inventar que se hablan; Kendry: "vamos con ese caso del sitio disputado [...] que se mueva y que cambie algo de alguna forma."
 
+- **El lugar es el desierto de Sonora**, uno de verdad. Lo propuso Claude porque tiene datos contra los que medir el clima, animales muy estudiados y una temporada de tormentas de verano que le da un segundo uso a los aguaceros de la zona. Las tres cosas, de memoria: las confirma el encargo [[m-0012-el-desierto-de-sonora|m-0012]]. Kendry: "Sí, perfecto. Yo no lo conozco ese desierto, pero me gusta aprender cosas sobre él."
+
 ## Lo que falta decidir
 
-- Qué desierto, o si es uno inventado.
-- Cuál es el segundo ser, y qué trae distinto del primero.
+- Qué sitio exacto dentro de Sonora, y cuáles son los dos seres: sale de m-0012.
 - Qué puede notar un ser: qué datos del mundo le llegan y cómo.
 - Qué puede hacer, además de moverse y ocupar un sitio.
 - Quién se queda con el sitio disputado cuando llegan dos.
