@@ -1,0 +1,28 @@
+epoca,ayer,hoy,casos,dias_ayer,sigue,parte_epoca,pegado
+primavera,Tranquilo,Tranquilo,1585,1643,0.9647,0.9479,1.0177
+primavera,Tranquilo,Cargado,47,1643,0.0286,0.0428,0.6684
+primavera,Tranquilo,De temporal,11,1643,0.0067,0.0093,0.7235
+primavera,Cargado,Tranquilo,39,69,0.5652,0.9479,0.5963
+primavera,Cargado,Cargado,27,69,0.3913,0.0428,9.1428
+primavera,Cargado,De temporal,3,69,0.0435,0.0093,4.6984
+primavera,De temporal,Tranquilo,15,17,0.8824,0.9479,0.9308
+primavera,De temporal,Cargado,0,17,0.0000,0.0428,0.0000
+primavera,De temporal,De temporal,2,17,0.1176,0.0093,12.7132
+monzon,Tranquilo,Tranquilo,821,1113,0.7376,0.6453,1.1431
+monzon,Tranquilo,Cargado,268,1113,0.2408,0.3293,0.7312
+monzon,Tranquilo,De temporal,24,1113,0.0216,0.0254,0.8498
+monzon,Cargado,Tranquilo,267,573,0.4660,0.6453,0.7221
+monzon,Cargado,Cargado,291,573,0.5079,0.3293,1.5422
+monzon,Cargado,De temporal,15,573,0.0262,0.0254,1.0317
+monzon,De temporal,Tranquilo,27,44,0.6136,0.6453,0.9509
+monzon,De temporal,Cargado,12,44,0.2727,0.3293,0.8282
+monzon,De temporal,De temporal,5,44,0.1136,0.0254,4.4783
+invierno,Tranquilo,Tranquilo,2887,3117,0.9262,0.9023,1.0266
+invierno,Tranquilo,Cargado,63,3117,0.0202,0.0243,0.8321
+invierno,Tranquilo,De temporal,167,3117,0.0536,0.0735,0.7294
+invierno,Cargado,Tranquilo,54,85,0.6353,0.9023,0.7041
+invierno,Cargado,Cargado,13,85,0.1529,0.0243,6.2961
+invierno,Cargado,De temporal,18,85,0.2118,0.0735,2.8830
+invierno,De temporal,Tranquilo,176,253,0.6957,0.9023,0.7710
+invierno,De temporal,Cargado,8,253,0.0316,0.0243,1.3017
+invierno,De temporal,De temporal,69,253,0.2727,0.0735,3.7130

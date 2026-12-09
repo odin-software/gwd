@@ -1,0 +1,19 @@
+epoca,animo,en_ventana,aguaceros,venir_vc,venir_ltg,irse_vc,irse_ltg
+invierno,Cargado,False,31,0.1613,0.3548,0.0968,0.3226
+invierno,Cargado,True,86,0.2209,0.4302,0.1047,0.2326
+invierno,De temporal,False,243,0.0123,0.0700,0.0123,0.0617
+invierno,De temporal,True,136,0.0221,0.1397,0.0147,0.0662
+invierno,Tranquilo,False,106,0.0377,0.1038,0.0094,0.0566
+invierno,Tranquilo,True,28,0.0357,0.0357,0.0000,0.0000
+monzon,Cargado,False,121,0.4050,0.6446,0.1405,0.3388
+monzon,Cargado,True,398,0.6935,0.9548,0.2312,0.5251
+monzon,De temporal,False,39,0.2308,0.4615,0.1026,0.2051
+monzon,De temporal,True,38,0.4211,0.7368,0.2105,0.3158
+monzon,Tranquilo,False,107,0.2991,0.5047,0.0654,0.2243
+monzon,Tranquilo,True,21,0.0000,0.4762,0.0000,0.0952
+primavera,Cargado,False,14,0.4286,0.7143,0.2143,0.3571
+primavera,Cargado,True,51,0.5882,0.7647,0.3725,0.5098
+primavera,De temporal,False,18,0.0556,0.2222,0.1667,0.3333
+primavera,De temporal,True,14,0.2143,0.6429,0.0000,0.2857
+primavera,Tranquilo,False,35,0.0857,0.2571,0.0000,0.0571
+primavera,Tranquilo,True,12,0.0000,0.3333,0.0000,0.1667

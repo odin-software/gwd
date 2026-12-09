@@ -1,0 +1,10 @@
+epoca,animo,dias,llueve,episodios_hora,en_ventana,ligera,moderada,fuerte,episodios_min
+primavera,Tranquilo,1639,0.0232,40,0.2750,0.9250,0.0750,0.0000,47
+primavera,Cargado,74,0.6622,55,0.8182,0.7273,0.1636,0.1091,65
+primavera,De temporal,16,0.9375,25,0.4000,0.4800,0.2400,0.2800,32
+monzon,Tranquilo,1119,0.0983,117,0.1795,0.8120,0.0684,0.1197,128
+monzon,Cargado,571,0.6743,466,0.7833,0.5494,0.1416,0.3090,519
+monzon,De temporal,44,0.9773,59,0.4915,0.3559,0.1695,0.4746,77
+invierno,Tranquilo,3120,0.0369,119,0.2101,0.6639,0.1597,0.1765,134
+invierno,Cargado,84,0.8810,108,0.7222,0.5741,0.2685,0.1574,117
+invierno,De temporal,254,0.7835,292,0.3425,0.5103,0.2397,0.2500,379
