@@ -42,7 +42,7 @@ Lo que Claude ve en eso:
 - **El detalle ya existe.** El contrato del Demo 2 trae `manda` y `calor` para el taller, "para ver por qué el ente está donde está". Tocar un lagarto y ver eso es el taller, puesto en la mano de quien mira.
 - **El cuadro corre el mundo**, no muestra un video ni lo recibe de afuera. Que la simulación y la vista quepan en una máquina chica dentro de un marco está sin verificar.
 
-Por decidir: si cada cuadro es un mundo único o una ventana al mismo mundo.
+**Cada cuadro es un mundo único.** Nace con su propia semilla; lo que pasa ahí solo pasa ahí. Claude lo recomendó porque es lo que lo vuelve una pieza y no una pantalla, y porque no se pierde la otra opción: un mundo "de todos" es uno cuya semilla se comparte, como el de la página. Kendry, el 2026-12-09: "Único efectivamente."
 
 ## Las palabras de Kendry
 
