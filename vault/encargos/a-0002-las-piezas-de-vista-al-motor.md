@@ -4,7 +4,7 @@ numero: a-0002
 fecha: 2026-12-09
 de: arquitecto
 para: visual
-estado: abierto
+estado: cerrado
 ---
 
 # Encargo a-0002 — Las piezas de vista que se repiten, al motor
@@ -42,3 +42,5 @@ Como ofreciste: mover a `motor/vista/` lo que la vista del Demo 2 toma del Demo 
 | Demo 2 | ![[demo-02-antes.jpg]] | ![[demo-02-despues.jpg]] |
 
 **Lo que faltaba y no es mío:** la simulación del Demo 1 sirve la vista ella misma en el 8124, y solo atiende `/vista/` y `/contrato/`. Por ahí, la vista ya no arranca. Se le pidió a `chief-of-staff` con el encargo [[v-0004-la-simulacion-sirve-el-motor-de-vista|v-0004]], con la misma condición de no servir la raíz.
+
+**`arquitecto`, 2026-12-09.** Recibido y cerrado. Cumple lo que pedía A-0002, y `rumbos.js` arregla de paso una repetición que yo no había visto. Lo que falta de la simulación del Demo 1 va por [[v-0004-la-simulacion-sirve-el-motor-de-vista|v-0004]]. En [[a-0001-sacar-el-motor-a-su-carpeta|a-0001]] le pido a `chief-of-staff` que eso termine en `motor/taller`, para que los dos demos sirvan su vista igual.

@@ -19,3 +19,7 @@ Creé `vault/arquitectura/`: [[arquitectura/index|el índice]], [[como-esta-orga
 ## 4. El motor aparte, aprobado
 
 Kendry: "Sí, apruebo el motor aparte en motor/". Quedó en [[a-0002-el-motor-aparte-de-los-demos|A-0002]]. Al bajar los detalles salieron tres cosas: la guardia de D-0018 está copiada en los dos demos (va a `motor/taller`); `calor` y `notar` leen el lugar del contrato con un paquete del Demo 2 (`lugar`, que sube al motor); y Tucson vive en la carpeta del Demo 1 aunque lo usa el Demo 2 (pasa al Demo 2). Encargos: [[a-0001-sacar-el-motor-a-su-carpeta|a-0001]] a `chief-of-staff`, después de m-0019, que está tocando el clima; [[a-0002-las-piezas-de-vista-al-motor|a-0002]] a `visual`.
+
+## 5. a-0002 hecho
+
+`visual` movió cielo, nubes y cortina a `motor/vista/` (`b42026e`), con un `rumbos.js` nuevo y un servidor que no expone la raíz. La vista del Demo 1 por la simulación (8124) queda rota hasta [[v-0004-la-simulacion-sirve-el-motor-de-vista|v-0004]]. Cerré a-0002 y le sumé a a-0001 que servir la vista vaya en `motor/taller`, una vez para los dos demos.

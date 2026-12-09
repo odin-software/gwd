@@ -22,6 +22,7 @@ Mover el código de la simulación como dice [[a-0002-el-motor-aparte-de-los-dem
 - `tucson.json` y `armar_tucson.py` pasan al Demo 2. `config/pruebas/` (el inventado, el charco) pasa al motor, para sus pruebas.
 - El motor no lee archivos de ningún demo. Las pruebas que miden Santo Domingo o Tucson van con su demo; las de forma, con mundos de prueba en el motor.
 - Ningún demo importa a otro: se quita el `replace` a `demo-01` del Demo 2.
+- **Agregado el 2026-12-09, tras [[a-0002-las-piezas-de-vista-al-motor|a-0002]] y [[v-0004-la-simulacion-sirve-el-motor-de-vista|v-0004]]:** servir la vista desde la simulación (`/vista/`, `/contrato/` y `/motor/vista/`, sin dejar subir de carpeta ni servir la raíz) va en `motor/taller`, una sola vez para los dos demos. v-0004 se puede atender antes, en el servidor del Demo 1; aquí se muda.
 
 ## Qué leer
 

@@ -6,7 +6,7 @@ fecha: 2026-12-09
 
 # Cómo está organizado todo hoy
 
-Foto del 2026-12-09, sobre `main` en `d1d7807` y el worktree de m-0017 (`agent-af8711b7…`, sin commit todavía). Se actualiza cada vez que cambia la organización.
+Foto del 2026-12-09, sobre `main` en `d1d7807` (la vista, al día con `b42026e`) y el worktree de m-0017 (`agent-af8711b7…`, sin commit todavía). Se actualiza cada vez que cambia la organización.
 
 ## Un repositorio
 
@@ -55,7 +55,11 @@ Su `go.mod` apunta al Demo 1 con `replace gwd/demo-01/sim => ../../demo-01/sim`.
 
 ## Las vistas
 
-Dato de `visual` (2026-12-09): la vista del Demo 2 importa tal cual el cielo, las nubes y las cortinas de lluvia del Demo 1 desde `../../demo-01/vista/` (`cielo.js`, `nubes.js`, `cortina.js`; `nubes.js` arrastra `escena.js` del Demo 1 por `direccionDeRumbo`). Para que eso funcione, se sirve la carpeta `demos/` entera, en el puerto 8126. Es lo primero que se repite de verdad entre vistas.
+Desde el 2026-12-09 (commit `b42026e`, encargo [[a-0002-las-piezas-de-vista-al-motor|a-0002]]), lo que se repite vive en `motor/vista/`: `cielo.js`, `nubes.js`, `cortina.js` y `rumbos.js` (`direccionDeRumbo`, `direccionDelSol`). Las dos vistas lo importan como `/motor/vista/...`, y ninguna importa a la otra.
+
+`motor/vista/servir.py <carpeta-del-demo> <puerto>` sirve la carpeta del demo en `/` y `motor/vista/` en `/motor/vista/`, nada más, en 127.0.0.1 y Tailscale. Demo 1 en `:8123/vista/`, Demo 2 en `:8126/vista/`. La simulación del Demo 1 también sirve su vista (8124) y todavía no atiende `/motor/vista/`: está pedido en [[v-0004-la-simulacion-sirve-el-motor-de-vista|v-0004]].
+
+La regla de dónde se escucha (D-0018) queda escrita hoy tres veces: en los dos `cmd/sim/main.go` y en `servir.py`. Con `motor/taller` (A-0002) quedan dos, una en Go y otra en Python.
 
 ## Lo que ya muestra la foto
 
