@@ -1,0 +1,11 @@
+{
+ "repaso_horas": 48,
+ "paso_minutos": 2,
+ "sol": {"lleno_desde_altura": 20, "cubierto_deja": 0.4},
+ "materiales": {
+  "oscura": {"suma_sol_lleno": 35, "dos_tercios_horas": 2, "dos_tercios_con_lluvia_minutos": 10},
+  "clara": {"suma_sol_lleno": 15, "dos_tercios_horas": 1, "dos_tercios_con_lluvia_minutos": 10},
+  "honda": {"suma_sol_lleno": 0, "dos_tercios_horas": 8, "dos_tercios_con_lluvia_minutos": 60}
+ },
+ "cosas": {"losa": "oscura", "alero": "clara", "cueva": "honda", "repisa": "oscura"}
+}

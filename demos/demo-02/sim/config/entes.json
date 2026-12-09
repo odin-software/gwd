@@ -1,0 +1,41 @@
+{
+ "paso_segundos": 10,
+ "reinicio_hora": 3,
+ "noche_si_sol_bajo_de": 0,
+ "entes": [
+  {
+   "nombre": "chuckwalla",
+   "tamano": 2,
+   "alcance": [],
+   "cuerpo_dos_tercios_minutos": 15,
+   "no_pasa_nunca_de": 42,
+   "pedir": {"desde": 31, "dura_minutos": 1},
+   "margen_para_cambiar": 0,
+   "lista": [
+    {"tipo": "resguardarse", "nombre": "no_andar_frio", "sitio": "grieta", "de_noche": true, "con_lluvia": true},
+    {"tipo": "no_pasarse_de_calor", "empieza_a": 40, "baja_hasta": 36},
+    {"tipo": "no_andar_frio", "bajo_de": 34, "sin_sol_se_queda_en": "grieta"},
+    {"tipo": "ceder", "dura_minutos": 1, "no_vuelve_a_pedir_minutos": 10},
+    {"tipo": "lo_demas", "a_gusto": [34, 39], "tras_a_gusto_minutos": 30, "fuera_minutos": [20, 40]}
+   ],
+   "hace": {"al_sol": "se_asolea", "resguardado": "se_resguarda", "pide": "despliega", "fuera": "come"}
+  },
+  {
+   "nombre": "espinoso",
+   "tamano": 1,
+   "alcance": [],
+   "cuerpo_dos_tercios_minutos": 4,
+   "no_pasa_nunca_de": 38,
+   "pedir": {"desde": 26, "dura_minutos": 1},
+   "margen_para_cambiar": 0,
+   "lista": [
+    {"tipo": "resguardarse", "nombre": "no_andar_frio", "sitio": "grieta", "de_noche": true, "con_lluvia": true},
+    {"tipo": "no_pasarse_de_calor", "empieza_a": 36, "baja_hasta": 32},
+    {"tipo": "no_andar_frio", "bajo_de": 29, "sin_sol_se_queda_en": "grieta"},
+    {"tipo": "ceder", "dura_minutos": 1, "no_vuelve_a_pedir_minutos": 10},
+    {"tipo": "lo_demas", "a_gusto": [29, 35], "tras_a_gusto_minutos": 30, "fuera_minutos": [20, 40]}
+   ],
+   "hace": {"al_sol": "se_asolea", "resguardado": "se_resguarda", "pide": "despliega", "fuera": "come"}
+  }
+ ]
+}

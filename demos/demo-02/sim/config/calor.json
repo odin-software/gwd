@@ -1,0 +1,15 @@
+{
+ "repaso_horas": 144,
+ "paso_minutos": 1,
+ "sol": {"lleno_desde_altura": 30, "cubierto_deja": 0.25},
+ "materiales": {
+  "roca": {"suma_sol_lleno": 30, "dos_tercios_horas": 3, "dos_tercios_con_lluvia_minutos": 15},
+  "hueco": {"suma_sol_lleno": 30, "dos_tercios_horas": 12, "dos_tercios_con_lluvia_minutos": 720}
+ },
+ "cosas": {
+  "piedra-buena": "roca",
+  "piedra-peor": "roca",
+  "sombra": "roca",
+  "grieta": "hueco"
+ }
+}
