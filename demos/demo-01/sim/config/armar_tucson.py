@@ -56,9 +56,21 @@ AGUA_POR_MES = [1, 1, 1, 0.6, 1.4, 0.65, 1.22, 0.7, 0.85, 1, 1, 1]
 TEMPORAL_EN_LA_MAXIMA = {"primavera": -8.2, "monzon": -4.1, "invierno": -3.6}
 # Regla 4, punto 4: cuánto se corre un día, de −D a +D, parejo. Ver t_desvio_del_dia.csv: la
 # máxima de un día tranquilo sin lluvia se aparta de su quincena 2.2 °C (monzón) a 3.1 (primavera),
-# lo normal; con D = 4 se aparta 2.3. La forma sortea cada día sin mirar el anterior, y en Tucson
-# un día se parece al de ayer (correlación 0.6): ver "Lo que no cupo" en la nota de m-0014.
+# lo normal; con D = 4 se aparta 2.3.
 DESVIO_TEMPERATURA = 4.0
+# Regla 4, punto 4: cuánto de lo que se corrió ayer arrastra hoy (m-0016). En la estación, la
+# máxima de un día se parece a la de ayer con correlación 0.71 de abril a septiembre, contando
+# todos los días o solo los pares de días secos (serie/maxima_con_ayer.py). En la simulación, la
+# correlación de los pares de días secos sale igual al arrastre; con todos los días sale menor,
+# porque el corte de los aguaceros mueve la máxima por su cuenta. Se pone 0.7 para que los días
+# secos den lo de la estación.
+ARRASTRE_TEMPERATURA = 0.7
+# Regla 2, punto 7, el de los rayos (m-0016, D-0028): qué parte de los aguaceros, de aquí y de
+# cerca, trae rayos; igual para los tres ánimos. Se ajusta para que las tardes con rayos y lluvia
+# aquí den las de la estación (r_rayos_por_mes.csv, 2007-2025): en el monzón la trae casi todo
+# aguacero; en primavera, la mitad (abril a junio: 0.5, 0.7 y 1.8 tardes al mes); el invierno está
+# fuera del demo y se deja bajo. Cerca es a menos de 16 km, la misma vara del ánimo cargado.
+RAYOS = {"cerca_km": 16, "por_epoca": {"primavera": 0.5, "monzon": 1.0, "invierno": 0.15}}
 
 
 def leer(nombre):
@@ -311,6 +323,8 @@ config = {
             "por_animo": lluvia_animo,
             "clases": CLASES,
             "agua_por_mes": AGUA_POR_MES,
+            "rayos": {"cerca_km": RAYOS["cerca_km"],
+                      "parte": {a: dict(RAYOS["por_epoca"]) for a in ANIMOS}},
             "forma": {
                 # Como Santo Domingo, salvo la entrada (más floja: la ligera de Tucson casi no deja
                 # agua) y la cola (sin medir: ninguna en primavera, poca en el monzón).
@@ -360,6 +374,7 @@ config = {
             # Cargado contra tranquilo, en días sin lluvia aquí: 0.2 °C o menos. Queda en 0.
             "animo_en_la_maxima": {e: {"temporal": TEMPORAL_EN_LA_MAXIMA[e]} for e in EPOCAS},
             "desvio_del_dia": DESVIO_TEMPERATURA,
+            "arrastre_del_dia": ARRASTRE_TEMPERATURA,
             "aguacero": aguacero_t,
         },
         "viento": {

@@ -1039,6 +1039,26 @@
     1,
     1
    ],
+   "rayos": {
+    "cerca_km": 16,
+    "parte": {
+     "tranquilo": {
+      "primavera": 0.5,
+      "monzon": 1.0,
+      "invierno": 0.15
+     },
+     "cargado": {
+      "primavera": 0.5,
+      "monzon": 1.0,
+      "invierno": 0.15
+     },
+     "temporal": {
+      "primavera": 0.5,
+      "monzon": 1.0,
+      "invierno": 0.15
+     }
+    }
+   },
    "forma": {
     "entrada_minutos": 5,
     "nivel_entrada": 0.3,
@@ -1962,6 +1982,7 @@
     }
    },
    "desvio_del_dia": 4.0,
+   "arrastre_del_dia": 0.7,
    "aguacero": {
     "primavera": [
      [
