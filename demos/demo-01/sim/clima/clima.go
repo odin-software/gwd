@@ -33,6 +33,7 @@ type Clima struct {
 	diasAtras      int
 	escalaArrastre float64
 	rayos          [][]float64 // [ánimo][época]: parte de los aguaceros con rayos; nil si el mundo no trae rayos
+	cortePorHora   [][]float64 // regla 4, punto 5: [época][hora]; nil si el mundo no lo trae
 
 	mu    sync.Mutex
 	anios map[int][]uint8
@@ -78,6 +79,11 @@ func Nuevo(cfg *Config, semilla uint64) (*Clima, error) {
 				fila = append(fila, r.Parte[a][e.Nombre])
 			}
 			c.rayos = append(c.rayos, fila)
+		}
+	}
+	if ph := cfg.Temperatura.AguaceroPorHora; ph != nil {
+		for _, e := range cfg.Epocas {
+			c.cortePorHora = append(c.cortePorHora, ph[e.Nombre])
 		}
 	}
 	if a := cfg.Temperatura.ArrastreDelDia; a > 0 {
@@ -441,10 +447,24 @@ func (c *Clima) temperatura(t float64, aguaceros [][]Aguacero) float64 {
 		for i := range grupo {
 			a := &grupo[i]
 			perfil := c.cfg.Temperatura.Aguacero[c.nombreEpoca[a.epoca]]
-			corte = math.Min(corte, cuentas.Tabla(perfil, t-a.Inicio))
+			x := cuentas.Tabla(perfil, t-a.Inicio)
+			if c.cortePorHora != nil {
+				x = float64(x * c.parteDelCorte(a))
+			}
+			corte = math.Min(corte, x)
 		}
 	}
 	return v + corte
+}
+
+// parteDelCorte da qué parte del corte le toca a un aguacero según la hora del día en que empieza
+// (punto 5): la configuración trae un número por hora en punto, y entre dos horas se va en línea
+// recta. Sale solo del aguacero, así que no depende de por dónde se llegó.
+func (c *Clima) parteDelCorte(a *Aguacero) float64 {
+	curva := c.cortePorHora[a.epoca]
+	m := a.Inicio - float64(math.Floor(a.Inicio/1440)*1440) // minutos desde la medianoche
+	h := int(math.Floor(m / 60))
+	return cuentas.Mezcla(curva[h%24], curva[(h+1)%24], (m-float64(h*60))/60)
 }
 
 // ---- Regla 5: el viento ------------------------------------------------------------------
