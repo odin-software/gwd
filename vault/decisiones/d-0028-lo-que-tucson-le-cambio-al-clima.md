@@ -37,4 +37,5 @@ El clima de Tucson corrió con el mismo código que el de Santo Domingo ([[m-001
 
 - Las reglas quedaron al día en [[demo-01-reglas-del-clima|Las reglas del clima]], y `rayos` en el [[demo-02-contrato|contrato del Demo 2]], versión 2.
 - Lo construye `chief-of-staff`: encargo [[m-0016-tres-cambios-al-clima|m-0016]].
+- Construido el 2026-12-09 (m-0016). Los rayos salen en 39 tardes y no en 59: faltan las tormentas de 30 a 50 km, que pedirían un mecanismo nuevo. Se dejan así por el límite que puso Kendry; se vuelve a hablar si se ven pocas.
 - Cuántos rayos por minuto no se sabe: la estación solo dice si hubo. Queda como número provisional que `visual` ajusta con Kendry.

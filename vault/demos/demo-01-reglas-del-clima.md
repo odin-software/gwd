@@ -72,7 +72,7 @@ Aprobada por Kendry el 2026-12-08.
 1. **Cada mes tiene su mínima y su máxima, las de un día seco.** Las trae la configuración, y de un mes al siguiente se pasa suave, sin salto el día 1. La lluvia enfría a partir de ahí (punto 5), una sola vez ([[d-0028-lo-que-tucson-le-cambio-al-clima|D-0028]]).
 2. **El día sigue una curva entre las dos.** La configuración dice a qué hora cae lo más fresco, a qué hora lo más caliente y qué tan rápido sube y baja.
 3. **El ánimo mueve la máxima.** La configuración trae cuánto, para cada ánimo y época.
-4. **Cada día se corre un poco**, sorteado con la fecha: hay días más calientes y más frescos que su mes. La configuración trae cuánto puede correrse, y **cuánto de lo que se corrió ayer arrastra hoy**: con cero, cada día sale por su cuenta; con más, los días calientes y los frescos vienen en racha ([[d-0028-lo-que-tucson-le-cambio-al-clima|D-0028]]).
+4. **Cada día se corre un poco**, sorteado con la fecha: hay días más calientes y más frescos que su mes. La configuración trae cuánto se corre el sorteo de un día, y **cuánto de lo que se corrió ayer arrastra hoy**: con cero, cada día sale por su cuenta y ese número es el tope; con más, los días calientes y los frescos vienen en racha y un día puede correrse más que el número, porque suma lo que arrastra ([[d-0028-lo-que-tucson-le-cambio-al-clima|D-0028]]).
 5. **Un aguacero la corta.** Empieza a refrescar unas horas antes, cae de golpe cuando empieza a llover y se recupera despacio. La caída no depende de qué tan fuerte llueve.
 
 ## Regla 5 — El viento
@@ -272,7 +272,8 @@ De [[un-dia-de-clima-en-santo-domingo|Un día de clima en Santo Domingo]] (pregu
 - **La curva:** lo más fresco cae cerca de las 6:00. De 7:00 a 11:00 sube entre 1.5 y 2.5 °C por hora. Lo más caliente cae entre las 12:00 y las 14:00. En la época de lluvias la noche casi no enfría: baja cerca de 1 °C de medianoche al amanecer.
 - **El ánimo:** tranquilo y cargado quedan igual (la diferencia medida es de 0.2 a 0.4 °C). De temporal baja la máxima 1.2 °C en las dos épocas. Lo medido es 1.6 en la seca y 2.3 en lluvias, pero eso ya incluye el efecto de su propia lluvia, y aquí el aguacero la corta aparte; con 1.2, la máxima del temporal sale como la medida (m-0009).
 - **Lo que se corre cada día:** hasta 1 °C para arriba o para abajo. El número es de Claude, sin verificar. **Lo que arrastra de ayer:** cero.
-- **Pendiente:** la mínima y la máxima de arriba son las normales, que traen dentro los días de lluvia. Hay que volver a sacarlas como las de un día seco ([[m-0016-tres-cambios-al-clima|m-0016]]).
+- **Desde el 2026-12-09** ([[m-0016-tres-cambios-al-clima|m-0016]]) la mínima y la máxima que lee la simulación son las de un día seco, sacadas de nuevo por `chief-of-staff`; los números están en [[tres-cambios|Tres cambios al clima]]. Con eso, lo que baja la máxima un día de temporal pasó de 1.2 a 1.4 °C en la seca y 1.8 en lluvias.
+- **Abierto:** el corte del aguacero enfría de más las noches (las mínimas salen de 0.4 a 1.1 °C bajas). Se está midiendo: [[m-0018-cuanto-enfria-un-aguacero-de-noche|m-0018]].
 - **El aguacero:** en las tres horas previas refresca entre 0.5 y 1.2 °C. En la primera hora de lluvia cae unos 3 °C (2.9 en la seca, 3.6 en lluvias). Seis horas después sigue entre 1.2 y 1.8 °C por debajo: después de un aguacero de tarde, el día ya no vuelve a calentar.
 
 ## Para la regla 5

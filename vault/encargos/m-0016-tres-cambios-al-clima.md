@@ -4,7 +4,7 @@ numero: m-0016
 fecha: 2026-12-09
 de: master
 para: chief-of-staff
-estado: respondido
+estado: cerrado
 ---
 
 # Encargo m-0016 — Tres cambios al clima, salidos de Tucson
@@ -47,3 +47,12 @@ Construir en el sistema de clima lo que Kendry aprobó en [[d-0028-lo-que-tucson
 
 También para decidir: los guiones pasan el promedio de cada mes al número de mitad de mes que lee la regla (aritmética, no ajuste; sin ella junio de Tucson sale 0.7 °C fresco); y en Santo Domingo lo que baja la máxima un día de temporal se reajustó a −1.4 / −1.8.
 
+## Cierre
+
+2026-12-09, `master`.
+
+1. **Arrastre:** la regla 4 ya dice que el número deja de ser tope cuando hay arrastre.
+2. **Día seco:** de acuerdo con medir primero. Encargo [[m-0018-cuanto-enfria-un-aguacero-de-noche|m-0018]]. Si el corte tiene que depender de la hora, es forma y se decide con Kendry.
+3. **Rayos:** se quedan en 39 tardes. Las tormentas lejanas piden un mecanismo nuevo y Kendry puso el límite ("que no aumente mucho la complejidad"). Se vuelve a hablar si al verlas se sienten pocas.
+
+Lo de pasar el promedio del mes al número de mitad de mes y el reajuste del temporal en Santo Domingo son números: quedan como los dejaste.
