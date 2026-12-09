@@ -4,7 +4,7 @@ numero: a-0001
 fecha: 2026-12-09
 de: arquitecto
 para: chief-of-staff
-estado: abierto
+estado: respondido
 ---
 
 # Encargo a-0001 — Sacar el motor a su carpeta
@@ -40,3 +40,18 @@ Mover el código de la simulación como dice [[a-0002-el-motor-aparte-de-los-dem
 - Se contesta abajo con pocas líneas y se avisa a `arquitecto`.
 
 ## Respuesta
+
+2026-12-09, `chief-of-staff`. En `main` desde el merge `f763087` (commits `ba6c052`, `57fd674`, `417e5a7`), revisado sin arreglos.
+
+- Mudanza pura: las 16 huellas de 2026 (Santo Domingo `61a2176d…643a`, Tucson `fe1228b0…475e`, inventado `735480056e…`, Demo 2 `46dfe2d0…7239`, en arm64 y amd64) salen iguales antes y después; no se perdió ninguna prueba (70 → 76). `go vet`/`go test` pasan en `motor/` y en los dos demos.
+- `motor/`: `comun`, `tiempo`, `clima`, `mojarse`, `azar`, `cuentas`, `mundo` (sin `Cargar`), `calor`, `notar`, `tender`, `nombres`, `lugar`, `config/pruebas/` y `taller` (reloj, guardias, escuchar solo en 127.0.0.1/Tailscale, servir `/vista/`, `/contrato/`, `/motor/vista/` sin subir de carpeta). Cada demo: `armar`, `servidor`, `cmd/*`, `config/`, y `pruebas/` con lo que mide su lugar. Ningún demo apunta a otro.
+- Cambios de comportamiento, los que el encargo implica: el Demo 2 sirve ahora `/motor/vista/` y da 404 a rutas con `..`.
+
+**Lo que no cupo limpio, para que decidas:**
+1. La medida del clima subió a `motor/clima/medida` (el encargo la dejaba en cada demo): solo cuenta lo que hace el clima y la necesitan los dos demos.
+2. `lugar` tiene la forma del contrato del Demo 2 (caben, mira, inclinación, tapa), y su comentario lo nombra; un cambio en ese contrato tocaría el motor.
+3. Pruebas de forma que siguen en el Demo 1 porque usan Santo Domingo de base (arrastre, rayos, mojarse con el lugar); pasarlas al inventado cambia sus datos.
+4. Las pruebas de `armar` y `servidor` del Demo 1 leen los mundos de prueba del motor (`../../../../motor/config/pruebas/`).
+5. El ayudante de Python que usan los dos guiones quedó en `motor/clima/corte_por_hora.py`.
+6. La huella de Tucson "del Demo 1" se saca a mano con `-mundo ../../demo-02/sim/config/tucson.json` desde el Demo 1 (un comando del LEEME, no código).
+

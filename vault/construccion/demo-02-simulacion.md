@@ -179,3 +179,5 @@ La revisión no encontró nada que bloquee. Se arreglaron cuatro cosas, con prue
 La huella de la temporada 2026 no cambió (`4df29685…bb94`).
 
 Queda como está, porque solo es cosa de velocidad: notar y reaccionar guarda un solo estado de los entes. Pedir un momento de otro día rehace ese día desde su reinicio, así que alternar entre dos días lejanos (por ejemplo, dos vistas mirando fechas distintas) es lento, pero da lo mismo.
+
+- 2026-12-09, merge `f763087` (a-0001): el Demo 2 ya no usa el `replace` al Demo 1; los sistemas viven en `motor/` (módulo `gwd/motor`) y el Demo 2 sirve también `/motor/vista/`.

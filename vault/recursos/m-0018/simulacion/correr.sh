@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Ojo (2026-12-09): corre sobre el commit 55fa5f4 o anterior. Desde a-0001 (merge f763087) el código está en motor/ y este guion ya no aplica.
 # Repite las corridas de m-0018 sin tocar el repositorio: copia demos/demo-01/sim a una carpeta
 # temporal, le aplica variantes-clima.diff (la variable GWD_CORTE escoge cómo corta el aguacero:
 # vacía = como hoy; piso, curva, mayor, inicio = las variantes de la nota), agrega cmd/porhora y corre
