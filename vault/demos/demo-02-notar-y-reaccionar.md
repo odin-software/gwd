@@ -28,11 +28,15 @@ En el Demo 1 los datos van en una sola dirección: el clima no sabe del muro, el
 
 - **El lugar es el desierto de Sonora**, uno de verdad. Lo propuso Claude porque tiene datos contra los que medir el clima, animales muy estudiados y una temporada de tormentas de verano que le da un segundo uso a los aguaceros de la zona. Las tres cosas, de memoria: las confirma el encargo [[m-0012-el-desierto-de-sonora|m-0012]]. Kendry: "Sí, perfecto. Yo no lo conozco ese desierto, pero me gusta aprender cosas sobre él."
 
+- **El sitio exacto: los Tucson Mountains**, al oeste de Tucson, Arizona, con la estación del aeropuerto de Tucson (KTUS). Lo recomendó `chief-of-staff` en [[el-desierto-de-sonora|El desierto de Sonora]]; Kendry: "Sí, aprobados los Tucson Mountains."
+- **Los dos seres: el chuckwalla y el lagarto espinoso del desierto.** Recomendación de `chief-of-staff`, que Kendry aceptó tras leer la nota entera ("Acepto las recomendaciones. Leí todo."). Punto débil, dicho por la misma nota: no hay un caso documentado de estas dos especies disputándose una piedra; sí entre chuckwallas y entre otros lagartos de especies distintas.
+- **Quién se queda con el sitio no es fijo.** Kendry, en su comentario a la nota: "Quién se queda con el sitio debería de no ser fijo, pero podríamos tener un comportamiento en específico de eso."
+- **Quién ocupa un sitio y cuántos caben son dos cosas aparte.** Kendry: "pueden existir piedras que quepan dos, no tiene que ir en el demo, solo hablando del elemento en sí." O sea: cuántos caben es un dato del sitio; quién está es otro.
+
 ## Lo que falta decidir
 
-- Qué sitio exacto dentro de Sonora, y cuáles son los dos seres: sale de m-0012.
-- Qué puede notar un ser: qué datos del mundo le llegan y cómo.
-- Qué puede hacer, además de moverse y ocupar un sitio.
-- Quién se queda con el sitio disputado cuando llegan dos.
-- Cómo decide entre dos cosas que quiere a la vez.
+- Qué parte del año entra al demo.
+- Cómo sale quién se queda con el sitio, sin que sea fijo.
+- Qué datos por sitio gana el contrato (si le da el sol, qué tan caliente está la piedra, la temperatura del refugio, quién lo ocupa y cuántos caben) y qué sistema los calcula.
+- Cómo decide un ser entre dos cosas que quiere a la vez.
 - Qué tiene que poder notarse en la vista. Eso va a `visual` cuando la definición esté.
