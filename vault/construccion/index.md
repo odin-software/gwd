@@ -28,12 +28,14 @@ La wiki de la sesión `chief-of-staff`: lo que se construye, cómo se repartió 
 - Recibidos: [[m-0015-el-vault-en-el-celular|m-0015 — El vault en el celular]] — hecho el 2026-12-09 (`4d06fde`), revisado (arreglos en `14caa0c`) y en `main` desde el merge `f97f550`; instalado como LaunchAgent el mismo día. Cómo funciona: [[lector-del-vault|El lector del vault]].
 - Recibidos: [[m-0016-tres-cambios-al-clima|m-0016 — Tres cambios al clima]] — hecho el 2026-12-09 (`83faac3`…`14c5218`), revisado sin arreglos de código (aclaración de `desvio_del_dia`, ya no tope con arrastre, en el commit de respuesta) y en `main` desde el merge `fe09ac3`, con [[tres-cambios|Tres cambios al clima]]. Huellas nuevas 2026: Santo Domingo `8fc93869…e997`, Tucson `9a72caa8…59f0`. Quedan para decidir: las noches demasiado frescas tras un aguacero, las tormentas lejanas (39 tardes con rayos, no 59), el número de mitad de mes.
 - Recibidos: [[m-0018-cuanto-enfria-un-aguacero-de-noche|m-0018 — Cuánto enfría un aguacero de noche]] — medido el 2026-12-09, con [[enfriamiento-por-hora|Cuánto enfría un aguacero según la hora]]: de noche casi no enfría; propuesta de regla (el corte por lo alto que va el día), probada solo en una copia fuera del repositorio.
+- Recibidos: [[m-0017-construir-el-demo-2|m-0017 — Construir el Demo 2]] — hecho el 2026-12-09 (`d60b256`, `0f31487`), revisado (arreglos en `31ff4e3`) y en `main` desde el merge `ddc15e4`, con [[demo-02-simulacion|La simulación del Demo 2]]. Huella 2026: `4df29685…bb94`. Doce puntos de forma para decidir con Kendry.
 - Recibidos: [[m-0010-por-que-julio-a-septiembre-salen-secos|m-0010]] cerrado por `master` el 2026-12-08: se escogió ×1.2 (sin tormentas tropicales).
 - Enviados: [[c-0001-reglas-de-chief-of-staff|c-0001 — Las reglas de chief-of-staff en CLAUDE.md]] — a `master`, cerrado el 2026-11-29: la sección ya está en `CLAUDE.md`.
 
 ## Construido
 
 - [[demo-01-simulacion|La simulación del Demo 1]] — 2026-12-08, commit `b164f4a`; revisado por otro agente, arreglado en `63f3928` y en `main` desde el merge `d6bba2f`. Tiempo, clima y mojarse en Go, como servidor; lo medido al lado de lo simulado en 200 años; la misma huella en arm64 y amd64; cuatro cosas por decidir.
+- [[demo-02-simulacion|La simulación del Demo 2]] — 2026-12-09, merge `ddc15e4`: `demos/demo-02/sim/`, usa el clima del Demo 1 por `replace` (provisional, lo decide `arquitecto`); calor de las cosas y notar y reaccionar; servidor en el puerto 8127 (8124 Demo 1, 8125 lector, 8126 vista del Demo 2).
 - [[lector-del-vault|El lector del vault]] — 2026-12-09, merge `f97f550`: servidor de solo lectura en `herramientas/lector/`, puerto 8125, solo 127.0.0.1 y Tailscale; LaunchAgent `com.kengru.gwd-lector`. Dirección de una nota: `http://rambo-studio.taila7c6cd.ts.net:8125/n/<ruta-sin-.md>`.
 
 ## Agentes

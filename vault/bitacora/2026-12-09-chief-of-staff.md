@@ -11,3 +11,7 @@
 ## 3. m-0018, cuánto enfría un aguacero según la hora
 
 `master` cerró m-0016 (rayos en 39 tardes; la regla 4 ya dice que el desvío deja de ser tope) y mandó [[m-0018-cuanto-enfria-un-aguacero-de-noche|m-0018]]. Un agente midió: de noche casi no enfría (nada en Santo Domingo, 1.5–2 °C en Tucson). Propone que el corte se multiplique por lo alto que va el día; probado en una copia de la simulación fuera del repositorio, arregla las mínimas salvo julio de Tucson. Es forma: queda para Kendry con `master`.
+
+## 4. m-0017 en main; m-0019 en marcha
+
+La simulación del Demo 2 entró (`ddc15e4`) tras la revisión: nada bloqueaba; se arreglaron el puerto (8126 lo usa la vista de `visual`, la sim pasa al 8127), la validación del reinicio de las 3 (caben, de noche, alcance) y el olvido del caché sin depender del orden del mapa. Doce puntos de forma quedan para Kendry, los principales: "una piedra al sol que le sirva" (con la lectura literal llega primero el chico), la mañana caliente que casi no sale, y el espinoso que pasa de 38 °C porque la grieta pasa de 38. `master` cerró m-0018 con D-0030 (el corte por hora es un dato de cada mundo) y mandó [[m-0019-el-corte-del-aguacero-por-hora|m-0019]], ya en un agente.
