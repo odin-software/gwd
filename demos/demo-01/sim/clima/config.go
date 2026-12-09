@@ -163,7 +163,10 @@ type Temperatura struct {
 	Curva           map[string][]float64          `json:"curva"` // época, 24 horas, de 0 (mínima) a 1 (máxima)
 	AnimoEnLaMaxima map[string]map[string]float64 `json:"animo_en_la_maxima"`
 	DesvioDelDia    float64                       `json:"desvio_del_dia"`
-	Aguacero        map[string][][2]float64       `json:"aguacero"` // época: minutos desde que empieza, grados
+	// Punto 4: cuánto de lo que se corrió ayer arrastra hoy, de 0 (cada día por su cuenta) a
+	// menos de 1. Si falta, vale 0.
+	ArrastreDelDia float64                 `json:"arrastre_del_dia,omitempty"`
+	Aguacero       map[string][][2]float64 `json:"aguacero"` // época: minutos desde que empieza, grados
 }
 
 // Viento: regla 5.
@@ -236,6 +239,9 @@ func (c *Config) Validar() error {
 	}
 	if c.Nubes.NudoMinutos <= 0 || c.Viento.Movimiento.NudoMinutos <= 0 {
 		return fmt.Errorf("clima: nudo_minutos debe ser mayor que 0")
+	}
+	if a := c.Temperatura.ArrastreDelDia; !(a >= 0 && a < 1) {
+		return fmt.Errorf("clima: arrastre_del_dia debe ir de 0 a menos de 1")
 	}
 	if len(c.Temperatura.MinimaPorMes) != 12 || len(c.Temperatura.MaximaPorMes) != 12 {
 		return fmt.Errorf("clima: la temperatura necesita 12 mínimas y 12 máximas")

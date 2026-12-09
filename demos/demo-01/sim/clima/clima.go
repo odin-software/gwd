@@ -28,6 +28,10 @@ type Clima struct {
 	enVentana   [24]bool
 	agua        [12]float64 // regla 2, punto 7: el multiplicador de cada mes (1 si no viene)
 	techo       float64     // lo más fuerte que puede llover: el pico más alto de las clases
+	// Regla 4, punto 4: cuántos días hacia atrás mira el arrastre y la escala que deja la
+	// dispersión de un día como sin arrastre (ver desvioTemp).
+	diasAtras      int
+	escalaArrastre float64
 
 	mu    sync.Mutex
 	anios map[int][]uint8
@@ -65,6 +69,21 @@ func Nuevo(cfg *Config, semilla uint64) (*Clima, error) {
 	}
 	for _, cl := range cfg.Lluvia.Clases {
 		c.techo = math.Max(c.techo, cl.Pico[1])
+	}
+	if a := cfg.Temperatura.ArrastreDelDia; a > 0 {
+		// El día de j días atrás pesa a^j. Se mira hasta que eso baja de una milésima.
+		peso := 1.0
+		for peso >= 1e-3 {
+			peso = float64(peso * a)
+			c.diasAtras++
+		}
+		// La suma de a^(2j) para j de 0 a diasAtras, para que la dispersión quede como la de un día.
+		suma, p2 := 0.0, 1.0
+		for j := 0; j <= c.diasAtras; j++ {
+			suma += p2
+			p2 = float64(p2 * float64(a*a))
+		}
+		c.escalaArrastre = 1 / math.Sqrt(suma)
 	}
 	return c, nil
 }

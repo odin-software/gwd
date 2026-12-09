@@ -70,6 +70,9 @@ type Aguacero struct {
 	x0, y0, vx, vy float64
 }
 
+// DesvioTemp es lo que se corre la temperatura de ese día (regla 4, punto 4), en grados.
+func (d Dia) DesvioTemp() float64 { return d.desvioTemp }
+
 // SeVeIrse dice si se sigue viendo al alejarse.
 func (a *Aguacero) SeVeIrse() bool { return a.vida > 0 }
 
@@ -194,7 +197,7 @@ func (c *Clima) dia(abs int64) *Dia {
 	// Lo que se corre el día: regla 3, punto 2, y regla 4, punto 4.
 	desv := c.cfg.Nubes.DesvioDelDia[c.nombreEpoca[d.Epoca]][c.cfg.Animos[d.Animo]]
 	d.desvioNubes = cuentas.Tabla(desv, azar.U(s, eNubesDia, D))
-	d.desvioTemp = float64((float64(2*azar.U(s, eTempDia, D)) - 1) * c.cfg.Temperatura.DesvioDelDia)
+	d.desvioTemp = c.desvioTemp(abs)
 
 	c.dias[abs] = d
 	return d
@@ -326,4 +329,33 @@ func horaEn(h, desde, hasta int) bool {
 		return h >= desde && h < hasta
 	}
 	return h >= desde || h < hasta
+}
+
+// sorteoTemp es lo que sale del sorteo de un día para la temperatura (regla 4, punto 4), sin
+// mirar a nadie: de -desvio_del_dia a +desvio_del_dia.
+func (c *Clima) sorteoTemp(abs int64) float64 {
+	return float64((float64(2*azar.U(c.semilla, eTempDia, uint64(abs))) - 1) * c.cfg.Temperatura.DesvioDelDia)
+}
+
+// desvioTemp es lo que se corre la temperatura de un día (regla 4, punto 4): una parte de lo que
+// se corrió ayer (el arrastre) y otra de su propio sorteo.
+//
+// Lo de ayer depende de anteayer, y así hacia atrás. Para que una fecha dé siempre lo mismo sin
+// importar por dónde se llegó (D-0020), no se guarda lo de ayer: se vuelve a sacar desde los
+// sorteos de los días anteriores, que dependen solo de su fecha. Se mira hacia atrás hasta que lo
+// que pesa un día ya no llega a la milésima (c.diasAtras); lo de más atrás no se nota. La escala
+// deja la dispersión de un día igual que sin arrastre, así el nivel del mes no cambia y
+// desvio_del_dia sigue diciendo cuánto se corre un día; el arrastre solo decide cómo se siguen.
+//
+// Con arrastre cero da exactamente el sorteo del día, como antes de que hubiera arrastre.
+func (c *Clima) desvioTemp(abs int64) float64 {
+	a := c.cfg.Temperatura.ArrastreDelDia
+	if a == 0 {
+		return c.sorteoTemp(abs)
+	}
+	x := 0.0
+	for j := int64(c.diasAtras); j >= 0; j-- {
+		x = float64(a*x) + c.sorteoTemp(abs-j)
+	}
+	return float64(x * c.escalaArrastre)
 }
