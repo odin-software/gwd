@@ -18,19 +18,23 @@ export const ESPECIES = {
   chuckwalla: {
     largo: 0.4, puntos: 28,
     // La cabeza: largo, medio ancho y medio alto; la punta del hocico, en fracción del ancho.
-    cabeza: { largo: 0.052, ancho: 0.022, alto: 0.013, hocico: 0.62, color: '#1d1a17', ojo: '#0c0a09' },
-    perfil: [[0, 0.017, 0.012], [0.05, 0.024, 0.016], [0.1, 0.036, 0.021], [0.26, 0.043, 0.024],
-      [0.38, 0.038, 0.022], [0.45, 0.028, 0.017], [0.7, 0.017, 0.012], [1, 0.003, 0.003]],
-    colores: [[0, '#1f1b18'], [0.06, '#2b211b'], [0.12, '#7d3a22'], [0.26, '#8f4428'], [0.42, '#864429'], [0.47, '#c4ae84'], [1, '#d8c7a0']],
-    vientre: '#5a4636', azul: null,
-    escamas: { alrededor: 44, alo_largo: 150, relieve: 0.35, motas: 0.5, bandas: 0, quilla: false },
-    hombro: 0.1, cadera: 0.41, muslo: 0.036, pierna: 0.036, grosorPata: 0.0065, colorPata: ['#4a2a1c', '#3a2419'],
-    paso: 0.07, velocidad: 0.7, ondula: 0.012,
+    // Grande y en cuña, con quijadas pesadas (las fotos del grupo A de las referencias).
+    cabeza: { largo: 0.066, ancho: 0.027, alto: 0.016, hocico: 0.5, color: '#1b1816', ojo: '#0a0908' },
+    // El tronco se angosta hacia los hombros; la cola, gruesa en la base.
+    perfil: [[0, 0.016, 0.01], [0.06, 0.025, 0.016], [0.13, 0.033, 0.02], [0.25, 0.042, 0.024],
+      [0.35, 0.039, 0.022], [0.43, 0.029, 0.018], [0.5, 0.021, 0.015], [0.75, 0.012, 0.009], [1, 0.003, 0.003]],
+    // Negro la cabeza, el cuello y los hombros; el óxido en el medio; gris oscuro en las caderas;
+    // la cola clara. Los bordes se ensucian con manchas en la textura.
+    colores: [[0, '#1d1a17'], [0.12, '#221d19'], [0.2, '#6f3420'], [0.27, '#8c4428'], [0.34, '#7d3d25'], [0.41, '#3a2c24'], [0.46, '#8f826a'], [0.52, '#cdbb94'], [1, '#d8c7a0']],
+    vientre: '#3c2e26', azul: null,
+    escamas: { alrededor: 44, alo_largo: 150, relieve: 0.35, motas: 0.5, bandas: 0, quilla: false, manchas: true },
+    hombro: 0.12, cadera: 0.44, muslo: 0.046, pierna: 0.044, grosorPata: 0.0085, colorPata: ['#1f1a17', '#26201c'],
+    paso: 0.08, velocidad: 0.7, ondula: 0.012,
   },
   espinoso: {
     largo: 0.245, puntos: 28,
     cabeza: { largo: 0.034, ancho: 0.012, alto: 0.0085, hocico: 0.38, color: '#857d60', ojo: '#14120e' },
-    perfil: [[0, 0.009, 0.007], [0.05, 0.012, 0.009], [0.1, 0.018, 0.011], [0.24, 0.02, 0.012],
+    perfil: [[0, 0.008, 0.006], [0.05, 0.012, 0.009], [0.1, 0.018, 0.011], [0.24, 0.02, 0.012],
       [0.36, 0.017, 0.011], [0.42, 0.011, 0.008], [0.7, 0.005, 0.004], [1, 0.0015, 0.0015]],
     colores: [[0, '#7c7458'], [0.045, '#4a4232'], [0.075, '#3b3529'], [0.1, '#958c6c'], [0.42, '#8f8668'], [1, '#a59d80']],
     vientre: '#cfc8b0', azul: '#2d6eb0',
@@ -122,6 +126,18 @@ function texturasDePiel(e) {
   for (let v = 0.5 * H; v < H; v += (es.bandas ? 34 : 46)) {
     cd.fillStyle = es.bandas ? 'rgba(70,62,44,0.12)' : 'rgba(120,96,60,0.07)';
     cd.fillRect(0, v, W, 14);
+  }
+  if (es.manchas) {
+    // El negro de adelante y el gris de atrás se meten en el óxido como manchas, no como un borde.
+    for (let i = 0; i < 700; i++) {
+      const delante = i % 2 === 0;
+      // Más manchas cerca del negro, menos hacia el medio.
+      const r = azar() * azar();
+      const v = (delante ? 0.13 + r * 0.14 : 0.42 - r * 0.12) * H;
+      const u = azar() * W;
+      cd.fillStyle = delante ? `rgba(28,24,21,${0.3 + azar() * 0.35})` : `rgba(55,44,38,${0.25 + azar() * 0.35})`;
+      cd.beginPath(); cd.ellipse(u, v, 1 + azar() * 2.5, 1.5 + azar() * 4, azar() * 3, 0, Math.PI * 2); cd.fill();
+    }
   }
   for (let i = 0; i < 400 * es.motas; i++) {
     const u = (0.06 + azar() * 0.38) * W, v = (0.1 + azar() * 0.32) * H;
@@ -232,7 +248,7 @@ export function crearLagarto(especie, superficie) {
   piel.setAttribute('color', new THREE.BufferAttribute(colores.slice(), 3));
   piel.setIndex(indices);
   const { mapa, bulto } = texturasDePiel(e);
-  const materialPiel = new THREE.MeshLambertMaterial({ vertexColors: true, map: mapa, bumpMap: bulto, bumpScale: e.escamas.relieve });
+  const materialPiel = new THREE.MeshLambertMaterial({ vertexColors: true, map: mapa, bumpMap: bulto, bumpScale: e.escamas.relieve, side: THREE.DoubleSide });
   const mallaPiel = new THREE.Mesh(piel, materialPiel);
   mallaPiel.castShadow = true;
   mallaPiel.receiveShadow = true;
@@ -271,7 +287,7 @@ export function crearLagarto(especie, superficie) {
   }
 
   // --- Las patas: muslo y pierna, cilindros que se orientan en cada cuadro; y el pie con dedos.
-  const cilindro = new THREE.CylinderGeometry(1, 0.6, 1, 6).translate(0, 0.5, 0);
+  const cilindro = new THREE.CylinderGeometry(1, 0.6, 1, 8).translate(0, 0.5, 0);
   const dedo = new THREE.CylinderGeometry(0.25, 0.12, 1, 4).rotateX(Math.PI / 2).translate(0, 0, 0.5);
   const matMuslo = new THREE.MeshLambertMaterial({ color: e.colorPata[0] });
   const matPierna = new THREE.MeshLambertMaterial({ color: e.colorPata[1] });
@@ -487,7 +503,7 @@ export function crearLagarto(especie, superficie) {
       frente.applyAxisAngle(lado, cabeceo * 0.45).normalize();
       const arriba = new THREE.Vector3().crossVectors(lado, frente).normalize();
       cabeza.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(lado.clone().negate(), arriba, frente));
-      cabeza.position.copy(centro[0]).addScaledVector(frente, e.cabeza.largo * 0.42);
+      cabeza.position.copy(centro[0]).addScaledVector(frente, e.cabeza.largo * 0.3);
       const garganta = especie === 'chuckwalla' ? 1 + 0.25 * estado.inflado : 1;
       cabeza.scale.set(garganta, garganta, 1);
     }

@@ -60,3 +60,25 @@ La piedra de prueba era un huevo con alero en la base, que no se parece a los pe
 ![[esqueleto-6-espinoso-caminando.jpg]]
 
 **Lo que queda.** En los giros muy cerrados, las patas de atrás se enredan un momento. Y de cerca, el cuerpo es un tubo liso: a la distancia de la escena no se nota.
+
+## Tercera vuelta: el chuckwalla parecía armadillo
+
+Kendry: "más que lagarto, el de arriba parece como un armadillo; el chiquito sí se ve bien lagarto like".
+
+Comparado con las fotos del grupo A:
+- **Las patas.** El real las tiene largas y fuertes, con los codos afuera, a la vista, y oscuras. El nuestro tenía patas cortas metidas bajo un caparazón.
+- **La cabeza.** La del real es grande y en cuña, con quijadas pesadas. La nuestra era chica y redonda.
+- **El color.** En el real, el negro tapa la cabeza, el cuello, los hombros y las cuatro patas, y entra en el óxido como manchas. El nuestro tenía bloques limpios de color, que leían como un caparazón.
+- **El tronco.** El real se angosta hacia los hombros; el nuestro era una hogaza.
+
+Se cambió todo eso:
+- patas más largas y gruesas, todas oscuras;
+- cabeza más grande y en cuña;
+- tronco que se angosta hacia los hombros;
+- el negro y el gris de las caderas, que se meten en el óxido como manchas finas.
+
+También se tapó un agujero en la nuca: el tubo del cuerpo quedaba abierto detrás de la cabeza y se veía el fondo.
+
+| Referencias | Ahora |
+|---|---|
+| ![[esqueleto-7-chuckwalla-referencia.jpg]] | ![[esqueleto-7-chuckwalla-nuevo.jpg]] |
