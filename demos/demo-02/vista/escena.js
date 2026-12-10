@@ -292,11 +292,13 @@ export async function crearEscena(urlLugar) {
 
   // La grieta: entre la piedra buena y otra al este, con una laja encima. Cabe para dos.
   const grieta = cosas.grieta;
-  const alEste = grieta.punto.clone().add(new THREE.Vector3(0.86, 0.1, -0.1));
-  const piedraEste = piedraSuelta(azar, alEste, [0.68, 0.58, 0.95], COLORES_PIEDRA[1]);
+  const alEste = grieta.punto.clone().add(new THREE.Vector3(0.86, Math.min(0.1, buena.punto.y - grieta.punto.y - 0.35), -0.1));
+  const piedraEste = piedraSuelta(azar, alEste, [0.68, 0.44, 0.95], COLORES_PIEDRA[1]);
   piedraEste.rotation.y = 0; // sin giro al azar: su cara oeste es la pared de la grieta
   escena.add(pisable(piedraEste));
-  const laja = piedraSuelta(azar, grieta.punto.clone().add(new THREE.Vector3(0.2, 0.52, -0.1)), [0.7, 0.14, 0.65], COLORES_PIEDRA[3]);
+  // La laja, por debajo de la cara de la piedra buena: si no, le quita el sol de la mañana.
+  const lajaY = Math.min(0.52, buena.punto.y - grieta.punto.y - 0.22);
+  const laja = piedraSuelta(azar, grieta.punto.clone().add(new THREE.Vector3(0.2, lajaY, -0.1)), [0.7, 0.14, 0.65], COLORES_PIEDRA[3]);
   laja.rotation.set(0, 0, 0.12);
   escena.add(laja);
   // El fondo de la grieta: oscuro, para que se lea como hueco.
@@ -314,18 +316,20 @@ export async function crearEscena(urlLugar) {
   // sombra. Es decorado: no está en el contrato.
   const alto = new THREE.Vector3(-0.39, 0.95, -1.29);
   escena.add(pisable(piedraSuelta(azar, alto.clone().setY(0.55), [1.0, 0.95, 0.85], COLORES_PIEDRA[4])));
-  // La saliente que da la sombra: una laja apoyada en el peñasco, volada hacia el noreste.
+  // La sombra: un abrigo de roca. Un techo de laja volado hacia el sur, apoyado en una piedra al
+  // oeste, que tapa la tarde. Abierto al este, por donde entra el sol de la mañana, y abierto
+  // abajo por el sur: el sol nunca está ahí a menos de 25° de abril a septiembre, así que por
+  // esa ventana la cámara ve lo que hay debajo sin que entre el sol.
   const sombra = cosas.sombra;
-  // Se apoya en el peñasco alto y en una piedra al norte-noreste de la sombra: un abrigo de
-  // roca. La del norte no le quita el sol de la mañana, que viene del este.
-  escena.add(pisable(piedraSuelta(azar, sombra.punto.clone().add(new THREE.Vector3(0.3, 0.35, -0.85)), [0.55, 0.75, 0.5], COLORES_PIEDRA[2])));
-  const saliente = piedraSuelta(azar, sombra.punto.clone().add(new THREE.Vector3(-0.25, 1.12, -0.05)), [0.62, 0.2, 0.78], COLORES_PIEDRA[3]);
-  saliente.rotation.set(0.06, 0, -0.1);
-  escena.add(saliente);
+  escena.add(pisable(piedraSuelta(azar, sombra.punto.clone().add(new THREE.Vector3(-0.72, 0.1, 0.05)), [0.42, 0.45, 0.75], COLORES_PIEDRA[2])));
+  escena.add(pisable(piedraSuelta(azar, sombra.punto.clone().add(new THREE.Vector3(-0.55, 0.05, 0.75)), [0.3, 0.38, 0.3], COLORES_PIEDRA[4])));
+  const techo = piedraSuelta(azar, sombra.punto.clone().add(new THREE.Vector3(-0.55, 0.5, 0.3)), [0.78, 0.13, 0.8], COLORES_PIEDRA[3]);
+  techo.rotation.set(-0.05, 0, 0.12);
+  escena.add(techo);
 
   // --- Piedras sueltas alrededor, para que sea un rincón y no un escenario.
   const sueltas = [
-    [-3.2, -2.6, 0.55], [-2.6, -3.4, 0.35], [4.2, -0.6, 0.5], [4.6, -1.8, 0.8], [2.6, -2.6, 0.4],
+    [-3.2, -2.6, 0.55], [-2.6, -3.4, 0.35], [4.4, 1.6, 0.5], [4.6, -1.8, 0.8], [2.6, -2.6, 0.4],
     [-4.4, -0.3, 0.7], [0.3, -3.6, 0.25], [1.4, 3.0, 0.35], [-1.0, 2.0, 0.25], [5.5, -4.0, 0.9],
     [-6.0, -3.5, 1.0], [-1.6, 0.4, 0.18], [0.7, 0.9, 0.15], [3.2, 2.6, 0.22],
   ];
@@ -419,13 +423,13 @@ export async function crearEscena(urlLugar) {
     rayo.set(c.punto.clone().addScaledVector(c.normal, 0.03), haciaSol);
     rayo.far = 200;
     if (c.normal.dot(haciaSol) <= 0) return false; // el sol le da por detrás a la cara
-    const golpes = rayo.intersectObjects(escena.children, true).filter((g) => g.object.isMesh && !g.object.material.isShaderMaterial && g.object !== sierras);
+    const golpes = rayo.intersectObjects(escena.children, true).filter((g) => g.object.isMesh && !g.object.material.isShaderMaterial && g.object !== sierras && !g.object.userData.lagarto);
     return golpes.length === 0;
   }
   function quienTapa(nombre, haciaSol) {
     const c = cosas[nombre];
     rayo.set(c.punto.clone().addScaledVector(c.normal, 0.03), haciaSol);
-    const g = rayo.intersectObjects(escena.children, true).find((g) => g.object.isMesh && !g.object.material.isShaderMaterial && g.object !== sierras);
+    const g = rayo.intersectObjects(escena.children, true).find((g) => g.object.isMesh && !g.object.material.isShaderMaterial && g.object !== sierras && !g.object.userData.lagarto);
     if (!g) return null;
     const p = new THREE.Vector3(); g.object.getWorldPosition(p);
     return { objeto: g.object.isInstancedMesh ? 'instancias' : g.object.geometry.type, centro: p.toArray().map((v) => +v.toFixed(2)), golpe: g.point.toArray().map((v) => +v.toFixed(2)), distancia: +g.distance.toFixed(2) };

@@ -612,6 +612,9 @@ export function crearLagarto(especie, superficie) {
     malla.scale.set(grosor, l, grosor);
   }
 
+  // Para que los rayos del sol de la escena no los cuenten como piedras.
+  grupo.traverse((o) => { o.userData.lagarto = true; });
+
   return {
     objeto: grupo, estado, colocar, ir, actualizar,
     get andando() { return camino.length > 0; },

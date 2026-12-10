@@ -26,6 +26,9 @@ function calor01(especie, c) {
   return 0.7 + 0.3 * THREE.MathUtils.clamp((c - gusto[1]) / 4, 0, 1);
 }
 
+// Hacia dónde mira cada uno en cada cosa (brújula): de lado a la cámara.
+const PERFIL = { 'piedra-buena': 115, 'piedra-peor': 295, sombra: 115 };
+
 // Dónde se va a comer: fuera del cuadro, detrás de las piedras.
 const FUERA = new THREE.Vector3(1.6, 0, -6);
 
@@ -54,12 +57,12 @@ export function crearLagartos(escena, partes) {
       // La boca da al sur (a la cámara). El chuckwalla deja la cabeza afuera (V-0014); el que
       // entra segundo queda más adentro.
       const adentro = indice * 0.2 + (especie === 'chuckwalla' ? 0 : 0.08);
-      return { x: c.punto.x + 0.02, z: c.punto.z + 0.12 - adentro, rumbo: Math.PI };
+      return { x: c.punto.x + 0.02, z: c.punto.z + 0.12 - adentro, rumbo: -Math.PI };
     }
-    // En una cara: la cabeza hacia donde baja la cara (o al sur si es plana), y el cuerpo
-    // centrado en el punto.
-    const plano = new THREE.Vector2(c.normal.x, c.normal.z);
-    const rumbo = plano.lengthSq() > 0.01 ? Math.atan2(-plano.x, -plano.y) : Math.PI;
+    // En una cara o en el suelo: de lado a la cámara, para que se lea la silueta (de frente, un
+    // lagarto es una mancha). La cámara mira a 25°; de lado es a 115° (la cabeza a la derecha) o
+    // a 295° (a la izquierda). Rumbo de brújula b -> rumbo de lagarto.js: -b.
+    const rumbo = -THREE.MathUtils.degToRad(PERFIL[donde] ?? 115);
     const largo = lagartos[especie].l.especie.largo * 0.2;
     return { x: c.punto.x - Math.sin(rumbo) * largo, z: c.punto.z - Math.cos(rumbo) * largo, rumbo };
   }

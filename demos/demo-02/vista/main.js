@@ -51,7 +51,7 @@ camara.rotation.order = 'YXZ';
 camara.rotation.y = -THREE.MathUtils.degToRad(Number(parametros.get('mirada') ?? MIRADA));
 camara.rotation.x = THREE.MathUtils.degToRad(Number(parametros.get('cabeceo') ?? -2));
 
-const partes = await crearEscena('../contrato/lugar.json');
+const partes = await crearEscena(parametros.get('lugar') || '../contrato/lugar.json');
 const nubes = crearNubes();
 const cortina = crearCortina();
 const cielo = crearCielo(nubes, cortina);
