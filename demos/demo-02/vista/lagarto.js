@@ -1,44 +1,46 @@
 // Un lagarto con esqueleto, animado en código (V-0014).
 //
-// El esqueleto es una cadena de puntos, de la punta del hocico a la punta de la cola. La cabeza
-// va adelante por un camino; cada punto sigue al anterior a distancia fija, así la columna
-// dobla sola en las curvas (como los lagartos de Rain World). Al caminar, el tronco y la cola
-// además ondulan de lado, al ritmo de los pasos. Cada pata es un hueso doble (muslo y pierna)
-// que busca un punto del suelo; el pie se queda plantado hasta que queda muy atrás y entonces
-// da el paso, en pares diagonales: delantera izquierda con trasera derecha, y al revés.
-// Todo se apoya en la superficie de verdad (las piedras y el suelo): nunca por el aire.
+// El esqueleto es una cadena de puntos sobre la superficie, de la nuca a la punta de la cola. La
+// nuca va adelante por un camino; cada punto sigue al anterior a distancia fija, medida en 3D
+// (así en una cuesta no se estira), y se vuelve a apoyar en la superficie. El cuerpo se levanta
+// de la superficie por su normal, no hacia arriba: en una cara empinada sigue encima de la
+// piedra. Al caminar, el tronco y la cola ondulan de lado al ritmo de los pasos.
 //
-// La piel es un tubo de anillos alrededor de la columna, que se rehace en cada cuadro, con su
-// color por tramos (cabeza, tronco, cola) y el vientre aparte (el azul del espinoso).
+// Cada pata es un hueso doble (muslo y pierna) que busca un punto de la superficie; el pie se
+// queda plantado hasta que queda atrás y entonces da el paso, en pares diagonales. La cabeza es
+// una pieza aparte, con su forma (quijadas, hocico, ojos). La piel es un tubo de anillos
+// alrededor de la columna, con color por tramos y una textura de escamas y dibujo, suave.
 
 import * as THREE from 'three';
 
-// Medidas en metros. perfil: [donde va (0 hocico, 1 punta de cola), medio ancho, medio alto].
+// Medidas en metros. perfil: [donde va (0 nuca, 1 punta de cola), medio ancho, medio alto].
 export const ESPECIES = {
   chuckwalla: {
-    largo: 0.44, puntos: 18,
-    perfil: [[0, 0.008, 0.006], [0.02, 0.02, 0.013], [0.08, 0.027, 0.016], [0.11, 0.024, 0.015],
-      [0.16, 0.046, 0.02], [0.3, 0.058, 0.022], [0.42, 0.05, 0.02], [0.5, 0.028, 0.016],
-      [0.7, 0.016, 0.012], [1, 0.003, 0.003]],
-    colores: [[0, '#1c1916'], [0.14, '#26201b'], [0.18, '#7d3a22'], [0.3, '#8f4428'], [0.46, '#864429'], [0.5, '#c9b48a'], [1, '#ddcca6']],
+    largo: 0.4, puntos: 28,
+    // La cabeza: largo, medio ancho y medio alto; la punta del hocico, en fracción del ancho.
+    cabeza: { largo: 0.052, ancho: 0.022, alto: 0.013, hocico: 0.62, color: '#1d1a17', ojo: '#0c0a09' },
+    perfil: [[0, 0.017, 0.012], [0.05, 0.024, 0.016], [0.1, 0.036, 0.021], [0.26, 0.043, 0.024],
+      [0.38, 0.038, 0.022], [0.45, 0.028, 0.017], [0.7, 0.017, 0.012], [1, 0.003, 0.003]],
+    colores: [[0, '#1f1b18'], [0.06, '#2b211b'], [0.12, '#7d3a22'], [0.26, '#8f4428'], [0.42, '#864429'], [0.47, '#c4ae84'], [1, '#d8c7a0']],
     vientre: '#5a4636', azul: null,
-    hombro: 0.17, cadera: 0.46, muslo: 0.036, pierna: 0.036, grosorPata: 0.0065, colorPata: ['#4a2a1c', '#3a2419'],
+    escamas: { alrededor: 44, alo_largo: 150, relieve: 0.35, motas: 0.5, bandas: 0, quilla: false },
+    hombro: 0.1, cadera: 0.41, muslo: 0.036, pierna: 0.036, grosorPata: 0.0065, colorPata: ['#4a2a1c', '#3a2419'],
     paso: 0.07, velocidad: 0.7, ondula: 0.012,
   },
   espinoso: {
-    largo: 0.27, puntos: 18,
-    perfil: [[0, 0.003, 0.003], [0.03, 0.009, 0.007], [0.08, 0.013, 0.009], [0.11, 0.012, 0.009],
-      [0.15, 0.017, 0.011], [0.28, 0.019, 0.012], [0.38, 0.016, 0.011], [0.44, 0.01, 0.008],
-      [0.7, 0.005, 0.004], [1, 0.0015, 0.0015]],
-    colores: [[0, '#8c8566'], [0.12, '#7a7259'], [0.14, '#3b3529'], [0.18, '#3b3529'], [0.21, '#958c6c'], [0.44, '#8f8668'], [1, '#a59d80']],
+    largo: 0.245, puntos: 28,
+    cabeza: { largo: 0.034, ancho: 0.012, alto: 0.0085, hocico: 0.38, color: '#857d60', ojo: '#14120e' },
+    perfil: [[0, 0.009, 0.007], [0.05, 0.012, 0.009], [0.1, 0.018, 0.011], [0.24, 0.02, 0.012],
+      [0.36, 0.017, 0.011], [0.42, 0.011, 0.008], [0.7, 0.005, 0.004], [1, 0.0015, 0.0015]],
+    colores: [[0, '#7c7458'], [0.045, '#4a4232'], [0.075, '#3b3529'], [0.1, '#958c6c'], [0.42, '#8f8668'], [1, '#a59d80']],
     vientre: '#cfc8b0', azul: '#2d6eb0',
-    hombro: 0.15, cadera: 0.41, muslo: 0.022, pierna: 0.024, grosorPata: 0.005, colorPata: ['#7d7559', '#8a8366'],
+    escamas: { alrededor: 22, alo_largo: 70, relieve: 0.7, motas: 0, bandas: 5, quilla: true },
+    hombro: 0.08, cadera: 0.37, muslo: 0.022, pierna: 0.024, grosorPata: 0.0037, colorPata: ['#7d7559', '#8a8366'],
     paso: 0.045, velocidad: 1.0, ondula: 0.007,
   },
 };
 
-const ANILLO = 9; // vértices por anillo de la piel
-const ARRIBA = new THREE.Vector3(0, 1, 0);
+const ANILLO = 12; // vértices por anillo de la piel (más uno repetido, por la costura de la textura)
 
 function enPerfil(perfil, t) {
   for (let i = 0; i < perfil.length - 1; i++) {
@@ -62,38 +64,149 @@ function colorEn(tramos, t) {
   return new THREE.Color(tramos[tramos.length - 1][1]);
 }
 
-// superficie: { alto(x, z) -> altura del suelo; rocas: [mallas] }. Devuelve la altura en un
-// punto: lo más alto entre el suelo y las piedras.
+// La superficie: el suelo (una función de altura) y las piedras (mallas). superficie(x, z) da la
+// altura y la normal de lo que hay ahí: lo más alto entre el suelo y las piedras.
 export function crearSuperficie(alto, rocas) {
   const rayo = new THREE.Raycaster();
   const desde = new THREE.Vector3();
   const abajo = new THREE.Vector3(0, -1, 0);
   rayo.far = 20;
-  return function alturaEn(x, z) {
-    let y = alto(x, z);
+  const salida = { y: 0, normal: new THREE.Vector3() };
+  function en(x, z) {
+    const y = alto(x, z);
     desde.set(x, 10, z);
     rayo.set(desde, abajo);
     const g = rayo.intersectObjects(rocas, false)[0];
-    if (g && g.point.y > y) y = g.point.y;
-    return y;
-  };
+    if (g && g.point.y > y) {
+      salida.y = g.point.y;
+      salida.normal.copy(g.face.normal).transformDirection(g.object.matrixWorld);
+      if (salida.normal.y < 0.05) salida.normal.y = 0.05; // nunca boca abajo
+      salida.normal.normalize();
+    } else {
+      const d = 0.01;
+      salida.y = y;
+      salida.normal.set(alto(x - d, z) - alto(x + d, z), 2 * d, alto(x, z - d) - alto(x, z + d)).normalize();
+    }
+    return salida;
+  }
+  en.altura = (x, z) => en(x, z).y;
+  return en;
 }
 
-export function crearLagarto(especie, alturaEn) {
+// --- La textura de la piel: escamas (relieve) y dibujo. u da la vuelta al cuerpo (0 un costado,
+// 0.25 el lomo, 0.5 el otro costado, 0.75 la panza); v va de la nuca (arriba) a la cola.
+function texturasDePiel(e) {
+  const W = 256, H = 1024;
+  const dibujo = document.createElement('canvas');
+  dibujo.width = W; dibujo.height = H;
+  const relieve = document.createElement('canvas');
+  relieve.width = W; relieve.height = H;
+  const cd = dibujo.getContext('2d');
+  const cr = relieve.getContext('2d');
+  cd.fillStyle = '#ffffff'; cd.fillRect(0, 0, W, H);
+  cr.fillStyle = '#808080'; cr.fillRect(0, 0, W, H);
+  const es = e.escamas;
+  let semilla = 7;
+  const azar = () => ((semilla = (semilla * 16807) % 2147483647) / 2147483647);
+
+  // El dibujo, antes de las escamas: bandas en V sobre el lomo (espinoso) y motas claras (chuckwalla).
+  for (let b = 0; b < es.bandas; b++) {
+    const v = (0.12 + b * 0.065) * H;
+    cd.fillStyle = 'rgba(60,52,36,0.28)';
+    cd.beginPath();
+    cd.moveTo(W * 0.08, v - 14); cd.lineTo(W * 0.25, v + 8); cd.lineTo(W * 0.42, v - 14);
+    cd.lineTo(W * 0.42, v - 4); cd.lineTo(W * 0.25, v + 18); cd.lineTo(W * 0.08, v - 4);
+    cd.fill();
+  }
+  // Bandas suaves en la cola.
+  for (let v = 0.5 * H; v < H; v += (es.bandas ? 34 : 46)) {
+    cd.fillStyle = es.bandas ? 'rgba(70,62,44,0.12)' : 'rgba(120,96,60,0.07)';
+    cd.fillRect(0, v, W, 14);
+  }
+  for (let i = 0; i < 400 * es.motas; i++) {
+    const u = (0.06 + azar() * 0.38) * W, v = (0.1 + azar() * 0.32) * H;
+    cd.fillStyle = `rgba(235,210,170,${0.25 + azar() * 0.25})`;
+    cd.beginPath(); cd.arc(u, v, 1.2 + azar() * 1.6, 0, Math.PI * 2); cd.fill();
+  }
+
+  // Las escamas: filas al tresbolillo. Cada una, un borde oscuro en el dibujo y un bulto en el
+  // relieve; con quilla (espinoso), en punta hacia la cola.
+  const du = W / es.alrededor, dv = H / es.alo_largo;
+  cd.strokeStyle = 'rgba(30,24,18,0.1)';
+  cd.lineWidth = 1;
+  cr.fillStyle = 'rgba(255,255,255,0.55)';
+  cr.strokeStyle = 'rgba(255,255,255,0.8)';
+  for (let fila = 0; fila < es.alo_largo; fila++) {
+    const v = fila * dv;
+    const escala = v / H > 0.45 ? 0.8 : 1;
+    for (let col = -1; col <= es.alrededor; col++) {
+      const u = (col + (fila % 2) * 0.5) * du;
+      const rx = du * 0.5 * escala, ry = dv * 0.62 * escala;
+      if (es.quilla) {
+        for (const c of [cd, cr]) {
+          c.beginPath();
+          c.moveTo(u - rx, v - ry * 0.4); c.lineTo(u, v + ry * 1.1); c.lineTo(u + rx, v - ry * 0.4); c.lineTo(u, v - ry * 0.8);
+          c.closePath();
+        }
+        cd.stroke(); cr.fill();
+        cr.beginPath(); cr.moveTo(u, v - ry * 0.5); cr.lineTo(u, v + ry); cr.stroke();
+      } else {
+        for (const c of [cd, cr]) { c.beginPath(); c.ellipse(u, v, rx * 0.9, ry * 0.75, 0, 0, Math.PI * 2); }
+        cd.stroke(); cr.fill();
+      }
+    }
+  }
+
+  const mapa = new THREE.CanvasTexture(dibujo);
+  mapa.colorSpace = THREE.SRGBColorSpace;
+  const bulto = new THREE.CanvasTexture(relieve);
+  for (const t of [mapa, bulto]) { t.wrapS = THREE.RepeatWrapping; t.anisotropy = 4; }
+  return { mapa, bulto };
+}
+
+// --- La cabeza: una esfera deformada en cuña. Local: x al costado, y arriba, z hacia el hocico.
+// Vista de arriba, un triángulo de punta redonda, ancho en las quijadas; de lado, el cráneo
+// plano que baja en rampa hasta el hocico, y la mandíbula recta. La sección es casi cuadrada.
+function geometriaDeCabeza(c) {
+  const g = new THREE.SphereGeometry(1, 20, 12);
+  const p = g.attributes.position;
+  const v = new THREE.Vector3();
+  const cuadrar = (u) => Math.sign(u) * Math.pow(Math.abs(u), 0.65);
+  for (let i = 0; i < p.count; i++) {
+    v.fromBufferAttribute(p, i);
+    let x = v.x, y = v.z, z = v.y; // la esfera tiene el eje en y: lo paso a z
+    const s = (z + 1) / 2; // 0 la nuca, 1 el hocico
+    const ancho = s < 0.28 ? 0.86 + 0.14 * (s / 0.28) : 1 - (1 - c.hocico) * ((s - 0.28) / 0.72);
+    const arriba = 1 - 0.5 * Math.max(0, (s - 0.35) / 0.65); // la rampa del hocico
+    const abajo = 0.62 - 0.22 * s;
+    // Sección casi cuadrada; las puntas (nuca y hocico) siguen redondas.
+    const lleno = Math.sqrt(Math.max(0, 1 - z * z));
+    const xc = lleno > 0.05 ? cuadrar(x / lleno) * lleno : x;
+    const yc = lleno > 0.05 ? cuadrar(y / lleno) * lleno : y;
+    p.setXYZ(i, xc * c.ancho * ancho, (yc > 0 ? yc * arriba : yc * abajo) * c.alto, z * c.largo / 2);
+  }
+  g.computeVertexNormals();
+  return g;
+}
+
+export function crearLagarto(especie, superficie) {
   const e = ESPECIES[especie];
   const N = e.puntos;
   const tramo = e.largo / (N - 1);
+  const V = ANILLO + 1;
   const grupo = new THREE.Group();
+  const altura = superficie.altura;
 
   // --- La piel
   const piel = new THREE.BufferGeometry();
-  const posiciones = new Float32Array(N * ANILLO * 3);
-  const colores = new Float32Array(N * ANILLO * 3);
-  const coloresAzul = new Float32Array(N * ANILLO * 3);
+  const posiciones = new Float32Array(N * V * 3);
+  const uvs = new Float32Array(N * V * 2);
+  const colores = new Float32Array(N * V * 3);
+  const coloresAzul = new Float32Array(N * V * 3);
   const indices = [];
   for (let i = 0; i < N - 1; i++) {
     for (let j = 0; j < ANILLO; j++) {
-      const a = i * ANILLO + j, b = i * ANILLO + ((j + 1) % ANILLO), c = a + ANILLO, d = b + ANILLO;
+      const a = i * V + j, b = a + 1, c = a + V, d = b + V;
       indices.push(a, b, c, b, d, c);
     }
   }
@@ -102,30 +215,64 @@ export function crearLagarto(especie, alturaEn) {
   for (let i = 0; i < N; i++) {
     const t = i / (N - 1);
     const lomo = colorEn(e.colores, t);
-    for (let j = 0; j < ANILLO; j++) {
+    for (let j = 0; j < V; j++) {
       const ang = (j / ANILLO) * Math.PI * 2; // 0 a un lado, pi/2 arriba
+      uvs[(i * V + j) * 2] = j / ANILLO;
+      uvs[(i * V + j) * 2 + 1] = 1 - t;
       const abajo = Math.max(0, -Math.sin(ang));
       const c = lomo.clone().lerp(vientre, Math.min(1, abajo * 1.4));
-      c.toArray(colores, (i * ANILLO + j) * 3);
-      // El azul: la garganta y dos parches del vientre, que se ven de lado al alzarse.
-      const garganta = t > 0.05 && t < 0.14;
-      const panza = t > 0.2 && t < 0.42;
-      const conAzul = azul && (garganta || panza) && Math.sin(ang) < 0.55;
-      (conAzul ? azul.clone().lerp(c, garganta ? 0.05 : 0.15) : c).toArray(coloresAzul, (i * ANILLO + j) * 3);
+      c.toArray(colores, (i * V + j) * 3);
+      // El azul del espinoso: los parches del vientre, que se ven de lado al alzarse.
+      const conAzul = azul && t > 0.1 && t < 0.36 && Math.sin(ang) < 0.55;
+      (conAzul ? azul.clone().lerp(c, 0.15) : c).toArray(coloresAzul, (i * V + j) * 3);
     }
   }
   piel.setAttribute('position', new THREE.BufferAttribute(posiciones, 3));
+  piel.setAttribute('uv', new THREE.BufferAttribute(uvs, 2));
   piel.setAttribute('color', new THREE.BufferAttribute(colores.slice(), 3));
   piel.setIndex(indices);
-  const materialPiel = new THREE.MeshLambertMaterial({ vertexColors: true });
+  const { mapa, bulto } = texturasDePiel(e);
+  const materialPiel = new THREE.MeshLambertMaterial({ vertexColors: true, map: mapa, bumpMap: bulto, bumpScale: e.escamas.relieve });
   const mallaPiel = new THREE.Mesh(piel, materialPiel);
   mallaPiel.castShadow = true;
   mallaPiel.receiveShadow = true;
   mallaPiel.frustumCulled = false;
   grupo.add(mallaPiel);
 
-  // --- Las patas: muslo y pierna, cilindros que se orientan en cada cuadro; y el pie.
-  const cilindro = new THREE.CylinderGeometry(1, 0.8, 1, 6).translate(0, 0.5, 0);
+  // --- La cabeza, con sus ojos; la garganta azul del espinoso, por color de vértice.
+  const geoCabeza = geometriaDeCabeza(e.cabeza);
+  const colCabeza = new Float32Array(geoCabeza.attributes.position.count * 3);
+  const colCabezaAzul = colCabeza.slice();
+  {
+    const base = new THREE.Color(e.cabeza.color);
+    const claro = base.clone().lerp(vientre, 0.22);
+    const p = geoCabeza.attributes.position;
+    for (let i = 0; i < p.count; i++) {
+      const y = p.getY(i) / e.cabeza.alto, z = p.getZ(i) / (e.cabeza.largo / 2);
+      // La línea de la boca, oscura; abajo, la mandíbula y la garganta más claras.
+      const boca = y > -0.22 && y < -0.08 && z > -0.3;
+      const c = boca ? base.clone().multiplyScalar(0.45) : y < -0.22 ? claro.clone() : base.clone();
+      c.toArray(colCabeza, i * 3);
+      const garganta = azul && y < -0.4 && z < 0.2;
+      (garganta ? azul.clone() : c).toArray(colCabezaAzul, i * 3);
+    }
+  }
+  geoCabeza.setAttribute('color', new THREE.BufferAttribute(colCabeza.slice(), 3));
+  const cabeza = new THREE.Mesh(geoCabeza, new THREE.MeshLambertMaterial({ vertexColors: true }));
+  cabeza.castShadow = true;
+  grupo.add(cabeza);
+  const matOjo = new THREE.MeshLambertMaterial({ color: e.cabeza.ojo });
+  for (const lado of [-1, 1]) {
+    const ojo = new THREE.Mesh(new THREE.SphereGeometry(1, 8, 6), matOjo);
+    const r = e.cabeza.alto * 0.24;
+    ojo.scale.set(r * 0.6, r * 0.85, r * 1.2);
+    ojo.position.set(lado * e.cabeza.ancho * 0.86, e.cabeza.alto * 0.38, e.cabeza.largo * 0.05);
+    cabeza.add(ojo);
+  }
+
+  // --- Las patas: muslo y pierna, cilindros que se orientan en cada cuadro; y el pie con dedos.
+  const cilindro = new THREE.CylinderGeometry(1, 0.6, 1, 6).translate(0, 0.5, 0);
+  const dedo = new THREE.CylinderGeometry(0.25, 0.12, 1, 4).rotateX(Math.PI / 2).translate(0, 0, 0.5);
   const matMuslo = new THREE.MeshLambertMaterial({ color: e.colorPata[0] });
   const matPierna = new THREE.MeshLambertMaterial({ color: e.colorPata[1] });
   const patas = [];
@@ -134,17 +281,25 @@ export function crearLagarto(especie, alturaEn) {
     const negra = adelante && especie === 'chuckwalla' ? new THREE.MeshLambertMaterial({ color: '#171412' }) : null;
     const muslo = new THREE.Mesh(cilindro, negra || matMuslo);
     const pierna = new THREE.Mesh(cilindro, negra || matPierna);
-    const pie = new THREE.Mesh(new THREE.SphereGeometry(1, 6, 4), matPierna);
-    pie.material = negra || matPierna;
-    pie.scale.set(e.grosorPata * 1.3, e.grosorPata * 0.45, e.grosorPata * 2.4);
-    for (const m of [muslo, pierna, pie]) { m.castShadow = true; grupo.add(m); }
+    const pie = new THREE.Group();
+    for (let d = 0; d < 4; d++) {
+      const m = new THREE.Mesh(dedo, negra || matPierna);
+      m.rotation.y = (d - 1.5) * 0.42;
+      const largo = e.grosorPata * (adelante ? 2.6 : 3.2) * (d === 2 ? 1.2 : 1);
+      m.scale.set(e.grosorPata * 1.6, e.grosorPata * 1.6, largo);
+      pie.add(m);
+    }
+    for (const m of [muslo, pierna]) { m.castShadow = true; grupo.add(m); }
+    grupo.add(pie);
     patas.push({ adelante, lado, muslo, pierna, pie, plantado: new THREE.Vector3(), paso: null, par: (adelante ? 0 : 1) ^ (lado > 0 ? 1 : 0) });
   }
 
   // --- El estado
-  const columna = Array.from({ length: N }, () => new THREE.Vector3());
-  const vista = Array.from({ length: N }, () => new THREE.Vector3()); // con la ondulación
-  let rumbo = 0;           // hacia dónde mira la cabeza (radianes; 0 = -Z, el norte)
+  const columna = Array.from({ length: N }, () => new THREE.Vector3()); // sobre la superficie
+  const normales = Array.from({ length: N }, () => new THREE.Vector3(0, 1, 0));
+  const centro = Array.from({ length: N }, () => new THREE.Vector3()); // el eje del cuerpo
+  const suaves = Array.from({ length: N }, () => new THREE.Vector3());
+  let rumbo = 0;           // hacia dónde mira (radianes; 0 = -Z, el norte)
   let camino = [];         // puntos por recorrer (x, z)
   let rapidez = 0;
   let fase = 0;            // el ciclo de los pasos
@@ -152,38 +307,62 @@ export function crearLagarto(especie, alturaEn) {
   let parQuePisa = 0;
   let t = Math.random() * 10;
   const estado = { calor: 0.5, hace: 'se_asolea', inflado: 0 };
-  let alzadoAdelante = 0.4, alzadoAtras = 0.4, cabeceo = 0, lagartija = 0, conAzul = false;
+  let alzadoAdelante = 0.1, alzadoAtras = 0.05, cabeceo = 0, conAzul = false;
 
-  function alturaDelCuerpo(i, alAdelante, alAtras) {
+  // Qué tan ancho y alto está el cuerpo en k, con lo que lo infla o lo aplana.
+  function seccion(k) {
+    let [ancho, alto] = enPerfil(e.perfil, k);
+    const cuerpo = k > e.hombro - 0.05 && k < e.cadera + 0.05 ? 1 : 0.35;
+    if (especie === 'espinoso') {
+      // Al desplegar se aplana de lado y se hace alto: enseña los costados azules.
+      ancho *= 1 - 0.25 * estado.inflado * cuerpo;
+      alto *= 1 + 0.45 * estado.inflado * cuerpo;
+    } else {
+      ancho *= 1 + 0.28 * estado.inflado * cuerpo;
+      alto *= 1 + 0.35 * estado.inflado * cuerpo;
+    }
+    return [ancho, alto];
+  }
+
+  // Cuánto se separa el eje del cuerpo de la superficie, por la normal.
+  function separacion(i) {
     const k = i / (N - 1);
-    const alz = alAdelante + (alAtras - alAdelante) * Math.min(1, Math.max(0, (k - e.hombro) / (e.cadera - e.hombro)));
+    const alz = alzadoAdelante + (alzadoAtras - alzadoAdelante) * Math.min(1, Math.max(0, (k - e.hombro) / (e.cadera - e.hombro)));
     const pata = e.muslo + e.pierna;
-    // Pegado (0): la panza toca; alzado (1): el cuerpo sobre las patas casi rectas.
-    const [, alto] = enPerfil(e.perfil, k);
-    return alto * 0.75 + pata * 0.45 * alz * (k > e.cadera + 0.08 ? Math.max(0, 1 - (k - e.cadera - 0.08) * 6) : 1);
+    const [, alto] = seccion(k);
+    const cola = k > e.cadera + 0.06 ? Math.max(0, 1 - (k - e.cadera - 0.06) * 6) : 1;
+    // La panza es más plana que el lomo (0.55 del alto): con 0.6, apenas toca.
+    return alto * 0.6 + pata * 0.45 * alz * cola;
+  }
+
+  function apoyar(p, n) {
+    const s = superficie(p.x, p.z);
+    p.y = s.y;
+    if (n) n.copy(s.normal);
   }
 
   function colocar(x, z, haciaRumbo) {
     rumbo = haciaRumbo;
     const atras = new THREE.Vector3(Math.sin(rumbo), 0, Math.cos(rumbo));
     for (let i = 0; i < N; i++) {
-      const p = columna[i].set(x, 0, z).addScaledVector(atras, i * tramo);
-      p.y = alturaEn(p.x, p.z) + alturaDelCuerpo(i, alzadoAdelante, alzadoAtras);
+      columna[i].set(x, 0, z).addScaledVector(atras, i * tramo);
+      apoyar(columna[i], normales[i]);
     }
     camino = [];
+    calcularCentro(0);
     for (const p of patas) p.plantado.copy(dondeDescansa(p));
   }
 
-  // Dónde quiere estar el pie: al lado del hombro o la cadera, un poco abierto.
+  // Dónde quiere estar el pie: al costado del hombro o la cadera, abierto como en los lagartos.
   function dondeDescansa(p, adelanto = 0) {
     const i = Math.round((p.adelante ? e.hombro : e.cadera) * (N - 1));
     const a = columna[Math.max(0, i - 1)], b = columna[Math.min(N - 1, i + 1)];
     const frente = new THREE.Vector3(a.x - b.x, 0, a.z - b.z).normalize();
     const lado = new THREE.Vector3(-frente.z, 0, frente.x).multiplyScalar(p.lado);
-    const [anchoAhi] = enPerfil(e.perfil, i / (N - 1));
-    const abierto = anchoAhi * 0.8 + e.muslo * 1.05 + e.pierna * 0.25;
+    const [ancho] = seccion(i / (N - 1));
+    const abierto = ancho * 0.8 + e.muslo * 1.05 + e.pierna * 0.25;
     const r = columna[i].clone().addScaledVector(lado, abierto).addScaledVector(frente, (p.adelante ? 0.25 : -0.15) * e.muslo + adelanto);
-    r.y = alturaEn(r.x, r.z);
+    r.y = altura(r.x, r.z);
     return r;
   }
 
@@ -191,15 +370,33 @@ export function crearLagarto(especie, alturaEn) {
     camino = puntos.map((p) => new THREE.Vector2(p.x, p.z));
   }
 
+  // El eje del cuerpo: la columna levantada por la normal, con la ondulación al caminar.
+  function calcularCentro(onda) {
+    for (let i = 0; i < N; i++) {
+      const k = i / (N - 1);
+      const a = columna[Math.max(0, i - 1)], b = columna[Math.min(N - 1, i + 1)];
+      const fx = a.x - b.x, fz = a.z - b.z;
+      const l = Math.hypot(fx, fz) || 1;
+      const cuanto = onda * e.ondula * Math.min(1, k * 3) * (1 + k);
+      const lado = Math.sin(fase * Math.PI - k * 5) * cuanto;
+      centro[i].copy(columna[i]).addScaledVector(normales[i], separacion(i));
+      centro[i].x += (-fz / l) * lado;
+      centro[i].z += (fx / l) * lado;
+      // Nunca por debajo de lo que hay justo debajo (en una arista, la superficie sube).
+      const piso = altura(centro[i].x, centro[i].z) + separacion(i) * 0.5;
+      if (centro[i].y < piso) centro[i].y = piso;
+    }
+  }
+
+  const tmp = new THREE.Vector3();
   function actualizar(dt) {
     t += dt;
     const caliente = estado.calor;
-    // --- La postura, con suavidad.
-    // Asoleándose, la panza contra la piedra; solo pasado el calor de gusto se alza sobre las
-    // patas, para separarse de la piedra caliente.
+    // --- La postura, con suavidad. Asoleándose, la panza contra la piedra; solo pasado el calor
+    // de gusto se alza sobre las patas, para separarse de la piedra caliente.
     const acalorado = THREE.MathUtils.smoothstep(caliente, 0.7, 1);
     let objAdelante = 0.1 + 0.9 * acalorado, objAtras = 0.05 + 0.75 * acalorado;
-    let objCabeceo = 0.08 + 0.1 * caliente;
+    let objCabeceo = 0.25 + 0.3 * caliente;
     let inflar = 0;
     const despliega = estado.hace === 'despliega' && camino.length === 0;
     if (despliega) {
@@ -207,17 +404,17 @@ export function crearLagarto(especie, alturaEn) {
         // Tandas de lagartijas: tres o cuatro subidas rápidas, pausa.
         const ciclo = t % 2.6;
         const sube = ciclo < 1.5 ? Math.max(0, Math.sin((ciclo / 1.5) * Math.PI * 4)) : 0;
-        objAdelante = 0.5 + 0.9 * sube; objAtras = 0.3 + 0.6 * sube;
-        objCabeceo = 0.25;
+        objAdelante = 0.45 + 0.55 * sube; objAtras = 0.25 + 0.45 * sube;
+        objCabeceo = 0.7;
         inflar = 1;
       } else {
         inflar = 1;
-        objAdelante = 1; objAtras = 0.7;
-        objCabeceo = 0.1 + 0.15 * Math.max(0, Math.sin(t * Math.PI * 1.4));
+        objAdelante = 0.9; objAtras = 0.6;
+        objCabeceo = 0.5 + 0.6 * Math.max(0, Math.sin(t * Math.PI * 1.4));
       }
     }
     if (estado.hace === 'se_resguarda') { objAdelante = 0.05; objAtras = 0.05; objCabeceo = 0; }
-    if (camino.length) { objAdelante = 0.45; objAtras = 0.4; objCabeceo = 0.05; }
+    if (camino.length) { objAdelante = 0.45; objAtras = 0.4; objCabeceo = 0.3; }
     const rapido = despliega && especie === 'espinoso' ? 18 : 5;
     alzadoAdelante += (objAdelante - alzadoAdelante) * Math.min(1, dt * rapido);
     alzadoAtras += (objAtras - alzadoAtras) * Math.min(1, dt * rapido);
@@ -227,61 +424,72 @@ export function crearLagarto(especie, alturaEn) {
       conAzul = despliega;
       piel.attributes.color.array.set(conAzul ? coloresAzul : colores);
       piel.attributes.color.needsUpdate = true;
+      geoCabeza.attributes.color.array.set(conAzul ? colCabezaAzul : colCabeza);
+      geoCabeza.attributes.color.needsUpdate = true;
     }
     // El espinoso: oscuro con frío, claro con calor.
-    if (especie === 'espinoso') materialPiel.color.setScalar(0.6 + 0.45 * caliente);
+    if (especie === 'espinoso') {
+      materialPiel.color.setScalar(0.6 + 0.45 * caliente);
+      cabeza.material.color.setScalar(0.6 + 0.45 * caliente);
+    }
 
-    // --- La cabeza avanza por el camino, a tirones, como los lagartos: corre y se para.
+    // --- La nuca avanza por el camino, a tirones, como los lagartos: corre y se para.
     if (camino.length) {
       const meta = camino[0];
-      const cabeza = columna[0];
-      const falta = new THREE.Vector2(meta.x - cabeza.x, meta.y - cabeza.z);
+      const nuca = columna[0];
+      const fx = meta.x - nuca.x, fz = meta.y - nuca.z;
+      const falta = Math.hypot(fx, fz);
       if (pausa > 0) { pausa -= dt; rapidez = Math.max(0, rapidez - dt * 6); }
       else {
         carrera += dt;
         rapidez = Math.min(e.velocidad, rapidez + dt * 8);
-        if (carrera > 0.6 + Math.random() * 0.8 && camino.length > 0) { carrera = 0; pausa = 0.25 + Math.random() * 0.5; }
+        if (carrera > 0.6 + Math.random() * 0.8) { carrera = 0; pausa = 0.25 + Math.random() * 0.5; }
       }
-      const queria = Math.atan2(-falta.x, -falta.y);
-      let giro = ((queria - rumbo + Math.PI * 3) % (Math.PI * 2)) - Math.PI;
+      const queria = Math.atan2(-fx, -fz);
+      const giro = ((queria - rumbo + Math.PI * 3) % (Math.PI * 2)) - Math.PI;
       rumbo += Math.max(-dt * 5, Math.min(dt * 5, giro));
-      const avance = Math.min(falta.length(), rapidez * dt * Math.max(0.2, Math.cos(giro)));
-      cabeza.x -= Math.sin(rumbo) * avance;
-      cabeza.z -= Math.cos(rumbo) * avance;
-      fase += avance / e.paso;
-      if (falta.length() < 0.01) camino.shift();
+      // En una cuesta avanza menos en planta: lo que cuenta es el largo sobre la piedra.
+      const cuesta = Math.max(0.35, normales[0].y);
+      const avance = Math.min(falta, rapidez * dt * Math.max(0.2, Math.cos(giro)) * cuesta);
+      nuca.x -= Math.sin(rumbo) * avance;
+      nuca.z -= Math.cos(rumbo) * avance;
+      fase += avance / cuesta / e.paso;
+      if (falta < 0.01) camino.shift();
     } else {
       rapidez = 0;
     }
+    apoyar(columna[0], tmp);
+    normales[0].lerp(tmp, Math.min(1, dt * 12)).normalize();
 
-    // --- La columna: cada punto sigue al anterior; la altura, la de la superficie.
+    // --- La columna: cada punto sigue al anterior a distancia fija, en 3D, y se vuelve a apoyar.
     for (let i = 1; i < N; i++) {
       const a = columna[i - 1], p = columna[i];
-      const d = new THREE.Vector2(p.x - a.x, p.z - a.z);
-      const l = d.length() || 1e-6;
-      p.x = a.x + (d.x / l) * tramo;
-      p.z = a.z + (d.y / l) * tramo;
+      for (let vuelta = 0; vuelta < 2; vuelta++) {
+        tmp.subVectors(p, a);
+        const l = tmp.length() || 1e-6;
+        p.copy(a).addScaledVector(tmp, tramo / l);
+        apoyar(p, null);
+      }
+      apoyar(p, tmp);
+      normales[i].lerp(tmp, Math.min(1, dt * 12)).normalize();
     }
-    for (let i = 0; i < N; i++) {
-      const p = columna[i];
-      const objetivo = alturaEn(p.x, p.z) + alturaDelCuerpo(i, alzadoAdelante, alzadoAtras);
-      p.y += (objetivo - p.y) * Math.min(1, dt * 14);
+    // La curva se reparte entre varias vértebras: cada normal se promedia con las vecinas.
+    for (let vuelta = 0; vuelta < 2; vuelta++) {
+      for (let i = 1; i < N - 1; i++) suaves[i].copy(normales[i - 1]).add(normales[i]).add(normales[i]).add(normales[i + 1]).normalize();
+      for (let i = 1; i < N - 1; i++) normales[i].copy(suaves[i]);
     }
-    // La cabeza: cabeceo (sube la punta).
-    columna[0].y += cabeceo * tramo * 1.5;
-    columna[1].y += cabeceo * tramo * 0.6;
+    calcularCentro(Math.min(1, rapidez / (e.velocidad * 0.5)));
 
-    // --- La ondulación, solo al caminar: una onda que corre del tronco a la cola.
-    const onda = Math.min(1, rapidez / (e.velocidad * 0.5));
-    for (let i = 0; i < N; i++) {
-      const k = i / (N - 1);
-      const a = columna[Math.max(0, i - 1)], b = columna[Math.min(N - 1, i + 1)];
-      const frente = new THREE.Vector2(a.x - b.x, a.z - b.z).normalize();
-      const cuanto = onda * e.ondula * Math.min(1, k * 3) * (1 + k);
-      const lado = Math.sin(fase * Math.PI - k * 5) * cuanto;
-      vista[i].copy(columna[i]);
-      vista[i].x += -frente.y * lado;
-      vista[i].z += frente.x * lado;
+    // --- La cabeza: delante de la nuca, en la dirección del cuello, levantada por el cabeceo.
+    {
+      const frente = new THREE.Vector3().subVectors(centro[0], centro[2]).normalize();
+      const lado = new THREE.Vector3().crossVectors(frente, normales[0]).normalize();
+      frente.applyAxisAngle(lado, cabeceo * 0.45).normalize();
+      const arriba = new THREE.Vector3().crossVectors(lado, frente).normalize();
+      cabeza.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(lado.clone().negate(), arriba, frente));
+      cabeza.position.copy(centro[0]).addScaledVector(frente, e.cabeza.largo * 0.42);
+      const garganta = especie === 'chuckwalla' ? 1 + 0.25 * estado.inflado : 1;
+      cabeza.scale.set(garganta, garganta, 1);
     }
 
     // --- Las patas: un par en diagonal pisa a la vez.
@@ -304,62 +512,55 @@ export function crearLagarto(especie, alturaEn) {
         p.paso.t = Math.min(1, p.paso.t + dt / duraPaso);
         const s = p.paso.t;
         p.plantado.lerpVectors(p.paso.desde, p.paso.hasta, s);
-        p.plantado.y += Math.sin(Math.PI * s) * e.muslo * 0.8;
+        p.plantado.y = Math.max(p.plantado.y, altura(p.plantado.x, p.plantado.z)) + Math.sin(Math.PI * s) * e.muslo * 0.8;
         if (s >= 1) { p.plantado.copy(p.paso.hasta); p.paso = null; }
       }
-      // El hombro o la cadera, al costado del cuerpo.
+      // El hombro o la cadera, en el costado del cuerpo (con el ancho de ahora).
       const i = Math.round((p.adelante ? e.hombro : e.cadera) * (N - 1));
-      const a = vista[Math.max(0, i - 1)], b = vista[Math.min(N - 1, i + 1)];
+      const a = centro[Math.max(0, i - 1)], b = centro[Math.min(N - 1, i + 1)];
       const frente = new THREE.Vector3().subVectors(a, b).normalize();
-      const lado = new THREE.Vector3().crossVectors(frente, ARRIBA).normalize().multiplyScalar(p.lado);
-      const [ancho] = enPerfil(e.perfil, i / (N - 1));
-      const cadera = vista[i].clone().addScaledVector(lado, ancho * 0.8 * (1 + 0.25 * estado.inflado));
-      cadera.y -= 0.002;
-      // Cinemática inversa de dos huesos: la rodilla hacia afuera y arriba.
+      const n = normales[i];
+      const lado = new THREE.Vector3().crossVectors(frente, n).normalize().multiplyScalar(-p.lado);
+      const [ancho, alto] = seccion(i / (N - 1));
+      const cadera = centro[i].clone().addScaledVector(lado, ancho * 0.7).addScaledVector(n, -alto * 0.25);
+      // Cinemática inversa de dos huesos: la rodilla hacia afuera y un poco arriba.
       const pie = p.plantado;
       const d = Math.min(cadera.distanceTo(pie), (e.muslo + e.pierna) * 0.999);
       const dir = new THREE.Vector3().subVectors(pie, cadera).normalize();
-      const largoA = e.muslo, largoB = e.pierna;
-      const along = (largoA * largoA - largoB * largoB + d * d) / (2 * d);
-      const alto = Math.sqrt(Math.max(0, largoA * largoA - along * along));
-      const polo = lado.clone().add(new THREE.Vector3(0, 0.6, 0)).addScaledVector(frente, p.adelante ? -0.3 : 0.3);
+      const along = (e.muslo * e.muslo - e.pierna * e.pierna + d * d) / (2 * d);
+      const altoR = Math.sqrt(Math.max(0, e.muslo * e.muslo - along * along));
+      const polo = lado.clone().addScaledVector(n, 0.6).addScaledVector(frente, p.adelante ? -0.3 : 0.3);
       polo.addScaledVector(dir, -polo.dot(dir)).normalize();
-      const rodilla = cadera.clone().addScaledVector(dir, along).addScaledVector(polo, alto);
+      const rodilla = cadera.clone().addScaledVector(dir, along).addScaledVector(polo, altoR);
       const finPie = cadera.clone().addScaledVector(dir, d);
       hueso(p.muslo, cadera, rodilla, e.grosorPata * (p.adelante && especie === 'chuckwalla' ? 1.3 : 1.15));
       hueso(p.pierna, rodilla, finPie, e.grosorPata * 0.85);
+      // El pie, plano sobre la superficie, con los dedos hacia adelante y afuera.
       p.pie.position.copy(finPie);
-      p.pie.rotation.y = Math.atan2(frente.x, frente.z) + p.lado * 0.5;
+      const np = superficie(finPie.x, finPie.z).normal.clone();
+      const fPie = frente.clone().addScaledVector(lado, 0.6);
+      fPie.addScaledVector(np, -fPie.dot(np)).normalize();
+      const lPie = new THREE.Vector3().crossVectors(np, fPie);
+      p.pie.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(lPie, np, fPie));
     }
 
-    // --- La piel alrededor de la columna.
+    // --- La piel alrededor del eje.
     const pos = piel.attributes.position.array;
     const frente = new THREE.Vector3(), lado = new THREE.Vector3(), arriba = new THREE.Vector3();
     for (let i = 0; i < N; i++) {
-      const a = vista[Math.max(0, i - 1)], b = vista[Math.min(N - 1, i + 1)];
+      const a = centro[Math.max(0, i - 1)], b = centro[Math.min(N - 1, i + 1)];
       frente.subVectors(a, b).normalize();
-      lado.crossVectors(frente, ARRIBA).normalize();
+      lado.crossVectors(frente, normales[i]).normalize();
       arriba.crossVectors(lado, frente).normalize();
-      const k = i / (N - 1);
-      let [ancho, alto] = enPerfil(e.perfil, k);
-      const cuerpo = k > e.hombro - 0.05 && k < e.cadera + 0.05 ? 1 : 0.35;
-      if (especie === 'espinoso') {
-        // Al desplegar se aplana de lado y se hace alto: enseña los costados azules.
-        ancho *= 1 - 0.25 * estado.inflado * cuerpo;
-        alto *= 1 + 0.45 * estado.inflado * cuerpo;
-      } else {
-        ancho *= 1 + 0.28 * estado.inflado * cuerpo;
-        alto *= 1 + 0.35 * estado.inflado * cuerpo;
-      }
-      for (let j = 0; j < ANILLO; j++) {
+      const [ancho, alto] = seccion(i / (N - 1));
+      for (let j = 0; j < V; j++) {
         const ang = (j / ANILLO) * Math.PI * 2;
         const c = Math.cos(ang), s = Math.sin(ang);
-        // La panza, más plana que el lomo.
-        const v = s < 0 ? s * 0.55 : s;
-        const o = (i * ANILLO + j) * 3;
-        pos[o] = vista[i].x + lado.x * c * ancho + arriba.x * v * alto;
-        pos[o + 1] = vista[i].y + lado.y * c * ancho + arriba.y * v * alto;
-        pos[o + 2] = vista[i].z + lado.z * c * ancho + arriba.z * v * alto;
+        const v = s < 0 ? s * 0.55 : s; // la panza, más plana que el lomo
+        const o = (i * V + j) * 3;
+        pos[o] = centro[i].x + lado.x * c * ancho + arriba.x * v * alto;
+        pos[o + 1] = centro[i].y + lado.y * c * ancho + arriba.y * v * alto;
+        pos[o + 2] = centro[i].z + lado.z * c * ancho + arriba.z * v * alto;
       }
     }
     piel.attributes.position.needsUpdate = true;

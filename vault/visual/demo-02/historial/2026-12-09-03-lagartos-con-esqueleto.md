@@ -37,3 +37,26 @@ Kendry aprobó cómo se ven y cómo se mueven ([[v-0014-los-lagartos|V-0014]]). 
 - La cola cuelga recta por las caras empinadas.
 - La cabeza del chuckwalla en la grieta no está hecha.
 - No se ha visto en la escena del Demo 2: `lagartos.js` sigue con los lagartos provisionales.
+
+## Segunda vuelta, con lo que señaló Kendry
+
+Kendry: "en la piedra el grande a veces se mete", "el chiquito tiene el cuerpo un poco separado", "overall el movimiento en sí está bueno", "la cabeza de ambos hay que mejorarlas un poco, que parezcan más lagartos", "la textura del cuerpo ayudaría también, no overdone pero sí".
+
+| Lo que se veía | Por qué | Qué se cambió |
+|---|---|---|
+| El grande se metía en la piedra. | El cuerpo se levantaba de la superficie hacia arriba, no por su normal: en una cara empinada, la panza quedaba dentro. La columna se medía en planta, así que en la cuesta se estiraba y la piel cortaba las aristas. | El cuerpo se levanta por la normal. La columna mide en 3D y se vuelve a apoyar. La curva se reparte entre varias vértebras. Nunca baja de lo que tiene justo debajo. |
+| Al chico se le separaba el cuerpo al desplegar. | Se aplanaba de lado, pero las caderas seguían igual de anchas, y la lagartija lo subía más de lo que alcanzaban sus patas. | Las caderas usan el ancho de ese momento, y la lagartija no pasa del largo de las patas. |
+| Las cabezas no parecían de lagarto. | Eran el principio del tubo del cuerpo. | Una cabeza aparte, en cuña: quijadas anchas, cráneo plano, hocico en rampa, línea de la boca y ojos chicos, metidos. El azul del espinoso, solo debajo de la garganta. |
+| Sin textura. | — | Escamas con relieve: granos finos en el chuckwalla y escamas en punta con quilla en el espinoso. Además, las V oscuras del lomo del espinoso, motas claras en el chuckwalla y bandas tenues en las colas. Los pies llevan dedos. |
+| De cerca, el chuckwalla era un cojín. | Le había dado 12 cm de ancho. | Unos 8 cm, como el real. |
+
+La piedra de prueba era un huevo con alero en la base, que no se parece a los peñascos del rincón. Ahora es un domo medio enterrado.
+
+| | |
+|---|---|
+| ![[esqueleto-4-cabezas.jpg]] | ![[esqueleto-5-sobre-la-piedra.jpg]] |
+| Las cabezas nuevas, de cerca, y el espinoso desplegando. | El chuckwalla subiendo y bajando la piedra: ya no se mete. |
+
+![[esqueleto-6-espinoso-caminando.jpg]]
+
+**Lo que queda.** En los giros muy cerrados, las patas de atrás se enredan un momento. Y de cerca, el cuerpo es un tubo liso: a la distancia de la escena no se nota.

@@ -40,25 +40,27 @@ const mSuelo = new THREE.Mesh(suelo, new THREE.MeshLambertMaterial({ color: '#c9
 mSuelo.receiveShadow = true;
 escena.add(mSuelo);
 
+// Un peñasco medio enterrado: domo con la base ancha, sin aleros (como los del rincón).
 const piedraG = new THREE.IcosahedronGeometry(1, 3);
 const pp = piedraG.attributes.position;
 for (let i = 0; i < pp.count; i++) {
   const v = new THREE.Vector3().fromBufferAttribute(pp, i);
-  v.multiply(new THREE.Vector3(0.55, 0.32, 0.45));
-  v.multiplyScalar(1 + 0.05 * Math.sin(v.x * 17 + v.z * 11));
+  const y = Math.max(0, v.y);
+  const abre = 1 + 0.45 * (1 - y);
+  v.set(v.x * 0.55 * abre, y * 0.34 - 0.02, v.z * 0.45 * abre);
+  v.multiplyScalar(1 + 0.04 * Math.sin(v.x * 17 + v.z * 11));
   pp.setXYZ(i, v.x, v.y, v.z);
 }
 piedraG.computeVertexNormals();
 const piedra = new THREE.Mesh(piedraG.toNonIndexed(), new THREE.MeshLambertMaterial({ color: '#7a4630', flatShading: true }));
 piedra.position.set(0.35, 0.0, -0.1);
-piedra.rotation.z = 0.25;
 piedra.castShadow = piedra.receiveShadow = true;
 escena.add(piedra);
 piedra.updateMatrixWorld();
-const alturaEn = crearSuperficie(alto, [piedra]);
+const superficie = crearSuperficie(alto, [piedra]);
 
-const chuck = crearLagarto('chuckwalla', alturaEn);
-const espi = crearLagarto('espinoso', alturaEn);
+const chuck = crearLagarto('chuckwalla', superficie);
+const espi = crearLagarto('espinoso', superficie);
 escena.add(chuck.objeto, espi.objeto);
 chuck.colocar(0.3, -0.02, -Math.PI / 2);
 espi.colocar(-0.42, 0.25, -Math.PI / 2);
@@ -91,8 +93,11 @@ function aplicar(m) {
 }
 aplicar(modoActual);
 
+let sigue = null;
 function camaraEn(c) {
-  if (c === 'lejos') { camara.position.set(-2.2, 1.15, 4.8); controles.target.set(0, 0.15, 0); camara.fov = 22; }
+  sigue = c === 'chuck' ? chuck : c === 'espi' ? espi : null;
+  if (sigue) { camara.fov = 30; }
+  else if (c === 'lejos') { camara.position.set(-2.2, 1.15, 4.8); controles.target.set(0, 0.15, 0); camara.fov = 22; }
   else { camara.position.set(-0.3, 0.62, 1.55); controles.target.set(-0.05, 0.1, 0.05); camara.fov = 35; }
   camara.updateProjectionMatrix();
 }
@@ -126,6 +131,12 @@ function cuadro(ahora) {
   }
   chuck.actualizar(dt);
   espi.actualizar(dt);
+  if (sigue) {
+    // De cerca, siguiendo la cabeza: de lado y un poco desde arriba y adelante.
+    const h = sigue.cabeza, r = sigue.rumbo, d = sigue === chuck ? 0.32 : 0.2;
+    controles.target.lerp(h, 0.2);
+    camara.position.set(h.x - Math.sin(r) * d * 0.6 + Math.cos(r) * d, h.y + d * 0.55, h.z - Math.cos(r) * d * 0.6 - Math.sin(r) * d);
+  }
   controles.update();
   render.render(escena, camara);
   que.textContent = `${modoActual}  ·  chuckwalla calor ${chuck.estado.calor}  ·  espinoso calor ${espi.estado.calor}`;
