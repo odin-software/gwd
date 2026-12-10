@@ -288,7 +288,7 @@ export function crearLagarto(especie, superficie) {
 
   // --- Las patas: muslo y pierna, cilindros que se orientan en cada cuadro; y el pie con dedos.
   const cilindro = new THREE.CylinderGeometry(1, 0.6, 1, 8).translate(0, 0.5, 0);
-  const dedo = new THREE.CylinderGeometry(0.25, 0.12, 1, 4).rotateX(Math.PI / 2).translate(0, 0, 0.5);
+  const dedo = new THREE.CylinderGeometry(0.35, 0.6, 1, 5).rotateX(Math.PI / 2).translate(0, 0, 0.5);
   const matMuslo = new THREE.MeshLambertMaterial({ color: e.colorPata[0] });
   const matPierna = new THREE.MeshLambertMaterial({ color: e.colorPata[1] });
   const patas = [];
@@ -297,12 +297,24 @@ export function crearLagarto(especie, superficie) {
     const negra = adelante && especie === 'chuckwalla' ? new THREE.MeshLambertMaterial({ color: '#171412' }) : null;
     const muslo = new THREE.Mesh(cilindro, negra || matMuslo);
     const pierna = new THREE.Mesh(cilindro, negra || matPierna);
+    // El pie: una palma y cinco dedos finos, abiertos en abanico. Atrás, el cuarto es el más
+    // largo, como en los lagartos. Local: y la normal de la superficie, z hacia donde apunta.
     const pie = new THREE.Group();
-    for (let d = 0; d < 4; d++) {
+    const g = e.grosorPata;
+    const palma = new THREE.Mesh(new THREE.SphereGeometry(1, 8, 5), negra || matPierna);
+    palma.scale.set(g * 1.1, g * 0.4, g * 1.2);
+    palma.position.set(0, g * 0.3, g * 0.5);
+    pie.add(palma);
+    const afuera = -lado; // en el pie, +x local apunta hacia adentro en la pata derecha
+    const angulos = adelante ? [-0.95, -0.45, 0, 0.45, 0.95] : [-0.9, -0.45, -0.05, 0.3, 0.85];
+    const largos = adelante ? [0.55, 0.85, 1, 0.9, 0.6] : [0.5, 0.75, 1, 1.3, 0.65];
+    for (let d = 0; d < 5; d++) {
+      const L = g * (adelante ? 1.9 : 2.3) * largos[d];
       const m = new THREE.Mesh(dedo, negra || matPierna);
-      m.rotation.y = (d - 1.5) * 0.42;
-      const largo = e.grosorPata * (adelante ? 2.6 : 3.2) * (d === 2 ? 1.2 : 1);
-      m.scale.set(e.grosorPata * 1.6, e.grosorPata * 1.6, largo);
+      const ang = angulos[d] * afuera;
+      m.rotation.y = ang;
+      m.scale.set(g * 0.45, g * 0.38, L);
+      m.position.set(Math.sin(ang) * g * 0.8, g * 0.2, g * 0.5 + Math.cos(ang) * g * 0.8);
       pie.add(m);
     }
     for (const m of [muslo, pierna]) { m.castShadow = true; grupo.add(m); }
@@ -334,8 +346,8 @@ export function crearLagarto(especie, superficie) {
       ancho *= 1 - 0.25 * estado.inflado * cuerpo;
       alto *= 1 + 0.45 * estado.inflado * cuerpo;
     } else {
-      ancho *= 1 + 0.28 * estado.inflado * cuerpo;
-      alto *= 1 + 0.35 * estado.inflado * cuerpo;
+      ancho *= 1 + 0.16 * estado.inflado * cuerpo;
+      alto *= 1 + 0.22 * estado.inflado * cuerpo;
     }
     return [ancho, alto];
   }
@@ -348,7 +360,8 @@ export function crearLagarto(especie, superficie) {
     const [, alto] = seccion(k);
     const cola = k > e.cadera + 0.06 ? Math.max(0, 1 - (k - e.cadera - 0.06) * 6) : 1;
     // La panza es más plana que el lomo (0.55 del alto): con 0.6, apenas toca.
-    return alto * 0.6 + pata * 0.45 * alz * cola;
+    // Alzado del todo, las patas casi rectas: así se paran al desplegar.
+    return alto * 0.6 + pata * 0.75 * alz * cola;
   }
 
   function apoyar(p, n) {
@@ -376,7 +389,8 @@ export function crearLagarto(especie, superficie) {
     const frente = new THREE.Vector3(a.x - b.x, 0, a.z - b.z).normalize();
     const lado = new THREE.Vector3(-frente.z, 0, frente.x).multiplyScalar(p.lado);
     const [ancho] = seccion(i / (N - 1));
-    const abierto = ancho * 0.8 + e.muslo * 1.05 + e.pierna * 0.25;
+    const alz = p.adelante ? alzadoAdelante : alzadoAtras;
+    const abierto = (ancho * 0.75 + e.muslo * 0.95 + e.pierna * 0.2) * (1 - 0.35 * Math.min(1, alz));
     const r = columna[i].clone().addScaledVector(lado, abierto).addScaledVector(frente, (p.adelante ? 0.25 : -0.15) * e.muslo + adelanto);
     r.y = altura(r.x, r.z);
     return r;
@@ -425,7 +439,7 @@ export function crearLagarto(especie, superficie) {
         inflar = 1;
       } else {
         inflar = 1;
-        objAdelante = 0.9; objAtras = 0.6;
+        objAdelante = 0.75; objAtras = 0.4;
         objCabeceo = 0.5 + 0.6 * Math.max(0, Math.sin(t * Math.PI * 1.4));
       }
     }
@@ -504,7 +518,7 @@ export function crearLagarto(especie, superficie) {
       const arriba = new THREE.Vector3().crossVectors(lado, frente).normalize();
       cabeza.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(lado.clone().negate(), arriba, frente));
       cabeza.position.copy(centro[0]).addScaledVector(frente, e.cabeza.largo * 0.3);
-      const garganta = especie === 'chuckwalla' ? 1 + 0.25 * estado.inflado : 1;
+      const garganta = especie === 'chuckwalla' ? 1 + 0.12 * estado.inflado : 1;
       cabeza.scale.set(garganta, garganta, 1);
     }
 
@@ -536,7 +550,8 @@ export function crearLagarto(especie, superficie) {
       const a = centro[Math.max(0, i - 1)], b = centro[Math.min(N - 1, i + 1)];
       const frente = new THREE.Vector3().subVectors(a, b).normalize();
       const n = normales[i];
-      const lado = new THREE.Vector3().crossVectors(frente, n).normalize().multiplyScalar(-p.lado);
+      // Hacia afuera, del mismo lado que el pie (dondeDescansa): ojo con el signo.
+      const lado = new THREE.Vector3().crossVectors(frente, n).normalize().multiplyScalar(p.lado);
       const [ancho, alto] = seccion(i / (N - 1));
       const cadera = centro[i].clone().addScaledVector(lado, ancho * 0.7).addScaledVector(n, -alto * 0.25);
       // Cinemática inversa de dos huesos: la rodilla hacia afuera y un poco arriba.
@@ -545,7 +560,8 @@ export function crearLagarto(especie, superficie) {
       const dir = new THREE.Vector3().subVectors(pie, cadera).normalize();
       const along = (e.muslo * e.muslo - e.pierna * e.pierna + d * d) / (2 * d);
       const altoR = Math.sqrt(Math.max(0, e.muslo * e.muslo - along * along));
-      const polo = lado.clone().addScaledVector(n, 0.6).addScaledVector(frente, p.adelante ? -0.3 : 0.3);
+      // El codo apunta atrás y la rodilla adelante, los dos afuera y arriba.
+      const polo = lado.clone().multiplyScalar(0.5).addScaledVector(n, 0.6).addScaledVector(frente, p.adelante ? -0.8 : 0.7);
       polo.addScaledVector(dir, -polo.dot(dir)).normalize();
       const rodilla = cadera.clone().addScaledVector(dir, along).addScaledVector(polo, altoR);
       const finPie = cadera.clone().addScaledVector(dir, d);
@@ -554,7 +570,7 @@ export function crearLagarto(especie, superficie) {
       // El pie, plano sobre la superficie, con los dedos hacia adelante y afuera.
       p.pie.position.copy(finPie);
       const np = superficie(finPie.x, finPie.z).normal.clone();
-      const fPie = frente.clone().addScaledVector(lado, 0.6);
+      const fPie = p.adelante ? frente.clone().addScaledVector(lado, 0.7) : frente.clone().multiplyScalar(0.35).addScaledVector(lado, 1);
       fPie.addScaledVector(np, -fPie.dot(np)).normalize();
       const lPie = new THREE.Vector3().crossVectors(np, fPie);
       p.pie.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(lPie, np, fPie));

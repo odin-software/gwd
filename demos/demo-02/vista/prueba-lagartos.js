@@ -93,9 +93,11 @@ function aplicar(m) {
 }
 aplicar(modoActual);
 
-let sigue = null;
+let sigue = null, vistaDe = 'lado';
 function camaraEn(c) {
-  sigue = c === 'chuck' ? chuck : c === 'espi' ? espi : null;
+  vistaDe = c.endsWith('-arriba') ? 'arriba' : c.endsWith('-frente') ? 'frente' : 'lado';
+  const quien = c.split('-')[0];
+  sigue = quien === 'chuck' ? chuck : quien === 'espi' ? espi : null;
   if (sigue) { camara.fov = 30; }
   else if (c === 'lejos') { camara.position.set(-2.2, 1.15, 4.8); controles.target.set(0, 0.15, 0); camara.fov = 22; }
   else { camara.position.set(-0.3, 0.62, 1.55); controles.target.set(-0.05, 0.1, 0.05); camara.fov = 35; }
@@ -135,7 +137,9 @@ function cuadro(ahora) {
     // De cerca, siguiendo la cabeza: de lado y un poco desde arriba y adelante.
     const h = sigue.cabeza, r = sigue.rumbo, d = sigue === chuck ? 0.32 : 0.2;
     controles.target.lerp(h, 0.2);
-    camara.position.set(h.x - Math.sin(r) * d * 0.6 + Math.cos(r) * d, h.y + d * 0.55, h.z - Math.cos(r) * d * 0.6 - Math.sin(r) * d);
+    if (vistaDe === 'arriba') camara.position.set(h.x + Math.sin(r) * d * 0.5, h.y + d * 1.6, h.z + Math.cos(r) * d * 0.5 + 0.001);
+    else if (vistaDe === 'frente') camara.position.set(h.x - Math.sin(r) * d * 0.9 + Math.cos(r) * d * 0.5, h.y + d * 0.2, h.z - Math.cos(r) * d * 0.9 - Math.sin(r) * d * 0.5);
+    else camara.position.set(h.x - Math.sin(r) * d * 0.6 + Math.cos(r) * d, h.y + d * 0.55, h.z - Math.cos(r) * d * 0.6 - Math.sin(r) * d);
   }
   controles.update();
   render.render(escena, camara);

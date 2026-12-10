@@ -82,3 +82,19 @@ También se tapó un agujero en la nuca: el tubo del cuerpo quedaba abierto detr
 | Referencias | Ahora |
 |---|---|
 | ![[esqueleto-7-chuckwalla-referencia.jpg]] | ![[esqueleto-7-chuckwalla-nuevo.jpg]] |
+
+## Cuarta vuelta: los pies, y las patas al desplegar
+
+Kendry: "falta que arreglemos los pies de ambos. Y cuando están desplegados, las piernas como que se quedan donde no es".
+
+**Las patas se cruzaban por debajo del cuerpo.** Era el mismo error de signo de la primera vuelta: al reescribir el archivo en la segunda, volvió a entrar. La cadera salía de un costado y el pie caía del otro. Mientras el lagarto está plano casi no se nota; al alzarse, se nota mucho. Regla para no repetirlo: la cadera y el pie sacan el "afuera" del mismo cálculo, y el comentario en el código lo avisa.
+
+Además:
+- **Codos y rodillas.** El codo apunta atrás y la rodilla adelante, como en los lagartos; antes doblaban hacia cualquier lado.
+- **Al desplegar.** Con el cuerpo alzado, el pie se acerca al cuerpo y las patas quedan casi rectas.
+- **Los pies.** Una palma y cinco dedos finos en abanico; atrás, el cuarto dedo es el más largo. Antes eran cuatro palitos que salían de un punto, como un rastrillo. Los de adelante apuntan adelante y afuera; los de atrás, afuera.
+- **El chuckwalla al desplegar.** Se infla menos y se alza menos que antes.
+
+| Antes (de frente, desplegando) | Ahora |
+|---|---|
+| ![[esqueleto-8-patas-cruzadas.jpg]] | ![[esqueleto-8-pies-y-patas.jpg]] |
