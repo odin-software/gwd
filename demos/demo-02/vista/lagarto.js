@@ -70,7 +70,9 @@ function colorEn(tramos, t) {
 
 // La superficie: el suelo (una función de altura) y las piedras (mallas). superficie(x, z) da la
 // altura y la normal de lo que hay ahí: lo más alto entre el suelo y las piedras.
-export function crearSuperficie(alto, rocas) {
+// huecos: [{ x, z, radio, techo }]: dentro, el rayo baja desde `techo` y no desde arriba de
+// todo, así se encuentra el piso de una grieta y no el lomo de las piedras que la forman.
+export function crearSuperficie(alto, rocas, huecos = []) {
   const rayo = new THREE.Raycaster();
   const desde = new THREE.Vector3();
   const abajo = new THREE.Vector3(0, -1, 0);
@@ -78,7 +80,9 @@ export function crearSuperficie(alto, rocas) {
   const salida = { y: 0, normal: new THREE.Vector3() };
   function en(x, z) {
     const y = alto(x, z);
-    desde.set(x, 10, z);
+    let techo = 10;
+    for (const h of huecos) if (Math.hypot(x - h.x, z - h.z) < h.radio) techo = h.techo;
+    desde.set(x, techo, z);
     rayo.set(desde, abajo);
     const g = rayo.intersectObjects(rocas, false)[0];
     if (g && g.point.y > y) {

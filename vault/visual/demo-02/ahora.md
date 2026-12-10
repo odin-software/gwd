@@ -15,7 +15,7 @@ Empieza con el encargo [[m-0013-como-se-ve-el-demo-2|m-0013]] de `master`: la di
 
 ## Ahora
 
-**Los lagartos** (Kendry, 2026-12-09: "sería los lagartos, sí"). Las referencias están en [[referencias-lagartos|Referencias de los lagartos]], con dos preguntas: cómo se distinguen de un vistazo y cómo se mueven. Kendry dijo que sí a las dos ([[v-0014-los-lagartos|V-0014]]). Primera pasada con esqueleto en la página de prueba ([[2026-12-09-03-lagartos-con-esqueleto|historial]]); falta que Kendry la vea. Antes, la vista ya corría con la simulación y con lagartos provisionales ([[2026-12-09-02-lagartos-provisionales|historial]]). Desde la cámara baja casi no se ven.
+**Los lagartos** (Kendry, 2026-12-09: "sería los lagartos, sí"). Las referencias están en [[referencias-lagartos|Referencias de los lagartos]], con dos preguntas: cómo se distinguen de un vistazo y cómo se mueven. Kendry dijo que sí a las dos ([[v-0014-los-lagartos|V-0014]]). **Aprobados** con esqueleto ("listo así", [[2026-12-09-03-lagartos-con-esqueleto|historial]]) y ya puestos en la escena con la simulación. Desde la cámara de V-0012 casi no se ven: es lo siguiente. Antes, la vista ya corría con la simulación y con lagartos provisionales ([[2026-12-09-02-lagartos-provisionales|historial]]). Desde la cámara baja casi no se ven.
 
 El encuadre de la [[2026-12-09-01-primera-imagen|primera imagen]] está bien (Kendry: "el encuadre está ok, pero necesitamos pulir mejor eso, y que tenga más sentido").
 

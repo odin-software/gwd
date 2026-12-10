@@ -55,11 +55,12 @@ const partes = await crearEscena('../contrato/lugar.json');
 const nubes = crearNubes();
 const cortina = crearCortina();
 const cielo = crearCielo(nubes, cortina);
+// Los lagartos antes de sombrear: también les pasan las sombras de las nubes.
+const lagartos = crearLagartos(partes.escena, partes);
 partes.escena.traverse((o) => {
   if (o.material?.isMeshLambertMaterial && !o.material.userData.sinSombraDeNubes) nubes.sombrear(o.material);
 });
 partes.escena.add(cielo.malla);
-const lagartos = crearLagartos(partes.escena, partes.cosas);
 
 function ajustarTamano() {
   const ancho = window.innerWidth;

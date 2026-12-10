@@ -39,3 +39,7 @@ Sale de [[referencias-lagartos|las referencias de los lagartos]].
 ## Lo que dijo Kendry
 
 > "Sí a los dos."
+
+## Aprobado
+
+Kendry, el 2026-12-09, después de cuatro vueltas en la página de prueba: "listo así". Las vueltas, en [[2026-12-09-03-lagartos-con-esqueleto|el historial]]. El plan B no hizo falta.

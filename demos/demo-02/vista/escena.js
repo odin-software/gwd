@@ -281,16 +281,21 @@ export async function crearEscena(urlLugar) {
   const sierras = crearSierras();
   escena.add(sierras);
 
+  // Las piedras que pisan los lagartos (la laja de la grieta y la saliente de la sombra no:
+  // son techos, y los lagartos van debajo).
+  const rocas = [];
+  const pisable = (m) => { rocas.push(m); return m; };
+
   // --- Las cuatro cosas del contrato.
   const buena = cosas['piedra-buena'];
-  escena.add(piedraConCara(azar, buena.punto.clone().add(new THREE.Vector3(0.05, -0.5, 0.05)), [0.8, 0.62, 0.72], buena.punto, buena.normal, COLORES_PIEDRA[0]));
+  escena.add(pisable(piedraConCara(azar, buena.punto.clone().add(new THREE.Vector3(0.05, -0.5, 0.05)), [0.8, 0.62, 0.72], buena.punto, buena.normal, COLORES_PIEDRA[0])));
 
   // La grieta: entre la piedra buena y otra al este, con una laja encima. Cabe para dos.
   const grieta = cosas.grieta;
   const alEste = grieta.punto.clone().add(new THREE.Vector3(0.86, 0.1, -0.1));
   const piedraEste = piedraSuelta(azar, alEste, [0.68, 0.58, 0.95], COLORES_PIEDRA[1]);
   piedraEste.rotation.y = 0; // sin giro al azar: su cara oeste es la pared de la grieta
-  escena.add(piedraEste);
+  escena.add(pisable(piedraEste));
   const laja = piedraSuelta(azar, grieta.punto.clone().add(new THREE.Vector3(0.2, 0.52, -0.1)), [0.7, 0.14, 0.65], COLORES_PIEDRA[3]);
   laja.rotation.set(0, 0, 0.12);
   escena.add(laja);
@@ -303,17 +308,17 @@ export async function crearEscena(urlLugar) {
 
   // La piedra peor: una laja baja que mira al oeste-suroeste.
   const peor = cosas['piedra-peor'];
-  escena.add(piedraConCara(azar, peor.punto.clone().add(new THREE.Vector3(0, -0.32, 0)), [0.75, 0.42, 0.6], peor.punto, peor.normal, COLORES_PIEDRA[2]));
+  escena.add(pisable(piedraConCara(azar, peor.punto.clone().add(new THREE.Vector3(0, -0.32, 0)), [0.75, 0.42, 0.6], peor.punto, peor.normal, COLORES_PIEDRA[2])));
 
   // El peñasco alto, entre la peor y la sombra: le tapa la mañana a la peor y la tarde a la
   // sombra. Es decorado: no está en el contrato.
   const alto = new THREE.Vector3(-0.39, 0.95, -1.29);
-  escena.add(piedraSuelta(azar, alto.clone().setY(0.55), [1.0, 0.95, 0.85], COLORES_PIEDRA[4]));
+  escena.add(pisable(piedraSuelta(azar, alto.clone().setY(0.55), [1.0, 0.95, 0.85], COLORES_PIEDRA[4])));
   // La saliente que da la sombra: una laja apoyada en el peñasco, volada hacia el noreste.
   const sombra = cosas.sombra;
   // Se apoya en el peñasco alto y en una piedra al norte-noreste de la sombra: un abrigo de
   // roca. La del norte no le quita el sol de la mañana, que viene del este.
-  escena.add(piedraSuelta(azar, sombra.punto.clone().add(new THREE.Vector3(0.3, 0.35, -0.85)), [0.55, 0.75, 0.5], COLORES_PIEDRA[2]));
+  escena.add(pisable(piedraSuelta(azar, sombra.punto.clone().add(new THREE.Vector3(0.3, 0.35, -0.85)), [0.55, 0.75, 0.5], COLORES_PIEDRA[2])));
   const saliente = piedraSuelta(azar, sombra.punto.clone().add(new THREE.Vector3(-0.25, 1.12, -0.05)), [0.62, 0.2, 0.78], COLORES_PIEDRA[3]);
   saliente.rotation.set(0.06, 0, -0.1);
   escena.add(saliente);
@@ -325,7 +330,8 @@ export async function crearEscena(urlLugar) {
     [-6.0, -3.5, 1.0], [-1.6, 0.4, 0.18], [0.7, 0.9, 0.15], [3.2, 2.6, 0.22],
   ];
   for (const [e, n, r] of sueltas) {
-    escena.add(piedraSuelta(azar, new THREE.Vector3(e, r * 0.25, -n), [r * 1.2, r * 0.8, r], color()));
+    const suelta = piedraSuelta(azar, new THREE.Vector3(e, r * 0.25, -n), [r * 1.2, r * 0.8, r], color());
+    escena.add(Math.hypot(e, n) < 5 ? pisable(suelta) : suelta);
   }
   // Piedritas: la grava gruesa del suelo.
   const piedritas = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 0), materialDePiedra('#8a6a52'), 400);
@@ -425,5 +431,6 @@ export async function crearEscena(urlLugar) {
     return { objeto: g.object.isInstancedMesh ? 'instancias' : g.object.geometry.type, centro: p.toArray().map((v) => +v.toFixed(2)), golpe: g.point.toArray().map((v) => +v.toFixed(2)), distancia: +g.distance.toFixed(2) };
   }
 
-  return { escena, sol, luzDelCielo, cosas, leDaElSol, quienTapa, sierras };
+  for (const r of rocas) r.updateMatrixWorld();
+  return { escena, sol, luzDelCielo, cosas, leDaElSol, quienTapa, sierras, rocas, alturaDelTerreno };
 }
