@@ -27,3 +27,8 @@ La luz y el cielo quedan para después.
 
 1. ~~Que el rincón tenga más sentido, y desde dónde se mira.~~ Resuelto con [[v-0015-el-rincon-junto|V-0015]]. Lo que decía: Con los lagartos provisionales se vio que desde 1.15 m casi no se ven: las caras están en lo alto de las piedras. Lectura de Claude: hoy son bolas sueltas sobre arena plana, y la laja del abrigo parece un hongo. En Signal Hill (b1, b2) es un montón de peñascos apoyados unos en otros, que sale de una ladera de grava. Recomendación: rehacerlo así, con las cuatro cosas en el mismo sitio, después de los lagartos.
 2. **Cómo se deja ver qué tan caliente está cada piedra**: en la escena, en el panel del taller o en los dos.
+3. **La visión nocturna, lo que falta** (Kendry, 2026-12-11, anotado para después):
+   - algo en pantalla que diga que está prendida;
+   - parpadea un poco: revisar si es el grano o la entrada y salida con la claridad del cielo;
+   - una manera de apagarla desde la vista, no solo con `?vision=no`.
+4. **Los rayos**: la simulación da `rayos` (`no`, `lejos`, `cerca`) y la vista solo lo escribe en el panel. Recomendación: destellos en las nubes y la cortina de lluvia del horizonte cuando es `lejos`, y un destello de toda la escena con su rayo cuando es `cerca`; sin trueno. Espera el sí de Kendry.

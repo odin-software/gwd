@@ -474,9 +474,26 @@ export function crearLagarto(especie, superficie, semilla) {
   const CUELLO = THREE.MathUtils.degToRad(50);
   const DOBLEZ = THREE.MathUtils.degToRad(Math.min(30, 220 / (N - 1))); // la columna entera dobla hasta ~220°: una C, no un pliegue
   const PENDIENTE = 0.92; // hasta ~67° entre tramos: con 44° el cuerpo se metía en la piedra al bajar caras empinadas
-  function ajustarTramo(p, a, n, na) {
+  // El rastro de la nuca: por dónde pasó la cabeza (cada medio tramo, lo que mide el cuerpo y
+  // algo más). Un punto del cuerpo solo sube una pared si la cabeza pasó por ahí: si no (la cola
+  // que cae sobre la arista de una piedra al girar), se queda abajo y se mete en la piedra, donde
+  // no se ve, en vez de pararse como un palo (Kendry, 2026-12-11: "en esa esquina está lo de que
+  // está vertical").
+  let rastro = [];
+  function anotarRastro() {
+    const c = columna[0], u = rastro[rastro.length - 1];
+    if (u && Math.hypot(c.x - u.x, c.z - u.z) < tramo * 0.5) return;
+    rastro.push(c.clone());
+    if (rastro.length > 2 * N + 8) rastro.shift();
+  }
+  function pisado(p) {
+    for (const r of rastro) if (Math.abs(r.x - p.x) < 0.05 && Math.abs(r.z - p.z) < 0.05 && Math.abs(r.y - p.y) < 0.08) return true;
+    return false;
+  }
+  function ajustarTramo(p, a, n, na, conRastro = false) {
     let dy = p.y - a.y;
     const lim = tramo * PENDIENTE;
+    if (conRastro && dy > lim * 0.5 && !pisado(p)) { dy = Math.min(dy, tramo * 0.15); if (n && na) n.copy(na); }
     if (Math.abs(dy) > lim) { dy = Math.sign(dy) * lim; if (n && na) n.copy(na); }
     let hx = p.x - a.x, hz = p.z - a.z;
     const h = Math.hypot(hx, hz);
@@ -494,6 +511,7 @@ export function crearLagarto(especie, superficie, semilla) {
       if (i > 0) ajustarTramo(columna[i], columna[i - 1], normales[i], normales[i - 1]);
     }
     camino = [];
+    rastro = columna.map((c) => c.clone()).reverse();
     calcularCentro(0);
     for (const p of patas) p.plantado.copy(dondeDescansa(p));
     tomarCasa();
@@ -722,6 +740,7 @@ export function crearLagarto(especie, superficie, semilla) {
     }
     apoyar(columna[0], tmp);
     normales[0].lerp(tmp, Math.min(1, dt * 12)).normalize();
+    anotarRastro();
 
     // --- La columna: cada punto sigue al anterior a distancia fija, en 3D, y se vuelve a apoyar.
     for (let i = 1; i < N; i++) {
@@ -746,7 +765,7 @@ export function crearLagarto(especie, superficie, semilla) {
         apoyar(p, null);
       }
       apoyar(p, tmp);
-      ajustarTramo(p, a, tmp, normales[i - 1]);
+      ajustarTramo(p, a, tmp, normales[i - 1], true);
       normales[i].lerp(tmp, Math.min(1, dt * 12)).normalize();
     }
     // La curva se reparte entre varias vértebras: cada normal se promedia con las vecinas.
