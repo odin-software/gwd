@@ -31,4 +31,4 @@ La luz y el cielo quedan para después.
    - algo en pantalla que diga que está prendida;
    - parpadea un poco: revisar si es el grano o la entrada y salida con la claridad del cielo;
    - una manera de apagarla desde la vista, no solo con `?vision=no`.
-4. **Los rayos**: la simulación da `rayos` (`no`, `lejos`, `cerca`) y la vista solo lo escribe en el panel. Recomendación: destellos en las nubes y la cortina de lluvia del horizonte cuando es `lejos`, y un destello de toda la escena con su rayo cuando es `cerca`; sin trueno. Espera el sí de Kendry.
+4. **Los rayos**: construidos el 2026-12-11 como se propuso ([[2026-12-11-08-rayos|historial]]). Falta que Kendry los mire en vivo y diga si aprueba.

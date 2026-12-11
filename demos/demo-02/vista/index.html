@@ -10,7 +10,7 @@
   #caja { position: fixed; left: 12px; bottom: 12px; padding: 8px 10px; border-radius: 8px; background: rgba(16, 20, 28, 0.62); }
   #controles { display: flex; gap: 6px; margin-bottom: 6px; font: 12px system-ui, sans-serif; }
   #controles button, #controles select, #controles input { font: inherit; }
-  #camara-caja { font: 12px system-ui, sans-serif; margin-bottom: 6px; }
+  #camara-caja, #rayos-caja { font: 12px system-ui, sans-serif; margin-bottom: 6px; color: #eef1f5; }
   #camara-caja button, #camara-caja input { font: inherit; }
   #camara-caja code { font-size: 11px; user-select: all; }
   #taller { margin: 0; color: #eef1f5; font: 11px/1.45 ui-monospace, Menlo, monospace; white-space: pre; }
@@ -40,6 +40,16 @@
     <button id="camara-libre" type="button">Mover la cámara</button>
     <span id="camara-ayuda" hidden>arrastra: girar · rueda: acercar · clic derecho: correr · ancho del cuadro <input id="campo" type="range" min="25" max="90" step="1"> <span id="campo-valor"></span>°</span>
     <div id="camara-datos" hidden><code id="camara-texto"></code> <button id="camara-copiar" type="button">Copiar enlace</button> <button id="camara-volver" type="button">Volver a la de siempre</button></div>
+  </div>
+  <div id="rayos-caja">
+    Rayos <select id="rayos-modo" aria-label="Rayos">
+      <option value="">de la simulación</option>
+      <option value="no">ninguno</option>
+      <option value="lejos">lejos</option>
+      <option value="cerca">cerca</option>
+    </select>
+    <button id="rayo-ya" type="button" title="También con la tecla R">Uno ahora (R)</button>
+    cada <input id="rayos-cada" type="range" min="0.2" max="3" step="0.1" aria-label="Cada cuánto"> <span id="rayos-cada-valor"></span>
   </div>
   <pre id="taller"></pre>
 </div>

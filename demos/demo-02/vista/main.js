@@ -13,6 +13,7 @@
 
 import { floraConLaLuz } from './flora.js';
 import { crearVisionNocturna } from './vision-nocturna.js';
+import { crearRayos } from './rayos.js';
 import { actualizarVientoEnPlantas } from './viento-plantas.js';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
@@ -120,6 +121,14 @@ ajustarTamano();
 // De noche, la imagen de un visor nocturno (vision-nocturna.js). ?vision=no la apaga.
 const vision = crearVisionNocturna(render, { apagada: parametros.get('vision') === 'no' });
 
+// Los rayos (rayos.js). Para iterar cómo se ven: ?rayos=lejos|cerca los fuerza, la tecla R
+// dispara uno, y el panel trae lo mismo (y cada cuántos segundos).
+const rayos = crearRayos({ escena: partes.escena, camara, luzDelCielo: partes.luzDelCielo });
+let rayosForzados = ['no', 'lejos', 'cerca'].includes(parametros.get('rayos')) ? parametros.get('rayos') : null;
+window.addEventListener('keydown', (e) => {
+  if ((e.key === 'r' || e.key === 'R') && !(e.target instanceof HTMLInputElement)) rayos.disparar(rayos.modo === 'no' ? false : undefined);
+});
+
 const fuente = await crearFuente(parametros, reloj);
 if (fuente.tipo === 'sim') {
   // Lo que pide la dirección se le manda a la simulación como órdenes.
@@ -158,6 +167,21 @@ else {
   $('hora').value = '06:00';
   $('ritmo').value = String(reloj.ritmo);
 }
+// Los rayos, en el panel: forzarlos, dispararlos y cada cuánto.
+if ($('rayos-modo')) {
+  $('rayos-modo').value = rayosForzados || '';
+  $('rayos-modo').onchange = (e) => { rayosForzados = e.target.value || null; };
+  $('rayo-ya').onclick = () => rayos.disparar(rayos.modo === 'no' ? false : undefined);
+  const cada = $('rayos-cada'), valor = $('rayos-cada-valor');
+  const mostrarCada = () => { valor.textContent = `${rayos.ajustes.cadaLejos.toFixed(1)} / ${rayos.ajustes.cadaCerca.toFixed(1)} s`; };
+  cada.value = '1';
+  cada.oninput = () => {
+    rayos.ajustes.cadaLejos = 7 * Number(cada.value);
+    rayos.ajustes.cadaCerca = 4.5 * Number(cada.value);
+    mostrarCada();
+  };
+  mostrarCada();
+}
 let ultimoPanel = 0;
 function escribirPanel(d) {
   if (!panel.isConnected || performance.now() - ultimoPanel < 250) return;
@@ -165,7 +189,7 @@ function escribirPanel(d) {
   const h = Math.floor(d.minuto / 60), m = Math.floor(d.minuto % 60);
   const hora = `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
   const lineas = [`${fuente.fecha()} ${hora}  ·  ${fuente.tipo === 'sim' ? `simulación, ritmo ${reloj.ritmo}${reloj.pausado ? ', en pausa' : ''}` : 'sin simulación'}`];
-  if (d.temperatura !== undefined) lineas.push(`aire ${d.temperatura.toFixed(1)} °C  ·  nubes ${d.nubes.toFixed(2)}  ·  rayos ${d.rayos}`);
+  if (d.temperatura !== undefined) lineas.push(`aire ${d.temperatura.toFixed(1)} °C  ·  nubes ${d.nubes.toFixed(2)}  ·  rayos ${rayosForzados ? `${rayosForzados} (forzado)` : d.rayos}`);
   for (const c of d.cosas || []) lineas.push(`${c.nombre.padEnd(13)} sol ${c.sol.toFixed(2)}  ${c.calor.toFixed(1).padStart(5)} °C  ${c.entes.join(', ')}`);
   for (const e of d.entes || []) lineas.push(`${e.nombre.padEnd(11)} ${e.donde.padEnd(13)} ${e.hace.padEnd(13)} ${e.calor.toFixed(1).padStart(5)} °C  manda ${e.manda}${e.ante ? `  ante ${e.ante}` : ''}`);
   panel.textContent = lineas.join('\n');
@@ -194,6 +218,13 @@ function conVientoDeArriba(d, segundosSimulados) {
 }
 
 function pintar(d, dt, segundosSimulados) {
+  // Sin simulación y con los rayos forzados, la vista se pone una tormenta para que se vean
+  // (solo en el taller: con la simulación, la tormenta es la suya).
+  if (rayosForzados && rayosForzados !== 'no' && fuente.tipo !== 'sim' && !(d.lluvia_cerca || []).length) {
+    const lejos = rayosForzados === 'lejos';
+    d = { ...d, rayos: rayosForzados, nubes: Math.max(d.nubes, 0.55),
+      lluvia_cerca: [{ rumbo: lejos ? 12 : 20, distancia: lejos ? 28 : 7, fuerza: lejos ? 25 : 18 }] };
+  }
   const haciaSol = direccionDelSol(d.sol_altura, d.sol_rumbo);
   const colores = coloresDelMomento(d);
   const dia01 = claridad(d.sol_altura);
@@ -234,6 +265,7 @@ function pintar(d, dt, segundosSimulados) {
   partes.sierras.material.color.copy(sierra)
     .lerp(partes.escena.fog.color, Math.min(1, Math.max(0.35 + colores.tapado * 0.4, lluviaHastaLaSierra)));
 
+  rayos.actualizar(d, dt, dia01, fuente.fecha(), rayosForzados);
   lagartos.actualizar(d, dt);
   escribirPanel(d);
   vision.pintar(partes.escena, camara, dia01, dt);
@@ -339,7 +371,7 @@ function alturaDePiedra(x, z) {
   const g = rayoDeMedir.intersectObjects(partes.rocas, false)[0];
   return g ? +g.point.y.toFixed(3) : null;
 }
-window.vista = { THREE, alturaDePiedra, reloj, partes, camara, lagartos, horasDeSol, fuente: fuente.tipo, fecha: () => fuente.fecha(), listo: true, cuadros: 0, ocupada: () => fuente.ocupada() };
+window.vista = { rayos, THREE, alturaDePiedra, reloj, partes, camara, lagartos, horasDeSol, fuente: fuente.tipo, fecha: () => fuente.fecha(), listo: true, cuadros: 0, ocupada: () => fuente.ocupada() };
 requestAnimationFrame(cuadro);
 window.vista.quienTapa = (nombre, fechaPrueba, hora) => {
   const s = solEn(diaDelAno(fechaPrueba), hora * 60);
