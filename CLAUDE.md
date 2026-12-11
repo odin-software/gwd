@@ -32,12 +32,12 @@ Las sesiones comparten el repositorio, no la memoria. Trabajan en la misma carpe
 | Qué | Dueña |
 |---|---|
 | `vault/vision/`, `conceptos/`, `decisiones/d-*`, `preguntas/`, `demos/`, `inicio.md`, `CLAUDE.md`, y el contrato en `demos/<demo>/contrato/` | `master` |
-| `vault/visual/`, `vault/recursos/visual/` y la vista en `demos/<demo>/vista/` | `visual` |
+| `vault/visual/`, `vault/recursos/visual/`, la vista en `demos/<demo>/vista/` y la landing en `landing/` | `visual` |
 | La simulación en `demos/<demo>/sim/` y `vault/construccion/` | `chief-of-staff` |
 | `vault/arquitectura/` | `arquitecto` |
 | `vault/fuentes/` | Quien investiga: cada nota la escribe una sola sesión |
 
-Para que algo tuyo aparezca en `inicio.md` o en `CLAUDE.md`, pásale el texto a `master`.
+Para que algo tuyo aparezca en `inicio.md` o en `CLAUDE.md`, pásale el texto a `master`. Lo que la landing dice de GWD lo escribe `master` con Kendry y se lo pasa a `visual` con un encargo. La landing no se toca hasta cerrar el Demo 2 ([[d-0032-la-landing-es-de-visual|D-0032]]).
 
 **Lo que todas escriben se separa por sesión.**
 
