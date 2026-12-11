@@ -292,8 +292,8 @@ export async function crearEscena(urlLugar) {
 
   // La grieta: entre la piedra buena y otra al este, con una laja encima. Cabe para dos.
   const grieta = cosas.grieta;
-  const alEste = grieta.punto.clone().add(new THREE.Vector3(0.86, Math.min(0.1, buena.punto.y - grieta.punto.y - 0.35), -0.1));
-  const piedraEste = piedraSuelta(azar, alEste, [0.68, 0.44, 0.95], COLORES_PIEDRA[1]);
+  const alEste = grieta.punto.clone().add(new THREE.Vector3(0.6, Math.min(0.1, buena.punto.y - grieta.punto.y - 0.35), -0.1));
+  const piedraEste = piedraSuelta(azar, alEste, [0.42, 0.44, 0.6], COLORES_PIEDRA[1]);
   piedraEste.rotation.y = 0; // sin giro al azar: su cara oeste es la pared de la grieta
   escena.add(pisable(piedraEste));
   // La laja, por debajo de la cara de la piedra buena: si no, le quita el sol de la mañana.
@@ -312,17 +312,21 @@ export async function crearEscena(urlLugar) {
   const peor = cosas['piedra-peor'];
   escena.add(pisable(piedraConCara(azar, peor.punto.clone().add(new THREE.Vector3(0, -0.32, 0)), [0.75, 0.42, 0.6], peor.punto, peor.normal, COLORES_PIEDRA[2])));
 
-  // El peñasco alto, entre la peor y la sombra: le tapa la mañana a la peor y la tarde a la
-  // sombra. Es decorado: no está en el contrato.
-  const alto = new THREE.Vector3(-0.39, 0.95, -1.29);
-  escena.add(pisable(piedraSuelta(azar, alto.clone().setY(0.55), [1.0, 0.95, 0.85], COLORES_PIEDRA[4])));
-  // La sombra: un abrigo de roca. Un techo de laja volado hacia el sur, apoyado en una piedra al
-  // oeste, que tapa la tarde. Abierto al este, por donde entra el sol de la mañana, y abierto
-  // abajo por el sur: el sol nunca está ahí a menos de 25° de abril a septiembre, así que por
-  // esa ventana la cámara ve lo que hay debajo sin que entre el sol.
+  // El peñasco alto, al este de la peor: le tapa la mañana. Es decorado: no está en el
+  // contrato. A 0.9 m, angosto y alto: le tapa el sol de 45° a 120° hasta unos 40°, como pide
+  // la tapa de la peor, sin echarse encima de la piedra buena.
+  const alto = peor.punto.clone().add(new THREE.Vector3(0.89, 0, -0.13));
+  escena.add(pisable(piedraSuelta(azar, alto.clone().setY(0.5), [0.55, 0.8, 0.55], COLORES_PIEDRA[4])));
+  // La sombra: un abrigo de roca. Un techo de laja volado hacia el sur, apoyado en una piedra
+  // al oeste, que tapa la tarde, y otra detrás, al norte. Abierto al este, por donde entra el sol
+  // de la mañana, y abierto abajo por el sur y el suroeste: el sol nunca está ahí a menos de 25°
+  // de abril a septiembre, así que por esa ventana la cámara ve lo que hay debajo sin que entre
+  // el sol. La cámara tiene que quedar baja (menos de 25° sobre el abrigo): si viera adentro
+  // desde más arriba, por ahí también entraría el sol. La pared oeste es corta de norte a sur,
+  // para no tapar esa ventana.
   const sombra = cosas.sombra;
-  escena.add(pisable(piedraSuelta(azar, sombra.punto.clone().add(new THREE.Vector3(-0.72, 0.1, 0.05)), [0.42, 0.45, 0.75], COLORES_PIEDRA[2])));
-  escena.add(pisable(piedraSuelta(azar, sombra.punto.clone().add(new THREE.Vector3(-0.55, 0.05, 0.75)), [0.3, 0.38, 0.3], COLORES_PIEDRA[4])));
+  escena.add(pisable(piedraSuelta(azar, sombra.punto.clone().add(new THREE.Vector3(-0.72, 0.1, -0.2)), [0.42, 0.45, 0.42], COLORES_PIEDRA[2])));
+  escena.add(pisable(piedraSuelta(azar, sombra.punto.clone().add(new THREE.Vector3(-0.3, 0.05, -0.55)), [0.3, 0.38, 0.3], COLORES_PIEDRA[4])));
   const techo = piedraSuelta(azar, sombra.punto.clone().add(new THREE.Vector3(-0.55, 0.5, 0.3)), [0.78, 0.13, 0.8], COLORES_PIEDRA[3]);
   techo.rotation.set(-0.05, 0, 0.12);
   escena.add(techo);

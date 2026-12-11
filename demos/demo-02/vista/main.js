@@ -99,7 +99,8 @@ const panel = document.getElementById('taller');
 if (parametros.get('panel') === '0') document.getElementById('caja').remove();
 // Los controles: órdenes a la simulación (las ve todo el que mira).
 const $ = (id) => document.getElementById(id);
-if (fuente.tipo !== 'sim') $('controles').remove();
+if (!$('controles')) { /* ?panel=0: no hay controles */ }
+else if (fuente.tipo !== 'sim') $('controles').remove();
 else {
   $('pausa').onclick = () => fuente.orden({ orden: reloj.pausado ? 'seguir' : 'pausar' });
   $('ritmo').onchange = (e) => fuente.orden({ orden: 'ritmo', valor: Number(e.target.value) });

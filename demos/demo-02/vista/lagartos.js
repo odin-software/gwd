@@ -54,10 +54,11 @@ export function crearLagartos(escena, partes) {
     const c = cosas[donde];
     if (!c) return null;
     if (donde === 'grieta') {
-      // La boca da al sur (a la cámara). El chuckwalla deja la cabeza afuera (V-0014); el que
-      // entra segundo queda más adentro.
-      const adentro = indice * 0.2 + (especie === 'chuckwalla' ? 0 : 0.08);
-      return { x: c.punto.x + 0.02, z: c.punto.z + 0.12 - adentro, rumbo: -Math.PI };
+      // La boca da a donde mira la grieta (hacia la cámara). El chuckwalla deja la cabeza afuera
+      // (V-0014); el que entra segundo queda más adentro. Adentro es al revés de la boca.
+      const adentro = indice * 0.2 + (especie === 'chuckwalla' ? 0 : 0.08) - 0.12;
+      const boca = THREE.MathUtils.degToRad(c.mira);
+      return { x: c.punto.x - Math.sin(boca) * adentro, z: c.punto.z + Math.cos(boca) * adentro, rumbo: -boca };
     }
     // En una cara o en el suelo: de lado a la cámara, para que se lea la silueta (de frente, un
     // lagarto es una mancha). La cámara mira a 25°; de lado es a 115° (la cabeza a la derecha) o
