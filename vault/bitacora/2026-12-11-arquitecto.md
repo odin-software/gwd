@@ -59,3 +59,14 @@ Kendry: "si, aprobado". Quedó en [[a-0006-que-se-despliega-y-donde|A-0006]]. Pi
 ## 14. El DNS de gwd.systems, comprobado
 
 Kendry puso los registros. Desde 1.1.1.1, 8.8.8.8 y el nameserver de Cloudflare: `gwd.systems` → 159.203.72.137 y `www` → CNAME `gwd.systems`, sin proxy (la IP es la de `mimir`, no una de Cloudflare). `mimir` los resuelve a su propia IP, que es lo que mira el instalador antes de pedir el certificado. La Mac todavía tenía guardada la respuesta vacía de antes.
+
+## 15. gwd.systems publicado
+
+`chief-of-staff` hizo el primer deploy con Kendry (run 48879494874). Lo comprobé por mi cuenta contra la IP de `mimir`:
+- `/` da 200 y trae el `noindex`, y `robots.txt` da 200;
+- `www` da 301 con la ruta;
+- el certificado cubre `gwd.systems` y `www` hasta el 2027-03-11;
+- el día de hoy (`dias/2026-12-11.csv`) da 200;
+- `/vault/inicio.md` y `/CLAUDE.md` dan 404.
+
+Puse al día [[como-esta-organizado-hoy|Cómo está organizado todo hoy]].
