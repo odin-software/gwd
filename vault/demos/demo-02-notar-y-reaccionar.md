@@ -54,6 +54,10 @@ Kendry lo dio por cerrado el 2026-12-11: "sí, lo di por cerrado".
 
 Qué quedó hecho: los cuatro sistemas corren con el mismo motor del Demo 1 y otra configuración ([[m-0017-construir-el-demo-2|m-0017]], [[m-0020-dos-cambios-a-notar-y-reaccionar|m-0020]]); el clima de Tucson, contado contra su estación ([[m-0014-el-clima-de-tucson-contado|m-0014]], [[d-0028-lo-que-tucson-le-cambio-al-clima|D-0028]]); y la vista, con el rincón, los lagartos con esqueleto, los rayos y la visión nocturna (lo de `visual`, en `vault/visual/demo-02/`).
 
+## Después de cerrado
+
+Con [[d-0034-un-demo-es-una-sola-cosa-y-esta-vivo|D-0034]] el demo corre vivo todo el año. Fuera de abril a septiembre los entes siguen el mismo comportamiento; el invierno de los lagartos no está estudiado y se introduce después (Kendry, 2026-12-11).
+
 ## Lo que quedó pendiente, sin cerrar
 
 Como en el Demo 1, se cierra con esto anotado. Nada se miró junto con Kendry:

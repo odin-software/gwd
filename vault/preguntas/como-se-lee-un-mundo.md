@@ -20,6 +20,8 @@ El 2026-12-11:
 - **Se muestran las dos cosas:** qué hay y en qué estado está, y por qué pasa lo que pasa. Claude había recomendado el porqué; Kendry: "son más las dos cosas".
 - **El trabajo con `visual` va después de cerrar el Demo 2**, "para no distraernos".
 
+- **Interactuar es, primero, ver más hondo.** Kendry, el 2026-12-11: "el interactuar no necesariamente significa que hay que cambiar algo el que lo está viendo, pero sí, por lo menos que pueda ver un chin más deeper". "Quien mira nunca interviene" sigue siendo la regla por ahora; puede haber mundos interactivos más adelante.
+
 ## Lo propuesto por Claude, sin aprobar
 
 Kendry lo oyó y no lo objetó, pero no dijo que sí.

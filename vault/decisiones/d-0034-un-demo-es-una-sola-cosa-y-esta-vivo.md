@@ -41,9 +41,9 @@ Sobre la página, Kendry: "hay mundos y ya, y se ven bien, pueden ser interactiv
 ## Lo que trae
 
 - En público no se salta de fecha: hay un solo "ahora" para todos.
-- El Demo 2 solo se comprobó de abril a septiembre. Vivo todo el año, hay que ver qué hacen los entes en invierno.
+- El Demo 2 solo se comprobó de abril a septiembre. **Vivo todo el año, sus entes siguen el mismo comportamiento;** el invierno se introduce después. Kendry, el 2026-12-11: "que sigan el mismo comportamiento y ya. Y el invierno lo introducimos luego."
 - Lo que se mide en el servidor antes de abrir: la memoria de cada simulación (12 a 19 MB medidos por `arquitecto` en la Mac).
 
 ## Lo que queda abierto
 
-- **"Quien mira nunca interviene" como principio.** Sale de la página. Si sigue siendo regla de GWD o los mundos "pueden ser interactivos o no" es una pregunta para la visión, sin decidir.
+- Nada. **"Quien mira nunca interviene" sigue siendo la regla, por ahora**, aunque ya no se diga en la página. Kendry, el 2026-12-11: "Sí sigue siendo la regla por ahora, pero no significa que en el futuro [no] habrá mundos con los cuales tú puedes interactuar. Pero el interactuar no necesariamente significa que hay que cambiar algo el que lo está viendo, pero sí, por lo menos que pueda ver un chin más deeper." O sea: interactuar es, primero, ver más hondo; está en [[como-se-lee-un-mundo|¿Cómo se lee un mundo?]].
