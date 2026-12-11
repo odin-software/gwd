@@ -78,3 +78,7 @@ Puse al día [[como-esta-organizado-hoy|Cómo está organizado todo hoy]].
 ## 17. a-0007: el cielo del Demo 2 todo el año
 
 `chief-of-staff` encontró que el mundo del Demo 2 sí calcula fuera de abril a septiembre (`tucson.json` trae los 12 meses), pero el servidor contesta 400 fuera de la temporada. Escogí su opción A: abrir solo `/dia` a todo el año, para que `cmd/dias` siga siendo igual a su ruta. Le avisé a `master`, porque toca lo que sirve el Demo 2.
+
+## 18. a-0007: el invierno del Demo 2
+
+`visual` pidió (por `chief-of-staff`) que fuera de la temporada las tres series contesten un CSV vacío en vez de 400. Dije que sí, con un cambio. `/dia-cerca` es cielo y el clima lo calcula, así que va con datos de verdad todo el año. Solo cosas y entes quedan vacíos, y vacío quiere decir "no se simula", no "no hay". Qué ve la vista en invierno sigue siendo de `master` con Kendry.
