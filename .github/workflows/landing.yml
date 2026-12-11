@@ -12,6 +12,9 @@ on:
       - 'motor/**'
       - 'demos/demo-01/sim/**'
       - 'demos/demo-02/sim/**'
+      - 'demos/demo-01/vista/**'
+      - 'demos/demo-02/vista/**'
+      - 'demos/demo-02/contrato/lugar.json'
       - '.github/workflows/landing.yml'
       - 'despliegue/gwd-systems/comprobar-dist.sh'
   schedule:
