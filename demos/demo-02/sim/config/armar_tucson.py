@@ -14,8 +14,10 @@ Fuentes (todas dentro del repositorio):
   motor/clima/corte_por_hora.py).
 
 Las épocas: primavera (abr-jun) y monzón (jul-sep), que son las del Demo 2, e invierno (oct-mar).
-El invierno está fuera del demo: se cuenta con el mismo método para que la simulación corra el año
-entero, pero nadie lo comparó con nada y la forma no le queda (lloviznas de días).
+El invierno se contó en m-0014 con el mismo método y se comparó con la estación en m-0021
+(vault/construccion/investigacion/m-0021/el-ano-entero-de-tucson.md): la lluvia de cada mes, los
+días con lluvia, cuánto dura y las temperaturas medias cuadran; lo que no cupo (las heladas, el frío
+detrás de los frentes) está dicho allá.
 
 Uso, desde la raíz del repositorio:  python3 demos/demo-02/sim/config/armar_tucson.py
 """
@@ -55,9 +57,15 @@ CLASES = [
      "lo_fuerte_minutos": [8, 18], "recio_minutos": [15, 40], "nivel_recio": 4.5},
 ]
 FUERTE_MINIMA_HORAS = 1
-# Regla 2, punto 7: el agua por mes, puesta para que la simulación dé la lluvia de 2005-2025 en
-# abril a septiembre (ghcn_diario: abr 4.3, may 4.1, jun 7.3, jul 74.4, ago 45.8, sep 28.5 mm).
-AGUA_POR_MES = [1, 1, 1, 0.6, 1.4, 0.65, 1.22, 0.7, 0.85, 1, 1, 1]
+# Regla 2, punto 7: el agua por mes, puesta para que la simulación dé la lluvia de 2005-2025
+# (ghcn_diario: abr 4.3, may 4.1, jun 7.3, jul 74.4, ago 45.8, sep 28.5 mm, de m-0014; nov 11.6,
+# dic 22.9, ene 21.3, feb 16.8, de m-0021). En invierno llueve el número de veces de la estación,
+# pero cada aguacero dejaba de 20 a 45 % más agua; se baja aquí.
+# Marzo y octubre se quedan en 1 (marzo da 16 mm contra 9.9, octubre 15 contra 12.5): su número
+# llega, por el paso suave entre mitades de mes, al 1-15 de abril y al 16-30 de septiembre, y el
+# Demo 2 no cambia. Con marzo 0.52 y octubre 0.78 cuadran los dos, y abril pasa de 4.9 a 4.5 mm y
+# septiembre de 26.9 a 26.0 (m-0021): es una decisión de master.
+AGUA_POR_MES = [0.86, 0.61, 1, 0.6, 1.4, 0.65, 1.22, 0.7, 0.85, 1, 0.79, 0.7]
 # Regla 4, punto 3: cuánto baja la máxima un día de temporal. Lo medido en días sin lluvia no se
 # puede contar (casi no hay temporal sin lluvia); se ajusta para que la máxima media de los días de
 # temporal dé la medida, con el corte del aguacero aparte (como Santo Domingo, m-0009).
@@ -77,9 +85,12 @@ ARRASTRE_TEMPERATURA = 0.7
 # Regla 2, punto 7, el de los rayos (m-0016, D-0028): qué parte de los aguaceros, de aquí y de
 # cerca, trae rayos; igual para los tres ánimos. Se ajusta para que las tardes con rayos y lluvia
 # aquí den las de la estación (r_rayos_por_mes.csv, 2007-2025): en el monzón la trae casi todo
-# aguacero; en primavera, la mitad (abril a junio: 0.5, 0.7 y 1.8 tardes al mes); el invierno está
-# fuera del demo y se deja bajo. Cerca es a menos de 16 km, la misma vara del ánimo cargado.
-RAYOS = {"cerca_km": 16, "por_epoca": {"primavera": 0.5, "monzon": 1.0, "invierno": 0.15}}
+# aguacero; en primavera, la mitad (abril a junio: 0.5, 0.7 y 1.8 tardes al mes). En invierno
+# (m-0021) va por ánimo: el cargado, que es casi siempre de octubre (la cola del monzón), 0.6; los
+# otros dos, 0.1. Así octubre a marzo dan 4.2 tardes al año con rayos y lluvia aquí (estación: 4.1;
+# octubre 1.4 contra 1.5). Cerca es a menos de 16 km, la misma vara del ánimo cargado.
+RAYOS = {"cerca_km": 16, "por_epoca": {"primavera": 0.5, "monzon": 1.0, "invierno": 0.1},
+         "invierno_cargado": 0.6}
 
 
 def leer(nombre):
@@ -340,7 +351,9 @@ config = {
             "clases": CLASES,
             "agua_por_mes": AGUA_POR_MES,
             "rayos": {"cerca_km": RAYOS["cerca_km"],
-                      "parte": {a: dict(RAYOS["por_epoca"]) for a in ANIMOS}},
+                      "parte": {a: dict(RAYOS["por_epoca"], **({"invierno": RAYOS["invierno_cargado"]}
+                                                               if a == "cargado" else {}))
+                                for a in ANIMOS}},
             "forma": {
                 # Como Santo Domingo, salvo la entrada (más floja: la ligera de Tucson casi no deja
                 # agua) y la cola (sin medir: ninguna en primavera, poca en el monzón).

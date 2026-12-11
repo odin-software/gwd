@@ -1026,8 +1026,8 @@
     }
    ],
    "agua_por_mes": [
-    1,
-    1,
+    0.86,
+    0.61,
     1,
     0.6,
     1.4,
@@ -1036,8 +1036,8 @@
     0.7,
     0.85,
     1,
-    1,
-    1
+    0.79,
+    0.7
    ],
    "rayos": {
     "cerca_km": 16,
@@ -1045,17 +1045,17 @@
      "tranquilo": {
       "primavera": 0.5,
       "monzon": 1.0,
-      "invierno": 0.15
+      "invierno": 0.1
      },
      "cargado": {
       "primavera": 0.5,
       "monzon": 1.0,
-      "invierno": 0.15
+      "invierno": 0.6
      },
      "temporal": {
       "primavera": 0.5,
       "monzon": 1.0,
-      "invierno": 0.15
+      "invierno": 0.1
      }
     }
    },
