@@ -124,7 +124,11 @@ function colorEn(tramos, t) {
 // altura y la normal de lo que hay ahí: lo más alto entre el suelo y las piedras.
 // huecos: [{ x, z, radio, techo }]: dentro, el rayo baja desde `techo` y no desde arriba de
 // todo, así se encuentra el piso de una grieta y no el lomo de las piedras que la forman.
-export function crearSuperficie(alto, rocas, huecos = []) {
+// `zonas`: círculos { x, z, radio, sin } donde las piedras de `sin` no cuentan para el cuerpo.
+// En la grieta: si la cola cae sobre un bloque, se mete en él (no se ve) en vez de pararse por la
+// pared como un palo (Kendry, 2026-12-11). Los caminos no usan zonas: los bloques los rodean.
+export function crearSuperficie(alto, rocas, huecos = [], zonas = []) {
+  for (const z of zonas) z.rocas = rocas.filter((r) => !z.sin.includes(r));
   const rayo = new THREE.Raycaster();
   const desde = new THREE.Vector3();
   const abajo = new THREE.Vector3(0, -1, 0);
@@ -136,7 +140,9 @@ export function crearSuperficie(alto, rocas, huecos = []) {
     for (const h of huecos) if (Math.hypot(x - h.x, z - h.z) < h.radio) techo = h.techo;
     desde.set(x, techo, z);
     rayo.set(desde, abajo);
-    const g = rayo.intersectObjects(rocas, false)[0];
+    let contra = rocas;
+    for (const zo of zonas) if (Math.hypot(x - zo.x, z - zo.z) < zo.radio) contra = zo.rocas;
+    const g = rayo.intersectObjects(contra, false)[0];
     if (g && g.point.y > y) {
       salida.y = g.point.y;
       salida.normal.copy(g.face.normal).transformDirection(g.object.matrixWorld);
@@ -465,7 +471,7 @@ export function crearLagarto(especie, superficie, semilla) {
   // corrige en planta para que vuelva a medir lo mismo. Y el tramo no sube ni baja más de ~45°:
   // al borde de una piedra la altura de abajo salta al suelo y la cola colgaba vertical; así,
   // pasado el borde, la cola sigue tiesa en el aire.
-  const PENDIENTE = 0.7;
+  const PENDIENTE = 0.92; // hasta ~67° entre tramos: con 44° el cuerpo se metía en la piedra al bajar caras empinadas
   function ajustarTramo(p, a, n, na) {
     let dy = p.y - a.y;
     const lim = tramo * PENDIENTE;
@@ -690,11 +696,14 @@ export function crearLagarto(especie, superficie, semilla) {
       rumbo += Math.max(-dt * 5, Math.min(dt * 5, giro));
       // En una cuesta avanza menos en planta: lo que cuenta es el largo sobre la piedra.
       const cuesta = Math.max(0.35, normales[0].y);
-      const avance = Math.min(falta, rapidez * dt * Math.max(0.2, Math.cos(giro)) * cuesta);
+      // Si el punto le queda de lado o detrás, gira casi sin avanzar: si no, se pasaba de largo
+      // y tenía que dar la vuelta entera.
+      const avance = Math.min(falta, rapidez * dt * Math.max(0.03, Math.cos(giro)) * cuesta);
       nuca.x -= Math.sin(rumbo) * avance;
       nuca.z -= Math.cos(rumbo) * avance;
       fase += avance / cuesta / e.paso;
-      if (falta < 0.01) { camino.shift(); if (!camino.length) tomarCasa(); }
+      // Llegó: a 1 cm, o a 4 cm si el punto le quedó detrás (no se voltea por 2 cm).
+      if (falta < 0.01 || (falta < 0.04 && Math.cos(giro) < 0.3)) { camino.shift(); if (!camino.length) tomarCasa(); }
     } else {
       rapidez = 0;
       if (reacomodo) {

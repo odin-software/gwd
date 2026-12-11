@@ -30,7 +30,7 @@ Sigue baja (1.2 m). Visual le advirtió que, si la cámara mira desde arriba den
 ## Qué cambió con ella
 
 - El lado de perfil de los lagartos pasó a 102° y 282°, antes 115° y 295°.
-- El lugar donde van a comer se movió fuera del cuadro, a la derecha (4.8, 2.4). Antes quedaba a la vista y el lagarto desaparecía en medio del cuadro.
+- El lugar donde van a comer se movió fuera del cuadro, a la derecha (3.4, 1.6; primero en 4.8, 2.4, pero ahí había una mata). Antes quedaba a la vista y el lagarto desaparecía en medio del cuadro.
 - Los caminos prefieren lo que esta cámara ve (`caminos.js`).
 
 ![[aprobado-camara-kendry-10h00.jpg]]

@@ -34,12 +34,13 @@ export function crearCaminos({ superficie, alturaDelSuelo, rocas, camara, huecos
   }
   // Los huecos (la ranura de la grieta) no se ensanchan: son angostos a propósito, y la piedra de
   // los lados los cerraba. Y por fuera de la boca, un cuadrito libre para poder salir de frente.
+  const enHueco = new Uint8Array(nx * nz);
   for (const h of huecos) {
     const r = Math.ceil(h.radio / PASO) + 1;
     const [ci, ck] = celda(h.x, h.z);
     for (let k = ck - r; k <= ck + r; k++) for (let i = ci - r; i <= ci + r; i++) {
       if (i < 0 || k < 0 || i >= nx || k >= nz) continue;
-      if (Math.hypot(enX(i) - h.x, enZ(k) - h.z) <= h.radio + PASO * 0.5 && !piedra[idx(i, k)]) bloqueado[idx(i, k)] = 0;
+      if (Math.hypot(enX(i) - h.x, enZ(k) - h.z) <= h.radio + PASO * 0.5 && !piedra[idx(i, k)]) { bloqueado[idx(i, k)] = 0; enHueco[idx(i, k)] = 1; }
     }
   }
 
@@ -63,7 +64,7 @@ export function crearCaminos({ superficie, alturaDelSuelo, rocas, camara, huecos
 
   // --- A* entre dos cuadritos libres.
   const VEC = [[1, 0, 1], [-1, 0, 1], [0, 1, 1], [0, -1, 1], [1, 1, Math.SQRT2], [1, -1, Math.SQRT2], [-1, 1, Math.SQRT2], [-1, -1, Math.SQRT2]];
-  function estrella(a, b) {
+  function estrella(a, b, sinHuecos = false) {
     const n = nx * nz;
     const g = new Float32Array(n).fill(Infinity), de = new Int32Array(n).fill(-1), cerrado = new Uint8Array(n);
     const ia = idx(...a), ib = idx(...b);
@@ -85,7 +86,7 @@ export function crearCaminos({ superficie, alturaDelSuelo, rocas, camara, huecos
         const ii = i + di, kk = k + dk;
         if (ii < 0 || kk < 0 || ii >= nx || kk >= nz) continue;
         const jj = idx(ii, kk);
-        if (bloqueado[jj] && jj !== ib) continue;
+        if ((bloqueado[jj] || (sinHuecos && enHueco[jj])) && jj !== ib) continue;
         const costo = g[j] + c * (visto[jj] ? 1 : OCULTO);
         if (costo < g[jj]) { g[jj] = costo; de[jj] = j; f[jj] = costo + h(jj); abiertos.push(jj); }
       }
@@ -97,12 +98,13 @@ export function crearCaminos({ superficie, alturaDelSuelo, rocas, camara, huecos
   }
 
   // Recta libre entre dos puntos (cada 5 cm) y del mismo lado de la vista.
+  let evitarHuecos = false;
   function recta(a, b) {
     const n = Math.ceil(a.distanceTo(b) / 0.05);
     let vis = null;
     for (let s = 0; s <= n; s++) {
       const [i, k] = celda(a.x + (b.x - a.x) * s / n, a.y + (b.y - a.y) * s / n);
-      if (bloqueado[idx(i, k)]) return false;
+      if (bloqueado[idx(i, k)] || (evitarHuecos && enHueco[idx(i, k)])) return false;
       if (vis === null) vis = visto[idx(i, k)]; else if (visto[idx(i, k)] !== vis) return false;
     }
     return true;
@@ -124,34 +126,43 @@ export function crearCaminos({ superficie, alturaDelSuelo, rocas, camara, huecos
   // el suelo libre. Prefiere, a igual pendiente, ir hacia `hacia`.
   function bajada(p, hacia) {
     if (!elevado(p.x, p.y)) return [p.clone()];
+    // Cada dirección se recorre cada 4 cm mientras baja. Se descarta si vuelve a subir (pasaría
+    // por encima de otra piedra) o si llega a un hueco (la grieta no es suelo para bajar: Kendry
+    // vio al lagarto bajar por la pared del bloque derecho a la boca). Termina en suelo abierto.
     let mejor = null;
     for (let a = 0; a < 360; a += 10) {
       const r = THREE.MathUtils.degToRad(a);
       const dx = Math.sin(r), dz = -Math.cos(r);
-      let antes = superficie(p.x, p.y).y, peor = 0, s = 0.04, llega = null;
+      let antes = superficie(p.x, p.y).y, peor = 0, s = 0.04, llega = null, bajo = antes;
       for (; s < 1.6; s += 0.04) {
         const x = p.x + dx * s, z = p.y + dz * s;
         const y = superficie(x, z).y;
-        peor = Math.max(peor, Math.abs(y - antes) / 0.04);
+        if (y > bajo + 0.04) break;      // sube otra vez: otra piedra
+        bajo = Math.min(bajo, y);
+        peor = Math.max(peor, (antes - y) / 0.04);
         antes = y;
-        const [i, k] = celda(x, z);
-        if (!bloqueado[idx(i, k)]) { llega = new THREE.Vector2(x, z); break; }
+        const j = idx(...celda(x, z));
+        if (enHueco[j]) break;
+        if (!elevado(x, z) && !bloqueado[j]) { llega = new THREE.Vector2(x, z); break; }
       }
       if (!llega) continue;
       const rodeo = hacia ? 1 - (dx * (hacia.x - p.x) + dz * (hacia.y - p.y)) / (Math.hypot(hacia.x - p.x, hacia.y - p.y) || 1) : 0;
-      const nota = Math.atan(peor) + 0.25 * rodeo + 0.3 * s + (visto[idx(...celda(llega.x, llega.y))] ? 0 : 0.3);
-      if (!mejor || nota < mejor.nota) mejor = { nota, llega };
+      // La pendiente manda: una pared (más de ~60°) casi nunca gana.
+      const nota = Math.atan(peor) * (peor > 1.7 ? 4 : 1) + 0.25 * rodeo + 0.3 * s + (visto[idx(...celda(llega.x, llega.y))] ? 0 : 1.5); // bajar por detrás lo saca del cuadro (Kendry: "se va muy lejos")
+      if (!mejor || nota < mejor.nota) mejor = { nota, llega, peor };
     }
     return mejor ? [p.clone(), mejor.llega] : [p.clone()];
   }
 
   // El camino completo, en puntos { x, z }: de `desde` a `hasta`.
-  function entre(desde, hasta) {
+  // sinHuecos: no pasa por la grieta (para llegar a ella por atrás).
+  function entre(desde, hasta, { sinHuecos = false } = {}) {
     const a = new THREE.Vector2(desde.x, desde.z), b = new THREE.Vector2(hasta.x, hasta.z);
     const baja = bajada(a, b);
     const sube = bajada(b, baja[baja.length - 1]).reverse();
     const ca = celda(baja[baja.length - 1].x, baja[baja.length - 1].y), cb = celda(sube[0].x, sube[0].y);
-    const medio = estrella(ca, cb);
+    evitarHuecos = sinHuecos;
+    const medio = estrella(ca, cb, sinHuecos);
     const puntos = [...baja, ...(medio ? estirar(medio).slice(1, -1) : []), ...sube];
     // Sin puntos repetidos ni el de partida.
     const fuera = [];

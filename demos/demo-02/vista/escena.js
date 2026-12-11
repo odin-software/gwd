@@ -350,6 +350,7 @@ function piedraConCara(nombre, centro, radio, punto, normal, color) {
 function piedraSuelta(nombre, centro, radio, color, { colgada = false } = {}) {
   const azar = azarDePiedra(nombre, centro);
   const m = new THREE.Mesh(geometriaDePiedra(azar, { radio, color, suelo: -centro.y, colgada }), materialDeBloque());
+  m.name = nombre;
   m.position.copy(centro);
   m.rotation.y = azar() * Math.PI * 2;
   m.castShadow = m.receiveShadow = true;
