@@ -16,7 +16,7 @@ import { crearEscena, direccionDelSol, MIRADA, CAMARA, CABECEO } from './escena.
 import { diaDelAno, solEn } from './sol.js';
 import { crearCielo, coloresDelMomento, claridad, horizonteHacia } from '/motor/vista/cielo.js';
 import { crearNubes } from '/motor/vista/nubes.js';
-import { crearCortina, visibilidadConLluvia } from '/motor/vista/cortina.js';
+import { crearCortina, glslAguaceros, glslCortina, visibilidadConLluvia } from '/motor/vista/cortina.js';
 import { crearFuente } from './fuente.js';
 import { crearLagartos } from './lagartos.js';
 
@@ -61,6 +61,35 @@ partes.escena.traverse((o) => {
   if (o.material?.isMeshLambertMaterial && !o.material.userData.sinSombraDeNubes) nubes.sombrear(o.material);
 });
 partes.escena.add(cielo.malla);
+// La lluvia de lejos pasa delante de las sierras, como en el Demo 1 con sus montañas. Sin esto,
+// un aguacero entre el rincón y la sierra se pinta detrás de ella: la sierra queda nítida
+// delante de una pared gris, y la cortina se ve como un telón.
+partes.sierras.material.onBeforeCompile = (shader) => {
+  Object.assign(shader.uniforms, cortina.uniforms, {
+    ruidoNubes: nubes.uniforms.ruidoNubes, corrimiento: nubes.uniforms.corrimiento,
+    evolucion: nubes.uniforms.evolucion, baseNubes: nubes.uniforms.baseNubes,
+    haciaSolSierra: { value: new THREE.Vector3(0, 1, 0) },
+  });
+  cortina.haciaSolSierra = shader.uniforms.haciaSolSierra;
+  shader.vertexShader = shader.vertexShader
+    .replace('#include <common>', '#include <common>\nvarying vec3 vMundoSierra;')
+    .replace('#include <project_vertex>', '#include <project_vertex>\nvMundoSierra = (modelMatrix * vec4(transformed, 1.0)).xyz;');
+  shader.fragmentShader = shader.fragmentShader
+    .replace('#include <common>', `#include <common>
+      varying vec3 vMundoSierra;
+      uniform highp sampler3D ruidoNubes;
+      uniform vec2 corrimiento;
+      uniform float evolucion;
+      uniform float baseNubes;
+      uniform vec3 haciaSolSierra;
+      ${glslAguaceros}
+      ${glslCortina}`)
+    .replace('#include <opaque_fragment>', `#include <opaque_fragment>
+      vec3 haciaSierra = vMundoSierra - cameraPosition;
+      vec4 lluviaDelante = cortinaEn(cameraPosition, normalize(haciaSierra), length(haciaSierra), haciaSolSierra);
+      gl_FragColor.rgb = gl_FragColor.rgb * (1.0 - lluviaDelante.a) + lluviaDelante.rgb;`);
+};
+partes.sierras.material.needsUpdate = true;
 
 function ajustarTamano() {
   const ancho = window.innerWidth;
@@ -138,6 +167,7 @@ function pintar(d, dt, segundosSimulados) {
   nubes.actualizar(d, colores, haciaSol, dia01, segundosSimulados);
   const fuerzaSol = THREE.MathUtils.smoothstep(d.sol_altura, -3, 6);
   cortina.actualizar(d.lluvia || 0, (d.lluvia_cerca || []).map(aPlano), colores, fuerzaSol, dia01);
+  if (cortina.haciaSolSierra) cortina.haciaSolSierra.value.copy(haciaSol);
   const horizonteDeFrente = horizonteHacia(colores, haciaSol, MIRADA);
   // Un aguacero apaga la luz, con la misma regla del Demo 1: 0 sin lluvia, 0.3 con 2.8 mm/h, casi 1 con 28.
   const oscuro = 1 - Math.exp(-(d.lluvia || 0) / 8);
