@@ -46,11 +46,15 @@ export async function crearFuente(parametros, reloj) {
   }
 
   let ultimo = null; // los últimos datos de la simulación
+  let anterior = null; // los de antes, para pasar de unos a otros sin saltos
   let fecha;
   let pendientes = 0;
 
   function seguir(mensaje) {
-    if (mensaje.datos) ultimo = mensaje.datos;
+    if (mensaje.datos) {
+      if (ultimo && mensaje.datos.momento !== ultimo.momento) anterior = ultimo;
+      ultimo = mensaje.datos;
+    }
     const r = mensaje.reloj;
     const s = leerMomento(r.momento_exacto);
     reloj.pausado = r.pausado;
@@ -83,9 +87,25 @@ export async function crearFuente(parametros, reloj) {
     fecha: () => fecha,
     ocupada: () => pendientes > 0,
     // El sol, de la cuenta de Tucson con el reloj de la vista (suave); lo demás, de la simulación.
+    // Las nubes, la lluvia y el viento llegan minuto a minuto: la vista va de un dato al
+    // siguiente en ese minuto, como el Demo 1 entre renglón y renglón. Sin esto, cada minuto la
+    // capa de nubes cambia de golpe (una tormenta sube varios mm/h de un minuto a otro). Va un
+    // dato detrás de la simulación; tras un salto (ir_a) no se mezcla.
     datos(minuto) {
       const s = solEn(diaDelAno(fecha), minuto);
-      return { ...ultimo, minuto, sol_altura: s.altura, sol_rumbo: s.rumbo };
+      const d = { ...ultimo, minuto, sol_altura: s.altura, sol_rumbo: s.rumbo };
+      if (anterior) {
+        const enMinutos = (m) => Date.parse(`${m}:00Z`) / 60000;
+        const a = enMinutos(anterior.momento), u = enMinutos(ultimo.momento);
+        const ahora = Date.parse(`${fecha}T00:00:00Z`) / 60000 + minuto;
+        if (u > a && u - a <= 30) {
+          const t = Math.min(1, Math.max(0, (ahora - u) / (u - a)));
+          for (const k of ['nubes', 'lluvia', 'viento_fuerza']) {
+            if (typeof ultimo[k] === 'number' && typeof anterior[k] === 'number') d[k] = anterior[k] + (ultimo[k] - anterior[k]) * t;
+          }
+        }
+      }
+      return d;
     },
     orden,
   };

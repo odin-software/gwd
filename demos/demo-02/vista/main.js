@@ -16,7 +16,7 @@ import { crearEscena, direccionDelSol, MIRADA, CAMARA, CABECEO } from './escena.
 import { diaDelAno, solEn } from './sol.js';
 import { crearCielo, coloresDelMomento, claridad, horizonteHacia } from '/motor/vista/cielo.js';
 import { crearNubes } from '/motor/vista/nubes.js';
-import { crearCortina } from '/motor/vista/cortina.js';
+import { crearCortina, visibilidadConLluvia } from '/motor/vista/cortina.js';
 import { crearFuente } from './fuente.js';
 import { crearLagartos } from './lagartos.js';
 
@@ -139,20 +139,34 @@ function pintar(d, dt, segundosSimulados) {
   const fuerzaSol = THREE.MathUtils.smoothstep(d.sol_altura, -3, 6);
   cortina.actualizar(d.lluvia || 0, (d.lluvia_cerca || []).map(aPlano), colores, fuerzaSol, dia01);
   const horizonteDeFrente = horizonteHacia(colores, haciaSol, MIRADA);
+  // Un aguacero apaga la luz, con la misma regla del Demo 1: 0 sin lluvia, 0.3 con 2.8 mm/h, casi 1 con 28.
+  const oscuro = 1 - Math.exp(-(d.lluvia || 0) / 8);
 
   const sobreHorizonte = THREE.MathUtils.smoothstep(d.sol_altura, -1, 4);
   partes.sol.position.copy(partes.sol.target.position).add(haciaSol.clone().multiplyScalar(60));
   partes.sol.color.copy(colores.luz);
-  partes.sol.intensity = 3.4 * sobreHorizonte * (1 - 0.85 * colores.tapado);
+  partes.sol.intensity = 3.4 * sobreHorizonte * (1 - 0.85 * colores.tapado) * (1 - 0.9 * oscuro);
 
   partes.luzDelCielo.color.copy(colores.cenit).lerp(new THREE.Color('#ffffff'), 0.35);
-  // Desde abajo rebota la luz de la grava, cálida.
-  partes.luzDelCielo.groundColor.set('#c4a47c').multiplyScalar(0.2 + 0.8 * dia01);
-  partes.luzDelCielo.intensity = (0.1 + 1.3 * dia01);
+  // Desde abajo rebota la luz de la grava, cálida. Con el cielo tapado la grava recibe menos
+  // sol, y rebota menos (como en el Demo 1).
+  partes.luzDelCielo.groundColor.set('#c4a47c').multiplyScalar(0.2 + 0.8 * dia01 * (1 - 0.5 * colores.tapado));
+  partes.luzDelCielo.intensity = (0.1 + 1.3 * dia01) * (1 - 0.5 * oscuro);
 
-  partes.escena.fog.color.copy(horizonteDeFrente);
+  // La distancia se tiñe del horizonte y, con lluvia, del gris de la cortina; con lluvia se
+  // cierra a lo que se ve a través de ella (la regla del Demo 1). Con el cielo despejado queda
+  // la bruma limpia del desierto de escena.js.
+  // El gris de la lluvia con algo del sol que la atraviesa, como la pinta la cortina del cielo.
+  const grisLluvia = cortina.uniforms.colorCortina.value.clone().add(cortina.uniforms.luzCortina.value.clone().multiplyScalar(0.25));
+  partes.escena.fog.color.copy(horizonteDeFrente).lerp(grisLluvia, colores.lluvia);
+  const neblina = 0.00012 + colores.tapado * 0.00008;
+  const nieblaDeLluvia = 1.73 / visibilidadConLluvia(d.lluvia || 0);
+  partes.escena.fog.density = Math.hypot(neblina, nieblaDeLluvia);
+  // Las sierras no llevan niebla (fog: false): la lluvia las borra aquí, a sus 7 km.
   const sierra = colorSierraNoche.clone().lerp(colorSierra, dia01);
-  partes.sierras.material.color.copy(sierra).lerp(horizonteDeFrente, 0.35 + colores.tapado * 0.4);
+  const lluviaHastaLaSierra = 1 - Math.exp(-((nieblaDeLluvia * 7000) ** 2));
+  partes.sierras.material.color.copy(sierra)
+    .lerp(partes.escena.fog.color, Math.min(1, Math.max(0.35 + colores.tapado * 0.4, lluviaHastaLaSierra)));
 
   lagartos.actualizar(d, dt);
   escribirPanel(d);
