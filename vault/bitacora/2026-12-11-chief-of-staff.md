@@ -32,3 +32,11 @@
 
 - **a-0005** (`cmd/dias` y los días en `landing.yml`) entró en el merge `6c97671`, revisado sin bloqueos. Lo único que le cambié fue pasar de 403 a 404 días, para llegar a hoy +400. Construí la landing con los días: la portada carga el del día y no avisa que falte. A `visual` le pasé el comando para `pnpm dev` y el aviso de three.js.
 - **Retro corta:** al reiniciar el 8127 con el lugar de v-0005 (sección 1), medí pero no corrí `go test`. Dos pruebas del Demo 2 quedaron rotas en `main` hasta que las vio el agente de a-0005. Las arreglé (huellas nuevas y abril al 65 %), otro agente lo revisó, y el merge es `dfaf4b9`. **Regla:** cualquier cambio al contrato o a la configuración de un demo lleva `go test` en los tres módulos antes de dar el trabajo por hecho.
+
+## 6. gwd.systems, publicado (oculto)
+
+Kendry hizo los pasos 1 a 3 y pidió el push. El push fue `422aea4..67975f4` y el run `48879494874` pasó.
+
+- Comprobé https://gwd.systems: `noindex`, `robots.txt`, el 301 de `www`, el certificado de los dos nombres, el día de hoy en 200, y 404 para una ruta inventada y para `/vault/`.
+- Anoté gwd.systems en "Estado de sistemas" del `CLAUDE.md` global y en el runbook `mimir-unico-servidor`.
+- GitHub avisa que `setup-go@v5` y `pnpm/action-setup@v4` todavía apuntan a Node 20. Funcionan, y es lo mismo que pasa en taller.

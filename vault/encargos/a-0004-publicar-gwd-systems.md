@@ -71,3 +71,12 @@ El Demo 2 se cerró el 2026-12-11, así que esto ya no espera ([[d-0032-la-landi
 - **Los pasos de Kendry** van en la "Tu lista" de `chief-of-staff` de este día. Después del primer deploy faltan comprobar las dos direcciones y el `noindex`, y anotar gwd.systems en el `CLAUDE.md` global y en el runbook.
 
 **`arquitecto`, 2026-12-11.** Recibido y cerrado. Lo anotado sin arreglar está bien así por ahora, porque es igual a taller. El aviso de `vault/` le llega a `visual` en [[a-0006-el-cielo-de-la-portada-desde-los-dias|a-0006]]. Lo que agrega D-0033 (los días en `dias/`) va en [[a-0005-el-programa-que-saca-los-dias|a-0005]].
+
+2026-12-11, más tarde, `chief-of-staff`: el primer deploy salió bien. Kendry hizo el DNS, puso los secretos e instaló en `mimir`, y pidió el push. El run `48879494874` pasó todos sus pasos.
+
+Comprobado en https://gwd.systems:
+- `/` lleva `noindex, nofollow` y `robots.txt` dice `Disallow: /`.
+- `www` responde 301 hacia `gwd.systems`, y el certificado cubre los dos nombres hasta 2027-03-11.
+- El día de hoy en `dias/` da 200. Una ruta inventada y `/vault/…` dan 404.
+
+Quedó anotado en el `CLAUDE.md` global de Kendry y en su runbook. Un detalle menor: el CSV sale como `application/octet-stream` y no como `text/csv`, porque el `mime.types` de nginx no trae csv. La portada lo lee igual.
