@@ -19,7 +19,8 @@ export const CAMARA = new THREE.Vector3(-1.55, 1.3, 4.1);
 export const CABECEO = -8;
 
 // Colores de Dixon (V-0013): piedra volcánica con barniz del desierto, grava ocre, verdes grises.
-const COLORES_PIEDRA = ['#7a4f3e', '#6e4636', '#835a45', '#6a4a3f', '#8a5f48'];
+// Pardo grisáceo, como el basalto con barniz de Signal Hill (referencias de las piedras, a1-a4).
+const COLORES_PIEDRA = ['#66503f', '#5e4b40', '#6f5848', '#584840', '#6c5443'];
 const COLOR_GRAVA = '#b89a72';
 const COLOR_LADERA = '#a88a66';
 const COLOR_SAGUARO = '#5f7a4a';
@@ -123,63 +124,212 @@ function crearSierras() {
   return malla;
 }
 
-// --- Una piedra: un bloque partido, como los de Signal Hill (referencias de las piedras, a1-a3).
-// Se toman puntos sobre un elipsoide y se cortan con planos de fractura: lo que sobresale de un
-// plano se aplasta contra él. La envolvente convexa de esos puntos da pocas caras grandes y
-// aristas vivas, no una bola abollada. Las caras de fractura son roca fresca, más clara y rosada;
-// las demás llevan el barniz, oscuras (a4). Si trae cara, la cara es una fractura más: queda
-// plana, en `punto` y mirando a `normal`.
-function geometriaDePiedra(azar, { radio = [1, 0.7, 1], cortes = 6, cara = null, color = '#7a4f3e' } = {}) {
+// --- Una piedra: un bloque partido y gastado, como los de Signal Hill (referencias de las
+// piedras, a1-a4). Tres pasos:
+// 1. La forma: puntos sobre un elipsoide cortados con planos de fractura; la envolvente convexa
+//    da las caras grandes y las aristas. Si trae cara (donde se echa un lagarto), es un corte más.
+// 2. El desgaste: cada triángulo se parte en muchos y se mueven con ruido. Las aristas se
+//    redondean un poco y la superficie queda picada, no lisa. Sobre la cara del lagarto, menos.
+// 3. El color y la textura: barniz oscuro arriba, roca fresca rosada en las fracturas, una banda
+//    más clara al pie (donde la piedra toca la tierra) y manchas; encima, una textura de grano y
+//    picaduras con relieve.
+const ruido3 = (() => {
+  const h = (x, y, z) => {
+    const s = Math.sin(x * 127.1 + y * 311.7 + z * 74.7) * 43758.5453;
+    return s - Math.floor(s);
+  };
+  const suave = (t) => t * t * (3 - 2 * t);
+  const valor = (x, y, z) => {
+    const xi = Math.floor(x), yi = Math.floor(y), zi = Math.floor(z);
+    const xf = suave(x - xi), yf = suave(y - yi), zf = suave(z - zi);
+    let r = 0;
+    for (let a = 0; a < 2; a++) for (let b = 0; b < 2; b++) for (let c = 0; c < 2; c++) {
+      r += h(xi + a, yi + b, zi + c) * (a ? xf : 1 - xf) * (b ? yf : 1 - yf) * (c ? zf : 1 - zf);
+    }
+    return r;
+  };
+  return (x, y, z, octavas = 4) => {
+    let r = 0, amp = 0.5, f = 1;
+    for (let o = 0; o < octavas; o++) { r += amp * (valor(x * f, y * f, z * f) * 2 - 1); amp *= 0.5; f *= 2.03; }
+    return r; // más o menos entre -1 y 1
+  };
+})();
+
+function partir(posiciones, veces) {
+  let p = posiciones;
+  for (let v = 0; v < veces; v++) {
+    const q = [];
+    for (let t = 0; t < p.length; t += 9) {
+      const a = p.slice(t, t + 3), b = p.slice(t + 3, t + 6), c = p.slice(t + 6, t + 9);
+      const m = (u, w) => [(u[0] + w[0]) / 2, (u[1] + w[1]) / 2, (u[2] + w[2]) / 2];
+      const ab = m(a, b), bc = m(b, c), ca = m(c, a);
+      q.push(...a, ...ab, ...ca, ...ab, ...b, ...bc, ...ca, ...bc, ...c, ...ab, ...bc, ...ca);
+    }
+    p = q;
+  }
+  return p;
+}
+
+function geometriaDePiedra(azar, { radio = [1, 0.7, 1], cortes = 9, cara = null, color = '#7a4f3e', suelo = -0.3 } = {}) {
   const r = new THREE.Vector3(...radio);
+  const tam = Math.max(...radio);
+  const semilla = azar() * 100;
+  // 1. La forma.
   const puntos = [];
-  for (let i = 0; i < 26; i++) {
+  for (let i = 0; i < 40; i++) {
     const u = azar() * 2 - 1, a = azar() * Math.PI * 2, s = Math.sqrt(1 - u * u);
     const f = 0.92 + azar() * 0.16;
     puntos.push(new THREE.Vector3(s * Math.cos(a) * f, u * f, s * Math.sin(a) * f).multiply(r));
   }
-  // Los planos de fractura: dirección al azar, a 55-85% del borde del elipsoide en esa dirección.
   const planos = [];
   for (let k = 0; k < cortes; k++) {
     const n = new THREE.Vector3(azar() - 0.5, (azar() - 0.5) * 0.8, azar() - 0.5).normalize();
     const borde = Math.sqrt((n.x * r.x) ** 2 + (n.y * r.y) ** 2 + (n.z * r.z) ** 2);
-    planos.push({ n, d: borde * (0.55 + azar() * 0.3), fresca: azar() < 0.6 });
+    planos.push({ n, d: borde * (0.58 + azar() * 0.3), fresca: azar() < 0.4 });
   }
-  if (cara) planos.push({ n: cara.normal.clone(), d: cara.punto.dot(cara.normal), fresca: false });
-  for (const p of puntos) {
-    for (const { n, d } of planos) {
-      const fuera = p.dot(n) - d;
-      if (fuera > 0) p.addScaledVector(n, -fuera);
+  if (cara) planos.push({ n: cara.normal.clone(), d: cara.punto.dot(cara.normal), fresca: false, cara: true });
+  for (const p of puntos) for (const { n, d } of planos) {
+    const fuera = p.dot(n) - d;
+    if (fuera > 0) p.addScaledVector(n, -fuera);
+  }
+  const envolvente = new ConvexGeometry(puntos);
+  // De qué plano viene cada triángulo de la envolvente (para el color).
+  const pe = envolvente.attributes.position.array, ne = envolvente.attributes.normal.array;
+  const deTri = [];
+  for (let t = 0; t < pe.length; t += 9) {
+    const n = new THREE.Vector3(ne[t], ne[t + 1], ne[t + 2]);
+    deTri.push(planos.find((q) => q.n.dot(n) > 0.995) ?? null);
+  }
+  // 2. El desgaste: partir y mover. Lo que se mueve depende solo de la posición, así los
+  // triángulos vecinos siguen pegados.
+  const veces = tam > 0.45 ? 4 : tam > 0.2 ? 3 : 2;
+  const pos = [];
+  const origen = [];
+  for (let t = 0; t < pe.length; t += 9) {
+    const sub = partir(Array.from(pe.slice(t, t + 9)), veces);
+    pos.push(...sub);
+    for (let k = 0; k < sub.length / 9; k++) origen.push(deTri[t / 9]);
+  }
+  const v = new THREE.Vector3(), haciaFuera = new THREE.Vector3(), elip = new THREE.Vector3();
+  const caraN = cara?.normal, caraD = cara ? cara.punto.dot(cara.normal) : 0;
+  for (let i = 0; i < pos.length; i += 3) {
+    v.set(pos[i], pos[i + 1], pos[i + 2]);
+    haciaFuera.copy(v).divide(r).normalize();
+    // Redondear las aristas: un poco hacia el elipsoide que las contiene.
+    elip.copy(haciaFuera).multiply(r);
+    const enCara = caraN ? Math.max(0, 1 - Math.abs(v.dot(caraN) - caraD) / (0.08 * tam)) : 0;
+    const redondeo = 0.05 * (1 - enCara);
+    if (elip.lengthSq() < v.lengthSq()) v.lerp(elip, redondeo);
+    // Picado: ruido fino y mediano hacia afuera.
+    const x = v.x / tam * 3 + semilla, y = v.y / tam * 3, z = v.z / tam * 3;
+    const n = ruido3(x, y, z, 5) * 0.045 * tam * (1 - 0.7 * enCara);
+    v.addScaledVector(haciaFuera, n);
+    pos[i] = v.x; pos[i + 1] = v.y; pos[i + 2] = v.z;
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.computeVertexNormals();
+  // 3. El color por vértice y las coordenadas de la textura (proyección por cara).
+  const base = new THREE.Color(color);
+  const barniz = base.clone().lerp(new THREE.Color('#2e2622'), 0.55);
+  const fresco = base.clone().lerp(new THREE.Color('#a8968c'), 0.7);
+  const pie = base.clone().lerp(new THREE.Color('#b89a72'), 0.35);
+  const colores = new Float32Array(pos.length);
+  const uv = new Float32Array((pos.length / 3) * 2);
+  const c = new THREE.Color(), a = new THREE.Vector3(), b = new THREE.Vector3(), d = new THREE.Vector3();
+  const escala = 1.6; // la textura se repite cada ~60 cm
+  for (let t = 0; t < pos.length; t += 9) {
+    a.fromArray(pos, t); b.fromArray(pos, t + 3); d.fromArray(pos, t + 6);
+    const n = b.clone().sub(a).cross(d.clone().sub(a)).normalize();
+    const ax = Math.abs(n.x), ay = Math.abs(n.y), az = Math.abs(n.z);
+    const plano = origen[t / 9];
+    for (let k = 0; k < 3; k++) {
+      const p = k === 0 ? a : k === 1 ? b : d;
+      // Barniz: más oscuro en lo que mira arriba; fractura fresca, rosada; manchas grandes.
+      c.copy(plano?.fresca ? fresco : base);
+      if (!plano?.fresca) c.lerp(barniz, THREE.MathUtils.clamp(n.y * 0.8 + 0.3, 0, 1));
+      const mancha = ruido3(p.x * 2.2 + semilla, p.y * 2.2, p.z * 2.2, 3);
+      c.multiplyScalar(0.9 + 0.3 * mancha);
+      // La banda del pie: los últimos ~10 cm sobre la tierra, más claros y terrosos.
+      const alto = p.y - suelo;
+      if (alto < 0.12) c.lerp(pie, (1 - alto / 0.12) * 0.7);
+      c.toArray(colores, t + k * 3);
+      // Proyección según hacia dónde mira el triángulo.
+      const [s, w] = ay > ax && ay > az ? [p.x, p.z] : ax > az ? [p.z, p.y] : [p.x, p.y];
+      uv[(t / 3 + k) * 2] = s * escala + semilla;
+      uv[(t / 3 + k) * 2 + 1] = w * escala;
     }
   }
-  const g = new ConvexGeometry(puntos);
-  // El color por cara: barniz o fractura fresca, con un poco de variación entre caras.
-  const base = new THREE.Color(color);
-  const fresco = base.clone().lerp(new THREE.Color('#d0a08a'), 0.6);
-  const normales = g.attributes.normal;
-  const colores = new Float32Array(normales.count * 3);
-  const n = new THREE.Vector3();
-  const c = new THREE.Color();
-  for (let t = 0; t < normales.count; t += 3) {
-    n.fromBufferAttribute(normales, t);
-    const plano = planos.find((q) => q.n.dot(n) > 0.995);
-    c.copy(plano?.fresca ? fresco : base).multiplyScalar(0.94 + azar() * 0.1);
-    for (let k = 0; k < 3; k++) c.toArray(colores, (t + k) * 3);
-  }
   g.setAttribute('color', new THREE.BufferAttribute(colores, 3));
+  g.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
   return g;
 }
+
+// La textura de la roca: grano, picaduras y vetas, en gris alrededor de 1 (multiplica el color
+// de cada vértice). La misma imagen da el relieve. Se repite sin costura.
+const texturaDeRoca = (() => {
+  const N = 512;
+  const lienzo = document.createElement('canvas');
+  lienzo.width = lienzo.height = N;
+  const ctx = lienzo.getContext('2d');
+  const img = ctx.createImageData(N, N);
+  // Ruido que se repite: en una rejilla que da la vuelta.
+  const rejilla = (celdas, semilla) => {
+    const val = new Float32Array(celdas * celdas);
+    let x = semilla;
+    for (let i = 0; i < val.length; i++) { x = (x * 16807) % 2147483647; val[i] = x / 2147483647; }
+    return (u, v) => {
+      const fx = u * celdas, fy = v * celdas;
+      const x0 = Math.floor(fx), y0 = Math.floor(fy);
+      const tx = fx - x0, ty = fy - y0;
+      const sx = tx * tx * (3 - 2 * tx), sy = ty * ty * (3 - 2 * ty);
+      const at = (i, j) => val[((j % celdas + celdas) % celdas) * celdas + ((i % celdas + celdas) % celdas)];
+      const a = at(x0, y0) + (at(x0 + 1, y0) - at(x0, y0)) * sx;
+      const b = at(x0, y0 + 1) + (at(x0 + 1, y0 + 1) - at(x0, y0 + 1)) * sx;
+      return a + (b - a) * sy;
+    };
+  };
+  const capas = [[8, 0.35, 11], [32, 0.25, 23], [128, 0.25, 37], [256, 0.15, 51]].map(([c, w, s]) => [rejilla(c, s), w]);
+  const vetas = rejilla(6, 71);
+  let semilla = 99;
+  const azar = () => { semilla = (semilla * 16807) % 2147483647; return semilla / 2147483647; };
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+    const u = x / N, v = y / N;
+    let g = 0;
+    for (const [f, w] of capas) g += f(u, v) * w;
+    // Vetas finas: líneas claras donde el ruido cruza un valor.
+    const veta = Math.abs(vetas(u, v) - 0.5) < 0.006 ? 0.18 : 0;
+    let k = 0.8 + (g - 0.5) * 0.8 + veta;
+    // Granos sueltos: oscuros (picaduras) y claros (cristales).
+    const z = azar();
+    if (z < 0.03) k -= 0.3; else if (z > 0.975) k += 0.3;
+    const i = (y * N + x) * 4;
+    img.data[i] = img.data[i + 1] = img.data[i + 2] = Math.max(0, Math.min(255, k * 255));
+    img.data[i + 3] = 255;
+  }
+  ctx.putImageData(img, 0, 0);
+  const t = new THREE.CanvasTexture(lienzo);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  t.colorSpace = THREE.SRGBColorSpace;
+  t.anisotropy = 4;
+  const relieve = new THREE.CanvasTexture(lienzo);
+  relieve.wrapS = relieve.wrapT = THREE.RepeatWrapping;
+  return { t, relieve };
+})();
 
 function materialDePiedra(color) {
   return new THREE.MeshLambertMaterial({ color, flatShading: true });
 }
 
 // Uno por piedra: las nubes le agregan su sombra a cada material.
-const materialDeBloque = () => new THREE.MeshLambertMaterial({ vertexColors: true, flatShading: true });
+const materialDeBloque = () => new THREE.MeshLambertMaterial({
+  vertexColors: true, map: texturaDeRoca.t, bumpMap: texturaDeRoca.relieve, bumpScale: 1.2,
+});
 
 // Pone una piedra en la escena para que su cara quede en `punto` mirando a `normal`.
 // centro: dónde va el centro de la piedra; radio: su tamaño.
 function piedraConCara(azar, centro, radio, punto, normal, color) {
-  const g = geometriaDePiedra(azar, { radio, color, cara: { punto: punto.clone().sub(centro), normal } });
+  const g = geometriaDePiedra(azar, { radio, color, suelo: -centro.y, cara: { punto: punto.clone().sub(centro), normal } });
   const m = new THREE.Mesh(g, materialDeBloque());
   m.position.copy(centro);
   m.castShadow = m.receiveShadow = true;
@@ -187,7 +337,7 @@ function piedraConCara(azar, centro, radio, punto, normal, color) {
 }
 
 function piedraSuelta(azar, centro, radio, color) {
-  const m = new THREE.Mesh(geometriaDePiedra(azar, { radio, color }), materialDeBloque());
+  const m = new THREE.Mesh(geometriaDePiedra(azar, { radio, color, suelo: -centro.y }), materialDeBloque());
   m.position.copy(centro);
   m.rotation.y = azar() * Math.PI * 2;
   m.castShadow = m.receiveShadow = true;

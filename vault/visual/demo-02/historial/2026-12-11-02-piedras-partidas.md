@@ -22,12 +22,12 @@ Antes, cada piedra era una esfera con bultos. Ahora es un bloque partido:
 
 La cara donde se echa un lagarto es una fractura más.
 
-| Antes, 16:00 | Ahora, 16:00 |
-|---|---|
+| Antes, 16:00                 | Ahora, 16:00             |
+| ---------------------------- | ------------------------ |
 | ![[bloques-antes-16h00.jpg]] | ![[bloques-1-16h00.jpg]] |
 
-| Ahora, 8:00 |
-|---|
+| Ahora, 8:00              |
+| ------------------------ |
 | ![[bloques-1-08h00.jpg]] |
 
 ## Lo que falta, y está roto mientras tanto
@@ -38,3 +38,34 @@ Esto es solo la forma de cada piedra. Lo que sigue:
 - **Por dónde caminan los lagartos.** Hasta que eso esté, siguen traspasando la laja.
 - **El sol.** Los bloques nuevos son más chicos que las bolas, así que hoy el sol que se dibuja no coincide con el archivo: la sombra recibe sol hasta las 12 o las 14, y la grieta, cinco minutos en septiembre. Se vuelve a cuadrar con el montón.
 - **El fondo oscuro de la grieta** (una caja negra) quedaba a la vista y se quitó. Vuelve con la grieta nueva.
+
+## Segunda vuelta: textura y desgaste
+
+Kendry, sobre la primera vuelta: "ok no mira, eso no pareen piedras reales, no tienen ni textura ni nada, no entiendo".
+
+![[kendry-no-parecen-piedras.png]]
+
+**Por qué:** eran sólidos lisos, con un solo color por cara. Una piedra real tiene grano, picaduras, aristas gastadas y manchas. En Signal Hill, además, es pardo grisácea y casi negra, no rojiza.
+
+**Qué se cambió:**
+- **Desgaste:** cada cara se parte en muchos triángulos, y estos se mueven con ruido. Las aristas quedan algo redondeadas y la superficie, picada. Sobre la cara donde se echa el lagarto, menos.
+- **Textura:** una imagen de grano, picaduras, cristales claros y vetas, con relieve.
+- **Color:**
+  - el barniz, más oscuro en lo que mira hacia arriba;
+  - las fracturas, grises y rosadas;
+  - manchas grandes;
+  - una banda más clara y terrosa en los últimos 10 cm sobre la tierra.
+- **La paleta**, de rojiza a pardo grisácea, como el basalto de las fotos.
+- **La forma**, con más cortes (9 en vez de 6), para que haya más caras planas.
+
+| 8:00 | 16:00 |
+|---|---|
+| ![[bloques-2-08h00.jpg]] | ![[bloques-2-16h00.jpg]] |
+
+De cerca, al lado de Signal Hill (a1):
+
+![[bloques-2-de-cerca-y-signal-hill.jpg]]
+
+**Sigue faltando** lo de arriba: el montón, la grieta, el abrigo, por dónde caminan los lagartos y volver a cuadrar el sol. La laja de la grieta y el techo de la sombra todavía son las placas de antes.
+
+**Lo que se nota ahora:** las piedras tienen más detalle que el resto de la escena. Los saguaros, el palo verde y el suelo siguen lisos, de pocas caras.
