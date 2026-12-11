@@ -37,3 +37,9 @@ Kendry preguntó cómo dividir el despliegue. Propuesta: [[propuesta-que-se-desp
 ## 9. El Demo 2 cerrado; publicar gwd.systems
 
 `master` avisó que Kendry cerró el Demo 2. Con eso se destraba la publicación. Mandé el encargo [[a-0004-publicar-gwd-systems|a-0004]] a `chief-of-staff`, copiando la manera de taller.odin.do: workflow por `landing/**`, `despliegue/gwd-systems/` en la raíz, comprobación de que nada del vault sale, y oculta a los buscadores hasta que Kendry diga "lanzamiento". De paso, `master` corrigió mi propuesta de la landing: el remoto sí existía. Lo arreglé en la nota.
+
+## 10. a-0004 hecho; D-0033
+
+`chief-of-staff` dejó lista la publicación de gwd.systems (merge `d9eb45f`, sin push), probada. Los pasos de Kendry están en su "Tu lista". La cerré.
+
+`master` y Kendry decidieron [[d-0033-la-portada-es-un-mundo|D-0033]]: la portada se queda con su escena, y su cielo sale de la simulación de Santo Domingo. Lo organicé en [[a-0005-los-dias-de-la-portada|A-0005]]: `cmd/dias` en el Demo 1, un CSV por día igual a `/dia`, calculados al construir, un año por delante con cron mensual, y la lista blanca abierta solo para `dias/`. Encargos a-0005 a `chief-of-staff` y a-0006 a `visual`.
