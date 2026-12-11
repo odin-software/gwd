@@ -9,7 +9,7 @@ A gwd.systems sale solo lo construido, `dist/`, y nunca el repositorio. Todavía
 ```sh
 pnpm install
 pnpm dev                                  # http://localhost:5173/
-pnpm dev --host 100.97.89.53              # para verla por Tailscale; nunca --host 0.0.0.0
+pnpm dev --host 100.97.89.53              # por Tailscale: http://100.97.89.53:5173/ (con la IP, no con el nombre); nunca 0.0.0.0
 ```
 
 Con `?h=16` se ve el cielo a esa hora del lugar.

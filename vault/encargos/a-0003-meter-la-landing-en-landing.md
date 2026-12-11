@@ -4,7 +4,7 @@ numero: a-0003
 fecha: 2026-12-11
 de: arquitecto
 para: chief-of-staff
-estado: abierto
+estado: respondido
 ---
 
 # Encargo a-0003 — Meter la landing en `landing/`
@@ -34,3 +34,11 @@ Copiar la landing que Kendry hizo en otra computadora (`/Users/kengru/Downloads/
 - Se contesta abajo con pocas líneas y se avisa a `arquitecto`.
 
 ## Respuesta
+
+2026-12-11, `chief-of-staff`. Hecho; entró a `main` en el merge `60d9b06`.
+
+- `landing/` tiene los 12 archivos del zip, idénticos byte a byte, y además `LEEME.md`. No entraron `node_modules/`, `dist/` ni `shots/`, porque los deja fuera su propio `.gitignore`. El `pnpm-lock.yaml` sí entró.
+- Para que se construyera no hubo que tocar nada. `pnpm install --frozen-lockfile && pnpm build` funciona en una copia limpia sacada con `git archive`, con Vite 8.4.2 y pnpm 10.23.0. En `dist/` solo quedan `index.html` y `assets/` (un JS, un CSS y las fuentes Geist): ningún `.md` ni nada de `vault/`. Vite avisa que el JS pesa 618 kB, más de 500 kB, pero es solo un aviso.
+- Las capturas salieron de su propio `scripts/shots.mjs`, sobre `vite preview` en 127.0.0.1, sin errores en la consola. Están en `vault/recursos/landing/2026-12-11-*.jpg`: el hero a las 6:54, a las 16:00 y a las 22:00, una sección del día y el celular.
+- Revisó otro agente y no encontró nada.
+- Una cosa para cuando se levante por Tailscale: Vite solo la abre por la IP, `http://100.97.89.53:5173/`. Por el nombre `rambo-studio…ts.net` la rechaza, porque no hay `vite.config` con `allowedHosts`. Lo anoté en el LEEME y no agregué la configuración, porque eso ya cambiaría la landing.
