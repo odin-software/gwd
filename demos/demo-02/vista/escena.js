@@ -59,12 +59,32 @@ function alturaDelTerreno(x, z) {
 // El terreno grande y grueso (9 km), debajo del suelo de detalle: baja donde está el suelo, para
 // no asomar por el arroyo, y va manchado de matorral y grava (suelo.js).
 function crearTerrenoLejano() {
-  const g = new THREE.PlaneGeometry(9000, 9000, 300, 300).rotateX(-Math.PI / 2);
+  const g = new THREE.PlaneGeometry(LADO_LEJANO, LADO_LEJANO, PASOS_LEJANO, PASOS_LEJANO).rotateX(-Math.PI / 2);
   const p = g.attributes.position;
   for (let i = 0; i < p.count; i++) p.setY(i, alturaLejana(p.getX(i), p.getZ(i)));
   g.computeVertexNormals();
   pintarTerrenoLejano(g);
   return new THREE.Mesh(g, new THREE.MeshLambertMaterial({ vertexColors: true }));
+}
+
+// La altura que de verdad tiene el terreno lejano donde se ve: su malla es de 30 m, y entre
+// vértice y vértice la recta se aparta hasta un metro de alturaLejana (las ondas del valle miden
+// de 90 a 140 m). Lo que se pone lejos se apoya aquí, no en la cuenta; dentro del suelo de detalle
+// (suelo.js, crearSuelo: x de -44 a 46, z de -71 a 12) manda el detalle.
+const LADO_LEJANO = 9000, PASOS_LEJANO = 300;
+function alturaEnLaMallaLejana(x, z) {
+  const celda = LADO_LEJANO / PASOS_LEJANO, m = LADO_LEJANO / 2;
+  const u = (x + m) / celda, v = (z + m) / celda;
+  const i = Math.floor(u), j = Math.floor(v), fx = u - i, fz = v - j;
+  const h = (a, b) => alturaLejana(-m + a * celda, -m + b * celda);
+  // PlaneGeometry parte cada celda por la diagonal de (i, j+1) a (i+1, j).
+  if (fx + fz <= 1) { const a = h(i, j); return a + (h(i + 1, j) - a) * fx + (h(i, j + 1) - a) * fz; }
+  const c = h(i + 1, j + 1);
+  return c + (h(i, j + 1) - c) * (1 - fx) + (h(i + 1, j) - c) * (1 - fz);
+}
+function alturaVisible(x, z) {
+  const enElDetalle = x > -44 && x < 45.5 && z > -71 && z < 11.5;
+  return enElDetalle ? alturaDelTerreno(x, z) : alturaEnLaMallaLejana(x, z);
 }
 
 // --- Las sierras lejanas, como silueta: [rumbo, grados sobre el horizonte]. Las Catalinas
@@ -558,14 +578,16 @@ export async function crearEscena(urlLugar) {
   const azarLejos = azarConSemilla(1912);
   const sagLejos = [], sagLejanos = [], matorralCerca = [];
   const geoArbusto = geometriaDeArbusto(azarConSemilla(5), 1);
-  const matorral = new THREE.InstancedMesh(geoArbusto, new THREE.MeshLambertMaterial({ color: COLORES_ARBUSTO[0] }), 2500);
+  const matorral = new THREE.InstancedMesh(geoArbusto, new THREE.MeshLambertMaterial({ color: '#ffffff' }), 2500);
+  // Blanco: el color de cada mata lo pone setColorAt, y three.js lo multiplica por el del material.
+  // Con el material en COLORES_ARBUSTO[0] el verde salía al cuadrado: las matas lejanas, casi negras.
   let nMatorral = 0;
   const colorArbusto = new THREE.Color();
   for (let i = 0; i < 9000; i++) {
     const r = MIRADA + (azarLejos() - 0.5) * 120;
     const d = Math.sqrt(30 * 30 + azarLejos() * (1600 * 1600 - 30 * 30));
     const p = desdeCamara(r, d);
-    const lugar = { x: p.x, y: alturaDelTerreno(p.x, p.z), z: p.z, giro: azarLejos() * 6.3 };
+    const lugar = { x: p.x, y: alturaVisible(p.x, p.z), z: p.z, giro: azarLejos() * 6.3 };
     const tipo = azarLejos();
     if (tipo < 0.09 && (d < 300 || azarLejos() < 0.25)) {
       lugar.escala = 0.55 + azarLejos() * 0.65;

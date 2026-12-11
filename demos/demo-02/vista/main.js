@@ -169,12 +169,30 @@ function escribirPanel(d) {
 const colorSierra = new THREE.Color('#7d7f9e');
 const colorSierraNoche = new THREE.Color('#151826');
 
+// Las nubes van con el viento de arriba, no con el del suelo. El del aeropuerto se calma (0 km/h)
+// cerca de 1 de cada 10 minutos de día, a ratos más de 40 minutos seguidos, y con él las nubes
+// se quedaban clavadas en el cielo mientras se deshacían en su sitio. Arriba el viento no se
+// calma con el suelo (sin verificar: falta el viento a 700 hPa de Tucson; en fuentes/por-investigar).
+// Aquí: el viento del suelo como vector, suavizado con una hora de la simulación, y nunca por
+// debajo de PISO_NUBES. El rumbo de antes se guarda mientras el vector es casi cero.
+const PISO_NUBES = 6; // km/h (con 12 casi todo el día quedaba en el piso: el viento mediano de día es 10.8), en la escala de viento_fuerza (nubes.js lo multiplica por 1.6)
+const arriba = { x: 0, z: 0, rumbo: null };
+function conVientoDeArriba(d, segundosSimulados) {
+  const r = THREE.MathUtils.degToRad(d.viento_rumbo ?? 200);
+  const x = Math.sin(r) * (d.viento_fuerza ?? 0), z = Math.cos(r) * (d.viento_fuerza ?? 0);
+  if (arriba.rumbo === null) { arriba.x = x; arriba.z = z; arriba.rumbo = d.viento_rumbo ?? 200; }
+  else { const k = 1 - Math.exp(-segundosSimulados / 3600); arriba.x += (x - arriba.x) * k; arriba.z += (z - arriba.z) * k; }
+  const fuerza = Math.hypot(arriba.x, arriba.z);
+  if (fuerza > 0.5) arriba.rumbo = (THREE.MathUtils.radToDeg(Math.atan2(arriba.x, arriba.z)) + 360) % 360;
+  return { ...d, viento_fuerza: Math.max(PISO_NUBES, fuerza), viento_rumbo: arriba.rumbo };
+}
+
 function pintar(d, dt, segundosSimulados) {
   const haciaSol = direccionDelSol(d.sol_altura, d.sol_rumbo);
   const colores = coloresDelMomento(d);
   const dia01 = claridad(d.sol_altura);
   cielo.actualizar(colores, haciaSol);
-  nubes.actualizar(d, colores, haciaSol, dia01, segundosSimulados);
+  nubes.actualizar(conVientoDeArriba(d, segundosSimulados), colores, haciaSol, dia01, segundosSimulados);
   const fuerzaSol = THREE.MathUtils.smoothstep(d.sol_altura, -3, 6);
   cortina.actualizar(d.lluvia || 0, (d.lluvia_cerca || []).map(aPlano), colores, fuerzaSol, dia01);
   if (cortina.haciaSolSierra) cortina.haciaSolSierra.value.copy(haciaSol);
