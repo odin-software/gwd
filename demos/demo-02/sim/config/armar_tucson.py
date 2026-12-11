@@ -58,14 +58,13 @@ CLASES = [
 ]
 FUERTE_MINIMA_HORAS = 1
 # Regla 2, punto 7: el agua por mes, puesta para que la simulación dé la lluvia de 2005-2025
-# (ghcn_diario: abr 4.3, may 4.1, jun 7.3, jul 74.4, ago 45.8, sep 28.5 mm, de m-0014; nov 11.6,
-# dic 22.9, ene 21.3, feb 16.8, de m-0021). En invierno llueve el número de veces de la estación,
-# pero cada aguacero dejaba de 20 a 45 % más agua; se baja aquí.
-# Marzo y octubre se quedan en 1 (marzo da 16 mm contra 9.9, octubre 15 contra 12.5): su número
-# llega, por el paso suave entre mitades de mes, al 1-15 de abril y al 16-30 de septiembre, y el
-# Demo 2 no cambia. Con marzo 0.52 y octubre 0.78 cuadran los dos, y abril pasa de 4.9 a 4.5 mm y
-# septiembre de 26.9 a 26.0 (m-0021): es una decisión de master.
-AGUA_POR_MES = [0.86, 0.61, 1, 0.6, 1.4, 0.65, 1.22, 0.7, 0.85, 1, 0.79, 0.7]
+# (ghcn_diario: abr 4.3, may 4.1, jun 7.3, jul 74.4, ago 45.8, sep 28.5 mm, de m-0014; oct 12.5,
+# nov 11.6, dic 22.9, ene 21.3, feb 16.8, mar 9.9, de m-0021). En invierno llueve el número de veces
+# de la estación, pero cada aguacero dejaba de 20 a 65 % más agua; se baja aquí. El número de marzo
+# llega, por el paso suave entre mitades de mes, al 1-15 de abril (y el de octubre al 16-30 de
+# septiembre): con m-0021 abril pasó de 4.9 a 4.5 mm y septiembre de 26.9 a 26.0, y cambió la
+# huella de abril del Demo 2. Los de abril a septiembre son los de m-0014, sin tocar.
+AGUA_POR_MES = [0.85, 0.68, 0.52, 0.6, 1.4, 0.65, 1.22, 0.7, 0.85, 0.78, 0.83, 0.69]
 # Regla 4, punto 3: cuánto baja la máxima un día de temporal. Lo medido en días sin lluvia no se
 # puede contar (casi no hay temporal sin lluvia); se ajusta para que la máxima media de los días de
 # temporal dé la medida, con el corte del aguacero aparte (como Santo Domingo, m-0009).

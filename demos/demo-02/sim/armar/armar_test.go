@@ -230,9 +230,10 @@ func TestNuncaCabenMasDeLosQueCaben(t *testing.T) {
 // cambió algún sistema o la configuración (y hay que sacarla de nuevo a propósito). Cambió con
 // m-0019 (el corte del aguacero por hora en el clima de Tucson del Demo 1), el mismo día, y otra
 // vez con m-0020 (no andar frío ya no compara calores; iguales en arm64 y amd64), y con v-0005
-// (el lugar nuevo del contrato, 2026-12-11; iguales en arm64 y amd64).
+// (el lugar nuevo del contrato, 2026-12-11; iguales en arm64 y amd64), y con m-0021, el agua de
+// marzo, que llega al 1-15 de abril (solo la de abril; iguales en arm64 y amd64).
 var huellas = map[string]string{
-	"2026-04-10": "01ac494de7377e578b257f7b6d49e4be11f81c0abbca8bfa0228b1bf219bcd51",
+	"2026-04-10": "40130ffc23cac45b4ebeb65b40cfebe615fbf67b2c07184b7e6c95445cdf9115",
 	"2026-08-10": "63d79ba9335e1714b2be1590182cf60e2d733835bf6a7e3797d1085cf562a2cc",
 }
 
