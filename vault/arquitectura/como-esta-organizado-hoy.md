@@ -6,7 +6,7 @@ fecha: 2026-12-09
 
 # Cómo está organizado todo hoy
 
-Foto del 2026-12-09, al día con `main` en `612f63d` (después de [[a-0002-el-motor-aparte-de-los-demos|A-0002]]). Se actualiza cada vez que cambia la organización. La foto de antes de la mudanza está en la historia de git de esta nota (commit `7ab9db5`).
+Foto al día con `main` en `60d9b06` (2026-12-11: el motor aparte, [[a-0002-el-motor-aparte-de-los-demos|A-0002]]; la landing, [[a-0004-la-landing-vive-en-el-repositorio|A-0004]]). Se actualiza cada vez que cambia la organización. La foto de antes de la mudanza está en la historia de git de esta nota (commit `7ab9db5`).
 
 ## Un repositorio
 
@@ -17,6 +17,7 @@ gwd/
 ├── CLAUDE.md
 ├── vault/                 la memoria del proyecto (Obsidian)
 ├── herramientas/lector/   el lector del vault (módulo Go gwd/herramientas/lector)
+├── landing/               la landing de gwd.systems (Vite + Three.js 0.187); dueña: visual (D-0032)
 ├── motor/                 los sistemas y lo que comparten
 │   ├── go.mod             módulo Go gwd/motor
 │   ├── comun/ tiempo/ clima/ mojarse/ calor/ notar/
@@ -60,8 +61,14 @@ gwd/
 
 Las vistas importan lo común como `/motor/vista/...`. Ningún servidor sirve la raíz del repositorio.
 
+## La landing
+
+`landing/` es la página de gwd.systems, tal como la trajo Kendry ([[a-0003-meter-la-landing-en-landing|a-0003]]). Es estática: `pnpm build` deja `dist/`, con `index.html` y `assets/`, y solo eso saldría a gwd.systems. No usa nada del motor: tiene su propio cielo y su sol, un clima de mentira y una copia de los números de Santo Domingo y Tucson. Juntarla con el motor viene después del Demo 2 (D-0032). No está publicada, y el repositorio no tiene remoto.
+
 ## Lo que queda flojo
 
 - **La regla de dónde se escucha está dos veces:** en `motor/taller` (Go) y en `motor/vista/servir.py` (Python).
 - **Pendientes de [[a-0003-lo-que-no-cupo-limpio-en-la-mudanza|A-0003]]:** el comentario de `lugar` nombra al Demo 2; unas pruebas de forma siguen en el Demo 1 con Santo Domingo.
+- **Three.js en dos versiones:** 0.187 por npm en la landing y 0.170 por CDN en las vistas. Se juntan cuando la landing use `motor/vista/`.
+- **El repositorio no tiene remoto:** todo GWD vive solo en esta Mac.
 - **Un mundo todavía no es solo su configuración** ([[d-0031-gwd-es-primero-para-kendry|D-0031]]): `armar` y el servidor de cada demo son código. Los pasos siguientes están en el [[arquitectura/index|índice]], para cuando un tercer demo muestre qué se repite.

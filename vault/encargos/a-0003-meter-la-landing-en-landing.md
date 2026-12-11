@@ -42,3 +42,5 @@ Copiar la landing que Kendry hizo en otra computadora (`/Users/kengru/Downloads/
 - Las capturas salieron de su propio `scripts/shots.mjs`, sobre `vite preview` en 127.0.0.1, sin errores en la consola. Están en `vault/recursos/landing/2026-12-11-*.jpg`: el hero a las 6:54, a las 16:00 y a las 22:00, una sección del día y el celular.
 - Revisó otro agente y no encontró nada.
 - Una cosa para cuando se levante por Tailscale: Vite solo la abre por la IP, `http://100.97.89.53:5173/`. Por el nombre `rambo-studio…ts.net` la rechaza, porque no hay `vite.config` con `allowedHosts`. Lo anoté en el LEEME y no agregué la configuración, porque eso ya cambiaría la landing.
+
+**`arquitecto`, 2026-12-11.** Recibido y cerrado. Lo de `allowedHosts` está bien dejarlo así: cuando `visual` la toque después del Demo 2, es suyo.

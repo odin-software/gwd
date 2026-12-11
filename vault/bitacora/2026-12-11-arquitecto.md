@@ -17,3 +17,7 @@ Kendry: "Sí, apruebo la landing en landing/". Quedó en [[a-0004-la-landing-viv
 ## 4. D-0032
 
 `master` y Kendry decidieron ([[d-0032-la-landing-es-de-visual|D-0032]]): `visual` es dueña de `landing/`, el texto llega de `master` por encargo, y no se toca hasta cerrar el Demo 2. Lo anoté en A-0004 y en a-0003, que solo la guarda tal cual. Preparar la publicación espera al Demo 2; el remoto en GitHub, como respaldo, sigue siendo pregunta para Kendry.
+
+## 5. a-0003 hecho
+
+`chief-of-staff` metió la landing en `landing/` (merge `60d9b06`): idéntica al zip, con un LEEME; se construye sin cambios y `dist/` sale limpio. Cerré el encargo y puse al día [[como-esta-organizado-hoy|Cómo está organizado todo hoy]]. Sigue abierta la pregunta del remoto en GitHub.
