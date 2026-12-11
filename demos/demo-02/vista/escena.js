@@ -208,7 +208,8 @@ function geometriaDePiedra(azar, { radio = [1, 0.7, 1], cortes = 9, cara = null,
   }
   // 2. El desgaste: partir y mover. Lo que se mueve depende solo de la posición, así los
   // triángulos vecinos siguen pegados.
-  const veces = tam > 0.45 ? 4 : tam > 0.2 ? 3 : 2;
+  // Pocas partidas: el detalle fino lo pone la textura. Con 4 eran 217 mil triángulos y bajaban los fps.
+  const veces = tam > 0.45 ? 2 : 1;
   const pos = [];
   const origen = [];
   for (let t = 0; t < pe.length; t += 9) {
@@ -484,9 +485,9 @@ export async function crearEscena(urlLugar) {
     b.rotation.y = 0;
     return b;
   };
-  marcoGrieta.add(pisable(bloque('grieta-oeste', -0.3, [0.2, 0.42, 0.5])));
-  marcoGrieta.add(pisable(bloque('grieta-este', 0.3, [0.22, 0.46, 0.52])));
-  const laja = piedraSuelta('laja-de-la-grieta', new THREE.Vector3(0, 0.69, 0.02), [0.5, 0.09, 0.56], COLORES_PIEDRA[3]);
+  marcoGrieta.add(pisable(bloque('grieta-oeste', -0.37, [0.2, 0.42, 0.5]).translateZ(0.14))); // adelantado: tapa el sol de la tarde, que entra de lado
+  marcoGrieta.add(pisable(bloque('grieta-este', 0.37, [0.22, 0.46, 0.52])));
+  const laja = piedraSuelta('laja-de-la-grieta', new THREE.Vector3(-0.06, 0.69, 0.14), [0.64, 0.09, 0.56], COLORES_PIEDRA[3]);
   laja.rotation.set(0, 0, 0.2); // el bloque este es más alto: la laja se apoya en los dos
   marcoGrieta.add(laja);
   // Atrás, un bloque que cierra la ranura: desde la cámara se ve un hueco oscuro, no arena.

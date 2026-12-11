@@ -36,9 +36,13 @@ export function crearLagartos(escena, partes) {
   const { cosas } = partes;
   // La grieta es un hueco: adentro, el piso y no el lomo de las piedras.
   const g = cosas.grieta.punto;
-  const superficie = crearSuperficie(partes.alturaDelTerreno, partes.rocas, [
-    { x: g.x + 0.02, z: g.z - 0.15, radio: 0.35, techo: g.y + 0.05 },
-  ]);
+  // El hueco sigue la ranura, de la boca hacia adentro (al revés de donde mira la grieta):
+  // si no, la cola queda fuera del hueco, se apoya en el lomo del bloque y el lagarto se para.
+  const boca = THREE.MathUtils.degToRad(cosas.grieta.mira);
+  const huecos = [0, 0.15, 0.3, 0.45].map((adentro) => ({
+    x: g.x - Math.sin(boca) * adentro, z: g.z + Math.cos(boca) * adentro, radio: 0.14, techo: 0.12, // adentro se pisa el suelo, no las paredes de los bloques
+  }));
+  const superficie = crearSuperficie(partes.alturaDelTerreno, partes.rocas, huecos);
   const lagartos = {};
   for (const especie of Object.keys(CALOR)) {
     const l = crearLagarto(especie, superficie);

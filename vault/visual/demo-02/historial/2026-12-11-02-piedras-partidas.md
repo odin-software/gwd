@@ -74,8 +74,8 @@ De cerca, al lado de Signal Hill (a1):
 
 Kendry: "pero es que piensa en esa piedra, como que no tiene sentido. ademas de que las sombras estan como despegadas de las piedras y asi".
 
-| El abrigo | Las sombras |
-|---|---|
+| El abrigo                                  | Las sombras                        |
+| ------------------------------------------ | ---------------------------------- |
 | ![[kendry-el-abrigo-no-tiene-sentido.png]] | ![[kendry-sombras-despegadas.png]] |
 
 **Las sombras despegadas.** Tenían tres causas:
@@ -112,3 +112,21 @@ La grieta de cerca:
 - el abrigo, que todavía no convence;
 - en la peor, el peñasco ya no le tapa la mañana, y el sol le llega casi una hora antes;
 - por dónde caminan los lagartos, que hoy siguen atravesando las lajas.
+
+## Cuarta vuelta: los fps y el lagarto parado
+
+Kendry: "fijate en los fpts, esta todo jodido parece, revisa bien mira que los lagartos estan raro, esta todo mal".
+
+![[kendry-fps-y-lagartos-raros.png]]
+
+**Los fps.** Las piedras tenían 217 mil triángulos: cada cara se partía hasta 256 veces para el desgaste. Ahora se parte 16 veces en las grandes y 4 en las chicas, y el detalle fino lo pone la textura. Quedan 14 mil triángulos. En la captura sin pantalla se pasó de 5 a 45–60 cuadros por segundo.
+
+**El lagarto parado en la grieta.** El hueco donde se apoyan los lagartos era el de la grieta vieja: un círculo que ya no seguía la ranura. La cola quedaba fuera del hueco, se apoyaba en el lomo de un bloque, y el lagarto se paraba. Además, el hueco miraba desde 35 cm de alto (la altura de la grieta en el contrato) y pegaba en las paredes inclinadas de los bloques. Ahora el hueco sigue la ranura, de la boca hacia adentro, y adentro se pisa el suelo.
+
+**La ranura**, un poco más abierta (cabe el lagarto y se ve desde la cámara). Al abrirla entraba sol cerca de las 16:00 por la rendija entre la laja y el bloque oeste; la laja ahora es más ancha y lo cubre. La grieta vuelve a no recibir sol nunca, como el archivo.
+
+![[grieta-lagartos-acostados-19h00.jpg]]
+
+![[monton-4-07h00-19h00.jpg]]
+
+Sigue faltando el paso de por dónde caminan: al ir de una cosa a otra todavía pueden cruzar piedras.
