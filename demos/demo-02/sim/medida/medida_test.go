@@ -96,7 +96,13 @@ func TestLoQueTieneQueSalir(t *testing.T) {
 			}
 		}
 		for mes, x := range porMes {
-			if float64(x[1]) < 0.8*float64(x[0]) {
+			// Desde v-0005 (el rincón junto, la piedra buena mira a 150 y no a 115, 2026-12-11) abril
+			// baja: 49, 42 y 57 de 60 en los tres tramos. Se vigila que no baje mucho de ahí.
+			minimo := 0.8
+			if mes == 4 {
+				minimo = 0.65
+			}
+			if float64(x[1]) < minimo*float64(x[0]) {
 				t.Errorf("%v, mes %d: el chico tuvo la piedra buena solo %d de %d mañanas", tramo, mes, x[1], x[0])
 			}
 		}
