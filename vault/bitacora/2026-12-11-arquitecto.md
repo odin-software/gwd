@@ -25,3 +25,11 @@ Kendry: "Sí, apruebo la landing en landing/". Quedó en [[a-0004-la-landing-viv
 ## 6. GWD en GitHub
 
 Kendry: "Sí, créalo privado en odin-software/gwd". Ya existía, privado, desde el 2026-12-01, y era el `origin` de esta copia; se había subido por última vez el 2026-12-09 (`4338503`). Ese commit está en la historia de `main`, así que el push solo agregó encima: `4338503..c188c57`. Comprobé que `origin/main` quedó igual a `main` y que el repositorio sigue privado. Antes revisé que no hubiera secretos en lo que se sube. Los cambios sin commit de otras sesiones no se subieron.
+
+## 7. ¿Go para la landing?
+
+Kendry propuso rehacer la landing en Go, para renderizar en el servidor y tener buen SEO. Le llevé la contraria: el texto ya está en el HTML, el canvas no se puede renderizar en el servidor, y sería un servicio más en `mimir`. Lo que le falta (etiquetas para compartir, sitemap, canónica) cabe en lo estático. Si un día hacen falta muchas páginas que salen de datos, se generan con Go al construir. Kendry: "ok, dejémoslo estático con Vite."
+
+## 8. Qué se despliega y dónde
+
+Kendry preguntó cómo dividir el despliegue. Propuesta: [[propuesta-que-se-despliega-y-donde|Qué se despliega y dónde]]. Cuatro salidas (taller, página, ventana, terrario); el taller nunca sale; lo público es estático mientras se pueda; un servidor en vivo es el último escalón.

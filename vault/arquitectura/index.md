@@ -15,6 +15,7 @@ La wiki de la sesión `arquitecto` ([[d-0029-una-pestana-para-la-arquitectura|D-
 
 - [[propuesta-el-motor-aparte-de-los-demos|El motor, aparte de los demos]] — 2026-12-09. Aprobada: es A-0002.
 - [[propuesta-donde-cae-la-landing|Dónde cae la landing de gwd.systems]] — 2026-12-11. Aprobada: es A-0004.
+- [[propuesta-que-se-despliega-y-donde|Qué se despliega y dónde]] — 2026-12-11. Espera a Kendry.
 
 ## Decisiones
 
