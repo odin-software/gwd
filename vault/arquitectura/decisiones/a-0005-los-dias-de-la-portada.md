@@ -2,7 +2,7 @@
 tipo: decision
 numero: a-0005
 fecha: 2026-12-11
-estado: vigente
+estado: reemplazada por A-0008 (2026-12-11)
 propuso: Claude (arquitecto)
 decidio: arquitecto, por encargo de D-0033
 ---

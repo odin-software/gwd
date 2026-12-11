@@ -15,7 +15,8 @@ La wiki de la sesión `arquitecto` ([[d-0029-una-pestana-para-la-arquitectura|D-
 
 - [[propuesta-el-motor-aparte-de-los-demos|El motor, aparte de los demos]] — 2026-12-09. Aprobada: es A-0002.
 - [[propuesta-donde-cae-la-landing|Dónde cae la landing de gwd.systems]] — 2026-12-11. Aprobada: es A-0004.
-- [[propuesta-que-se-despliega-y-donde|Qué se despliega y dónde]] — 2026-12-11. Aprobada: es A-0006.
+- [[propuesta-que-se-despliega-y-donde|Qué se despliega y dónde]] — 2026-12-11. Aprobada: es A-0006 (en parte reemplazada por A-0008).
+- [[propuesta-un-servidor-de-gwd|Un servidor de GWD]] — 2026-12-11. Aprobada: es A-0008.
 
 ## Decisiones
 
@@ -25,9 +26,11 @@ Las de esta sesión van en `decisiones/`, numeradas `a-NNNN`.
 - [[a-0002-el-motor-aparte-de-los-demos|A-0002 — El motor, aparte de los demos]] — 2026-12-09, aprobada por Kendry. Hecho: [[a-0001-sacar-el-motor-a-su-carpeta|a-0001]] (`chief-of-staff`, merge `f763087`) y [[a-0002-las-piezas-de-vista-al-motor|a-0002]] (`visual`, `b42026e`).
 - [[a-0003-lo-que-no-cupo-limpio-en-la-mudanza|A-0003 — Lo que no cupo limpio en la mudanza del motor]] — 2026-12-09. Las seis dudas de a-0001; dos arreglos pendientes para la próxima vez que se toque ese código.
 - [[a-0004-la-landing-vive-en-el-repositorio|A-0004 — La landing vive en el repositorio de GWD]] — 2026-12-11, aprobada por Kendry. En `landing/`; solo lo construido sale a gwd.systems. Hecho: [[a-0003-meter-la-landing-en-landing|a-0003]] (merge `60d9b06`) y [[a-0004-publicar-gwd-systems|a-0004]] (merge `d9eb45f`; falta lo de Kendry).
-- [[a-0005-los-dias-de-la-portada|A-0005 — Cómo le llegan los días a la portada]] — 2026-12-11, por D-0033. `cmd/dias` del Demo 1, un CSV por día igual a `/dia`, calculados al construir, un año por delante. Encargos [[a-0005-el-programa-que-saca-los-dias|a-0005]] (`chief-of-staff`) y [[a-0006-el-cielo-de-la-portada-desde-los-dias|a-0006]] (`visual`).
+- ~~A-0005~~ reemplazada por A-0008. [[a-0005-los-dias-de-la-portada|A-0005 — Cómo le llegan los días a la portada]] — 2026-12-11, por D-0033. `cmd/dias` del Demo 1, un CSV por día igual a `/dia`, calculados al construir, un año por delante. Encargos [[a-0005-el-programa-que-saca-los-dias|a-0005]] (`chief-of-staff`) y [[a-0006-el-cielo-de-la-portada-desde-los-dias|a-0006]] (`visual`).
 - [[a-0006-que-se-despliega-y-donde|A-0006 — Qué se despliega y dónde]] — 2026-12-11, aprobada por Kendry. Cuatro salidas; el taller nunca sale; lo público, estático mientras se pueda.
-- [[a-0007-la-ventana-de-los-demos|A-0007 — La ventana de los demos en gwd.systems]] — 2026-12-11. Las vistas en `/demos/demo-0N/`, con una fuente de días; los días en `/dias/<demo>/<serie>/`; Tucson lee los del Demo 2; los demos salen con `GWD_DEMOS`, cuando `master` diga qué se muestra. Encargos [[a-0007-los-dias-de-los-dos-demos|a-0007]] (`chief-of-staff`) y [[a-0008-la-ventana-en-las-vistas|a-0008]] (`visual`).
+- ~~A-0007~~ reemplazada por A-0008. [[a-0007-la-ventana-de-los-demos|A-0007 — La ventana de los demos en gwd.systems]] — 2026-12-11. Las vistas en `/demos/demo-0N/`, con una fuente de días; los días en `/dias/<demo>/<serie>/`; Tucson lee los del Demo 2; los demos salen con `GWD_DEMOS`, cuando `master` diga qué se muestra. Encargos [[a-0007-los-dias-de-los-dos-demos|a-0007]] (`chief-of-staff`) y [[a-0008-la-ventana-en-las-vistas|a-0008]] (`visual`).
+
+- [[a-0008-un-servidor-de-gwd|A-0008 — Un servidor de GWD]] — 2026-12-11, aprobada por Kendry (D-0034). Un solo `gwd` sirve la landing y los demos vivos; `-local` para meterles la mano y recarga al guardar; el mismo en `mimir`. Reemplaza A-0005, A-0007 y los puntos 1 a 3 de A-0006. Encargos [[a-0011-el-servidor-gwd|a-0011]] (`chief-of-staff`) y [[a-0012-las-vistas-y-la-landing-en-gwd|a-0012]] (`visual`).
 
 ## Para mirar más adelante
 

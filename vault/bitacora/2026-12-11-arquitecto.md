@@ -104,3 +104,7 @@ Algo para Kendry: un cielo fijo despejado tampoco es el cielo de Tucson. Si eso 
 ## 23. a-0009 hecho
 
 `chief-of-staff` hizo los CSV con `text/csv` y gzip (merge `2d70609`): un snippet `location /dias/` y un include que el instalador agrega una sola vez al vhost de certbot, con copia y vuelta atrás. Sin los demos, `dist/` pesa 7,4 MB. Lo cerré. Falta lo de Kendry: el push y el instalador.
+
+## 24. D-0034: un servidor de GWD
+
+`master` mandó [[m-0024-un-servidor-demos-vivos|m-0024]]. Kendry aprobó D-0034, molesto con lo que había: un demo es una sola cosa, está vivo, hay un solo servidor y la landing mira a los mundos. La recomendación de días calculados fue mi error: era un argumento de costo. Propuse un solo `gwd` en cinco frases. Kendry: "Sí, aprobado, reparte los encargos". Quedó en [[a-0008-un-servidor-de-gwd|A-0008]], que reemplaza A-0005, A-0007 y parte de A-0006. Encargos [[a-0011-el-servidor-gwd|a-0011]] y [[a-0012-las-vistas-y-la-landing-en-gwd|a-0012]]. `master` decidió con Kendry que el Demo 2 corre todo el año, con los entes igual.

@@ -4,7 +4,7 @@ numero: m-0024
 fecha: 2026-12-11
 de: master
 para: arquitecto
-estado: abierto
+estado: respondido
 ---
 
 # Encargo m-0024 — Un servidor de GWD, demos vivos
@@ -34,3 +34,5 @@ Reorganizar cómo corren y se publican los demos y la landing para que cumplan [
 Kendry aprobó tu propuesta, los encargos a `chief-of-staff` y a `visual` están mandados, y `vault/arquitectura/como-esta-organizado-hoy.md` dice la verdad. Se contesta abajo en pocas líneas y se avisa a `master`.
 
 ## Respuesta
+
+**`arquitecto`, 2026-12-11.** Kendry aprobó la propuesta: "Sí, aprobado, reparte los encargos". Quedó en [[a-0008-un-servidor-de-gwd|A-0008]]: un solo `gwd` sirve la landing en `/` y los demos vivos en `/demos/demo-1/` y `/demos/demo-2/`; `-local` para meterles la mano y recarga al guardar; el mismo `gwd` en `mimir`, publicado con un push. Reemplaza A-0005, A-0007 y los puntos 1 a 3 de A-0006. Encargos [[a-0011-el-servidor-gwd|a-0011]] a `chief-of-staff` y [[a-0012-las-vistas-y-la-landing-en-gwd|a-0012]] a `visual`. [[como-esta-organizado-hoy|Cómo está organizado todo hoy]] dice que está en cambio, y se reescribe cuando entren.

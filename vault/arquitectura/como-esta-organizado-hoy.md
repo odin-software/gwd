@@ -6,6 +6,8 @@ fecha: 2026-12-09
 
 # Cómo está organizado todo hoy
 
+> **En cambio desde el 2026-12-11 ([[a-0008-un-servidor-de-gwd|A-0008]], por D-0034).** Lo que sigue describe lo que hay en `main` hoy. Se está reemplazando por un solo programa, `gwd`, que sirve la landing en `/` y los demos vivos en `/demos/demo-1/` y `/demos/demo-2/`, con `-local` para meterles la mano y recarga al guardar, y que corre igual en `mimir`. Los días calculados, `GWD_DEMOS`, los servidores separados de cada demo y el cielo propio de la landing se van (encargos [[a-0011-el-servidor-gwd|a-0011]] y [[a-0012-las-vistas-y-la-landing-en-gwd|a-0012]]). Esta nota se reescribe cuando entren.
+
 Foto al día con `main` en `6c97671` (2026-12-11: el motor aparte, [[a-0002-el-motor-aparte-de-los-demos|A-0002]]; la landing, [[a-0004-la-landing-vive-en-el-repositorio|A-0004]]). Se actualiza cada vez que cambia la organización. La foto de antes de la mudanza está en la historia de git de esta nota (commit `7ab9db5`).
 
 ## Un repositorio

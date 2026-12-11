@@ -2,7 +2,7 @@
 tipo: decision
 numero: a-0006
 fecha: 2026-12-11
-estado: vigente
+estado: puntos 1 a 3 reemplazados por A-0008 (2026-12-11); siguen el 5 y el 6
 propuso: Claude (arquitecto)
 aprobo: Kendry, en la sesión `arquitecto` ("si, aprobado")
 ---
