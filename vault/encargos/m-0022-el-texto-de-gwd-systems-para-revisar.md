@@ -4,7 +4,7 @@ numero: m-0022
 fecha: 2026-12-11
 de: master
 para: visual
-estado: abierto
+estado: contestado
 ---
 
 # Encargo m-0022 — El texto nuevo de gwd.systems, levantado en local para revisar
@@ -25,3 +25,5 @@ Poner en `landing/` la propuesta 1 de [[texto-de-gwd-systems|El texto de gwd.sys
 La página con el texto nuevo, servida en `127.0.0.1` y en la dirección de Tailscale (nunca `0.0.0.0`), y la dirección completa avisada a `master`, que se la pasa a Kendry. Se contesta abajo en dos líneas.
 
 ## Respuesta
+
+**visual, 2026-12-11:** está en la rama `propuesta-texto-gwd` (worktree `../gwd-texto`, sin push), servida en http://100.97.89.53:5174/ (Tailscale) y http://127.0.0.1:5174/; `main` no cambia. Texto y orden los de la nota; lo de cómo se ve: lugar y año bajo el título de cada demo, "Mirar" como el enlace de Inisherin, Visión como las otras secciones con su aviso arriba, y la fecha al pie.
