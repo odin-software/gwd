@@ -9,6 +9,7 @@
 
 import * as THREE from 'three';
 import { crearLagarto, crearSuperficie } from './lagarto.js';
+import { crearCaminos } from './caminos.js';
 
 // El calor de cada especie, en °C: el mismo de la simulación (demos/demo-02/sim/config/entes.json,
 // no_andar_frio y a_gusto). La vista solo lo usa para la postura.
@@ -26,23 +27,33 @@ function calor01(especie, c) {
   return 0.7 + 0.3 * THREE.MathUtils.clamp((c - gusto[1]) / 4, 0, 1);
 }
 
-// Hacia dónde mira cada uno en cada cosa (brújula): de lado a la cámara.
-const PERFIL = { 'piedra-buena': 115, 'piedra-peor': 295, sombra: 115 };
+// Hacia dónde mira cada uno en cada cosa (brújula): de lado a la cámara, que mira a 12° (V-0016).
+const PERFIL = { 'piedra-buena': 102, 'piedra-peor': 282, sombra: 102 };
 
-// Dónde se va a comer: fuera del cuadro, detrás de las piedras.
-const FUERA = new THREE.Vector3(1.6, 0, -6);
+// Dónde se va a comer: fuera del cuadro, a la derecha (con la cámara de V-0016, detrás de las
+// piedras quedaba a la vista y el lagarto desaparecía en medio del cuadro).
+const FUERA = new THREE.Vector3(4.8, 0, 2.4);
 
-export function crearLagartos(escena, partes) {
+export function crearLagartos(escena, partes, camara) {
   const { cosas } = partes;
   // La grieta es un hueco: adentro, el piso y no el lomo de las piedras.
   const g = cosas.grieta.punto;
   // El hueco sigue la ranura, de la boca hacia adentro (al revés de donde mira la grieta):
   // si no, la cola queda fuera del hueco, se apoya en el lomo del bloque y el lagarto se para.
   const boca = THREE.MathUtils.degToRad(cosas.grieta.mira);
-  const huecos = [0, 0.15, 0.3, 0.45].map((adentro) => ({
-    x: g.x - Math.sin(boca) * adentro, z: g.z + Math.cos(boca) * adentro, radio: 0.14, techo: 0.12, // adentro se pisa el suelo, no las paredes de los bloques
+  // Hasta 0.3 m adentro: más allá está el bloque del fondo (si no, los caminos lo atravesaban).
+  const huecos = [0, 0.15, 0.3].map((adentro) => ({
+    x: g.x - Math.sin(boca) * adentro, z: g.z + Math.cos(boca) * adentro, radio: 0.13, techo: 0.12, // adentro se pisa el suelo, no las paredes de los bloques
   }));
   const superficie = crearSuperficie(partes.alturaDelTerreno, partes.rocas, huecos);
+  // Los caminos se arman la primera vez que alguien camina: para entonces la cámara ya tiene su
+  // tamaño y su matriz.
+  let caminos = null;
+  const ruta = (desde, hasta) => {
+    caminos ??= crearCaminos({ superficie, alturaDelSuelo: partes.alturaDelTerreno, rocas: partes.rocas, camara, huecos });
+    return caminos.entre(desde, hasta);
+  };
+
   const lagartos = {};
   for (const especie of Object.keys(CALOR)) {
     const l = crearLagarto(especie, superficie);
@@ -84,12 +95,11 @@ export function crearLagartos(escena, partes) {
         // La primera vez, ya está ahí.
         x.l.colocar(meta.x, meta.z, meta.rumbo);
       } else if (ente.donde !== x.donde || Math.hypot(meta.x - x.meta.x, meta.z - x.meta.z) > 0.02) {
-        // Camina: llega por detrás de la meta, así queda mirando hacia donde debe.
+        // Camina por el camino (caminos.js) hasta detrás de la meta, y el último paso hacia ella:
+        // así queda mirando hacia donde debe.
         const atras = 0.12;
-        x.l.ir([
-          { x: meta.x + Math.sin(meta.rumbo) * atras, z: meta.z + Math.cos(meta.rumbo) * atras },
-          { x: meta.x, z: meta.z },
-        ]);
+        const antes = { x: meta.x + Math.sin(meta.rumbo) * atras, z: meta.z + Math.cos(meta.rumbo) * atras };
+        x.l.ir([...ruta(x.l.cabeza, antes), { x: meta.x, z: meta.z }]);
       }
       x.donde = ente.donde;
       x.meta = meta;
@@ -106,5 +116,5 @@ export function crearLagartos(escena, partes) {
     }
   }
 
-  return { actualizar, lagartos };
+  return { actualizar, lagartos, ruta, lugarEn };
 }

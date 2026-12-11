@@ -13,7 +13,7 @@
 
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { crearEscena, direccionDelSol, MIRADA, CAMARA, CABECEO } from './escena.js';
+import { crearEscena, direccionDelSol, MIRADA, MIRADA_CAMARA, CAMARA, CABECEO } from './escena.js';
 import { diaDelAno, solEn } from './sol.js';
 import { crearCielo, coloresDelMomento, claridad, horizonteHacia } from '/motor/vista/cielo.js';
 import { crearNubes } from '/motor/vista/nubes.js';
@@ -49,7 +49,7 @@ const camara = new THREE.PerspectiveCamera(40, 16 / 9, 0.2, 20000);
 camara.position.copy(CAMARA);
 if (parametros.has('ojo')) camara.position.fromArray(parametros.get('ojo').split(',').map(Number));
 camara.rotation.order = 'YXZ';
-camara.rotation.y = -THREE.MathUtils.degToRad(Number(parametros.get('mirada') ?? MIRADA));
+camara.rotation.y = -THREE.MathUtils.degToRad(Number(parametros.get('mirada') ?? MIRADA_CAMARA));
 camara.rotation.x = THREE.MathUtils.degToRad(Number(parametros.get('cabeceo') ?? CABECEO));
 let anchoDelCuadro = Number(parametros.get('ancho') ?? 60); // grados de ancho (V-0012)
 
@@ -58,7 +58,7 @@ const nubes = crearNubes();
 const cortina = crearCortina();
 const cielo = crearCielo(nubes, cortina);
 // Los lagartos antes de sombrear: también les pasan las sombras de las nubes.
-const lagartos = crearLagartos(partes.escena, partes);
+const lagartos = crearLagartos(partes.escena, partes, camara);
 partes.escena.traverse((o) => {
   if (!o.material?.isMeshLambertMaterial || o.material.userData.sinSombraDeNubes || o.material.userData.conNubes) return;
   // Si el material ya trae su propio shader (el suelo), las nubes se suman y no lo reemplazan.
@@ -254,7 +254,7 @@ const camaraLibre = (() => {
   document.getElementById('camara-volver').onclick = () => {
     if (control) boton.onclick();
     camara.position.copy(CAMARA);
-    camara.rotation.set(THREE.MathUtils.degToRad(CABECEO), -THREE.MathUtils.degToRad(MIRADA), 0, 'YXZ');
+    camara.rotation.set(THREE.MathUtils.degToRad(CABECEO), -THREE.MathUtils.degToRad(MIRADA_CAMARA), 0, 'YXZ');
     anchoDelCuadro = 60; ajustarTamano();
     mostrar();
   };

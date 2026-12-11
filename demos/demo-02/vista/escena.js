@@ -14,11 +14,12 @@ import { crearSaguaro, crearSaguarosLejanos, crearPaloVerde as crearPaloVerdeDeF
 export { direccionDeRumbo, direccionDelSol };
 
 export const MIRADA = 25;              // rumbo del centro del cuadro (V-0012)
-// La cámara (V-0015): a unos 4.5 m del centro del rincón junto, hacia el sur-suroeste, a 1.3 m
-// del suelo y mirando 8° hacia abajo. Baja a propósito: más arriba, el techo de la sombra
-// esconde lo que hay debajo (si la cámara ve adentro del abrigo, el sol también entra).
-export const CAMARA = new THREE.Vector3(-1.55, 1.3, 4.1);
-export const CABECEO = -8;
+// La cámara, escogida por Kendry con la cámara libre (2026-12-11, V-0016): más cerca del rincón,
+// a 1.2 m del suelo, mirando al norte-noreste (12°) y 15° hacia abajo. Antes (V-0015) estaba a
+// (-1.55, 1.3, 4.1), mirando a 25° y 8° hacia abajo.
+export const CAMARA = new THREE.Vector3(0.54, 1.21, 3.08);
+export const MIRADA_CAMARA = 12.45;
+export const CABECEO = -15.41;
 
 // Colores de Dixon (V-0013): piedra volcánica con barniz del desierto, grava ocre, verdes grises.
 // Pardo grisáceo, como el basalto con barniz de Signal Hill (referencias de las piedras, a1-a4).
@@ -605,18 +606,28 @@ export async function crearEscena(urlLugar) {
   escena.add(luzDelCielo);
   escena.fog = new THREE.FogExp2('#b4cdea', 0.00012);
 
+  // Lo que puede tapar el sol de una cosa: piedras y terreno, no plantas, suelo de detalle,
+  // lagartos ni cielo. Se junta una vez: probar los rayos contra todo (miles de piedritas y
+  // matas) y descartar después hacía la medida lentísima.
+  let tapan = null;
+  const queTapa = () => tapan ??= (() => {
+    const lista = [];
+    escena.traverse((o) => {
+      if (o.isMesh && !o.material.isShaderMaterial && o !== sierras && !o.userData.lagarto && !esFlora(o)) lista.push(o);
+    });
+    return lista;
+  })();
   function leDaElSol(nombre, haciaSol) {
     const c = cosas[nombre];
     rayo.set(c.punto.clone().addScaledVector(c.normal, 0.03), haciaSol);
     rayo.far = 200;
     if (c.normal.dot(haciaSol) <= 0) return false; // el sol le da por detrás a la cara
-    const golpes = rayo.intersectObjects(escena.children, true).filter((g) => g.object.isMesh && !g.object.material.isShaderMaterial && g.object !== sierras && !g.object.userData.lagarto && !esFlora(g.object));
-    return golpes.length === 0;
+    return rayo.intersectObjects(queTapa(), false).length === 0;
   }
   function quienTapa(nombre, haciaSol) {
     const c = cosas[nombre];
     rayo.set(c.punto.clone().addScaledVector(c.normal, 0.03), haciaSol);
-    const g = rayo.intersectObjects(escena.children, true).find((g) => g.object.isMesh && !g.object.material.isShaderMaterial && g.object !== sierras && !g.object.userData.lagarto && !esFlora(g.object));
+    const g = rayo.intersectObjects(queTapa(), false)[0];
     if (!g) return null;
     const p = new THREE.Vector3(); g.object.getWorldPosition(p);
     return { objeto: g.object.isInstancedMesh ? 'instancias' : g.object.geometry.type, centro: p.toArray().map((v) => +v.toFixed(2)), golpe: g.point.toArray().map((v) => +v.toFixed(2)), distancia: +g.distance.toFixed(2) };
