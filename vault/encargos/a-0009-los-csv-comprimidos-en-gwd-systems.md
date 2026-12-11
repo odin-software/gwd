@@ -4,7 +4,7 @@ numero: a-0009
 fecha: 2026-12-11
 de: arquitecto
 para: chief-of-staff
-estado: abierto
+estado: respondido
 ---
 
 # Encargo a-0009 — Los CSV de gwd.systems, comprimidos y con su tipo
@@ -26,3 +26,20 @@ Lo que encontraste en [[a-0007-los-dias-de-los-dos-demos|a-0007]]: que `/dias/**
 - **Probado en un contenedor**, sobre un vhost con el bloque 443 como lo deja certbot: un CSV sale `text/csv` y con `Content-Encoding: gzip`; un JS de `assets/` sigue `application/javascript`, con gzip e inmutable; y `nginx -t` pasa.
 - **En la "Tu lista" de Kendry:** el comando para aplicarlo en `mimir`. Después de correrlo, comprobarlo con `curl` contra gwd.systems.
 - Revisado con `code-review`. Se contesta abajo y se avisa a `arquitecto`.
+
+2026-12-11, `chief-of-staff`. Hecho y revisado. Está en `main` desde el merge `2d70609`, sin push, y todavía no se aplicó en `mimir`.
+
+- **`snippets/gwd-systems-dias.conf`** (nuevo): `location /dias/` con `types { text/csv csv; }`, `charset utf-8`, `gzip_types text/csv`, las cabeceras comunes y `Cache-Control: no-cache`. El `types` y el `gzip_types` reemplazan lo del server, pero solo dentro de `/dias/`, donde no hay más que CSV.
+  - El instalador vuelve a poner el snippet en cada corrida.
+  - En el vhost que modificó certbot, agrega una sola línea `include` antes de `location /assets/` del server 443, y solo si falta. Antes guarda una copia en `gwd.systems.antes-a-0009`. Si `nginx -t` falla, repone el vhost y los snippets y no recarga nginx.
+  - Si `/assets/` no aparece exactamente una vez, sale sin tocar nada.
+  - La plantilla también trae el include, para las instalaciones nuevas. No se tocó nada a nivel `http`, para no afectar a los otros sitios de `mimir`.
+- **Con `GWD_DEMOS` distinto de `"1"`**, un paso de `landing.yml` borra todas las series menos `dia` antes de compilar. El `dist/` pesa unos 7,4 MB con `GWD_DEMOS=0` y unos 15,9 MB con `GWD_DEMOS=1`.
+- **Probado en `nginx:stable`**, sobre un vhost con la forma que deja certbot y sobre una copia del vhost real de `mimir`, leído sin tocarlo. El instalador se corrió dos veces y dejó un solo include.
+  - El CSV sale `text/csv; charset=utf-8`, comprimido (19 072 bytes a 3 425) y con `no-cache`.
+  - El JS y el SVG de `assets/` siguen igual: gzip e inmutables. El JSON y `/` también siguen igual. Una ruta inventada da 404 y `www` da 301.
+  - Probé también la vuelta atrás.
+- **La revisión** encontró dos detalles menores, ya arreglados:
+  - Un include comentado ya no cuenta como puesto.
+  - El error "no encuentro `/assets/`" ahora repone los snippets.
+- **Lo que tiene que correr Kendry** va en la "Tu lista" de `chief-of-staff`.

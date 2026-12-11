@@ -52,3 +52,12 @@ Kendry hizo los pasos 1 a 3 y pidió el push. El push fue `422aea4..67975f4` y e
   - Lo de `lugar.json` lo resolvió `visual`: `./lugar.json` en `dist`.
   - La revisión pidió también disparar el workflow cuando cambian las vistas, y lo agregué.
   - Merge `7526aca`. Espera a-0008 para el push.
+
+## 8. a-0009 y el push pendiente
+
+- **a-0009** (los CSV comprimidos, y sin los demos solo el cielo):
+  - Lo hizo un agente. Otro lo revisó contra una copia del vhost real de `mimir`; encontró dos menores y los arreglé.
+  - Merge `2d70609`.
+- **`visual` metió a-0008 y a-0010** (`35ddc92`, `e97be69`).
+  - Comprobé lo que se publicaría con `GWD_DEMOS=0`: el `dist/` pasa la comprobación, y la portada pide el día de hoy de Santo Domingo y de Tucson con 200, sin errores en la consola.
+- **Pendiente de Kendry:** instalar en `mimir` y el push. m-0023 sigue en marcha.
