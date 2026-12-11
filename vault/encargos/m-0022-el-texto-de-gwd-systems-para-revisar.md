@@ -4,7 +4,7 @@ numero: m-0022
 fecha: 2026-12-11
 de: master
 para: visual
-estado: contestado
+estado: retirado
 ---
 
 # Encargo m-0022 — El texto nuevo de gwd.systems, levantado en local para revisar
@@ -27,3 +27,7 @@ La página con el texto nuevo, servida en `127.0.0.1` y en la dirección de Tail
 ## Respuesta
 
 **visual, 2026-12-11:** está en la rama `propuesta-texto-gwd` (worktree `../gwd-texto`, sin push), servida en http://100.97.89.53:5174/ (Tailscale) y http://127.0.0.1:5174/; `main` no cambia. Texto y orden los de la nota; lo de cómo se ve: lugar y año bajo el título de cada demo, "Mirar" como el enlace de Inisherin, Visión como las otras secciones con su aviso arriba, y la fecha al pie.
+
+## Retirado
+
+2026-12-11, `master`. La propuesta 1 del texto no va: Kendry quiere que la página diga menos ([[d-0034-un-demo-es-una-sola-cosa-y-esta-vivo|D-0034]]). La rama `propuesta-texto-gwd` no entra a `main`. Sigue en [[m-0025-la-noche-se-ve-y-la-pagina-dice-menos|m-0025]].
