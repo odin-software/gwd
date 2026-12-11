@@ -160,11 +160,31 @@ function pintar(d, dt, segundosSimulados) {
 }
 
 let antes = performance.now();
+// Mientras se prueba, el día va solo de 9:00 a 18:00 (Kendry, 2026-12-11): al llegar a las 18:00
+// la simulación salta a las 9:00 del día siguiente. ?horas=todo lo apaga; ?horas=7-19 cambia la ventana.
+const ventana = parametros.get('horas') === 'todo' ? null : (parametros.get('horas') || '9-18').split('-').map(Number);
+let saltando = false;
+function cuidarVentana() {
+  if (!ventana || fuente.tipo !== 'sim' || reloj.pausado || saltando || fuente.ocupada()) return;
+  const [desde, hasta] = ventana;
+  const m = reloj.minuto;
+  if (m >= desde * 60 && m < hasta * 60) return;
+  let f = fuente.fecha();
+  if (m >= hasta * 60) {
+    const d = new Date(`${f}T12:00:00Z`);
+    d.setUTCDate(d.getUTCDate() + 1);
+    f = d.toISOString().slice(0, 10);
+  }
+  saltando = true;
+  fuente.orden({ orden: 'ir_a', momento: `${f}T${String(desde).padStart(2, '0')}:00` }).finally(() => { saltando = false; });
+}
+
 function cuadro(ahora) {
   const dt = Math.min(0.1, (ahora - antes) / 1000);
   antes = ahora;
   const segundosSimulados = reloj.pausado ? 0 : dt * reloj.ritmo;
   reloj.minuto = (reloj.minuto + segundosSimulados / 60) % 1440;
+  cuidarVentana();
   pintar(fuente.datos(reloj.minuto), dt, segundosSimulados);
   window.vista.cuadros++;
   requestAnimationFrame(cuadro);
@@ -191,7 +211,7 @@ function alturaDePiedra(x, z) {
   const g = rayoDeMedir.intersectObjects(partes.rocas, false)[0];
   return g ? +g.point.y.toFixed(3) : null;
 }
-window.vista = { alturaDePiedra, reloj, partes, camara, lagartos, horasDeSol, fuente: fuente.tipo, fecha: () => fuente.fecha(), listo: true, cuadros: 0, ocupada: () => fuente.ocupada() };
+window.vista = { THREE, alturaDePiedra, reloj, partes, camara, lagartos, horasDeSol, fuente: fuente.tipo, fecha: () => fuente.fecha(), listo: true, cuadros: 0, ocupada: () => fuente.ocupada() };
 requestAnimationFrame(cuadro);
 window.vista.quienTapa = (nombre, fechaPrueba, hora) => {
   const s = solEn(diaDelAno(fechaPrueba), hora * 60);

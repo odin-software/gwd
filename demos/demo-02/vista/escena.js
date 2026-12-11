@@ -169,7 +169,7 @@ function partir(posiciones, veces) {
   return p;
 }
 
-function geometriaDePiedra(azar, { radio = [1, 0.7, 1], cortes = 9, cara = null, color = '#7a4f3e', suelo = -0.3 } = {}) {
+function geometriaDePiedra(azar, { radio = [1, 0.7, 1], cortes = 9, cara = null, color = '#7a4f3e', suelo = -0.3, colgada = false } = {}) {
   const r = new THREE.Vector3(...radio);
   const tam = Math.max(...radio);
   const semilla = azar() * 100;
@@ -186,9 +186,14 @@ function geometriaDePiedra(azar, { radio = [1, 0.7, 1], cortes = 9, cara = null,
     const k = 1 + 0.15 * Math.min(1, -p.y / r.y);
     p.x *= k; p.z *= k;
   }
+  // Que llegue al suelo: si la piedra está puesta alta (una cara del contrato a 60 cm), se
+  // estira hacia abajo hasta enterrarse. Antes quedaban colgando (Kendry: "están en el aire").
+  const fondo = Math.min(...puntos.map((p) => p.y));
+  if (!colgada && fondo > suelo - 0.08) for (const p of puntos) if (p.y < 0) p.y *= (suelo - 0.08) / fondo;
   const planos = [{ n: new THREE.Vector3(0, -1, 0), d: -(suelo - 0.03), fresca: false, pie: true }];
   for (let k = 0; k < cortes; k++) {
-    const n = new THREE.Vector3(azar() - 0.5, (azar() - 0.5) * 0.8, azar() - 0.5).normalize();
+    // Las fracturas no cortan por debajo: un corte que mira abajo le levanta el pie y la deja en el aire.
+    const n = new THREE.Vector3(azar() - 0.5, Math.max(-0.08, (azar() - 0.5) * 0.8), azar() - 0.5).normalize();
     const borde = Math.sqrt((n.x * r.x) ** 2 + (n.y * r.y) ** 2 + (n.z * r.z) ** 2);
     planos.push({ n, d: borde * (0.58 + azar() * 0.3), fresca: azar() < 0.4 });
   }
@@ -348,16 +353,42 @@ function piedraConCara(nombre, centro, radio, punto, normal, color) {
   const m = new THREE.Mesh(g, materialDeBloque());
   m.position.copy(centro);
   m.castShadow = m.receiveShadow = true;
+  m.userData.asentar = true;
   return m;
 }
 
-function piedraSuelta(nombre, centro, radio, color) {
+// colgada: va encima de otras (la laja de la grieta) y no se estira hasta el suelo.
+function piedraSuelta(nombre, centro, radio, color, { colgada = false } = {}) {
   const azar = azarDePiedra(nombre, centro);
-  const m = new THREE.Mesh(geometriaDePiedra(azar, { radio, color, suelo: -centro.y }), materialDeBloque());
+  const m = new THREE.Mesh(geometriaDePiedra(azar, { radio, color, suelo: -centro.y, colgada }), materialDeBloque());
   m.position.copy(centro);
   m.rotation.y = azar() * Math.PI * 2;
   m.castShadow = m.receiveShadow = true;
+  m.userData.asentar = true;
   return m;
+}
+
+// Asienta una piedra en el suelo de verdad, que no es plano (ondula unos 6 cm): lo que queda a
+// menos de 8 cm del suelo baja hasta 5 cm por debajo, siguiendo su forma. Sin esto, donde el
+// suelo baja, se veía una rendija de luz bajo el pie.
+function asentar(m, altura) {
+  m.updateMatrixWorld(true);
+  const pos = m.geometry.attributes.position;
+  const inv = m.matrixWorld.clone().invert();
+  const v = new THREE.Vector3();
+  for (let i = 0; i < pos.count; i++) {
+    v.fromBufferAttribute(pos, i).applyMatrix4(m.matrixWorld);
+    const g = altura(v.x, v.z);
+    if (v.y > g + 0.08) continue;
+    const t = THREE.MathUtils.clamp((v.y - g) / 0.08, 0, 1);
+    v.y = THREE.MathUtils.lerp(g - 0.05, v.y, t * t);
+    v.applyMatrix4(inv);
+    pos.setXYZ(i, v.x, v.y, v.z);
+  }
+  pos.needsUpdate = true;
+  m.geometry.computeVertexNormals();
+  m.geometry.computeBoundingSphere();
+  m.geometry.computeBoundingBox();
 }
 
 // --- Las plantas
@@ -434,8 +465,9 @@ export async function crearEscena(urlLugar) {
   };
   marcoGrieta.add(pisable(bloque('grieta-oeste', -0.37, [0.2, 0.42, 0.5]).translateZ(0.14))); // adelantado: tapa el sol de la tarde, que entra de lado
   marcoGrieta.add(pisable(bloque('grieta-este', 0.37, [0.22, 0.46, 0.52])));
-  const laja = piedraSuelta('laja-de-la-grieta', new THREE.Vector3(-0.06, 0.69, 0.14), [0.64, 0.09, 0.56], COLORES_PIEDRA[3]);
+  const laja = piedraSuelta('laja-de-la-grieta', new THREE.Vector3(-0.06, 0.69, 0.14), [0.64, 0.09, 0.56], COLORES_PIEDRA[3], { colgada: true });
   laja.rotation.set(0, 0, 0.2); // el bloque este es más alto: la laja se apoya en los dos
+  laja.userData.asentar = false; // va arriba, sobre los bloques
   marcoGrieta.add(laja);
   // Atrás, un bloque que cierra la ranura: desde la cámara se ve un hueco oscuro, no arena.
   marcoGrieta.add(pisable(bloque('grieta-fondo', 0, [0.32, 0.36, 0.2]).translateZ(-0.45)));
@@ -459,15 +491,10 @@ export async function crearEscena(urlLugar) {
   // desde más arriba, por ahí también entraría el sol. La pared oeste es corta de norte a sur,
   // para no tapar esa ventana.
   const sombra = cosas.sombra;
-  // La laja es gruesa e inclinada y descansa de verdad: el lado oeste, encima del peñasco oeste;
-  // el lado norte, sobre el apoyo. Baja hacia el norte y hacia el este y queda alta al sur,
-  // que es por donde mira la cámara. Antes era una placa delgada y plana sobre una piedra baja:
-  // parecía una mesa (Kendry: "no tiene sentido").
+  // Sin techo: la laja de arriba se veía flotando y Kendry pidió quitarla (2026-12-11). La sombra
+  // la dan el peñasco oeste (la tarde) y el apoyo, al norte.
   escena.add(pisable(piedraSuelta('oeste-de-la-sombra', sombra.punto.clone().add(new THREE.Vector3(-0.8, 0.2, -0.05)), [0.5, 0.55, 0.6], COLORES_PIEDRA[2])));
   escena.add(pisable(piedraSuelta('apoyo-de-la-sombra', sombra.punto.clone().add(new THREE.Vector3(-0.15, 0.12, -0.6)), [0.45, 0.42, 0.32], COLORES_PIEDRA[4])));
-  const techo = piedraSuelta('techo-de-la-sombra', sombra.punto.clone().add(new THREE.Vector3(-0.45, 0.58, 0.2)), [0.8, 0.17, 0.8], COLORES_PIEDRA[3]);
-  techo.rotation.set(-0.12, 0, -0.1);
-  escena.add(techo);
 
   // --- Piedras sueltas alrededor, para que sea un rincón y no un escenario.
   const sueltas = [
@@ -480,16 +507,30 @@ export async function crearEscena(urlLugar) {
     escena.add(Math.hypot(e, n) < 5 ? pisable(suelta) : suelta);
   }
   // Piedritas: la grava gruesa del suelo.
+  // Primero se asientan las piedras; después, la grava, que no cae debajo de ninguna.
+  const asentables = [];
+  escena.traverse((o) => { if (o.isMesh && o.userData.asentar) asentables.push(o); });
+  for (const o of asentables) asentar(o, alturaDelTerreno);
+  const rayoGrava = new THREE.Raycaster();
+  const bajo = new THREE.Vector3(0, -1, 0);
+  const debajoDePiedra = (x, z, s) => [[0, 0], [s, 0], [-s, 0], [0, s], [0, -s]].some(([dx, dz]) => {
+    rayoGrava.set(new THREE.Vector3(x + dx, 10, z + dz), bajo);
+    return rayoGrava.intersectObjects(asentables, false).length > 0;
+  });
   const piedritas = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 0), materialDePiedra('#8a6a52'), 400);
   const m = new THREE.Matrix4();
-  for (let i = 0; i < piedritas.count; i++) {
+  let nPiedritas = 0;
+  for (let i = 0; i < 400; i++) {
     const x = (azar() - 0.5) * 22, z = -(azar() - 0.3) * 22;
     const s = 0.03 + azar() * azar() * 0.12;
-    m.compose(new THREE.Vector3(x, alturaDelTerreno(x, z) + s * 0.2, z),
+    if (debajoDePiedra(x, z, s * 1.4)) { azar(); azar(); azar(); continue; }
+    // Medio enterradas, no posadas encima como dados.
+    m.compose(new THREE.Vector3(x, alturaDelTerreno(x, z) - s * 0.15, z),
       new THREE.Quaternion().setFromEuler(new THREE.Euler(azar() * 3, azar() * 3, azar() * 3)),
       new THREE.Vector3(s * 1.3, s * 0.7, s));
-    piedritas.setMatrixAt(i, m);
+    piedritas.setMatrixAt(nPiedritas++, m);
   }
+  piedritas.count = nPiedritas;
   piedritas.castShadow = piedritas.receiveShadow = true;
   escena.add(piedritas);
 

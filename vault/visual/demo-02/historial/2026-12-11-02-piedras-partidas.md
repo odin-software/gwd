@@ -130,3 +130,31 @@ Kendry: "fijate en los fpts, esta todo jodido parece, revisa bien mira que los l
 ![[monton-4-07h00-19h00.jpg]]
 
 Sigue faltando el paso de por dónde caminan: al ir de una cosa a otra todavía pueden cruzar piedras.
+
+## Quinta vuelta: piedras en el aire, medidas
+
+Kendry: "esa piedra está básicamente como flotando, la podemos quitar" (la laja del abrigo) y "esas piedras están en el aire básicamente, además de que esa alante como que está debajo. No estás prestándole atención de verdad a lo que está pasando. Tú tienes la data de esto y tú sabes que está arriba, entonces por qué sigue pasando esto."
+
+| La laja | Las piedras |
+|---|---|
+| ![[kendry-laja-flotando.png]] | ![[kendry-piedras-en-el-aire.png]] |
+
+**Tenía razón: era medible y no lo medí.** Ahora hay una prueba: bajo cada piedra se lanzan rayos desde el suelo hacia arriba y se anota si la piedra toca la arena. Antes, tres no la tocaban en ningún punto.
+
+Las causas:
+1. **Piedras puestas altas.** Las del abrigo heredaron la altura del contrato y su punto más bajo quedaba a 25 cm del suelo. Ahora toda piedra se estira hacia abajo hasta enterrarse.
+2. **Cortes que miraban hacia abajo.** Algunas fracturas al azar le recortaban la base por debajo y la dejaban en el aire. Ya no cortan por debajo.
+3. **El suelo no es plano.** Ondula unos 6 cm, y las piedras se cortaban a la altura cero. Ahora la base de cada piedra sigue el suelo donde está.
+4. **Grava debajo de las piedras**, posada como dados. Ahora la grava no cae debajo de ninguna piedra y queda medio enterrada.
+
+Después del arreglo, las 22 piedras tocan el suelo.
+
+**La laja del abrigo**, quitada, como pidió Kendry.
+
+**Un error en el camino:** el estirón hasta el suelo también alcanzó a la laja de la grieta y la cerró (Kendry: "tapaste esa vaina"). La laja quedó fuera de esa regla; la grieta está abierta otra vez y sin sol.
+
+![[monton-5-asentadas.jpg]]
+
+![[monton-5-grieta-abierta.jpg]]
+
+**Sol:** buena y grieta, iguales al archivo. **La sombra, sin techo, recibe sol hasta las 15:10–15:50; el archivo dice que hasta las 9:40–11:25.** Al mediodía el sol está casi encima, y solo algo por arriba puede taparlo.
