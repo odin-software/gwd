@@ -58,7 +58,15 @@ const cielo = crearCielo(nubes, cortina);
 // Los lagartos antes de sombrear: también les pasan las sombras de las nubes.
 const lagartos = crearLagartos(partes.escena, partes);
 partes.escena.traverse((o) => {
-  if (o.material?.isMeshLambertMaterial && !o.material.userData.sinSombraDeNubes) nubes.sombrear(o.material);
+  if (!o.material?.isMeshLambertMaterial || o.material.userData.sinSombraDeNubes || o.material.userData.conNubes) return;
+  // Si el material ya trae su propio shader (el suelo), las nubes se suman y no lo reemplazan.
+  const propio = Object.prototype.hasOwnProperty.call(o.material, 'onBeforeCompile') ? o.material.onBeforeCompile : null;
+  nubes.sombrear(o.material);
+  if (propio) {
+    const deNubes = o.material.onBeforeCompile;
+    o.material.onBeforeCompile = (shader, render) => { propio(shader, render); deNubes(shader, render); };
+  }
+  o.material.userData.conNubes = true;
 });
 partes.escena.add(cielo.malla);
 // La lluvia de lejos pasa delante de las sierras, como en el Demo 1 con sus montañas. Sin esto,
