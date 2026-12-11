@@ -21,3 +21,7 @@ Kendry: "Sí, apruebo la landing en landing/". Quedó en [[a-0004-la-landing-viv
 ## 5. a-0003 hecho
 
 `chief-of-staff` metió la landing en `landing/` (merge `60d9b06`): idéntica al zip, con un LEEME; se construye sin cambios y `dist/` sale limpio. Cerré el encargo y puse al día [[como-esta-organizado-hoy|Cómo está organizado todo hoy]]. Sigue abierta la pregunta del remoto en GitHub.
+
+## 6. GWD en GitHub
+
+Kendry: "Sí, créalo privado en odin-software/gwd". Ya existía, privado, desde el 2026-12-01, y era el `origin` de esta copia; se había subido por última vez el 2026-12-09 (`4338503`). Ese commit está en la historia de `main`, así que el push solo agregó encima: `4338503..c188c57`. Comprobé que `origin/main` quedó igual a `main` y que el repositorio sigue privado. Antes revisé que no hubiera secretos en lo que se sube. Los cambios sin commit de otras sesiones no se subieron.

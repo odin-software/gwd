@@ -10,7 +10,7 @@ Foto al día con `main` en `60d9b06` (2026-12-11: el motor aparte, [[a-0002-el-m
 
 ## Un repositorio
 
-Todo vive en un solo repositorio privado, con el vault adentro ([[d-0012-un-solo-repositorio-con-el-vault-adentro|D-0012]]). Sin remoto todavía.
+Todo vive en un solo repositorio privado, con el vault adentro ([[d-0012-un-solo-repositorio-con-el-vault-adentro|D-0012]]). Su remoto es `odin-software/gwd` en GitHub, **privado**, creado el 2026-12-01. Estuvo sin subir desde el 2026-12-09 (`4338503`) hasta que Kendry lo pidió el 2026-12-11 (`c188c57`). Solo se sube cuando Kendry lo pide, así que el respaldo está tan al día como el último push.
 
 ```
 gwd/
@@ -63,12 +63,12 @@ Las vistas importan lo común como `/motor/vista/...`. Ningún servidor sirve la
 
 ## La landing
 
-`landing/` es la página de gwd.systems, tal como la trajo Kendry ([[a-0003-meter-la-landing-en-landing|a-0003]]). Es estática: `pnpm build` deja `dist/`, con `index.html` y `assets/`, y solo eso saldría a gwd.systems. No usa nada del motor: tiene su propio cielo y su sol, un clima de mentira y una copia de los números de Santo Domingo y Tucson. Juntarla con el motor viene después del Demo 2 (D-0032). No está publicada, y el repositorio no tiene remoto.
+`landing/` es la página de gwd.systems, tal como la trajo Kendry ([[a-0003-meter-la-landing-en-landing|a-0003]]). Es estática: `pnpm build` deja `dist/`, con `index.html` y `assets/`, y solo eso saldría a gwd.systems. No usa nada del motor: tiene su propio cielo y su sol, un clima de mentira y una copia de los números de Santo Domingo y Tucson. Juntarla con el motor viene después del Demo 2 (D-0032). No está publicada.
 
 ## Lo que queda flojo
 
 - **La regla de dónde se escucha está dos veces:** en `motor/taller` (Go) y en `motor/vista/servir.py` (Python).
 - **Pendientes de [[a-0003-lo-que-no-cupo-limpio-en-la-mudanza|A-0003]]:** el comentario de `lugar` nombra al Demo 2; unas pruebas de forma siguen en el Demo 1 con Santo Domingo.
 - **Three.js en dos versiones:** 0.187 por npm en la landing y 0.170 por CDN en las vistas. Se juntan cuando la landing use `motor/vista/`.
-- **El repositorio no tiene remoto:** todo GWD vive solo en esta Mac.
+- **El respaldo depende de acordarse de subir:** el remoto solo se pone al día cuando Kendry pide un push.
 - **Un mundo todavía no es solo su configuración** ([[d-0031-gwd-es-primero-para-kendry|D-0031]]): `armar` y el servidor de cada demo son código. Los pasos siguientes están en el [[arquitectura/index|índice]], para cuando un tercer demo muestre qué se repite.
