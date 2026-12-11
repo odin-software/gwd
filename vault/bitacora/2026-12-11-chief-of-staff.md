@@ -27,3 +27,8 @@
 - Un agente lo construyó en un worktree y otro lo revisó a mano, sin bloqueos. Apliqué el menor del bash de macOS (`87f501a`) y el merge es `d9eb45f`.
 - La llave de deploy se generó fuera del repositorio, en el scratchpad de esta sesión. Si se borra antes de que Kendry ponga los secretos, se genera otra y se cambia la `.pub`.
 - `main` va 9 commits delante de `origin/main`. El repositorio `odin-software/gwd` es privado. El DNS de gwd.systems está en Cloudflare, sin registros todavía; `mimir` es 159.203.72.137.
+
+## 5. a-0005, y las pruebas del Demo 2 que rompió el lugar nuevo
+
+- **a-0005** (`cmd/dias` y los días en `landing.yml`) entró en el merge `6c97671`, revisado sin bloqueos. Lo único que le cambié fue pasar de 403 a 404 días, para llegar a hoy +400. Construí la landing con los días: la portada carga el del día y no avisa que falte. A `visual` le pasé el comando para `pnpm dev` y el aviso de three.js.
+- **Retro corta:** al reiniciar el 8127 con el lugar de v-0005 (sección 1), medí pero no corrí `go test`. Dos pruebas del Demo 2 quedaron rotas en `main` hasta que las vio el agente de a-0005. Las arreglé (huellas nuevas y abril al 65 %), otro agente lo revisó, y el merge es `dfaf4b9`. **Regla:** cualquier cambio al contrato o a la configuración de un demo lleva `go test` en los tres módulos antes de dar el trabajo por hecho.
