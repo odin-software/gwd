@@ -12,6 +12,7 @@
 //   ?panel=0            sin el panel del taller
 
 import { floraConLaLuz } from './flora.js';
+import { crearVisionNocturna } from './vision-nocturna.js';
 import { actualizarVientoEnPlantas } from './viento-plantas.js';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
@@ -115,6 +116,9 @@ function ajustarTamano() {
 }
 window.addEventListener('resize', ajustarTamano);
 ajustarTamano();
+
+// De noche, la imagen de un visor nocturno (vision-nocturna.js). ?vision=no la apaga.
+const vision = crearVisionNocturna(render, { apagada: parametros.get('vision') === 'no' });
 
 const fuente = await crearFuente(parametros, reloj);
 if (fuente.tipo === 'sim') {
@@ -232,7 +236,7 @@ function pintar(d, dt, segundosSimulados) {
 
   lagartos.actualizar(d, dt);
   escribirPanel(d);
-  render.render(partes.escena, camara);
+  vision.pintar(partes.escena, camara, dia01, dt);
 }
 
 let antes = performance.now();
