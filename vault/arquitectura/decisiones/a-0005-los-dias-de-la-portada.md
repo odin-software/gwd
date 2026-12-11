@@ -9,7 +9,7 @@ decidio: arquitecto, por encargo de D-0033
 
 # A-0005 — Cómo le llegan los días a la portada
 
-Baja al código [[d-0033-la-portada-es-un-mundo|D-0033]]: el cielo de la portada de gwd.systems sale de la simulación de Santo Domingo, con días calculados al construir la página.
+Baja al código [[d-0033-la-portada-es-un-mundo-con-clima-de-verdad|D-0033]]: el cielo de la portada de gwd.systems sale de la simulación de Santo Domingo, con días calculados al construir la página.
 
 ## Qué se decidió
 

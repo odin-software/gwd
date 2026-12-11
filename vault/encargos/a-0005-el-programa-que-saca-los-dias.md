@@ -11,7 +11,7 @@ estado: respondido
 
 ## Qué se pide
 
-Lo que dice [[a-0005-los-dias-de-la-portada|A-0005]] (de [[d-0033-la-portada-es-un-mundo|D-0033]]): un comando que escribe días de Santo Domingo en archivos, y que el workflow de la landing los saque antes de construirla.
+Lo que dice [[a-0005-los-dias-de-la-portada|A-0005]] (de [[d-0033-la-portada-es-un-mundo-con-clima-de-verdad|D-0033]]): un comando que escribe días de Santo Domingo en archivos, y que el workflow de la landing los saque antes de construirla.
 
 ## Qué está ya decidido
 

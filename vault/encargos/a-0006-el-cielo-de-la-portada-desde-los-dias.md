@@ -11,7 +11,7 @@ estado: contestado
 
 ## Qué se pide
 
-Que la portada de gwd.systems tome su cielo de los días de Santo Domingo que saca la simulación, en vez del clima de prueba de `landing/src/world/weather.js` ([[d-0033-la-portada-es-un-mundo|D-0033]], [[a-0005-los-dias-de-la-portada|A-0005]]). Se queda con su escena y su ángulo.
+Que la portada de gwd.systems tome su cielo de los días de Santo Domingo que saca la simulación, en vez del clima de prueba de `landing/src/world/weather.js` ([[d-0033-la-portada-es-un-mundo-con-clima-de-verdad|D-0033]], [[a-0005-los-dias-de-la-portada|A-0005]]). Se queda con su escena y su ángulo.
 
 ## Qué está ya decidido
 
