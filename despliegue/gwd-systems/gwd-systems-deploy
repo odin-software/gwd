@@ -1,0 +1,59 @@
+#!/bin/bash
+# /usr/local/bin/gwd-systems-deploy — publica un build de la landing en la raiz web de gwd.systems.
+# Lo invoca gh-deploy-run (via sudo) con el directorio ya extraido y validado.
+# Para probarlo fuera de mimir se puede cambiar la raiz web y la direccion de la comprobacion:
+#   GWD_SYSTEMS_WEBROOT=/tmp/web GWD_SYSTEMS_BASE=http://127.0.0.1:8080 gwd-systems-deploy dist
+set -euo pipefail
+
+SRC="${1:?uso: gwd-systems-deploy <directorio-con-el-build>}"
+WEBROOT="${GWD_SYSTEMS_WEBROOT:-/var/www/gwd.systems}"
+DOMINIO=gwd.systems
+
+[ -d "$SRC" ] || { echo "Error: $SRC no es un directorio" >&2; exit 1; }
+[ -f "$SRC/index.html" ] || { echo "Error: falta index.html en $SRC — build incompleto?" >&2; exit 1; }
+[ -d "$SRC/assets" ] || { echo "Error: falta assets/ en $SRC — build incompleto?" >&2; exit 1; }
+[ -n "$(find "$SRC/assets" -maxdepth 1 -name '*.js' -print -quit)" ] || { echo "Error: no hay ningun .js en $SRC/assets — build incompleto?" >&2; exit 1; }
+
+# Respaldo para volver atras.
+HAY_PREV=0
+if [ -d "$WEBROOT" ] && [ -n "$(ls -A "$WEBROOT" 2>/dev/null)" ]; then
+    rm -rf "$WEBROOT.prev"
+    cp -a "$WEBROOT" "$WEBROOT.prev"
+    HAY_PREV=1
+fi
+
+mkdir -p "$WEBROOT"
+rsync -a --delete "$SRC"/ "$WEBROOT"/
+if [ "$(id -u)" -eq 0 ]; then chown -R root:root "$WEBROOT"; fi
+find "$WEBROOT" -type d -exec chmod 0755 {} +
+find "$WEBROOT" -type f -exec chmod 0644 {} +
+
+# Si la comprobacion falla, se vuelve a poner la version anterior (queda tambien en .prev).
+fallo() {
+    if [ "$HAY_PREV" -eq 1 ]; then
+        rsync -a --delete "$WEBROOT.prev"/ "$WEBROOT"/
+        echo "Error: comprobacion fallo ($1). Se repuso la version anterior (copia en $WEBROOT.prev)." >&2
+    else
+        echo "Error: comprobacion fallo ($1). No habia version anterior." >&2
+    fi
+    exit 1
+}
+
+sleep 1
+# Por HTTPS contra este mismo servidor si ya hay certificado; si no (primer deploy), por HTTP.
+if [ -n "${GWD_SYSTEMS_BASE:-}" ]; then
+    BASE="$GWD_SYSTEMS_BASE"; RESOLVE=()
+elif [ -d "/etc/letsencrypt/live/$DOMINIO" ]; then
+    BASE="https://$DOMINIO"; RESOLVE=(--resolve "$DOMINIO:443:127.0.0.1")
+else
+    BASE="http://$DOMINIO"; RESOLVE=(--resolve "$DOMINIO:80:127.0.0.1")
+fi
+TMPH="$(mktemp)"; trap 'rm -f "$TMPH"' EXIT
+pedir() { curl -s -m 10 ${RESOLVE[@]+"${RESOLVE[@]}"} -o "$TMPH" -w '%{http_code} %{content_type}' "$BASE$1" || true; }
+
+[ "$(pedir /)" = "200 text/html" ] || fallo "/ debe ser 200 text/html"
+grep -qi "<title>" "$TMPH" || fallo "/ no trae su titulo"
+JS="$(basename "$(find "$WEBROOT/assets" -maxdepth 1 -name '*.js' -print -quit)")"
+case "$(pedir "/assets/$JS")" in "200 text/javascript"*|"200 application/javascript"*) ;; *) fallo "js con content-type incorrecto" ;; esac
+[ "$(pedir /no-existe-gwd/ | cut -d' ' -f1)" = 404 ] || fallo "404 de ruta inventada"
+echo "gwd.systems publicado y verificado"
