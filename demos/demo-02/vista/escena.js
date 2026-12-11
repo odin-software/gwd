@@ -6,6 +6,7 @@
 
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { ConvexGeometry } from 'three/addons/geometries/ConvexGeometry.js';
 import { direccionDeRumbo, direccionDelSol } from '/motor/vista/rumbos.js';
 
 export { direccionDeRumbo, direccionDelSol };
@@ -122,56 +123,71 @@ function crearSierras() {
   return malla;
 }
 
-// --- Una piedra: una bola deformada, más ancha que alta, hundida en el suelo. Si trae
-// cara, se le corta con un plano: queda una cara plana donde se pone un ente.
-function geometriaDePiedra(azar, { radio = [1, 0.7, 1], detalle = 3, cara = null } = {}) {
-  const g = new THREE.IcosahedronGeometry(1, detalle);
-  const p = g.attributes.position;
-  // Lóbulos al azar: hacen la piedra redondeada pero irregular, como los peñascos volcánicos.
-  const lobulos = Array.from({ length: 6 }, () => ({
-    d: new THREE.Vector3(azar() - 0.5, azar() - 0.5, azar() - 0.5).normalize(),
-    f: 0.08 + azar() * 0.16,
-  }));
-  const v = new THREE.Vector3();
-  for (let i = 0; i < p.count; i++) {
-    v.fromBufferAttribute(p, i);
-    let r = 1;
-    for (const l of lobulos) r += l.f * Math.pow(Math.max(0, v.dot(l.d)), 3);
-    r += 0.03 * Math.sin(v.x * 9 + v.y * 5) * Math.cos(v.z * 7);
-    v.multiplyScalar(r).multiply(new THREE.Vector3(...radio));
-    p.setXYZ(i, v.x, v.y, v.z);
+// --- Una piedra: un bloque partido, como los de Signal Hill (referencias de las piedras, a1-a3).
+// Se toman puntos sobre un elipsoide y se cortan con planos de fractura: lo que sobresale de un
+// plano se aplasta contra él. La envolvente convexa de esos puntos da pocas caras grandes y
+// aristas vivas, no una bola abollada. Las caras de fractura son roca fresca, más clara y rosada;
+// las demás llevan el barniz, oscuras (a4). Si trae cara, la cara es una fractura más: queda
+// plana, en `punto` y mirando a `normal`.
+function geometriaDePiedra(azar, { radio = [1, 0.7, 1], cortes = 6, cara = null, color = '#7a4f3e' } = {}) {
+  const r = new THREE.Vector3(...radio);
+  const puntos = [];
+  for (let i = 0; i < 26; i++) {
+    const u = azar() * 2 - 1, a = azar() * Math.PI * 2, s = Math.sqrt(1 - u * u);
+    const f = 0.92 + azar() * 0.16;
+    puntos.push(new THREE.Vector3(s * Math.cos(a) * f, u * f, s * Math.sin(a) * f).multiply(r));
   }
-  if (cara) {
-    // cara: { punto, normal } en coordenadas de la piedra. Lo que sobresale del plano se
-    // aplasta contra él.
-    for (let i = 0; i < p.count; i++) {
-      v.fromBufferAttribute(p, i);
-      const fuera = v.clone().sub(cara.punto).dot(cara.normal);
-      if (fuera > 0) v.addScaledVector(cara.normal, -fuera);
-      p.setXYZ(i, v.x, v.y, v.z);
+  // Los planos de fractura: dirección al azar, a 55-85% del borde del elipsoide en esa dirección.
+  const planos = [];
+  for (let k = 0; k < cortes; k++) {
+    const n = new THREE.Vector3(azar() - 0.5, (azar() - 0.5) * 0.8, azar() - 0.5).normalize();
+    const borde = Math.sqrt((n.x * r.x) ** 2 + (n.y * r.y) ** 2 + (n.z * r.z) ** 2);
+    planos.push({ n, d: borde * (0.55 + azar() * 0.3), fresca: azar() < 0.6 });
+  }
+  if (cara) planos.push({ n: cara.normal.clone(), d: cara.punto.dot(cara.normal), fresca: false });
+  for (const p of puntos) {
+    for (const { n, d } of planos) {
+      const fuera = p.dot(n) - d;
+      if (fuera > 0) p.addScaledVector(n, -fuera);
     }
   }
-  const plana = g.toNonIndexed();
-  plana.computeVertexNormals();
-  return plana;
+  const g = new ConvexGeometry(puntos);
+  // El color por cara: barniz o fractura fresca, con un poco de variación entre caras.
+  const base = new THREE.Color(color);
+  const fresco = base.clone().lerp(new THREE.Color('#d0a08a'), 0.6);
+  const normales = g.attributes.normal;
+  const colores = new Float32Array(normales.count * 3);
+  const n = new THREE.Vector3();
+  const c = new THREE.Color();
+  for (let t = 0; t < normales.count; t += 3) {
+    n.fromBufferAttribute(normales, t);
+    const plano = planos.find((q) => q.n.dot(n) > 0.995);
+    c.copy(plano?.fresca ? fresco : base).multiplyScalar(0.94 + azar() * 0.1);
+    for (let k = 0; k < 3; k++) c.toArray(colores, (t + k) * 3);
+  }
+  g.setAttribute('color', new THREE.BufferAttribute(colores, 3));
+  return g;
 }
 
 function materialDePiedra(color) {
   return new THREE.MeshLambertMaterial({ color, flatShading: true });
 }
 
+// Uno por piedra: las nubes le agregan su sombra a cada material.
+const materialDeBloque = () => new THREE.MeshLambertMaterial({ vertexColors: true, flatShading: true });
+
 // Pone una piedra en la escena para que su cara quede en `punto` mirando a `normal`.
 // centro: dónde va el centro de la piedra; radio: su tamaño.
 function piedraConCara(azar, centro, radio, punto, normal, color) {
-  const g = geometriaDePiedra(azar, { radio, cara: { punto: punto.clone().sub(centro), normal } });
-  const m = new THREE.Mesh(g, materialDePiedra(color));
+  const g = geometriaDePiedra(azar, { radio, color, cara: { punto: punto.clone().sub(centro), normal } });
+  const m = new THREE.Mesh(g, materialDeBloque());
   m.position.copy(centro);
   m.castShadow = m.receiveShadow = true;
   return m;
 }
 
 function piedraSuelta(azar, centro, radio, color) {
-  const m = new THREE.Mesh(geometriaDePiedra(azar, { radio, detalle: 2 }), materialDePiedra(color));
+  const m = new THREE.Mesh(geometriaDePiedra(azar, { radio, color }), materialDeBloque());
   m.position.copy(centro);
   m.rotation.y = azar() * Math.PI * 2;
   m.castShadow = m.receiveShadow = true;
@@ -300,12 +316,8 @@ export async function crearEscena(urlLugar) {
   const laja = piedraSuelta(azar, grieta.punto.clone().add(new THREE.Vector3(0.2, lajaY, -0.1)), [0.7, 0.14, 0.65], COLORES_PIEDRA[3]);
   laja.rotation.set(0, 0, 0.12);
   escena.add(laja);
-  // El fondo de la grieta: oscuro, para que se lea como hueco.
-  const hueco = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.45, 0.9), new THREE.MeshBasicMaterial({ color: '#1d1410' }));
-  hueco.position.copy(grieta.punto).add(new THREE.Vector3(0.08, -0.02, -0.15));
-  hueco.rotation.y = 0.2;
-  hueco.userData.sinSombraDeNubes = true;
-  escena.add(hueco);
+  // El fondo oscuro de la grieta (una caja negra) se quitó con las piedras partidas: quedaba a la
+  // vista. La grieta se rehace con el paso de por dónde caminan los lagartos.
 
   // La piedra peor: una laja baja que mira al oeste-suroeste.
   const peor = cosas['piedra-peor'];
