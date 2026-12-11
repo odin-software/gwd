@@ -205,7 +205,7 @@ func (c *Clima) dia(abs int64) *Dia {
 	// Lo que se corre el día: regla 3, punto 2, y regla 4, punto 4.
 	desv := c.cfg.Nubes.DesvioDelDia[c.nombreEpoca[d.Epoca]][c.cfg.Animos[d.Animo]]
 	d.desvioNubes = cuentas.Tabla(desv, azar.U(s, eNubesDia, D))
-	d.desvioTemp = c.desvioTemp(abs)
+	d.desvioTemp = c.desvioTemp(abs, d.Epoca)
 
 	c.dias[abs] = d
 	return d
@@ -340,9 +340,9 @@ func horaEn(h, desde, hasta int) bool {
 }
 
 // sorteoTemp es lo que sale del sorteo de un día para la temperatura (regla 4, punto 4), sin
-// mirar a nadie: de -desvio_del_dia a +desvio_del_dia.
-func (c *Clima) sorteoTemp(abs int64) float64 {
-	return float64((float64(2*azar.U(c.semilla, eTempDia, uint64(abs))) - 1) * c.cfg.Temperatura.DesvioDelDia)
+// mirar a nadie: de -desvio a +desvio.
+func (c *Clima) sorteoTemp(abs int64, desvio float64) float64 {
+	return float64((float64(2*azar.U(c.semilla, eTempDia, uint64(abs))) - 1) * desvio)
 }
 
 // desvioTemp es lo que se corre la temperatura de un día (regla 4, punto 4): una parte de lo que
@@ -355,15 +355,22 @@ func (c *Clima) sorteoTemp(abs int64) float64 {
 // deja la dispersión de un día igual que sin arrastre, así el nivel del mes no cambia y
 // desvio_del_dia sigue diciendo cuánto se corre un día; el arrastre solo decide cómo se siguen.
 //
+// Si desvio_del_dia viene por época (m-0023), todos los sorteos que suma un día se miden con el
+// número de la época de ese día, también los de días que cayeron en la época anterior. Así cada
+// día se corre lo que dice su época, y una época con el mismo número que antes sale idéntica aunque
+// la vecina cambie. El costo: el día que empieza una época el desvío cambia de escala de golpe (de
+// 6 a 4 °C, un tercio menos), sin cambiar de signo ni de racha.
+//
 // Con arrastre cero da exactamente el sorteo del día, como antes de que hubiera arrastre.
-func (c *Clima) desvioTemp(abs int64) float64 {
+func (c *Clima) desvioTemp(abs int64, epoca int) float64 {
+	D := c.desvioDia[epoca]
 	a := c.cfg.Temperatura.ArrastreDelDia
 	if a == 0 {
-		return c.sorteoTemp(abs)
+		return c.sorteoTemp(abs, D)
 	}
 	x := 0.0
 	for j := int64(c.diasAtras); j >= 0; j-- {
-		x = float64(a*x) + c.sorteoTemp(abs-j)
+		x = float64(a*x) + c.sorteoTemp(abs-j, D)
 	}
 	return float64(x * c.escalaArrastre)
 }

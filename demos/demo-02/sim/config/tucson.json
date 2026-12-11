@@ -1981,7 +1981,11 @@
      "temporal": -3.6
     }
    },
-   "desvio_del_dia": 4.0,
+   "desvio_del_dia": {
+    "primavera": 4.0,
+    "monzon": 4.0,
+    "invierno": 6.0
+   },
    "arrastre_del_dia": 0.7,
    "aguacero": {
     "primavera": [
