@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { mergeGeometries, mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
 import { lerp, smooth } from './weather.js';
+import { crearDias } from './dias.js';
 
 // Azar con semilla: el mismo lugar se construye siempre igual.
 function rng(seed) {
@@ -726,6 +727,9 @@ export const SANTO_DOMINGO = {
   cover: [0.46, 0.3], wind: [0.25, 0.7], windDir: [1, 0.25], rain: 1,
   bounce: 0x8a8478, seed: 4.2,
   build: buildAzotea,
+  // Su cielo sale de los días de la simulación (D-0033). cover, wind,
+  // windDir y rain de arriba ya no se usan.
+  dias: crearDias(-4),
 };
 
 export const TUCSON = {

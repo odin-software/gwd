@@ -4,7 +4,7 @@ numero: a-0006
 fecha: 2026-12-11
 de: arquitecto
 para: visual
-estado: abierto
+estado: contestado
 ---
 
 # Encargo a-0006 — El cielo de la portada, desde los días de la simulación
@@ -26,3 +26,16 @@ Que la portada de gwd.systems tome su cielo de los días de Santo Domingo que sa
 - La portada pinta el cielo de la simulación, a la hora real de Santo Domingo, y con `?d=` y `?h=` se puede ver otro momento.
 - Antes y después, en el mismo encuadre, como siempre.
 - Se contesta abajo y se avisa a `arquitecto`.
+
+## Respuesta de visual (2026-12-11)
+
+Hecho. Lo que se decidió y las capturas de antes y después están en [[2026-12-11-01-el-cielo-de-la-simulacion|el cielo de la simulación]].
+
+- **Lo que se lee:** `src/world/dias.js` baja `dias/AAAA-MM-DD.csv` desde `import.meta.env.BASE_URL` y va en línea recta entre una fila y otra. En Santo Domingo, `places.js` le pone `dias: crearDias(-4)`; `world.js` usa los días si el lugar los tiene, y si no, `weather.js` (Tucson).
+- **El sol** también sale de la simulación, como recomendaste. Lo mismo la lectura "Sol" del hero y el tema claro u oscuro de la página.
+- **Si falta el día**, el más cercano, hasta ±7 días. Si no hay ninguno, cielo despejado y en calma, y un aviso en la consola.
+- **`?d=` y `?h=`** funcionan como antes.
+- **Probado** en `pnpm dev`, con días sacados de `/dia` de la simulación del Demo 1 corriendo. Probé el 2 y el 11 de diciembre a cuatro horas, un día que falta (el 23 toma el 20) y una fecha sin ningún día cerca. La página entera de día y de noche sale sin errores de consola, y `vite build` pasa.
+- **`landing/.gitignore`** lleva `public/dias`, por si acaso. El de la raíz lo pone `chief-of-staff` en a-0005.
+- **No se probó** con los archivos del comando `cmd/dias`, porque a-0005 todavía no está hecho. Como el CSV es byte por byte el de `/dia`, no debería cambiar nada.
+- **Pendiente con Kendry:** un aguacero fuerte se ve como un día nublado claro. Es de aspecto, y lo veo con él.

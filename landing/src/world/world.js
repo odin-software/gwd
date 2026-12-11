@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { sunPosition, localTime } from './sun.js';
-import { weather, lerp } from './weather.js';
+import { weather, lerp, sunThroughClouds, gust } from './weather.js';
 import { skyModel, createSky } from './sky.js';
 
 // Un mundo: el mismo cielo, el mismo sol y el mismo clima para cualquier
@@ -49,10 +49,37 @@ export class World {
     return out.set(Math.sin(a) * Math.cos(el), Math.sin(el), -Math.cos(a) * Math.cos(el));
   }
 
+  // El cielo de este instante: de los días de la simulación si el lugar los
+  // tiene (cfg.dias), o del clima de prueba. null si los días no han llegado.
+  momento(date) {
+    const { cfg } = this;
+    if (!cfg.dias) return { sp: sunPosition(date, cfg.lat, cfg.lon), w: weather(cfg, date), dato: null };
+    const d = cfg.dias.en(date);
+    if (!d) return null;
+    const t = date.getTime() / 3600000;
+    if (d.sinDatos) {
+      // Sin días no se inventa clima: despejado y en calma, con el sol de la cuenta.
+      return { sp: sunPosition(date, cfg.lat, cfg.lon), w: { cover: 0, rain: 0, wet: 0, wind: 0.3, sunVis: 1, from: null }, dato: d };
+    }
+    // Del contrato del Demo 1 a lo que pinta la portada.
+    const R = Math.PI / 180;
+    const rain = 1 - Math.exp(-d.lluvia / 8); // la regla de los demos: 0.3 con 2.8 mm/h, casi 1 con 28
+    const w = {
+      cover: d.nubes,
+      rain,
+      wet: d.mojado,
+      wind: (d.viento_fuerza / 20) * gust(t, cfg.seed), // 20 km/h es viento de 1
+      sunVis: sunThroughClouds(t, cfg.seed, d.nubes) * (1 - 0.9 * rain),
+      from: d.viento_rumbo,
+    };
+    return { sp: { el: d.sol_altura * R, az: d.sol_rumbo * R }, w, dato: d };
+  }
+
   update(date, seconds) {
     const { cfg } = this;
-    const sp = sunPosition(date, cfg.lat, cfg.lon);
-    const w = weather(cfg, date);
+    const ahora = this.momento(date);
+    if (!ahora) return false;
+    const { sp, w, dato } = ahora;
     this.dir(sp.az, sp.el, this.sunDir);
     const se = Math.sin(sp.el);
     const m = skyModel(se, cfg.haze + w.cover * 0.25);
@@ -71,7 +98,13 @@ export class World {
     u.uRain.value = w.rain;
     u.uGlow.value = m.glow;
     u.uWarmAmount.value = m.warmAmount;
-    u.uWind.value.set(cfg.windDir[0] * 0.006 * (0.4 + w.wind), cfg.windDir[1] * 0.006 * (0.4 + w.wind));
+    if (w.from != null) {
+      // Las nubes van con el viento: uWind apunta hacia de donde viene.
+      const v = this.dir((w.from * Math.PI) / 180, 0, new THREE.Vector3());
+      u.uWind.value.set(v.x, v.z).multiplyScalar(0.006 * (0.4 + w.wind));
+    } else {
+      u.uWind.value.set(cfg.windDir[0] * 0.006 * (0.4 + w.wind), cfg.windDir[1] * 0.006 * (0.4 + w.wind));
+    }
 
     this.scene.fog.color.setRGB(...m.horizon);
 
@@ -89,8 +122,9 @@ export class World {
     this.exposure = lerp(1.7, 0.9, m.day);
 
     const lt = localTime(date, cfg.utcOffset);
-    this.state = { ...w, model: m, se, el: sp.el, az: sp.az, time: lt, direct, seconds, bright: m.day > 0.62 };
+    this.state = { ...w, model: m, se, el: sp.el, az: sp.az, time: lt, direct, seconds, bright: m.day > 0.62, dato };
     this.parts?.update?.(this.state, this);
+    return true;
   }
 
   render(renderer, x, y, w, h) {
@@ -154,7 +188,8 @@ export class Stage {
     const t = this.reduced ? 0 : seconds;
     for (const v of this.views) {
       const [x, y, w, h] = v.rect(this.w, this.h);
-      v.world.update(date, t);
+      // Mientras no llegan los días, ese mundo no se pinta (un instante al cargar).
+      if (v.world.update(date, t) === false) continue;
       v.world.render(this.renderer, x, y, w, h);
     }
     this.onFrame?.(date);

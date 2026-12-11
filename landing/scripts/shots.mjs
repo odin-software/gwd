@@ -7,6 +7,8 @@ import { mkdirSync } from 'node:fs';
 const out = process.argv[2] || 'shots';
 const base = process.argv[3] || 'http://localhost:5173/';
 const only = process.argv[4];
+// QUERY se agrega a cada vista (p. ej. QUERY='&d=2026-12-02' para fijar la fecha).
+const extra = process.env.QUERY || '';
 mkdirSync(out, { recursive: true });
 
 const browser = await puppeteer.launch({
@@ -25,9 +27,10 @@ async function open(query, w, h) {
   return page;
 }
 
-const hours = only === 'hero' || !only ? [6.9, 9, 12.5, 16, 17.9, 18.5, 22] : [];
+// HORAS='9,15,22' cambia las horas del hero.
+const hours = only === 'hero' || !only ? (process.env.HORAS ? process.env.HORAS.split(',').map(Number) : [6.9, 9, 12.5, 16, 17.9, 18.5, 22]) : [];
 for (const h of hours) {
-  const page = await open(`?h=${h}`, 1440, 900);
+  const page = await open(`?h=${h}${extra}`, 1440, 900);
   await page.screenshot({ path: `${out}/hero-${String(h).replace('.', '_')}.png` });
   await page.close();
 }

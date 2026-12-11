@@ -1,6 +1,7 @@
 // Clima de prueba. NO es la simulación de GWD: es un sustituto repetible
-// (la misma fecha da siempre el mismo día) para que la vista tenga algo
-// que mostrar hasta que la alimente el servidor de verdad.
+// (la misma fecha da siempre el mismo día). Santo Domingo ya no lo usa: su
+// cielo sale de los días de la simulación (dias.js, D-0033). Lo sigue usando
+// Tucson, que todavía no tiene días publicados.
 export const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 export const smooth = (a, b, x) => {
   const t = clamp((x - a) / (b - a));
@@ -31,7 +32,16 @@ export function weather(cfg, date) {
   const front = noise1(t / 1.7 + s * 5.3);
   const rain = cfg.rain * smooth(0.5, 0.8, front) * smooth(0.25, 0.55, cover);
   const wet = cfg.rain * smooth(0.42, 0.7, noise1(t / 1.7 + s * 5.3 - 0.2));
-  // Una nube que pasa por delante del sol cada pocos minutos.
-  const sunVis = 1 - 0.8 * smooth(0.5, 0.72, noise1(t * 9 + s * 11.3)) * smooth(0.12, 0.6, cover);
+  const sunVis = sunThroughClouds(t, s, cover);
   return { cover, wind, rain, wet, sunVis };
 }
+
+// Una nube que pasa por delante del sol cada pocos minutos, más seguido
+// cuanto más cubierto está el cielo. t: horas. Es aspecto, no clima: el
+// clima dice cuánto cielo está cubierto; cuándo tapa una nube el sol lo
+// pone la vista.
+export const sunThroughClouds = (t, seed, cover) =>
+  1 - 0.8 * smooth(0.5, 0.72, noise1(t * 9 + seed * 11.3)) * smooth(0.12, 0.6, cover);
+
+// Las rachas: el viento de un minuto a otro, alrededor del que trae el clima.
+export const gust = (t, seed) => 0.65 + 0.7 * noise1(t * 70 + seed * 7.7);
