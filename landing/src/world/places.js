@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { mergeGeometries, mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
-import { lerp, smooth } from './weather.js';
-import { crearDias } from './dias.js';
+import { lerp, smooth } from './ruido.js';
+import { crearVivo } from './vivo.js';
 
 // Azar con semilla: el mismo lugar se construye siempre igual.
 function rng(seed) {
@@ -719,29 +719,26 @@ function buildSonora(world) {
 // ───────────────────────────── Los números de cada lugar
 export const SANTO_DOMINGO = {
   name: 'Santo Domingo',
-  lat: 18.49, lon: -69.93, utcOffset: -4,
+  utcOffset: -4,
   viewAz: 226, // hacia el suroeste: el mar a la izquierda y el sol de la tarde de frente
   eye: [0.2, 1.62, 8.2], look: [0, 5.3, -20], fov: 44,
   shadowCenter: [0, 0, 0],
   fog: 0.0016, haze: 0.3,
-  windDir: [1, 0.25], // solo si no hay días
   bounce: 0x8a8478, seed: 4.2,
   build: buildAzotea,
-  // Su cielo sale de los días de la simulación (D-0033).
-  dias: crearDias(-4, 'dias/demo-01/dia/'),
+  // Su cielo es el del Demo 1 que corre (D-0033, D-0034).
+  vivo: crearVivo('demos/demo-1/'),
 };
 
 export const TUCSON = {
   name: 'Tucson',
-  lat: 32.27, lon: -111.15, utcOffset: -7,
+  utcOffset: -7,
   viewAz: 222, // hacia el suroeste, donde cae el sol de la tarde
   eye: [0.4, 1.5, 7.2], look: [0, 4.6, -20], fov: 44,
   shadowCenter: [0, 0, -3],
   fog: 0.00021, haze: 0.05,
-  windDir: [0.7, 0.5], // solo si no hay días
   bounce: 0xa98562, seed: 9.6,
   build: buildSonora,
-  // Su cielo sale de los días del Demo 2, el año entero desde m-0021 (a-0010).
-  // Los rayos de esos días no se pintan en la portada.
-  dias: crearDias(-7, 'dias/demo-02/dia/'),
+  // Su cielo es el del Demo 2 que corre (D-0034). Sus rayos no se pintan en la portada.
+  vivo: crearVivo('demos/demo-2/'),
 };

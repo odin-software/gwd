@@ -1,6 +1,5 @@
-// Herramientas del cielo de la portada. Aquí vivía un clima de prueba; ya no:
-// el cielo sale de los días de la simulación (dias.js, D-0033), y un lugar sin
-// días no pinta clima inventado (a-0008).
+// Herramientas de la portada: mezclas y un ruido suave para lo que se mueve (ráfagas, el sol
+// que entra y sale de las nubes). El clima no sale de aquí: sale de los mundos vivos (vivo.js).
 export const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 export const smooth = (a, b, x) => {
   const t = clamp((x - a) / (b - a));

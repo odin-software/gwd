@@ -2,8 +2,10 @@
 //
 //   node herramientas/capturar.mjs <carpeta-de-salida> [horas...] [--panel] [--fps] [--escala=2] [--tamano=1600x900] [--extra=sombras=0]
 //
-// Necesita la vista servida en http://127.0.0.1:8123/vista/ (ver servir.sh).
-// Por defecto: 06:00 08:00 12:00 15:40 18:30 19:10 22:00 (el día de ejemplo es el 15 de agosto).
+// Necesita `gwd -local` corriendo: las horas se le mandan como órdenes (mueven el reloj del
+// Demo 1 para todos los que miran). La dirección sale de GWD_VISTA (por defecto
+// http://127.0.0.1:8120/demos/demo-1/).
+// Por defecto: 06:00 08:00 12:00 15:40 18:30 19:10 22:00, del día en que esté la simulación.
 
 import { spawn } from 'node:child_process';
 import { mkdtempSync, mkdirSync, writeFileSync } from 'node:fs';
@@ -21,6 +23,7 @@ const tamano = (args.find((a) => a.startsWith('--tamano=')) || '--tamano=1600x90
 const [ancho, alto] = tamano.split('x').map(Number);
 if (!salida) { console.error('Falta la carpeta de salida'); process.exit(1); }
 mkdirSync(salida, { recursive: true });
+const VISTA = process.env.GWD_VISTA || 'http://127.0.0.1:8120/demos/demo-1/';
 const lista = horas.length ? horas : ['06:00', '08:00', '12:00', '15:40', '18:30', '19:10', '22:00'];
 
 const chrome = spawn('/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', [
@@ -52,7 +55,7 @@ try {
   await enviar('Runtime.enable');
   await enviar('Emulation.setDeviceMetricsOverride', { width: ancho, height: alto, deviceScaleFactor: escala, mobile: false });
   for (const hora of lista) {
-    const url = `http://127.0.0.1:8123/vista/?hora=${hora}&ritmo=0&panel=${conPanel ? 1 : 0}${extra ? '&' + extra : ''}`;
+    const url = `${VISTA}?hora=${hora}&ritmo=0&panel=${conPanel ? 1 : 0}${extra ? '&' + extra : ''}`;
     await enviar('Page.enable');
     await enviar('Page.navigate', { url });
     // Espera a que la vista haya pintado de verdad: la primera vez, compilar los shaders tarda.

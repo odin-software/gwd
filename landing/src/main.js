@@ -5,31 +5,28 @@ import './style.css';
 import Lenis from 'lenis';
 import { World, Stage } from './world/world.js';
 import { SANTO_DOMINGO, TUCSON } from './world/places.js';
-import { sunPosition, localTime } from './world/sun.js';
 import { skyModel } from './world/sky.js';
 
 const root = document.documentElement;
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 root.classList.add('js');
 
-// ── El reloj. Por defecto es ahora. Para revisar otra luz:
-//    ?h=18.2 (hora de Santo Domingo) y ?d=2026-07-15 (fecha).
-function makeClock() {
+// ── El reloj es el de cada mundo (vivo.js). En local (`gwd -local`), para revisar otra luz:
+//    ?h=18.2 (hora de Santo Domingo) y ?d=2026-07-15 (fecha) mueven los dos demos a ese instante.
+//    En público no se salta: hay un solo ahora para todos (D-0034).
+if (window.GWD_LOCAL === true) {
   const q = new URLSearchParams(location.search);
   const h = parseFloat(q.get('h'));
   const d = q.get('d');
-  let offset = 0;
   if (!Number.isNaN(h) || d) {
-    const now = Date.now();
-    const sd = new Date(now + SANTO_DOMINGO.utcOffset * 3600000);
-    let [y, mo, da] = [sd.getUTCFullYear(), sd.getUTCMonth(), sd.getUTCDate()];
-    if (d) [y, mo, da] = d.split('-').map(Number).map((v, i) => (i === 1 ? v - 1 : v));
+    const sd = new Date(Date.now() + SANTO_DOMINGO.utcOffset * 3600000);
+    const [y, mo, da] = d ? d.split('-').map(Number) : [sd.getUTCFullYear(), sd.getUTCMonth() + 1, sd.getUTCDate()];
     const hh = Number.isNaN(h) ? sd.getUTCHours() + sd.getUTCMinutes() / 60 : h;
-    offset = Date.UTC(y, mo, da) + (hh - SANTO_DOMINGO.utcOffset) * 3600000 - now;
+    const instante = Date.UTC(y, mo - 1, da) + (hh - SANTO_DOMINGO.utcOffset) * 3600000;
+    const momento = (cfg) => new Date(instante + cfg.utcOffset * 3600000).toISOString().slice(0, 16);
+    for (const cfg of [SANTO_DOMINGO, TUCSON]) cfg.vivo.listo.then(() => cfg.vivo.irA(momento(cfg)));
   }
-  return { now: () => new Date(Date.now() + offset) };
 }
-const clock = makeClock();
 
 // ── Grano
 {
@@ -49,7 +46,7 @@ const clock = makeClock();
 // ── Los mundos
 function stage(canvas, views) {
   try {
-    return new Stage(canvas, views, clock, { reduced });
+    return new Stage(canvas, views, { reduced });
   } catch (err) {
     root.classList.add('no-gl');
     console.warn('Sin WebGL: la vista no se dibuja.', err);
@@ -70,23 +67,25 @@ stage(document.getElementById('world-places'), [
   { world: tucsonWorld, rect: half(1) },
 ]);
 
-// ── Lecturas: hora del lugar y altura del sol. Son cálculos, no clima.
+// ── Lecturas: hora del lugar y altura del sol, las del mundo que corre.
 const $ = (sel, el = document) => el.querySelector(sel);
 const sunText = (el) => {
   const deg = Math.round(Math.abs((el * 180) / Math.PI));
   return el >= 0 ? `${deg}° sobre el horizonte` : `${deg}° bajo el horizonte`;
 };
-// El sol de cada lugar, el mismo que pinta su mundo: el de los días de la
-// simulación (D-0033, a-0010). Si todavía no llegan, el de la cuenta.
-const read = (cfg, date, world) => {
-  const el = world?.momento(date)?.sp.el ?? sunPosition(date, cfg.lat, cfg.lon).el;
-  return { sun: sunText(el), time: localTime(date, cfg.utcOffset).text, bright: skyModel(Math.sin(el), cfg.haze).day > 0.62 };
+const dosCifras = (n) => String(n).padStart(2, '0');
+// El sol y la hora de cada lugar, los mismos que pinta su mundo (D-0034). null si no responde.
+const read = (cfg, world) => {
+  const m = world.momento();
+  if (!m) return null;
+  const el = m.sp.el;
+  const time = `${dosCifras(m.local.getUTCHours())}:${dosCifras(m.local.getUTCMinutes())}`;
+  return { sun: sunText(el), time, bright: skyModel(Math.sin(el), cfg.haze).day > 0.62 };
 };
 const themeColor = $('meta[name="theme-color"]');
 function tick() {
-  const date = clock.now();
-  const sd = read(SANTO_DOMINGO, date, heroWorld);
-  const tu = read(TUCSON, date, tucsonWorld);
+  const sd = read(SANTO_DOMINGO, heroWorld) ?? { sun: '—', time: '—', bright: true };
+  const tu = read(TUCSON, tucsonWorld) ?? { sun: '—', time: '—', bright: true };
   // La página vive con la luz de Santo Domingo.
   root.dataset.theme = sd.bright ? 'day' : 'night';
   themeColor.content = sd.bright ? '#f0f0ec' : '#0b0c0e';

@@ -1,10 +1,9 @@
-// Lee el día de ejemplo del contrato y da los ocho datos en cualquier minuto del día.
-// Cuando exista la simulación, este archivo es lo único que cambia: la vista sigue
-// pidiendo "los datos de este momento" y le da igual de dónde vienen.
+// Lee un día de la simulación (CSV, el de `/dia`) y da los ocho datos en cualquier minuto del día,
+// interpolados; también la lluvia de cerca (`/dia-cerca`).
 
 const CAMPOS = ['sol_altura', 'sol_rumbo', 'lluvia', 'nubes', 'temperatura', 'viento_fuerza', 'viento_rumbo', 'mojado'];
 
-export async function cargarDiaDeEjemplo(url) {
+export async function cargarDia(url) {
   return leerDia(await (await fetch(url)).text());
 }
 

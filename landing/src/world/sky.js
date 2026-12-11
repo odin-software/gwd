@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { smooth, lerp } from './weather.js';
+import { smooth, lerp } from './ruido.js';
 
 const mix3 = (a, b, t) => [lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t)];
 
