@@ -738,10 +738,10 @@ export const TUCSON = {
   eye: [0.4, 1.5, 7.2], look: [0, 4.6, -20], fov: 44,
   shadowCenter: [0, 0, -3],
   fog: 0.00021, haze: 0.05,
-  windDir: [0.7, 0.5],
+  windDir: [0.7, 0.5], // solo si no hay días
   bounce: 0xa98562, seed: 9.6,
   build: buildSonora,
-  // Sin días todavía: no pinta clima inventado (pedido de Kendry, a-0008). Hasta
-  // que m-0021 cuente el año de Tucson, cielo despejado y en calma con el sol de
-  // la cuenta. Después: dias: crearDias(-7, 'dias/demo-02/dia/').
+  // Su cielo sale de los días del Demo 2, el año entero desde m-0021 (a-0010).
+  // Los rayos de esos días no se pintan en la portada.
+  dias: crearDias(-7, 'dias/demo-02/dia/'),
 };

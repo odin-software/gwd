@@ -24,7 +24,8 @@ El de Santo Domingo sale de los días de la simulación (D-0033, A-0005), no de 
 
 - Si falta el día, se usa el más cercano (hasta 7 días hacia cada lado), con su misma hora.
 - Si no hay ninguno, el cielo queda despejado y en calma, con el sol de la cuenta, y se avisa en la consola.
-- Tucson no pinta clima inventado (a-0008): hasta que m-0021 cuente su año, cielo despejado y en calma con el sol de la cuenta. Después leerá `dias/demo-02/dia/`.
+- Tucson lee `dias/demo-02/dia/` con la fecha de Tucson (a-0010), el año entero. Sus rayos no se pintan en la portada.
+- Para sacar los dos: `D=$(TZ=America/Santo_Domingo date -v-3d +%F); for n in 01 02; do (cd demos/demo-$n/sim && go run ./cmd/dias -desde $D -dias 404 -salida ../../../landing/public/dias/demo-$n); done`
 
 `node scripts/shots.mjs` acepta `HORAS='9,15,22'` y `QUERY='&d=2026-12-02'` para fijar las horas y el día.
 

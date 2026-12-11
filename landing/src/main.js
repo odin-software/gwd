@@ -60,13 +60,14 @@ const heroWorld = new World(SANTO_DOMINGO);
 stage(document.getElementById('world-hero'), [{ world: heroWorld, rect: (w, h) => [0, 0, w, h] }]);
 
 // Un solo lienzo y un solo renderer para los dos lugares.
+const tucsonWorld = new World(TUCSON);
 const half = (i) => (w, h) =>
   w / h > 1.3
     ? [i ? Math.ceil(w / 2) + 1 : 0, 0, Math.floor(w / 2) - 1, h]
     : [0, i ? 0 : Math.ceil(h / 2) + 1, w, Math.floor(h / 2) - 1];
 stage(document.getElementById('world-places'), [
   { world: new World(SANTO_DOMINGO), rect: half(0) },
-  { world: new World(TUCSON), rect: half(1) },
+  { world: tucsonWorld, rect: half(1) },
 ]);
 
 // ── Lecturas: hora del lugar y altura del sol. Son cálculos, no clima.
@@ -75,8 +76,8 @@ const sunText = (el) => {
   const deg = Math.round(Math.abs((el * 180) / Math.PI));
   return el >= 0 ? `${deg}° sobre el horizonte` : `${deg}° bajo el horizonte`;
 };
-// El sol de Santo Domingo, el mismo que pinta el mundo: el de los días de la
-// simulación (D-0033). Si todavía no llegan, el de la cuenta.
+// El sol de cada lugar, el mismo que pinta su mundo: el de los días de la
+// simulación (D-0033, a-0010). Si todavía no llegan, el de la cuenta.
 const read = (cfg, date, world) => {
   const el = world?.momento(date)?.sp.el ?? sunPosition(date, cfg.lat, cfg.lon).el;
   return { sun: sunText(el), time: localTime(date, cfg.utcOffset).text, bright: skyModel(Math.sin(el), cfg.haze).day > 0.62 };
@@ -85,7 +86,7 @@ const themeColor = $('meta[name="theme-color"]');
 function tick() {
   const date = clock.now();
   const sd = read(SANTO_DOMINGO, date, heroWorld);
-  const tu = read(TUCSON, date);
+  const tu = read(TUCSON, date, tucsonWorld);
   // La página vive con la luz de Santo Domingo.
   root.dataset.theme = sd.bright ? 'day' : 'night';
   themeColor.content = sd.bright ? '#f0f0ec' : '#0b0c0e';

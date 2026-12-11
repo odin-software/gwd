@@ -57,7 +57,10 @@ camara.rotation.y = -THREE.MathUtils.degToRad(Number(parametros.get('mirada') ??
 camara.rotation.x = THREE.MathUtils.degToRad(Number(parametros.get('cabeceo') ?? CABECEO));
 let anchoDelCuadro = Number(parametros.get('ancho') ?? 60); // grados de ancho (V-0012)
 
-const partes = await crearEscena(parametros.get('lugar') || '../contrato/lugar.json');
+// El lugar: con servir.sh, el del contrato; armada en gwd.systems (/demos/demo-02/), una copia a
+// su lado (landing.yml, A-0007).
+const lugarPorDefecto = location.pathname.includes('/vista/') ? '../contrato/lugar.json' : './lugar.json';
+const partes = await crearEscena(parametros.get('lugar') || lugarPorDefecto);
 const nubes = crearNubes();
 const cortina = crearCortina();
 const cielo = crearCielo(nubes, cortina);

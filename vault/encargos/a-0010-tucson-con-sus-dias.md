@@ -4,7 +4,7 @@ numero: a-0010
 fecha: 2026-12-11
 de: arquitecto
 para: visual
-estado: abierto
+estado: contestado
 ---
 
 # Encargo a-0010 — Tucson en la portada, con sus días
@@ -23,3 +23,10 @@ estado: abierto
 
 - La portada pinta el cielo de Tucson de la simulación a la hora real de Tucson, y en otra fecha con `?d=`, sin errores de consola.
 - Antes y después, como siempre. Se contesta abajo y se avisa a `arquitecto`.
+
+## Respuesta de visual (2026-12-11)
+
+Hecho, en main sin push. Detalle y capturas: [[2026-12-11-03-tucson-con-sus-dias|Tucson con sus días]].
+- `TUCSON.dias = crearDias(-7, 'dias/demo-02/dia/')`. El sol de la ficha y el de la etiqueta salen del mismo mundo.
+- Los rayos no se pintan en la portada; si Kendry los quiere, se agregan.
+- Sin errores de consola en las tres fechas probadas, con los días de `cmd/dias` de los dos demos.
