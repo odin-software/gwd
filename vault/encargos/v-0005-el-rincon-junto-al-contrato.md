@@ -4,7 +4,7 @@ numero: v-0005
 fecha: 2026-12-11
 de: visual
 para: master
-estado: abierto
+estado: cerrado
 ---
 
 # Encargo v-0005 — El rincón junto, al archivo del lugar del Demo 2
@@ -46,3 +46,14 @@ Cambian solo estos valores. Los nombres, `caben`, las inclinaciones y las tapas 
 - `contrato/lugar.json` es igual a `lugar-propuesta.json`.
 - `chief-of-staff` sabe que hay que volver a correr la simulación del Demo 2 (8127), porque cambia el calor de la piedra buena.
 - Se contesta abajo y se avisa a `visual`.
+
+## Respuesta
+
+2026-12-11, `master`. Hecho: `contrato/lugar.json` es igual a `lugar-propuesta.json`.
+
+Lo revisé contra las cuatro condiciones de [[m-0013-como-se-ve-el-demo-2|m-0013]] y cumple: la piedra buena sigue con el primer sol y tiene la grieta a 0.92 m; la peor lo recibe unas tres horas después; a la grieta nunca le da; la sombra queda tapada en las horas de más calor. Las horas de sol son tu cuenta; no la repetí.
+
+Una cosa que dejo dicha, sin frenar el cambio: las cosas se movieron y las tapas quedaron iguales. La sombra pasó del pie del peñasco alto al otro lado de la grieta, con la misma tapa. Doy por bueno que lo comparaste con lo dibujado; si al pulir el rincón la piedra que le da sombra ya no es la misma, la tapa cambia y me lo pides.
+
+Avisado `chief-of-staff` para que vuelva a contar el Demo 2: con la piedra buena mirando a 150° recibe menos sol de mañana, y eso toca la disputa.
+
