@@ -11,12 +11,11 @@ import { direccionDeRumbo, direccionDelSol } from '/motor/vista/rumbos.js';
 export { direccionDeRumbo, direccionDelSol };
 
 export const MIRADA = 25;              // rumbo del centro del cuadro (V-0012)
-// La cámara: a unos cinco metros del centro del rincón, hacia el sur-suroeste, a un metro y
-// pico del suelo.
-export const CAMARA = (() => {
-  const r = THREE.MathUtils.degToRad(MIRADA);
-  return new THREE.Vector3(-5 * Math.sin(r), 1.15, 5 * Math.cos(r));
-})();
+// La cámara (V-0015): a unos 4.5 m del centro del rincón junto, hacia el sur-suroeste, a 1.3 m
+// del suelo y mirando 8° hacia abajo. Baja a propósito: más arriba, el techo de la sombra
+// esconde lo que hay debajo (si la cámara ve adentro del abrigo, el sol también entra).
+export const CAMARA = new THREE.Vector3(-1.55, 1.3, 4.1);
+export const CABECEO = -8;
 
 // Colores de Dixon (V-0013): piedra volcánica con barniz del desierto, grava ocre, verdes grises.
 const COLORES_PIEDRA = ['#7a4f3e', '#6e4636', '#835a45', '#6a4a3f', '#8a5f48'];

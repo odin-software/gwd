@@ -6,6 +6,8 @@ fecha: 2026-12-09
 
 # Demo 2 — El lugar: dónde está cada cosa
 
+> **Cambió el 2026-12-11** ([[v-0015-el-rincon-junto|V-0015]]). El rincón se juntó y las caras dan hacia la cámara. Las posiciones nuevas están en `demos/demo-02/vista/herramientas/lugar-propuesta.json` y entran al contrato con el encargo [[v-0005-el-rincon-junto-al-contrato|v-0005]]. Lo de abajo cuenta el rincón como era antes.
+
 Lo que dice el archivo del lugar, `demos/demo-02/contrato/lugar.json` ([[demo-02-contrato|contrato]], "El archivo del lugar"), contado en llano. Sale del encuadre ([[v-0012-el-encuadre-del-demo-2|V-0012]]): la cámara mira a 25°, desde unos cinco metros al sur-suroeste del centro del rincón y a un metro del suelo. El archivo lo arma `demos/demo-02/vista/herramientas/lugar.py`, que también hace la cuenta del sol de abajo.
 
 El punto cero es el suelo en medio del rincón. Las posiciones van en metros hacia el este, hacia el norte y hacia arriba.

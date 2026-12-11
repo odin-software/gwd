@@ -12,7 +12,7 @@
 //   ?panel=0            sin el panel del taller
 
 import * as THREE from 'three';
-import { crearEscena, direccionDelSol, MIRADA, CAMARA } from './escena.js';
+import { crearEscena, direccionDelSol, MIRADA, CAMARA, CABECEO } from './escena.js';
 import { diaDelAno, solEn } from './sol.js';
 import { crearCielo, coloresDelMomento, claridad, horizonteHacia } from '/motor/vista/cielo.js';
 import { crearNubes } from '/motor/vista/nubes.js';
@@ -49,7 +49,7 @@ camara.position.copy(CAMARA);
 if (parametros.has('ojo')) camara.position.fromArray(parametros.get('ojo').split(',').map(Number));
 camara.rotation.order = 'YXZ';
 camara.rotation.y = -THREE.MathUtils.degToRad(Number(parametros.get('mirada') ?? MIRADA));
-camara.rotation.x = THREE.MathUtils.degToRad(Number(parametros.get('cabeceo') ?? -2));
+camara.rotation.x = THREE.MathUtils.degToRad(Number(parametros.get('cabeceo') ?? CABECEO));
 
 const partes = await crearEscena(parametros.get('lugar') || '../contrato/lugar.json');
 const nubes = crearNubes();

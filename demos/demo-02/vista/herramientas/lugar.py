@@ -1,4 +1,7 @@
-# Arma demos/demo-02/contrato/lugar.json desde el encuadre (V-0012) y comprueba a qué le da el sol, hora por hora.
+# Arma la propuesta del lugar (demos/demo-02/vista/herramientas/lugar-propuesta.json) para el
+# encuadre (V-0012, el rincón junto de V-0015) y comprueba a qué le da el sol, hora por hora.
+# El contrato (demos/demo-02/contrato/lugar.json) es de master: no se escribe desde aquí; se le
+# pide con un encargo que copie la propuesta.
 # Uso: python3 demos/demo-02/vista/herramientas/lugar.py   (desde la raíz del repositorio)
 # El sol: fórmulas de NOAA (Spencer); Tucson, 32.24 N, 111.17 O, hora UTC-7.
 import math, json
@@ -17,13 +20,13 @@ A=math.radians(25)  # la cámara mira a 25°
 def mundo(u,v,z): return [round(u*math.cos(A)+v*math.sin(A),2), round(-u*math.sin(A)+v*math.cos(A),2), z]
 cresta={"desde":200,"hasta":330,"altura":8}
 cosas=[
- {"nombre":"piedra-buena","caben":1,"posicion":mundo(1.3,0.6,1.0),"mira":115,"inclinacion":25,
+ {"nombre":"piedra-buena","caben":1,"posicion":[0.19,-0.31,0.7],"mira":150,"inclinacion":25,
   "tapa":[cresta,{"desde":280,"hasta":325,"altura":20}]},
- {"nombre":"piedra-peor","caben":1,"posicion":mundo(-2.0,0.3,0.45),"mira":250,"inclinacion":15,
+ {"nombre":"piedra-peor","caben":1,"posicion":[-1.14,0.64,0.45],"mira":250,"inclinacion":15,
   "tapa":[cresta,{"desde":45,"hasta":120,"altura":40}]},
- {"nombre":"grieta","caben":2,"posicion":mundo(2.1,0.9,0.3),"mira":115,"inclinacion":90,
+ {"nombre":"grieta","caben":2,"posicion":[1.04,-0.67,0.3],"mira":205,"inclinacion":90,
   "tapa":[{"desde":0,"hasta":360,"altura":90}]},
- {"nombre":"sombra","caben":1,"posicion":mundo(0.2,1.6,0.1),"mira":90,"inclinacion":0,
+ {"nombre":"sombra","caben":1,"posicion":[2.34,-0.87,0.1],"mira":90,"inclinacion":0,
   "tapa":[{"desde":120,"hasta":330,"altura":85}]},
 ]
 def tapado(c,alt,az):
@@ -48,7 +51,7 @@ for nombre,doy in [("15 abr",105),("21 jun",172),("15 sep",258)]:
         primero=next((h for h in horas if sol(c,*pos(doy,h))>0),None)
         print(f"  {c['nombre']:13} {fila}  primer sol {primero}")
 print("  horas         "+"".join(str(int(h)%10) if h==int(h) else ' ' for h in horas))
-json.dump({"cosas":cosas},open('demos/demo-02/contrato/lugar.json','w'),ensure_ascii=False,indent=2)
+json.dump({"cosas":cosas},open('demos/demo-02/vista/herramientas/lugar-propuesta.json','w'),ensure_ascii=False,indent=2)
 
 print("TABLA")
 fino=[x/12 for x in range(5*12,20*12)]

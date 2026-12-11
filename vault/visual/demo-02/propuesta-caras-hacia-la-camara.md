@@ -4,7 +4,7 @@ demo: 2
 fecha: 2026-12-09
 actualizada: 2026-12-11
 elemento: el rincón
-estado: por decidir
+estado: aprobada
 propuso: Claude (sesión `visual`)
 ---
 
@@ -105,4 +105,4 @@ Las horas de `lugar.py` dependen solo de hacia dónde mira cada cosa y de su tap
 
 Con el contrato de hoy la escena se sigue dibujando bien. La peor, que es la que depende del peñasco, conserva sus horas.
 
-**Falta para el contrato:** que Kendry apruebe cómo se ve. Entonces se le pide a `master` el cambio, con las posiciones de esta tabla y los rumbos de la tabla de arriba, y la cámara nueva pasa a ser la de la vista.
+**Aprobada** por Kendry el 11: "Dale, obviamente luego tendremos que cambiar muchas cosas, pero ok" ([[v-0015-el-rincon-junto|V-0015]]). Antes de eso faltaba que la aprobara. Entonces se le pide a `master` el cambio, con las posiciones de esta tabla y los rumbos de la tabla de arriba, y la cámara nueva pasa a ser la de la vista.
