@@ -27,9 +27,5 @@ La luz y el cielo quedan para después.
 
 1. ~~Que el rincón tenga más sentido, y desde dónde se mira.~~ Resuelto con [[v-0015-el-rincon-junto|V-0015]]. Lo que decía: Con los lagartos provisionales se vio que desde 1.15 m casi no se ven: las caras están en lo alto de las piedras. Lectura de Claude: hoy son bolas sueltas sobre arena plana, y la laja del abrigo parece un hongo. En Signal Hill (b1, b2) es un montón de peñascos apoyados unos en otros, que sale de una ladera de grava. Recomendación: rehacerlo así, con las cuatro cosas en el mismo sitio, después de los lagartos.
 2. **Cómo se deja ver qué tan caliente está cada piedra**: en la escena, en el panel del taller o en los dos.
-3. **La visión nocturna, lo que falta** (Kendry, 2026-12-11, anotado para después):
-   - algo en pantalla que diga que está prendida;
-   - parpadea un poco: revisar si es el grano o la entrada y salida con la claridad del cielo;
-   - una manera de apagarla desde la vista, no solo con `?vision=no`.
-   - rayas horizontales en el cielo: son las líneas finas del visor (un seno cada ~3.7 píxeles), que no caen en filas enteras de píxeles y hacen moiré; el grano, en celdas de 1.5 px, las marca más. Probado quitándolas: sin líneas, las rayas desaparecen. Arreglo: líneas cada 2 o 3 filas enteras (o ninguna) y grano en celdas enteras. Puede ser parte del parpadeo.
-4. **Los rayos**: construidos el 2026-12-11 como se propuso ([[2026-12-11-08-rayos|historial]]). Falta que Kendry los mire en vivo y diga si aprueba.
+3. ~~La visión nocturna, lo que faltaba~~ (Kendry, 2026-12-11). Hecho el mismo día ([[2026-12-11-07-vision-nocturna|historial]]): aviso arriba a la derecha, que también la prende y apaga (o la tecla N); sin rayas ni parpadeo.
+4. ~~Los rayos~~: **aprobados** por Kendry el 2026-12-11 ("rayos aprobado"). [[2026-12-11-08-rayos|Historial]].

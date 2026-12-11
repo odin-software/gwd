@@ -120,6 +120,25 @@ ajustarTamano();
 
 // De noche, la imagen de un visor nocturno (vision-nocturna.js). ?vision=no la apaga.
 const vision = crearVisionNocturna(render, { apagada: parametros.get('vision') === 'no' });
+// El aviso de la visión nocturna: arriba a la derecha, solo de noche. Dice si está prendida y,
+// con un clic o la tecla N, la prende o la apaga.
+const avisoVision = document.getElementById('aviso-vision');
+const cambiarVision = () => { vision.apagada = !vision.apagada; };
+if (avisoVision) avisoVision.onclick = cambiarVision;
+window.addEventListener('keydown', (e) => {
+  if ((e.key === 'n' || e.key === 'N') && !(e.target instanceof HTMLInputElement)) cambiarVision();
+});
+let avisoAntes = '';
+function escribirAvisoVision(dia01) {
+  if (!avisoVision) return;
+  const deNoche = dia01 < 0.22;
+  const texto = !deNoche ? '' : vision.apagada ? 'visión nocturna apagada · N' : '● visión nocturna · N para apagar';
+  if (texto === avisoAntes) return;
+  avisoAntes = texto;
+  avisoVision.hidden = !texto;
+  avisoVision.textContent = texto;
+  avisoVision.classList.toggle('prendida', !vision.apagada);
+}
 
 // Los rayos (rayos.js). Para iterar cómo se ven: ?rayos=lejos|cerca los fuerza, la tecla R
 // dispara uno, y el panel trae lo mismo (y cada cuántos segundos).
@@ -269,6 +288,7 @@ function pintar(d, dt, segundosSimulados) {
   lagartos.actualizar(d, dt);
   escribirPanel(d);
   vision.pintar(partes.escena, camara, dia01, dt);
+  escribirAvisoVision(dia01);
 }
 
 let antes = performance.now();

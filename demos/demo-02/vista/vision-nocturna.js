@@ -3,17 +3,18 @@
 // imagen de un visor: la luz amplificada, en verde de fósforo, con grano que cambia cada cuadro
 // y los bordes oscuros. De día no corre: cuesta cero.
 // Es del espectador, no del mundo: la simulación no sabe de ella.
-// ?vision=no la apaga.
+// ?vision=no la apaga; en la vista, el aviso de arriba o la tecla N la prenden y la apagan.
 
 import * as THREE from 'three';
 
 export function crearVisionNocturna(render, { apagada = false } = {}) {
+  let quiereApagada = apagada;
   const destino = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: 4 });
   const uniforms = {
     imagen: { value: destino.texture },
     fuerza: { value: 0 },
     ganancia: { value: 120 },
-    tiempo: { value: 0 },
+    cuadro: { value: 0 },
     tamano: { value: new THREE.Vector2(1, 1) },
   };
   const material = new THREE.ShaderMaterial({
@@ -25,7 +26,7 @@ export function crearVisionNocturna(render, { apagada = false } = {}) {
       void main() { vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }`,
     fragmentShader: /* glsl */ `
       uniform sampler2D imagen;
-      uniform float fuerza, ganancia, tiempo;
+      uniform float fuerza, ganancia, cuadro;
       uniform vec2 tamano;
       varying vec2 vUv;
       float azar(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
@@ -35,12 +36,14 @@ export function crearVisionNocturna(render, { apagada = false } = {}) {
         // oscuras de noche quedan en gris, no en negro).
         float l = dot(c, vec3(0.2126, 0.7152, 0.0722));
         float v = 1.0 - exp(-sqrt(l * ganancia));
-        // Grano: más donde hay poca luz, como en los visores de verdad.
-        vec2 px = floor(vUv * tamano / 1.5);
-        float g = azar(px + fract(tiempo * 7.31) * 113.0) - 0.5;
-        v = clamp(v + g * (0.22 - 0.1 * v), 0.0, 1.0);
-        // Líneas finas y el borde oscuro del ocular.
-        v *= 0.94 + 0.06 * sin(vUv.y * tamano.y * 1.7);
+        // Grano: más donde hay poca luz, como en los visores de verdad. En celdas de 2 píxeles
+        // enteros (con 1.5 las celdas alternaban 1 y 2 filas y salían rayas), y cambia a 24 por
+        // segundo, no en cada cuadro: a 60 parpadeaba.
+        vec2 px = floor(gl_FragCoord.xy / 2.0);
+        float g = azar(px + vec2(mod(cuadro * 17.0, 251.0), mod(cuadro * 31.0, 239.0))) - 0.5;
+        v = clamp(v + g * (0.18 - 0.08 * v), 0.0, 1.0);
+        // Sin líneas de barrido: un seno cada 3.7 píxeles hacía moiré con la pantalla (rayas en
+        // el cielo, Kendry 2026-12-11). Queda el borde oscuro del ocular.
         vec2 d = (vUv - 0.5) * vec2(tamano.x / tamano.y, 1.0);
         v *= 1.0 - 0.85 * smoothstep(0.55, 1.05, length(d));
         // Contraste de fósforo: negro abajo, brillo arriba.
@@ -57,10 +60,10 @@ export function crearVisionNocturna(render, { apagada = false } = {}) {
   const camaraCuadro = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
   const medida = new THREE.Vector2();
 
-  let fuerza = 0;
+  let fuerza = 0, tiempo = 0;
   // dia01: la claridad del cielo (1 de día, 0 de noche). dt: segundos de verdad.
   function pintar(escena, camara, dia01, dt) {
-    const quiere = apagada ? 0 : 1 - THREE.MathUtils.smoothstep(dia01, 0.04, 0.22);
+    const quiere = quiereApagada ? 0 : 1 - THREE.MathUtils.smoothstep(dia01, 0.04, 0.22);
     fuerza += (quiere - fuerza) * Math.min(1, dt * 1.2);
     if (fuerza < 0.01) { render.render(escena, camara); return; }
     render.getDrawingBufferSize(medida);
@@ -69,9 +72,15 @@ export function crearVisionNocturna(render, { apagada = false } = {}) {
     render.render(escena, camara);
     render.setRenderTarget(null);
     uniforms.fuerza.value = fuerza;
-    uniforms.tiempo.value += dt;
+    tiempo += dt;
+    uniforms.cuadro.value = Math.floor(tiempo * 24);
     uniforms.tamano.value.copy(medida);
     render.render(escenaCuadro, camaraCuadro);
   }
-  return { pintar, get fuerza() { return fuerza; } };
+  return {
+    pintar,
+    get fuerza() { return fuerza; },
+    get apagada() { return quiereApagada; },
+    set apagada(v) { quiereApagada = v; },
+  };
 }
