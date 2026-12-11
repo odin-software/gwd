@@ -108,3 +108,12 @@ Algo para Kendry: un cielo fijo despejado tampoco es el cielo de Tucson. Si eso 
 ## 24. D-0034: un servidor de GWD
 
 `master` mandó [[m-0024-un-servidor-demos-vivos|m-0024]]. Kendry aprobó D-0034, molesto con lo que había: un demo es una sola cosa, está vivo, hay un solo servidor y la landing mira a los mundos. La recomendación de días calculados fue mi error: era un argumento de costo. Propuse un solo `gwd` en cinco frases. Kendry: "Sí, aprobado, reparte los encargos". Quedó en [[a-0008-un-servidor-de-gwd|A-0008]], que reemplaza A-0005, A-0007 y parte de A-0006. Encargos [[a-0011-el-servidor-gwd|a-0011]] y [[a-0012-las-vistas-y-la-landing-en-gwd|a-0012]]. `master` decidió con Kendry que el Demo 2 corre todo el año, con los entes igual.
+
+## 25. Push y publicación
+
+Kendry: "dale push". Subí `main` (45 commits, hasta `a771666`), y el workflow publicó bien (run 48901617191). Lo comprobé en gwd.systems:
+- la portada da 200 y trae el `noindex`;
+- los días de hoy de Santo Domingo (`demo-01/dia`) y de Tucson (`demo-02/dia`) dan 200;
+- las series de los demos (`dia-entes`) dan 404, porque están apagados.
+
+Los CSV siguen saliendo como `application/octet-stream`, porque a-0009 no se aplicó en `mimir`. Ya no vale la pena aplicarlo: a-0011 quita `/dias/` entero.
