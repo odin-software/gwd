@@ -38,11 +38,11 @@ reponer_snippets() {
 # que esta solo en el server principal de gwd.systems. Las lineas de certbot no se tocan.
 if grep -q "managed by Certbot" "$SITIO" 2>/dev/null; then
     echo "AVISO: el vhost de $DOMINIO ya lo gestiona certbot; no se sobrescribe. Compara con despliegue/gwd-systems/nginx-gwd.systems.conf si cambio." >&2
-    if grep -qF "$INCLUDE_DIAS" "$SITIO"; then
+    if grep -qE '^[[:space:]]*include snippets/gwd-systems-dias\.conf;' "$SITIO"; then
         echo "El vhost ya incluye los dias."
     else
         [ "$(grep -cE '^[[:space:]]*location /assets/ \{' "$SITIO")" -eq 1 ] ||
-            { echo "Error: no encuentro un unico 'location /assets/ {' en $SITIO; agrega a mano '$INCLUDE_DIAS' en el server de $DOMINIO." >&2; exit 1; }
+            { echo "Error: no encuentro un unico 'location /assets/ {' en $SITIO; agrega a mano '$INCLUDE_DIAS' en el server de $DOMINIO." >&2; reponer_snippets; exit 1; }
         RESPALDO="$SITIO.antes-a-0009"
         cp -p "$SITIO" "$RESPALDO"
         NUEVO="$(mktemp)"
