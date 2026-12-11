@@ -318,7 +318,7 @@ func (s *Servidor) dia(w http.ResponseWriter, r *http.Request) {
 
 // DiaCSV es el día que empieza en inicio (medianoche del lugar), una fila cada paso minutos,
 // con las columnas del día de ejemplo del contrato. Lo dan /dia y cmd/dias: los dos tienen que
-// dar los mismos bytes (A-0005).
+// dar los mismos bytes (A-0005, A-0007).
 func DiaCSV(m *mundo.Mundo, inicio time.Time, paso int) string {
 	var b strings.Builder
 	// La columna rayos va solo si el mundo trae rayos (Demo 2), al final.
@@ -347,14 +347,20 @@ func (s *Servidor) diaCerca(w http.ResponseWriter, r *http.Request) {
 		taller.ErrorJSON(w, http.StatusBadRequest, err.Error())
 		return
 	}
+	w.Header().Set("Content-Type", "text/csv; charset=utf-8")
+	_, _ = w.Write([]byte(DiaCercaCSV(s.mundo, inicio, paso)))
+}
+
+// DiaCercaCSV es la lluvia de cerca del día que empieza en inicio, una fila por nube cercana cada
+// paso minutos. Lo dan /dia-cerca y cmd/dias, con los mismos bytes (A-0007).
+func DiaCercaCSV(m *mundo.Mundo, inicio time.Time, paso int) string {
 	var b strings.Builder
 	b.WriteString("momento,rumbo,distancia,fuerza\n")
-	for m := 0; m < 1440; m += paso {
-		d := DatosDe(s.mundo.En(inicio.Add(time.Duration(m) * time.Minute).UnixMilli()))
+	for minuto := 0; minuto < 1440; minuto += paso {
+		d := DatosDe(m.En(inicio.Add(time.Duration(minuto) * time.Minute).UnixMilli()))
 		for _, c := range d.LluviaCerca {
 			fmt.Fprintf(&b, "%s,%g,%g,%g\n", d.Momento, c.Rumbo, c.Distancia, c.Fuerza)
 		}
 	}
-	w.Header().Set("Content-Type", "text/csv; charset=utf-8")
-	_, _ = w.Write([]byte(b.String()))
+	return b.String()
 }

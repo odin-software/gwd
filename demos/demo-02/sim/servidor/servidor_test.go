@@ -157,8 +157,19 @@ func TestDiasEnCSV(t *testing.T) {
 	if n := strings.Count(pedir(h, "GET", "/dia-entes?fecha=2026-07-20&paso=60", "", nil).Body.String(), "\n"); n != 1+24*2 {
 		t.Errorf("dia-entes: %d líneas", n)
 	}
-	if w := pedir(h, "GET", "/dia?fecha=2026-01-20", "", nil); w.Code != 400 {
-		t.Errorf("enero: %d", w.Code)
+	// El cielo sale todo el año; cosas y entes, fuera de la temporada, van vacíos: solo la
+	// cabeza, porque no se simulan (A-0007).
+	if w := pedir(h, "GET", "/dia?fecha=2026-01-20&paso=60", "", nil); w.Code != 200 || strings.Count(w.Body.String(), "\n") != 1+24 {
+		t.Errorf("dia en enero: %d %.80s", w.Code, w.Body)
+	}
+	if w := pedir(h, "GET", "/dia-cerca?fecha=2026-01-20&paso=60", "", nil); w.Code != 200 || !strings.HasPrefix(w.Body.String(), casos["/dia-cerca?fecha=2026-07-20&paso=60"]+"\n") {
+		t.Errorf("dia-cerca en enero: %d %.80s", w.Code, w.Body)
+	}
+	for _, ruta := range []string{"/dia-cosas", "/dia-entes"} {
+		w := pedir(h, "GET", ruta+"?fecha=2026-01-20", "", nil)
+		if w.Code != 200 || w.Body.String() != casos[ruta+"?fecha=2026-07-20&paso=60"]+"\n" {
+			t.Errorf("%s en enero: %d %q", ruta, w.Code, w.Body)
+		}
 	}
 	if w := pedir(h, "GET", "/dia?fecha=2026-07-20&paso=0", "", nil); w.Code != 400 {
 		t.Errorf("paso 0: %d", w.Code)

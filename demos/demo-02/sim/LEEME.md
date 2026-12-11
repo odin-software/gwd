@@ -59,7 +59,7 @@ curl http://127.0.0.1:8127/estado
 
 ### Un día entero en CSV
 
-`paso` en minutos, de 1 a 60; la fecha tiene que caer de abril a septiembre.
+`paso` en minutos, de 1 a 60. Dan cualquier fecha (A-0007). `/dia` y `/dia-cerca` son el cielo, que el clima calcula todo el año. `/dia-cosas` y `/dia-entes`, fuera de abril a septiembre, dan el día vacío (solo la cabeza): quiere decir que no se simula, no que no haya cosas ni entes. `cmd/dias` escribe estas mismas series en archivos, byte por byte iguales.
 
 | Ruta | Columnas |
 |---|---|
@@ -86,6 +86,7 @@ Las mismas guardias de Host y Origin del Demo 1: una página servida desde `127.
 | `pruebas/clima/` | Las pruebas del clima con los números de Tucson (la máxima con la de ayer y las tardes con rayos; el corte por hora), que antes estaban en el Demo 1. Solo pruebas. |
 | `cmd/huella` | La huella de una temporada, para comprobar que dos máquinas dan lo mismo. |
 | `cmd/dia` | Un día como tabla, para mirarlo a ojo. |
+| `cmd/dias` | Los días de las cuatro rutas en archivos, `<salida>/<serie>/AAAA-MM-DD.csv`, para gwd.systems (A-0007). |
 | `config/` | Los números (D-0022), con el clima de Tucson (`tucson.json` y `armar_tucson.py`). |
 
 Del motor (`motor/`): `calor` (el calor de las cosas; no sabe que hay entes), `notar` (notar y reaccionar; lee lo que deja el calor por su nombre en la pizarra, sin importar su código), `nombres` (los nombres de los datos de cada cosa y de cada ente en la pizarra), `tender` (acercarse a un valor a su ritmo, "dos tercios en tanto", con cuentas que dan lo mismo en cualquier procesador), `lugar` (lee `contrato/lugar.json`), y los que ya usaba el Demo 1: `comun` (la pizarra), `tiempo`, `clima`, `azar`, `cuentas`, `mundo` y `taller`.

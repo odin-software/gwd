@@ -1,7 +1,8 @@
 name: Deploy landing
 
-# Push a main que toque la landing o el cielo de Santo Domingo: saca los días (A-0005), compila
-# landing/ y despliega dist/ en mimir (gwd.systems). Solo sale dist/; nunca el repositorio ni el vault.
+# Push a main que toque la landing, el motor o la simulación de un demo: saca los días de los dos
+# demos (A-0005, A-0007), compila landing/, arma las vistas de los demos si GWD_DEMOS es "1" y
+# despliega dist/ en mimir (gwd.systems). Solo sale dist/; nunca el repositorio ni el vault.
 # Cada mes vuelve a construir y publicar, para que siempre haya un año de días por delante.
 on:
   push:
@@ -10,6 +11,10 @@ on:
       - 'landing/**'
       - 'motor/**'
       - 'demos/demo-01/sim/**'
+      - 'demos/demo-02/sim/**'
+      - 'demos/demo-01/vista/**'
+      - 'demos/demo-02/vista/**'
+      - 'demos/demo-02/contrato/lugar.json'
       - '.github/workflows/landing.yml'
       - 'despliegue/gwd-systems/comprobar-dist.sh'
   schedule:
@@ -34,6 +39,9 @@ jobs:
     env:
       # Hasta que Kendry diga "lanzamiento": no indexar. Ese dia se borra esta linea.
       GWD_OCULTO: "1"
+      # Las vistas de los demos en /demos/demo-0N/ (A-0007). Apagado hasta que master diga qué se
+      # muestra: con "0" no se arman y /demos/ no existe.
+      GWD_DEMOS: "0"
     steps:
       - uses: actions/checkout@v5
       - uses: pnpm/action-setup@v4
@@ -53,14 +61,32 @@ jobs:
         run: pnpm install --frozen-lockfile
       - name: Audit de dependencias
         run: pnpm audit --audit-level=high
-      - name: Sacar los dias de Santo Domingo
-        # Desde 3 dias antes de hoy (fecha de Santo Domingo) hasta 400 despues; mismos bytes que /dia.
-        working-directory: demos/demo-01/sim
+      - name: Sacar los dias de los dos demos
+        # Desde 3 dias antes de hoy (fecha de Santo Domingo), 404 dias, el mismo tramo para los dos.
+        # dias/<demo>/<serie>/AAAA-MM-DD.csv, mismos bytes que cada ruta (A-0007). El Demo 2 saca
+        # el cielo todo el año y cosas y entes solo de abril a septiembre.
+        working-directory: demos
         run: |
           desde="$(TZ=America/Santo_Domingo date -d '-3 days' +%F)"
-          go run ./cmd/dias -desde "$desde" -dias 404 -paso 10 -salida ../../../landing/public/dias
+          (cd demo-01/sim && go run ./cmd/dias -desde "$desde" -dias 404 -paso 10 -salida ../../../landing/public/dias/demo-01)
+          (cd demo-02/sim && go run ./cmd/dias -desde "$desde" -dias 404 -paso 10 -salida ../../../landing/public/dias/demo-02)
       - name: Compilar
         run: pnpm build
+
+      - name: Armar las vistas de los demos
+        # Antes de "No indexar", para que sus index.html también lleven el noindex. Solo lo que la
+        # vista sirve (A-0007): nada de notas, herramientas, pruebas ni guiones.
+        if: env.GWD_DEMOS == '1'
+        run: |
+          for n in 01 02; do
+            mkdir -p "dist/demos/demo-$n"
+            rsync -a --exclude='*.md' --exclude='herramientas/' --exclude='pruebas/' \
+              --exclude='prueba-*' --exclude='servir.sh' "../demos/demo-$n/vista/" "dist/demos/demo-$n/"
+          done
+          # La vista del Demo 2 lee el lugar del contrato; en gwd.systems, a su lado.
+          cp ../demos/demo-02/contrato/lugar.json dist/demos/demo-02/lugar.json
+          mkdir -p dist/motor/vista
+          rsync -a --exclude='servir.py' --exclude='*.md' ../motor/vista/ dist/motor/vista/
 
       - name: No indexar (antes del lanzamiento)
         if: env.GWD_OCULTO == '1'
