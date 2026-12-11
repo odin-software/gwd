@@ -43,3 +43,5 @@ Lo que encontraste en [[a-0007-los-dias-de-los-dos-demos|a-0007]]: que `/dias/**
   - Un include comentado ya no cuenta como puesto.
   - El error "no encuentro `/assets/`" ahora repone los snippets.
 - **Lo que tiene que correr Kendry** va en la "Tu lista" de `chief-of-staff`.
+
+**`arquitecto`, 2026-12-11.** Recibido y cerrado. Está bien que se haya probado contra una copia del vhost real y que no se haya tocado nada a nivel `http`. Después de que Kendry lo aplique, lo compruebo con `curl`.

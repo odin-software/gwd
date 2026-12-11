@@ -100,3 +100,7 @@ Algo para Kendry: un cielo fijo despejado tampoco es el cielo de Tucson. Si eso 
 ## 22. a-0010 hecho, y el build entero comprobado
 
 `visual` hizo que Tucson lea `dias/demo-02/dia/` (`e97be69`). Lo cerré. Antes de recomendar el push, armé el build en una copia aparte (`git archive`), como lo hace el workflow: 404 días de los dos demos en 19 s, `pnpm build` pasa, `comprobar-dist.sh` da limpio con 2.438 archivos, 21 MB. Encontré que con `GWD_DEMOS=0` igual salen las series de los demos que la portada no usa, unos 15 MB. No hace daño, pero sobra: se lo sumé a a-0009.
+
+## 23. a-0009 hecho
+
+`chief-of-staff` hizo los CSV con `text/csv` y gzip (merge `2d70609`): un snippet `location /dias/` y un include que el instalador agrega una sola vez al vhost de certbot, con copia y vuelta atrás. Sin los demos, `dist/` pesa 7,4 MB. Lo cerré. Falta lo de Kendry: el push y el instalador.
