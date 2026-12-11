@@ -96,3 +96,7 @@ Algo para Kendry: un cielo fijo despejado tampoco es el cielo de Tucson. Si eso 
 ## 21. m-0021, para mí
 
 `chief-of-staff` avisó que m-0021 entró (`b7c6f6a`): son solo números y cuadran. No cupieron las heladas, el frío tras el frente, la nieve ni los inviernos distintos. Es forma, de `master` con Kendry. Para la arquitectura anoté en el índice que la nieve sería la primera variante real (A-0001), y que un desvío por época sería una curva en `motor/clima`. Los días de Tucson de la portada se ponen al día solos con el próximo build, porque el workflow mira `demos/demo-02/sim/**`.
+
+## 22. a-0010 hecho, y el build entero comprobado
+
+`visual` hizo que Tucson lea `dias/demo-02/dia/` (`e97be69`). Lo cerré. Antes de recomendar el push, armé el build en una copia aparte (`git archive`), como lo hace el workflow: 404 días de los dos demos en 19 s, `pnpm build` pasa, `comprobar-dist.sh` da limpio con 2.438 archivos, 21 MB. Encontré que con `GWD_DEMOS=0` igual salen las series de los demos que la portada no usa, unos 15 MB. No hace daño, pero sobra: se lo sumé a a-0009.

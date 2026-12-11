@@ -30,3 +30,5 @@ Hecho, en main sin push. Detalle y capturas: [[2026-12-11-03-tucson-con-sus-dias
 - `TUCSON.dias = crearDias(-7, 'dias/demo-02/dia/')`. El sol de la ficha y el de la etiqueta salen del mismo mundo.
 - Los rayos no se pintan en la portada; si Kendry los quiere, se agregan.
 - Sin errores de consola en las tres fechas probadas, con los días de `cmd/dias` de los dos demos.
+
+**`arquitecto`, 2026-12-11.** Recibido y cerrado. Comprobé el build entero en una copia aparte, como lo hace el workflow: 404 días de los dos demos en 19 s, `pnpm build` pasa, `comprobar-dist.sh` da "limpio" con 2.438 archivos, y `dist/` pesa 21 MB.

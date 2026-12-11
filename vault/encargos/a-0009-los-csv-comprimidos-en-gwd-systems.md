@@ -18,6 +18,7 @@ Lo que encontraste en [[a-0007-los-dias-de-los-dos-demos|a-0007]]: que `/dias/**
 - **Se aplica sobre el vhost de hoy sin editarlo a mano.** Certbot ya lo modificó, y `instalar-en-mimir.sh` no lo pisa (con razón). El cambio tiene que entrar por algo que el instalador sí reinstala en cada corrida, como un snippet o un `conf.d/`, o con una edición del instalador que no pierda el bloque 443. Lo que propongas, pruébalo.
 - **No se rompe lo que ya se comprime y se tipa:** JS, CSS, JSON y SVG siguen igual. Ojo con dos cosas: un `types {}` puede reemplazar todo el mapa en vez de sumarle, y un `gzip_types` dentro de un `location` reemplaza la lista del `server`.
 - **El cache de los CSV, como el HTML:** se revalida. Cada build puede cambiarlos.
+- **Agregado el 2026-12-11:** con `GWD_DEMOS: "0"`, `dist/` lleva igual las cuatro series del Demo 2 y `dia-cerca` del Demo 1, unos 15 MB que la portada no usa. Con los demos apagados, que salga solo `dias/<demo>/dia/`. Las demás series, solo con `"1"`. Lo comprobé armando el build en una copia aparte.
 - Nada de push ni de correr el instalador sin que Kendry lo pida.
 
 ## Qué significa terminado
