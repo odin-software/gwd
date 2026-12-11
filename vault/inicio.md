@@ -12,6 +12,7 @@ El nombre es provisional. La idea completa, en palabras de Kendry, está en [[vi
 ## Por dónde empezar
 
 - [[vision-fundacional|Visión fundacional]] — qué es esto y por qué.
+- [[texto-de-gwd-systems|El texto de gwd.systems]] — lo que la página dice de GWD. Propuesta 1, por revisar con Kendry.
 - [[ecosistema|El ecosistema de GWD]] — qué piezas puede tener además del motor: el terrario, el generador de mundos, el cuaderno de campo. En conversación.
 - [[las-tres-ideas|Las tres ideas]] — las tres partes del problema, de la más conocida a la más ambiciosa.
 - [[bitacora/2026-11-29|Bitácora del 29 de noviembre de 2026]] — la primera conversación, en orden.
@@ -41,6 +42,7 @@ El nombre es provisional. La idea completa, en palabras de Kendry, está en [[vi
 - [[m-0008-conectar-la-vista-a-la-simulacion|Encargo m-0008 — Conectar la vista a la simulación]] — de `master` para `visual`. Cerrado: la vista lee la simulación.
 - [[m-0013-como-se-ve-el-demo-2|Encargo m-0013 — Cómo se ve el Demo 2, y el archivo del lugar]] — de `master` para `visual`. Abierto.
 - [[m-0015-el-vault-en-el-celular|Encargo m-0015 — Ver el vault desde el celular]] — de `master` para `chief-of-staff`. Cerrado: [[lector-del-vault|El lector del vault]], en http://rambo-studio.taila7c6cd.ts.net:8125/.
+- [[m-0022-el-texto-de-gwd-systems-para-revisar|Encargo m-0022 — El texto nuevo de gwd.systems, en local para revisar]] — de `master` para `visual`. Abierto.
 - [[m-0021-el-ano-entero-de-tucson|Encargo m-0021 — El año entero de Tucson]] — de `master` para `chief-of-staff`. Abierto: para que gwd.systems muestre Tucson con el cielo de la simulación todo el año.
 - [[m-0020-dos-cambios-a-notar-y-reaccionar|Encargo m-0020 — Dos cambios a notar y reaccionar]] — de `master` para `chief-of-staff`. Cerrado: el grande llega primero siempre y el chico le pide la piedra en el 97 % de las mañanas.
 - [[m-0017-construir-el-demo-2|Encargo m-0017 — Construir la simulación del Demo 2]] — de `master` para `chief-of-staff`. Cerrado: [[demo-02-simulacion|La simulación del Demo 2]], puerto 8127.
