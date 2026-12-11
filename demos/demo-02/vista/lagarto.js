@@ -471,6 +471,8 @@ export function crearLagarto(especie, superficie, semilla) {
   // corrige en planta para que vuelva a medir lo mismo. Y el tramo no sube ni baja más de ~45°:
   // al borde de una piedra la altura de abajo salta al suelo y la cola colgaba vertical; así,
   // pasado el borde, la cola sigue tiesa en el aire.
+  const CUELLO = THREE.MathUtils.degToRad(50);
+  const DOBLEZ = THREE.MathUtils.degToRad(Math.min(30, 220 / (N - 1))); // la columna entera dobla hasta ~220°: una C, no un pliegue
   const PENDIENTE = 0.92; // hasta ~67° entre tramos: con 44° el cuerpo se metía en la piedra al bajar caras empinadas
   function ajustarTramo(p, a, n, na) {
     let dy = p.y - a.y;
@@ -694,11 +696,15 @@ export function crearLagarto(especie, superficie, semilla) {
       const queria = Math.atan2(-fx, -fz);
       const giro = ((queria - rumbo + Math.PI * 3) % (Math.PI * 2)) - Math.PI;
       rumbo += Math.max(-dt * 5, Math.min(dt * 5, giro));
+      // La cabeza no se aparta más de 50° del cuerpo: una vuelta cerrada se hace avanzando en
+      // curva, no girando el cuello en el sitio (Kendry vio el cuerpo doblado sobre sí mismo).
+      const cuerpoR = Math.atan2(-(columna[0].x - columna[2].x), -(columna[0].z - columna[2].z));
+      const desvio = ((rumbo - cuerpoR + Math.PI * 3) % (Math.PI * 2)) - Math.PI;
+      if (Math.abs(desvio) > CUELLO) rumbo = cuerpoR + Math.sign(desvio) * CUELLO;
       // En una cuesta avanza menos en planta: lo que cuenta es el largo sobre la piedra.
       const cuesta = Math.max(0.35, normales[0].y);
-      // Si el punto le queda de lado o detrás, gira casi sin avanzar: si no, se pasaba de largo
-      // y tenía que dar la vuelta entera.
-      const avance = Math.min(falta, rapidez * dt * Math.max(0.03, Math.cos(giro)) * cuesta);
+      // Si el punto le queda de lado o detrás, avanza más lento mientras dobla.
+      const avance = Math.min(falta, rapidez * dt * Math.max(0.3, Math.cos(giro)) * cuesta);
       nuca.x -= Math.sin(rumbo) * avance;
       nuca.z -= Math.cos(rumbo) * avance;
       fase += avance / cuesta / e.paso;
@@ -720,6 +726,19 @@ export function crearLagarto(especie, superficie, semilla) {
     // --- La columna: cada punto sigue al anterior a distancia fija, en 3D, y se vuelve a apoyar.
     for (let i = 1; i < N; i++) {
       const a = columna[i - 1], p = columna[i];
+      // Doblez máximo entre una vértebra y la siguiente (en planta): al girar casi en el sitio,
+      // sin esto el cuerpo se plegaba sobre sí mismo (Kendry, 2026-12-11).
+      if (i >= 2) {
+        const b = columna[i - 2];
+        const antes = Math.atan2(a.x - b.x, a.z - b.z);
+        const ahora = Math.atan2(p.x - a.x, p.z - a.z);
+        const d = ((ahora - antes + Math.PI * 3) % (Math.PI * 2)) - Math.PI;
+        if (Math.abs(d) > DOBLEZ) {
+          const r = antes + Math.sign(d) * DOBLEZ, h = Math.hypot(p.x - a.x, p.z - a.z) || tramo;
+          p.x = a.x + Math.sin(r) * h;
+          p.z = a.z + Math.cos(r) * h;
+        }
+      }
       for (let vuelta = 0; vuelta < 2; vuelta++) {
         tmp.subVectors(p, a);
         const l = tmp.length() || 1e-6;

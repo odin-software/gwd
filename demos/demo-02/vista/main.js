@@ -279,9 +279,9 @@ const camaraLibre = (() => {
   return { actualizar: () => control?.update() };
 })();
 
-// Mientras se prueba, el día va solo de 9:00 a 18:00 (Kendry, 2026-12-11): al llegar a las 18:00
-// la simulación salta a las 9:00 del día siguiente. ?horas=todo lo apaga; ?horas=7-19 cambia la ventana.
-const ventana = parametros.get('horas') === 'todo' ? null : (parametros.get('horas') || '9-18').split('-').map(Number);
+// Una ventana del día, solo si se pide: ?horas=9-18 hace que al llegar a las 18:00 la simulación
+// salte a las 9:00 del día siguiente. Se usó mientras se probaba (Kendry la quitó el 2026-12-11).
+const ventana = parametros.get('horas') && parametros.get('horas') !== 'todo' ? parametros.get('horas').split('-').map(Number) : null;
 let saltando = false;
 function cuidarVentana() {
   if (!ventana || fuente.tipo !== 'sim' || reloj.pausado || saltando || fuente.ocupada()) return;

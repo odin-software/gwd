@@ -49,3 +49,22 @@ Kendry: "el chiquito como que no tiene tanto movimiento, no se ve tanto".
 - **Medido en 300 s:** la columna mide siempre su largo, y la nuca no se aleja de su sitio más de 2 cm.
 
 ![[espinoso-flexiones-con-azul.gif]]
+
+## La vuelta: el cuerpo doblado sobre sí mismo
+
+Kendry: "el lagarto grande, cuando está dando vuelta como al revés, el cuerpo se dobla como en sí mismo"; "revisar si le pasa lo del chuckwalla al chiquito también".
+
+![[kendry-el-cuerpo-doblado.png]]
+
+**Causa:** cada punto del cuerpo seguía al de adelante sin límite de ángulo. Desde la ronda de los caminos, cuando el punto siguiente quedaba detrás, la cabeza giraba casi en el sitio y el cuerpo se plegaba. Al chiquito le pasaba igual. Medido en una vuelta en U: hasta 55° entre una vértebra y la siguiente en el chuckwalla y 35° en el espinoso, con partes del cuerpo a 4.6 y 3.9 cm una de otra.
+
+**Arreglo** (lagarto.js):
+- **Doblez máximo** entre vértebras: 220° repartidos en la columna (unos 8°), así que se dobla en C y nunca en pliegue.
+- **La cabeza** no se aparta más de 50° del cuerpo: la vuelta se hace avanzando en curva, no girando el cuello en el sitio.
+- **Medido:** doblez máximo 8° en los dos. Partes del cuerpo a 8.6 y 5.3 cm como mínimo. Todos siguen llegando a su sitio y a la grieta mirando a la cámara (178–207°).
+
+Solo el límite de doblez (arriba; el cuello todavía gira de golpe) y con la vuelta en curva (abajo):
+![[vuelta-solo-limite-de-doblez.jpg]]
+![[vuelta-en-curva.jpg]]
+
+**Además**, ya no hay ventana de 9 a 18: el día corre entero. Con `?horas=9-18` vuelve, si hace falta.
