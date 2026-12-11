@@ -78,7 +78,7 @@ Menú: **Qué es · Demos · Dos lugares · Método · Visión · Inisherin**
 >
 > (Las dos fichas, como están.)
 
-*Tucson no muestra cielo hasta que su año entero esté contado ([[m-0021-el-ano-entero-de-tucson|m-0021]]).*
+*El año entero de Tucson ya está contado ([[m-0021-el-ano-entero-de-tucson|m-0021]], 2026-12-11). Tucson muestra su cielo cuando `arquitecto` publique sus días.*
 
 ### Cita (igual)
 

@@ -94,6 +94,7 @@ Lo que Claude ve hoy; debe haber más.
 - **El clima es el de alrededor de un punto.** Los aguaceros tienen sitio y se mueven ([[d-0024-los-aguaceros-son-de-la-zona|D-0024]]), pero se sortean para un solo lugar: no hay mapa ni dos lugares que compartan el mismo cielo. El paso completo está en [[donde-llueve-y-donde-no|¿Dónde llueve y dónde no?]].
 - **El día es la unidad.** Un clima donde lo que manda dura semanas (un monzón, un invierno) quizá pide otro piso encima.
 - **Un año no se parece más a otro que por azar.** No hay años secos ni lluviosos.
+- **Un frente no deja frío detrás.** En Tucson, al día siguiente de un frente la máxima baja 5.2 °C en la estación y 1.4 en la simulación ([[m-0021-el-ano-entero-de-tucson|m-0021]], 2026-12-11).
 - **La temperatura es la del aire, no cómo se siente.** No hay humedad, así que no hay bochorno. Kendry, el 2026-12-08: después de un aguacero de tarde "queda más bochorno que antes. Pero eso no me importa tanto." La humedad queda como candidata a entrar al contrato más adelante, sin prisa.
 
 ---
