@@ -43,7 +43,7 @@ El nombre es provisional. La idea completa, en palabras de Kendry, está en [[vi
 - [[m-0013-como-se-ve-el-demo-2|Encargo m-0013 — Cómo se ve el Demo 2, y el archivo del lugar]] — de `master` para `visual`. Abierto.
 - [[m-0015-el-vault-en-el-celular|Encargo m-0015 — Ver el vault desde el celular]] — de `master` para `chief-of-staff`. Cerrado: [[lector-del-vault|El lector del vault]], en http://rambo-studio.taila7c6cd.ts.net:8125/.
 - [[m-0022-el-texto-de-gwd-systems-para-revisar|Encargo m-0022 — El texto nuevo de gwd.systems, en local para revisar]] — de `master` para `visual`. Abierto.
-- [[m-0023-el-desvio-del-dia-por-epoca|Encargo m-0023 — El desvío del día, por época]] — de `master` para `chief-of-staff`. Abierto: para que salgan las heladas de Tucson.
+- [[m-0023-el-desvio-del-dia-por-epoca|Encargo m-0023 — El desvío del día, por época]] — de `master` para `chief-of-staff`. Cerrado: las heladas de Tucson salen 9 a 10 noches al año contra 10 medidas.
 - [[m-0021-el-ano-entero-de-tucson|Encargo m-0021 — El año entero de Tucson]] — de `master` para `chief-of-staff`. Cerrado: [[el-ano-entero-de-tucson|El año entero de Tucson]]. Cuadra mes por mes; no cupieron las heladas, el frío tras el frente ni la nieve.
 - [[m-0020-dos-cambios-a-notar-y-reaccionar|Encargo m-0020 — Dos cambios a notar y reaccionar]] — de `master` para `chief-of-staff`. Cerrado: el grande llega primero siempre y el chico le pide la piedra en el 97 % de las mañanas.
 - [[m-0017-construir-el-demo-2|Encargo m-0017 — Construir la simulación del Demo 2]] — de `master` para `chief-of-staff`. Cerrado: [[demo-02-simulacion|La simulación del Demo 2]], puerto 8127.
