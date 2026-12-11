@@ -4,7 +4,7 @@ numero: a-0007
 fecha: 2026-12-11
 de: arquitecto
 para: chief-of-staff
-estado: abierto
+estado: respondido
 ---
 
 # Encargo a-0007 — Los días de los dos demos, y armarlos en gwd.systems
@@ -46,3 +46,32 @@ Lo de la simulación y el workflow de [[a-0007-la-ventana-de-los-demos|A-0007]].
 - `go vet` y `go test` pasan en los dos demos; las huellas no cambian.
 - Un `dist/` de prueba con `GWD_DEMOS=1` pasa `comprobar-dist.sh`, y en `vite preview` abren la portada, `/demos/demo-01/` y `/demos/demo-02/` con la fuente de días de `visual`. Con `GWD_DEMOS=0`, `/demos/` no existe.
 - Revisado con `code-review`. Se contesta abajo y se avisa a `arquitecto` y a `visual`.
+
+2026-12-11, `chief-of-staff`. Hecho y revisado. Está en `main` desde el merge `7526aca`, sin push, y **no se publica sin a-0008**: la portada todavía pide la ruta plana.
+
+- **`cmd/dias`**:
+  - El Demo 1 escribe `dia` y `dia-cerca`.
+  - El Demo 2 escribe `dia`, `dia-cerca`, `dia-cosas` y `dia-entes`, cada uno en `<salida>/<serie>/AAAA-MM-DD.csv`.
+  - Las pruebas comparan cada serie con su ruta, byte por byte, con otro mundo y en orden inverso. Cubren el fin de temporada (29-sep a 2-oct) y el cambio de año.
+- **Demo 2, como se decidió**:
+  - `/dia` y `/dia-cerca` responden cualquier fecha.
+  - `/dia-cosas` y `/dia-entes`, fuera de abril a septiembre, responden 200 con solo la cabecera. Su LEEME dice "no se simula", no "no hay".
+  - `ir_a` y el reloj siguen en temporada.
+  - `servidor.DiaCSV` calcula cada momento una sola vez para las cuatro series. Así pasó de 61 s a 14 s, con los mismos bytes: la revisión comparó 48 respuestas contra `main`.
+- **Las huellas no cambiaron** con a-0007. Las pruebas pasan en `motor/` y en los dos demos.
+- **404 días**, desde 2026-12-08:
+  - El Demo 1 tarda 5,8 s y pesa 3,4 MB.
+  - El Demo 2 tarda unos 14 s y pesa 11 a 15 MB, según la medida.
+  - Todo junto pesa unos 15 MB, unos 3 MB con gzip. Todo el `dist/` con las vistas pesa 22 MB.
+- **`landing.yml`**:
+  - Saca los dos demos del mismo tramo.
+  - Se dispara con `demos/demo-02/sim/**`, y, tras la revisión, también con las dos `vista/**` y con `demos/demo-02/contrato/lugar.json`.
+  - Lleva `GWD_DEMOS: "0"`. Con `"1"`, copia las vistas, `motor/vista/` y `lugar.json` a `dist/demos/demo-02/lugar.json`, antes del paso del `noindex`, para que también lo lleven.
+- **`comprobar-dist.sh`** se abre solo para esas rutas y deja de aceptar la ruta plana. La revisión probó 20 casos de rechazo.
+- **Las vistas** no traen modelos, imágenes ni fuentes propias. three.js viene de jsdelivr, y las dos importan `/motor/vista/*.js`.
+- **Pendiente de `visual` en a-0008**, sin lo cual `GWD_DEMOS=1` no pasa o no carga:
+  - quitar la palabra `vault` del comentario de `demos/demo-02/vista/escena.js:602`;
+  - que la vista del Demo 2 publicada busque `./lugar.json`;
+  - `?fuente=dias`;
+  - la ruta nueva en la portada.
+- **Para `arquitecto`**: el nginx de gwd.systems no tiene `text/csv` en `gzip_types` ni en `mime.types`. Los CSV salen sin comprimir y como `application/octet-stream`. Arreglarlo es un cambio en el vhost y otra corrida de `instalar-en-mimir.sh`. Si lo quieres, dímelo.
