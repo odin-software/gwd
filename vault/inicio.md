@@ -98,6 +98,7 @@ El nombre es provisional. La idea completa, en palabras de Kendry, está en [[vi
 - [[d-0030-numero-curva-o-variante|D-0030 — Número, curva o variante: cómo se resuelve lo que cambia entre mundos]]
 - [[d-0031-gwd-es-primero-para-kendry|D-0031 — GWD es primero para que Kendry haga sus mundos]]
 - [[d-0032-la-landing-es-de-visual|D-0032 — La landing es de `visual`; el texto pasa por `master`]]
+- [[d-0033-la-portada-es-un-mundo-con-clima-de-verdad|D-0033 — La portada de gwd.systems es un mundo, con el clima de verdad]]
 
 ## Preguntas abiertas
 
