@@ -1,7 +1,6 @@
-// Clima de prueba. NO es la simulación de GWD: es un sustituto repetible
-// (la misma fecha da siempre el mismo día). Santo Domingo ya no lo usa: su
-// cielo sale de los días de la simulación (dias.js, D-0033). Lo sigue usando
-// Tucson, que todavía no tiene días publicados.
+// Herramientas del cielo de la portada. Aquí vivía un clima de prueba; ya no:
+// el cielo sale de los días de la simulación (dias.js, D-0033), y un lugar sin
+// días no pinta clima inventado (a-0008).
 export const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 export const smooth = (a, b, x) => {
   const t = clamp((x - a) / (b - a));
@@ -19,22 +18,6 @@ export const noise1 = (x) => {
   const u = f * f * (3 - 2 * f);
   return hash(i) * (1 - u) + hash(i + 1) * u;
 };
-
-export function weather(cfg, date) {
-  const t = date.getTime() / 3600000; // horas
-  const s = cfg.seed;
-  // Un lugar puede tener una temporada con otros números (el monzón de Sonora).
-  const month = new Date(date.getTime() + cfg.utcOffset * 3600000).getUTCMonth();
-  if (cfg.season && cfg.season.months.includes(month)) cfg = { ...cfg, ...cfg.season };
-  const cover = clamp(cfg.cover[0] + cfg.cover[1] * (noise1(t / 2.5 + s) * 2 - 1));
-  const gust = noise1(t * 70 + s * 7.7);
-  const wind = (cfg.wind[0] + cfg.wind[1] * noise1(t * 2.2 + s * 3.1)) * (0.65 + 0.7 * gust);
-  const front = noise1(t / 1.7 + s * 5.3);
-  const rain = cfg.rain * smooth(0.5, 0.8, front) * smooth(0.25, 0.55, cover);
-  const wet = cfg.rain * smooth(0.42, 0.7, noise1(t / 1.7 + s * 5.3 - 0.2));
-  const sunVis = sunThroughClouds(t, s, cover);
-  return { cover, wind, rain, wet, sunVis };
-}
 
 // Una nube que pasa por delante del sol cada pocos minutos, más seguido
 // cuanto más cubierto está el cielo. t: horas. Es aspecto, no clima: el

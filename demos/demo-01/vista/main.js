@@ -113,7 +113,7 @@ window.addEventListener('resize', ajustarTamano);
 ajustarTamano();
 
 const fuente = await crearFuente(parametros, reloj);
-if (fuente.tipo === 'sim') {
+if (fuente.tipo === 'sim') { // con los días, ?fecha y ?hora ya los tomó la fuente y el reloj
   // Lo que pide la dirección se le manda a la simulación como órdenes.
   const r = parametros.get('ritmo');
   if (r === '0') fuente.pausar(true);

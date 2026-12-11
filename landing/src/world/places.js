@@ -724,12 +724,11 @@ export const SANTO_DOMINGO = {
   eye: [0.2, 1.62, 8.2], look: [0, 5.3, -20], fov: 44,
   shadowCenter: [0, 0, 0],
   fog: 0.0016, haze: 0.3,
-  cover: [0.46, 0.3], wind: [0.25, 0.7], windDir: [1, 0.25], rain: 1,
+  windDir: [1, 0.25], // solo si no hay días
   bounce: 0x8a8478, seed: 4.2,
   build: buildAzotea,
-  // Su cielo sale de los días de la simulación (D-0033). cover, wind,
-  // windDir y rain de arriba ya no se usan.
-  dias: crearDias(-4),
+  // Su cielo sale de los días de la simulación (D-0033).
+  dias: crearDias(-4, 'dias/demo-01/dia/'),
 };
 
 export const TUCSON = {
@@ -739,8 +738,10 @@ export const TUCSON = {
   eye: [0.4, 1.5, 7.2], look: [0, 4.6, -20], fov: 44,
   shadowCenter: [0, 0, -3],
   fog: 0.00021, haze: 0.05,
-  cover: [0.13, 0.2], wind: [0.1, 0.3], windDir: [0.7, 0.5], rain: 0,
-  season: { months: [6, 7, 8], cover: [0.5, 0.3], rain: 1 }, // tormentas de verano
+  windDir: [0.7, 0.5],
   bounce: 0xa98562, seed: 9.6,
   build: buildSonora,
+  // Sin días todavía: no pinta clima inventado (pedido de Kendry, a-0008). Hasta
+  // que m-0021 cuente el año de Tucson, cielo despejado y en calma con el sol de
+  // la cuenta. Después: dias: crearDias(-7, 'dias/demo-02/dia/').
 };

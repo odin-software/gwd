@@ -1,6 +1,6 @@
 // Los días de Santo Domingo que saca la simulación de GWD (D-0033, A-0005, encargo a-0006).
 //
-// Al construir la página se escribe un archivo por día en dias/AAAA-MM-DD.csv: el mismo CSV que
+// Al construir la página se escribe un archivo por día en dias/demo-01/dia/AAAA-MM-DD.csv: el mismo CSV que
 // da /dia, con las columnas del contrato del Demo 1, cada 10 minutos, y la fecha y la hora de
 // Santo Domingo. La página baja el día que le toca y va de una fila a la siguiente en línea recta.
 //
@@ -8,7 +8,7 @@
 // Si no hay ningún día (la página sin construir, o pnpm dev sin sacar los días), el cielo queda
 // despejado y en calma, con el sol de la cuenta, y se avisa en la consola.
 
-const BASE = `${import.meta.env.BASE_URL}dias/`;
+// ruta: la carpeta de una serie, desde la raíz del sitio (p. ej. 'dias/demo-01/dia/', a-0008).
 const CERCA = 7; // días hacia cada lado en que se busca el más cercano
 
 const dosCifras = (n) => String(n).padStart(2, '0');
@@ -32,7 +32,7 @@ function leer(texto) {
   return filas.length ? filas : null;
 }
 
-async function bajar(fecha) {
+async function bajar(BASE, fecha) {
   try {
     const r = await fetch(`${BASE}${fecha}.csv`);
     if (!r.ok) return null;
@@ -48,13 +48,14 @@ const mezcla = (a, b, t) => a + (b - a) * t;
 // Para los rumbos: por el lado corto del círculo.
 const mezclaRumbo = (a, b, t) => (a + ((((b - a) % 360) + 540) % 360 - 180) * t + 360) % 360;
 
-export function crearDias(utcOffset) {
+export function crearDias(utcOffset, ruta) {
+  const BASE = `${import.meta.env.BASE_URL}${ruta}`;
   const dias = new Map(); // fecha -> filas | null (no está) | Promise
   let ninguno = false; // ya se buscó y no hay ni uno
   const avisado = new Set();
 
   function pedir(fecha) {
-    if (!dias.has(fecha)) dias.set(fecha, bajar(fecha).then((f) => { dias.set(fecha, f); return f; }));
+    if (!dias.has(fecha)) dias.set(fecha, bajar(BASE, fecha).then((f) => { dias.set(fecha, f); return f; }));
     return dias.get(fecha);
   }
   const listo = (fecha) => { const f = dias.get(fecha); return f && !(f instanceof Promise) ? f : undefined; };

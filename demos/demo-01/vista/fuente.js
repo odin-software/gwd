@@ -10,9 +10,13 @@
 //   ?fuente=sim       la simulación, en el mismo servidor que sirve la vista (puerto 8124)
 //   ?fuente=sim&sim=http://127.0.0.1:8124   la simulación en otro servidor
 //   ?fuente=ejemplo   el día de ejemplo del contrato
-//   sin nada: la simulación si responde; si no, el día de ejemplo.
+//   ?fuente=dias      los días que la simulación dejó en archivos (/dias/demo-01/<serie>/AAAA-MM-DD.csv,
+//                     A-0007, encargo a-0008), para mirar el demo sin simulación, como en gwd.systems.
+//                     Lleva su propio reloj; el taller solo lo mueve a él. ?dias=<url> los busca en otro lado.
+//   sin nada: en la máquina (localhost o Tailscale), la simulación si responde y si no el día de
+//   ejemplo; publicada, los días.
 
-import { cargarDiaDeEjemplo, cargarLluviaCerca, datosEn, lluviaCercaEn } from './datos.js';
+import { cargarDiaDeEjemplo, cargarLluviaCerca, datosEn, lluviaCercaEn, leerDia, leerLluviaCerca } from './datos.js';
 
 const PASO = 5; // minutos entre renglón y renglón de los días que se piden
 
@@ -130,10 +134,81 @@ async function fuenteDeSimulacion(base, reloj) {
   };
 }
 
+// --- Los días guardados. Los mismos CSV de /dia y /dia-cerca, cada 10 minutos.
+const PASO_DIAS = 10;
+
+async function texto(url) {
+  try {
+    const r = await fetch(url);
+    if (!r.ok) return null;
+    const t = await r.text();
+    return t.startsWith('momento,') ? t : null; // un servidor de desarrollo contesta con la página
+  } catch {
+    return null;
+  }
+}
+
+async function fuenteDeDias(parametros, reloj) {
+  const base = (parametros.get('dias') || new URL('/dias/demo-01', location.href).href).replace(/\/$/, '');
+  const dias = new Map();
+  function cargar(f) {
+    if (!dias.has(f)) {
+      // Primero el cielo: si no está, la fecha no está, y la lluvia de lejos no se pide.
+      dias.set(f, texto(`${base}/dia/${f}.csv`).then(async (d) => [d, d && await texto(`${base}/dia-cerca/${f}.csv`)]).then(([d, c]) => {
+        const x = d ? { dia: leerDia(d), cerca: leerLluviaCerca(c || 'momento\n') } : null;
+        dias.set(f, x);
+        return x;
+      }));
+    }
+    return dias.get(f);
+  }
+  const listo = (f) => { const x = dias.get(f); return x && !(x instanceof Promise) ? x : null; };
+
+  // La fecha de Santo Domingo ahora (cuatro horas detrás de la hora universal), o la de ?fecha.
+  // Si falta, la más cercana que haya (hasta 7 días hacia cada lado); no se inventa.
+  const pedida = parametros.get('fecha') || new Date(Date.now() - 4 * 3600000).toISOString().slice(0, 10);
+  let fecha = null;
+  for (const k of [0, -1, 1, -2, 2, -3, 3, -4, 4, -5, 5, -6, 6, -7, 7]) {
+    if (await cargar(sumarDias(pedida, k))) { fecha = sumarDias(pedida, k); break; }
+  }
+  if (!fecha) { console.warn(`No hay días guardados cerca de ${pedida} en ${base}`); return null; }
+  if (fecha !== pedida) console.info(`Sin el día ${pedida}: se usa ${fecha}, el más cercano.`);
+  cargar(sumarDias(fecha, 1));
+  let pendientes = 0;
+
+  return {
+    tipo: 'dias',
+    ocupada: () => pendientes > 0,
+    fecha: () => fecha,
+    datos: (minuto) => { const d = datosEn(listo(fecha).dia, minuto); d.fecha = fecha; return d; },
+    lluviaCerca: (minuto) => lluviaCercaEn(listo(fecha).cerca, minuto, PASO_DIAS),
+    avanzarDia() {
+      const siguiente = sumarDias(fecha, 1);
+      if (listo(siguiente)) { fecha = siguiente; cargar(sumarDias(fecha, 1)); }
+    },
+    pausar(p) { reloj.pausado = p; },
+    ritmo(v) { reloj.ritmo = v; },
+    async irA(f, minuto) {
+      pendientes++;
+      try {
+        if (await cargar(f)) { fecha = f; reloj.minuto = minuto; cargar(sumarDias(f, 1)); }
+        else console.warn(`No hay días guardados para ${f}`);
+      } finally { pendientes--; }
+    },
+  };
+}
+
+// En la máquina de quien trabaja (o por Tailscale) hay simulación; publicada, no.
+const enLaMaquina = /^(localhost|127\.|100\.)|\.ts\.net$/.test(location.hostname);
+
 export async function crearFuente(parametros, reloj) {
   const pedida = parametros.get('fuente');
+  if (pedida === 'dias' || (!pedida && !enLaMaquina)) {
+    const dias = await fuenteDeDias(parametros, reloj);
+    if (dias) return dias;
+  }
   const base = (parametros.get('sim') || new URL('..', location.href).href).replace(/\/$/, '');
-  if (pedida !== 'ejemplo' && (pedida === 'sim' || await respondeLaSimulacion(base))) {
+  if (pedida !== 'ejemplo' && pedida !== 'dias' && (pedida === 'sim' || (enLaMaquina && await respondeLaSimulacion(base)))) {
     return fuenteDeSimulacion(base, reloj);
   }
   return fuenteDeEjemplo(reloj);

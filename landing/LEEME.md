@@ -16,15 +16,15 @@ Con `?h=16` se ve el cielo a esa hora del lugar, y con `?d=2026-12-02`, otro dí
 
 ## El cielo
 
-El de Santo Domingo sale de los días de la simulación (D-0033, A-0005), no de `weather.js`. La página lee `dias/AAAA-MM-DD.csv` (`src/world/dias.js`): el mismo CSV de `/dia` del Demo 1, cada 10 minutos, con la fecha de Santo Domingo. Al publicar los saca el workflow. Para `pnpm dev`, se ponen en `public/dias/`, que no entra al repositorio. Para sacarlos, desde la raíz del repositorio (a-0005; ~3.5 MB):
+El de Santo Domingo sale de los días de la simulación (D-0033, A-0005), no de `weather.js`. La página lee `dias/demo-01/dia/AAAA-MM-DD.csv` (`src/world/dias.js`, a-0008): el mismo CSV de `/dia` del Demo 1, cada 10 minutos, con la fecha de Santo Domingo. Al publicar los saca el workflow. Para `pnpm dev`, se ponen en `public/dias/`, que no entra al repositorio. Para sacarlos, desde la raíz del repositorio (a-0005 y a-0007; el comando escribe una carpeta por serie):
 
 ```sh
-(cd demos/demo-01/sim && go run ./cmd/dias -desde "$(TZ=America/Santo_Domingo date -v-3d +%F)" -dias 404 -salida ../../../landing/public/dias)
+(cd demos/demo-01/sim && go run ./cmd/dias -desde "$(TZ=America/Santo_Domingo date -v-3d +%F)" -dias 404 -salida ../../../landing/public/dias/demo-01)
 ```
 
 - Si falta el día, se usa el más cercano (hasta 7 días hacia cada lado), con su misma hora.
 - Si no hay ninguno, el cielo queda despejado y en calma, con el sol de la cuenta, y se avisa en la consola.
-- Tucson sigue con el clima de prueba de `weather.js`: todavía no tiene días publicados.
+- Tucson no pinta clima inventado (a-0008): hasta que m-0021 cuente su año, cielo despejado y en calma con el sol de la cuenta. Después leerá `dias/demo-02/dia/`.
 
 `node scripts/shots.mjs` acepta `HORAS='9,15,22'` y `QUERY='&d=2026-12-02'` para fijar las horas y el día.
 

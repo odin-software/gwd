@@ -53,7 +53,7 @@ try {
   await enviar('Runtime.enable');
   await enviar('Emulation.setDeviceMetricsOverride', { width: ancho, height: alto, deviceScaleFactor: escala, mobile: false });
   for (const hora of lista) {
-    const url = `http://127.0.0.1:8126/vista/?hora=${hora}&ritmo=0${extra ? '&' + extra : ''}`;
+    const url = `${process.env.VISTA_URL || "http://127.0.0.1:8126/vista/"}?hora=${hora}&ritmo=0${extra ? '&' + extra : ''}`;
     await enviar('Page.enable');
     await enviar('Page.navigate', { url });
     // Espera a que la vista haya pintado de verdad: la primera vez, compilar los shaders tarda.

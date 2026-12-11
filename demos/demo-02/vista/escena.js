@@ -599,7 +599,7 @@ export async function crearEscena(urlLugar) {
 
   // --- Las plantas, hechas en código (flora.js), y ralas como en una ladera de roca de verdad:
   // ahí el saguaro cubre menos del 1 % del suelo, uno cada 6 a 8 m donde más hay
-  // (vault/visual/demo-02/referencias-flora.md).
+  // (ver referencias-flora, en lo visual del Demo 2).
   // En su grupo: el sol que cuenta el archivo (lugar.py) solo lo tapan las piedras.
   const flora = new THREE.Group();
   flora.userData.flora = true;

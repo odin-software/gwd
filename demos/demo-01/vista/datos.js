@@ -5,7 +5,10 @@
 const CAMPOS = ['sol_altura', 'sol_rumbo', 'lluvia', 'nubes', 'temperatura', 'viento_fuerza', 'viento_rumbo', 'mojado'];
 
 export async function cargarDiaDeEjemplo(url) {
-  const texto = await (await fetch(url)).text();
+  return leerDia(await (await fetch(url)).text());
+}
+
+export function leerDia(texto) {
   // El archivo viene con finales de línea de Windows (\r\n): sin quitarlos, la última
   // columna se llama "viento_rumbo\r" y el viento sale NaN.
   const [cabeza, ...lineas] = texto.trim().split(/\r?\n/);
@@ -54,7 +57,10 @@ export function datosEn(dia, minuto) {
 // apaga en ese tramo.
 
 export async function cargarLluviaCerca(url) {
-  const texto = await (await fetch(url)).text();
+  return leerLluviaCerca(await (await fetch(url)).text());
+}
+
+export function leerLluviaCerca(texto) {
   const [, ...lineas] = texto.trim().split(/\r?\n/);
   const porMinuto = new Map();
   for (const linea of lineas) {

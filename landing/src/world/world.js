@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { sunPosition, localTime } from './sun.js';
-import { weather, lerp, sunThroughClouds, gust } from './weather.js';
+import { lerp, sunThroughClouds, gust } from './weather.js';
 import { skyModel, createSky } from './sky.js';
 
 // Un mundo: el mismo cielo, el mismo sol y el mismo clima para cualquier
@@ -50,11 +50,10 @@ export class World {
   }
 
   // El cielo de este instante: de los días de la simulación si el lugar los
-  // tiene (cfg.dias), o del clima de prueba. null si los días no han llegado.
+  // tiene (cfg.dias). null si los días no han llegado.
   momento(date) {
     const { cfg } = this;
-    if (!cfg.dias) return { sp: sunPosition(date, cfg.lat, cfg.lon), w: weather(cfg, date), dato: null };
-    const d = cfg.dias.en(date);
+    const d = cfg.dias ? cfg.dias.en(date) : { sinDatos: true };
     if (!d) return null;
     const t = date.getTime() / 3600000;
     if (d.sinDatos) {

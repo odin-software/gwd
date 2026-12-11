@@ -23,7 +23,7 @@ Parámetros en la dirección, para pruebas:
 | `?hora=15:40` | Empieza a esa hora. Sin él, empieza a la hora real de Santo Domingo. |
 | `?ritmo=60` | Velocidad inicial. `ritmo=0` empieza en pausa. |
 | `?panel=0` | Sin panel. `panel=1` lo muestra desde el inicio. |
-| `?fuente=sim` o `?fuente=ejemplo` | De dónde salen los datos. Sin él: la simulación si responde en el mismo servidor; si no, el día de ejemplo. `&sim=http://127.0.0.1:8124` apunta a una simulación en otro servidor. |
+| `?fuente=sim`, `?fuente=ejemplo` o `?fuente=dias` | De dónde salen los datos. Sin él: la simulación si responde en el mismo servidor; si no, el día de ejemplo. Publicada (fuera de localhost y de Tailscale), los días guardados en `/dias/demo-01/<serie>/AAAA-MM-DD.csv` (a-0008), con su propio reloj; `&dias=<url>` los busca en otro lado. `&sim=http://127.0.0.1:8124` apunta a una simulación en otro servidor. |
 | `?fecha=2026-09-27` | Con la simulación, salta a esa fecha. Con la simulación, `fecha`, `hora` y `ritmo` se le mandan como órdenes: cambian su reloj para todos. |
 | `?sombras=0` | Sin las sombras de las nubes, para comparar. |
 | `?viento=25` | Fuerza el viento (km/h) en copas, palmas y ropa. Para comparar. |

@@ -56,6 +56,10 @@ export function crearTaller(reloj, fuente, { mostrar = true } = {}) {
     fecha.disabled = false;
     fecha.title = 'Saltar a una fecha';
     nota.textContent = 'La simulación: el clima que sortea, en vivo.';
+  } else if (fuente.tipo === 'dias') {
+    fecha.disabled = false;
+    fecha.title = 'Saltar a una fecha';
+    nota.textContent = 'Los días que dejó la simulación: el clima que sorteó, guardado.';
   }
 
   // Las órdenes del contrato van a la fuente: con la simulación, a su servidor.

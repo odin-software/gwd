@@ -149,14 +149,14 @@ window.addEventListener('keydown', (e) => {
 });
 
 const fuente = await crearFuente(parametros, reloj);
-if (fuente.tipo === 'sim') {
+if (fuente.tipo !== 'ejemplo') {
   // Lo que pide la dirección se le manda a la simulación como órdenes.
   const r = parametros.get('ritmo');
   if (r === '0') await fuente.orden({ orden: 'pausar' });
   else if (r) await fuente.orden({ orden: 'ritmo', valor: Number(r) });
   if (parametros.get('hora') || parametros.get('fecha')) {
     const m = Math.floor(parametros.get('hora') ? minutoInicial() : reloj.minuto);
-    const f = parametros.get('fecha') || fuente.fecha();
+    const f = fuente.tipo === 'dias' ? fuente.fecha() : (parametros.get('fecha') || fuente.fecha());
     await fuente.orden({ orden: 'ir_a', momento: `${f}T${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}` });
   }
 }
@@ -173,7 +173,7 @@ if (parametros.get('panel') === '0') document.getElementById('caja').remove();
 // Los controles: órdenes a la simulación (las ve todo el que mira).
 const $ = (id) => document.getElementById(id);
 if (!$('controles')) { /* ?panel=0: no hay controles */ }
-else if (fuente.tipo !== 'sim') $('controles').remove();
+else if (fuente.tipo === 'ejemplo') $('controles').remove();
 else {
   $('pausa').onclick = () => fuente.orden({ orden: reloj.pausado ? 'seguir' : 'pausar' });
   $('ritmo').onchange = (e) => fuente.orden({ orden: 'ritmo', valor: Number(e.target.value) });
@@ -207,7 +207,7 @@ function escribirPanel(d) {
   ultimoPanel = performance.now();
   const h = Math.floor(d.minuto / 60), m = Math.floor(d.minuto % 60);
   const hora = `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
-  const lineas = [`${fuente.fecha()} ${hora}  ·  ${fuente.tipo === 'sim' ? `simulación, ritmo ${reloj.ritmo}${reloj.pausado ? ', en pausa' : ''}` : 'sin simulación'}`];
+  const lineas = [`${fuente.fecha()} ${hora}  ·  ${fuente.tipo === 'ejemplo' ? 'sin simulación' : `${fuente.tipo === 'sim' ? 'simulación' : 'días guardados de la simulación'}, ritmo ${reloj.ritmo}${reloj.pausado ? ', en pausa' : ''}`}`];
   if (d.temperatura !== undefined) lineas.push(`aire ${d.temperatura.toFixed(1)} °C  ·  nubes ${d.nubes.toFixed(2)}  ·  rayos ${rayosForzados ? `${rayosForzados} (forzado)` : d.rayos}`);
   for (const c of d.cosas || []) lineas.push(`${c.nombre.padEnd(13)} sol ${c.sol.toFixed(2)}  ${c.calor.toFixed(1).padStart(5)} °C  ${c.entes.join(', ')}`);
   for (const e of d.entes || []) lineas.push(`${e.nombre.padEnd(11)} ${e.donde.padEnd(13)} ${e.hace.padEnd(13)} ${e.calor.toFixed(1).padStart(5)} °C  manda ${e.manda}${e.ante ? `  ante ${e.ante}` : ''}`);
@@ -239,7 +239,7 @@ function conVientoDeArriba(d, segundosSimulados) {
 function pintar(d, dt, segundosSimulados) {
   // Sin simulación y con los rayos forzados, la vista se pone una tormenta para que se vean
   // (solo en el taller: con la simulación, la tormenta es la suya).
-  if (rayosForzados && rayosForzados !== 'no' && fuente.tipo !== 'sim' && !(d.lluvia_cerca || []).length) {
+  if (rayosForzados && rayosForzados !== 'no' && fuente.tipo === 'ejemplo' && !(d.lluvia_cerca || []).length) {
     const lejos = rayosForzados === 'lejos';
     d = { ...d, rayos: rayosForzados, nubes: Math.max(d.nubes, 0.55),
       lluvia_cerca: [{ rumbo: lejos ? 12 : 20, distancia: lejos ? 28 : 7, fuerza: lejos ? 25 : 18 }] };
@@ -344,7 +344,7 @@ const camaraLibre = (() => {
 const ventana = parametros.get('horas') && parametros.get('horas') !== 'todo' ? parametros.get('horas').split('-').map(Number) : null;
 let saltando = false;
 function cuidarVentana() {
-  if (!ventana || fuente.tipo !== 'sim' || reloj.pausado || saltando || fuente.ocupada()) return;
+  if (!ventana || fuente.tipo === 'ejemplo' || reloj.pausado || saltando || fuente.ocupada()) return;
   const [desde, hasta] = ventana;
   const m = reloj.minuto;
   if (m >= desde * 60 && m < hasta * 60) return;

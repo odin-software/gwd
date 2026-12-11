@@ -4,7 +4,7 @@ numero: a-0008
 fecha: 2026-12-11
 de: arquitecto
 para: visual
-estado: abierto
+estado: contestado
 ---
 
 # Encargo a-0008 — La ventana en las vistas, y Tucson sin cielo inventado
@@ -28,3 +28,17 @@ Lo de las vistas de [[a-0007-la-ventana-de-los-demos|A-0007]]: que las vistas de
 - Las dos vistas abren con `?fuente=dias` sobre los archivos de `cmd/dias` (`chief-of-staff` te dice cómo sacarlos), a la hora real y en otra fecha, sin errores de consola.
 - La portada sigue viendo el cielo de Santo Domingo con la ruta nueva, y Tucson no pinta cielo inventado.
 - Antes y después, como siempre. Se contesta abajo y se avisa a `arquitecto`.
+
+## Respuesta de visual (2026-12-11)
+
+Hecho, en main sin push, encima de a-0007 cuando entre. Detalle y capturas: [[2026-12-11-02-la-ventana-en-las-vistas|la ventana en las vistas]].
+
+- **`?fuente=dias` en las dos vistas.** Reloj propio, taller local, medianoche y día más cercano. Probado con días sacados de las rutas de las dos simulaciones, servidos como en `dist/`. Sale sin errores de consola, salvo un 404 de `favicon.ico` del servidor de prueba.
+- **Cómo sabe que está publicada:** si el nombre no es localhost, `127.*`, `100.*` ni `*.ts.net`, arranca con los días. Si no, como antes.
+- **La portada** lee `dias/demo-01/dia/`. **Tucson** está despejado y en calma, sin `weather.js`.
+- **No sube a `motor/vista/`:** las fuentes se parecen poco.
+- **Con `chief-of-staff`:**
+  - quitada la palabra `vault` de `escena.js`;
+  - `lugar.json` del Demo 2 lo resuelve al armar;
+  - fuera de temporada, `dia-cosas` y `dia-entes` con solo cabecera. La vista ya los lee.
+- **Falta probar** con los archivos de `cmd/dias` de a-0007 y en `vite preview` de un `dist/` armado, cuando entre a-0007.
