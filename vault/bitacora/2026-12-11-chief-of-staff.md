@@ -75,3 +75,7 @@ Lo hizo un agente: el desvío del día pasa a ser una tabla por época, y Tucson
 `master` avisó que Kendry aprobó D-0034: un solo servidor de GWD, demos vivos sin días calculados, y el taller como el modo local de cada demo. Reemplaza los días calculados de A-0005 y A-0007, que se construyeron hoy (a-0005, a-0007, a-0009). `arquitecto` lo organiza (m-0024) y me mandará los encargos. No empiezo nada hasta que lleguen.
 
 Queda en el aire lo que ya estaba listo para Kendry: el push de 36 commits y aplicar a-0009 en `mimir`. Le recomiendo hacer el push, porque deja GitHub al día y la página sigue funcionando igual. Lo de `mimir` puede esperar a `arquitecto`.
+
+## 12. Publicado, y a-0009 no se aplica
+
+`arquitecto` avisó que Kendry pidió el push y que ya está publicado (`a771666`, run `48901617191`). El paso de a-0009 en `mimir` sale de la lista: a-0011 quita `/dias/` entero. El vhost vivo no tiene el include de `/dias/`. Se lo pasé al agente de a-0011.
