@@ -17,7 +17,8 @@ Las épocas: primavera (abr-jun) y monzón (jul-sep), que son las del Demo 2, e 
 El invierno se contó en m-0014 con el mismo método y se comparó con la estación en m-0021
 (vault/construccion/investigacion/m-0021/el-ano-entero-de-tucson.md): la lluvia de cada mes, los
 días con lluvia, cuánto dura y las temperaturas medias cuadran; lo que no cupo (las heladas, el frío
-detrás de los frentes) está dicho allá.
+detrás de los frentes) está dicho allá. Las heladas entraron después, con el desvío del día por
+época (m-0023).
 
 Uso, desde la raíz del repositorio:  python3 demos/demo-02/sim/config/armar_tucson.py
 """
@@ -72,8 +73,12 @@ TEMPORAL_EN_LA_MAXIMA = {"primavera": -8.2, "monzon": -4.1, "invierno": -3.6}
 # Regla 4, punto 4: cuánto se corre un día. Sin arrastre, de −D a +D, parejo; con arrastre, D es
 # la dispersión de un día (no un tope: con 0.7 un día llega a ~2.4·D, ver m-0016). Ver t_desvio_del_dia.csv: la
 # máxima de un día tranquilo sin lluvia se aparta de su quincena 2.2 °C (monzón) a 3.1 (primavera),
-# lo normal; con D = 4 se aparta 2.3.
-DESVIO_TEMPERATURA = 4.0
+# lo normal; con D = 4 se aparta 2.3. Va por época (m-0023): en invierno 6, para que salgan las
+# heladas (noches con mínima de 0 °C o menos; estación 2005-2025: dic 3.6, ene 3.8, feb 1.7, unas
+# 10 al año; con 4 salían 2.4 a 3). Con 5.5 quedaban cortas (7 a 8 al año) y con 6.5 sobraban en
+# diciembre y enero. Ver vault/construccion/investigacion/m-0023/el-desvio-por-epoca.md. Primavera
+# y monzón siguen en 4: el Demo 2 no cambia.
+DESVIO_TEMPERATURA = {"primavera": 4.0, "monzon": 4.0, "invierno": 6.0}
 # Regla 4, punto 4: cuánto de lo que se corrió ayer arrastra hoy (m-0016). En la estación, la
 # máxima de un día se parece a la de ayer con correlación 0.71 de abril a septiembre, contando
 # todos los días o solo los pares de días secos (serie/maxima_con_ayer.py). En la simulación, la

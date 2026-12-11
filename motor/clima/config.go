@@ -1,6 +1,8 @@
 package clima
 
 import (
+	"bytes"
+	"encoding/json"
 	"fmt"
 	"sort"
 )
@@ -174,7 +176,8 @@ type Temperatura struct {
 	MaximaPorMes    []float64                     `json:"maxima_por_mes"`
 	Curva           map[string][]float64          `json:"curva"` // época, 24 horas, de 0 (mínima) a 1 (máxima)
 	AnimoEnLaMaxima map[string]map[string]float64 `json:"animo_en_la_maxima"`
-	DesvioDelDia    float64                       `json:"desvio_del_dia"`
+	// Punto 4: cuánto se corre un día. Un número para todo el año, o uno por época (m-0023).
+	DesvioDelDia NumeroPorEpoca `json:"desvio_del_dia"`
 	// Punto 4: cuánto de lo que se corrió ayer arrastra hoy, de 0 (cada día por su cuenta) a
 	// menos de 1. Si falta, vale 0.
 	ArrastreDelDia float64                 `json:"arrastre_del_dia,omitempty"`
@@ -183,6 +186,69 @@ type Temperatura struct {
 	// Aguacero corta un aguacero que empieza a esa hora. Entre dos horas se pasa en línea recta.
 	// Si falta, vale 1 a toda hora.
 	AguaceroPorHora map[string][]float64 `json:"aguacero_por_hora,omitempty"`
+}
+
+// NumeroPorEpoca es un número que puede venir de dos maneras (D-0030, escalones 1 y 2): uno
+// solo para todo el año, como 4, o una tabla con uno por época, como {"invierno": 6,
+// "primavera": 4, "monzon": 4}. Con la tabla hacen falta todas las épocas; no hay paso suave
+// entre una y otra: cada mes toma el número de su época, como las demás tablas por época.
+type NumeroPorEpoca struct {
+	Uno      float64            // el número para todo el año, si no viene tabla
+	PorEpoca map[string]float64 // la tabla; nil si vino un solo número
+}
+
+func (n *NumeroPorEpoca) UnmarshalJSON(b []byte) error {
+	b = bytes.TrimSpace(b)
+	if len(b) > 0 && b[0] == '{' {
+		n.Uno = 0
+		return json.Unmarshal(b, &n.PorEpoca)
+	}
+	n.PorEpoca = nil
+	return json.Unmarshal(b, &n.Uno)
+}
+
+func (n NumeroPorEpoca) MarshalJSON() ([]byte, error) {
+	if n.PorEpoca != nil {
+		return json.Marshal(n.PorEpoca)
+	}
+	return json.Marshal(n.Uno)
+}
+
+// De da el número de la época que se llama así.
+func (n NumeroPorEpoca) De(epoca string) float64 {
+	if n.PorEpoca != nil {
+		return n.PorEpoca[epoca]
+	}
+	return n.Uno
+}
+
+// validar revisa que el número no sea negativo y que la tabla traiga todas las épocas y ninguna
+// de más.
+func (n NumeroPorEpoca) validar(nombre string, epocas []Epoca) error {
+	if n.PorEpoca == nil {
+		if !(n.Uno >= 0) {
+			return fmt.Errorf("clima: %s no puede ser negativo", nombre)
+		}
+		return nil
+	}
+	for e, x := range n.PorEpoca {
+		if !(x >= 0) {
+			return fmt.Errorf("clima: %s de %s no puede ser negativo", nombre, e)
+		}
+	}
+	hay := map[string]bool{}
+	for _, e := range epocas {
+		hay[e.Nombre] = true
+		if _, ok := n.PorEpoca[e.Nombre]; !ok {
+			return fmt.Errorf("clima: %s no trae la época %s", nombre, e.Nombre)
+		}
+	}
+	for e := range n.PorEpoca {
+		if !hay[e] {
+			return fmt.Errorf("clima: %s trae la época %s, que no existe", nombre, e)
+		}
+	}
+	return nil
 }
 
 // Viento: regla 5.
@@ -268,6 +334,9 @@ func (c *Config) Validar() error {
 				}
 			}
 		}
+	}
+	if err := c.Temperatura.DesvioDelDia.validar("desvio_del_dia de la temperatura", c.Epocas); err != nil {
+		return err
 	}
 	if a := c.Temperatura.ArrastreDelDia; !(a >= 0 && a < 1) {
 		return fmt.Errorf("clima: arrastre_del_dia debe ir de 0 a menos de 1")

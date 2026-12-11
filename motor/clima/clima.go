@@ -34,6 +34,7 @@ type Clima struct {
 	escalaArrastre float64
 	rayos          [][]float64 // [ánimo][época]: parte de los aguaceros con rayos; nil si el mundo no trae rayos
 	cortePorHora   [][]float64 // regla 4, punto 5: [época][hora]; nil si el mundo no lo trae
+	desvioDia      []float64   // regla 4, punto 4: [época], cuánto se corre un día
 
 	mu    sync.Mutex
 	anios map[int][]uint8
@@ -52,6 +53,7 @@ func Nuevo(cfg *Config, semilla uint64) (*Clima, error) {
 			c.epocaDeMes[m] = i
 		}
 		c.pegado = append(c.pegado, cfg.Pegado[e.Nombre])
+		c.desvioDia = append(c.desvioDia, cfg.Temperatura.DesvioDelDia.De(e.Nombre))
 	}
 	for _, a := range cfg.Animos {
 		var fila []LluviaDeUnAnimo
