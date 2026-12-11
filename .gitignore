@@ -2,3 +2,6 @@
 **/.obsidian/workspace*.json
 **/.obsidian/cache
 **/.trash/
+
+# Los dias de la portada se sacan al construir (A-0005); no van al repositorio.
+landing/public/dias/

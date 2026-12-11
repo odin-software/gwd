@@ -1,14 +1,20 @@
 name: Deploy landing
 
-# Push a main que toque la landing: compila landing/ y despliega dist/ en mimir (gwd.systems).
-# Solo sale dist/; nunca el repositorio ni el vault.
+# Push a main que toque la landing o el cielo de Santo Domingo: saca los días (A-0005), compila
+# landing/ y despliega dist/ en mimir (gwd.systems). Solo sale dist/; nunca el repositorio ni el vault.
+# Cada mes vuelve a construir y publicar, para que siempre haya un año de días por delante.
 on:
   push:
     branches: [main]
     paths:
       - 'landing/**'
+      - 'motor/**'
+      - 'demos/demo-01/sim/**'
       - '.github/workflows/landing.yml'
       - 'despliegue/gwd-systems/comprobar-dist.sh'
+  schedule:
+    # El día 1 de cada mes, 09:17 UTC.
+    - cron: '17 9 1 * *'
   workflow_dispatch:
 
 permissions:
@@ -38,11 +44,21 @@ jobs:
           node-version: 24
           cache: pnpm
           cache-dependency-path: landing/pnpm-lock.yaml
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: demos/demo-01/sim/go.mod
+          cache: false
 
       - name: Instalar dependencias
         run: pnpm install --frozen-lockfile
       - name: Audit de dependencias
         run: pnpm audit --audit-level=high
+      - name: Sacar los dias de Santo Domingo
+        # Desde 3 dias antes de hoy (fecha de Santo Domingo) hasta ~400 despues; mismos bytes que /dia.
+        working-directory: demos/demo-01/sim
+        run: |
+          desde="$(TZ=America/Santo_Domingo date -d '-3 days' +%F)"
+          go run ./cmd/dias -desde "$desde" -dias 403 -paso 10 -salida ../../../landing/public/dias
       - name: Compilar
         run: pnpm build
 
