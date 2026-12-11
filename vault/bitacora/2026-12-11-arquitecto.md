@@ -5,3 +5,7 @@
 `master` pasó un recado de Kendry: la landing que él hizo en otra computadora (`~/Downloads/gwd-landing.zip`), para ver dónde cae. La abrí en el scratchpad, sin meterla al repositorio. Es una página estática con Vite y Three.js 0.187, con su propio cielo, su sol y un clima de mentira, y una copia de los números de Santo Domingo y Tucson.
 
 Propuesta para Kendry: [[propuesta-donde-cae-la-landing|Dónde cae la landing]]. En el repositorio de GWD, en `landing/`; se publica solo lo construido; con el tiempo se alimenta del motor (días calculados al construir) en vez de imitarlo. La dueña de `landing/` queda para Kendry con `master`.
+
+## 2. Los dos cuidados de `master`
+
+`master` le dijo a Kendry que lo de montar gwd.systems es conmigo, y trajo dos cuidados: que no salga nada del vault, y que `mimir` es chico. Los agregué a la propuesta. Medí la simulación del Demo 1 en la Mac: 12 MB al arrancar y 19 MB con 20 personas mirando; cabría en `mimir`. Aun así recomiendo días calculados al construir. Una simulación en vivo, solo de lectura: sin `/orden`, porque en internet cualquiera podría pausar el mundo de todos.

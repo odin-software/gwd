@@ -26,6 +26,20 @@ Kendry la trabajó en otra computadora con el [[brief-para-gwd-systems|brief]] y
    - **El cielo y el sol de la landing se juntan con los de `motor/vista/`.** Cuál de los dos sigue, o cómo se mezclan, lo decide `visual`.
 5. **Se publica como los otros sitios estáticos de Kendry** (odin.do, taller.odin.do): un push a `main` construye `landing/` en GitHub Actions y entrega `dist/` a `mimir`. Para eso, el repositorio de GWD necesita un remoto privado en GitHub. Hoy no tiene ninguno.
 
+## Lo que sale a gwd.systems, y lo que cabe en `mimir`
+
+Agregado el 2026-12-11, con dos cuidados que trajo `master`.
+
+**Nada del vault sale.** El repositorio es privado y `vault/recursos/` tiene material de terceros. El workflow construye solo `landing/` y publica solo `landing/dist/`. Antes de entregar, una comprobación falla si `dist/` trae algo que no salió del build: un archivo de `vault/`, una imagen que no esté en `landing/`, un `.md`. Las imágenes de la página son capturas y clips propios de los demos ([[brief-para-gwd-systems|brief]], "Tres cuidados"), copiadas a `landing/` a propósito, nunca enlazadas desde `vault/recursos/`.
+
+**`mimir` es chico:** 1 vCPU y 961 MB, compartido con unos diez servicios. Medí la simulación del Demo 1 en esta Mac (arm64, 2026-12-11): arranca con **12 MB** de memoria, sube a **19 MB** con 20 personas mirando su flujo a la vez, casi sin CPU, y saca un mes entero de días en menos de un segundo. Es del tamaño de inisherin (~12 MB), así que una simulación en vivo cabría. Aun así recomiendo empezar sin ella:
+
+1. **Primero, días calculados al construir.** No carga `mimir` en nada, no abre ningún puerto nuevo, y como una fecha da siempre el mismo día, se ve igual que en vivo.
+2. **En vivo, solo si un día hace falta** (por ejemplo, para ver el mundo "ahora" con más detalle del que cabe en archivos). Va con tres condiciones:
+   - **Solo lectura:** sin `/orden`. En internet, cualquiera podría pausar o adelantar el mundo de todos, y eso es intervenir ([[d-0003-quien-mira-nunca-interviene|D-0003]]).
+   - **Detrás de nginx, con caché y límite de peticiones**, como `api.teji.do`.
+   - **Medida en `mimir` antes de abrirla.**
+
 ## Por qué en el mismo repositorio
 
 - **Es la razón de [[a-0002-el-motor-aparte-de-los-demos|A-0002]], otra vez.** El brief pide que la portada sea "un mundo corriendo de verdad" y "el mismo sistema en dos lugares, lado a lado". Eso es el motor y sus mundos. En un repositorio aparte, la landing tendría que copiarlos, que es lo que hace hoy, y cada copia se aleja de lo verdadero. Ya pasó: su clima no es el de GWD.
