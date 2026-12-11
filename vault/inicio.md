@@ -12,7 +12,7 @@ El nombre es provisional. La idea completa, en palabras de Kendry, está en [[vi
 ## Por dónde empezar
 
 - [[vision-fundacional|Visión fundacional]] — qué es esto y por qué.
-- [[texto-de-gwd-systems|El texto de gwd.systems]] — lo que la página dice de GWD. Propuesta 1, por revisar con Kendry.
+- [[texto-de-gwd-systems|El texto de gwd.systems]] — lo que la página dice de GWD. Propuesta 2, corta, por revisar con Kendry.
 - [[ecosistema|El ecosistema de GWD]] — qué piezas puede tener además del motor: el terrario, el generador de mundos, el cuaderno de campo. En conversación.
 - [[las-tres-ideas|Las tres ideas]] — las tres partes del problema, de la más conocida a la más ambiciosa.
 - [[bitacora/2026-11-29|Bitácora del 29 de noviembre de 2026]] — la primera conversación, en orden.
@@ -42,7 +42,9 @@ El nombre es provisional. La idea completa, en palabras de Kendry, está en [[vi
 - [[m-0008-conectar-la-vista-a-la-simulacion|Encargo m-0008 — Conectar la vista a la simulación]] — de `master` para `visual`. Cerrado: la vista lee la simulación.
 - [[m-0013-como-se-ve-el-demo-2|Encargo m-0013 — Cómo se ve el Demo 2, y el archivo del lugar]] — de `master` para `visual`. Abierto.
 - [[m-0015-el-vault-en-el-celular|Encargo m-0015 — Ver el vault desde el celular]] — de `master` para `chief-of-staff`. Cerrado: [[lector-del-vault|El lector del vault]], en http://rambo-studio.taila7c6cd.ts.net:8125/.
-- [[m-0022-el-texto-de-gwd-systems-para-revisar|Encargo m-0022 — El texto nuevo de gwd.systems, en local para revisar]] — de `master` para `visual`. Abierto.
+- [[m-0025-la-noche-se-ve-y-la-pagina-dice-menos|Encargo m-0025 — La noche se ve, y la página dice menos]] — de `master` para `visual`. Abierto.
+- [[m-0024-un-servidor-demos-vivos|Encargo m-0024 — Un servidor de GWD, demos vivos]] — de `master` para `arquitecto`. Abierto.
+- [[m-0022-el-texto-de-gwd-systems-para-revisar|Encargo m-0022 — El texto nuevo de gwd.systems, en local para revisar]] — de `master` para `visual`. Retirado: la propuesta 1 no va (D-0034).
 - [[m-0023-el-desvio-del-dia-por-epoca|Encargo m-0023 — El desvío del día, por época]] — de `master` para `chief-of-staff`. Cerrado: las heladas de Tucson salen 9 a 10 noches al año contra 10 medidas.
 - [[m-0021-el-ano-entero-de-tucson|Encargo m-0021 — El año entero de Tucson]] — de `master` para `chief-of-staff`. Cerrado: [[el-ano-entero-de-tucson|El año entero de Tucson]]. Cuadra mes por mes; no cupieron las heladas, el frío tras el frente ni la nieve.
 - [[m-0020-dos-cambios-a-notar-y-reaccionar|Encargo m-0020 — Dos cambios a notar y reaccionar]] — de `master` para `chief-of-staff`. Cerrado: el grande llega primero siempre y el chico le pide la piedra en el 97 % de las mañanas.
@@ -103,6 +105,7 @@ El nombre es provisional. La idea completa, en palabras de Kendry, está en [[vi
 - [[d-0031-gwd-es-primero-para-kendry|D-0031 — GWD es primero para que Kendry haga sus mundos]]
 - [[d-0032-la-landing-es-de-visual|D-0032 — La landing es de `visual`; el texto pasa por `master`]]
 - [[d-0033-la-portada-es-un-mundo-con-clima-de-verdad|D-0033 — La portada de gwd.systems es un mundo, con el clima de verdad]]
+- [[d-0034-un-demo-es-una-sola-cosa-y-esta-vivo|D-0034 — Un demo es una sola cosa, y está vivo]]
 
 ## Preguntas abiertas
 
