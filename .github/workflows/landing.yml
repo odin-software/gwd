@@ -70,6 +70,11 @@ jobs:
           desde="$(TZ=America/Santo_Domingo date -d '-3 days' +%F)"
           (cd demo-01/sim && go run ./cmd/dias -desde "$desde" -dias 404 -paso 10 -salida ../../../landing/public/dias/demo-01)
           (cd demo-02/sim && go run ./cmd/dias -desde "$desde" -dias 404 -paso 10 -salida ../../../landing/public/dias/demo-02)
+      - name: Sin los demos, solo la serie que lee la portada
+        # La portada lee solo dias/<demo>/dia/ (a-0009). Las demás series (dia-cerca, dia-cosas,
+        # dia-entes) son de las vistas de los demos: con GWD_DEMOS distinto de "1" no salen.
+        if: env.GWD_DEMOS != '1'
+        run: find public/dias -mindepth 2 -maxdepth 2 -type d ! -name dia -exec rm -rf {} +
       - name: Compilar
         run: pnpm build
 
