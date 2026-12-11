@@ -49,7 +49,7 @@ else
     BASE="http://$DOMINIO"; RESOLVE=(--resolve "$DOMINIO:80:127.0.0.1")
 fi
 TMPH="$(mktemp)"; trap 'rm -f "$TMPH"' EXIT
-pedir() { curl -s -m 10 "${RESOLVE[@]}" -o "$TMPH" -w '%{http_code} %{content_type}' "$BASE$1" || true; }
+pedir() { curl -s -m 10 ${RESOLVE[@]+"${RESOLVE[@]}"} -o "$TMPH" -w '%{http_code} %{content_type}' "$BASE$1" || true; }
 
 [ "$(pedir /)" = "200 text/html" ] || fallo "/ debe ser 200 text/html"
 grep -qi "<title>" "$TMPH" || fallo "/ no trae su titulo"
