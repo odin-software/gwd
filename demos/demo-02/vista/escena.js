@@ -369,6 +369,51 @@ function piedraConCara(nombre, centro, radio, punto, normal, color) {
 }
 
 // colgada: va encima de otras (la laja de la grieta) y no se estira hasta el suelo.
+// Una laja que descansa sobre dos piedras: la que, entre las inclinaciones probadas, al bajarla
+// hasta el primer contacto deja menos hueco con la otra piedra.
+const ESQ_X = 0.6, ESQ_Z = 0.45, TECHO_X = 0.1, TECHO_Z = 0.05, TECHO_R = 0.8;
+function techoApoyado(centro, apoyos) {
+  const techo = piedraSuelta('techo-de-la-sombra', centro.clone().setY(1.5), [TECHO_R, 0.1, TECHO_R * 0.9], COLORES_PIEDRA[3], { colgada: true });
+  techo.userData.asentar = false;
+  for (const a of apoyos) a.updateMatrixWorld(true);
+  const rayo = new THREE.Raycaster(), abajo = new THREE.Vector3(0, -1, 0), arriba = new THREE.Vector3(0, 1, 0), desde = new THREE.Vector3();
+  const caja = new THREE.Box3();
+  // Hueco a cada apoyo: en una rejilla bajo la laja, la cara de abajo de la laja menos la de
+  // arriba del apoyo; lo menor.
+  const huecos = () => {
+    techo.updateMatrixWorld(true);
+    caja.setFromObject(techo);
+    return apoyos.map((a) => {
+      let h = Infinity;
+      for (let i = 0; i <= 8; i++) for (let j = 0; j <= 8; j++) {
+        const x = caja.min.x + (caja.max.x - caja.min.x) * i / 8, z = caja.min.z + (caja.max.z - caja.min.z) * j / 8;
+        rayo.set(desde.set(x, 5, z), abajo);
+        const p = rayo.intersectObject(a, false)[0];
+        if (!p) continue;
+        rayo.set(desde.set(x, -1, z), arriba);
+        const t = rayo.intersectObject(techo, false)[0];
+        if (!t) continue;
+        h = Math.min(h, t.point.y - p.point.y);
+      }
+      return h;
+    });
+  };
+  let mejor = null;
+  for (let rx = -0.35; rx <= 0.351; rx += 0.07) for (let rz = -0.35; rz <= 0.351; rz += 0.07) {
+    techo.rotation.set(rx, 0, rz);
+    techo.position.y = 1.5;
+    const h = huecos().filter(isFinite).sort((p, q) => p - q);
+    if (h.length < 2) continue;
+    const otro = h[1] - h[0];
+    if (!mejor || otro < mejor.otro) mejor = { rx, rz, y: 1.5 - h[0] + 0.01, otro };
+  }
+  if (!mejor) { console.error('techoApoyado: ninguna inclinación toca dos apoyos'); return techo; }
+  techo.rotation.set(mejor.rx, 0, mejor.rz);
+  techo.position.y = mejor.y;
+  techo.userData.huecoDelTecho = mejor.otro;
+  return techo;
+}
+
 function piedraSuelta(nombre, centro, radio, color, { colgada = false } = {}) {
   const azar = azarDePiedra(nombre, centro);
   const m = new THREE.Mesh(geometriaDePiedra(azar, { radio, color, suelo: -centro.y, colgada }), materialDeBloque());
@@ -502,8 +547,22 @@ export async function crearEscena(urlLugar) {
   const sombra = cosas.sombra;
   // Sin techo: la laja de arriba se veía flotando y Kendry pidió quitarla (2026-12-11). La sombra
   // la dan el peñasco oeste (la tarde) y el apoyo, al norte.
-  escena.add(pisable(piedraSuelta('oeste-de-la-sombra', sombra.punto.clone().add(new THREE.Vector3(-0.8, 0.2, -0.05)), [0.5, 0.55, 0.6], COLORES_PIEDRA[2])));
-  escena.add(pisable(piedraSuelta('apoyo-de-la-sombra', sombra.punto.clone().add(new THREE.Vector3(-0.15, 0.12, -0.6)), [0.45, 0.42, 0.32], COLORES_PIEDRA[4])));
+  const oesteSombra = piedraSuelta('oeste-de-la-sombra', sombra.punto.clone().add(new THREE.Vector3(-0.8, 0.2, -0.05)), [0.5, 0.55, 0.6], COLORES_PIEDRA[2]);
+  const apoyoSombra = piedraSuelta('apoyo-de-la-sombra', sombra.punto.clone().add(new THREE.Vector3(-0.15, 0.12, -0.6)), [0.45, 0.42, 0.32], COLORES_PIEDRA[4]);
+  // Girado (sin cambiar su forma): su lado alto queda al suroeste y tapa el sol de las 15:00,
+  // que pasaba bajo el borde oeste del techo. Medido con doce giros.
+  oesteSombra.rotation.y -= Math.PI / 3;
+  escena.add(pisable(oesteSombra), pisable(apoyoSombra));
+  // El techo, otra vez, pero apoyado de verdad (Kendry: "arréglalo sin un cambio muy grande"). Sin
+  // él, a la sombra le daba el sol hasta las 15:30 y la simulación la tiene a la sombra desde las
+  // 10. Una laja más chica que la de antes, que se acomoda sola: se prueban inclinaciones y, para
+  // cada una, se baja hasta tocar una piedra; queda la que toca las dos (el peñasco oeste y el
+  // apoyo del norte) con menos hueco. Abierta al este (el sol de la mañana) y al sur (la cámara).
+  // Después de las 10 el sol está alto y al sureste: el techo tiene que salir hacia allá, y ahí
+  // lo sostiene una piedra baja en la esquina.
+  const esquinaSombra = piedraSuelta('esquina-de-la-sombra', sombra.punto.clone().add(new THREE.Vector3(ESQ_X, 0.12, ESQ_Z)), [0.24, 0.36, 0.22], COLORES_PIEDRA[2]);
+  escena.add(pisable(esquinaSombra));
+  escena.add(techoApoyado(sombra.punto.clone().add(new THREE.Vector3(TECHO_X, 0, TECHO_Z)), [oesteSombra, apoyoSombra, esquinaSombra]));
 
   // --- Piedras sueltas alrededor, para que sea un rincón y no un escenario.
   const sueltas = [

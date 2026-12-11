@@ -62,3 +62,24 @@ Kendry: "de noche lo verde de las matas se ve como si tuviera su propia luz".
 Kendry: "el viento también debería mover las plantas que no son los cactus, bien bien ligeramente".
 
 Va en `viento-plantas.js`, como las copas del Demo 1: en el vértice, lo alto se va un poco hacia donde sopla y va y viene, con tope de 8 cm. Mece el follaje y las ramas (palo verde, gobernadoras, matorral), el ocotillo y el pasto; no los saguaros. El vaivén corre en segundos de verdad. Con 25 km/h, la punta de una gobernadora se mueve ±1 cm. Comparando dos cuadros a 0,8 s, solo cambian las plantas.
+
+## La sombra vuelve a tener techo (Kendry: "arréglalo sin un cambio muy grande")
+
+Sin la laja, a la sombra le daba el sol hasta las 15:30 y la simulación la tiene a la sombra desde las 10. Era el único lugar donde la imagen contradecía a la simulación.
+
+**Qué se hizo:**
+- Una laja más chica que la de antes (la que flotaba) y **apoyada de verdad**. Se acomoda sola: se prueban inclinaciones y, en cada una, se baja hasta tocar la primera piedra. Queda la que deja menos hueco con la segunda: 6 mm, medido con una rejilla bajo la laja.
+- Una piedra baja en la esquina sureste la sostiene. Después de las 10 el sol está alto y al sureste, así que el techo tiene que salir hacia allá. Al norte la sostiene el apoyo de antes.
+- El peñasco del oeste se giró sobre su eje, sin cambiar su forma. Su lado alto queda al suroeste y tapa el sol de las 15:00, que pasaba bajo el borde oeste de la laja. Se probaron doce giros.
+
+**Medido** (sol en la sombra, 15 abr / 21 jun / 15 sep):
+
+| | |
+|---|---|
+| Antes | 6:05–15:40 / 5:25–15:10 / 6:15–15:50 |
+| Ahora | 6:05–10:10 / 5:25–9:25 / 6:15–10:30 |
+| La simulación | 6:05–10:15 / 5:25–11:25 / 6:15–9:40 |
+
+En junio la sombra empieza dos horas antes que en la simulación, y en septiembre 50 minutos después. Lo de mediodía y la tarde ya coincide. Las demás cosas no cambiaron.
+
+![[el-techo-apoyado-13h.jpg]]
