@@ -97,7 +97,7 @@ func TestLoQueTieneQueSalir(t *testing.T) {
 		}
 		for mes, x := range porMes {
 			// Desde v-0005 (el rincón junto, la piedra buena mira a 150 y no a 115, 2026-12-11) abril
-			// baja: 49, 42 y 57 de 60 en los tres tramos. Se vigila que no baje de ahí.
+			// baja: 49, 42 y 57 de 60 en los tres tramos. Se vigila que no baje mucho de ahí.
 			minimo := 0.8
 			if mes == 4 {
 				minimo = 0.65
