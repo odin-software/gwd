@@ -1,0 +1,70 @@
+name: Deploy landing
+
+# Push a main que toque la landing: compila landing/ y despliega dist/ en mimir (gwd.systems).
+# Solo sale dist/; nunca el repositorio ni el vault.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'landing/**'
+      - '.github/workflows/landing.yml'
+      - 'despliegue/gwd-systems/comprobar-dist.sh'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-gwd-systems
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: landing
+    env:
+      # Hasta que Kendry diga "lanzamiento": no indexar. Ese dia se borra esta linea.
+      GWD_OCULTO: "1"
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: pnpm
+          cache-dependency-path: landing/pnpm-lock.yaml
+
+      - name: Instalar dependencias
+        run: pnpm install --frozen-lockfile
+      - name: Audit de dependencias
+        run: pnpm audit --audit-level=high
+      - name: Compilar
+        run: pnpm build
+
+      - name: No indexar (antes del lanzamiento)
+        if: env.GWD_OCULTO == '1'
+        run: |
+          printf 'User-agent: *\nDisallow: /\n' > dist/robots.txt
+          find dist -name '*.html' -exec sed -i 's#<head>#<head>\n<meta name="robots" content="noindex, nofollow">#' {} +
+          if find dist -name '*.html' -exec grep -L 'name="robots"' {} + | grep .; then echo "falta el noindex en esos html"; exit 1; fi
+
+      - name: Nada del vault sale
+        run: bash ../despliegue/gwd-systems/comprobar-dist.sh dist
+
+      - name: Preparar SSH
+        env:
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$DEPLOY_SSH_KEY" > ~/.ssh/deploy_key && chmod 600 ~/.ssh/deploy_key
+          printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > ~/.ssh/known_hosts
+
+      - name: Desplegar en mimir
+        run: |
+          tar -czf - dist | ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes deploy@mimir.odin.do "gwd-systems $GITHUB_SHA $GITHUB_ACTOR"
