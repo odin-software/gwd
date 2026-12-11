@@ -43,7 +43,7 @@ El nombre es provisional. La idea completa, en palabras de Kendry, está en [[vi
 - [[m-0013-como-se-ve-el-demo-2|Encargo m-0013 — Cómo se ve el Demo 2, y el archivo del lugar]] — de `master` para `visual`. Abierto.
 - [[m-0015-el-vault-en-el-celular|Encargo m-0015 — Ver el vault desde el celular]] — de `master` para `chief-of-staff`. Cerrado: [[lector-del-vault|El lector del vault]], en http://rambo-studio.taila7c6cd.ts.net:8125/.
 - [[m-0025-la-noche-se-ve-y-la-pagina-dice-menos|Encargo m-0025 — La noche se ve, y la página dice menos]] — de `master` para `visual`. Abierto.
-- [[m-0024-un-servidor-demos-vivos|Encargo m-0024 — Un servidor de GWD, demos vivos]] — de `master` para `arquitecto`. Abierto.
+- [[m-0024-un-servidor-demos-vivos|Encargo m-0024 — Un servidor de GWD, demos vivos]] — de `master` para `arquitecto`. Cerrado: un solo `gwd` sirve la landing y los demos vivos (A-0008).
 - [[m-0022-el-texto-de-gwd-systems-para-revisar|Encargo m-0022 — El texto nuevo de gwd.systems, en local para revisar]] — de `master` para `visual`. Retirado: la propuesta 1 no va (D-0034).
 - [[m-0023-el-desvio-del-dia-por-epoca|Encargo m-0023 — El desvío del día, por época]] — de `master` para `chief-of-staff`. Cerrado: las heladas de Tucson salen 9 a 10 noches al año contra 10 medidas.
 - [[m-0021-el-ano-entero-de-tucson|Encargo m-0021 — El año entero de Tucson]] — de `master` para `chief-of-staff`. Cerrado: [[el-ano-entero-de-tucson|El año entero de Tucson]]. Cuadra mes por mes; no cupieron las heladas, el frío tras el frente ni la nieve.
