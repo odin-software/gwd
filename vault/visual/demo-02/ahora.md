@@ -31,4 +31,5 @@ La luz y el cielo quedan para después.
    - algo en pantalla que diga que está prendida;
    - parpadea un poco: revisar si es el grano o la entrada y salida con la claridad del cielo;
    - una manera de apagarla desde la vista, no solo con `?vision=no`.
+   - rayas horizontales en el cielo: son las líneas finas del visor (un seno cada ~3.7 píxeles), que no caen en filas enteras de píxeles y hacen moiré; el grano, en celdas de 1.5 px, las marca más. Probado quitándolas: sin líneas, las rayas desaparecen. Arreglo: líneas cada 2 o 3 filas enteras (o ninguna) y grano en celdas enteras. Puede ser parte del parpadeo.
 4. **Los rayos**: construidos el 2026-12-11 como se propuso ([[2026-12-11-08-rayos|historial]]). Falta que Kendry los mire en vivo y diga si aprueba.
