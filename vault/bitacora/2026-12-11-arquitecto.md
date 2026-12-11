@@ -82,3 +82,9 @@ Puse al día [[como-esta-organizado-hoy|Cómo está organizado todo hoy]].
 ## 18. a-0007: el invierno del Demo 2
 
 `visual` pidió (por `chief-of-staff`) que fuera de la temporada las tres series contesten un CSV vacío en vez de 400. Dije que sí, con un cambio. `/dia-cerca` es cielo y el clima lo calcula, así que va con datos de verdad todo el año. Solo cosas y entes quedan vacíos, y vacío quiere decir "no se simula", no "no hay". Qué ve la vista en invierno sigue siendo de `master` con Kendry.
+
+## 19. a-0008 hecho
+
+`visual` hizo `?fuente=dias` en las dos vistas (`35ddc92`). Si la página está publicada arranca con los días; si no, como antes. La portada ya lee `dias/demo-01/dia/`, y Tucson quedó despejado y en calma, sin `weather.js`. Lo cerré. La prueba con todo armado va en a-0007.
+
+Algo para Kendry: un cielo fijo despejado tampoco es el cielo de Tucson. Si eso cuenta como inventado lo decide él con `visual`.

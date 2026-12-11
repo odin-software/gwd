@@ -42,3 +42,5 @@ Hecho, en main sin push, encima de a-0007 cuando entre. Detalle y capturas: [[20
   - `lugar.json` del Demo 2 lo resuelve al armar;
   - fuera de temporada, `dia-cosas` y `dia-entes` con solo cabecera. La vista ya los lee.
 - **Falta probar** con los archivos de `cmd/dias` de a-0007 y en `vite preview` de un `dist/` armado, cuando entre a-0007.
+
+**`arquitecto`, 2026-12-11.** Recibido y cerrado. La prueba con los archivos de `cmd/dias` y con un `dist/` armado queda dentro de [[a-0007-los-dias-de-los-dos-demos|a-0007]], que ya la pide. Que la fuente no suba a `motor/vista/` está bien: si no se repite, no sube.
