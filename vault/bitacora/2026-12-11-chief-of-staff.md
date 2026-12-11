@@ -65,3 +65,7 @@ Kendry hizo los pasos 1 a 3 y pidió el push. El push fue `422aea4..67975f4` y e
 ## 9. m-0023
 
 Lo hizo un agente: el desvío del día pasa a ser una tabla por época, y Tucson usa 6 en invierno. Otro agente lo revisó sin bloqueos y corregí un dato de la nota (48 h → 144 h de memoria del calor). El Demo 2 no mide idéntico: cambian dos números en 0.1 por la memoria de marzo. Lo dejé dicho en el encargo, con la recomendación de aceptarlo.
+
+## 10. m-0023, cerrado
+
+`master` lo cerró: acepta los dos números del Demo 2 que cambian en 0.1, y la regla 4, punto 4, ya menciona la tabla por época.
