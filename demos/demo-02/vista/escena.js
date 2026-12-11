@@ -591,8 +591,12 @@ export async function crearEscena(urlLugar) {
   sol.shadow.mapSize.set(4096, 4096);
   const c = sol.shadow.camera;
   c.left = -14; c.right = 14; c.top = 14; c.bottom = -14; c.near = 1; c.far = 120;
-  sol.shadow.bias = -0.0003;
-  sol.shadow.normalBias = 0.004; // más y la sombra se despega del pie de las piedras
+  // Sin margen: con bias -0.0003 la sombra perdía los primeros centímetros junto al pie y quedaba
+  // una franja de arena con sol entre la piedra y su sombra (Kendry, 2026-12-11: "¿por qué no
+  // están pegados esa sombra con la piedra?"). En la cámara de sombras ese margen valía unos 3,6
+  // cm, porque la profundidad va de 1 a 120 m. Probado sin manchas a las 9:30, 12:00 y 17:30.
+  sol.shadow.bias = 0;
+  sol.shadow.normalBias = 0;
   sol.target.position.set(0.5, 0, -1);
   escena.add(sol, sol.target);
   const luzDelCielo = new THREE.HemisphereLight('#bcd4f0', '#b59a78', 0.9);

@@ -158,3 +158,21 @@ Después del arreglo, las 22 piedras tocan el suelo.
 ![[monton-5-grieta-abierta.jpg]]
 
 **Sol:** buena y grieta, iguales al archivo. **La sombra, sin techo, recibe sol hasta las 15:10–15:50; el archivo dice que hasta las 9:40–11:25.** Al mediodía el sol está casi encima, y solo algo por arriba puede taparlo.
+
+## Sexta vuelta: la franja de luz entre la piedra y su sombra
+
+Kendry: "es que yo necesito que tú me expliques por qué es que no están pegados esa sombra con la piedra", "¿pero tú entiendes siquiera lo que te estoy diciendo? como el gap".
+
+![[kendry-sombra-despegada-del-pie.png]]
+
+**Qué se veía:** una franja de arena con sol entre el pie de la piedra y donde empieza su sombra, como si la piedra flotara unos centímetros. La piedra sí toca el suelo (está medido); lo que se despegaba era la sombra.
+
+**Por qué:** para que no salgan manchas en las superficies, la sombra se calcula con un margen (`shadow.bias`). Ese margen se mide en la profundidad de la cámara de sombras, que va de 1 a 120 m, y un margen de -0.0003 equivalía a unos 3,6 cm. Todo lo que estaba a menos de esa distancia de la piedra, en la dirección del sol, quedaba con luz, o sea, justo los primeros centímetros junto al pie. En la tercera vuelta solo había bajado el otro margen (`normalBias`); este quedó, y por eso la franja siguió.
+
+**El arreglo:** los dos márgenes a cero. Probado a las 9:30, 12:00 y 17:30, sin manchas nuevas.
+
+Arriba, antes; abajo, ahora (9:30, mismo encuadre):
+
+![[sombra-pie-antes-despues.jpg]]
+
+**Regla:** cuando algo se ve despegado, primero se mide si toca (rayos desde el suelo); si toca, el problema es la sombra, y se prueba quitando los márgenes uno por uno.
