@@ -5,6 +5,7 @@ package lugar
 
 import (
 	"fmt"
+	"io/fs"
 
 	"gwd/motor/mundo"
 )
@@ -32,9 +33,12 @@ type Tramo struct {
 }
 
 // Leer lee y revisa el archivo.
-func Leer(ruta string) (*Lugar, error) {
+func Leer(ruta string) (*Lugar, error) { return LeerDe(nil, ruta) }
+
+// LeerDe es Leer desde fsys, o desde el disco si fsys es nil (ver mundo.LeerJSONDe).
+func LeerDe(fsys fs.FS, ruta string) (*Lugar, error) {
 	var l Lugar
-	if err := mundo.LeerJSON(ruta, &l); err != nil {
+	if err := mundo.LeerJSONDe(fsys, ruta, &l); err != nil {
 		return nil, err
 	}
 	if err := l.Validar(); err != nil {

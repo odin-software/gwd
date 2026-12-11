@@ -33,7 +33,7 @@ func TestLoQueTieneQueSalir(t *testing.T) {
 		}
 		var dias []Dia
 		for _, s := range series {
-			dias = append(dias, Dias(s, r, m.Demo.Temporada.HastaMes)...)
+			dias = append(dias, Dias(s, r)...)
 		}
 		if len(dias) != 2*183 {
 			t.Fatalf("%v: %d días", tramo, len(dias))

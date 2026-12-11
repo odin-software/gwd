@@ -9,17 +9,11 @@ Los cuatro sistemas del Demo 2 corriendo como servidor en Go, según el encargo 
 
 Desde a-0001 (A-0002, 2026-12-09) los sistemas viven en el motor (`motor/`, módulo `gwd/motor`; ver `motor/LEEME.md`). Aquí queda solo la composición del Demo 2: `armar/`, los números (`config/`, también el clima de Tucson), el servidor con las rutas de su contrato, la medida, sus pruebas con Tucson y sus comandos. `go.mod` trae el motor con `replace gwd/motor => ../../../motor`; ya no importa el Demo 1.
 
-Corre de abril a septiembre. Qué salió contra lo que piden las notas, y lo que queda por decidir: `vault/construccion/demo-02-simulacion.md`.
+Corre todo el año, con los entes igual que en verano (D-0034); el invierno se introduce después. Lo comprobado contra las notas es abril a septiembre (`medida.DesdeMes` a `HastaMes`). Qué salió contra lo que piden las notas, y lo que queda por decidir: `vault/construccion/demo-02-simulacion.md`.
 
 ## Levantarla
 
-```sh
-./servir.sh                         # arranca a la hora real de Tucson; fuera de abril a septiembre, el 1 de abril siguiente
-./servir.sh -ir-a 2026-06-15T06:00  # arranca en ese momento
-PUERTO=8137 ./servir.sh             # otro puerto (por defecto 8127)
-```
-
-Escucha en `127.0.0.1` y en la dirección de Tailscale de la máquina, nunca en `0.0.0.0` (D-0018), igual que el Demo 1, y escribe las direcciones completas al arrancar. Sirve también la vista (`/vista/`) y el contrato (`/contrato/`) desde `demos/demo-02`, y desde a-0001 `/motor/vista/` (lo que la vista importa del motor) desde la carpeta de `-motor-vista` (por defecto `../../../motor/vista`; vacía, no se sirve), así la vista abre en el mismo servidor. Nada más sale de fuera de la carpeta del demo, y toda ruta con un tramo `..` da 404 (v-0004). Todo eso es de `motor/taller`, igual que en el Demo 1.
+Ya no tiene servidor propio: la monta `gwd` en `/demos/demo-2/` (A-0008). Desde la raíz del repositorio, `go -C servidor run ./cmd/gwd -local` (ver `servidor/LEEME.md`). Las rutas de abajo van bajo ese prefijo. `gwd` pone la guardia de Host y Origin y sirve la vista y `lugar.json` (en `/demos/demo-2/lugar.json`).
 
 ## Cómo le pide los datos la vista
 
@@ -28,7 +22,7 @@ Las mismas rutas del Demo 1, con los datos de este contrato.
 ### `GET /estado` y `GET /flujo`
 
 ```sh
-curl http://127.0.0.1:8127/estado
+curl http://127.0.0.1:8120/demos/demo-2/estado
 ```
 
 ```json
@@ -59,7 +53,7 @@ curl http://127.0.0.1:8127/estado
 
 ### Un día entero en CSV
 
-`paso` en minutos, de 1 a 60. Dan cualquier fecha (A-0007). `/dia` y `/dia-cerca` son el cielo, que el clima calcula todo el año. `/dia-cosas` y `/dia-entes`, fuera de abril a septiembre, dan el día vacío (solo la cabeza): quiere decir que no se simula, no que no haya cosas ni entes. `cmd/dias` escribe estas mismas series en archivos, byte por byte iguales.
+`paso` en minutos, de 1 a 60. Dan cualquier fecha, y las cuatro salen llenas todo el año.
 
 | Ruta | Columnas |
 |---|---|
@@ -72,21 +66,18 @@ Un ente puede desplegar o ceder durante un minuto; con `paso` de más de 1 minut
 
 ## Cómo le manda órdenes
 
-`POST /orden` con JSON, igual que el Demo 1: `pausar`, `seguir`, `ritmo` (`{"orden":"ritmo","valor":600}`) e `ir_a` (`{"orden":"ir_a","momento":"2026-08-15T15:40"}`, hora de Tucson). `ir_a` fuera de abril a septiembre contesta 400. Cuando el reloj pasa del 30 de septiembre, salta al 1 de abril del año siguiente.
-
-Las mismas guardias de Host y Origin del Demo 1: una página servida desde `127.0.0.1`, `localhost`, la IP de Tailscale o su nombre de MagicDNS, en cualquier puerto, puede leer y mandar órdenes; las demás reciben 403.
+`POST /orden` con JSON, igual que el Demo 1 y solo con `gwd -local` (en público, 404): `pausar`, `seguir`, `ritmo` (`{"orden":"ritmo","valor":600}`) e `ir_a` (`{"orden":"ir_a","momento":"2026-08-15T15:40"}`, hora de Tucson), a cualquier fecha del año.
 
 ## Cómo está hecha
 
 | Carpeta | Qué es |
 |---|---|
 | `armar/` | Junta los cuatro sistemas en orden y lee la configuración. |
-| `servidor/` | HTTP con las rutas y los datos del contrato del Demo 2. El reloj, las guardias y los archivos de la vista vienen de `motor/taller`. |
-| `medida/`, `cmd/medir` | Corre muchas temporadas y cuenta lo que piden las notas. |
+| `servidor/` | Las rutas y los datos del contrato del Demo 2, como paquete que `gwd` monta en `/demos/demo-2/`. El reloj viene de `motor/taller`. |
+| `medida/`, `cmd/medir` | Corre muchas temporadas (abril a septiembre, lo comprobado) y cuenta lo que piden las notas. |
 | `pruebas/clima/` | Las pruebas del clima con los números de Tucson (la máxima con la de ayer y las tardes con rayos; el corte por hora), que antes estaban en el Demo 1. Solo pruebas. |
-| `cmd/huella` | La huella de una temporada, para comprobar que dos máquinas dan lo mismo. |
+| `cmd/huella` | La huella de abril a septiembre, para comprobar que dos máquinas dan lo mismo. |
 | `cmd/dia` | Un día como tabla, para mirarlo a ojo. |
-| `cmd/dias` | Los días de las cuatro rutas en archivos, `<salida>/<serie>/AAAA-MM-DD.csv`, para gwd.systems (A-0007). |
 | `config/` | Los números (D-0022), con el clima de Tucson (`tucson.json` y `armar_tucson.py`). |
 
 Del motor (`motor/`): `calor` (el calor de las cosas; no sabe que hay entes), `notar` (notar y reaccionar; lee lo que deja el calor por su nombre en la pizarra, sin importar su código), `nombres` (los nombres de los datos de cada cosa y de cada ente en la pizarra), `tender` (acercarse a un valor a su ritmo, "dos tercios en tanto", con cuentas que dan lo mismo en cualquier procesador), `lugar` (lee `contrato/lugar.json`), y los que ya usaba el Demo 1: `comun` (la pizarra), `tiempo`, `clima`, `azar`, `cuentas`, `mundo` y `taller`.
@@ -95,17 +86,17 @@ Del motor (`motor/`): `calor` (el calor de las cosas; no sabe que hay entes), `n
 
 **La pizarra solo guarda números**, como en el Demo 1. Lo de cada cosa va como `cosa:<nombre>:sol` y `cosa:<nombre>:calor`; lo de cada ente, como `ente:<nombre>:donde`, `…:hace`, `…:ante`, `…:calor` y `…:manda`, con las palabras convertidas en su número de orden. `notar` las vuelve a palabras para la vista.
 
-**La configuración.** `config/demo.json` dice dónde está cada archivo (el clima es `config/tucson.json`, que sale de `config/armar_tucson.py` y de `motor/clima/corte_por_hora.py`; el lugar, `demos/demo-02/contrato/lugar.json`), los meses que corre y, para la medida, qué cosa es cuál. `config/calor.json` trae los números del calor de las cosas, con un material por cosa. `config/entes.json` trae a cada ente: su tamaño, su ritmo, su lista en orden con los números de cada punto y sus palabras. Cambiar un número es cambiar el JSON. El código no nombra ningún lugar ni ningún ente: `config/pruebas/` es otro lugar con tres entes inventados y otras palabras, y las pruebas lo corren sin tocar el código.
+**La configuración.** `config/demo.json` dice dónde está cada archivo (el clima es `config/tucson.json`, que sale de `config/armar_tucson.py` y de `motor/clima/corte_por_hora.py`; el lugar, `demos/demo-02/contrato/lugar.json`) y, para la medida, qué cosa es cuál. `config/calor.json` trae los números del calor de las cosas, con un material por cosa. `config/entes.json` trae a cada ente: su tamaño, su ritmo, su lista en orden con los números de cada punto y sus palabras. Cambiar un número es cambiar el JSON. El código no nombra ningún lugar ni ningún ente: `config/pruebas/` es otro lugar con tres entes inventados y otras palabras, y las pruebas lo corren sin tocar el código.
 
 **Saltar da lo mismo que llegar (D-0020).**
 
 - *Las cosas* tienen memoria, como lo mojado del Demo 1, y se resuelven igual: se repasan paso a paso, de minuto en minuto, desde un ancla que depende solo del instante (cada 72 horas, al menos 144 antes), empezando a la temperatura del aire. Con 144 horas, lo que se inventa al empezar queda en menos de una diezmilésima en la grieta, la más lenta.
-- *Los entes* tienen dónde están, el calor del cuerpo, si están comiendo y a quién cedieron. Su día se repasa desde las 3 de la madrugada (`reinicio_hora`), cuando todos están en su resguardo porque de noche su lista lo manda. El cuerpo se pone al calor del resguardo, repasado tres horas antes para que lleve el mismo pequeño atraso de la noche verdadera. Desde ahí, cada 10 segundos (`paso_segundos`), cada ente nota y decide. Los sorteos salen de la semilla, el ente y el instante del paso. Una prueba comprueba, día por día en tres temporadas y con los dos lugares, que justo antes del reinicio los entes ya están en el resguardo y que su cuerpo no salta más de una cienmilésima de grado (en Tucson, menos de una millonésima).
+- *Los entes* tienen dónde están, el calor del cuerpo, si están comiendo y a quién cedieron. Su día se repasa desde las 3 de la madrugada (`reinicio_hora`), cuando todos están en su resguardo porque de noche su lista lo manda. El cuerpo se pone al calor del resguardo, repasado tres horas antes para que lleve el mismo pequeño atraso de la noche verdadera. Desde ahí, cada 10 segundos (`paso_segundos`), cada ente nota y decide. Los sorteos salen de la semilla, el ente y el instante del paso. Una prueba comprueba, un día sí y otro no de tres años enteros y con los dos lugares, que justo antes del reinicio los entes ya están en el resguardo y que su cuerpo no salta más de una cienmilésima de grado (en Tucson, menos de una millonésima).
 - *Lo que hace falta para que el reinicio valga* se revisa al cargar, y una configuración que no lo cumpla no arranca:
   - el primer punto de la lista de cada ente es `resguardarse` con `de_noche`, así ningún punto lo saca del resguardo de noche;
   - en cada resguardo caben todos los entes que pasan la noche ahí;
   - el resguardo y el sitio de `sin_sol_se_queda_en` están en el `alcance` del ente;
-  - `reinicio_hora` cae de noche (sol por debajo de `noche_si_sol_bajo_de`) todos los días de la temporada, con el sol del lugar, en un año normal y en uno bisiesto.
+  - `reinicio_hora` cae de noche (sol por debajo de `noche_si_sol_bajo_de`) todos los días del año, con el sol del lugar, en un año normal y en uno bisiesto.
 - Hay un solo estado de los entes en todo el sistema. Pedir un momento de otro día rehace ese día desde su reinicio, así que alternar entre dos días lejanos es lento, pero da lo mismo.
 - El paso de 10 segundos no es un número de los entes: es lo bastante corto para que el chico (que llega a dos tercios en 4 minutos) no se pase de calor entre un paso y otro.
 
@@ -114,19 +105,19 @@ Del motor (`motor/`): `calor` (el calor de las cosas; no sabe que hay entes), `n
 ```sh
 go vet ./... && go test ./...   # unos 40 s
 go run ./cmd/medir -desde 2026 -hasta 2045   # tablas contra lo que piden las notas (unos 25 s)
-go run ./cmd/huella -anio 2026               # huella de la temporada 2026
+go run ./cmd/huella -anio 2026               # huella de abril a septiembre de 2026
 go run ./cmd/dia -fecha 2026-06-15 -paso 10  # un día a ojo
 ```
 
-`go test ./...` corre: las pruebas del clima de Tucson (`pruebas/clima/`); saltar contra llegar (con el lugar del contrato y con el inventado, cruzando el reinicio); volver atrás; que el reinicio no se note; que en ninguna cosa haya más entes de los que caben; que una hora de reinicio de día no se acepte; las comprobaciones de la configuración de los entes; que lo repasado de las cosas se olvide siempre igual; las palabras del mundo inventado; las huellas de una semana de abril y una de agosto de 2026; lo que tiene que salir, sobre tres tramos de años (2026-27, 2150-51, 2400-01); la regla 1 y las reglas 2 a 4 con un mundo de mentira; que no andar frío va a una cosa al sol sin comparar su calor con el del cuerpo y que de noche `manda` dice `resguardarse` (`motor/notar`, m-0020); que el grande llega primero a la piedra buena y el chico se la toma pidiéndosela; y el servidor (contrato, órdenes, temporada, Host, Origin y CSV).
+`go test ./...` corre: las pruebas del clima de Tucson (`pruebas/clima/`); saltar contra llegar (con el lugar del contrato y con el inventado, cruzando el reinicio); volver atrás; que el reinicio no se note; que en ninguna cosa haya más entes de los que caben; que una hora de reinicio de día no se acepte; las comprobaciones de la configuración de los entes; que lo repasado de las cosas se olvide siempre igual; las palabras del mundo inventado; las huellas de una semana de abril y una de agosto de 2026; lo que tiene que salir, sobre tres tramos de años (2026-27, 2150-51, 2400-01); la regla 1 y las reglas 2 a 4 con un mundo de mentira; que no andar frío va a una cosa al sol sin comparar su calor con el del cuerpo y que de noche `manda` dice `resguardarse` (`motor/notar`, m-0020); que el grande llega primero a la piedra buena y el chico se la toma pidiéndosela; y el servidor (contrato, órdenes, que no hay temporada, que sin `-local` no hay orden, y CSV; Host y Origin, en `servidor/` de la raíz).
 
-**Huella de la temporada 2026**, cada 10 minutos, igual en darwin/arm64 y darwin/amd64 (Rosetta), Go 1.24.2, desde m-0020 (2026-12-09: no andar frío ya no compara calores):
+**Huella de abril a septiembre de 2026**, cada 10 minutos, igual en darwin/arm64 y darwin/amd64 (Rosetta), Go 1.24.2. Medida el 2026-12-11 en a-0011: quitar la temporada no la cambió (la simulación nunca la miraba; solo el servidor). Desde m-0021 (el año entero de Tucson):
 
 ```
-huella exacta:     f8e6c39c2d5779b42f4ff7b6aab2ee7b0f29dff0748951e00e2c82ab315dcb54
-huella redondeada: 399a5a8e3d1d1f2df44680a9d9539ae089a75c74e4f25e5420abe1904f5e73f2
+huella exacta:     115e64d5fec462cd9f8d54caead752ee1985a6de27ff1ff7f3547237bb525171
+huella redondeada: 324fe23d2954a42e1d9a9239368ef5215e2d8d576face9b62b9d3576648105c8
 ```
 
-Antes de m-0020 (m-0019 y a-0001, el mismo día): exacta `46dfe2d0…7239`, redondeada `2999cbf9…0a59`. Que `manda` diga `resguardarse` no cambia la huella: la pizarra guarda el número del punto, no su palabra.
+Entre m-0020 y m-0021: exacta `f8e6c39c…cb54`, redondeada `399a5a8e…73f2`. Antes de m-0020 (m-0019 y a-0001, el mismo día): exacta `46dfe2d0…7239`, redondeada `2999cbf9…0a59`. Que `manda` diga `resguardarse` no cambia la huella: la pizarra guarda el número del punto, no su palabra.
 
 **Si se escriben cuentas nuevas:** igual que en el Demo 1, cada producto que se suma va dentro de `float64(...)`, y los ángulos salen de `motor/cuentas`. Las potencias y exponenciales, de `motor/tender` (`tender.Exp`), no de `math.Exp` ni `math.Pow`.

@@ -20,8 +20,8 @@ func armarServidor(t *testing.T) (*Servidor, http.Handler) {
 	fijo := time.Date(2026, 6, 15, 7, 0, 0, 0, m.Tiempo.Zona())
 	r := NuevoReloj(func() time.Time { return fijo })
 	r.IrA(fijo.UnixMilli())
-	s := Nuevo(m, r, "", "100.101.102.103")
-	return s, s.Manejador()
+	s := Nuevo(m, r)
+	return s, s.Manejador(true)
 }
 
 func pedir(h http.Handler, metodo, ruta, cuerpo string, cabeceras map[string]string) *httptest.ResponseRecorder {
@@ -93,9 +93,11 @@ func TestOrdenes(t *testing.T) {
 	if w.Code != 200 || !strings.Contains(w.Body.String(), `"momento":"2026-08-15T15:40"`) {
 		t.Fatalf("ir_a: %d %s", w.Code, w.Body)
 	}
-	// Fuera de abril a septiembre no se puede ir.
-	if w := pedir(h, "POST", "/orden", `{"orden":"ir_a","momento":"2026-12-15T15:40"}`, jsonCT); w.Code != 400 {
-		t.Errorf("ir_a a diciembre: %d", w.Code)
+	// El demo corre todo el año (D-0034): se puede ir a diciembre, y ahí hay entes.
+	w = pedir(h, "POST", "/orden", `{"orden":"ir_a","momento":"2026-12-15T15:40"}`, jsonCT)
+	var r Respuesta
+	if err := json.Unmarshal(w.Body.Bytes(), &r); w.Code != 200 || err != nil || r.Datos.Momento != "2026-12-15T15:40" || len(r.Datos.Entes) != 2 {
+		t.Errorf("ir_a a diciembre: %d %.200s", w.Code, w.Body)
 	}
 	if w := pedir(h, "POST", "/orden", `{"orden":"ritmo","valor":600}`, jsonCT); w.Code != 200 {
 		t.Errorf("ritmo: %d", w.Code)
@@ -111,32 +113,26 @@ func TestOrdenes(t *testing.T) {
 	}
 }
 
-// Al pasar del último mes, el reloj salta al principio de la temporada siguiente.
-func TestLaTemporadaDaLaVuelta(t *testing.T) {
+// Corriendo, el reloj pasa de septiembre a octubre sin saltar: no hay temporada (D-0034).
+func TestNoHayTemporada(t *testing.T) {
 	s, h := armarServidor(t)
 	zona := s.mundo.Tiempo.Zona()
 	s.reloj.IrA(time.Date(2026, 10, 1, 0, 5, 0, 0, zona).UnixMilli())
 	var r Respuesta
 	_ = json.Unmarshal(pedir(h, "GET", "/estado", "", nil).Body.Bytes(), &r)
-	if r.Datos.Momento != "2027-04-01T00:00" {
+	if r.Datos.Momento != "2026-10-01T00:05" {
 		t.Errorf("después de septiembre: %s", r.Datos.Momento)
 	}
 }
 
-func TestGuardias(t *testing.T) {
-	_, h := armarServidor(t)
-	if w := pedir(h, "GET", "/estado", "", map[string]string{"Host": "malo.example:8127"}); w.Code != 403 {
-		t.Errorf("Host ajeno: %d", w.Code)
-	}
-	if w := pedir(h, "GET", "/estado", "", map[string]string{"Host": "100.101.102.103:8127"}); w.Code != 200 {
-		t.Errorf("Host de Tailscale: %d", w.Code)
-	}
-	if w := pedir(h, "GET", "/estado", "", map[string]string{"Origin": "http://malo.example"}); w.Code != 403 {
-		t.Errorf("Origin ajeno: %d", w.Code)
-	}
-	w := pedir(h, "GET", "/estado", "", map[string]string{"Origin": "http://localhost:8123"})
-	if w.Code != 200 || w.Header().Get("Access-Control-Allow-Origin") != "http://localhost:8123" {
-		t.Errorf("Origin de la vista: %d", w.Code)
+// Sin conOrden (gwd sin -local) /orden no existe: 404, no 403.
+func TestSinOrden(t *testing.T) {
+	s, _ := armarServidor(t)
+	h := s.Manejador(false)
+	for _, metodo := range []string{"POST", "OPTIONS"} {
+		if w := pedir(h, metodo, "/orden", `{"orden":"pausar"}`, jsonCT); w.Code != http.StatusNotFound {
+			t.Errorf("%s /orden sin -local: %d", metodo, w.Code)
+		}
 	}
 }
 
@@ -157,42 +153,20 @@ func TestDiasEnCSV(t *testing.T) {
 	if n := strings.Count(pedir(h, "GET", "/dia-entes?fecha=2026-07-20&paso=60", "", nil).Body.String(), "\n"); n != 1+24*2 {
 		t.Errorf("dia-entes: %d líneas", n)
 	}
-	// El cielo sale todo el año; cosas y entes, fuera de la temporada, van vacíos: solo la
-	// cabeza, porque no se simulan (A-0007).
+	// Todo sale todo el año, también en enero: nunca solo la cabeza (D-0034).
 	if w := pedir(h, "GET", "/dia?fecha=2026-01-20&paso=60", "", nil); w.Code != 200 || strings.Count(w.Body.String(), "\n") != 1+24 {
 		t.Errorf("dia en enero: %d %.80s", w.Code, w.Body)
 	}
 	if w := pedir(h, "GET", "/dia-cerca?fecha=2026-01-20&paso=60", "", nil); w.Code != 200 || !strings.HasPrefix(w.Body.String(), casos["/dia-cerca?fecha=2026-07-20&paso=60"]+"\n") {
 		t.Errorf("dia-cerca en enero: %d %.80s", w.Code, w.Body)
 	}
-	for _, ruta := range []string{"/dia-cosas", "/dia-entes"} {
-		w := pedir(h, "GET", ruta+"?fecha=2026-01-20", "", nil)
-		if w.Code != 200 || w.Body.String() != casos[ruta+"?fecha=2026-07-20&paso=60"]+"\n" {
-			t.Errorf("%s en enero: %d %q", ruta, w.Code, w.Body)
-		}
+	if n := strings.Count(pedir(h, "GET", "/dia-cosas?fecha=2026-01-20&paso=60", "", nil).Body.String(), "\n"); n != 1+24*4 {
+		t.Errorf("dia-cosas en enero: %d líneas", n)
+	}
+	if n := strings.Count(pedir(h, "GET", "/dia-entes?fecha=2026-01-20&paso=60", "", nil).Body.String(), "\n"); n != 1+24*2 {
+		t.Errorf("dia-entes en enero: %d líneas", n)
 	}
 	if w := pedir(h, "GET", "/dia?fecha=2026-07-20&paso=0", "", nil); w.Code != 400 {
 		t.Errorf("paso 0: %d", w.Code)
-	}
-}
-
-// Sirve la vista, el contrato y /motor/vista/ (motor/taller, como el Demo 1), y nada de fuera de
-// esas carpetas: una ruta con ".." da 404 (v-0004).
-func TestArchivosDeLaVista(t *testing.T) {
-	m, err := armar.Cargar("../config/demo.json")
-	if err != nil {
-		t.Fatal(err)
-	}
-	// Desde aquí (sim/servidor), la carpeta del demo es ../.. y motor/vista, ../../../../motor/vista.
-	h := Nuevo(m, NuevoReloj(time.Now), "../..").ConMotorVista("../../../../motor/vista").Manejador()
-	for _, ruta := range []string{"/motor/vista/cielo.js", "/vista/main.js", "/contrato/lugar.json"} {
-		if w := pedir(h, "GET", ruta, "", nil); w.Code != 200 {
-			t.Errorf("%s: %d", ruta, w.Code)
-		}
-	}
-	for _, ruta := range []string{"/motor/vista/%2e%2e/%2e%2e/CLAUDE.md", "/motor/vista/..%2f..%2fCLAUDE.md", "/CLAUDE.md", "/vault/inicio.md"} {
-		if w := pedir(h, "GET", ruta, "", nil); w.Code != http.StatusNotFound {
-			t.Errorf("%s: %d (esperaba 404)", ruta, w.Code)
-		}
 	}
 }

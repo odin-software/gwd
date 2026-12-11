@@ -4,7 +4,6 @@
  "lugar": "../../contrato/lugar.json",
  "calor": "calor.json",
  "notar": "entes.json",
- "temporada": {"desde_mes": 4, "hasta_mes": 9},
  "medir": {
   "piedra_buena": "piedra-buena",
   "piedra_peor": "piedra-peor",

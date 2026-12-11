@@ -1,13 +1,12 @@
-// Package taller es lo que comparten los servidores de los demos y no es de ningún contrato: el
-// reloj del taller, dónde se escucha (D-0018), la guardia de Host y Origin, y servir la vista, el
-// contrato y motor/vista sin dejar subir de carpeta (v-0004). Las rutas de los datos son de cada
-// demo, en su paquete servidor.
+// Package taller es lo que comparten los demos y gwd y no es de ningún contrato: el reloj del
+// taller, dónde se escucha (D-0018), la guardia de Host y Origin y no dejar subir de carpeta
+// (v-0004). Las rutas de los datos son de cada demo, en su paquete servidor; los archivos los sirve
+// gwd (servidor/).
 package taller
 
 import (
 	"encoding/json"
 	"fmt"
-	"log"
 	"net"
 	"net/http"
 	"net/url"
@@ -81,8 +80,8 @@ func Servir(h http.Handler, oyentes []net.Listener) error {
 //   - el Host tiene que ser uno de los nombres permitidos (así una página de otro sitio no
 //     puede hablarle cambiando su DNS para que apunte aquí);
 //   - si trae Origin (una página web), la página tiene que estar servida desde uno de esos
-//     nombres, en cualquier puerto (por ejemplo el servir.sh de la vista en el 8123). A esas
-//     páginas se les deja leer y mandar órdenes; a las demás se les contesta 403.
+//     nombres, en cualquier puerto. A esas páginas se les deja leer y mandar órdenes; a las demás
+//     se les contesta 403.
 func Guardia(h http.Handler, hosts ...string) http.Handler {
 	permitidos := map[string]bool{"127.0.0.1": true, "localhost": true, "::1": true}
 	for _, n := range hosts {
@@ -134,23 +133,7 @@ func ErrorJSON(w http.ResponseWriter, codigo int, msg string) {
 	EscribirJSON(w, codigo, map[string]string{"error": msg})
 }
 
-// ---- Los archivos de la vista (v-0004) ------------------------------------------------------
-
-// Archivos agrega a mux /vista/ y /contrato/, desde la carpeta del demo, y /motor/vista/, desde
-// la carpeta motor/vista del repositorio (el cielo, las nubes, las cortinas que la vista importa).
-// Una carpeta vacía no se sirve. Solo esas: nunca la raíz del repositorio, para no exponer el
-// vault. Va con SinSubir alrededor del mux.
-func Archivos(mux *http.ServeMux, carpeta, motorVista string) {
-	if carpeta != "" {
-		fs := http.FileServer(http.Dir(carpeta))
-		mux.Handle("GET /vista/", fs)
-		mux.Handle("GET /contrato/", fs)
-	}
-	if motorVista != "" {
-		// http.Dir no deja subir de su carpeta, y el mux redirige o rechaza las rutas con "..".
-		mux.Handle("GET /motor/vista/", http.StripPrefix("/motor/vista/", http.FileServer(http.Dir(motorVista))))
-	}
-}
+// ---- Las rutas con ".." (v-0004) ------------------------------------------------------------
 
 // SinSubir contesta 404 a toda ruta con un tramo "..", también escrito %2e%2e o con %2f. Sin
 // esto el mux redirige a la ruta limpia; así nadie ve siquiera hacia dónde se intentó subir.
@@ -164,15 +147,4 @@ func SinSubir(h http.Handler) http.Handler {
 		}
 		h.ServeHTTP(w, r)
 	})
-}
-
-// AvisarSiNoEsCarpeta escribe un aviso si -motor-vista no es una carpeta: /motor/vista/ dará 404
-// y la vista no arrancará. Vacía no avisa (es no servirla).
-func AvisarSiNoEsCarpeta(motorVista string) {
-	if motorVista == "" {
-		return
-	}
-	if fi, err := os.Stat(motorVista); err != nil || !fi.IsDir() {
-		log.Printf("aviso: -motor-vista %q no es una carpeta; /motor/vista/ dará 404 y la vista no arrancará", motorVista)
-	}
 }

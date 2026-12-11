@@ -1,7 +1,8 @@
 // Package servidor deja ver el mundo del Demo 2 por HTTP: los datos del contrato (versión 2), un
-// flujo que los empuja, las órdenes del taller y un día entero en CSV. Es el mismo trato que el
-// servidor del Demo 1 (mismas rutas), con los datos de este contrato; el reloj, las guardias y
-// los archivos de la vista son del motor (motor/taller). Ver LEEME.md.
+// flujo que los empuja, las órdenes del taller (solo en local) y un día entero en CSV. Es el mismo
+// trato que el servidor del Demo 1 (mismas rutas), con los datos de este contrato. gwd
+// (servidor/ en la raíz) lo monta en /demos/demo-2/ y pone la guardia y los archivos de la vista.
+// El demo corre todo el año (D-0034). Ver LEEME.md.
 package servidor
 
 import (
@@ -31,46 +32,33 @@ func NuevoReloj(ahora func() time.Time) *Reloj { return taller.NuevoReloj(ahora)
 
 // Servidor atiende la vista.
 type Servidor struct {
-	mundo   *armar.Mundo
-	reloj   *Reloj
-	carpeta string // demos/demo-02, para servir la vista y el contrato
-	// motorVista es la carpeta motor/vista del repositorio, que la vista importa como
-	// /motor/vista/. Vacía, no se sirve. Ver ConMotorVista.
-	motorVista string
-	hosts      []string
+	mundo *armar.Mundo
+	reloj *Reloj
 
 	mu     sync.Mutex
 	avisos map[chan struct{}]bool
 }
 
-// Nuevo arma el servidor. carpeta puede ir vacía para no servir archivos. hosts son los nombres
-// por los que se le puede hablar (su IP de Tailscale y su nombre de MagicDNS), además de
-// 127.0.0.1, localhost y ::1, que valen siempre.
-func Nuevo(m *armar.Mundo, r *Reloj, carpeta string, hosts ...string) *Servidor {
-	return &Servidor{mundo: m, reloj: r, carpeta: carpeta, hosts: hosts, avisos: map[chan struct{}]bool{}}
+// Nuevo arma el servidor.
+func Nuevo(m *armar.Mundo, r *Reloj) *Servidor {
+	return &Servidor{mundo: m, reloj: r, avisos: map[chan struct{}]bool{}}
 }
 
-// ConMotorVista hace que el servidor atienda también /motor/vista/ con los archivos de esa
-// carpeta (motor/vista del repositorio). Solo esa carpeta: nunca la raíz del repositorio, para no
-// exponer el vault (encargo v-0004). Vacía, no se sirve.
-func (s *Servidor) ConMotorVista(carpeta string) *Servidor {
-	s.motorVista = carpeta
-	return s
-}
-
-// Manejador da las rutas.
-func (s *Servidor) Manejador() http.Handler {
+// Manejador da las rutas de los datos. POST /orden existe solo con conOrden (gwd -local); sin
+// él, esa ruta da 404.
+func (s *Servidor) Manejador(conOrden bool) http.Handler {
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /estado", s.estado)
 	mux.HandleFunc("GET /flujo", s.flujo)
-	mux.HandleFunc("POST /orden", s.orden)
-	mux.HandleFunc("OPTIONS /orden", func(w http.ResponseWriter, r *http.Request) { w.WriteHeader(http.StatusNoContent) })
+	if conOrden {
+		mux.HandleFunc("POST /orden", s.orden)
+		mux.HandleFunc("OPTIONS /orden", func(w http.ResponseWriter, r *http.Request) { w.WriteHeader(http.StatusNoContent) })
+	}
 	// Un día entero: /dia, /dia-cerca, /dia-cosas y /dia-entes.
 	for _, se := range Series {
 		mux.HandleFunc("GET /"+se.Nombre, s.diaCSV(se))
 	}
-	taller.Archivos(mux, s.carpeta, s.motorVista)
-	return taller.Guardia(taller.SinSubir(mux), s.hosts...)
+	return mux
 }
 
 // ---- Lo que viaja -----------------------------------------------------------------------
@@ -183,33 +171,7 @@ func DatosDe(m *armar.Mundo, p *comun.Pizarra) Datos {
 	return d
 }
 
-// enTemporada deja el reloj dentro de los meses del demo: si se salió (corriendo pasó del último
-// mes), salta al primer día de la temporada siguiente.
-func (s *Servidor) enTemporada() {
-	inst, _, _ := s.reloj.Estado()
-	t := s.mundo.Demo.Temporada
-	m := time.UnixMilli(inst).In(s.mundo.Tiempo.Zona())
-	if t.Dentro(m) {
-		return
-	}
-	s.reloj.IrA(InicioDeTemporada(s.mundo, m).UnixMilli())
-}
-
-// InicioDeTemporada da el primer momento de la temporada que sigue a m (o m si ya está dentro).
-func InicioDeTemporada(mu *armar.Mundo, m time.Time) time.Time {
-	t := mu.Demo.Temporada
-	if t.Dentro(m) {
-		return m
-	}
-	anio := m.Year()
-	if int(m.Month()) > t.HastaMes {
-		anio++
-	}
-	return time.Date(anio, time.Month(t.DesdeMes), 1, 0, 0, 0, 0, mu.Tiempo.Zona())
-}
-
 func (s *Servidor) respuesta() Respuesta {
-	s.enTemporada()
 	inst, ritmo, pausado := s.reloj.Estado()
 	p := s.mundo.En(inst)
 	return Respuesta{
@@ -324,10 +286,6 @@ func (s *Servidor) orden(w http.ResponseWriter, r *http.Request) {
 			taller.ErrorJSON(w, http.StatusBadRequest, err.Error())
 			return
 		}
-		if !s.mundo.Demo.Temporada.Dentro(t) {
-			taller.ErrorJSON(w, http.StatusBadRequest, s.fueraDeTemporada())
-			return
-		}
 		s.reloj.IrA(t.UnixMilli())
 	default:
 		taller.ErrorJSON(w, http.StatusBadRequest, "órdenes que hay: pausar, seguir, ritmo, ir_a")
@@ -335,11 +293,6 @@ func (s *Servidor) orden(w http.ResponseWriter, r *http.Request) {
 	}
 	s.avisar()
 	taller.EscribirJSON(w, http.StatusOK, s.respuesta())
-}
-
-func (s *Servidor) fueraDeTemporada() string {
-	t := s.mundo.Demo.Temporada
-	return fmt.Sprintf("el demo corre del mes %d al %d", t.DesdeMes, t.HastaMes)
 }
 
 // leerMomento lee una fecha y hora del lugar: "2026-08-15T15:40", con segundos o sin hora.
@@ -356,34 +309,30 @@ func (s *Servidor) leerMomento(texto string) (time.Time, error) {
 // ---- Un día entero en CSV ---------------------------------------------------------------
 
 // Serie es una de las rutas de un día entero: su nombre (el de la ruta, sin la barra), su
-// cabeza, cómo se escriben las filas de un momento y si solo se simula en la temporada. La dan
-// las rutas y cmd/dias, con los mismos bytes (A-0007).
+// cabeza y cómo se escriben las filas de un momento. Todas salen todo el año.
 type Serie struct {
 	Nombre string
-	// SoloTemporada: fuera de la temporada, el día va vacío (solo la cabeza): no se simula. El
-	// cielo (dia, dia-cerca) sale todo el año; cosas y entes, solo en la temporada (A-0007).
-	SoloTemporada bool
-	cabeza        string
-	fila          func(b *strings.Builder, d Datos)
+	cabeza string
+	fila   func(b *strings.Builder, d Datos)
 }
 
 // Series son las rutas de un día entero, en este orden: dia, dia-cerca, dia-cosas, dia-entes.
 var Series = []Serie{
-	{"dia", false, "momento,sol_altura,sol_rumbo,lluvia,nubes,temperatura,viento_fuerza,viento_rumbo,rayos\n", func(b *strings.Builder, d Datos) {
+	{"dia", "momento,sol_altura,sol_rumbo,lluvia,nubes,temperatura,viento_fuerza,viento_rumbo,rayos\n", func(b *strings.Builder, d Datos) {
 		fmt.Fprintf(b, "%s,%g,%g,%g,%g,%g,%g,%g,%s\n", d.Momento, d.SolAltura, d.SolRumbo, d.Lluvia,
 			d.Nubes, d.Temperatura, d.VientoFuerza, d.VientoRumbo, d.Rayos)
 	}},
-	{"dia-cerca", false, "momento,rumbo,distancia,fuerza\n", func(b *strings.Builder, d Datos) {
+	{"dia-cerca", "momento,rumbo,distancia,fuerza\n", func(b *strings.Builder, d Datos) {
 		for _, c := range d.LluviaCerca {
 			fmt.Fprintf(b, "%s,%g,%g,%g\n", d.Momento, c.Rumbo, c.Distancia, c.Fuerza)
 		}
 	}},
-	{"dia-cosas", true, "momento,nombre,sol,calor,caben,entes\n", func(b *strings.Builder, d Datos) {
+	{"dia-cosas", "momento,nombre,sol,calor,caben,entes\n", func(b *strings.Builder, d Datos) {
 		for _, c := range d.Cosas {
 			fmt.Fprintf(b, "%s,%s,%g,%g,%d,%s\n", d.Momento, c.Nombre, c.Sol, c.Calor, c.Caben, strings.Join(c.Entes, ";"))
 		}
 	}},
-	{"dia-entes", true, "momento,nombre,donde,hace,ante,calor,manda\n", func(b *strings.Builder, d Datos) {
+	{"dia-entes", "momento,nombre,donde,hace,ante,calor,manda\n", func(b *strings.Builder, d Datos) {
 		for _, e := range d.Entes {
 			fmt.Fprintf(b, "%s,%s,%s,%s,%s,%g,%s\n", d.Momento, e.Nombre, e.Donde, e.Hace, e.Ante, e.Calor, e.Manda)
 		}
@@ -391,34 +340,14 @@ var Series = []Serie{
 }
 
 // CSV es el día de la serie que empieza en inicio (medianoche del lugar), una muestra cada paso
-// minutos. Si la serie solo se simula en la temporada y la fecha cae fuera, es solo la cabeza.
+// minutos.
 func (se Serie) CSV(m *armar.Mundo, inicio time.Time, paso int) string {
-	return DiaCSV(m, inicio, paso, []Serie{se})[0]
-}
-
-// DiaCSV da el día de varias series a la vez, en su orden, calculando cada momento una sola vez
-// (cmd/dias). Cada una sale con los mismos bytes que Serie.CSV.
-func DiaCSV(m *armar.Mundo, inicio time.Time, paso int, series []Serie) []string {
-	dentro := m.Demo.Temporada.Dentro(inicio)
-	bs := make([]strings.Builder, len(series))
-	llenas := false
-	for i, se := range series {
-		bs[i].WriteString(se.cabeza)
-		llenas = llenas || dentro || !se.SoloTemporada
+	var b strings.Builder
+	b.WriteString(se.cabeza)
+	for minuto := 0; minuto < 1440; minuto += paso {
+		se.fila(&b, DatosDe(m, m.En(inicio.Add(time.Duration(minuto)*time.Minute).UnixMilli())))
 	}
-	for minuto := 0; llenas && minuto < 1440; minuto += paso {
-		d := DatosDe(m, m.En(inicio.Add(time.Duration(minuto)*time.Minute).UnixMilli()))
-		for i, se := range series {
-			if dentro || !se.SoloTemporada {
-				se.fila(&bs[i], d)
-			}
-		}
-	}
-	out := make([]string, len(series))
-	for i := range bs {
-		out[i] = bs[i].String()
-	}
-	return out
+	return b.String()
 }
 
 // diaCSV da un día entero de la serie (?fecha=AAAA-MM-DD&paso=minutos) como CSV.

@@ -7,6 +7,7 @@ import (
 	"bytes"
 	"encoding/json"
 	"fmt"
+	"io/fs"
 	"os"
 	"sync"
 
@@ -59,8 +60,18 @@ func (m *Mundo) hasta(n int, instante int64) *comun.Pizarra {
 
 // LeerJSON lee un archivo JSON a v, sin aceptar nombres que no conoce (para que un error de
 // tipeo en la configuración se note).
-func LeerJSON(ruta string, v any) error {
-	b, err := os.ReadFile(ruta)
+func LeerJSON(ruta string, v any) error { return LeerJSONDe(nil, ruta, v) }
+
+// LeerJSONDe es LeerJSON desde fsys (rutas con /, sin ".."), o desde el disco si fsys es nil.
+// gwd lee así las configuraciones que lleva dentro (servidor/).
+func LeerJSONDe(fsys fs.FS, ruta string, v any) error {
+	var b []byte
+	var err error
+	if fsys == nil {
+		b, err = os.ReadFile(ruta)
+	} else {
+		b, err = fs.ReadFile(fsys, ruta)
+	}
 	if err != nil {
 		return err
 	}

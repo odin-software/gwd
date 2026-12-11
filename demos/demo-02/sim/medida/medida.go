@@ -18,6 +18,11 @@ import (
 	"gwd/motor/notar"
 )
 
+// DesdeMes y HastaMes son la temporada que se mide: abril a septiembre, los meses que se
+// comprobaron contra las notas de reglas. El demo corre todo el año (D-0034); esto es solo lo que
+// se mide.
+const DesdeMes, HastaMes = 4, 9
+
 // Serie es una temporada muestreada cada minuto.
 type Serie struct {
 	Anio    int
@@ -44,9 +49,8 @@ func Correr(rutaDemo string, anio int) (*Serie, error) {
 		return nil, err
 	}
 	zona := m.Tiempo.Zona()
-	t0 := m.Demo.Temporada
-	ini := time.Date(anio, time.Month(t0.DesdeMes), 1, 0, 0, 0, 0, zona)
-	fin := time.Date(anio, time.Month(t0.HastaMes)+1, 2, 12, 0, 0, 0, zona)
+	ini := time.Date(anio, DesdeMes, 1, 0, 0, 0, 0, zona)
+	fin := time.Date(anio, HastaMes+1, 2, 12, 0, 0, 0, zona)
 	cfg := m.Notar.Config()
 	s := &Serie{Anio: anio, Inicio: ini}
 	for _, c := range m.Lugar.Cosas {
@@ -191,12 +195,12 @@ func RolesDe(s *Serie, medir map[string]string) (Roles, error) {
 }
 
 // Dias analiza una serie día por día (solo los días dentro de la temporada).
-func Dias(s *Serie, r Roles, temporadaHasta int) []Dia {
+func Dias(s *Serie, r Roles) []Dia {
 	var dias []Dia
 	n := len(s.Aire)
 	for d := 0; (d+1)*1440 <= n; d++ {
 		fecha := s.Inicio.AddDate(0, 0, d)
-		if int(fecha.Month()) > temporadaHasta || fecha.Year() != s.Anio {
+		if int(fecha.Month()) > HastaMes || fecha.Year() != s.Anio {
 			break
 		}
 		a := d * 1440
