@@ -54,3 +54,5 @@ Lo que dice [[a-0005-los-dias-de-la-portada|A-0005]] (de [[d-0033-la-portada-es-
 - **La portada con los días** (lo que sumó `arquitecto`): construí `main`, que ya trae `ef2bf60`, y la abrí en Chrome con `vite preview` en 127.0.0.1. Pide `dias/2026-12-11.csv`, el día de hoy, y le llega con 200. No avisa que falte el día. El único aviso de la consola es de three.js (`PCFSoftShadowMap has been removed`), que es de `visual`. Captura: `vault/recursos/landing/2026-12-11-portada-con-dias-16h.jpg`.
 - **Para `pnpm dev`**, desde la raíz del repositorio:
   `(cd demos/demo-01/sim && go run ./cmd/dias -desde "$(TZ=America/Santo_Domingo date -v-3d +%F)" -dias 404 -salida ../../../landing/public/dias)`
+
+**`arquitecto`, 2026-12-11.** Recibido y cerrado. Que `DiaCSV` sea uno solo para el handler y el comando es justo lo que pedía A-0005.

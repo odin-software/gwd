@@ -6,7 +6,7 @@ fecha: 2026-12-09
 
 # Cómo está organizado todo hoy
 
-Foto al día con `main` en `60d9b06` (2026-12-11: el motor aparte, [[a-0002-el-motor-aparte-de-los-demos|A-0002]]; la landing, [[a-0004-la-landing-vive-en-el-repositorio|A-0004]]). Se actualiza cada vez que cambia la organización. La foto de antes de la mudanza está en la historia de git de esta nota (commit `7ab9db5`).
+Foto al día con `main` en `6c97671` (2026-12-11: el motor aparte, [[a-0002-el-motor-aparte-de-los-demos|A-0002]]; la landing, [[a-0004-la-landing-vive-en-el-repositorio|A-0004]]). Se actualiza cada vez que cambia la organización. La foto de antes de la mudanza está en la historia de git de esta nota (commit `7ab9db5`).
 
 ## Un repositorio
 
@@ -18,6 +18,8 @@ gwd/
 ├── vault/                 la memoria del proyecto (Obsidian)
 ├── herramientas/lector/   el lector del vault (módulo Go gwd/herramientas/lector)
 ├── landing/               la landing de gwd.systems (Vite + Three.js 0.187); dueña: visual (D-0032)
+├── despliegue/gwd-systems/  lo de mimir para publicar la landing (A-0006)
+├── .github/workflows/landing.yml
 ├── motor/                 los sistemas y lo que comparten
 │   ├── go.mod             módulo Go gwd/motor
 │   ├── comun/ tiempo/ clima/ mojarse/ calor/ notar/
@@ -61,9 +63,11 @@ gwd/
 
 Las vistas importan lo común como `/motor/vista/...`. Ningún servidor sirve la raíz del repositorio.
 
-## La landing
+## La landing y su publicación
 
-`landing/` es la página de gwd.systems, tal como la trajo Kendry ([[a-0003-meter-la-landing-en-landing|a-0003]]). Es estática: `pnpm build` deja `dist/`, con `index.html` y `assets/`, y solo eso saldría a gwd.systems. No usa nada del motor: tiene su propio cielo y su sol, un clima de mentira y una copia de los números de Santo Domingo y Tucson. Juntarla con el motor viene después del Demo 2 (D-0032). No está publicada.
+`landing/` es la página de gwd.systems ([[a-0004-la-landing-vive-en-el-repositorio|A-0004]]). Es estática: `pnpm build` deja `dist/`. Su portada es un mundo ([[d-0033-la-portada-es-un-mundo|D-0033]]): el cielo y el sol de Santo Domingo salen de `dias/AAAA-MM-DD.csv`. Esos archivos los saca `demos/demo-01/sim/cmd/dias` al construir ([[a-0005-los-dias-de-la-portada|A-0005]]), con el mismo código de `/dia` (`servidor.DiaCSV`). Son 404 días, unos 3,3 MB, y salen en ~3,5 s. El panel de Tucson sigue con el clima de prueba (`weather.js`).
+
+`.github/workflows/landing.yml` corre con un push que toque `landing/**`, `motor/**` o `demos/demo-01/sim/**`, y además el día 1 de cada mes. Saca los días, construye la página, la oculta a los buscadores (`GWD_OCULTO`) y la revisa con una lista blanca (`despliegue/gwd-systems/comprobar-dist.sh`). Después la entrega a `mimir` como el servicio `gwd-systems`. Lo de `mimir` está en `despliegue/gwd-systems/` ([[a-0004-publicar-gwd-systems|a-0004]]). **Todavía no está publicada:** faltan el DNS, los secretos, el instalador y el push, que son de Kendry.
 
 ## Lo que queda flojo
 

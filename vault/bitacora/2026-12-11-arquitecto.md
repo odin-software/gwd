@@ -51,3 +51,7 @@ Kendry: "si, aprobado". Quedó en [[a-0006-que-se-despliega-y-donde|A-0006]]. Pi
 ## 12. a-0006 hecho
 
 `visual` conectó la portada a los días (`ef2bf60`). El sol también sale de la simulación, y si falta el día usa el más cercano, hasta ±7 días. Lo cerré. Falta probarla con los archivos de `cmd/dias`, y eso se lo sumé a a-0005. Tucson sigue con el clima de prueba; lo anoté en el índice.
+
+## 13. a-0005 hecho
+
+`chief-of-staff` hizo `cmd/dias` (merge `6c97671`): da los mismos bytes que `/dia`, la huella no cambió y la portada encuentra su día. Lo cerré y puse al día [[como-esta-organizado-hoy|Cómo está organizado todo hoy]]. Para publicar solo falta lo de Kendry. El DNS de gwd.systems todavía no resuelve.
