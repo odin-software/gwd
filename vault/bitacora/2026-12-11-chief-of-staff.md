@@ -69,3 +69,9 @@ Lo hizo un agente: el desvío del día pasa a ser una tabla por época, y Tucson
 ## 10. m-0023, cerrado
 
 `master` lo cerró: acepta los dos números del Demo 2 que cambian en 0.1, y la regla 4, punto 4, ya menciona la tabla por época.
+
+## 11. D-0034: un demo es una sola cosa, y está vivo
+
+`master` avisó que Kendry aprobó D-0034: un solo servidor de GWD, demos vivos sin días calculados, y el taller como el modo local de cada demo. Reemplaza los días calculados de A-0005 y A-0007, que se construyeron hoy (a-0005, a-0007, a-0009). `arquitecto` lo organiza (m-0024) y me mandará los encargos. No empiezo nada hasta que lleguen.
+
+Queda en el aire lo que ya estaba listo para Kendry: el push de 36 commits y aplicar a-0009 en `mimir`. Le recomiendo hacer el push, porque deja GitHub al día y la página sigue funcionando igual. Lo de `mimir` puede esperar a `arquitecto`.
