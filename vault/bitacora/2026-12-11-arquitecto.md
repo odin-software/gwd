@@ -55,3 +55,7 @@ Kendry: "si, aprobado". Quedó en [[a-0006-que-se-despliega-y-donde|A-0006]]. Pi
 ## 13. a-0005 hecho
 
 `chief-of-staff` hizo `cmd/dias` (merge `6c97671`): da los mismos bytes que `/dia`, la huella no cambió y la portada encuentra su día. Lo cerré y puse al día [[como-esta-organizado-hoy|Cómo está organizado todo hoy]]. Para publicar solo falta lo de Kendry. El DNS de gwd.systems todavía no resuelve.
+
+## 14. El DNS de gwd.systems, comprobado
+
+Kendry puso los registros. Desde 1.1.1.1, 8.8.8.8 y el nameserver de Cloudflare: `gwd.systems` → 159.203.72.137 y `www` → CNAME `gwd.systems`, sin proxy (la IP es la de `mimir`, no una de Cloudflare). `mimir` los resuelve a su propia IP, que es lo que mira el instalador antes de pedir el certificado. La Mac todavía tenía guardada la respuesta vacía de antes.
