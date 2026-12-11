@@ -47,6 +47,12 @@ Sin imágenes, porque las que había no tienen licencia libre clara.
 
 **1. ¿Cómo se ven?** Recomiendo que la forma salga de los bloques partidos de Signal Hill (a1, a2, a3). Que se dibujen con planos grandes y un bisel claro en las aristas, como en b1. Y que el color siga a a4: las caras viejas oscuras por el barniz, y las rotas más claras y rosadas. Así dejan de ser bolas y se leen como piedra con la luz de Dixon (b4). La grieta y el abrigo, con la escala de a5 y a6: apenas más altos que un lagarto.
 
+Si, entiendo bien lo que dices. Esta bueno. Tal vez lo de la grieta que sea tan pequeña no funciona tanto porque no se veria desde la escena que tenemos.
+
 **2. ¿Piedras propias o modelos libres?** Recomiendo hacerlas propias, en código, y usar los modelos libres solo como referencia de forma. Así controlamos dónde queda la grieta, cuánto mide el abrigo y qué cara se pisa. Con un modelo ajeno eso queda donde quedó. Para el fondo, lejos, sí podría servir c1.
 
+Sí, estoy de acuerdo que sean propias.
+
 **Para que los lagartos no atraviesen nada** (esto es técnico, para que sepas qué viene): todas las piedras del rincón se juntan en un solo mallado. Los lagartos se mueven pegados a ese mallado, siguiendo la normal de la superficie, como la araña de PhilS94. Para ir de una cosa a otra siguen caminos marcados: son solo cuatro lugares y pocos trayectos. La grieta y el abrigo tienen su entrada y su fondo marcados, para que el lagarto no los busque a ciegas.
+
+Ok, esta bien, lo unico que me preocupa un poquito es la escalabilidad de eso, porque con cuantos lagartos por ejemplo se pudiera hacer ese demo si se hace como la araña? No es que importe demasiado a este demo, pero es un dato relevante.
