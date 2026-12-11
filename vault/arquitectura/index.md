@@ -31,6 +31,8 @@ Las de esta sesión van en `decisiones/`, numeradas `a-NNNN`.
 
 ## Para mirar más adelante
 
+- **Lo que no cupo del invierno de Tucson** ([[m-0021-el-ano-entero-de-tucson|m-0021]], 2026-12-11) es forma y lo deciden `master` y Kendry. Toca la arquitectura en dos casos: un desvío del día por época sería una curva (escalón 2 de D-0030), un cambio chico en `motor/clima` que vale para todos los mundos; la nieve sería la primera variante de verdad, y con ella se construye el mecanismo de [[a-0001-como-se-enchufa-una-variante|A-0001]].
+
 
 - La pizarra solo guarda números; el Demo 2 manda el texto como número de orden. Ver si aguanta con un tercer demo con entes.
 - Dónde caen las piezas del [[ecosistema|ecosistema]] (el terrario, el cuaderno de campo, la landing…). La nota sigue en conversación entre `master` y Kendry; espero a que la cierren.

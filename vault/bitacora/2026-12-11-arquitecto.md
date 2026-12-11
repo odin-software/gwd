@@ -92,3 +92,7 @@ Algo para Kendry: un cielo fijo despejado tampoco es el cielo de Tucson. Si eso 
 ## 20. a-0007 hecho; nginx y Tucson
 
 `chief-of-staff` cerró a-0007 (merge `7526aca`): las huellas no cambiaron, y los 404 días de los dos demos pesan unos 15 MB (3 MB con gzip). Encontró que nginx sirve los CSV sin comprimir y como `application/octet-stream`; lo comprobé con `curl` contra gwd.systems. Encargo [[a-0009-los-csv-comprimidos-en-gwd-systems|a-0009]]: arreglarlo sin pisar el vhost que modificó certbot. También entró m-0021 (`b7c6f6a`), así que Tucson ya puede leer sus días: encargo [[a-0010-tucson-con-sus-dias|a-0010]] a `visual`.
+
+## 21. m-0021, para mí
+
+`chief-of-staff` avisó que m-0021 entró (`b7c6f6a`): son solo números y cuadran. No cupieron las heladas, el frío tras el frente, la nieve ni los inviernos distintos. Es forma, de `master` con Kendry. Para la arquitectura anoté en el índice que la nieve sería la primera variante real (A-0001), y que un desvío por época sería una curva en `motor/clima`. Los días de Tucson de la portada se ponen al día solos con el próximo build, porque el workflow mira `demos/demo-02/sim/**`.
