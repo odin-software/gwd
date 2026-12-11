@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="es" data-theme="day">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GWD. Mundos para mirar</title>
+<meta name="description" content="GWD es un motor de simulación hecho de sistemas que no se conocen entre sí, para crear mundos que son piezas de arte para mirar.">
+<meta name="theme-color" content="#0b0c0e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b0c0e'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23eceae4'/%3E%3C/svg%3E">
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <a class="nav__mark" href="#top" aria-label="GWD, volver arriba">GWD</a>
+  <nav class="nav__links" aria-label="Secciones">
+    <a href="#idea">La idea</a>
+    <a href="#lugares">Dos lugares</a>
+    <a href="#demos">Demos</a>
+    <a href="#metodo">Método</a>
+    <a href="https://inisherin.xyz" rel="noopener">Inisherin</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" id="top" aria-label="Una azotea en Santo Domingo, ahora">
+    <canvas class="hero__canvas" id="world-hero" aria-hidden="true"></canvas>
+    <div class="hero__ui">
+      <h1 class="hero__title" data-rv>Mundos <br>para mirar.</h1>
+      <div class="hero__foot">
+        <dl class="readout" id="readout-hero">
+          <div><dt>Lugar</dt><dd>Una azotea en Santo Domingo</dd></div>
+          <div><dt>Posición</dt><dd>18.49° N, 69.93° O</dd></div>
+          <div><dt>Hora del lugar</dt><dd data-k="time">--:--</dd></div>
+          <div><dt>Sol</dt><dd data-k="sun">--</dd></div>
+        </dl>
+        <p class="hero__motto">Quien mira nunca interviene.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="wall">
+
+    <section class="statement">
+      <p class="statement__text" data-rv>GWD es un motor de simulación hecho de sistemas que no se conocen entre sí, para crear mundos que son piezas de arte para mirar.</p>
+    </section>
+
+    <section class="block" id="idea">
+      <h2 class="block__title" data-rv>La forma es del sistema; los números, del mundo.</h2>
+      <ul class="rows">
+        <li class="row" data-fade>
+          <h3>Mundos, no juegos</h3>
+          <p>Un mundo de GWD se mira en una pantalla, como un cuadro que está vivo. Quien mira puede acercarse, pero nunca interviene.</p>
+        </li>
+        <li class="row" data-fade>
+          <h3>Hecho de sistemas</h3>
+          <p>Tiempo, clima, calor, entes que deciden, y más adelante transporte, oficios y vínculos. Cada mundo lleva unos sistemas y otros no, y funciona igual.</p>
+        </li>
+        <li class="row" data-fade>
+          <h3>El Caribe o un desierto</h3>
+          <p>El mismo sistema de clima, sin cambiar una línea de código, da uno o el otro. Solo cambia la configuración.</p>
+        </li>
+        <li class="row" data-fade>
+          <h3>Ni humanos ni realistas</h3>
+          <p>Irlanda en 1900, Tokio en el 2000, Mongolia en 1600, una colonia de hormigas, los microorganismos de una planta, un mundo extraterrestre.</p>
+        </li>
+        <li class="row" data-fade>
+          <h3>Mundos dentro de mundos</h3>
+          <p>Acercarse a una planta y encontrar otro mundo adentro. Lo que nadie mira queda resumido, y se despliega al acercarse.</p>
+        </li>
+        <li class="row" data-fade>
+          <h3>Basado en investigación</h3>
+          <p>Cada regla sale de cómo funciona el mundo real, medida contra datos y con su fuente.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="places" id="lugares">
+      <div class="places__head">
+        <h2 class="display" data-rv>El mismo código, en dos lugares, en este instante.</h2>
+        <p class="lede" data-fade>Santo Domingo y Tucson salen del mismo sistema. Lo que los separa es una configuración, y cada una se comprobó contra 21 años de datos del lugar.</p>
+      </div>
+      <div class="places__view" data-fade>
+        <canvas id="world-places" aria-hidden="true"></canvas>
+        <div class="places__labels">
+          <p class="tag" id="tag-sd"><span>Santo Domingo</span><span data-k="time">--:--</span></p>
+          <p class="tag" id="tag-tu"><span>Tucson</span><span data-k="time">--:--</span></p>
+        </div>
+      </div>
+      <div class="places__specs">
+        <dl class="spec" data-fade>
+          <div><dt>Lugar</dt><dd>Una azotea, 18.49° N, 69.93° O</dd></div>
+          <div><dt>Sol ahora</dt><dd id="sun-sd">--</dd></div>
+          <div><dt>Datos</dt><dd>21 años de partes del aeropuerto</dd></div>
+          <div><dt>Lluvia del año</dt><dd>La simulación da el 96 % de la medida</dd></div>
+        </dl>
+        <dl class="spec" data-fade>
+          <div><dt>Lugar</dt><dd>Tucson Mountains, 32.27° N, 111.15° O</dd></div>
+          <div><dt>Sol ahora</dt><dd id="sun-tu">--</dd></div>
+          <div><dt>Datos</dt><dd>21 años</dd></div>
+          <div><dt>Lluvia de julio</dt><dd>74 mm medidos; la simulación da entre 69 y 79</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="block block--stack" id="demos">
+      <h2 class="block__title" data-rv>Un demo a la vez, cada uno en otro lugar y con otro ambiente.</h2>
+      <div class="demos">
+        <article class="demo" data-fade>
+          <p class="demo__meta"><span>Demo 1</span><span class="status status--on">Corre entero</span></p>
+          <h3 class="demo__title">Una azotea en Santo Domingo</h3>
+          <div class="demo__body">
+            <p>Tres sistemas: el tiempo, el clima y cómo se mojan y se secan las cosas.</p>
+            <p>Aguaceros que se ven venir de lejos, otros que pasan de largo y no llegan, la brisa de antes de la lluvia, el muro que se moja y se seca con el sol.</p>
+            <p>La vista es una escena 3D en el navegador: la luz del sol de verdad, nubes y sus sombras, lluvia a lo lejos, viento en árboles, palmas, ropa tendida y toldos.</p>
+          </div>
+        </article>
+        <article class="demo" data-fade>
+          <p class="demo__meta"><span>Demo 2</span><span class="status">En definición</span></p>
+          <h3 class="demo__title">Unas rocas en el desierto de Sonora</h3>
+          <div class="demo__body">
+            <p>Los Tucson Mountains, en Arizona: roca volcánica, saguaros, tormentas de verano con rayos que se ven a kilómetros.</p>
+            <p>Dos lagartos, un chuckwalla grande y un espinoso chico, quieren la misma piedra al sol. Nadie les dice quién gana: sale del calor de la piedra, del tamaño de cada uno y del clima de ese día.</p>
+            <p>Es el primer demo con entes que notan y deciden.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="statement statement--quote">
+      <p class="statement__text" data-rv>Un ente nota y decide; una cosa solo recibe lo que el mundo le deja.</p>
+    </section>
+
+    <section class="block" id="metodo">
+      <h2 class="block__title" data-rv>Sin fecha límite. Entender pesa más que avanzar.</h2>
+      <ul class="rows">
+        <li class="row" data-fade>
+          <h3>Un demo es un taller</h3>
+          <p>Sirve para demostrar sistemas. Se hace uno a la vez.</p>
+        </li>
+        <li class="row" data-fade>
+          <h3>Todo queda anotado</h3>
+          <p>Cada decisión con su porqué, cada fuente, cada imagen.</p>
+        </li>
+        <li class="row" data-fade>
+          <h3>Cada sesión, su oficio</h3>
+          <p>Lo construye Kendry con sesiones de Claude: una piensa, una construye y una decide cómo se ve.</p>
+        </li>
+        <li class="row" data-fade>
+          <h3>La misma fecha da siempre el mismo día</h3>
+          <p>La simulación está escrita en Go y corre como servidor. La vista usa Three.js en el navegador. Las dos se encuentran en un contrato de datos.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="origin" id="origen">
+      <h2 class="display" data-rv>Antes del motor hubo un pueblo.</h2>
+      <div class="origin__body" data-fade>
+        <p>Kendry Grullón, de Odin Software, ya tiene un mundo vivo: Inisherin, un pueblo de Irlanda hacia 1900 que se simula solo. Está hecho a la medida de ese pueblo.</p>
+        <p>GWD es el paso siguiente: el motor del que pueden salir muchos mundos.</p>
+        <a class="link" href="https://inisherin.xyz" rel="noopener">Mirar Inisherin</a>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <p class="foot__mark" aria-hidden="true">gwd.systems</p>
+      <div class="foot__line">
+        <p>GWD, Greater World Domain</p>
+        <p>Kendry Grullón, Odin Software</p>
+        <a href="https://inisherin.xyz" rel="noopener">inisherin.xyz</a>
+      </div>
+    </footer>
+
+  </div>
+</main>
+
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
