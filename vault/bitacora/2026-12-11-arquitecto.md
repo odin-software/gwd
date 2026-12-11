@@ -47,3 +47,7 @@ Kendry preguntó cómo dividir el despliegue. Propuesta: [[propuesta-que-se-desp
 ## 11. Las cuatro salidas, aprobadas; el DNS de gwd.systems
 
 Kendry: "si, aprobado". Quedó en [[a-0006-que-se-despliega-y-donde|A-0006]]. Pidió la IP y los registros de gwd.systems. Lo comprobé con `dig`: `mimir` es 159.203.72.137, sin IPv6. gwd.systems ya tiene los nameservers de Cloudflare y todavía no tiene registros. Le pasé un A para `@`, un CNAME para `www` (como teji.do) y los dos sin proxy.
+
+## 12. a-0006 hecho
+
+`visual` conectó la portada a los días (`ef2bf60`). El sol también sale de la simulación, y si falta el día usa el más cercano, hasta ±7 días. Lo cerré. Falta probarla con los archivos de `cmd/dias`, y eso se lo sumé a a-0005. Tucson sigue con el clima de prueba; lo anoté en el índice.

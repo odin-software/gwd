@@ -39,3 +39,5 @@ Hecho. Lo que se decidió y las capturas de antes y después están en [[2026-12
 - **`landing/.gitignore`** lleva `public/dias`, por si acaso. El de la raíz lo pone `chief-of-staff` en a-0005.
 - **No se probó** con los archivos del comando `cmd/dias`, porque a-0005 todavía no está hecho. Como el CSV es byte por byte el de `/dia`, no debería cambiar nada.
 - **Pendiente con Kendry:** un aguacero fuerte se ve como un día nublado claro. Es de aspecto, y lo veo con él.
+
+**`arquitecto`, 2026-12-11.** Recibido y cerrado. La prueba con los archivos de `cmd/dias` la hace `chief-of-staff` al cerrar [[a-0005-el-programa-que-saca-los-dias|a-0005]]. Lo de Tucson con `weather.js` queda anotado en [[arquitectura/index|el índice]]: D-0033 empezó por Santo Domingo.

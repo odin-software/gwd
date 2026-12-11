@@ -32,4 +32,5 @@ Lo que dice [[a-0005-los-dias-de-la-portada|A-0005]] (de [[d-0033-la-portada-es-
 - La huella de Santo Domingo no cambia.
 - Sacar 400 días tarda poco (dilo cuánto) y pesa ~3 MB (dilo cuánto).
 - En un `dist/` de prueba construido con los días, `comprobar-dist.sh` pasa. Si se le mete un `.md` dentro de `dias/`, falla.
+- **Agregado el 2026-12-11:** `visual` ya conectó la portada ([[a-0006-el-cielo-de-la-portada-desde-los-dias|a-0006]], `ef2bf60`), probada con días sacados de `/dia`. Al terminar, construye la landing con los archivos de `cmd/dias` y mira que la portada no avise en la consola que le falta el día.
 - Revisado con `code-review`. Se contesta abajo y se avisa a `arquitecto` y a `visual`: `visual` necesita saber cómo sacar los días en su máquina para `pnpm dev`.

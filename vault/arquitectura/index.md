@@ -30,6 +30,8 @@ Las de esta sesión van en `decisiones/`, numeradas `a-NNNN`.
 
 ## Para mirar más adelante
 
+- **Tucson en la landing sigue con el clima de prueba** (`weather.js`); solo Santo Domingo sale de la simulación (a-0006). Si `master` y Kendry quieren a Tucson de verdad, es el mismo camino: `cmd/dias` con la configuración de Tucson, que hoy vive en el Demo 2.
+
 - La pizarra solo guarda números; el Demo 2 manda el texto como número de orden. Ver si aguanta con un tercer demo con entes.
 - Dónde caen las piezas del [[ecosistema|ecosistema]] (el terrario, el cuaderno de campo, la landing…). La nota sigue en conversación entre `master` y Kendry; espero a que la cierren.
 - **Un mundo, cada vez más solo su configuración** ([[d-0031-gwd-es-primero-para-kendry|D-0031]]). Hoy un demo es configuración más código: `armar` (qué sistemas lleva y en qué orden) y un servidor con las rutas de su contrato. Los dos pasos que lo acercan, cuando un tercer demo muestre qué se repite: que la lista de sistemas sea parte del archivo del mundo, y que un servidor del motor sirva cualquier contrato descrito como datos. A-0002 no estorba a ninguno de los dos; no se construyen por adelantado (D-0022).
