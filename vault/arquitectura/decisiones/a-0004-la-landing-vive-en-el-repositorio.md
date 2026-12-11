@@ -24,8 +24,8 @@ Está en la propuesta. En corto: la portada que pide el brief es el motor corrie
 
 ## Qué queda abierto
 
-- **Quién es dueña de `landing/`.** Toca a `visual` y a `master`; lo decide Kendry y lo anota `master`. Mientras tanto, nadie cambia su contenido.
-- **El remoto en GitHub y la publicación en gwd.systems**, en una pregunta aparte a Kendry.
+- ~~Quién es dueña de `landing/`.~~ Decidido en [[d-0032-la-landing-es-de-visual|D-0032]] (2026-12-11): `visual`; el texto lo escribe `master` con Kendry y llega por encargo; no se toca hasta cerrar el Demo 2.
+- **El remoto en GitHub y la publicación en gwd.systems**, en una pregunta aparte a Kendry. Por D-0032, preparar la publicación espera a que se cierre el Demo 2; el remoto, como respaldo, no tiene por qué esperar.
 
 ## Cómo se hace
 

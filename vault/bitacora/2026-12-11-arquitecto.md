@@ -13,3 +13,7 @@ Propuesta para Kendry: [[propuesta-donde-cae-la-landing|Dónde cae la landing]].
 ## 3. La landing, aprobada
 
 Kendry: "Sí, apruebo la landing en landing/". Quedó en [[a-0004-la-landing-vive-en-el-repositorio|A-0004]]; encargo [[a-0003-meter-la-landing-en-landing|a-0003]] a `chief-of-staff`. Quién es dueña de `landing/` se lo pasé a `master`. Lo siguiente para Kendry: el remoto en GitHub y la publicación.
+
+## 4. D-0032
+
+`master` y Kendry decidieron ([[d-0032-la-landing-es-de-visual|D-0032]]): `visual` es dueña de `landing/`, el texto llega de `master` por encargo, y no se toca hasta cerrar el Demo 2. Lo anoté en A-0004 y en a-0003, que solo la guarda tal cual. Preparar la publicación espera al Demo 2; el remoto en GitHub, como respaldo, sigue siendo pregunta para Kendry.

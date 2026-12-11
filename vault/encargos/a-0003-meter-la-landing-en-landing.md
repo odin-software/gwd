@@ -15,6 +15,8 @@ Copiar la landing que Kendry hizo en otra computadora (`/Users/kengru/Downloads/
 
 ## Qué está ya decidido
 
+- **Agregado el 2026-12-11:** por [[d-0032-la-landing-es-de-visual|D-0032]], la dueña de `landing/` es `visual`, y no se toca hasta cerrar el Demo 2. Este encargo solo la guarda como Kendry la trajo; al terminar, avísale también a `visual`.
+
 - **Entra tal cual:** ningún cambio al contenido, al texto ni al aspecto. Lo único que puede tocarse es lo que haga falta para que se construya desde `landing/`, y se dice qué fue.
 - **Sin `node_modules/`, sin `dist/` y sin `shots/`** (su `.gitignore` ya los deja fuera). Con su `pnpm-lock.yaml`.
 - **No se publica nada** ni se crea ningún remoto. Eso va aparte.
