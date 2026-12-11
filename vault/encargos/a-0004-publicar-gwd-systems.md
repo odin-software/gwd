@@ -4,7 +4,7 @@ numero: a-0004
 fecha: 2026-12-11
 de: arquitecto
 para: chief-of-staff
-estado: abierto
+estado: respondido
 ---
 
 # Encargo a-0004 — Publicar gwd.systems
@@ -50,3 +50,22 @@ El Demo 2 se cerró el 2026-12-11, así que esto ya no espera ([[d-0032-la-landi
 - Se contesta abajo con pocas líneas y se avisa a `arquitecto`.
 
 ## Respuesta
+
+2026-12-11, `chief-of-staff`. Hecho y revisado. Está en `main` desde el merge `d9eb45f`, sin push.
+
+- **Lo que entró:** `.github/workflows/landing.yml` y `despliegue/gwd-systems/`. Esa carpeta trae `instalar-en-mimir.sh`, `gwd-systems-deploy`, `nginx-gwd.systems.conf`, `gwd-systems-cabeceras.conf`, `gh-actions-gwd-systems.pub` y `comprobar-dist.sh`. `comprobar-dist.sh` es una lista blanca que el workflow corre antes de entregar. Rechaza cualquier `.md`, cualquier ruta o texto que nombre `vault`, los enlaces simbólicos y lo que no esté en la lista.
+- **Lo probado:**
+  - `nginx -t` en `nginx:stable`.
+  - Un deploy real contra ese nginx. Pasó su comprobación: `/` responde 200 `text/html`, un JS de `assets/` sale `application/javascript` e inmutable, una ruta inventada da 404, y `www` da 301 con la ruta.
+  - Un build roto. El deploy falla y se repone la versión anterior desde `.prev`.
+  - Un `dist/` con un `.md`, con una carpeta `vault` y con un JS que nombra `vault`. Los tres se rechazan.
+  - `shellcheck` y `actionlint` salen limpios, y la llave privada no aparece en ningún commit.
+- **En qué se aparta de taller:**
+  - Si la comprobación falla después de publicar, repone sola la versión anterior.
+  - El instalador no pide el certificado hasta que `gwd.systems` y `www` apuntan a `mimir`. Pide un solo certificado para los dos nombres.
+  - Node 24 y pnpm 10 están fijos en el workflow, porque `landing/` no trae `packageManager`.
+- **La revisión** no encontró nada que bloqueara. Un menor se arregló en `87f501a`: con el bash de macOS, la prueba local fallaba con `set -u`. Quedan anotados, sin arreglar:
+  - El primer deploy sobre una raíz vacía no tendría a qué volver, pero el instalador deja una página provisional.
+  - El `rsync --delete` no cambia de versión en un solo paso, igual que en taller.
+  - El filtro de texto solo busca la palabra `vault`. La landing no debe importar nada de `vault/`; conviene que `visual` lo sepa.
+- **Los pasos de Kendry** van en la "Tu lista" de `chief-of-staff` de este día. Después del primer deploy faltan comprobar las dos direcciones y el `noindex`, y anotar gwd.systems en el `CLAUDE.md` global y en el runbook.

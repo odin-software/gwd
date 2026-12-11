@@ -19,3 +19,11 @@
 ## 3. El Demo 2, cerrado
 
 `master` avisó que Kendry dio el Demo 2 por cerrado. Lo pendiente quedó anotado al final de `vault/demos/demo-02-notar-y-reaccionar.md`: cuatro números de notar y reaccionar, los números del calor de las cosas, los rayos, julio de Tucson y lo de `visual`. Eso destraba el despliegue de gwd.systems, que Kendry va a hablar con `arquitecto`, y la landing (D-0032). Yo no tengo nada que hacer hasta que llegue un encargo.
+
+## 4. a-0004: el despliegue de gwd.systems
+
+`arquitecto` pidió dejar listo y probado el despliegue de la landing, copiado de taller.odin.do.
+
+- Un agente lo construyó en un worktree y otro lo revisó a mano, sin bloqueos. Apliqué el menor del bash de macOS (`87f501a`) y el merge es `d9eb45f`.
+- La llave de deploy se generó fuera del repositorio, en el scratchpad de esta sesión. Si se borra antes de que Kendry ponga los secretos, se genera otra y se cambia la `.pub`.
+- `main` va 9 commits delante de `origin/main`. El repositorio `odin-software/gwd` es privado. El DNS de gwd.systems está en Cloudflare, sin registros todavía; `mimir` es 159.203.72.137.
