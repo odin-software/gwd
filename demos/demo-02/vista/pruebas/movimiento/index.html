@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo 2 — los lagartos quietos (movimiento)</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #d9c4a0; overflow: hidden; }
+  #lienzo { display: block; width: 100vw; height: 100vh; }
+  #que { position: fixed; left: 10px; top: 10px; padding: 6px 9px; border-radius: 6px; background: rgba(16,20,28,0.6);
+    color: #eef1f5; font: 12px ui-monospace, Menlo, monospace; white-space: pre; }
+</style>
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+               "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }
+</script>
+</head>
+<body>
+<canvas id="lienzo"></canvas>
+<div id="que"></div>
+<script type="module" src="./movimiento.js"></script>
+</body>
+</html>

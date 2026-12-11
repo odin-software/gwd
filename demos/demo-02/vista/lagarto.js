@@ -13,6 +13,56 @@
 
 import * as THREE from 'three';
 
+// --- Lo que hace quieto en su sitio (Kendry: "el chiquito como que no tiene tanto movimiento").
+// Todo en segundos de pantalla, no de la simulación: la vista corre el día en 4 o 24 minutos y un
+// lagarto mira o hace lagartijas al mismo paso en los dos. Rangos [mín, máx]; cada vez se escoge
+// dentro con el azar de su semilla.
+//   mirada:    cada cuánto gira la cabeza, y hasta cuánto (rad). Giros secos y luego quieta, como
+//              miran los lagartos (sin verificar: de observación, no de una medida).
+//   flexiones: las lagartijas del espinoso sin nadie delante, "assertion displays": tandas de
+//              subidas con las patas de adelante. Una tanda en Sceloporus undulatus son ~8
+//              cabeceos (4 a 18), con las subidas grandes al principio (Jenssen 1978, Anim. Behav.
+//              26: 1033, https://www.faculty.biol.vt.edu/jenssen/pdfMS/1978_anim_beh_swva.pdf);
+//              aquí 3 a 5 subidas que se ven. Que las haga sin un rival a la vista también es de
+//              Sceloporus (Martins 1993, Anim. Behav. 45: 25; sin verificar el texto). Cada cuánto:
+//              sin verificar, a ojo.
+//   cabeceo:   el chuckwalla también cabecea, más lento y más de tarde en tarde (Berry 1974,
+//              "The ecology and social behavior of the chuckwalla"; sin verificar el ritmo).
+//   reacomodo: un pasito o un giro del cuerpo, de pocos centímetros, y vuelve a su sitio.
+//   cola:      un latigazo de la punta (espinoso) o un vaivén lento (chuckwalla); sin verificar.
+// Al asolearse con frío se aplana y se ancha para recibir más sol (Pianka, Lizard Natural
+// History, https://www.bio.utexas.edu/faculty/pianka/Lizard_Natural_History.html; Greenberg 1977
+// en S. cyanogenys, citado en https://media.rufford.org/media/project_reports/18728-B%20The%20Importance%20of%20Body%20Posture%20and%20Orientation%20in%20the%20Thermoregulation%20of%20the%20Sungazer.pdf).
+// Con calor de más se alza sobre las patas (ya estaba; sin verificar en Sceloporus).
+const VIDA = {
+  chuckwalla: {
+    mirada: { cada: [3, 8], giro: 0.42, alza: 0.12 },
+    flexiones: null,
+    cabeceo: { cada: [22, 40], veces: [2, 3], periodo: 0.9 },
+    reacomodo: { cada: [28, 50], lado: 0.02, dura: 1.3 },
+    cola: { cada: [10, 20], latigazo: 0.6, dura: 2.4, vaiven: 0.006 },
+  },
+  espinoso: {
+    mirada: { cada: [1.2, 3.5], giro: 0.6, alza: 0.18 },
+    flexiones: { cada: [6, 12], veces: [3, 5], periodo: 0.36 },
+    cabeceo: null,
+    reacomodo: { cada: [12, 24], lado: 0.015, dura: 0.45 },
+    cola: { cada: [4, 9], latigazo: 1, dura: 0.5, vaiven: 0.003 },
+  },
+};
+
+// Un azar con semilla (mulberry32): mismo lagarto, misma vida.
+function azarCon(semilla) {
+  let a = semilla >>> 0;
+  return () => {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let x = Math.imul(a ^ (a >>> 15), 1 | a);
+    x = (x + Math.imul(x ^ (x >>> 7), 61 | x)) ^ x;
+    return ((x ^ (x >>> 14)) >>> 0) / 4294967296;
+  };
+}
+let cuantos = 0; // cada lagarto que se crea, otra semilla
+
 // Medidas en metros. perfil: [donde va (0 nuca, 1 punta de cola), medio ancho, medio alto].
 export const ESPECIES = {
   chuckwalla: {
@@ -30,6 +80,7 @@ export const ESPECIES = {
     escamas: { alrededor: 44, alo_largo: 150, relieve: 0.35, motas: 0.5, bandas: 0, quilla: false, manchas: true },
     hombro: 0.12, cadera: 0.44, muslo: 0.046, pierna: 0.044, grosorPata: 0.0085, colorPata: ['#1f1a17', '#26201c'],
     paso: 0.08, velocidad: 0.7, ondula: 0.012,
+    vida: VIDA.chuckwalla,
   },
   espinoso: {
     largo: 0.245, puntos: 28,
@@ -41,6 +92,7 @@ export const ESPECIES = {
     escamas: { alrededor: 22, alo_largo: 70, relieve: 0.7, motas: 0, bandas: 5, quilla: true },
     hombro: 0.08, cadera: 0.37, muslo: 0.022, pierna: 0.024, grosorPata: 0.0037, colorPata: ['#7d7559', '#8a8366'],
     paso: 0.045, velocidad: 1.0, ondula: 0.007,
+    vida: VIDA.espinoso,
   },
 };
 
@@ -211,8 +263,11 @@ function geometriaDeCabeza(c) {
   return g;
 }
 
-export function crearLagarto(especie, superficie) {
+// semilla: opcional; sin ella, una por especie y orden de creación (determinista igual).
+export function crearLagarto(especie, superficie, semilla) {
   const e = ESPECIES[especie];
+  const azar = azarCon(semilla ?? (especie.length * 7919 + ++cuantos * 104729));
+  const entre = ([a, b]) => a + (b - a) * azar();
   const N = e.puntos;
   const tramo = e.largo / (N - 1);
   const V = ANILLO + 1;
@@ -339,9 +394,35 @@ export function crearLagarto(especie, superficie) {
   let fase = 0;            // el ciclo de los pasos
   let pausa = 0, carrera = 0;
   let parQuePisa = 0;
-  let t = Math.random() * 10;
-  const estado = { calor: 0.5, hace: 'se_asolea', inflado: 0 };
+  let t = azar() * 10;
+  // sol: opcional, la dirección hacia el sol (Vector3). Con ella, al asolearse con frío se ladea
+  // y le da el costado (sin ella, solo se aplana). conducta: qué hace ahora quieto (para mirar).
+  const estado = { calor: 0.5, hace: 'se_asolea', inflado: 0, aplanado: 0, sol: null, conducta: '' };
   let alzadoAdelante = 0.1, alzadoAtras = 0.05, cabeceo = 0, conAzul = false;
+
+  // --- La vida quieto (ver VIDA). Cada conducta tiene su próxima vez, en segundos de pantalla.
+  const vida = e.vida;
+  const casa = { x: 0, z: 0, lx: 1, lz: 0 }; // dónde está su sitio (la nuca) y su costado
+  let mirada = 0, miradaObj = 0, alzaObj = 0, alzaCabeza = 0;
+  let proxMirada = 0, proxFlex = 0, proxCabeceo = 0, proxReacomodo = 0, proxCola = 0;
+  let tanda = null;    // { t0, veces, periodo }: las lagartijas o el cabeceo en curso
+  let reacomodo = null; // { t0, dura, desde: {x,z}, hasta: {x,z} }
+  let latigazo = null;  // { t0, lado }
+  let ladeo = 0;        // cuánto se ladea hacia el sol (rad)
+  function programar() {
+    proxMirada = t + entre(vida.mirada.cada) * 0.5;
+    proxFlex = vida.flexiones ? t + entre(vida.flexiones.cada) * 0.5 : Infinity;
+    proxCabeceo = vida.cabeceo ? t + entre(vida.cabeceo.cada) * 0.5 : Infinity;
+    proxReacomodo = t + entre(vida.reacomodo.cada);
+    proxCola = t + entre(vida.cola.cada) * 0.5;
+  }
+  function tomarCasa() {
+    casa.x = columna[0].x; casa.z = columna[0].z;
+    const fx = columna[0].x - columna[3].x, fz = columna[0].z - columna[3].z, l = Math.hypot(fx, fz) || 1;
+    casa.lx = -fz / l; casa.lz = fx / l;
+    reacomodo = null;
+    programar();
+  }
 
   // Qué tan ancho y alto está el cuerpo en k, con lo que lo infla o lo aplana.
   function seccion(k) {
@@ -355,6 +436,9 @@ export function crearLagarto(especie, superficie) {
       ancho *= 1 + 0.16 * estado.inflado * cuerpo;
       alto *= 1 + 0.22 * estado.inflado * cuerpo;
     }
+    // Aplanado al sol: más ancho y más bajo (abre las costillas).
+    ancho *= 1 + 0.2 * estado.aplanado * cuerpo;
+    alto *= 1 - 0.22 * estado.aplanado * cuerpo;
     return [ancho, alto];
   }
 
@@ -404,6 +488,7 @@ export function crearLagarto(especie, superficie) {
     camino = [];
     calcularCentro(0);
     for (const p of patas) p.plantado.copy(dondeDescansa(p));
+    tomarCasa();
   }
 
   // Dónde quiere estar el pie: al costado del hombro o la cadera, abierto como en los lagartos.
@@ -422,10 +507,29 @@ export function crearLagarto(especie, superficie) {
 
   function ir(puntos) {
     camino = puntos.map((p) => new THREE.Vector2(p.x, p.z));
+    reacomodo = null; tanda = null;
+  }
+
+  // La cola, quieta: se dobla de lado como una cadena (cada tramo gira un poco más que el
+  // anterior), así no se estira. Devuelve cuánto se dobla el tramo i (rad).
+  const iCola = Math.round((e.cadera + 0.06) * (N - 1));
+  function dobleDeCola(i) {
+    const kc = (i - iCola) / (N - 1 - iCola); // 0 la base, 1 la punta
+    if (kc <= 0) return 0;
+    const c = vida.cola;
+    let a = c.vaiven * 6 * Math.sin(t * 0.7 + kc * 2.5);
+    if (latigazo) {
+      const s = (t - latigazo.t0) / c.dura;
+      if (s >= 1) latigazo = null;
+      else a += latigazo.lado * c.latigazo * 0.05 * Math.sin(Math.PI * s) * Math.sin(Math.PI * (2 * s - kc));
+    }
+    return a * (0.3 + kc);
   }
 
   // El eje del cuerpo: la columna levantada por la normal, con la ondulación al caminar.
   function calcularCentro(onda) {
+    let angCola = 0, ladoCola = 0, atrasCola = 0;
+    const quietud = 1 - Math.min(1, onda);
     for (let i = 0; i < N; i++) {
       const k = i / (N - 1);
       const a = columna[Math.max(0, i - 1)], b = columna[Math.min(N - 1, i + 1)];
@@ -434,8 +538,17 @@ export function crearLagarto(especie, superficie) {
       const cuanto = onda * e.ondula * Math.min(1, k * 3) * (1 + k);
       const lado = Math.sin(fase * Math.PI - k * 5) * cuanto;
       centro[i].copy(columna[i]).addScaledVector(normales[i], separacion(i));
-      centro[i].x += (-fz / l) * lado;
-      centro[i].z += (fx / l) * lado;
+      // El cuello acompaña la mirada (la cabeza gira hacia -lado con mirada positiva).
+      const cuello = i < 3 ? -Math.sin(mirada) * tramo * 0.9 * (1 - i / 3) : 0;
+      centro[i].x += (-fz / l) * (lado + cuello);
+      centro[i].z += (fx / l) * (lado + cuello);
+      if (i > iCola && quietud > 0) {
+        angCola += dobleDeCola(i) * quietud;
+        ladoCola += tramo * Math.sin(angCola);
+        atrasCola += tramo * (1 - Math.cos(angCola));
+        centro[i].x += (-fz / l) * ladoCola + (fx / l) * atrasCola;
+        centro[i].z += (fx / l) * ladoCola + (fz / l) * atrasCola;
+      }
       // Nunca por debajo de lo que hay justo debajo (en una arista, la superficie sube).
       const piso = altura(centro[i].x, centro[i].z) + separacion(i) * 0.5;
       if (centro[i].y < piso) centro[i].y = piso;
@@ -469,13 +582,86 @@ export function crearLagarto(especie, superficie) {
     }
     if (estado.hace === 'se_resguarda') { objAdelante = 0.05; objAtras = 0.05; objCabeceo = 0; }
     if (camino.length) { objAdelante = 0.45; objAtras = 0.4; objCabeceo = 0.3; }
-    const rapido = despliega && especie === 'espinoso' ? 18 : 5;
+
+    // --- La vida quieto (VIDA): mirar, lagartijas o cabeceo, reacomodarse, la cola.
+    const quieto = camino.length === 0;
+    const resguardado = estado.hace === 'se_resguarda';
+    const libre = quieto && !despliega && estado.hace !== 'come';
+    const despierto = THREE.MathUtils.smoothstep(caliente, 0.1, 0.4); // con frío, lento y poco
+    if (!quieto) { miradaObj = 0; alzaObj = 0; }
+    else if (t >= proxMirada) {
+      const m = vida.mirada;
+      const amplio = resguardado ? 0.45 : 1;
+      miradaObj = azar() < 0.3 ? 0 : (azar() * 2 - 1) * m.giro * amplio;
+      alzaObj = (azar() * 2 - 1) * m.alza;
+      proxMirada = t + entre(m.cada) / Math.max(0.35, despierto);
+    }
+    if (libre && !resguardado && caliente > 0.3 && !tanda && !reacomodo) {
+      const d = t >= proxFlex ? vida.flexiones : t >= proxCabeceo ? vida.cabeceo : null;
+      if (d) {
+        tanda = { t0: t, veces: Math.round(entre(d.veces)), periodo: d.periodo };
+        if (d === vida.flexiones) proxFlex = t + entre(d.cada); else proxCabeceo = t + entre(d.cada);
+      }
+    }
+    if (tanda && !libre) tanda = null;
+    let enTanda = false;
+    if (tanda) {
+      const s = (t - tanda.t0) / tanda.periodo;
+      if (s >= tanda.veces) tanda = null;
+      else {
+        enTanda = true;
+        // Cada subida, un medio seno; las primeras más altas (Jenssen 1978).
+        const sube = Math.sin(Math.PI * (s % 1)) * (1 - 0.12 * Math.floor(s));
+        miradaObj *= 0.3;
+        if (vida.flexiones) {
+          objAdelante = Math.max(objAdelante, 0.3 + 0.7 * sube);
+          objAtras = Math.max(objAtras, 0.1 + 0.12 * sube); // suben los hombros; la cadera, poco
+          objCabeceo = 0.6;
+          inflar = 0.45; // de lado se aprieta un poco y se hace alto, y enseña el azul
+        } else {
+          objCabeceo = 0.35 + 0.75 * sube;
+          objAdelante = Math.max(objAdelante, 0.25 + 0.2 * sube);
+        }
+      }
+    }
+    // El reacomodo: la nuca va unos centímetros al costado (o de vuelta a su sitio) y el cuerpo la
+    // sigue; las patas dan el paso solas. Nunca más lejos que `lado` de su sitio.
+    if (libre && !resguardado && caliente > 0.2 && !tanda && !reacomodo && t >= proxReacomodo) {
+      const r = vida.reacomodo;
+      const nx = columna[0].x, nz = columna[0].z;
+      const fuera = Math.hypot(nx - casa.x, nz - casa.z);
+      let hx = casa.x, hz = casa.z;
+      if (fuera < r.lado * 0.3) {
+        const lado = (azar() < 0.5 ? -1 : 1) * r.lado * (0.6 + 0.4 * azar());
+        const adelante = r.lado * (azar() * 0.5 - 0.15);
+        hx += casa.lx * lado + casa.lz * adelante;
+        hz += casa.lz * lado - casa.lx * adelante;
+      }
+      reacomodo = { t0: t, dura: r.dura, desde: { x: nx, z: nz }, hasta: { x: hx, z: hz } };
+      proxReacomodo = t + entre(r.cada);
+    }
+    if (reacomodo && !libre) reacomodo = null;
+    if (libre && !resguardado && t >= proxCola && !latigazo) {
+      latigazo = { t0: t, lado: azar() < 0.5 ? -1 : 1 };
+      proxCola = t + entre(vida.cola.cada) / Math.max(0.35, despierto);
+    }
+    // Aplanado al sol con frío; ladeado hacia el sol si se sabe dónde está.
+    const aplanar = quieto && estado.hace === 'se_asolea' && !enTanda ? 1 - THREE.MathUtils.smoothstep(caliente, 0.35, 0.6) : 0;
+    estado.aplanado += (aplanar - estado.aplanado) * Math.min(1, dt * 1.5);
+    estado.conducta = !quieto ? 'anda' : tanda ? (vida.flexiones ? 'lagartijas' : 'cabeceo') : reacomodo ? 'se reacomoda' : latigazo ? 'cola' : 'mira';
+    mirada += (miradaObj - mirada) * Math.min(1, dt * (especie === 'espinoso' ? 16 : 7)); // giros secos
+    alzaCabeza += (alzaObj - alzaCabeza) * Math.min(1, dt * 8);
+
+    const rapido = (despliega || enTanda) && especie === 'espinoso' ? 18 : 5;
     alzadoAdelante += (objAdelante - alzadoAdelante) * Math.min(1, dt * rapido);
     alzadoAtras += (objAtras - alzadoAtras) * Math.min(1, dt * rapido);
     cabeceo += (objCabeceo - cabeceo) * Math.min(1, dt * 8);
     estado.inflado += (inflar - estado.inflado) * Math.min(1, dt * 2);
-    if (conAzul !== despliega && e.azul) {
-      conAzul = despliega;
+    // Las lagartijas del espinoso enseñan el azul del vientre y la garganta (Kendry: "el chiquito
+    // ... no se ve tanto"; en Sceloporus los parches se ven de lado al alzarse).
+    const quiereAzul = despliega || (enTanda && vida.flexiones);
+    if (conAzul !== quiereAzul && e.azul) {
+      conAzul = quiereAzul;
       piel.attributes.color.array.set(conAzul ? coloresAzul : colores);
       piel.attributes.color.needsUpdate = true;
       geoCabeza.attributes.color.array.set(conAzul ? colCabezaAzul : colCabeza);
@@ -497,7 +683,7 @@ export function crearLagarto(especie, superficie) {
       else {
         carrera += dt;
         rapidez = Math.min(e.velocidad, rapidez + dt * 8);
-        if (carrera > 0.6 + Math.random() * 0.8) { carrera = 0; pausa = 0.25 + Math.random() * 0.5; }
+        if (carrera > 0.6 + azar() * 0.8) { carrera = 0; pausa = 0.25 + azar() * 0.5; }
       }
       const queria = Math.atan2(-fx, -fz);
       const giro = ((queria - rumbo + Math.PI * 3) % (Math.PI * 2)) - Math.PI;
@@ -508,9 +694,16 @@ export function crearLagarto(especie, superficie) {
       nuca.x -= Math.sin(rumbo) * avance;
       nuca.z -= Math.cos(rumbo) * avance;
       fase += avance / cuesta / e.paso;
-      if (falta < 0.01) camino.shift();
+      if (falta < 0.01) { camino.shift(); if (!camino.length) tomarCasa(); }
     } else {
       rapidez = 0;
+      if (reacomodo) {
+        const s = Math.min(1, (t - reacomodo.t0) / reacomodo.dura);
+        const k = s * s * (3 - 2 * s);
+        columna[0].x = reacomodo.desde.x + (reacomodo.hasta.x - reacomodo.desde.x) * k;
+        columna[0].z = reacomodo.desde.z + (reacomodo.hasta.z - reacomodo.desde.z) * k;
+        if (s >= 1) reacomodo = null;
+      }
     }
     apoyar(columna[0], tmp);
     normales[0].lerp(tmp, Math.min(1, dt * 12)).normalize();
@@ -538,8 +731,9 @@ export function crearLagarto(especie, superficie) {
     // --- La cabeza: delante de la nuca, en la dirección del cuello, levantada por el cabeceo.
     {
       const frente = new THREE.Vector3().subVectors(centro[0], centro[2]).normalize();
+      frente.applyAxisAngle(normales[0], mirada).normalize(); // mira a un lado
       const lado = new THREE.Vector3().crossVectors(frente, normales[0]).normalize();
-      frente.applyAxisAngle(lado, cabeceo * 0.45).normalize();
+      frente.applyAxisAngle(lado, (cabeceo + alzaCabeza) * 0.45).normalize();
       const arriba = new THREE.Vector3().crossVectors(lado, frente).normalize();
       cabeza.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(lado.clone().negate(), arriba, frente));
       cabeza.position.copy(centro[0]).addScaledVector(frente, e.cabeza.largo * 0.3);
@@ -604,19 +798,38 @@ export function crearLagarto(especie, superficie) {
     // --- La piel alrededor del eje.
     const pos = piel.attributes.position.array;
     const frente = new THREE.Vector3(), lado = new THREE.Vector3(), arriba = new THREE.Vector3();
+    {
+      // El ladeo: el lomo se inclina hacia el sol, más cuanto más de lado le da.
+      const m = Math.round((e.hombro + e.cadera) / 2 * (N - 1));
+      frente.subVectors(centro[m - 1], centro[m + 1]).normalize();
+      lado.crossVectors(frente, normales[m]).normalize();
+      const quiere = estado.sol ? estado.aplanado * 0.3 * THREE.MathUtils.clamp(lado.dot(estado.sol) * 1.5, -1, 1) : 0;
+      ladeo += (quiere - ladeo) * Math.min(1, dt * 1.5);
+    }
+    const ca = new THREE.Vector3();
     for (let i = 0; i < N; i++) {
       const a = centro[Math.max(0, i - 1)], b = centro[Math.min(N - 1, i + 1)];
       frente.subVectors(a, b).normalize();
       lado.crossVectors(frente, normales[i]).normalize();
       arriba.crossVectors(lado, frente).normalize();
       const [ancho, alto] = seccion(i / (N - 1));
+      const k = i / (N - 1);
+      const g = ladeo * THREE.MathUtils.smoothstep(k, e.hombro - 0.08, e.hombro + 0.02) * (1 - THREE.MathUtils.smoothstep(k, e.cadera, e.cadera + 0.15));
+      if (g !== 0) {
+        // Gira el anillo alrededor del eje y lo sube lo que baja el borde, para no hundirlo.
+        const cg = Math.cos(g), sg = Math.sin(g);
+        ca.copy(lado);
+        lado.multiplyScalar(cg).addScaledVector(arriba, -sg);
+        arriba.multiplyScalar(cg).addScaledVector(ca, sg);
+      }
+      const sube = Math.abs(Math.sin(g)) * ancho * 0.8;
       for (let j = 0; j < V; j++) {
         const ang = (j / ANILLO) * Math.PI * 2;
         const c = Math.cos(ang), s = Math.sin(ang);
         const v = s < 0 ? s * 0.55 : s; // la panza, más plana que el lomo
         const o = (i * V + j) * 3;
         pos[o] = centro[i].x + lado.x * c * ancho + arriba.x * v * alto;
-        pos[o + 1] = centro[i].y + lado.y * c * ancho + arriba.y * v * alto;
+        pos[o + 1] = centro[i].y + sube + lado.y * c * ancho + arriba.y * v * alto;
         pos[o + 2] = centro[i].z + lado.z * c * ancho + arriba.z * v * alto;
       }
     }
@@ -642,6 +855,7 @@ export function crearLagarto(especie, superficie) {
     get cabeza() { return columna[0]; },
     get columna() { return columna; }, // para medir (herramientas)
     get rumbo() { return rumbo; },
+    get casa() { return casa; }, // su sitio, para medir que no se va (herramientas)
     especie: e,
   };
 }

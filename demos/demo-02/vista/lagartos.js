@@ -10,6 +10,7 @@
 import * as THREE from 'three';
 import { crearLagarto, crearSuperficie } from './lagarto.js';
 import { crearCaminos } from './caminos.js';
+import { direccionDelSol } from './escena.js';
 
 // El calor de cada especie, en °C: el mismo de la simulación (demos/demo-02/sim/config/entes.json,
 // no_andar_frio y a_gusto). La vista solo lo usa para la postura.
@@ -110,6 +111,8 @@ export function crearLagartos(escena, partes, camara) {
       if (!x.ente) continue;
       x.l.estado.calor = calor01(x.especie, x.ente.calor);
       x.l.estado.hace = x.ente.hace;
+      // Hacia dónde está el sol, para que al asolearse con frío se ladee y le dé el lomo.
+      x.l.estado.sol = d.sol_altura > 0 ? direccionDelSol(d.sol_altura, d.sol_rumbo) : null;
       x.l.actualizar(dt);
       // Fuera del cuadro, cuando ya llegó, no se dibuja.
       x.l.objeto.visible = !(x.donde === 'fuera' && !x.l.andando);

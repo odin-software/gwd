@@ -35,3 +35,17 @@ Kendry: "no es solo la cola, el lagarto incluso sube como que se extiende y todo
 **El arreglo** (`ajustarTramo` en lagarto.js): después de apoyar cada punto se corrige su distancia en planta para que el tramo vuelva a medir lo mismo, y ningún tramo sube ni baja más de ~45°. Medido en la misma subida (del suelo a la cara de la piedra buena, 400 cuadros): el largo queda en 1,00 todo el tiempo y la pendiente máxima en 44°.
 
 Sigue pendiente el paso de los caminos: al ir de un lugar a otro caminan en línea recta y pueden atravesar piedras.
+
+## El espinoso quieto, con vida
+
+Kendry: "el chiquito como que no tiene tanto movimiento, no se ve tanto".
+
+**Qué se hizo** (un agente, bloque `VIDA` en lagarto.js, con sus fuentes en el comentario):
+- **Lagartijas del espinoso:** tandas de 3 a 5 subidas de hombros cada 6 a 12 s (Jenssen 1978, *S. undulatus*). Visual le agregó el azul del vientre y la garganta durante las lagartijas: en *Sceloporus* los parches se ven de lado al alzarse, y es lo que hace que el chiquito se note.
+- **El chuckwalla** cabecea lento cada 22 a 40 s (Berry 1974; el ritmo, sin verificar).
+- **Los dos:** miran alrededor con giros secos de cabeza, se reacomodan 1,5 a 2 cm, y mueven la cola (el espinoso, latigazos de la punta).
+- **Al asolearse con frío** se aplanan y se ladean hacia el sol. Visual conectó la dirección del sol en lagartos.js.
+- **Las conductas van en segundos de pantalla**, no en tiempo simulado, así que se ven igual con el día en 4 o en 24 minutos. Son deterministas.
+- **Medido en 300 s:** la columna mide siempre su largo, y la nuca no se aleja de su sitio más de 2 cm.
+
+![[espinoso-flexiones-con-azul.gif]]

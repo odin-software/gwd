@@ -1,0 +1,50 @@
+[
+ {
+  "quien": 0,
+  "tramo_mm": 14.81,
+  "peor_mm": 0,
+  "lejos_cm": 2,
+  "conductas": {
+   "mira": 224.2,
+   "cabeceo": 23.7,
+   "cola": 40.2,
+   "se reacomoda": 11.9
+  }
+ },
+ {
+  "quien": 1,
+  "tramo_mm": 9.07,
+  "peor_mm": 0,
+  "lejos_cm": 1.49,
+  "conductas": {
+   "mira": 224.6,
+   "se reacomoda": 8.6,
+   "cola": 20.4,
+   "lagartijas": 46.4
+  }
+ },
+ {
+  "quien": 2,
+  "tramo_mm": 14.81,
+  "peor_mm": 0,
+  "lejos_cm": 1.92,
+  "conductas": {
+   "mira": 229,
+   "cabeceo": 20.8,
+   "cola": 39.6,
+   "se reacomoda": 10.6
+  }
+ },
+ {
+  "quien": 3,
+  "tramo_mm": 9.07,
+  "peor_mm": 0,
+  "lejos_cm": 1.43,
+  "conductas": {
+   "mira": 230,
+   "lagartijas": 47.1,
+   "cola": 15.3,
+   "se reacomoda": 7.6
+  }
+ }
+]
