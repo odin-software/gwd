@@ -61,3 +61,7 @@ Kendry hizo los pasos 1 a 3 y pidió el push. El push fue `422aea4..67975f4` y e
 - **`visual` metió a-0008 y a-0010** (`35ddc92`, `e97be69`).
   - Comprobé lo que se publicaría con `GWD_DEMOS=0`: el `dist/` pasa la comprobación, y la portada pide el día de hoy de Santo Domingo y de Tucson con 200, sin errores en la consola.
 - **Pendiente de Kendry:** instalar en `mimir` y el push. m-0023 sigue en marcha.
+
+## 9. m-0023
+
+Lo hizo un agente: el desvío del día pasa a ser una tabla por época, y Tucson usa 6 en invierno. Otro agente lo revisó sin bloqueos y corregí un dato de la nota (48 h → 144 h de memoria del calor). El Demo 2 no mide idéntico: cambian dos números en 0.1 por la memoria de marzo. Lo dejé dicho en el encargo, con la recomendación de aceptarlo.
