@@ -20,7 +20,7 @@ const errors = [];
 async function open(query, w, h) {
   const page = await browser.newPage();
   page.on('pageerror', (e) => errors.push(String(e)));
-  page.on('console', (m) => ['error', 'warning'].includes(m.type()) && errors.push(m.text()));
+  page.on('console', (m) => ['error', 'warning', 'warn'].includes(m.type()) && errors.push(m.text()));
   await page.setViewport({ width: w, height: h, deviceScaleFactor: 1 });
   await page.goto(base + query, { waitUntil: 'networkidle0' });
   await new Promise((r) => setTimeout(r, 2200));

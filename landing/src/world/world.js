@@ -158,7 +158,7 @@ export class Stage {
     this.onFrame = null;
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
     this.renderer.shadowMap.enabled = true;
-    this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    this.renderer.shadowMap.type = THREE.PCFShadowMap; // three 0.187 ya no tiene PCFSoftShadowMap y avisaba
     this.renderer.toneMapping = THREE.NeutralToneMapping;
     this.resize();
     new ResizeObserver(() => this.resize()).observe(canvas);
