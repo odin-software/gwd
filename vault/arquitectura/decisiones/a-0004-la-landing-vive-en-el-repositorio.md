@@ -29,4 +29,4 @@ Está en la propuesta. En corto: la portada que pide el brief es el motor corrie
 
 ## Cómo se hace
 
-Encargo [[a-0003-meter-la-landing-en-landing|a-0003]] a `chief-of-staff`.
+Encargo [[a-0003-meter-la-landing-en-landing|a-0003]] a `chief-of-staff` (hecho, `60d9b06`). Publicarla: encargo [[a-0004-publicar-gwd-systems|a-0004]], después de cerrar el Demo 2.

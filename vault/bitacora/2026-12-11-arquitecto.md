@@ -33,3 +33,7 @@ Kendry propuso rehacer la landing en Go, para renderizar en el servidor y tener 
 ## 8. Qué se despliega y dónde
 
 Kendry preguntó cómo dividir el despliegue. Propuesta: [[propuesta-que-se-despliega-y-donde|Qué se despliega y dónde]]. Cuatro salidas (taller, página, ventana, terrario); el taller nunca sale; lo público es estático mientras se pueda; un servidor en vivo es el último escalón.
+
+## 9. El Demo 2 cerrado; publicar gwd.systems
+
+`master` avisó que Kendry cerró el Demo 2. Con eso se destraba la publicación. Mandé el encargo [[a-0004-publicar-gwd-systems|a-0004]] a `chief-of-staff`, copiando la manera de taller.odin.do: workflow por `landing/**`, `despliegue/gwd-systems/` en la raíz, comprobación de que nada del vault sale, y oculta a los buscadores hasta que Kendry diga "lanzamiento". De paso, `master` corrigió mi propuesta de la landing: el remoto sí existía. Lo arreglé en la nota.
