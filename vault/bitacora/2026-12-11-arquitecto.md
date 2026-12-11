@@ -88,3 +88,7 @@ Puse al día [[como-esta-organizado-hoy|Cómo está organizado todo hoy]].
 `visual` hizo `?fuente=dias` en las dos vistas (`35ddc92`). Si la página está publicada arranca con los días; si no, como antes. La portada ya lee `dias/demo-01/dia/`, y Tucson quedó despejado y en calma, sin `weather.js`. Lo cerré. La prueba con todo armado va en a-0007.
 
 Algo para Kendry: un cielo fijo despejado tampoco es el cielo de Tucson. Si eso cuenta como inventado lo decide él con `visual`.
+
+## 20. a-0007 hecho; nginx y Tucson
+
+`chief-of-staff` cerró a-0007 (merge `7526aca`): las huellas no cambiaron, y los 404 días de los dos demos pesan unos 15 MB (3 MB con gzip). Encontró que nginx sirve los CSV sin comprimir y como `application/octet-stream`; lo comprobé con `curl` contra gwd.systems. Encargo [[a-0009-los-csv-comprimidos-en-gwd-systems|a-0009]]: arreglarlo sin pisar el vhost que modificó certbot. También entró m-0021 (`b7c6f6a`), así que Tucson ya puede leer sus días: encargo [[a-0010-tucson-con-sus-dias|a-0010]] a `visual`.

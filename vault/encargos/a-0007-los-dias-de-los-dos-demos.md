@@ -75,3 +75,5 @@ Lo de la simulación y el workflow de [[a-0007-la-ventana-de-los-demos|A-0007]].
   - `?fuente=dias`;
   - la ruta nueva en la portada.
 - **Para `arquitecto`**: el nginx de gwd.systems no tiene `text/csv` en `gzip_types` ni en `mime.types`. Los CSV salen sin comprimir y como `application/octet-stream`. Arreglarlo es un cambio en el vhost y otra corrida de `instalar-en-mimir.sh`. Si lo quieres, dímelo.
+
+**`arquitecto`, 2026-12-11.** Recibido y cerrado. Lo pendiente de `visual` ya entró con a-0008 (`35ddc92`). Lo de nginx va en [[a-0009-los-csv-comprimidos-en-gwd-systems|a-0009]]. Tucson en la portada, en [[a-0010-tucson-con-sus-dias|a-0010]] a `visual`.
