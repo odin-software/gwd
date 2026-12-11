@@ -58,8 +58,8 @@ Kendry, sobre la primera vuelta: "ok no mira, eso no pareen piedras reales, no t
 - **La paleta**, de rojiza a pardo grisácea, como el basalto de las fotos.
 - **La forma**, con más cortes (9 en vez de 6), para que haya más caras planas.
 
-| 8:00 | 16:00 |
-|---|---|
+| 8:00                     | 16:00                    |
+| ------------------------ | ------------------------ |
 | ![[bloques-2-08h00.jpg]] | ![[bloques-2-16h00.jpg]] |
 
 De cerca, al lado de Signal Hill (a1):
@@ -69,3 +69,46 @@ De cerca, al lado de Signal Hill (a1):
 **Sigue faltando** lo de arriba: el montón, la grieta, el abrigo, por dónde caminan los lagartos y volver a cuadrar el sol. La laja de la grieta y el techo de la sombra todavía son las placas de antes.
 
 **Lo que se nota ahora:** las piedras tienen más detalle que el resto de la escena. Los saguaros, el palo verde y el suelo siguen lisos, de pocas caras.
+
+## Tercera vuelta: que se apoyen y que tengan sentido
+
+Kendry: "pero es que piensa en esa piedra, como que no tiene sentido. ademas de que las sombras estan como despegadas de las piedras y asi".
+
+| El abrigo | Las sombras |
+|---|---|
+| ![[kendry-el-abrigo-no-tiene-sentido.png]] | ![[kendry-sombras-despegadas.png]] |
+
+**Las sombras despegadas.** Tenían tres causas:
+1. La sombra se calculaba corrida 2 cm para evitar manchas, y eso la separaba del pie. Bajó a 4 mm.
+2. Por debajo, las piedras eran redondas y entraba luz.
+3. La banda clara que puse al pie las hacía flotar.
+
+Ahora las piedras están asentadas: más anchas abajo, cortadas planas justo debajo del suelo y más oscuras al pie.
+
+**Las placas que flotaban.** La laja de la grieta y el techo de la sombra estaban sueltas en el aire sobre un hueco. Las piedras nuevas son más chicas que las bolas de antes, así que ya no llegaban a tocarlas.
+- **La grieta**, rehecha como las reales (a5): dos bloques de pie, una laja que descansa en los dos y otro bloque atrás que cierra la ranura. Desde la cámara se ve un hueco oscuro. Las alturas se midieron con `vista.alturaDePiedra`, para que la laja apoye de verdad.
+- **El abrigo**, a medias. La laja ahora es más gruesa e inclinada, apoyada en un peñasco al oeste y en otro al norte. Pero todavía sobresale mucho hacia el este, por encima de la arena.
+
+**Que una piedra no le cambie la forma a las demás.** Antes, agregar una piedra cambiaba la forma de todas las que venían después, porque sacaban sus números al azar de la misma fila. Ahora cada piedra tiene su propio azar, sacado de su nombre.
+
+| 8:00 | 16:00 |
+|---|---|
+| ![[monton-3-08h00.jpg]] | ![[monton-3-16h00.jpg]] |
+
+La grieta de cerca:
+
+![[monton-3-grieta-de-cerca.jpg]]
+
+**El sol** (15 abr / 21 jun / 15 sep), lo dibujado contra el archivo:
+
+| Cosa | Lo dibujado | El archivo |
+|---|---|---|
+| buena | 6:30–17:40 / 6:25–17:50 / 6:15–17:30 | 6:05–17:40 / 5:25–17:45 / 6:15–17:30 |
+| peor | 8:40–18:20 / 9:05–18:50 / 8:15–18:00 | 9:15–18:10 / 8:45–18:45 / 9:30–17:50 |
+| grieta | un rato a las 15:30 en abril y en septiembre | nunca |
+| sombra | 6:35–11:55 / 6:05–11:45 / 6:45–11:50 | 6:05–10:15 / 5:25–11:25 / 6:15–9:40 |
+
+**Falta:**
+- el abrigo, que todavía no convence;
+- en la peor, el peñasco ya no le tapa la mañana, y el sol le llega casi una hora antes;
+- por dónde caminan los lagartos, que hoy siguen atravesando las lajas.

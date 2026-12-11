@@ -184,7 +184,14 @@ function horasDeSol(nombre, fechaPrueba) {
   const t = (m) => `${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')}`;
   return tramos.map(([a, b]) => `${t(a)}–${t(b)}`).join(', ') || 'nunca';
 }
-window.vista = { reloj, partes, camara, lagartos, horasDeSol, fuente: fuente.tipo, fecha: () => fuente.fecha(), listo: true, cuadros: 0, ocupada: () => fuente.ocupada() };
+// Para medir el rincón desde fuera: la altura de las piedras en (x, z), o null si es suelo.
+const rayoDeMedir = new THREE.Raycaster();
+function alturaDePiedra(x, z) {
+  rayoDeMedir.set(new THREE.Vector3(x, 10, z), new THREE.Vector3(0, -1, 0));
+  const g = rayoDeMedir.intersectObjects(partes.rocas, false)[0];
+  return g ? +g.point.y.toFixed(3) : null;
+}
+window.vista = { alturaDePiedra, reloj, partes, camara, lagartos, horasDeSol, fuente: fuente.tipo, fecha: () => fuente.fecha(), listo: true, cuadros: 0, ocupada: () => fuente.ocupada() };
 requestAnimationFrame(cuadro);
 window.vista.quienTapa = (nombre, fechaPrueba, hora) => {
   const s = solEn(diaDelAno(fechaPrueba), hora * 60);

@@ -131,7 +131,7 @@ function crearSierras() {
 // 2. El desgaste: cada triángulo se parte en muchos y se mueven con ruido. Las aristas se
 //    redondean un poco y la superficie queda picada, no lisa. Sobre la cara del lagarto, menos.
 // 3. El color y la textura: barniz oscuro arriba, roca fresca rosada en las fracturas, una banda
-//    más clara al pie (donde la piedra toca la tierra) y manchas; encima, una textura de grano y
+//    más oscura al pie (donde la piedra toca la tierra) y manchas; encima, una textura de grano y
 //    picaduras con relieve.
 const ruido3 = (() => {
   const h = (x, y, z) => {
@@ -181,7 +181,13 @@ function geometriaDePiedra(azar, { radio = [1, 0.7, 1], cortes = 9, cara = null,
     const f = 0.92 + azar() * 0.16;
     puntos.push(new THREE.Vector3(s * Math.cos(a) * f, u * f, s * Math.sin(a) * f).multiply(r));
   }
-  const planos = [];
+  // Asentada: la mitad de abajo más ancha, como una piedra que lleva siglos en su sitio, y
+  // cortada plana justo debajo del suelo. Así no entra luz por debajo del pie.
+  for (const p of puntos) if (p.y < 0) {
+    const k = 1 + 0.15 * Math.min(1, -p.y / r.y);
+    p.x *= k; p.z *= k;
+  }
+  const planos = [{ n: new THREE.Vector3(0, -1, 0), d: -(suelo - 0.03), fresca: false, pie: true }];
   for (let k = 0; k < cortes; k++) {
     const n = new THREE.Vector3(azar() - 0.5, (azar() - 0.5) * 0.8, azar() - 0.5).normalize();
     const borde = Math.sqrt((n.x * r.x) ** 2 + (n.y * r.y) ** 2 + (n.z * r.z) ** 2);
@@ -233,7 +239,6 @@ function geometriaDePiedra(azar, { radio = [1, 0.7, 1], cortes = 9, cara = null,
   const base = new THREE.Color(color);
   const barniz = base.clone().lerp(new THREE.Color('#2e2622'), 0.55);
   const fresco = base.clone().lerp(new THREE.Color('#a8968c'), 0.7);
-  const pie = base.clone().lerp(new THREE.Color('#b89a72'), 0.35);
   const colores = new Float32Array(pos.length);
   const uv = new Float32Array((pos.length / 3) * 2);
   const c = new THREE.Color(), a = new THREE.Vector3(), b = new THREE.Vector3(), d = new THREE.Vector3();
@@ -250,9 +255,9 @@ function geometriaDePiedra(azar, { radio = [1, 0.7, 1], cortes = 9, cara = null,
       if (!plano?.fresca) c.lerp(barniz, THREE.MathUtils.clamp(n.y * 0.8 + 0.3, 0, 1));
       const mancha = ruido3(p.x * 2.2 + semilla, p.y * 2.2, p.z * 2.2, 3);
       c.multiplyScalar(0.9 + 0.3 * mancha);
-      // La banda del pie: los últimos ~10 cm sobre la tierra, más claros y terrosos.
+      // El pie: los últimos ~8 cm sobre la tierra, más oscuros (ahí no llega la luz del cielo).
       const alto = p.y - suelo;
-      if (alto < 0.12) c.lerp(pie, (1 - alto / 0.12) * 0.7);
+      if (alto < 0.08) c.multiplyScalar(0.6 + 0.4 * Math.max(0, alto) / 0.08);
       c.toArray(colores, t + k * 3);
       // Proyección según hacia dónde mira el triángulo.
       const [s, w] = ay > ax && ay > az ? [p.x, p.z] : ax > az ? [p.z, p.y] : [p.x, p.y];
@@ -328,7 +333,17 @@ const materialDeBloque = () => new THREE.MeshLambertMaterial({
 
 // Pone una piedra en la escena para que su cara quede en `punto` mirando a `normal`.
 // centro: dónde va el centro de la piedra; radio: su tamaño.
-function piedraConCara(azar, centro, radio, punto, normal, color) {
+// La forma de cada piedra sale de su propio azar: de su nombre, si lo trae (las del rincón), o
+// de su posición. Así, agregar o quitar una piedra no les cambia la forma a las demás.
+function azarDePiedra(nombre, centro) {
+  const texto = typeof nombre === 'string' ? nombre : centro.toArray().map((v) => Math.round(v * 100)).join(',');
+  let h = 2166136261;
+  for (const ch of texto) h = Math.imul(h ^ ch.charCodeAt(0), 16777619);
+  return azarConSemilla(h);
+}
+
+function piedraConCara(nombre, centro, radio, punto, normal, color) {
+  const azar = azarDePiedra(nombre, centro);
   const g = geometriaDePiedra(azar, { radio, color, suelo: -centro.y, cara: { punto: punto.clone().sub(centro), normal } });
   const m = new THREE.Mesh(g, materialDeBloque());
   m.position.copy(centro);
@@ -336,7 +351,8 @@ function piedraConCara(azar, centro, radio, punto, normal, color) {
   return m;
 }
 
-function piedraSuelta(azar, centro, radio, color) {
+function piedraSuelta(nombre, centro, radio, color) {
+  const azar = azarDePiedra(nombre, centro);
   const m = new THREE.Mesh(geometriaDePiedra(azar, { radio, color, suelo: -centro.y }), materialDeBloque());
   m.position.copy(centro);
   m.rotation.y = azar() * Math.PI * 2;
@@ -453,31 +469,40 @@ export async function crearEscena(urlLugar) {
 
   // --- Las cuatro cosas del contrato.
   const buena = cosas['piedra-buena'];
-  escena.add(pisable(piedraConCara(azar, buena.punto.clone().add(new THREE.Vector3(0.05, -0.5, 0.05)), [0.8, 0.62, 0.72], buena.punto, buena.normal, COLORES_PIEDRA[0])));
+  escena.add(pisable(piedraConCara('buena', buena.punto.clone().add(new THREE.Vector3(0.05, -0.5, 0.05)), [0.8, 0.62, 0.72], buena.punto, buena.normal, COLORES_PIEDRA[0])));
 
-  // La grieta: entre la piedra buena y otra al este, con una laja encima. Cabe para dos.
+  // La grieta: dos bloques de pie, con una laja que descansa encima de los dos (el chuckwalla
+  // bajo la laja de las referencias de las piedras, a5). La ranura va en la dirección en que
+  // mira la grieta: la boca da a la cámara. Es más alta que en la realidad (unos 35 cm) para que
+  // se vea desde la cámara (Kendry). Se arma en su propio marco: x de costado, z hacia la boca.
   const grieta = cosas.grieta;
-  const alEste = grieta.punto.clone().add(new THREE.Vector3(0.6, Math.min(0.1, buena.punto.y - grieta.punto.y - 0.35), -0.1));
-  const piedraEste = piedraSuelta(azar, alEste, [0.42, 0.44, 0.6], COLORES_PIEDRA[1]);
-  piedraEste.rotation.y = 0; // sin giro al azar: su cara oeste es la pared de la grieta
-  escena.add(pisable(piedraEste));
-  // La laja, por debajo de la cara de la piedra buena: si no, le quita el sol de la mañana.
-  const lajaY = Math.min(0.52, buena.punto.y - grieta.punto.y - 0.22);
-  const laja = piedraSuelta(azar, grieta.punto.clone().add(new THREE.Vector3(0.2, lajaY, -0.1)), [0.7, 0.14, 0.65], COLORES_PIEDRA[3]);
-  laja.rotation.set(0, 0, 0.12);
-  escena.add(laja);
-  // El fondo oscuro de la grieta (una caja negra) se quitó con las piedras partidas: quedaba a la
-  // vista. La grieta se rehace con el paso de por dónde caminan los lagartos.
+  const marcoGrieta = new THREE.Group();
+  marcoGrieta.position.copy(grieta.punto).setY(0);
+  marcoGrieta.rotation.y = -THREE.MathUtils.degToRad(grieta.mira - 180);
+  const bloque = (nombre, x, radio) => {
+    const b = piedraSuelta(nombre, new THREE.Vector3(x, radio[1] * 0.75, 0), radio, COLORES_PIEDRA[1]);
+    b.rotation.y = 0;
+    return b;
+  };
+  marcoGrieta.add(pisable(bloque('grieta-oeste', -0.3, [0.2, 0.42, 0.5])));
+  marcoGrieta.add(pisable(bloque('grieta-este', 0.3, [0.22, 0.46, 0.52])));
+  const laja = piedraSuelta('laja-de-la-grieta', new THREE.Vector3(0, 0.69, 0.02), [0.5, 0.09, 0.56], COLORES_PIEDRA[3]);
+  laja.rotation.set(0, 0, 0.2); // el bloque este es más alto: la laja se apoya en los dos
+  marcoGrieta.add(laja);
+  // Atrás, un bloque que cierra la ranura: desde la cámara se ve un hueco oscuro, no arena.
+  marcoGrieta.add(pisable(bloque('grieta-fondo', 0, [0.32, 0.36, 0.2]).translateZ(-0.45)));
+  escena.add(marcoGrieta);
+  marcoGrieta.updateMatrixWorld(true);
 
   // La piedra peor: una laja baja que mira al oeste-suroeste.
   const peor = cosas['piedra-peor'];
-  escena.add(pisable(piedraConCara(azar, peor.punto.clone().add(new THREE.Vector3(0, -0.32, 0)), [0.75, 0.42, 0.6], peor.punto, peor.normal, COLORES_PIEDRA[2])));
+  escena.add(pisable(piedraConCara('peor', peor.punto.clone().add(new THREE.Vector3(0, -0.32, 0)), [0.75, 0.42, 0.6], peor.punto, peor.normal, COLORES_PIEDRA[2])));
 
   // El peñasco alto, al este de la peor: le tapa la mañana. Es decorado: no está en el
   // contrato. A 0.9 m, angosto y alto: le tapa el sol de 45° a 120° hasta unos 40°, como pide
   // la tapa de la peor, sin echarse encima de la piedra buena.
   const alto = peor.punto.clone().add(new THREE.Vector3(0.89, 0, -0.13));
-  escena.add(pisable(piedraSuelta(azar, alto.clone().setY(0.5), [0.55, 0.8, 0.55], COLORES_PIEDRA[4])));
+  escena.add(pisable(piedraSuelta('penasco', alto.clone().setY(0.5), [0.55, 0.8, 0.55], COLORES_PIEDRA[4])));
   // La sombra: un abrigo de roca. Un techo de laja volado hacia el sur, apoyado en una piedra
   // al oeste, que tapa la tarde, y otra detrás, al norte. Abierto al este, por donde entra el sol
   // de la mañana, y abierto abajo por el sur y el suroeste: el sol nunca está ahí a menos de 25°
@@ -486,10 +511,14 @@ export async function crearEscena(urlLugar) {
   // desde más arriba, por ahí también entraría el sol. La pared oeste es corta de norte a sur,
   // para no tapar esa ventana.
   const sombra = cosas.sombra;
-  escena.add(pisable(piedraSuelta(azar, sombra.punto.clone().add(new THREE.Vector3(-0.72, 0.1, -0.2)), [0.42, 0.45, 0.42], COLORES_PIEDRA[2])));
-  escena.add(pisable(piedraSuelta(azar, sombra.punto.clone().add(new THREE.Vector3(-0.3, 0.05, -0.55)), [0.3, 0.38, 0.3], COLORES_PIEDRA[4])));
-  const techo = piedraSuelta(azar, sombra.punto.clone().add(new THREE.Vector3(-0.55, 0.5, 0.3)), [0.78, 0.13, 0.8], COLORES_PIEDRA[3]);
-  techo.rotation.set(-0.05, 0, 0.12);
+  // La laja es gruesa e inclinada y descansa de verdad: el lado oeste, encima del peñasco oeste;
+  // el lado norte, sobre el apoyo. Baja hacia el norte y hacia el este y queda alta al sur,
+  // que es por donde mira la cámara. Antes era una placa delgada y plana sobre una piedra baja:
+  // parecía una mesa (Kendry: "no tiene sentido").
+  escena.add(pisable(piedraSuelta('oeste-de-la-sombra', sombra.punto.clone().add(new THREE.Vector3(-0.8, 0.2, -0.05)), [0.5, 0.55, 0.6], COLORES_PIEDRA[2])));
+  escena.add(pisable(piedraSuelta('apoyo-de-la-sombra', sombra.punto.clone().add(new THREE.Vector3(-0.15, 0.12, -0.6)), [0.45, 0.42, 0.32], COLORES_PIEDRA[4])));
+  const techo = piedraSuelta('techo-de-la-sombra', sombra.punto.clone().add(new THREE.Vector3(-0.45, 0.58, 0.2)), [0.8, 0.17, 0.8], COLORES_PIEDRA[3]);
+  techo.rotation.set(-0.12, 0, -0.1);
   escena.add(techo);
 
   // --- Piedras sueltas alrededor, para que sea un rincón y no un escenario.
@@ -499,7 +528,7 @@ export async function crearEscena(urlLugar) {
     [-6.0, -3.5, 1.0], [-1.6, 0.4, 0.18], [0.7, 0.9, 0.15], [3.2, 2.6, 0.22],
   ];
   for (const [e, n, r] of sueltas) {
-    const suelta = piedraSuelta(azar, new THREE.Vector3(e, r * 0.25, -n), [r * 1.2, r * 0.8, r], color());
+    const suelta = piedraSuelta(null, new THREE.Vector3(e, r * 0.25, -n), [r * 1.2, r * 0.8, r], color());
     escena.add(Math.hypot(e, n) < 5 ? pisable(suelta) : suelta);
   }
   // Piedritas: la grava gruesa del suelo.
@@ -574,7 +603,7 @@ export async function crearEscena(urlLugar) {
   const c = sol.shadow.camera;
   c.left = -14; c.right = 14; c.top = 14; c.bottom = -14; c.near = 1; c.far = 120;
   sol.shadow.bias = -0.0003;
-  sol.shadow.normalBias = 0.02;
+  sol.shadow.normalBias = 0.004; // más y la sombra se despega del pie de las piedras
   sol.target.position.set(0.5, 0, -1);
   escena.add(sol, sol.target);
   const luzDelCielo = new THREE.HemisphereLight('#bcd4f0', '#b59a78', 0.9);
