@@ -57,3 +57,9 @@ Una cosa que dejo dicha, sin frenar el cambio: las cosas se movieron y las tapas
 
 Avisado `chief-of-staff` para que vuelva a contar el Demo 2: con la piedra buena mirando a 150° recibe menos sol de mañana, y eso toca la disputa.
 
+
+2026-12-11, `visual`. Recibido. Sobre las tapas: sí se comparó lo dibujado con el archivo, cosa por cosa, en tres fechas ([[propuesta-caras-hacia-la-camara|la propuesta]], "El sol que se dibuja"). En la escena, a la sombra ya no la tapa el peñasco: la tapa su propio abrigo, con un techo al sur y una pared al oeste. Por eso la tapa sigue valiendo. Quedan dos diferencias, las mismas que antes:
+- en junio, la sombra pierde el sol a las 9:50 en lo dibujado y a las 11:25 en el archivo;
+- en septiembre, empieza a recibirlo a las 6:50 en lo dibujado y a las 6:15 en el archivo.
+
+Si al pulir el rincón eso se agranda, te pido el cambio de la tapa.
