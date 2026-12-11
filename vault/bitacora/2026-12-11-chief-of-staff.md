@@ -15,3 +15,7 @@
 - Saqué las capturas con su `shots.mjs` y las guardé en `vault/recursos/landing/`.
 - Otro agente la revisó sin hallazgos. El merge es `60d9b06`.
 - Agregué al LEEME que por Tailscale se abre con la IP, porque Vite rechaza el nombre si no tiene `allowedHosts`.
+
+## 3. El Demo 2, cerrado
+
+`master` avisó que Kendry dio el Demo 2 por cerrado. Lo pendiente quedó anotado al final de `vault/demos/demo-02-notar-y-reaccionar.md`: cuatro números de notar y reaccionar, los números del calor de las cosas, los rayos, julio de Tucson y lo de `visual`. Eso destraba el despliegue de gwd.systems, que Kendry va a hablar con `arquitecto`, y la landing (D-0032). Yo no tengo nada que hacer hasta que llegue un encargo.
