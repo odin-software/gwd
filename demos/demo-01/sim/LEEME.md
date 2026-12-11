@@ -97,6 +97,7 @@ La orden tiene que ir con `Content-Type: application/json` (si no, 415) y sin na
 | `pruebas/clima/`, `pruebas/mojarse/` | Las comprobaciones de las notas de reglas con los números de Santo Domingo y el lugar que se moja. Solo pruebas: el código del clima y de mojarse está en el motor. |
 | `cmd/medir` | Corre muchos años y pone lo simulado al lado de lo medido en Santo Domingo. Cuenta con `motor/clima/medida`. |
 | `cmd/huella` | La huella de un año, para comprobar que dos máquinas dan lo mismo. |
+| `cmd/dias` | Los días de `/dia` y `/dia-cerca` en archivos, `<salida>/<serie>/AAAA-MM-DD.csv`, byte por byte iguales, para gwd.systems (A-0005, A-0007). |
 | `cmd/sim` | El servidor. |
 | `config/` | Los números de Santo Domingo y del lugar que se moja (D-0022). |
 

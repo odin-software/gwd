@@ -65,10 +65,10 @@ func (s *Servidor) Manejador() http.Handler {
 	mux.HandleFunc("GET /flujo", s.flujo)
 	mux.HandleFunc("POST /orden", s.orden)
 	mux.HandleFunc("OPTIONS /orden", func(w http.ResponseWriter, r *http.Request) { w.WriteHeader(http.StatusNoContent) })
-	mux.HandleFunc("GET /dia", s.diaCSV(csvCielo))
-	mux.HandleFunc("GET /dia-cerca", s.diaCSV(csvCerca))
-	mux.HandleFunc("GET /dia-cosas", s.diaCSV(csvCosas))
-	mux.HandleFunc("GET /dia-entes", s.diaCSV(csvEntes))
+	// Un día entero: /dia, /dia-cerca, /dia-cosas y /dia-entes.
+	for _, se := range Series {
+		mux.HandleFunc("GET /"+se.Nombre, s.diaCSV(se))
+	}
 	taller.Archivos(mux, s.carpeta, s.motorVista)
 	return taller.Guardia(taller.SinSubir(mux), s.hosts...)
 }
@@ -355,37 +355,74 @@ func (s *Servidor) leerMomento(texto string) (time.Time, error) {
 
 // ---- Un día entero en CSV ---------------------------------------------------------------
 
-// formaCSV es la cabeza de un CSV y cómo se escriben las filas de un momento.
-type formaCSV struct {
-	cabeza string
-	fila   func(b *strings.Builder, d Datos)
+// Serie es una de las rutas de un día entero: su nombre (el de la ruta, sin la barra), su
+// cabeza, cómo se escriben las filas de un momento y si solo se simula en la temporada. La dan
+// las rutas y cmd/dias, con los mismos bytes (A-0007).
+type Serie struct {
+	Nombre string
+	// SoloTemporada: fuera de la temporada, el día va vacío (solo la cabeza): no se simula. El
+	// cielo (dia, dia-cerca) sale todo el año; cosas y entes, solo en la temporada (A-0007).
+	SoloTemporada bool
+	cabeza        string
+	fila          func(b *strings.Builder, d Datos)
 }
 
-var (
-	csvCielo = formaCSV{"momento,sol_altura,sol_rumbo,lluvia,nubes,temperatura,viento_fuerza,viento_rumbo,rayos\n", func(b *strings.Builder, d Datos) {
+// Series son las rutas de un día entero, en este orden: dia, dia-cerca, dia-cosas, dia-entes.
+var Series = []Serie{
+	{"dia", false, "momento,sol_altura,sol_rumbo,lluvia,nubes,temperatura,viento_fuerza,viento_rumbo,rayos\n", func(b *strings.Builder, d Datos) {
 		fmt.Fprintf(b, "%s,%g,%g,%g,%g,%g,%g,%g,%s\n", d.Momento, d.SolAltura, d.SolRumbo, d.Lluvia,
 			d.Nubes, d.Temperatura, d.VientoFuerza, d.VientoRumbo, d.Rayos)
-	}}
-	csvCerca = formaCSV{"momento,rumbo,distancia,fuerza\n", func(b *strings.Builder, d Datos) {
+	}},
+	{"dia-cerca", false, "momento,rumbo,distancia,fuerza\n", func(b *strings.Builder, d Datos) {
 		for _, c := range d.LluviaCerca {
 			fmt.Fprintf(b, "%s,%g,%g,%g\n", d.Momento, c.Rumbo, c.Distancia, c.Fuerza)
 		}
-	}}
-	csvCosas = formaCSV{"momento,nombre,sol,calor,caben,entes\n", func(b *strings.Builder, d Datos) {
+	}},
+	{"dia-cosas", true, "momento,nombre,sol,calor,caben,entes\n", func(b *strings.Builder, d Datos) {
 		for _, c := range d.Cosas {
 			fmt.Fprintf(b, "%s,%s,%g,%g,%d,%s\n", d.Momento, c.Nombre, c.Sol, c.Calor, c.Caben, strings.Join(c.Entes, ";"))
 		}
-	}}
-	csvEntes = formaCSV{"momento,nombre,donde,hace,ante,calor,manda\n", func(b *strings.Builder, d Datos) {
+	}},
+	{"dia-entes", true, "momento,nombre,donde,hace,ante,calor,manda\n", func(b *strings.Builder, d Datos) {
 		for _, e := range d.Entes {
 			fmt.Fprintf(b, "%s,%s,%s,%s,%s,%g,%s\n", d.Momento, e.Nombre, e.Donde, e.Hace, e.Ante, e.Calor, e.Manda)
 		}
-	}}
-)
+	}},
+}
 
-// diaCSV da un día entero (?fecha=AAAA-MM-DD&paso=minutos) como CSV.
-func (s *Servidor) diaCSV(forma formaCSV) http.HandlerFunc {
-	cabeza, fila := forma.cabeza, forma.fila
+// CSV es el día de la serie que empieza en inicio (medianoche del lugar), una muestra cada paso
+// minutos. Si la serie solo se simula en la temporada y la fecha cae fuera, es solo la cabeza.
+func (se Serie) CSV(m *armar.Mundo, inicio time.Time, paso int) string {
+	return DiaCSV(m, inicio, paso, []Serie{se})[0]
+}
+
+// DiaCSV da el día de varias series a la vez, en su orden, calculando cada momento una sola vez
+// (cmd/dias). Cada una sale con los mismos bytes que Serie.CSV.
+func DiaCSV(m *armar.Mundo, inicio time.Time, paso int, series []Serie) []string {
+	dentro := m.Demo.Temporada.Dentro(inicio)
+	bs := make([]strings.Builder, len(series))
+	llenas := false
+	for i, se := range series {
+		bs[i].WriteString(se.cabeza)
+		llenas = llenas || dentro || !se.SoloTemporada
+	}
+	for minuto := 0; llenas && minuto < 1440; minuto += paso {
+		d := DatosDe(m, m.En(inicio.Add(time.Duration(minuto)*time.Minute).UnixMilli()))
+		for i, se := range series {
+			if dentro || !se.SoloTemporada {
+				se.fila(&bs[i], d)
+			}
+		}
+	}
+	out := make([]string, len(series))
+	for i := range bs {
+		out[i] = bs[i].String()
+	}
+	return out
+}
+
+// diaCSV da un día entero de la serie (?fecha=AAAA-MM-DD&paso=minutos) como CSV.
+func (s *Servidor) diaCSV(se Serie) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		q := r.URL.Query()
 		f := q.Get("fecha")
@@ -398,10 +435,6 @@ func (s *Servidor) diaCSV(forma formaCSV) http.HandlerFunc {
 			taller.ErrorJSON(w, http.StatusBadRequest, "fecha debe ser como 2026-08-15")
 			return
 		}
-		if !s.mundo.Demo.Temporada.Dentro(inicio) {
-			taller.ErrorJSON(w, http.StatusBadRequest, s.fueraDeTemporada())
-			return
-		}
 		paso := 10
 		if p := q.Get("paso"); p != "" {
 			paso, err = strconv.Atoi(p)
@@ -410,12 +443,7 @@ func (s *Servidor) diaCSV(forma formaCSV) http.HandlerFunc {
 				return
 			}
 		}
-		var b strings.Builder
-		b.WriteString(cabeza)
-		for m := 0; m < 1440; m += paso {
-			fila(&b, DatosDe(s.mundo, s.mundo.En(inicio.Add(time.Duration(m)*time.Minute).UnixMilli())))
-		}
 		w.Header().Set("Content-Type", "text/csv; charset=utf-8")
-		_, _ = w.Write([]byte(b.String()))
+		_, _ = w.Write([]byte(se.CSV(s.mundo, inicio, paso)))
 	}
 }
