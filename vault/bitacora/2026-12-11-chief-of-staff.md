@@ -40,3 +40,15 @@ Kendry hizo los pasos 1 a 3 y pidió el push. El push fue `422aea4..67975f4` y e
 - Comprobé https://gwd.systems: `noindex`, `robots.txt`, el 301 de `www`, el certificado de los dos nombres, el día de hoy en 200, y 404 para una ruta inventada y para `/vault/`.
 - Anoté gwd.systems en "Estado de sistemas" del `CLAUDE.md` global y en el runbook `mimir-unico-servidor`.
 - GitHub avisa que `setup-go@v5` y `pnpm/action-setup@v4` todavía apuntan a Node 20. Funcionan, y es lo mismo que pasa en taller.
+
+## 7. m-0021 y a-0007
+
+- **m-0021** (el año entero de Tucson): lo hizo un agente.
+  - El agua del invierno y de marzo y octubre se ajustó con números. Para marzo y octubre escogí la opción B: es lo que más se apartaba, y el Demo 2 sigue midiendo igual.
+  - Otro agente lo revisó. Encontró errores en la nota (niebla contada como lluvia que se congela, un día de nieve malo, números viejos, un experimento que no se podía repetir), y el mismo agente los corrigió.
+  - Merge `b7c6f6a`.
+- **a-0007** (los días de los dos demos):
+  - `arquitecto` decidió que el cielo del Demo 2 (`/dia` y `/dia-cerca`) sale todo el año, y que cosas y entes salen vacíos fuera de temporada; eso último lo pidió `visual`.
+  - Lo de `lugar.json` lo resolvió `visual`: `./lugar.json` en `dist`.
+  - La revisión pidió también disparar el workflow cuando cambian las vistas, y lo agregué.
+  - Merge `7526aca`. Espera a-0008 para el push.
