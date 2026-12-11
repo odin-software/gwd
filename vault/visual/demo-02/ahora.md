@@ -21,6 +21,8 @@ Empieza con el encargo [[m-0013-como-se-ve-el-demo-2|m-0013]] de `master`: la di
 
 La luz y el cielo quedan para después.
 
+**Después del Demo 2:** la landing (`landing/`) es de `visual` ([[d-0032-la-landing-es-de-visual|D-0032]]), y lo que dice de GWD llega de `master` por encargo. No se toca hasta cerrar el Demo 2.
+
 ## Por decidir
 
 1. ~~Que el rincón tenga más sentido, y desde dónde se mira.~~ Resuelto con [[v-0015-el-rincon-junto|V-0015]]. Lo que decía: Con los lagartos provisionales se vio que desde 1.15 m casi no se ven: las caras están en lo alto de las piedras. Lectura de Claude: hoy son bolas sueltas sobre arena plana, y la laja del abrigo parece un hongo. En Signal Hill (b1, b2) es un montón de peñascos apoyados unos en otros, que sale de una ladera de grava. Recomendación: rehacerlo así, con las cuatro cosas en el mismo sitio, después de los lagartos.
