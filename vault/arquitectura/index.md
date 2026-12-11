@@ -14,7 +14,7 @@ La wiki de la sesión `arquitecto` ([[d-0029-una-pestana-para-la-arquitectura|D-
 ## Propuestas
 
 - [[propuesta-el-motor-aparte-de-los-demos|El motor, aparte de los demos]] — 2026-12-09. Aprobada: es A-0002.
-- [[propuesta-donde-cae-la-landing|Dónde cae la landing de gwd.systems]] — 2026-12-11. Espera a Kendry.
+- [[propuesta-donde-cae-la-landing|Dónde cae la landing de gwd.systems]] — 2026-12-11. Aprobada: es A-0004.
 
 ## Decisiones
 
@@ -23,6 +23,7 @@ Las de esta sesión van en `decisiones/`, numeradas `a-NNNN`.
 - [[a-0001-como-se-enchufa-una-variante|A-0001 — Cómo se enchufa una variante de una regla]] — 2026-12-09. Baja D-0030 al código: `"manera"` en la configuración, lista fija en el paquete del sistema, mismos datos que el sistema; se construye con la primera variante real.
 - [[a-0002-el-motor-aparte-de-los-demos|A-0002 — El motor, aparte de los demos]] — 2026-12-09, aprobada por Kendry. Hecho: [[a-0001-sacar-el-motor-a-su-carpeta|a-0001]] (`chief-of-staff`, merge `f763087`) y [[a-0002-las-piezas-de-vista-al-motor|a-0002]] (`visual`, `b42026e`).
 - [[a-0003-lo-que-no-cupo-limpio-en-la-mudanza|A-0003 — Lo que no cupo limpio en la mudanza del motor]] — 2026-12-09. Las seis dudas de a-0001; dos arreglos pendientes para la próxima vez que se toque ese código.
+- [[a-0004-la-landing-vive-en-el-repositorio|A-0004 — La landing vive en el repositorio de GWD]] — 2026-12-11, aprobada por Kendry. En `landing/`; solo lo construido sale a gwd.systems. Encargo [[a-0003-meter-la-landing-en-landing|a-0003]] a `chief-of-staff`.
 
 ## Para mirar más adelante
 

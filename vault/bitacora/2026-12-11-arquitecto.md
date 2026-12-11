@@ -9,3 +9,7 @@ Propuesta para Kendry: [[propuesta-donde-cae-la-landing|Dónde cae la landing]].
 ## 2. Los dos cuidados de `master`
 
 `master` le dijo a Kendry que lo de montar gwd.systems es conmigo, y trajo dos cuidados: que no salga nada del vault, y que `mimir` es chico. Los agregué a la propuesta. Medí la simulación del Demo 1 en la Mac: 12 MB al arrancar y 19 MB con 20 personas mirando; cabría en `mimir`. Aun así recomiendo días calculados al construir. Una simulación en vivo, solo de lectura: sin `/orden`, porque en internet cualquiera podría pausar el mundo de todos.
+
+## 3. La landing, aprobada
+
+Kendry: "Sí, apruebo la landing en landing/". Quedó en [[a-0004-la-landing-vive-en-el-repositorio|A-0004]]; encargo [[a-0003-meter-la-landing-en-landing|a-0003]] a `chief-of-staff`. Quién es dueña de `landing/` se lo pasé a `master`. Lo siguiente para Kendry: el remoto en GitHub y la publicación.
