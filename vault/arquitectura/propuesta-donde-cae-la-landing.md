@@ -24,7 +24,7 @@ Kendry la trabajó en otra computadora con el [[brief-para-gwd-systems|brief]] y
 4. **Con el tiempo, la landing se alimenta del motor en vez de imitarlo.** Son dos pasos, para después:
    - **El clima de mentira se cambia por días de la simulación de verdad, calculados al construir la página.** Una fecha da siempre el mismo día ([[d-0020-el-clima-se-sortea-en-dos-pisos|D-0020]]), así que se pueden dejar los días listos en archivos. No hace falta tener una simulación corriendo en `mimir`.
    - **El cielo y el sol de la landing se juntan con los de `motor/vista/`.** Cuál de los dos sigue, o cómo se mezclan, lo decide `visual`.
-5. **Se publica como los otros sitios estáticos de Kendry** (odin.do, taller.odin.do): un push a `main` construye `landing/` en GitHub Actions y entrega `dist/` a `mimir`. Para eso, el repositorio de GWD necesita un remoto privado en GitHub. Hoy no tiene ninguno.
+5. **Se publica como los otros sitios estáticos de Kendry** (odin.do, taller.odin.do): un push a `main` construye `landing/` en GitHub Actions y entrega `dist/` a `mimir`. Para eso, el repositorio de GWD necesita un remoto privado en GitHub. *(Corregido el 2026-12-11: ya lo tenía, `odin-software/gwd`, privado; al escribir esto no lo vi. Ver [[como-esta-organizado-hoy|Cómo está organizado todo hoy]].)*
 
 ## Lo que sale a gwd.systems, y lo que cabe en `mimir`
 
