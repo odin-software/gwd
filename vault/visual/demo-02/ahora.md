@@ -17,7 +17,9 @@ Empieza con el encargo [[m-0013-como-se-ve-el-demo-2|m-0013]] de `master`: la di
 
 ## Ahora
 
-Está aprobado el rincón junto ([[v-0015-el-rincon-junto|V-0015]]) y falta que `master` lo pase al contrato ([[v-0005-el-rincon-junto-al-contrato|v-0005]]). Para lo que sigue, Claude recomienda **la luz y el cielo**. Con la luz baja de las 7:30, el espinoso en la piedra buena casi no se distingue, y de noche no se ve nada.
+**Las piedras.** Kendry, 2026-12-11: "lo proximo seria revisar las piedras y que en verdad parezcan piedras, y que tengan la geometria que los lagartos puedan cursar bien". Los lagartos traspasan la laja y hacen un desorden en la boca de la grieta. La causa y lo que sigue están en el [[2026-12-11-01-los-lagartos-traspasan-las-piedras|historial]]. Se están juntando las referencias.
+
+La luz y el cielo quedan para después.
 
 ## Por decidir
 
