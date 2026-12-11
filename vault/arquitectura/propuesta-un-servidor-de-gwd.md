@@ -26,4 +26,4 @@ El motor aparte ([[a-0002-el-motor-aparte-de-los-demos|A-0002]]): `gwd` junta lo
 
 ## Lo que no es mío
 
-Qué hacen los entes del Demo 2 en invierno (`master`, con Kendry). Cómo se ve la landing y qué dice (`visual` y `master`).
+~~Qué hacen los entes del Demo 2 en invierno.~~ Decidido por `master` con Kendry (2026-12-11): el Demo 2 corre todo el año, y los entes se comportan igual que en verano; el invierno se introduce después. Para `gwd`, eso quiere decir que se quita la temporada del Demo 2: ni `ir_a` ni el reloj la limitan, y no hay series vacías. Cómo se ve la landing y qué dice (`visual` y `master`).
