@@ -229,10 +229,11 @@ func TestNuncaCabenMasDeLosQueCaben(t *testing.T) {
 // 2026-12-09. Si falla en otra máquina, una fecha no da el mismo día ahí; si falla en todas,
 // cambió algún sistema o la configuración (y hay que sacarla de nuevo a propósito). Cambió con
 // m-0019 (el corte del aguacero por hora en el clima de Tucson del Demo 1), el mismo día, y otra
-// vez con m-0020 (no andar frío ya no compara calores; iguales en arm64 y amd64).
+// vez con m-0020 (no andar frío ya no compara calores; iguales en arm64 y amd64), y con v-0005
+// (el lugar nuevo del contrato, 2026-12-11; iguales en arm64 y amd64).
 var huellas = map[string]string{
-	"2026-04-10": "65946814dae36a8d76db230ad3f9fc94d925ad4d01176c80575b828e3dfd2000",
-	"2026-08-10": "9c042420e0e9c7a58a8218f925c651e304d44fb286a4c94a8b177b1abb99b77b",
+	"2026-04-10": "01ac494de7377e578b257f7b6d49e4be11f81c0abbca8bfa0228b1bf219bcd51",
+	"2026-08-10": "63d79ba9335e1714b2be1590182cf60e2d733835bf6a7e3797d1085cf562a2cc",
 }
 
 func TestHuella(t *testing.T) {
