@@ -194,7 +194,9 @@ function geometriaDeCabeza(c) {
   const cuadrar = (u) => Math.sign(u) * Math.pow(Math.abs(u), 0.65);
   for (let i = 0; i < p.count; i++) {
     v.fromBufferAttribute(p, i);
-    let x = v.x, y = v.z, z = v.y; // la esfera tiene el eje en y: lo paso a z
+    // La esfera tiene el eje en y: lo paso a z girándola (y -> -z), no reflejándola. Cambiar y por
+    // z sin el signo es un espejo: voltea las caras, se ven por dentro y la cabeza parece hueca.
+    let x = v.x, y = v.z, z = -v.y;
     const s = (z + 1) / 2; // 0 la nuca, 1 el hocico
     const ancho = s < 0.28 ? 0.86 + 0.14 * (s / 0.28) : 1 - (1 - c.hocico) * ((s - 0.28) / 0.72);
     const arriba = 1 - 0.5 * Math.max(0, (s - 0.35) / 0.65); // la rampa del hocico
