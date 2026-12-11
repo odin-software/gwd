@@ -2,12 +2,12 @@
 tipo: demo
 numero: 2
 fecha: 2026-12-08
-estado: en definición
+estado: cerrado por Kendry el 2026-12-11
 ---
 
 # Demo 2 — Notar y reaccionar, en un lugar seco y caliente
 
-**En definición.** Lo de abajo es lo que Kendry ha aprobado hasta ahora, en la sesión `master` del 2026-12-08. Falta casi todo el detalle.
+**Cerrado el 2026-12-11.** Lo de abajo es lo que Kendry aprobó al definirlo; cómo terminó y qué quedó pendiente está al final.
 
 ## Qué pregunta contesta
 
@@ -48,9 +48,24 @@ En el Demo 1 los datos van en una sola dirección: el clima no sabe del muro, el
 
 Kendry preguntó si mojarse es un sistema parecido al calor de las cosas. Sí: los dos leen el clima y le dejan a cada cosa un dato que sube con una causa y baja solo, a su ritmo. Puede que sean la misma forma con otros números. No se juntan ahora: primero se construye el segundo y se ve qué se repite de verdad.
 
-## Lo que falta decidir
+## Cerrado
 
-- Nada de las reglas: las del [[demo-02-reglas-del-calor-de-las-cosas|calor de las cosas]] y las de [[demo-02-reglas-de-notar-y-reaccionar|notar y reaccionar]] tienen forma aprobada y números provisionales. Construidos ([[m-0017-construir-el-demo-2|m-0017]]); dos cambios de forma en camino ([[m-0020-dos-cambios-a-notar-y-reaccionar|m-0020]]).
-- Lo que se ajusta al verlo correr: cuánto va y viene el grande, y el chico en las olas de calor.
-- Los números del clima de Tucson ya están ([[m-0014-el-clima-de-tucson-contado|m-0014]]) y sus cuatro decisiones también ([[d-0028-lo-que-tucson-le-cambio-al-clima|D-0028]]). Falta construir los tres cambios: encargo [[m-0016-tres-cambios-al-clima|m-0016]].
-- Cómo se ve, y dónde está cada cosa: encargo [[m-0013-como-se-ve-el-demo-2|m-0013]] a `visual`.
+Kendry lo dio por cerrado el 2026-12-11: "sí, lo di por cerrado".
+
+Qué quedó hecho: los cuatro sistemas corren con el mismo motor del Demo 1 y otra configuración ([[m-0017-construir-el-demo-2|m-0017]], [[m-0020-dos-cambios-a-notar-y-reaccionar|m-0020]]); el clima de Tucson, contado contra su estación ([[m-0014-el-clima-de-tucson-contado|m-0014]], [[d-0028-lo-que-tucson-le-cambio-al-clima|D-0028]]); y la vista, con el rincón, los lagartos con esqueleto, los rayos y la visión nocturna (lo de `visual`, en `vault/visual/demo-02/`).
+
+## Lo que quedó pendiente, sin cerrar
+
+Como en el Demo 1, se cierra con esto anotado. Nada se miró junto con Kendry:
+
+- **Cuatro números de notar y reaccionar**, para ajustar mirándolo correr ([[demo-02-reglas-de-notar-y-reaccionar|sus reglas]], "Cómo salió al construirlo"): el grande tiene la piedra pocos minutos antes de que el chico se la pida; al salir los dos se enfrían; el grande va y viene mucho; el chico pasa de su máximo en las olas de calor.
+- **Los números del calor de las cosas** siguen provisionales; el de la lluvia es el que había que mirar.
+- **Los rayos salen en 39 tardes y no en 59:** faltan las tormentas lejanas.
+- **Julio de Tucson** queda algo más caliente que su estación.
+- De `visual`: las piedras, la luz y el cielo, según lo dejó anotado en su `ahora.md`.
+
+## Lo que el Demo 2 enseñó
+
+- La forma del clima aguantó un segundo lugar sin tocar el código, y lo que no cupo se resolvió con datos antes que con forma ([[d-0030-numero-curva-o-variante|D-0030]]).
+- Una lista en orden basta para que salga una disputa que nadie escribió.
+- Lo que `master` espera que salga hay que contarlo: dos de sus expectativas (la mañana caliente, quién llega primero) no eran lo que las reglas daban.

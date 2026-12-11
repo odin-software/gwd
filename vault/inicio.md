@@ -22,8 +22,8 @@ El nombre es provisional. La idea completa, en palabras de Kendry, está en [[vi
 - [[demo-01-contrato|Demo 1 — El contrato]] — los datos que la simulación deja y la vista lee.
 - [[demo-01-reglas-del-clima|Demo 1 — Las reglas del clima]] — se aprueban una por una; las cinco aprobadas. Separa la forma, que es del sistema, de la configuración de Santo Domingo.
 - [[demo-01-reglas-de-mojarse|Demo 1 — Las reglas de mojarse]] — forma aprobada; los números son provisionales hasta verlos correr.
-- [[demo-02-notar-y-reaccionar|Demo 2 — Notar y reaccionar, en un lugar seco y caliente]] — en definición.
-- [[demo-02-contrato|Demo 2 — El contrato]] — versión 1, aprobada.
+- [[demo-02-notar-y-reaccionar|Demo 2 — Notar y reaccionar, en un lugar seco y caliente]] — cerrado por Kendry el 2026-12-11, con pendientes anotados.
+- [[demo-02-contrato|Demo 2 — El contrato]] — versión 3.
 - [[demo-02-reglas-del-calor-de-las-cosas|Demo 2 — Las reglas del calor de las cosas]] — forma aprobada; números provisionales hasta verlos correr.
 - [[demo-02-reglas-de-notar-y-reaccionar|Demo 2 — Las reglas de notar y reaccionar]] — forma aprobada; números provisionales hasta verlos correr.
 
@@ -104,7 +104,7 @@ El nombre es provisional. La idea completa, en palabras de Kendry, está en [[vi
 - [[como-se-hablan-dos-sistemas-sin-conocerse|¿Cómo se hablan dos sistemas sin conocerse?]] — el corazón del proyecto.
 - [[como-hacemos-los-disenos-de-una-pagina|¿Cómo hacemos los diseños de una página?]]
 - [[que-le-falta-al-contrato-del-demo-1|¿Qué le falta al contrato del Demo 1?]]
-- [[como-se-lee-un-mundo|¿Cómo se lee un mundo?]] — que un demo deje entender qué hay en juego y por qué pasa lo que pasa, sin estorbar. La trajo Kendry; se retoma al cerrar el Demo 2.
+- [[como-se-lee-un-mundo|¿Cómo se lee un mundo?]] — que un demo deje entender qué hay en juego y por qué pasa lo que pasa, sin estorbar. La trajo Kendry; le toca ahora que el Demo 2 cerró.
 - [[donde-llueve-y-donde-no|¿Dónde llueve y dónde no?]] — la lluvia como algo de nubes que se mueven, y no de un punto. La trajo Kendry. El primer paso está dado en D-0024; el mapa sigue abierto.
 
 Ya decididas: [[como-se-salta-a-un-momento|¿Cómo se salta a un momento?]] · [[que-cuidamos-si-no-es-el-balance|¿Qué cuidamos si no es el balance?]] · [[un-demo-por-sistema|¿Un demo por sistema?]] · [[simular-la-colonia-o-cada-hormiga|¿Simular la colonia o cada hormiga?]] · [[destilar-el-motor-de-mundos-concretos|¿Destilar el motor de mundos concretos?]] · [[como-cooperan-las-sesiones|¿Cómo cooperan las sesiones sin pisarse?]]
