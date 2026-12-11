@@ -86,7 +86,7 @@ if (conRincon) {
   const azar = azarConSemilla(31);
   RINCON.forEach(([x, y, z, rx, ry, rz], i) => {
     const base = ['#66503f', '#5e4b40', '#6f5848', '#584840'][i % 4];
-    const g = geometriaDePiedra(azar, { puntos: 30, cortes: 8, partes: 2, plana: 1, base, tierra: base });
+    const g = geometriaDePiedra(azar, { puntos: 30, cortes: 8, partes: 2, plana: 1, base, tierra: base, desgaste: 0 });
     const m = new THREE.Mesh(g, mat);
     m.scale.set(rx, ry, rz);
     m.position.set(x, alturaDelSuelo(x, z) + y, z);

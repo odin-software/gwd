@@ -16,6 +16,7 @@
 
 import * as THREE from 'three';
 import { ConvexGeometry } from 'three/addons/geometries/ConvexGeometry.js';
+import { mergeVertices, toCreasedNormals } from 'three/addons/utils/BufferGeometryUtils.js';
 
 // --- Azar y ruido -------------------------------------------------------------------------
 
@@ -322,6 +323,7 @@ function crearTexturas(semilla = 7) {
 
 // --- Las piedras sueltas -------------------------------------------------------------------
 
+// Parte cada triángulo en cuatro (sin índice: tres vértices por triángulo).
 function partir(posiciones) {
   const q = [];
   for (let t = 0; t < posiciones.length; t += 9) {
@@ -333,11 +335,33 @@ function partir(posiciones) {
   return q;
 }
 
-// Una piedra de radio ~1: puntos en un elipsoide, cortados con planos de fractura (caras planas
-// y aristas, como los fragmentos de roca volcánica de la ladera), envolvente convexa y, en las
-// grandes, un poco de desgaste. El color va por vértice: barniz oscuro en lo que mira arriba,
-// roca más clara y rojiza en las fracturas, polvo abajo.
-export function geometriaDePiedra(azar, { puntos = 14, cortes = 4, partes = 0, plana = 0.6, base, tierra = null }) {
+// Desgaste: cada vértice se acerca al promedio de sus vecinos. Redondea las aristas y las
+// puntas, y deja casi planas las caras grandes (las lajas siguen siendo lajas).
+function alisar(geo, vueltas, lambda = 0.5) {
+  const p = geo.attributes.position.array, idx = geo.index.array, n = geo.attributes.position.count;
+  const vecinos = Array.from({ length: n }, () => new Set());
+  for (let t = 0; t < idx.length; t += 3) {
+    const a = idx[t], b = idx[t + 1], c = idx[t + 2];
+    vecinos[a].add(b).add(c); vecinos[b].add(a).add(c); vecinos[c].add(a).add(b);
+  }
+  const nuevo = new Float32Array(p.length);
+  for (let v = 0; v < vueltas; v++) {
+    for (let i = 0; i < n; i++) {
+      let x = 0, y = 0, z = 0;
+      for (const j of vecinos[i]) { x += p[j * 3]; y += p[j * 3 + 1]; z += p[j * 3 + 2]; }
+      const k = vecinos[i].size || 1;
+      nuevo[i * 3] = p[i * 3] + lambda * (x / k - p[i * 3]);
+      nuevo[i * 3 + 1] = p[i * 3 + 1] + lambda * (y / k - p[i * 3 + 1]);
+      nuevo[i * 3 + 2] = p[i * 3 + 2] + lambda * (z / k - p[i * 3 + 2]);
+    }
+    p.set(nuevo);
+  }
+}
+
+// La forma de una piedra de radio ~1, antes de hacerla malla: puntos en un elipsoide, cortados
+// con planos de fractura (caras planas, como los fragmentos de roca volcánica de la ladera).
+// De la misma forma salen dos mallas, una fina para cerca y otra gruesa para lejos.
+function formaDePiedra(azar, { puntos = 14, cortes = 4, plana = 0.6 }) {
   const r = new THREE.Vector3(1, plana * (0.85 + azar() * 0.3), 0.7 + azar() * 0.3);
   const ps = [];
   for (let i = 0; i < puntos; i++) {
@@ -355,78 +379,88 @@ export function geometriaDePiedra(azar, { puntos = 14, cortes = 4, partes = 0, p
     const fuera = p.dot(n) - d;
     if (fuera > 0) p.addScaledVector(n, -fuera);
   }
+  return { ps, planos, r, sem: azar() * 50 };
+}
+
+// La malla de una forma. `partes`: cuántas veces se parte cada triángulo (0, 1 o 2). Con 0 queda
+// la envolvente sola, con las normales suaves salvo en las fracturas; con 1 o 2 se redondea por
+// el desgaste y se le pone un relieve suave de ruido. El color va por vértice y es un gris que
+// multiplica el color de cada instancia: la fractura fresca más clara, y abajo el polvo de la
+// tierra, más claro y rosado. El barniz, las manchas y el grano los pone el material.
+function mallaDePiedra({ ps, planos, r, sem }, partes, { tierra = null, base = '#ffffff', desgaste = partes } = {}) {
   const env = new ConvexGeometry(ps);
   let pos = Array.from(env.attributes.position.array);
-  // De qué fractura viene cada triángulo.
-  const fresca = [];
-  for (let t = 0; t < pos.length; t += 9) {
-    const a = new THREE.Vector3().fromArray(pos, t), b = new THREE.Vector3().fromArray(pos, t + 3), c = new THREE.Vector3().fromArray(pos, t + 6);
-    const n = b.sub(a).cross(c.sub(a)).normalize();
-    fresca.push(planos.some((q) => q.fresca && q.n.dot(n) > 0.99));
-  }
-  let frescaPorTri = fresca;
-  for (let k = 0; k < partes; k++) {
-    pos = partir(pos);
-    frescaPorTri = frescaPorTri.flatMap((f) => [f, f, f, f]);
-  }
-  if (partes > 0) {
-    // Desgaste: ruido según la posición (los vértices compartidos se mueven igual).
-    const sem = azar() * 50;
-    for (let i = 0; i < pos.length; i += 3) {
-      const v = new THREE.Vector3(pos[i], pos[i + 1], pos[i + 2]);
-      const fuera = v.clone().divide(r).normalize();
-      const n = fbm(v.x * 2.2 + sem, v.z * 2.2 + v.y * 1.7, 3) * 0.06;
-      v.addScaledVector(fuera, n);
-      pos[i] = v.x; pos[i + 1] = v.y; pos[i + 2] = v.z;
-    }
-  }
-  const g = new THREE.BufferGeometry();
+  env.dispose();
+  for (let k = 0; k < partes; k++) pos = partir(pos);
+  let g = new THREE.BufferGeometry();
   g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
-  g.computeVertexNormals();
-  // Gris que multiplica el color de cada instancia: el barniz oscurece lo de arriba, la fractura
-  // fresca aclara, y abajo el polvo de la tierra.
-  const cBase = new THREE.Color(base);
-  const barniz = cBase.clone().multiplyScalar(0.62);
-  const fresco = cBase.clone().multiplyScalar(1.12);
-  const polvo = tierra ? new THREE.Color(tierra) : new THREE.Color(1.2, 1.12, 1.02);
-  const col = new Float32Array(pos.length);
-  const c = new THREE.Color(), a = new THREE.Vector3(), b = new THREE.Vector3(), d = new THREE.Vector3();
-  for (let t = 0; t < pos.length; t += 9) {
-    a.fromArray(pos, t); b.fromArray(pos, t + 3); d.fromArray(pos, t + 6);
-    const n = b.clone().sub(a).cross(d.clone().sub(a)).normalize();
-    for (let k = 0; k < 3; k++) {
-      const p = k === 0 ? a : k === 1 ? b : d;
-      c.copy(frescaPorTri[t / 9] ? fresco : cBase);
-      if (!frescaPorTri[t / 9]) c.lerp(barniz, THREE.MathUtils.clamp(n.y * 0.9 + 0.2, 0, 1));
-      c.multiplyScalar(0.88 + 0.24 * ruido(p.x * 3 + t * 0.001, p.z * 3 + p.y * 2));
-      // Polvo en lo de abajo: casi todo queda enterrado; lo que asoma se ve empolvado.
-      c.lerp(polvo, suave(0.05, -0.45, p.y / r.y) * 0.75);
-      c.toArray(col, t + k * 3);
+  g = mergeVertices(g, 1e-5);
+  if (partes > 0) {
+    if (desgaste > 0) alisar(g, desgaste, 0.2); // poco: las de ladera son subangulosas, no cantos de río (Kendry vio cantos rodados con 0.45)
+    // Relieve: ruido hacia afuera (los vértices compartidos se mueven igual).
+    const p = g.attributes.position;
+    const v = new THREE.Vector3(), fuera = new THREE.Vector3();
+    for (let i = 0; i < p.count; i++) {
+      v.fromBufferAttribute(p, i);
+      fuera.copy(v).divide(r).normalize();
+      const n = fbm(v.x * 2.4 + sem + v.y * 1.3, v.z * 2.4 - v.y * 1.9, 3) * 0.07
+        + fbm(v.x * 6.1 - sem, v.z * 6.1 + v.y * 4.7, 2) * 0.025;
+      v.addScaledVector(fuera, n);
+      p.setXYZ(i, v.x, v.y, v.z);
     }
+    g.computeVertexNormals();
+  } else {
+    // Pocas caras: normales suaves en los ángulos chicos, quiebre en las fracturas.
+    g = toCreasedNormals(g.toNonIndexed(), THREE.MathUtils.degToRad(55));
+  }
+  const P = g.attributes.position, N = g.attributes.normal;
+  const polvo = tierra ? new THREE.Color(tierra) : new THREE.Color(1.16, 1.06, 0.97);
+  const col = new Float32Array(P.count * 3);
+  const c = new THREE.Color(), v = new THREE.Vector3(), n = new THREE.Vector3();
+  const blanco = new THREE.Color(1, 1, 1), fresco = new THREE.Color(1.1, 1.06, 1.0), k = new THREE.Color();
+  for (let i = 0; i < P.count; i++) {
+    v.fromBufferAttribute(P, i); n.fromBufferAttribute(N, i);
+    c.set(base);
+    // La fractura fresca, sin barniz: más clara y un poco más cálida.
+    let fresca = 0;
+    for (const q of planos) if (q.fresca) fresca = Math.max(fresca, suave(0.85, 0.97, q.n.dot(n)));
+    c.multiply(k.copy(blanco).lerp(fresco, fresca * 0.8));
+    // Manchas grandes, más o menos claras.
+    c.multiplyScalar(0.9 + 0.2 * ruido(v.x * 2.2 + sem, v.z * 2.2 + v.y * 1.6));
+    // Abajo, el polvo de la tierra: casi todo queda enterrado; lo que asoma se ve empolvado.
+    c.lerp(polvo, suave(0.05, -0.5, v.y / r.y) * 0.7);
+    c.toArray(col, i * 3);
   }
   g.setAttribute('color', new THREE.BufferAttribute(col, 3));
   // Puntos para revisar el contacto con el suelo: vértices, mitades de aristas y centros.
   const muestra = [];
-  for (let t = 0; t < pos.length; t += 9) {
-    const v = [0, 1, 2].map((k) => new THREE.Vector3().fromArray(pos, t + k * 3));
-    muestra.push(...v, v[0].clone().add(v[1]).multiplyScalar(0.5), v[1].clone().add(v[2]).multiplyScalar(0.5),
-      v[2].clone().add(v[0]).multiplyScalar(0.5), v[0].clone().add(v[1]).add(v[2]).multiplyScalar(1 / 3));
+  const tri = g.index ? g.index.array : null;
+  const cuantos = tri ? tri.length : P.count;
+  for (let t = 0; t < cuantos; t += 3) {
+    const w = [0, 1, 2].map((k) => new THREE.Vector3().fromBufferAttribute(P, tri ? tri[t + k] : t + k));
+    muestra.push(...w, w[0].clone().add(w[1]).multiplyScalar(0.5), w[1].clone().add(w[2]).multiplyScalar(0.5),
+      w[2].clone().add(w[0]).multiplyScalar(0.5), w[0].clone().add(w[1]).add(w[2]).multiplyScalar(1 / 3));
   }
   g.userData.muestra = muestra;
+  g.computeBoundingSphere();
   return g;
 }
 
-// Colores de base de las variantes: el pardo oscuro del basalto y la andesita con barniz, el
-// rojizo de la riolita, y algún gris claro.
+// Una piedra suelta (la usa también la página de prueba para las del rincón).
+export function geometriaDePiedra(azar, { puntos = 14, cortes = 4, partes = 0, plana = 0.6, base = '#ffffff', tierra = null, desgaste = partes } = {}) {
+  return mallaDePiedra(formaDePiedra(azar, { puntos, cortes, plana }), partes, { tierra, base, desgaste });
+}
+
 // Los colores de las piedras sueltas (s-a-suelo-javelina-grava-y-piedras, s-a-javelina-lajas):
-// gris, morado y rojizo de la andesita y la riolita, tostado de la toba, alguna clara y alguna
-// oscura con barniz.
+// el pardo grisáceo del basalto y la andesita, el rosado y morado de la riolita, el tostado de
+// la toba, alguna oscura de barniz (parda, no negra) y alguna clara de cuarzo o toba blanca.
+// Ningún gris puro: todos tiran a cálidos.
 const COLORES_PIEDRA = [
-  [0.33, ['#8d8782', '#7c7672', '#9b948c']], // grises
-  [0.22, ['#7e5f5c', '#8c665a', '#6f5250']], // morado y rojizo
-  [0.22, ['#a48d78', '#b09a82', '#957d68']], // tostadas
-  [0.15, ['#5c4e46', '#4e433e']], // con barniz
-  [0.08, ['#bdb3a4', '#c6bcae', '#b2a593']], // claras
+  [0.28, ['#8f877f', '#867d77', '#9a9087']], // pardo grisáceas
+  [0.24, ['#8c6a63', '#977062', '#80615c']], // riolita rosada y morada
+  [0.24, ['#a8927c', '#b39d86', '#9b836d']], // tostadas
+  [0.14, ['#715f53', '#69584c']], // con barniz
+  [0.10, ['#c6bcad', '#cdc3b3', '#bbaf9e']], // claras
 ];
 function colorDePiedra(azar) {
   let z = azar();
@@ -435,11 +469,81 @@ function colorDePiedra(azar) {
 }
 
 const CLASES = {
-  // nombre: [cuántas, radio mínimo y máximo (m), puntos, cortes, partes, variantes, hundir mín y máx]
-  grava: { n: 1200, r: [0.008, 0.026], puntos: 9, cortes: 2, partes: 0, variantes: 6, hundir: [0.45, 0.7], distancia: 11 },
-  media: { n: 700, r: [0.026, 0.075], puntos: 16, cortes: 4, partes: 0, variantes: 6, hundir: [0.4, 0.65], distancia: 22 },
-  grande: { n: 140, r: [0.075, 0.22], puntos: 22, cortes: 6, partes: 1, variantes: 6, hundir: [0.35, 0.6], distancia: 40 },
+  // radio mínimo y máximo (m), puntos y cortes de la forma, partes de la malla [cerca, lejos] y
+  // hasta qué distancia de la cámara va la de cerca, variantes, cuánto se hunde (del alto).
+  grava: { n: 1200, r: [0.008, 0.026], puntos: 8, cortes: 2, partes: [0, 0], cerca: 0, variantes: 6, hundir: [0.45, 0.7], distancia: 11 },
+  media: { n: 700, r: [0.026, 0.075], puntos: 14, cortes: 4, partes: [1, 0], cerca: 2.8, variantes: 6, hundir: [0.4, 0.65], distancia: 22 },
+  grande: { n: 140, r: [0.075, 0.22], puntos: 16, cortes: 6, partes: [2, 0], cerca: 3.0, variantes: 6, hundir: [0.35, 0.6], distancia: 40 },
 };
+// Desde dónde se mira: la cámara de la prueba y la de la vista (?ojo=0.54,1.21,3.08).
+const OJOS = [{ x: -1.55, z: 4.1 }, { x: 0.54, z: 3.08 }];
+const aLosOjos = (x, z) => Math.min(...OJOS.map((o) => Math.hypot(x - o.x, z - o.z)));
+
+// El material de las piedras sueltas: Lambert con sombreado suave y, en el shader, lo que la
+// malla no alcanza a tener: el barniz del desierto (pardo oscuro, a manchones, en lo que mira
+// arriba), manchas, el grano de la roca con alguna pinta clara, y un relieve fino. Todo con
+// ruido en las coordenadas de la piedra, corrido por instancia para que no se repita.
+const GLSL_RUIDO = `
+float hashP(vec3 p) { p = fract(p * 0.3183099 + 0.1); p *= 17.0; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
+float ruidoP(vec3 x) {
+  vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
+  return mix(mix(mix(hashP(i), hashP(i + vec3(1, 0, 0)), f.x), mix(hashP(i + vec3(0, 1, 0)), hashP(i + vec3(1, 1, 0)), f.x), f.y),
+             mix(mix(hashP(i + vec3(0, 0, 1)), hashP(i + vec3(1, 0, 1)), f.x), mix(hashP(i + vec3(0, 1, 1)), hashP(i + vec3(1, 1, 1)), f.x), f.y), f.z);
+}
+float fbmP(vec3 p) { return ruidoP(p) * 0.55 + ruidoP(p * 2.13 + 3.1) * 0.3 + ruidoP(p * 4.37 - 1.7) * 0.15; }
+`;
+function materialDePiedra() {
+  const mat = new THREE.MeshLambertMaterial({ vertexColors: true });
+  // La sombra se calcula con las caras de atrás: con normales suaves, las de adelante se dan
+  // sombra a sí mismas en el borde de la luz y salen rayas (acné de sombra).
+  mat.shadowSide = THREE.BackSide;
+  mat.onBeforeCompile = (sh) => {
+    sh.vertexShader = sh.vertexShader
+      .replace('#include <common>', `#include <common>
+varying vec3 vLocal; varying vec3 vSem; varying float vArriba; varying float vRadio;`)
+      .replace('#include <begin_vertex>', `#include <begin_vertex>
+vLocal = position;
+#ifdef USE_INSTANCING
+vSem = instanceMatrix[3].xyz * 7.31;
+vRadio = length(instanceMatrix[0].xyz);
+vArriba = normalize(mat3(modelMatrix) * mat3(instanceMatrix) * objectNormal).y;
+#else
+vSem = vec3(0.0); vRadio = 1.0;
+vArriba = normalize(mat3(modelMatrix) * objectNormal).y;
+#endif`);
+    sh.fragmentShader = `varying vec3 vLocal; varying vec3 vSem; varying float vArriba; varying float vRadio;
+${GLSL_RUIDO}` + sh.fragmentShader
+      .replace('#include <color_fragment>', `#include <color_fragment>
+{
+  float manchas = fbmP(vLocal * 2.6 + vSem);
+  float grano = ruidoP(vLocal * 26.0 + vSem * 1.7);
+  float pintas = ruidoP(vLocal * 34.0 - vSem);
+  vec3 c = diffuseColor.rgb;
+  c *= 0.84 + 0.32 * manchas;
+  // Barniz: pardo rojizo oscuro, en lo de arriba y a manchones.
+  float barniz = smoothstep(-0.05, 0.75, vArriba + 0.9 * (manchas - 0.5)) * smoothstep(0.3, 0.6, fbmP(vLocal * 1.7 - vSem * 0.5));
+  c = mix(c, c * vec3(0.6, 0.5, 0.43), barniz * 0.55);
+  c *= 0.9 + 0.2 * grano;
+  // Pintas claras (feldespato, cuarzo) y algún punto oscuro.
+  c = mix(c, c * 1.35 + 0.04, smoothstep(0.80, 0.9, pintas) * 0.5);
+  c *= 1.0 - 0.22 * smoothstep(0.8, 0.9, ruidoP(vLocal * 29.0 + vSem * 2.3));
+  diffuseColor.rgb = c;
+}`)
+      .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
+{
+  // Relieve fino: la altura en metros, de ruido; la normal se tuerce según cómo cambia en pantalla.
+  float h = (fbmP(vLocal * 5.0 + vSem) * 0.03 + ruidoP(vLocal * 18.0 + vSem) * 0.012) * vRadio;
+  vec3 dpx = dFdx(-vViewPosition), dpy = dFdy(-vViewPosition);
+  vec3 r1 = cross(dpy, normal), r2 = cross(normal, dpx);
+  float det = dot(dpx, r1);
+  vec3 grad = sign(det) * (dFdx(h) * r1 + dFdy(h) * r2);
+  // De canto, las diferencias por píxel se disparan y el relieve sale en rayas: ahí se apaga.
+  grad *= smoothstep(0.2, 0.55, abs(dot(normal, normalize(vViewPosition))));
+  normal = normalize(abs(det) * normal - grad);
+}`);
+  };
+  return mat;
+}
 
 // Hunde una piedra hasta que todo su contorno quede bajo el suelo. Devuelve cuánto le falta
 // (negativo: ya está). Trabaja con los puntos de muestra ya puestos en el mundo.
@@ -480,7 +584,8 @@ function colocarPiedras(azar, geos, evitar, pies) {
   const poner = (clase, x, z, radio) => {
     const C = CLASES[clase];
     const variante = Math.floor(azar() * C.variantes);
-    const geo = geos[clase][variante];
+    const lod = aLosOjos(x, z) < C.cerca ? 'cerca' : 'lejos';
+    const geo = geos[clase][variante][lod];
     normalDelSuelo(x, z, 0.06, nrm);
     qn.setFromUnitVectors(arriba, nrm);
     e.set((azar() - 0.5) * 0.35, azar() * Math.PI * 2, (azar() - 0.5) * 0.35);
@@ -501,7 +606,7 @@ function colocarPiedras(azar, geos, evitar, pies) {
     pos.y -= Math.max(falta, quiero - (pos.y - ymin));
     m.compose(pos, q, esc);
     const color = new THREE.Color(colorDePiedra(azar)).multiplyScalar(0.9 + azar() * 0.2);
-    lista.push({ clase, variante, matriz: m.clone(), color, x, z, radio });
+    lista.push({ clase, variante, lod, matriz: m.clone(), color, x, z, radio });
     return true;
   };
   // Las grandes primero, separadas entre sí.
@@ -633,10 +738,11 @@ export function crearSuelo({ evitar = [], pies = [], calidad = 1 } = {}) {
   const geos = {};
   const azarGeo = azarConSemilla(77);
   for (const [clase, C] of Object.entries(CLASES)) {
-    geos[clase] = Array.from({ length: C.variantes }, (_, i) => geometriaDePiedra(azarGeo, {
-      puntos: C.puntos, cortes: C.cortes, partes: C.partes, plana: 0.32 + azarGeo() * 0.3,
-      base: '#ffffff',
-    }));
+    geos[clase] = Array.from({ length: C.variantes }, () => {
+      const forma = formaDePiedra(azarGeo, { puntos: C.puntos, cortes: C.cortes, plana: 0.32 + azarGeo() * 0.3 });
+      const lejos = mallaDePiedra(forma, C.partes[1]);
+      return { lejos, cerca: C.partes[0] === C.partes[1] ? lejos : mallaDePiedra(forma, C.partes[0]) };
+    });
   }
   const piedras = colocarPiedras(azar, geos, evitar, pies);
 
@@ -728,20 +834,21 @@ export function crearSuelo({ evitar = [], pies = [], calidad = 1 } = {}) {
   grupo.add(malla);
 
   // Las piedras, instanciadas por clase y variante. Un solo material.
-  const matPiedra = new THREE.MeshLambertMaterial({ vertexColors: true, flatShading: true });
+  const matPiedra = materialDePiedra();
   const instancias = [];
-  for (const [clase, C2] of Object.entries(CLASES)) for (let v = 0; v < C2.variantes; v++) {
-    const mias = piedras.filter((p) => p.clase === clase && p.variante === v);
+  for (const [clase, C2] of Object.entries(CLASES)) for (let v = 0; v < C2.variantes; v++) for (const lod of ['cerca', 'lejos']) {
+    const mias = piedras.filter((p) => p.clase === clase && p.variante === v && p.lod === lod);
     if (!mias.length) continue;
-    const im = new THREE.InstancedMesh(geos[clase][v], matPiedra, mias.length);
+    const geoV = geos[clase][v][lod];
+    const im = new THREE.InstancedMesh(geoV, matPiedra, mias.length);
     mias.forEach((p, i) => {
       im.setMatrixAt(i, p.matriz);
       im.setColorAt(i, p.color);
     });
     im.castShadow = clase !== 'grava';
     im.receiveShadow = true;
-    im.userData = { clase, variante: v, muestra: geos[clase][v].userData.muestra };
-    im.name = `piedras-${clase}-${v}`;
+    im.userData = { clase, variante: v, lod, muestra: geoV.userData.muestra };
+    im.name = `piedras-${clase}-${lod}-${v}`;
     instancias.push(im);
     grupo.add(im);
   }
