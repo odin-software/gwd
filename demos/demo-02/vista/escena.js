@@ -8,6 +8,7 @@ import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { ConvexGeometry } from 'three/addons/geometries/ConvexGeometry.js';
 import { direccionDeRumbo, direccionDelSol } from '/motor/vista/rumbos.js';
+import { crearSaguaro, crearSaguarosLejanos, crearPaloVerde as crearPaloVerdeDeFlora, crearGobernadora, crearMatorralLejano } from './flora.js';
 
 export { direccionDeRumbo, direccionDelSol };
 
@@ -23,8 +24,6 @@ export const CABECEO = -8;
 const COLORES_PIEDRA = ['#66503f', '#5e4b40', '#6f5848', '#584840', '#6c5443'];
 const COLOR_GRAVA = '#b89a72';
 const COLOR_LADERA = '#a88a66';
-const COLOR_SAGUARO = '#5f7a4a';
-const COLOR_PALO_VERDE = '#8fa05a';
 const COLOR_RAMA_VERDE = '#7f9a5c';
 const COLORES_ARBUSTO = ['#7d8a58', '#8c8f5e', '#6f7d52', '#9a9562'];
 const COLOR_OCOTILLO = '#5a5040';
@@ -362,73 +361,21 @@ function piedraSuelta(nombre, centro, radio, color) {
 }
 
 // --- Las plantas
-function geometriaDeSaguaro(azar, alto) {
-  const radio = 0.2 + alto * 0.025;
-  const partes = [];
-  const columna = (r, largo) => {
-    const c = new THREE.CylinderGeometry(r, r * 1.05, largo, 10, 1, true).translate(0, largo / 2, 0);
-    const tapa = new THREE.SphereGeometry(r, 10, 5, 0, Math.PI * 2, 0, Math.PI / 2).translate(0, largo, 0);
-    return [c, tapa];
-  };
-  partes.push(...columna(radio, alto));
-  const brazos = alto > 4 ? 1 + Math.floor(azar() * 4) : 0;
-  for (let i = 0; i < brazos; i++) {
-    const giro = azar() * Math.PI * 2;
-    const desde = alto * (0.45 + azar() * 0.25);
-    const sale = 0.45 + azar() * 0.25;
-    const sube = alto * (0.2 + azar() * 0.2);
-    const r = radio * 0.75;
-    // El codo: un tramo horizontal y luego hacia arriba.
-    const codo = new THREE.CylinderGeometry(r, r, sale, 8, 1, true).rotateZ(Math.PI / 2).translate(sale / 2, desde, 0);
-    const [arriba, tapa] = columna(r, sube);
-    arriba.translate(sale, desde, 0);
-    tapa.translate(sale, desde, 0);
-    for (const g of [codo, arriba, tapa]) partes.push(g.rotateY(giro));
-  }
-  return mergeGeometries(partes.map((g) => g.toNonIndexed()));
-}
-
+// Un bulto de mata para lo muy lejano (más de 140 m): tres bolas de 20 triángulos.
 function geometriaDeArbusto(azar, radio) {
   const bolas = [];
-  const n = 5 + Math.floor(azar() * 4);
+  const n = 3;
   for (let i = 0; i < n; i++) {
     const r = radio * (0.45 + azar() * 0.3);
     const a = azar() * Math.PI * 2;
     const d = radio * 0.55 * azar();
-    bolas.push(new THREE.IcosahedronGeometry(r, 1).scale(1, 0.75, 1)
+    bolas.push(new THREE.IcosahedronGeometry(r, 0).scale(1, 0.75, 1)
       .translate(Math.cos(a) * d, r * 0.6 + azar() * radio * 0.3, Math.sin(a) * d));
   }
   return mergeGeometries(bolas);
 }
 
-// El palo verde: tronco y ramas verdes, copa rala amarillo verdosa.
-function crearPaloVerde(azar, base, alto) {
-  const grupo = new THREE.Group();
-  grupo.position.copy(base);
-  const ramas = [];
-  const tronco = new THREE.CylinderGeometry(0.06, 0.1, alto * 0.45, 6).translate(0, alto * 0.22, 0);
-  ramas.push(tronco);
-  for (let i = 0; i < 5; i++) {
-    const largo = alto * (0.35 + azar() * 0.2);
-    const r = new THREE.CylinderGeometry(0.025, 0.05, largo, 5).translate(0, largo / 2, 0)
-      .rotateZ(0.5 + azar() * 0.5).rotateY(azar() * Math.PI * 2).translate(0, alto * 0.4, 0);
-    ramas.push(r);
-  }
-  const madera = new THREE.Mesh(mergeGeometries(ramas.map((g) => g.toNonIndexed())), new THREE.MeshLambertMaterial({ color: COLOR_RAMA_VERDE }));
-  madera.castShadow = true;
-  grupo.add(madera);
-  const copas = [];
-  for (let i = 0; i < 9; i++) {
-    const a = azar() * Math.PI * 2;
-    const d = alto * 0.35 * Math.sqrt(azar());
-    copas.push(new THREE.IcosahedronGeometry(alto * (0.13 + azar() * 0.08), 1).scale(1, 0.6, 1)
-      .translate(Math.cos(a) * d, alto * (0.72 + azar() * 0.22), Math.sin(a) * d));
-  }
-  const copa = new THREE.Mesh(mergeGeometries(copas), new THREE.MeshLambertMaterial({ color: COLOR_PALO_VERDE, flatShading: true }));
-  copa.castShadow = copa.receiveShadow = true;
-  grupo.add(copa);
-  return grupo;
-}
+const esFlora = (o) => { for (; o; o = o.parent) if (o.userData.flora) return true; return false; };
 
 function crearOcotillo(azar, base, alto) {
   const varas = [];
@@ -546,56 +493,76 @@ export async function crearEscena(urlLugar) {
   piedritas.castShadow = piedritas.receiveShadow = true;
   escena.add(piedritas);
 
-  // --- Plantas cerca: un saguaro grande a la izquierda, un palo verde detrás a la derecha,
-  // arbustos y un ocotillo.
-  const sag = new THREE.Mesh(geometriaDeSaguaro(azarConSemilla(7), 7.5), new THREE.MeshLambertMaterial({ color: COLOR_SAGUARO }));
-  sag.position.set(-6.5, alturaDelTerreno(-6.5, -9), -9);
-  sag.castShadow = sag.receiveShadow = true;
-  escena.add(sag);
-  escena.add(crearPaloVerde(azar, new THREE.Vector3(5.2, alturaDelTerreno(5.2, -5.5), -5.5), 3.6));
-  escena.add(crearOcotillo(azar, new THREE.Vector3(-4.8, alturaDelTerreno(-4.8, -4.2), -4.2), 3.2));
-  const arbustos = [[-2.8, -1.2, 0.45], [2.9, -3.6, 0.5], [6.5, -1.0, 0.6], [-5.5, 1.5, 0.5], [1.2, 3.2, 0.4], [-0.8, -5.5, 0.6], [4.2, 4.5, 0.55], [-7.5, -6.5, 0.7], [8.5, -7.0, 0.8]];
-  for (const [e, n, r] of arbustos) {
-    const g = geometriaDeArbusto(azar, r);
-    const a = new THREE.Mesh(g, new THREE.MeshLambertMaterial({ color: COLORES_ARBUSTO[Math.floor(azar() * COLORES_ARBUSTO.length)], flatShading: true }));
-    a.position.set(e, alturaDelTerreno(e, -n), -n);
-    a.castShadow = a.receiveShadow = true;
-    escena.add(a);
+  // --- Las plantas, hechas en código (flora.js), y ralas como en una ladera de roca de verdad:
+  // ahí el saguaro cubre menos del 1 % del suelo, uno cada 6 a 8 m donde más hay
+  // (vault/visual/demo-02/referencias-flora.md).
+  // En su grupo: el sol que cuenta el archivo (lugar.py) solo lo tapan las piedras.
+  const flora = new THREE.Group();
+  flora.userData.flora = true;
+  escena.add(flora);
+  const sobre = (x, z) => new THREE.Vector3(x, alturaDelTerreno(x, z), z);
+  const desdeCamara = (rumbo, d) => direccionDeRumbo(rumbo).multiplyScalar(d).add(new THREE.Vector3(CAMARA.x, 0, CAMARA.z));
+  // Un saguaro grande a 12 m, dentro del cuadro, con espinas de verdad (Kendry: "que tengan
+  // espinas, o que al menos se noten bien, para que no se vean tan plano").
+  const heroe = crearSaguaro(azarConSemilla(7), { alto: 7.5, detalle: 'cerca', espinas: {} });
+  heroe.position.copy(sobre(-0.5, -7.9));
+  heroe.rotation.y = 0.6;
+  flora.add(heroe);
+  for (const [r, d, alto, sem] of [[14, 24, 5.2, 21], [42, 34, 8.8, 22], [-6, 30, 6.2, 23]]) {
+    const s = crearSaguaro(azarConSemilla(sem), { alto, detalle: 'medio', espinas: { paso: 0.08, porAreola: 4, largo: 0.08, ancho: 0.008 } });
+    const p = desdeCamara(MIRADA + r - 25, d);
+    s.position.copy(sobre(p.x, p.z));
+    flora.add(s);
   }
+  // El palo verde, con un saguaro joven a su sombra (su planta nodriza).
+  const palo = crearPaloVerdeDeFlora(azarConSemilla(11), { alto: 3.6 });
+  palo.position.copy(sobre(5.2, -5.5));
+  flora.add(palo);
+  const joven = crearSaguaro(azarConSemilla(12), { alto: 1.3, detalle: 'cerca', espinas: { paso: 0.035, largo: 0.04 } });
+  joven.position.copy(sobre(5.75, -5.0));
+  flora.add(joven);
+  flora.add(crearOcotillo(azar, new THREE.Vector3(-4.8, alturaDelTerreno(-4.8, -4.2), -4.2), 3.2));
+  const matas = [[-2.8, -1.2, 0.9], [2.9, -3.6, 1.0], [6.5, -1.0, 1.2], [-5.5, 1.5, 1.0], [1.2, 3.2, 0.8], [-0.8, -5.5, 1.2], [4.2, 4.5, 1.1], [-7.5, -6.5, 1.4], [8.5, -7.0, 1.5]];
+  matas.forEach(([e, n, alto], i) => {
+    const m = crearGobernadora(azarConSemilla(100 + i), { alto });
+    m.position.copy(sobre(e, -n));
+    m.rotation.y = i * 1.7;
+    flora.add(m);
+  });
 
-  // --- La ladera y el estribo, salpicados de saguaros y arbustos, como en Gates Pass.
-  const geoSaguaro = [3, 5, 8, 11].map((s) => geometriaDeSaguaro(azarConSemilla(s), 6.5));
+  // Lo lejano: saguaros y matorral repartidos en el abanico de la mirada. Hasta 140 m, matas de
+  // ramitas; más allá, bultos baratos (ahí son un par de pixeles).
+  const azarLejos = azarConSemilla(1912);
+  const sagLejos = [], sagLejanos = [], matorralCerca = [];
   const geoArbusto = geometriaDeArbusto(azarConSemilla(5), 1);
-  const lejanos = geoSaguaro.map((g) => new THREE.InstancedMesh(g, new THREE.MeshLambertMaterial({ color: COLOR_SAGUARO }), 900));
-  const matorral = new THREE.InstancedMesh(geoArbusto, new THREE.MeshLambertMaterial({ color: COLORES_ARBUSTO[0] }), 3000);
-  const cuenta = lejanos.map(() => 0);
+  const matorral = new THREE.InstancedMesh(geoArbusto, new THREE.MeshLambertMaterial({ color: COLORES_ARBUSTO[0] }), 2500);
   let nMatorral = 0;
   const colorArbusto = new THREE.Color();
   for (let i = 0; i < 9000; i++) {
-    const rumbo = MIRADA + (azar() - 0.5) * 120;
-    const d = 30 + Math.pow(azar(), 1.4) * 1600;
-    const dir = direccionDeRumbo(rumbo);
-    const x = dir.x * d, z = dir.z * d;
-    
-    const y = alturaDelTerreno(x, z);
-    if (azar() < 0.13) {
-      const k = Math.floor(azar() * lejanos.length);
-      if (cuenta[k] >= 900) continue;
-      const s = 0.6 + azar() * 0.6;
-      m.compose(new THREE.Vector3(x, y - 0.1, z), new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), azar() * 6.3), new THREE.Vector3(s, s, s));
-      lejanos[k].setMatrixAt(cuenta[k]++, m);
-    } else if (nMatorral < 3000) {
-      const s = 0.4 + azar() * 0.9;
-      m.compose(new THREE.Vector3(x, y - 0.1, z), new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), azar() * 6.3), new THREE.Vector3(s, s * 0.8, s));
+    const r = MIRADA + (azarLejos() - 0.5) * 120;
+    const d = Math.sqrt(30 * 30 + azarLejos() * (1600 * 1600 - 30 * 30));
+    const p = desdeCamara(r, d);
+    const lugar = { x: p.x, y: alturaDelTerreno(p.x, p.z), z: p.z, giro: azarLejos() * 6.3 };
+    const tipo = azarLejos();
+    if (tipo < 0.09 && (d < 300 || azarLejos() < 0.25)) {
+      lugar.escala = 0.55 + azarLejos() * 0.65;
+      (d < 160 ? sagLejos : sagLejanos).push(lugar);
+    } else if (d < 140) {
+      if (matorralCerca.length < 400) { lugar.escala = 0.7 + azarLejos() * 0.8; matorralCerca.push(lugar); }
+    } else if (nMatorral < 2500) {
+      const s = 0.4 + azarLejos() * 0.9;
+      m.compose(new THREE.Vector3(lugar.x, lugar.y - 0.1, lugar.z), new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), lugar.giro), new THREE.Vector3(s, s * 0.8, s));
       matorral.setMatrixAt(nMatorral, m);
-      matorral.setColorAt(nMatorral, colorArbusto.set(COLORES_ARBUSTO[Math.floor(azar() * COLORES_ARBUSTO.length)]));
+      matorral.setColorAt(nMatorral, colorArbusto.set(COLORES_ARBUSTO[Math.floor(azarLejos() * COLORES_ARBUSTO.length)]));
       nMatorral++;
     }
   }
-  lejanos.forEach((l, k) => { l.count = cuenta[k]; l.castShadow = true; l.receiveShadow = true; escena.add(l); });
+  flora.add(crearSaguarosLejanos(azarConSemilla(3), sagLejos, { detalle: 'lejos' }));
+  flora.add(crearSaguarosLejanos(azarConSemilla(5), sagLejanos, { detalle: 'lejano' }));
+  flora.add(crearMatorralLejano(azarConSemilla(9), matorralCerca));
   matorral.count = nMatorral;
   matorral.castShadow = true;
-  escena.add(matorral);
+  flora.add(matorral);
 
   // --- La luz: el sol, con sombras nítidas en el rincón (Dixon: sombras de borde duro).
   const sol = new THREE.DirectionalLight('#ffffff', 2.6);
@@ -618,13 +585,13 @@ export async function crearEscena(urlLugar) {
     rayo.set(c.punto.clone().addScaledVector(c.normal, 0.03), haciaSol);
     rayo.far = 200;
     if (c.normal.dot(haciaSol) <= 0) return false; // el sol le da por detrás a la cara
-    const golpes = rayo.intersectObjects(escena.children, true).filter((g) => g.object.isMesh && !g.object.material.isShaderMaterial && g.object !== sierras && !g.object.userData.lagarto);
+    const golpes = rayo.intersectObjects(escena.children, true).filter((g) => g.object.isMesh && !g.object.material.isShaderMaterial && g.object !== sierras && !g.object.userData.lagarto && !esFlora(g.object));
     return golpes.length === 0;
   }
   function quienTapa(nombre, haciaSol) {
     const c = cosas[nombre];
     rayo.set(c.punto.clone().addScaledVector(c.normal, 0.03), haciaSol);
-    const g = rayo.intersectObjects(escena.children, true).find((g) => g.object.isMesh && !g.object.material.isShaderMaterial && g.object !== sierras && !g.object.userData.lagarto);
+    const g = rayo.intersectObjects(escena.children, true).find((g) => g.object.isMesh && !g.object.material.isShaderMaterial && g.object !== sierras && !g.object.userData.lagarto && !esFlora(g.object));
     if (!g) return null;
     const p = new THREE.Vector3(); g.object.getWorldPosition(p);
     return { objeto: g.object.isInstancedMesh ? 'instancias' : g.object.geometry.type, centro: p.toArray().map((v) => +v.toFixed(2)), golpe: g.point.toArray().map((v) => +v.toFixed(2)), distancia: +g.distance.toFixed(2) };

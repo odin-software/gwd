@@ -1,4 +1,4 @@
-// La flora del Demo 2, hecha en código (prototipo, aparte de escena.js).
+// La flora del Demo 2, hecha en código. La usa escena.js; la página pruebas/flora/ la muestra sola.
 //
 // Tres plantas del desierto de Sonora en los Tucson Mountains:
 //   - el saguaro (Carnegiea gigantea): una columna con costillas, cúpula arriba y brazos que
@@ -62,12 +62,12 @@ const suaveEntre = (a, b, x) => { const t = limitar((x - a) / (b - a)); return t
 // --- Barrer una sección a lo largo de un camino (anillos con centro, radio y largo recorrido).
 // perfil(θ) → { m: cuánto del radio, cresta: 0 en el valle, 1 en la cresta }.
 // colorear(anillo, θ, cresta, punto) → [r, g, b] lineal (puede pasar de 1: multiplica).
-function barrer(anillos, { radial, perfil, uRep = 1, vEscala = 1, colorear }) {
+function barrer(anillos, { radial, perfil, uRep = 1, vEscala = 1, colorear, crestas = null }) {
   const n = anillos.length;
   const T = anillos.map((a, i) => anillos[Math.min(n - 1, i + 1)].c.clone().sub(anillos[Math.max(0, i - 1)].c).normalize());
   const N = new THREE.Vector3(1, 0, 0);
   if (Math.abs(T[0].dot(N)) > 0.9) N.set(0, 0, 1);
-  const pos = [], uv = [], col = [], idx = [];
+  const pos = [], uv = [], col = [], idx = [], crestasJ = [];
   const dir = new THREE.Vector3(), p = new THREE.Vector3();
   for (let i = 0; i < n; i++) {
     N.addScaledVector(T[i], -N.dot(T[i])).normalize(); // transporte paralelo
@@ -81,6 +81,7 @@ function barrer(anillos, { radial, perfil, uRep = 1, vEscala = 1, colorear }) {
       pos.push(p.x, p.y, p.z);
       uv.push((j / radial) * uRep, a.s * vEscala);
       col.push(...colorear(a, th, cresta, p));
+      if (crestas && i === 0 && j < radial && cresta > 0.995) crestasJ.push(j);
     }
   }
   const fila = radial + 1;
@@ -105,6 +106,19 @@ function barrer(anillos, { radial, perfil, uRep = 1, vEscala = 1, colorear }) {
     }
     v.fromBufferAttribute(nor, a).add(w.fromBufferAttribute(nor, b)).normalize();
     nor.setXYZ(a, v.x, v.y, v.z); nor.setXYZ(b, v.x, v.y, v.z);
+  }
+  // Las crestas: por cada una, su punto y su normal en cada anillo (para poner las espinas).
+  if (crestas) {
+    const pa = g.attributes.position;
+    for (const j of crestasJ) {
+      const linea = [];
+      for (let i = 0; i < n; i++) {
+        if (anillos[i].cupula > 0.85 || anillos[i].r < 1e-3) break;
+        const k = i * fila + j;
+        linea.push({ p: new THREE.Vector3().fromBufferAttribute(pa, k), n: new THREE.Vector3().fromBufferAttribute(nor, k) });
+      }
+      if (linea.length > 1) crestas.push(linea);
+    }
   }
   return g;
 }
@@ -417,7 +431,7 @@ function planDeSaguaro(azar, alto) {
 }
 
 // Una sola geometría con el tronco y los brazos.
-export function geometriaDeSaguaro(azar, { alto = 6, detalle = 'cerca' } = {}) {
+export function geometriaDeSaguaro(azar, { alto = 6, detalle = 'cerca', crestas = null } = {}) {
   const plan = planDeSaguaro(azar, alto);
   const D = DETALLE_SAGUARO[detalle];
   const { R, costillas, lean, semilla, tono } = plan;
@@ -468,7 +482,7 @@ export function geometriaDeSaguaro(azar, { alto = 6, detalle = 'cerca' } = {}) {
   const ultimo = anillos[anillos.length - 1];
   const dirTope = ultimo.c.clone().sub(anillos[anillos.length - 2].c).normalize();
   anillos.push(...cupula(ultimo.c, dirTope, ultimo.r, hCupula, D.cupula, ultimo.s));
-  partes.push(barrer(anillos, { radial: radialCon(costillas), perfil: perfilCon(costillas), uRep: costillas, vEscala: 5, colorear }));
+  partes.push(barrer(anillos, { radial: radialCon(costillas), perfil: perfilCon(costillas), uRep: costillas, vEscala: 5, colorear, crestas }));
 
   // Los brazos: salen casi horizontales, se doblan en un codo y suben paralelos al tronco.
   const arriba = new THREE.Vector3(0, 1, 0);
@@ -494,17 +508,90 @@ export function geometriaDeSaguaro(azar, { alto = 6, detalle = 'cerca' } = {}) {
     const ub = anB[anB.length - 1];
     const dirB = ub.c.clone().sub(anB[anB.length - 2].c).normalize();
     anB.push(...cupula(ub.c, dirB, ub.r, b.ra * 0.9, D.cupula, ub.s));
-    partes.push(barrer(anB, { radial: radialCon(kb), perfil: perfilCon(kb), uRep: kb, vEscala: 5, colorear }));
+    partes.push(barrer(anB, { radial: radialCon(kb), perfil: perfilCon(kb), uRep: kb, vEscala: 5, colorear, crestas }));
   }
   const g = mergeGeometries(partes);
   g.computeBoundingSphere();
   return g;
 }
 
+// opciones.espinas: { paso, porAreola, largo } para ponerle espinas de verdad (solo de cerca:
+// de lejos son más finas que un pixel y solo cuestan).
 export function crearSaguaro(azar, opciones = {}) {
-  const m = new THREE.Mesh(geometriaDeSaguaro(azar, opciones), materialesDeFlora().saguaro);
+  const crestas = opciones.espinas ? [] : null;
+  const m = new THREE.Mesh(geometriaDeSaguaro(azar, { ...opciones, crestas }), materialesDeFlora().saguaro);
   m.castShadow = m.receiveShadow = true;
+  if (crestas) {
+    const e = new THREE.Mesh(geometriaDeEspinas(azarConSemilla(Math.floor(azar() * 1e9)), crestas, opciones.espinas), materialDeEspinas());
+    e.receiveShadow = true;
+    e.userData.espinas = true;
+    m.add(e);
+  }
   return m;
+}
+
+// --- Las espinas: en cada cresta, una areola cada `paso` metros, y de cada areola un racimo
+// de agujas que se abren hacia afuera (las del centro, más largas y hacia abajo). Cada aguja es
+// un triángulo fino. Un poco más gruesas que las reales: a 10 m una espina real es más fina que
+// un pixel, y lo que se ve es el halo claro que hacen todas juntas en el borde del saguaro.
+function geometriaDeEspinas(azar, crestas, { paso = 0.045, porAreola = 5, largo = 0.055, ancho = 0.0035 } = {}) {
+  const pos = [], col = [];
+  const P = new THREE.Vector3(), N = new THREE.Vector3(), T = new THREE.Vector3(), L = new THREE.Vector3();
+  const d = new THREE.Vector3(), lado = new THREE.Vector3(), punta = new THREE.Vector3();
+  const abajo = new THREE.Vector3(0, -1, 0);
+  for (const linea of crestas) {
+    let falta = azar() * paso;
+    for (let i = 0; i < linea.length - 1; i++) {
+      const a = linea[i], b = linea[i + 1];
+      const tramo = a.p.distanceTo(b.p);
+      T.copy(b.p).sub(a.p).normalize();
+      for (let s = falta; s < tramo; s += paso) {
+        const t = s / tramo;
+        P.copy(a.p).lerp(b.p, t);
+        if (P.y < 0.25) continue; // al pie no: ahí está la corteza
+        N.copy(a.n).lerp(b.n, t).normalize();
+        L.crossVectors(N, T).normalize();
+        P.addScaledVector(N, 0.006);
+        // Las espinas de los saguaros viejos son grises; las nuevas, más amarillentas o rojizas.
+        const tono = azar();
+        const base = tono < 0.75 ? [0.78, 0.74, 0.64] : tono < 0.93 ? [0.85, 0.76, 0.52] : [0.62, 0.46, 0.36];
+        for (let k = 0; k < porAreola; k++) {
+          const central = k === 0;
+          const ang = azar() * Math.PI * 2;
+          const abre = central ? 0.5 : 0.7 + azar() * 0.5; // cuánto se tumba desde la normal
+          d.copy(N).multiplyScalar(Math.cos(abre))
+            .addScaledVector(L, Math.sin(abre) * Math.cos(ang))
+            .addScaledVector(T, Math.sin(abre) * Math.sin(ang));
+          if (central) d.addScaledVector(abajo, 0.5);
+          d.normalize();
+          const l = largo * (central ? 1.4 : 0.6 + azar() * 0.6);
+          punta.copy(P).addScaledVector(d, l);
+          lado.crossVectors(d, N);
+          if (lado.lengthSq() < 1e-6) lado.copy(L);
+          lado.normalize().multiplyScalar(ancho * 0.5);
+          pos.push(P.x + lado.x, P.y + lado.y, P.z + lado.z, P.x - lado.x, P.y - lado.y, P.z - lado.z, punta.x, punta.y, punta.z);
+          const h = 0.9 + azar() * 0.2;
+          const c = base.map((x) => x * h);
+          col.push(...c, ...c, ...c.map((x) => x * 1.08));
+        }
+      }
+      falta = ((falta - tramo) % paso + paso) % paso;
+    }
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+  // La normal de cada aguja, la de la piel donde nace: así se iluminan como el saguaro.
+  g.computeVertexNormals();
+  g.computeBoundingSphere();
+  return g;
+}
+
+let _espinas = null;
+function materialDeEspinas() {
+  // Dos caras (una aguja se ve de los dos lados), y algo de luz propia: las espinas son
+  // translúcidas y a contraluz brillan.
+  return _espinas ??= new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide, emissive: new THREE.Color('#2a2418') });
 }
 
 // Muchos saguaros con pocas formas: `variantes` geometrías, repartidas en InstancedMesh.

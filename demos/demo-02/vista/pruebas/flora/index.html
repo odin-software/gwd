@@ -32,7 +32,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import {
   azarConSemilla, crearSaguaro, crearSaguarosLejanos, crearPaloVerde, crearGobernadora,
   crearMatorralLejano, contarTriangulos,
-} from './flora.js';
+} from '../../flora.js';
 
 const parametros = new URLSearchParams(location.search);
 const nombreCamara = parametros.get('camara') || 'vista';
@@ -92,7 +92,7 @@ escena.add(flora);
 const sobre = (x, z) => new THREE.Vector3(x, altura(x, z), z);
 
 // Un saguaro grande, a la izquierda del centro (12 m), y otros detrás.
-const heroe = crearSaguaro(azarConSemilla(7), { alto: 7.5, detalle: 'cerca' });
+const heroe = crearSaguaro(azarConSemilla(7), { alto: 7.5, detalle: 'cerca', espinas: {} });
 heroe.position.copy(sobre(-0.5, -7.9));
 heroe.rotation.y = 0.6;
 flora.add(heroe);
