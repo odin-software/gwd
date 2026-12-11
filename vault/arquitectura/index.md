@@ -15,7 +15,7 @@ La wiki de la sesión `arquitecto` ([[d-0029-una-pestana-para-la-arquitectura|D-
 
 - [[propuesta-el-motor-aparte-de-los-demos|El motor, aparte de los demos]] — 2026-12-09. Aprobada: es A-0002.
 - [[propuesta-donde-cae-la-landing|Dónde cae la landing de gwd.systems]] — 2026-12-11. Aprobada: es A-0004.
-- [[propuesta-que-se-despliega-y-donde|Qué se despliega y dónde]] — 2026-12-11. Espera a Kendry.
+- [[propuesta-que-se-despliega-y-donde|Qué se despliega y dónde]] — 2026-12-11. Aprobada: es A-0006.
 
 ## Decisiones
 
@@ -26,6 +26,7 @@ Las de esta sesión van en `decisiones/`, numeradas `a-NNNN`.
 - [[a-0003-lo-que-no-cupo-limpio-en-la-mudanza|A-0003 — Lo que no cupo limpio en la mudanza del motor]] — 2026-12-09. Las seis dudas de a-0001; dos arreglos pendientes para la próxima vez que se toque ese código.
 - [[a-0004-la-landing-vive-en-el-repositorio|A-0004 — La landing vive en el repositorio de GWD]] — 2026-12-11, aprobada por Kendry. En `landing/`; solo lo construido sale a gwd.systems. Hecho: [[a-0003-meter-la-landing-en-landing|a-0003]] (merge `60d9b06`) y [[a-0004-publicar-gwd-systems|a-0004]] (merge `d9eb45f`; falta lo de Kendry).
 - [[a-0005-los-dias-de-la-portada|A-0005 — Cómo le llegan los días a la portada]] — 2026-12-11, por D-0033. `cmd/dias` del Demo 1, un CSV por día igual a `/dia`, calculados al construir, un año por delante. Encargos [[a-0005-el-programa-que-saca-los-dias|a-0005]] (`chief-of-staff`) y [[a-0006-el-cielo-de-la-portada-desde-los-dias|a-0006]] (`visual`).
+- [[a-0006-que-se-despliega-y-donde|A-0006 — Qué se despliega y dónde]] — 2026-12-11, aprobada por Kendry. Cuatro salidas; el taller nunca sale; lo público, estático mientras se pueda.
 
 ## Para mirar más adelante
 

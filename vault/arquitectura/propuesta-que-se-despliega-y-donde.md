@@ -2,7 +2,7 @@
 tipo: propuesta
 sesion: arquitecto
 fecha: 2026-12-11
-estado: propuesta, espera a Kendry
+estado: aprobada, se volvió A-0006
 propuso: Claude (arquitecto), a pregunta de Kendry
 ---
 

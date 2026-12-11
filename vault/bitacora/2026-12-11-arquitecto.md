@@ -43,3 +43,7 @@ Kendry preguntó cómo dividir el despliegue. Propuesta: [[propuesta-que-se-desp
 `chief-of-staff` dejó lista la publicación de gwd.systems (merge `d9eb45f`, sin push), probada. Los pasos de Kendry están en su "Tu lista". La cerré.
 
 `master` y Kendry decidieron [[d-0033-la-portada-es-un-mundo|D-0033]]: la portada se queda con su escena, y su cielo sale de la simulación de Santo Domingo. Lo organicé en [[a-0005-los-dias-de-la-portada|A-0005]]: `cmd/dias` en el Demo 1, un CSV por día igual a `/dia`, calculados al construir, un año por delante con cron mensual, y la lista blanca abierta solo para `dias/`. Encargos a-0005 a `chief-of-staff` y a-0006 a `visual`.
+
+## 11. Las cuatro salidas, aprobadas; el DNS de gwd.systems
+
+Kendry: "si, aprobado". Quedó en [[a-0006-que-se-despliega-y-donde|A-0006]]. Pidió la IP y los registros de gwd.systems. Lo comprobé con `dig`: `mimir` es 159.203.72.137, sin IPv6. gwd.systems ya tiene los nameservers de Cloudflare y todavía no tiene registros. Le pasé un A para `@`, un CNAME para `www` (como teji.do) y los dos sin proxy.
