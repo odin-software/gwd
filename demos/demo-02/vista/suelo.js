@@ -779,7 +779,7 @@ export function crearSuelo({ evitar = [], pies = [], calidad = 1 } = {}) {
     if (!lista.length) return;
     const im = new THREE.InstancedMesh(macollas[v], matPasto, lista.length);
     lista.forEach((mm, i) => { im.setMatrixAt(i, mm); im.setColorAt(i, new THREE.Color(COLORES_PASTO[(i + v) % 4])); });
-    im.castShadow = true; im.receiveShadow = true; im.name = `pasto-${v}`;
+    im.castShadow = false; im.receiveShadow = true; im.name = `pasto-${v}`; // sin sombra: sus hojas son más finas que la sombra y parpadeaban al correr el día
     grupo.add(im);
   });
   // Hojarasca bajo las matas y en las líneas de resaca del arroyo.

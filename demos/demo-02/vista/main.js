@@ -12,6 +12,7 @@
 //   ?panel=0            sin el panel del taller
 
 import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { crearEscena, direccionDelSol, MIRADA, CAMARA, CABECEO } from './escena.js';
 import { diaDelAno, solEn } from './sol.js';
 import { crearCielo, coloresDelMomento, claridad, horizonteHacia } from '/motor/vista/cielo.js';
@@ -50,6 +51,7 @@ if (parametros.has('ojo')) camara.position.fromArray(parametros.get('ojo').split
 camara.rotation.order = 'YXZ';
 camara.rotation.y = -THREE.MathUtils.degToRad(Number(parametros.get('mirada') ?? MIRADA));
 camara.rotation.x = THREE.MathUtils.degToRad(Number(parametros.get('cabeceo') ?? CABECEO));
+let anchoDelCuadro = Number(parametros.get('ancho') ?? 60); // grados de ancho (V-0012)
 
 const partes = await crearEscena(parametros.get('lugar') || '../contrato/lugar.json');
 const nubes = crearNubes();
@@ -105,7 +107,7 @@ function ajustarTamano() {
   render.setSize(ancho, alto, false);
   camara.aspect = ancho / alto;
   // El cuadro mide unos 60° de ancho (V-0012); el alto se adapta.
-  const horizontal = THREE.MathUtils.degToRad(Number(parametros.get('ancho') ?? 60));
+  const horizontal = THREE.MathUtils.degToRad(anchoDelCuadro);
   camara.fov = THREE.MathUtils.radToDeg(2 * Math.atan(Math.tan(horizontal / 2) / camara.aspect));
   camara.updateProjectionMatrix();
 }
@@ -212,6 +214,53 @@ function pintar(d, dt, segundosSimulados) {
 }
 
 let antes = performance.now();
+// --- La cámara libre (Kendry, 2026-12-11: "dame control de la cámara a ver si encuentro un ángulo
+// que me guste más"). Muestra el ojo, la mirada, el cabeceo y el campo, y copia un enlace que
+// los trae (?ojo=x,y,z&mirada=..&cabeceo=..&ancho=..), para pasárselo a visual.
+const camaraLibre = (() => {
+  const boton = document.getElementById('camara-libre');
+  if (!boton) return null;
+  const ayuda = document.getElementById('camara-ayuda'), datos = document.getElementById('camara-datos');
+  const texto = document.getElementById('camara-texto'), campo = document.getElementById('campo');
+  const campoValor = document.getElementById('campo-valor');
+  let control = null;
+  const r1 = (v) => Math.round(v * 100) / 100;
+  const consulta = () => {
+    const e = new THREE.Euler().setFromQuaternion(camara.quaternion, 'YXZ');
+    return `ojo=${camara.position.toArray().map(r1).join(',')}&mirada=${r1(-THREE.MathUtils.radToDeg(e.y))}` +
+      `&cabeceo=${r1(THREE.MathUtils.radToDeg(e.x))}&ancho=${anchoDelCuadro}`;
+  };
+  const mostrar = () => { texto.textContent = consulta(); campoValor.textContent = anchoDelCuadro; };
+  boton.onclick = () => {
+    if (control) { control.dispose(); control = null; boton.textContent = 'Mover la cámara'; ayuda.hidden = true; return; }
+    const frente = new THREE.Vector3(0, 0, -1).applyQuaternion(camara.quaternion);
+    control = new OrbitControls(camara, render.domElement);
+    control.target.copy(camara.position).addScaledVector(frente, 5);
+    control.enableDamping = true;
+    control.addEventListener('change', mostrar);
+    control.update();
+    boton.textContent = 'Fijar la cámara';
+    ayuda.hidden = false; datos.hidden = false;
+    campo.value = anchoDelCuadro;
+    mostrar();
+  };
+  campo.oninput = () => { anchoDelCuadro = Number(campo.value); ajustarTamano(); mostrar(); };
+  document.getElementById('camara-copiar').onclick = () => {
+    const u = new URL(location.href);
+    for (const [k, v] of new URLSearchParams(consulta())) u.searchParams.set(k, v);
+    navigator.clipboard?.writeText(u.toString());
+    history.replaceState(null, '', u);
+  };
+  document.getElementById('camara-volver').onclick = () => {
+    if (control) boton.onclick();
+    camara.position.copy(CAMARA);
+    camara.rotation.set(THREE.MathUtils.degToRad(CABECEO), -THREE.MathUtils.degToRad(MIRADA), 0, 'YXZ');
+    anchoDelCuadro = 60; ajustarTamano();
+    mostrar();
+  };
+  return { actualizar: () => control?.update() };
+})();
+
 // Mientras se prueba, el día va solo de 9:00 a 18:00 (Kendry, 2026-12-11): al llegar a las 18:00
 // la simulación salta a las 9:00 del día siguiente. ?horas=todo lo apaga; ?horas=7-19 cambia la ventana.
 const ventana = parametros.get('horas') === 'todo' ? null : (parametros.get('horas') || '9-18').split('-').map(Number);
@@ -237,6 +286,7 @@ function cuadro(ahora) {
   const segundosSimulados = reloj.pausado ? 0 : dt * reloj.ritmo;
   reloj.minuto = (reloj.minuto + segundosSimulados / 60) % 1440;
   cuidarVentana();
+  camaraLibre?.actualizar();
   pintar(fuente.datos(reloj.minuto), dt, segundosSimulados);
   window.vista.cuadros++;
   requestAnimationFrame(cuadro);

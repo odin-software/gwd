@@ -10,6 +10,9 @@
   #caja { position: fixed; left: 12px; bottom: 12px; padding: 8px 10px; border-radius: 8px; background: rgba(16, 20, 28, 0.62); }
   #controles { display: flex; gap: 6px; margin-bottom: 6px; font: 12px system-ui, sans-serif; }
   #controles button, #controles select, #controles input { font: inherit; }
+  #camara-caja { font: 12px system-ui, sans-serif; margin-bottom: 6px; }
+  #camara-caja button, #camara-caja input { font: inherit; }
+  #camara-caja code { font-size: 11px; user-select: all; }
   #taller { margin: 0; color: #eef1f5; font: 11px/1.45 ui-monospace, Menlo, monospace; white-space: pre; }
 </style>
 <script type="importmap">
@@ -32,6 +35,11 @@
     <input id="fecha" type="date" min="2026-04-01" max="2026-09-30" aria-label="Fecha">
     <input id="hora" type="time" aria-label="Hora">
     <button id="ir" type="button">Ir</button>
+  </div>
+  <div id="camara-caja">
+    <button id="camara-libre" type="button">Mover la cámara</button>
+    <span id="camara-ayuda" hidden>arrastra: girar · rueda: acercar · clic derecho: correr · ancho del cuadro <input id="campo" type="range" min="25" max="90" step="1"> <span id="campo-valor"></span>°</span>
+    <div id="camara-datos" hidden><code id="camara-texto"></code> <button id="camara-copiar" type="button">Copiar enlace</button> <button id="camara-volver" type="button">Volver a la de siempre</button></div>
   </div>
   <pre id="taller"></pre>
 </div>

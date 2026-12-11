@@ -376,12 +376,24 @@ export function crearLagarto(especie, superficie) {
     if (n) n.copy(s.normal);
   }
 
+  // Al borde de una piedra, la altura de abajo salta al suelo y la cola colgaba vertical (Kendry:
+  // "se vuelve loquísimo el grande"). Un tramo de la columna no baja ni sube más de ~45°: pasado
+  // el borde, la cola sigue tiesa en el aire, como en los lagartos de verdad sobre una roca.
+  const PENDIENTE = 0.7;
+  function sinCaida(p, a, n, na) {
+    const d = p.y - a.y, lim = tramo * PENDIENTE;
+    if (Math.abs(d) <= lim) return;
+    p.y = a.y + Math.sign(d) * lim;
+    if (n && na) n.copy(na);
+  }
+
   function colocar(x, z, haciaRumbo) {
     rumbo = haciaRumbo;
     const atras = new THREE.Vector3(Math.sin(rumbo), 0, Math.cos(rumbo));
     for (let i = 0; i < N; i++) {
       columna[i].set(x, 0, z).addScaledVector(atras, i * tramo);
       apoyar(columna[i], normales[i]);
+      if (i > 0) sinCaida(columna[i], columna[i - 1], normales[i], normales[i - 1]);
     }
     camino = [];
     calcularCentro(0);
@@ -505,8 +517,10 @@ export function crearLagarto(especie, superficie) {
         const l = tmp.length() || 1e-6;
         p.copy(a).addScaledVector(tmp, tramo / l);
         apoyar(p, null);
+        sinCaida(p, a, null, null);
       }
       apoyar(p, tmp);
+      sinCaida(p, a, tmp, normales[i - 1]);
       normales[i].lerp(tmp, Math.min(1, dt * 12)).normalize();
     }
     // La curva se reparte entre varias vértebras: cada normal se promedia con las vecinas.
