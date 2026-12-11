@@ -25,3 +25,13 @@ Kendry, con el rincón junto ya en el contrato: "ese piedra ahi lo lagartos la t
 ## Lo que sigue
 
 Se trabajan las piedras como elemento, con las referencias primero. Arreglar esto con parches (círculos más grandes, más casos) no resuelve lo de fondo: hace falta saber por dónde se camina en el rincón, y que las piedras tengan esa forma.
+
+## El lagarto se estiraba al subir
+
+Kendry: "no es solo la cola, el lagarto incluso sube como que se extiende y todo".
+
+**Por qué:** la columna del lagarto es una cadena de puntos; cada uno sigue al anterior a una distancia fija (`tramo`) y después se apoya en la superficie. Al apoyarlo cambia su altura, y con eso el tramo deja de medir lo que debe. En una subida a una piedra, la cadena se estiraba: medido, el cuerpo llegaba a 4 veces su largo y había tramos verticales (90°).
+
+**El arreglo** (`ajustarTramo` en lagarto.js): después de apoyar cada punto se corrige su distancia en planta para que el tramo vuelva a medir lo mismo, y ningún tramo sube ni baja más de ~45°. Medido en la misma subida (del suelo a la cara de la piedra buena, 400 cuadros): el largo queda en 1,00 todo el tiempo y la pendiente máxima en 44°.
+
+Sigue pendiente el paso de los caminos: al ir de un lugar a otro caminan en línea recta y pueden atravesar piedras.

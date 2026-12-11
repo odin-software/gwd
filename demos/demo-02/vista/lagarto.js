@@ -376,15 +376,21 @@ export function crearLagarto(especie, superficie) {
     if (n) n.copy(s.normal);
   }
 
-  // Al borde de una piedra, la altura de abajo salta al suelo y la cola colgaba vertical (Kendry:
-  // "se vuelve loquísimo el grande"). Un tramo de la columna no baja ni sube más de ~45°: pasado
-  // el borde, la cola sigue tiesa en el aire, como en los lagartos de verdad sobre una roca.
+  // Cada tramo de la columna mide siempre `tramo` (Kendry: "el lagarto incluso sube como que se
+  // extiende"): al apoyar un punto cambia su altura, y con eso el largo del tramo; aquí se
+  // corrige en planta para que vuelva a medir lo mismo. Y el tramo no sube ni baja más de ~45°:
+  // al borde de una piedra la altura de abajo salta al suelo y la cola colgaba vertical; así,
+  // pasado el borde, la cola sigue tiesa en el aire.
   const PENDIENTE = 0.7;
-  function sinCaida(p, a, n, na) {
-    const d = p.y - a.y, lim = tramo * PENDIENTE;
-    if (Math.abs(d) <= lim) return;
-    p.y = a.y + Math.sign(d) * lim;
-    if (n && na) n.copy(na);
+  function ajustarTramo(p, a, n, na) {
+    let dy = p.y - a.y;
+    const lim = tramo * PENDIENTE;
+    if (Math.abs(dy) > lim) { dy = Math.sign(dy) * lim; if (n && na) n.copy(na); }
+    let hx = p.x - a.x, hz = p.z - a.z;
+    const h = Math.hypot(hx, hz);
+    if (h < 1e-6) { hx = Math.sin(rumbo); hz = Math.cos(rumbo); } else { hx /= h; hz /= h; }
+    const enPlanta = Math.sqrt(tramo * tramo - dy * dy);
+    p.set(a.x + hx * enPlanta, a.y + dy, a.z + hz * enPlanta);
   }
 
   function colocar(x, z, haciaRumbo) {
@@ -393,7 +399,7 @@ export function crearLagarto(especie, superficie) {
     for (let i = 0; i < N; i++) {
       columna[i].set(x, 0, z).addScaledVector(atras, i * tramo);
       apoyar(columna[i], normales[i]);
-      if (i > 0) sinCaida(columna[i], columna[i - 1], normales[i], normales[i - 1]);
+      if (i > 0) ajustarTramo(columna[i], columna[i - 1], normales[i], normales[i - 1]);
     }
     camino = [];
     calcularCentro(0);
@@ -517,10 +523,9 @@ export function crearLagarto(especie, superficie) {
         const l = tmp.length() || 1e-6;
         p.copy(a).addScaledVector(tmp, tramo / l);
         apoyar(p, null);
-        sinCaida(p, a, null, null);
       }
       apoyar(p, tmp);
-      sinCaida(p, a, tmp, normales[i - 1]);
+      ajustarTramo(p, a, tmp, normales[i - 1]);
       normales[i].lerp(tmp, Math.min(1, dt * 12)).normalize();
     }
     // La curva se reparte entre varias vértebras: cada normal se promedia con las vecinas.
@@ -635,6 +640,7 @@ export function crearLagarto(especie, superficie) {
     objeto: grupo, estado, colocar, ir, actualizar,
     get andando() { return camino.length > 0; },
     get cabeza() { return columna[0]; },
+    get columna() { return columna; }, // para medir (herramientas)
     get rumbo() { return rumbo; },
     especie: e,
   };
