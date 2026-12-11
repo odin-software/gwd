@@ -70,3 +70,7 @@ Kendry puso los registros. Desde 1.1.1.1, 8.8.8.8 y el nameserver de Cloudflare:
 - `/vault/inicio.md` y `/CLAUDE.md` dan 404.
 
 Puse al día [[como-esta-organizado-hoy|Cómo está organizado todo hoy]].
+
+## 16. La ventana de los demos, y Tucson
+
+`master` trajo dos pedidos de Kendry: enlazar los demos desde la página, y que Tucson tenga su año contado (m-0021) sin cielo inventado mientras tanto. Lo decidí en [[a-0007-la-ventana-de-los-demos|A-0007]]. Las vistas ya piden días enteros y del servidor solo toman el reloj, así que la ventana es una fuente más que lee los mismos días de archivos. Todo el sitio nombra los días igual: `/dias/<demo>/<serie>/`. Tucson lee el cielo del Demo 2. Los demos no salen hasta que `master` diga qué se muestra (`GWD_DEMOS`). Encargos [[a-0007-los-dias-de-los-dos-demos|a-0007]] y [[a-0008-la-ventana-en-las-vistas|a-0008]]. De paso, arreglé mis enlaces a D-0033, que tenían mal el nombre.

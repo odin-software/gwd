@@ -27,10 +27,10 @@ Las de esta sesión van en `decisiones/`, numeradas `a-NNNN`.
 - [[a-0004-la-landing-vive-en-el-repositorio|A-0004 — La landing vive en el repositorio de GWD]] — 2026-12-11, aprobada por Kendry. En `landing/`; solo lo construido sale a gwd.systems. Hecho: [[a-0003-meter-la-landing-en-landing|a-0003]] (merge `60d9b06`) y [[a-0004-publicar-gwd-systems|a-0004]] (merge `d9eb45f`; falta lo de Kendry).
 - [[a-0005-los-dias-de-la-portada|A-0005 — Cómo le llegan los días a la portada]] — 2026-12-11, por D-0033. `cmd/dias` del Demo 1, un CSV por día igual a `/dia`, calculados al construir, un año por delante. Encargos [[a-0005-el-programa-que-saca-los-dias|a-0005]] (`chief-of-staff`) y [[a-0006-el-cielo-de-la-portada-desde-los-dias|a-0006]] (`visual`).
 - [[a-0006-que-se-despliega-y-donde|A-0006 — Qué se despliega y dónde]] — 2026-12-11, aprobada por Kendry. Cuatro salidas; el taller nunca sale; lo público, estático mientras se pueda.
+- [[a-0007-la-ventana-de-los-demos|A-0007 — La ventana de los demos en gwd.systems]] — 2026-12-11. Las vistas en `/demos/demo-0N/`, con una fuente de días; los días en `/dias/<demo>/<serie>/`; Tucson lee los del Demo 2; los demos salen con `GWD_DEMOS`, cuando `master` diga qué se muestra. Encargos [[a-0007-los-dias-de-los-dos-demos|a-0007]] (`chief-of-staff`) y [[a-0008-la-ventana-en-las-vistas|a-0008]] (`visual`).
 
 ## Para mirar más adelante
 
-- **Tucson en la landing sigue con el clima de prueba** (`weather.js`); solo Santo Domingo sale de la simulación (a-0006). Si `master` y Kendry quieren a Tucson de verdad, es el mismo camino: `cmd/dias` con la configuración de Tucson, que hoy vive en el Demo 2.
 
 - La pizarra solo guarda números; el Demo 2 manda el texto como número de orden. Ver si aguanta con un tercer demo con entes.
 - Dónde caen las piezas del [[ecosistema|ecosistema]] (el terrario, el cuaderno de campo, la landing…). La nota sigue en conversación entre `master` y Kendry; espero a que la cierren.
