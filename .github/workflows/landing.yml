@@ -54,11 +54,11 @@ jobs:
       - name: Audit de dependencias
         run: pnpm audit --audit-level=high
       - name: Sacar los dias de Santo Domingo
-        # Desde 3 dias antes de hoy (fecha de Santo Domingo) hasta ~400 despues; mismos bytes que /dia.
+        # Desde 3 dias antes de hoy (fecha de Santo Domingo) hasta 400 despues; mismos bytes que /dia.
         working-directory: demos/demo-01/sim
         run: |
           desde="$(TZ=America/Santo_Domingo date -d '-3 days' +%F)"
-          go run ./cmd/dias -desde "$desde" -dias 403 -paso 10 -salida ../../../landing/public/dias
+          go run ./cmd/dias -desde "$desde" -dias 404 -paso 10 -salida ../../../landing/public/dias
       - name: Compilar
         run: pnpm build
 
