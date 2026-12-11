@@ -28,3 +28,37 @@ Lo revisó un agente, que midió con rayos y con 10 días de datos de la simulac
 ![[la-costura-de-18-m.jpg]]
 
 Recomendación de visual: lo siguiente con Kendry es el plano medio (1), y después la textura de lo lejano (2).
+
+## El plano medio (Kendry: "sí ... y vamos")
+
+**Causa principal:** pasados los 10 m del rincón, el terreno bajaba 9 % al norte, justo hacia donde mira la cámara de V-0016. Detrás de la loma se escondía todo lo que hay entre 20 y 180 m. Una bajada de verdad tiene 2 a 6 % y cae hacia el valle, lejos de la sierra; el estribo está al oeste, así que el valle queda al este.
+
+**Arreglos:**
+- **Pendiente:** se quitó la caída al norte y quedó la del este. En la columna derecha del cuadro, el salto de distancia de una fila de pixel a la siguiente bajó de 9→177 m a 9→71 m.
+- **Lo lejano** se viste con el mismo material del suelo de detalle: la textura de lejos se promedia en el color de la tierra. Así la costura de color casi desaparece y el suelo no se ve liso.
+- **Ondas del valle:** de 2.2 y 1.3 m a la mitad. Se leían como dunas.
+- **Plano medio:** 900 gobernadoras de 25 a 220 m, chicas y de un oliva gris. Antes había 400 hasta 140 m, de un verde vivo. Primero se probaron 1500 y quedaba un matorral frondoso, no una bajada.
+- **Medido:** 60 cuadros por segundo; las horas de sol dibujadas, iguales que antes.
+
+![[plano-medio-antes-despues.jpg]]
+![[plano-medio-2x.jpg]]
+
+**Queda:** a 2x todavía se nota, a unos 40 m, el borde del suelo de detalle, aunque mucho menos.
+
+## De noche, las matas brillaban
+
+Kendry: "de noche lo verde de las matas se ve como si tuviera su propia luz".
+
+![[kendry-las-matas-brillan-de-noche.png]]
+
+**Causa:** el follaje tiene una luz propia fija (`emissive`), para que a contraluz no se ennegrezca. De noche no se apagaba. Las espinas tenían lo mismo.
+
+**Arreglo:** esa luz va ahora con la del cielo (`floraConLaLuz`). Captura de las 22:00 aclarada para revisar: las matas quedan tan oscuras como el suelo.
+
+![[de-noche-sin-brillo.jpg]]
+
+## El viento mece las plantas
+
+Kendry: "el viento también debería mover las plantas que no son los cactus, bien bien ligeramente".
+
+Va en `viento-plantas.js`, como las copas del Demo 1: en el vértice, lo alto se va un poco hacia donde sopla y va y viene, con tope de 8 cm. Mece el follaje y las ramas (palo verde, gobernadoras, matorral), el ocotillo y el pasto; no los saguaros. El vaivén corre en segundos de verdad. Con 25 km/h, la punta de una gobernadora se mueve ±1 cm. Comparando dos cuadros a 0,8 s, solo cambian las plantas.

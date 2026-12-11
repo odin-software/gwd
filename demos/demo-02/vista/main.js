@@ -11,6 +11,8 @@
 //   ?sim=http://...     otra dirección de la simulación
 //   ?panel=0            sin el panel del taller
 
+import { floraConLaLuz } from './flora.js';
+import { actualizarVientoEnPlantas } from './viento-plantas.js';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { crearEscena, direccionDelSol, MIRADA, MIRADA_CAMARA, CAMARA, CABECEO } from './escena.js';
@@ -210,6 +212,8 @@ function pintar(d, dt, segundosSimulados) {
   // sol, y rebota menos (como en el Demo 1).
   partes.luzDelCielo.groundColor.set('#c4a47c').multiplyScalar(0.2 + 0.8 * dia01 * (1 - 0.5 * colores.tapado));
   partes.luzDelCielo.intensity = (0.1 + 1.3 * dia01) * (1 - 0.5 * oscuro);
+  floraConLaLuz(partes.luzDelCielo.intensity / 1.4);
+  actualizarVientoEnPlantas(d, dt);
 
   // La distancia se tiñe del horizonte y, con lluvia, del gris de la cortina; con lluvia se
   // cierra a lo que se ve a través de ella (la regla del Demo 1). Con el cielo despejado queda

@@ -4,11 +4,12 @@
 // cada una se dibuja con su cara plana justo donde el archivo dice, mirando a donde dice.
 // Primera pasada: para probar el encuadre y la luz, sin lagartos.
 
+import { mecer } from './viento-plantas.js';
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { ConvexGeometry } from 'three/addons/geometries/ConvexGeometry.js';
 import { direccionDeRumbo, direccionDelSol } from '/motor/vista/rumbos.js';
-import { alturaDelSuelo, crearSuelo, alturaLejana, pintarTerrenoLejano } from './suelo.js';
+import { alturaDelSuelo, crearSuelo, alturaLejana, vestirTerrenoLejano } from './suelo.js';
 import { crearSaguaro, crearSaguarosLejanos, crearPaloVerde as crearPaloVerdeDeFlora, crearGobernadora, crearMatorralLejano } from './flora.js';
 
 export { direccionDeRumbo, direccionDelSol };
@@ -63,8 +64,9 @@ function crearTerrenoLejano() {
   const p = g.attributes.position;
   for (let i = 0; i < p.count; i++) p.setY(i, alturaLejana(p.getX(i), p.getZ(i)));
   g.computeVertexNormals();
-  pintarTerrenoLejano(g);
-  return new THREE.Mesh(g, new THREE.MeshLambertMaterial({ vertexColors: true }));
+  const m = new THREE.Mesh(g, vestirTerrenoLejano(g));
+  m.receiveShadow = true;
+  return m;
 }
 
 // La altura que de verdad tiene el terreno lejano donde se ve: su malla es de 30 m, y entre
@@ -425,7 +427,7 @@ function crearOcotillo(azar, base, alto) {
     varas.push(new THREE.CylinderGeometry(0.012, 0.03, largo, 4).translate(0, largo / 2, 0)
       .rotateZ(0.12 + azar() * 0.3).rotateY(azar() * Math.PI * 2));
   }
-  const m = new THREE.Mesh(mergeGeometries(varas.map((g) => g.toNonIndexed())), new THREE.MeshLambertMaterial({ color: COLOR_OCOTILLO }));
+  const m = new THREE.Mesh(mergeGeometries(varas.map((g) => g.toNonIndexed())), mecer(new THREE.MeshLambertMaterial({ color: COLOR_OCOTILLO })));
   m.position.copy(base);
   m.castShadow = true;
   return m;
@@ -592,8 +594,8 @@ export async function crearEscena(urlLugar) {
     if (tipo < 0.09 && (d < 300 || azarLejos() < 0.25)) {
       lugar.escala = 0.55 + azarLejos() * 0.65;
       (d < 160 ? sagLejos : sagLejanos).push(lugar);
-    } else if (d < 140) {
-      if (matorralCerca.length < 400) { lugar.escala = 0.7 + azarLejos() * 0.8; matorralCerca.push(lugar); }
+    } else if (d < 220) {
+      // (el plano medio va aparte, abajo)
     } else if (nMatorral < 2500) {
       const s = 0.4 + azarLejos() * 0.9;
       m.compose(new THREE.Vector3(lugar.x, lugar.y - 0.1, lugar.z), new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), lugar.giro), new THREE.Vector3(s, s * 0.8, s));
@@ -604,7 +606,17 @@ export async function crearEscena(urlLugar) {
   }
   flora.add(crearSaguarosLejanos(azarConSemilla(3), sagLejos, { detalle: 'lejos' }));
   flora.add(crearSaguarosLejanos(azarConSemilla(5), sagLejanos, { detalle: 'lejano' }));
-  flora.add(crearMatorralLejano(azarConSemilla(9), matorralCerca));
+  // El plano medio (25 a 220 m): gobernadoras de un oliva gris, una cada 25 a 30 m² (en el abanico).
+  // Es lo que le da grano al suelo a esa distancia; con 400 y de un verde vivo, el plano medio
+  // se veía liso y vacío (Kendry, 2026-12-11).
+  const azarMedio = azarConSemilla(2024);
+  for (let i = 0; i < 900; i++) {
+    const r = MIRADA_CAMARA + (azarMedio() - 0.5) * 110;
+    const d = Math.sqrt(25 * 25 + azarMedio() * (220 * 220 - 25 * 25));
+    const p = desdeCamara(r, d);
+    matorralCerca.push({ x: p.x, y: alturaVisible(p.x, p.z), z: p.z, giro: azarMedio() * 6.3, escala: 0.4 + azarMedio() * 0.55 });
+  }
+  flora.add(crearMatorralLejano(azarConSemilla(9), matorralCerca, { tono: '#8a8676' }));
   matorral.count = nMatorral;
   matorral.castShadow = true;
   flora.add(matorral);

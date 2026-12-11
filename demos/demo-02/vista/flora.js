@@ -18,6 +18,7 @@
 //     conservan el alfa, para que las ramitas no desaparezcan de lejos.
 // Medidas en metros; la planta nace en (0, 0, 0) y crece hacia +Y.
 
+import { mecer } from './viento-plantas.js';
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
@@ -387,7 +388,18 @@ export function materialesDeFlora() {
       emissive: new THREE.Color('#262a12'),
     }),
   };
+  // El viento las mece (viento-plantas.js); al saguaro no.
+  mecer(_materiales.follaje);
+  mecer(_materiales.madera);
   return _materiales;
+}
+
+// La luz propia del follaje y de las espinas va con la del cielo: fija, de noche las matas
+// brillaban como si tuvieran su propia luz (Kendry, 2026-12-11). luz: 1 de día, ~0 de noche.
+const EMISIVO = { follaje: new THREE.Color('#262a12'), espinas: new THREE.Color('#2a2418') };
+export function floraConLaLuz(luz) {
+  if (_materiales) _materiales.follaje.emissive.copy(EMISIVO.follaje).multiplyScalar(luz);
+  if (_espinas) _espinas.emissive.copy(EMISIVO.espinas).multiplyScalar(luz);
 }
 
 // =====================================================================================
@@ -825,7 +837,8 @@ export function crearGobernadora(azar, { alto = 1, detalle = 'cerca' } = {}) {
 }
 
 // Un matorral de gobernadoras lejanas: pocas formas de solo tarjetas, instanciadas.
-export function crearMatorralLejano(azar, lugares, { variantes = 3 } = {}) {
+// tono: multiplica el color de cada mata (de lejos, la gobernadora es un oliva apagado).
+export function crearMatorralLejano(azar, lugares, { variantes = 3, tono = null } = {}) {
   const geos = [];
   for (let v = 0; v < variantes; v++) {
     const g = crearGobernadora(azarConSemilla(Math.floor(azar() * 1e9)), { alto: 1, detalle: 'lejos' });
@@ -836,6 +849,7 @@ export function crearMatorralLejano(azar, lugares, { variantes = 3 } = {}) {
   const grupo = new THREE.Group();
   const m = new THREE.Matrix4(), q = new THREE.Quaternion(), s = new THREE.Vector3(), p = new THREE.Vector3();
   const Y = new THREE.Vector3(0, 1, 0);
+  const color = new THREE.Color();
   geos.forEach((g, v) => {
     const lista = porVariante[v];
     if (!lista.length) return;
@@ -843,6 +857,7 @@ export function crearMatorralLejano(azar, lugares, { variantes = 3 } = {}) {
     lista.forEach((l, i) => {
       m.compose(p.set(l.x, l.y - 0.05, l.z), q.setFromAxisAngle(Y, l.giro ?? 0), s.setScalar(l.escala ?? 1));
       im.setMatrixAt(i, m);
+      if (tono) im.setColorAt(i, color.set(tono).multiplyScalar(0.9 + ((i * 0.618) % 1) * 0.2));
     });
     im.castShadow = false; im.receiveShadow = true;
     im.computeBoundingSphere();

@@ -14,6 +14,7 @@
 //
 // Medidas en metros. Norte -Z, este +X, como la escena.
 
+import { mecer } from './viento-plantas.js';
 import * as THREE from 'three';
 import { ConvexGeometry } from 'three/addons/geometries/ConvexGeometry.js';
 import { mergeVertices, toCreasedNormals } from 'three/addons/utils/BufferGeometryUtils.js';
@@ -63,13 +64,17 @@ export function alturaBase(x, z) {
   const lejos = Math.hypot(x, z);
   let h = 0.06 * Math.sin(x * 0.9) * Math.cos(z * 0.7);
   const baja = suave(10, 60, lejos);
-  h -= baja * (0.09 * Math.max(0, norte) + 0.05 * Math.max(0, x));
+  // La bajada cae al este, hacia el valle (el estribo está al oeste). Antes caía también 9 % al
+  // norte, justo hacia donde mira la cámara (V-0016): detrás de la loma del rincón se escondía
+  // todo de 20 a 180 m y el suelo de detalle terminaba en una costura contra lo lejano.
+  h -= baja * 0.05 * Math.max(0, x);
   h = Math.max(h, -180 + 6 * Math.sin(x * 0.002) * Math.cos(z * 0.0017));
   const ladoOeste = suave(15, 120, -x);
   const estribo = 34 * ladoOeste * Math.exp(-Math.pow((norte - 260) / 380, 2))
     * (0.85 + 0.15 * Math.sin(norte * 0.013) + 0.08 * Math.sin(x * 0.03));
   h = Math.max(h, estribo - 8);
-  h += baja * (2.2 * Math.sin(x * 0.045 + z * 0.02) + 1.3 * Math.cos(z * 0.06 - x * 0.03));
+  // Ondas del valle: bajas. Con 2.2 y 1.3 m, lisas y pálidas, se leían como dunas.
+  h += baja * (1.1 * Math.sin(x * 0.045 + z * 0.02) + 0.65 * Math.cos(z * 0.06 - x * 0.03));
   return h;
 }
 
@@ -826,8 +831,7 @@ export function crearSuelo({ evitar = [], pies = [], calidad = 1 } = {}) {
   geo.setIndex(new THREE.BufferAttribute(indices, 1));
   geo.computeBoundingSphere();
 
-  const tex = crearTexturas();
-  const material = materialDelSuelo(tex);
+  const material = materialDelSuelo(texturas());
   const malla = new THREE.Mesh(geo, material);
   malla.receiveShadow = true;
   malla.name = 'suelo-malla';
@@ -865,6 +869,7 @@ export function crearSuelo({ evitar = [], pies = [], calidad = 1 } = {}) {
   };
   const azarP = azarConSemilla(404);
   const macollas = Array.from({ length: 4 }, () => geometriaDeMacolla(azarP, 26 + Math.floor(azarP() * 10)));
+  mecer(matPasto); // el viento mece el pasto; la hojarasca, a ras del suelo, no
   const lugaresPasto = [[], [], [], []];
   const m = new THREE.Matrix4(), q = new THREE.Quaternion(), s = new THREE.Vector3(), p = new THREE.Vector3();
   const COLORES_PASTO = ['#ffffff', '#f0ead8', '#e4ddd0', '#f6eccf'];
@@ -941,20 +946,34 @@ export function alturaLejana(x, z) {
   const d = Math.hypot(x - 0.5, z + 4);
   return alturaBase(x, z) - 0.05 - 0.6 * (1 - suave(42, 52, d));
 }
-export function pintarTerrenoLejano(geo) {
+// Lo lejano se viste con el mismo material del suelo de detalle (la textura se promedia de lejos
+// en el color de la tierra): así no hay costura de color donde termina el detalle, y no se ve liso.
+// Las manchas de matorral y de grava van en el tinte, a escala de decenas de metros.
+let texturasCompartidas = null;
+const texturas = () => texturasCompartidas ??= crearTexturas();
+export function vestirTerrenoLejano(geo) {
   const p = geo.attributes.position;
-  const col = new Float32Array(p.count * 3);
-  const tierra = new THREE.Color(COLORES_SUELO.tierra), mata = new THREE.Color('#8e8a72'), grava = new THREE.Color('#9a8778');
+  const tinte = new Float32Array(p.count * 3), grava = new Float32Array(p.count), mezcla = new Float32Array(p.count), uv = new Float32Array(p.count * 2);
+  const C = Object.fromEntries(Object.entries(COLORES_SUELO).map(([k, v]) => [k, new THREE.Color(v)]));
+  const mata = new THREE.Color('#8e8a72');
   const c = new THREE.Color();
   for (let i = 0; i < p.count; i++) {
     const x = p.getX(i), z = p.getZ(i);
-    c.copy(tierra);
-    c.lerp(mata, suave(-0.1, 0.45, fbm(x * 0.03 + 4, z * 0.03 - 9, 4)) * 0.75);
-    c.lerp(grava, suave(0.0, 0.5, fbm(x * 0.012 - 7, z * 0.012 + 3, 3)) * 0.5);
-    c.multiplyScalar(0.92 + 0.12 * fbm(x * 0.1, z * 0.1, 2));
-    c.toArray(col, i * 3);
+    uv[i * 2] = x / METROS_POR_TEXTURA; uv[i * 2 + 1] = -z / METROS_POR_TEXTURA;
+    c.copy(C.tierra);
+    c.lerp(C.rojiza, suave(0.0, 0.5, fbm(x * 0.02 - 5, z * 0.02 + 2, 3)) * 0.6);
+    c.lerp(mata, suave(-0.1, 0.45, fbm(x * 0.03 + 4, z * 0.03 - 9, 4)) * 0.5);
+    c.lerp(C.pavimento, suave(0.0, 0.5, fbm(x * 0.012 - 7, z * 0.012 + 3, 3)) * 0.5);
+    c.multiplyScalar(0.94 + 0.1 * fbm(x * 0.1, z * 0.1, 2));
+    c.toArray(tinte, i * 3);
+    grava[i] = 0.6 + 0.25 * fbm(x * 0.05 + 7, z * 0.05 - 3, 2);
+    mezcla[i] = suave(-0.2, 0.2, fbm(x * 0.37 + 50, z * 0.37 + 20, 2));
   }
-  geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
+  geo.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
+  geo.setAttribute('tinte', new THREE.BufferAttribute(tinte, 3));
+  geo.setAttribute('grava', new THREE.BufferAttribute(grava, 1));
+  geo.setAttribute('mezcla', new THREE.BufferAttribute(mezcla, 1));
+  return materialDelSuelo(texturas());
 }
 
 // El material del suelo: Lambert, con el color armado en el shader:
