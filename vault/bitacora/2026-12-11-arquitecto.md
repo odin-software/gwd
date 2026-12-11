@@ -74,3 +74,7 @@ Puse al día [[como-esta-organizado-hoy|Cómo está organizado todo hoy]].
 ## 16. La ventana de los demos, y Tucson
 
 `master` trajo dos pedidos de Kendry: enlazar los demos desde la página, y que Tucson tenga su año contado (m-0021) sin cielo inventado mientras tanto. Lo decidí en [[a-0007-la-ventana-de-los-demos|A-0007]]. Las vistas ya piden días enteros y del servidor solo toman el reloj, así que la ventana es una fuente más que lee los mismos días de archivos. Todo el sitio nombra los días igual: `/dias/<demo>/<serie>/`. Tucson lee el cielo del Demo 2. Los demos no salen hasta que `master` diga qué se muestra (`GWD_DEMOS`). Encargos [[a-0007-los-dias-de-los-dos-demos|a-0007]] y [[a-0008-la-ventana-en-las-vistas|a-0008]]. De paso, arreglé mis enlaces a D-0033, que tenían mal el nombre.
+
+## 17. a-0007: el cielo del Demo 2 todo el año
+
+`chief-of-staff` encontró que el mundo del Demo 2 sí calcula fuera de abril a septiembre (`tucson.json` trae los 12 meses), pero el servidor contesta 400 fuera de la temporada. Escogí su opción A: abrir solo `/dia` a todo el año, para que `cmd/dias` siga siendo igual a su ruta. Le avisé a `master`, porque toca lo que sirve el Demo 2.

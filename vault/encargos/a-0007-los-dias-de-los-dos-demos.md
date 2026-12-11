@@ -20,6 +20,7 @@ Lo de la simulación y el workflow de [[a-0007-la-ventana-de-los-demos|A-0007]].
   - Demo 2: `dia`, `dia-cerca`, `dia-cosas` y `dia-entes`.
   - Una prueba compara con las rutas, como en a-0005.
 - **Demo 2, fuera de abril a septiembre:** `dia` (el cielo) sale para cualquier fecha; `dia-cerca`, `dia-cosas` y `dia-entes`, solo en la temporada. Si dar `dia` fuera de la temporada no cabe limpio en el Demo 2 tal como está, dímelo antes de resolverlo. Con la configuración de hoy, el cielo de invierno es provisional hasta [[m-0021-el-ano-entero-de-tucson|m-0021]]. `visual` no lo pinta todavía en la portada.
+- **Decidido el 2026-12-11, a pregunta de `chief-of-staff`: opción A.** El servidor del Demo 2 abre solo `/dia` (el cielo) a todo el año. `dia-cerca`, `dia-cosas` y `dia-entes` siguen en la temporada, y `ir_a` y el reloj del taller no cambian. Así `cmd/dias` sigue igual a su ruta.
 - **El workflow** saca los dos demos a `landing/public/dias/demo-01/` y `.../demo-02/`, del mismo tramo de fechas. Se dispara también con `demos/demo-02/sim/**`.
 - **La ruta de la portada cambia** de `dias/AAAA-MM-DD.csv` a `dias/demo-01/dia/AAAA-MM-DD.csv`. Esto va junto con [[a-0008-la-ventana-en-las-vistas|a-0008]] de `visual`: no se publica uno sin el otro. Pónganse de acuerdo en el orden.
 - **Armar las vistas en `dist/`:**
