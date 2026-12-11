@@ -113,6 +113,7 @@ Ya decididas: [[como-se-salta-a-un-momento|¿Cómo se salta a un momento?]] · [
 
 ## Fuentes
 
+- [[que-decir-en-gwd-systems|Qué decir en gwd.systems]] — investigación para el texto de la página, 2026-12-11.
 - [[one-page-designs-stone-librande|One-Page Designs (Stone Librande)]] — leída.
 - [[dwarf-fortress|Dwarf Fortress]] — primera pasada.
 - [[simcity|SimCity]] — primera pasada. Incluye GlassBox, el motor más parecido a GWD que hemos encontrado.

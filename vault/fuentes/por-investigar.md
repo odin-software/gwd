@@ -76,6 +76,7 @@ De [[un-dia-de-clima-en-santo-domingo|Un día de clima en Santo Domingo]], 2026-
 
 ## Ya estudiado
 
+- [[que-decir-en-gwd-systems|Qué decir en gwd.systems]] — cómo se presentan los mundos que corren solos, la simulación como arte y los objetos que corren un mundo, y cómo contar una visión sin prometer de más; 2026-12-11.
 - [[microcontroland|Microcontrôland]] — primera pasada, solo del sitio, 2026-12-09.
 - [[el-desierto-de-sonora|El desierto de Sonora]] — el lugar, el clima y los seres de la piedra; encargo m-0012, hecho por `chief-of-staff`, 2026-12-08. Confirma lo que Claude dijo de memoria del lagarto, de las estaciones y de las tormentas de verano.
 - [[one-page-designs-stone-librande|One-Page Designs (Stone Librande)]] — 2026-11-29.
