@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
+import { mergeGeometries, mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
 import { lerp, smooth } from './ruido.js';
 import { crearVivo } from './vivo.js';
 import { crearPalmas } from './palma.js';
@@ -249,6 +249,97 @@ void main() {
   #include <colorspace_fragment>
 }`;
 
+// ── Las matas de la azotea, además de las lenguas de suegra: lo que se ve en una azotea de
+// Santo Domingo. Sábila (una en una lata de pintura vieja), un crotón de hojas pintadas y una
+// cayena con flores. Tienen su propio azar para no mover la ciudad.
+function colored(geo, rgb) {
+  const n = geo.attributes.position.count;
+  const c = new Float32Array(n * 3);
+  for (let i = 0; i < n; i++) c.set(rgb, i * 3);
+  geo.setAttribute('color', new THREE.BufferAttribute(c, 3));
+  return geo.index ? geo.toNonIndexed() : geo;
+}
+const plantMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.85, side: THREE.DoubleSide });
+function addMerged(parts, x, y, z, scene) {
+  const m = new THREE.Mesh(mergeGeometries(parts), plantMat);
+  m.geometry.computeVertexNormals();
+  m.position.set(x, y, z);
+  m.castShadow = true;
+  m.receiveShadow = true;
+  scene.add(m);
+}
+// Sábila: una roseta de pencas gruesas, anchas abajo y en punta, que se abren hacia afuera.
+function aloe(r, size) {
+  const parts = [];
+  const n = 13;
+  for (let i = 0; i < n; i++) {
+    const len = size * (0.55 + r() * 0.45) * (i < 4 ? 0.7 : 1);
+    const g = new THREE.ConeGeometry(0.05 * size / 0.45, len, 5, 4);
+    g.scale(1, 1, 0.38);
+    // Se curva hacia afuera: más abierta en la punta.
+    const p = g.attributes.position;
+    for (let j = 0; j < p.count; j++) {
+      const t = (p.getY(j) + len / 2) / len;
+      p.setZ(j, p.getZ(j) + t * t * len * 0.35);
+    }
+    g.translate(0, len / 2, 0);
+    g.rotateX(0.25 + (i < 4 ? 0.1 : 0.55 + r() * 0.35));
+    g.rotateY((i / n) * Math.PI * 2 + r() * 0.4);
+    const k = 0.85 + r() * 0.3;
+    parts.push(colored(g, [0.36 * k, 0.5 * k, 0.36 * k]));
+  }
+  return parts;
+}
+// Un manojo de hojas planas en una bola: la copa de una mata chiquita.
+function leafBall(r, radius, count, palette, leafSize) {
+  const parts = [];
+  for (let i = 0; i < count; i++) {
+    // Una hoja: alargada y en punta (un círculo de 6 lados, estirado).
+    const g = new THREE.CircleGeometry(0.5, 6).scale(leafSize * (0.7 + r() * 0.6), leafSize * 0.36 * (0.7 + r() * 0.6), 1);
+    g.rotateZ(r() * Math.PI);
+    g.rotateX(r() * Math.PI);
+    g.rotateY(r() * Math.PI * 2);
+    const a = r() * Math.PI * 2, e = Math.acos(1 - r() * 1.2), d = radius * Math.cbrt(0.35 + r() * 0.65);
+    g.translate(Math.cos(a) * Math.sin(e) * d, Math.cos(e) * d * 0.9, Math.sin(a) * Math.sin(e) * d);
+    parts.push(colored(g, palette[Math.floor(r() * palette.length)]));
+  }
+  return parts;
+}
+function plants(scene, clay) {
+  const r = rng(4417);
+  const pot = (x, z, rad, h, mat = clay) => solid(new THREE.CylinderGeometry(rad, rad * 0.72, h, 16), mat, x, h / 2, z, scene);
+  // Sábila en maceta, junto al muro.
+  pot(2.5, -4.45, 0.2, 0.26);
+  addMerged(aloe(r, 0.75), 2.5, 0.25, -4.45, scene);
+  // Sábila en una lata de pintura vieja.
+  const can = pot(-3.35, -4.5, 0.15, 0.3, std(0xd9d6cc, 0.5));
+  can.geometry = new THREE.CylinderGeometry(0.15, 0.15, 0.3, 18);
+  solid(new THREE.CylinderGeometry(0.152, 0.152, 0.07, 18), std(0x2f6f9a, 0.6), -3.35, 0.2, -4.5, scene);
+  addMerged(aloe(r, 0.6), -3.35, 0.29, -4.5, scene);
+  // Crotón: hojas verdes, amarillas y rojas, en una maceta grande.
+  pot(0.9, -4.4, 0.27, 0.36);
+  const croton = [[0.85, 0.7, 0.12], [0.62, 0.16, 0.08], [0.2, 0.36, 0.12], [0.75, 0.5, 0.1], [0.14, 0.28, 0.1]];
+  // Un arbusto: hojas desde el borde de la maceta, más tupido arriba.
+  addMerged([...leafBall(r, 0.3, 60, croton, 0.2), ...leafBall(r, 0.36, 70, croton, 0.22).map((g) => g.translate(0, 0.22, 0))], 0.9, 0.44, -4.4, scene);
+  // Cayena con sus flores rojas, junto a la columna.
+  pot(-6.4, -4.35, 0.25, 0.34);
+  const cay = leafBall(r, 0.42, 90, [[0.13, 0.3, 0.1], [0.17, 0.36, 0.12], [0.1, 0.24, 0.08]], 0.13);
+  for (let i = 0; i < 9; i++) {
+    const f = new THREE.ConeGeometry(0.05, 0.07, 6, 1, true);
+    const a = r() * Math.PI * 2, e = r() * 1.3, d = 0.4;
+    f.rotateX(Math.PI / 2 + (r() - 0.5));
+    f.rotateY(a);
+    f.translate(Math.cos(a) * Math.sin(e) * d, Math.cos(e) * d * 0.9, Math.sin(a) * Math.sin(e) * d);
+    cay.push(colored(f, [0.75, 0.06, 0.06]));
+  }
+  for (let i = 0; i < 4; i++) {
+    const t = new THREE.CylinderGeometry(0.008, 0.012, 0.4, 4).translate(0, 0.2, 0);
+    t.rotateZ((r() - 0.5) * 0.7); t.rotateY(r() * 6);
+    cay.push(colored(t, [0.3, 0.22, 0.14]).translate(0, -0.38, 0));
+  }
+  addMerged(cay, -6.4, 0.66, -4.35, scene);
+}
+
 // ───────────────────────────── Una azotea en Santo Domingo
 function buildAzotea(world) {
   const { scene } = world;
@@ -306,14 +397,15 @@ function buildAzotea(world) {
     v.rotation.x = (r() - 0.5) * 0.14;
   }
 
-  // Tinaco.
-  solid(new THREE.BoxGeometry(1.3, 0.9, 1.3), concrete, 6.9, 0.45, -3.9, scene);
+  // Tinaco: más cerca de la cámara y sobre una base baja (Kendry, 2026-12-11).
+  const TX = 5.7, TZ = -2.7, TB = 0.45; // dónde, y el alto de la base
+  solid(new THREE.BoxGeometry(1.2, TB, 1.2), concrete, TX, TB / 2, TZ, scene);
   const tankMat = std(0x1f3442, 0.42);
-  solid(new THREE.CylinderGeometry(0.52, 0.56, 1.15, 32), tankMat, 6.9, 1.475, -3.9, scene);
-  for (const y of [1.2, 1.5, 1.8]) solid(new THREE.TorusGeometry(0.545, 0.018, 6, 40), tankMat, 6.9, y, -3.9, scene).rotation.x = Math.PI / 2;
-  const cap = solid(new THREE.SphereGeometry(0.52, 32, 10, 0, Math.PI * 2, 0, Math.PI / 2), tankMat, 6.9, 2.05, -3.9, scene);
+  solid(new THREE.CylinderGeometry(0.52, 0.56, 1.15, 32), tankMat, TX, TB + 0.575, TZ, scene);
+  for (const y of [0.3, 0.6, 0.9]) solid(new THREE.TorusGeometry(0.545, 0.018, 6, 40), tankMat, TX, TB + y, TZ, scene).rotation.x = Math.PI / 2;
+  const cap = solid(new THREE.SphereGeometry(0.52, 32, 10, 0, Math.PI * 2, 0, Math.PI / 2), tankMat, TX, TB + 1.15, TZ, scene);
   cap.scale.y = 0.34;
-  solid(new THREE.CylinderGeometry(0.14, 0.14, 0.08, 16), tankMat, 6.9, 2.25, -3.9, scene);
+  solid(new THREE.CylinderGeometry(0.14, 0.14, 0.08, 16), tankMat, TX, TB + 1.35, TZ, scene);
 
   // Macetas con lengua de suegra, una ponchera y una cubeta.
   const clay = std(0x9c6a52, 0.9);
@@ -328,6 +420,7 @@ function buildAzotea(world) {
       blade.rotation.set((r() - 0.5) * 0.35, r() * 3, (r() - 0.5) * 0.35);
     }
   }
+  plants(scene, clay);
   solid(new THREE.CylinderGeometry(0.4, 0.31, 0.2, 24), std(0x9a5a50, 0.6), -2.7, 0.1, -0.7, scene);
   solid(new THREE.CylinderGeometry(0.17, 0.14, 0.3, 18), std(0x3f5f80, 0.6), 3.7, 0.15, -1.2, scene);
 
