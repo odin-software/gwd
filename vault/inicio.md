@@ -111,6 +111,7 @@ El nombre es provisional. La idea completa, en palabras de Kendry, está en [[vi
 - [[d-0036-energia-como-dato-y-necesidad-como-forma|D-0036 — Energía como dato, y necesidad como forma]]
 - [[d-0037-comer-es-pasar-reserva|D-0037 — Comer es pasar reserva de una cosa a un ente]]
 - [[d-0038-el-gasto-tiene-dos-partes|D-0038 — El gasto tiene dos partes, y la energía es un sistema que puede faltar]]
+- [[d-0039-en-cero-el-ente-queda-agotado|D-0039 — En cero, el ente queda agotado]] — por ahora.
 
 ## Preguntas abiertas
 
