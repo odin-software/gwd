@@ -94,3 +94,7 @@ De [[un-dia-de-clima-en-santo-domingo|Un día de clima en Santo Domingo]], 2026-
 - Los datos del despliegue de *Sceloporus magister*: cuánto dura una tanda de "lagartijas" y cada cuánto la hace (Carpenter, años 60, sin verificar).
 - Un video libre de las lagartijas del espinoso o del cabeceo del chuckwalla.
 - Cuántos pasos por segundo dan estas dos especies al caminar.
+
+## De `master`, 2026-12-11 (el Demo 3, comer)
+
+- Que un animal de sangre fría gasta más energía mientras más caliente tiene el cuerpo, y cuánto más. Dicho de memoria por Claude al proponer la energía como dato; sin verificar.
