@@ -2,7 +2,8 @@
 // 512 KB): pega lagarto.js y terrario.js en un módulo que solo importa 'three'.
 //   node hacer.mjs   →  terrario.html (para Ghost Arcade) y terrario-prueba.html (para el navegador:
 //                        el mismo, con Three.js r184 de jsdelivr); terrario-chuckwalla.html y su
-//                        -prueba, iguales pero siguiendo al chuckwalla de cerca
+//                        -prueba, iguales pero siguiendo al chuckwalla (2.2 veces),
+//                        y terrario-chuckwalla-cerca.html y su -prueba (3.2 veces)
 
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -54,6 +55,16 @@ const chuck = final
   .replace('<title>GWD — terrario de lagartos</title>', '<title>GWD — terrario, siguiendo al chuckwalla</title>');
 if (chuck === final || (chuck.match(/chuckwalla', acerca: 2.2|default: 'chuckwalla'|default: 2.2/g) || []).length !== 3) throw new Error('no se pudo armar el del chuckwalla');
 writeFileSync(join(aqui, 'terrario-chuckwalla.html'), chuck);
+// Y uno más de cerca (Kendry: "un close up un poco más").
+const cerca = chuck.replace("acerca: 2.2 }", "acerca: 3.2 }").replace("max: 4, default: 2.2, label", "max: 4, default: 3.2, label")
+  .replace('siguiendo al chuckwalla</title>', 'el chuckwalla de cerca</title>');
+if ((cerca.match(/3\.2/g) || []).length !== 2) throw new Error('no se pudo armar el de cerca');
+writeFileSync(join(aqui, 'terrario-chuckwalla-cerca.html'), cerca);
+writeFileSync(join(aqui, 'terrario-chuckwalla-cerca-prueba.html'), cerca.replace('</style>\n', `</style>
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.184.0/build/three.module.js" } }
+</script>
+`));
 writeFileSync(join(aqui, 'terrario-chuckwalla-prueba.html'), chuck.replace('</style>\n', `</style>
 <script type="importmap">
 { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.184.0/build/three.module.js" } }

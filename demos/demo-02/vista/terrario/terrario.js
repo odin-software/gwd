@@ -238,12 +238,16 @@ const foco = new THREE.Vector3();
 const quiere = new THREE.Vector3();
 function seguir(deUna) {
   const quien = P().sigue === 'espinoso' ? lagartos.espi : lagartos.chuck;
-  const medio = quien === lagartos.espi ? 0.11 : 0.17; // media cabeza más medio cuerpo, hacia atrás
+  // Hacia atrás desde la cabeza: hasta el medio del cuerpo de lejos; de cerca, menos, para que la
+  // cabeza nunca se salga del cuadro (lo que se corta es la cola).
+  const z = Math.max(1, Number(P().acerca) || 1);
+  const largo = quien === lagartos.espi ? 0.245 : 0.4;
+  const medio = largo * THREE.MathUtils.clamp(0.42 - (z - 2.2) * 0.17, 0.25, 0.42);
   quiere.copy(quien.cabeza);
   quiere.x += Math.sin(quien.rumbo) * medio;
   quiere.z += Math.cos(quien.rumbo) * medio;
   if (deUna) foco.copy(quiere);
-  else foco.lerp(quiere, 1 - Math.exp(-PASO * 2.5));
+  else foco.lerp(quiere, 1 - Math.exp(-PASO * (1 + 1.5 * z)));
 }
 
 // --- Las tres cámaras, sin perspectiva; cada una ve exactamente su cara de la caja.

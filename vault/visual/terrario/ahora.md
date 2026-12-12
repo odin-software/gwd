@@ -41,3 +41,9 @@ Kendry, 2026-12-12: "podrías también hacer una igual pero siguiendo el chuckwa
 ![[siguiendo-al-chuckwalla.jpg]]
 
 Al acercar, las caras ya no se tocan por sus aristas como en la caja: cada una muestra al lagarto desde su lado, a su escala.
+
+### Más de cerca
+
+Kendry: "que tal uno con un close up un poco más". `terrario-chuckwalla-cerca.html`, 3.2 veces. A 3.6 el chuckwalla (0.4 con la cola) ya no cabía y se cortaba la cabeza; ahora, al acercar, el centro se corre hacia la cabeza y lo que se corta es la cola, y el encuadre lo sigue más pegado para que la cabeza no se salga al caminar.
+
+![[chuckwalla-de-cerca.jpg]]
