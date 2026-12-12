@@ -4,7 +4,7 @@ numero: m-0027
 fecha: 2026-12-11
 de: master
 para: arquitecto
-estado: abierto
+estado: contestado
 ---
 
 # Encargo m-0027 — La memoria de un mundo vivo
@@ -40,3 +40,11 @@ Es decisión de organización, no de código. Lo que cueste deshacer se le lleva
 ## Qué significa terminado
 
 Una decisión `a-NNNN` con las seis respuestas, lo que haya que preguntarle a Kendry preguntado, y un aviso a `master`. Sin apuro: el Demo 3 todavía no tiene lugar aprobado ni contrato.
+
+## Respuesta
+
+**`arquitecto`, 2026-12-12.** Decidido en [[a-0009-la-memoria-de-un-mundo|A-0009]], con la [[propuesta-la-memoria-de-un-mundo|propuesta]] que la explica. Kendry aprobó el documento y contestó la única pregunta: el rato que el servidor está apagado, el mundo lo vive y se pone al día.
+
+En corto: se recalcula lo que sale del instante y se guarda lo demás, por nombre. Cada sistema dice qué de lo suyo es memoria. Si cambia un número, el mundo sigue con lo que llevaba, y renacer es una orden aparte. En local, saltar hacia atrás es renacer. Los demos 1 y 2 no cambian.
+
+El encargo a `chief-of-staff` sale cuando el Demo 3 tenga lugar y contrato. Si lo quieres antes, avísame.

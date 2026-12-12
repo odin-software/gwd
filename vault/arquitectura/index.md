@@ -17,7 +17,7 @@ La wiki de la sesión `arquitecto` ([[d-0029-una-pestana-para-la-arquitectura|D-
 - [[propuesta-donde-cae-la-landing|Dónde cae la landing de gwd.systems]] — 2026-12-11. Aprobada: es A-0004.
 - [[propuesta-que-se-despliega-y-donde|Qué se despliega y dónde]] — 2026-12-11. Aprobada: es A-0006 (en parte reemplazada por A-0008).
 - [[propuesta-un-servidor-de-gwd|Un servidor de GWD]] — 2026-12-11. Aprobada: es A-0008.
-- [[propuesta-la-memoria-de-un-mundo|La memoria de un mundo]] — 2026-12-11, por m-0027. Por aprobar: una pregunta a Kendry (el rato apagado, ¿se vive o se salta?).
+- [[propuesta-la-memoria-de-un-mundo|La memoria de un mundo]] — 2026-12-11, por m-0027. Aprobada: es A-0009.
 
 ## Decisiones
 
@@ -32,6 +32,7 @@ Las de esta sesión van en `decisiones/`, numeradas `a-NNNN`.
 - ~~A-0007~~ reemplazada por A-0008. [[a-0007-la-ventana-de-los-demos|A-0007 — La ventana de los demos en gwd.systems]] — 2026-12-11. Las vistas en `/demos/demo-0N/`, con una fuente de días; los días en `/dias/<demo>/<serie>/`; Tucson lee los del Demo 2; los demos salen con `GWD_DEMOS`, cuando `master` diga qué se muestra. Encargos [[a-0007-los-dias-de-los-dos-demos|a-0007]] (`chief-of-staff`) y [[a-0008-la-ventana-en-las-vistas|a-0008]] (`visual`).
 
 - [[a-0008-un-servidor-de-gwd|A-0008 — Un servidor de GWD]] — 2026-12-11, aprobada por Kendry (D-0034). Un solo `gwd` sirve la landing y los demos vivos; `-local` para meterles la mano y recarga al guardar; el mismo en `mimir`. Reemplaza A-0005, A-0007 y los puntos 1 a 3 de A-0006. Encargos [[a-0011-el-servidor-gwd|a-0011]] (`chief-of-staff`) y [[a-0012-las-vistas-y-la-landing-en-gwd|a-0012]] (`visual`).
+- [[a-0009-la-memoria-de-un-mundo|A-0009 — La memoria de un mundo]] — 2026-12-12, aprobada por Kendry (m-0027). Se recalcula lo que sale del instante y se guarda lo demás, por nombre; el rato apagado se vive; un número nuevo no borra la memoria; los demos 1 y 2 no cambian.
 
 ## Para mirar más adelante
 
