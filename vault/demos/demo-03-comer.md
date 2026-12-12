@@ -7,7 +7,9 @@ estado: en definición
 
 # Demo 3 — Comer
 
-En definición con Kendry desde el 2026-12-11. Falta el lugar, que investiga `chief-of-staff` ([[m-0026-un-pastizal-con-epoca-seca|m-0026]]).
+En definición con Kendry desde el 2026-12-11. El lugar es la sabana del Top End, junto a Darwin, con el ualabí ágil y el ganso urraca ([[la-sabana-de-darwin|La sabana de Darwin]]), a falta de que Kendry lea la ficha y lo vea con `visual`.
+
+**Fuera a propósito:** el fuego y la inundación simulada ([[d-0041-el-top-end-sin-fuego-ni-inundacion|D-0041]]).
 
 ## Qué demuestra
 
@@ -30,13 +32,16 @@ La cadena: llueve, la planta crece, el ente se la come, queda menos, el ente va 
 
 - La energía es un sistema que puede faltar: el Demo 2 tiene que seguir corriendo igual sin él ([[d-0038-el-gasto-tiene-dos-partes|D-0038]]).
 - Son 4 o 5 entes. Lectura de Claude: dos clases, varios de cada una, todos comiendo plantas.
-- Otro lugar: un pastizal o sabana con época seca marcada.
+- Otro lugar: el Top End. El agua es parte del lugar, fija; junto a ella hay una planta que no se seca.
 - Corre vivo, sin días calculados ([[d-0034-un-demo-es-una-sola-cosa-y-esta-vivo|D-0034]]).
 
 ## Lo que falta
 
-- El lugar, las plantas y los entes (m-0026).
-- Cómo guarda el mundo su memoria cuando el servidor se reinicia. Le toca a `arquitecto`.
+- Si la planta tiene una reserva o dos, verde y seca (toca D-0037).
+- El rincón exacto.
+- Un ente que se va del rincón y vuelve (el ganso).
+- Que la noche se vea: el ualabí come de noche. Con `visual`.
+- Cómo guarda el mundo su memoria: encargo [[m-0027-la-memoria-de-un-mundo-vivo|m-0027]] a `arquitecto`.
 - "Quién toma qué" con más de dos entes.
 - El contrato y las reglas escritas una por una.
 - Nacer y morir quedan para después.
