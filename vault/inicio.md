@@ -107,6 +107,7 @@ El nombre es provisional. La idea completa, en palabras de Kendry, está en [[vi
 - [[d-0033-la-portada-es-un-mundo-con-clima-de-verdad|D-0033 — La portada de gwd.systems es un mundo, con el clima de verdad]]
 - [[d-0034-un-demo-es-una-sola-cosa-y-esta-vivo|D-0034 — Un demo es una sola cosa, y está vivo]]
 - [[d-0035-el-demo-3-es-comer|D-0035 — El Demo 3 es comer]]
+- [[d-0036-energia-como-dato-y-necesidad-como-forma|D-0036 — Energía como dato, y necesidad como forma]]
 
 ## Preguntas abiertas
 
