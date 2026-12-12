@@ -1,0 +1,5 @@
+# Lo que juntar.sh copia para meterlo en el binario, y el binario de gwd -local.
+contenido/*
+!contenido/.gitkeep
+.bin/
+gwd-linux-amd64

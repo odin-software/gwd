@@ -1,0 +1,227 @@
+package servidor
+
+import (
+	"bufio"
+	"io/fs"
+	"net/http"
+	"net/http/httptest"
+	"os"
+	"strings"
+	"testing"
+	"testing/fstest"
+	"time"
+)
+
+// repo es el repositorio de verdad (las configuraciones y las vistas), con una landing de
+// mentira encima: así la prueba no depende de haber corrido pnpm build.
+type capas []fs.FS
+
+func (c capas) Open(n string) (fs.File, error) {
+	var err error
+	for _, f := range c {
+		var a fs.File
+		if a, err = f.Open(n); err == nil {
+			return a, nil
+		}
+	}
+	return nil, err
+}
+
+func repo() fs.FS {
+	return capas{fstest.MapFS{
+		"landing/dist/index.html":          {Data: []byte("<!doctype html><html><head>\n<title>GWD</title></head><body><p>hola</p></body></html>")},
+		"landing/dist/assets/index-ab1.js": {Data: []byte("console.log(1)")},
+		"landing/dist/notas.md":            {Data: []byte("# del vault")},
+		"landing/dist/dias/x.csv":          {Data: []byte("a,b")},
+	}, os.DirFS("..")}
+}
+
+func nuevo(t *testing.T, local bool) http.Handler {
+	t.Helper()
+	s, err := Nuevo(repo(), Opciones{Local: local, Oculto: true, Hosts: []string{"gwd.systems", "100.101.102.103", "mimir-falso.tail.ts.net"}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	return s
+}
+
+func pedir(h http.Handler, metodo, ruta string, cab map[string]string) *httptest.ResponseRecorder {
+	var cuerpo *strings.Reader
+	if metodo == "POST" {
+		cuerpo = strings.NewReader(`{"orden":"pausar"}`)
+	} else {
+		cuerpo = strings.NewReader("")
+	}
+	r := httptest.NewRequest(metodo, ruta, cuerpo)
+	r.Host = "127.0.0.1:8120"
+	if metodo == "POST" {
+		r.Header.Set("Content-Type", "application/json")
+	}
+	for k, v := range cab {
+		if k == "Host" {
+			r.Host = v
+		} else {
+			r.Header.Set(k, v)
+		}
+	}
+	w := httptest.NewRecorder()
+	h.ServeHTTP(w, r)
+	return w
+}
+
+// Las rutas de A-0008, y nada más.
+func TestRutas(t *testing.T) {
+	h := nuevo(t, false)
+	bien := []string{"/", "/assets/index-ab1.js", "/robots.txt", "/demos/demo-1/", "/demos/demo-2/", "/demos/demo-1/main.js",
+		"/demos/demo-2/lugar.json", "/motor/vista/cielo.js", "/demos/demo-1/estado", "/demos/demo-2/estado",
+		"/demos/demo-1/dia?fecha=2026-08-15", "/demos/demo-1/dia-cerca?fecha=2026-08-15",
+		"/demos/demo-2/dia-cosas?fecha=2026-01-15", "/demos/demo-2/dia-entes?fecha=2026-01-15"}
+	for _, ruta := range bien {
+		if w := pedir(h, "GET", ruta, nil); w.Code != 200 {
+			t.Errorf("%s: %d", ruta, w.Code)
+		}
+	}
+	mal := []string{"/notas.md", "/dias/x.csv", "/CLAUDE.md", "/vault/inicio.md", "/demos/", "/demos/demo-1/LEEME.md",
+		"/demos/demo-1/servir.sh", "/demos/demo-2/prueba-lagartos.html", "/demos/demo-2/herramientas/lugar.py",
+		"/demos/demo-2/pruebas/cielo/x.png", "/demos/demo-1/contrato/dia-de-ejemplo.csv", "/demos/demo-1/lugar.json",
+		"/motor/vista/servir.py", "/motor/go.mod", "/demos/demo-01/sim/config/lugar.json", "/servidor/go.mod",
+		"/motor/vista/%2e%2e/%2e%2e/CLAUDE.md", "/demos/demo-1/..%2f..%2fCLAUDE.md", "/__gwd/recarga"}
+	for _, ruta := range mal {
+		if w := pedir(h, "GET", ruta, nil); w.Code != http.StatusNotFound {
+			t.Errorf("%s: %d (esperaba 404)", ruta, w.Code)
+		}
+	}
+	if w := pedir(h, "GET", "/demos/demo-1", nil); w.Code != http.StatusMovedPermanently || w.Header().Get("Location") != "/demos/demo-1/" {
+		t.Errorf("/demos/demo-1 sin barra: %d %q", w.Code, w.Header().Get("Location"))
+	}
+	w := pedir(h, "GET", "/robots.txt", nil)
+	if !strings.Contains(w.Body.String(), "Disallow: /") || w.Header().Get("X-Robots-Tag") == "" {
+		t.Errorf("oculto: %q %v", w.Body, w.Header())
+	}
+	if w := pedir(h, "GET", "/assets/index-ab1.js", nil); !strings.Contains(w.Header().Get("Cache-Control"), "immutable") {
+		t.Errorf("assets sin caché larga: %v", w.Header())
+	}
+}
+
+// Sin -local no hay órdenes (404, no 403), ni recarga, ni nada agregado a la página.
+func TestPublicoNoTieneOrden(t *testing.T) {
+	h := nuevo(t, false)
+	for _, d := range []string{"demo-1", "demo-2"} {
+		for _, m := range []string{"POST", "OPTIONS"} {
+			if w := pedir(h, m, "/demos/"+d+"/orden", nil); w.Code != http.StatusNotFound {
+				t.Errorf("%s /demos/%s/orden: %d", m, d, w.Code)
+			}
+		}
+	}
+	if b := pedir(h, "GET", "/", nil).Body.String(); strings.Contains(b, "GWD_LOCAL") || strings.Contains(b, "__gwd") {
+		t.Errorf("en público la página trae lo de local: %s", b)
+	}
+}
+
+// Con -local: órdenes, GWD_LOCAL al principio del head y la recarga al final del body.
+func TestLocal(t *testing.T) {
+	s, err := Nuevo(repo(), Opciones{Local: true})
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, d := range []string{"demo-1", "demo-2"} {
+		// La landing en / manda órdenes a los demos: mismo host.
+		if w := pedir(s, "POST", "/demos/"+d+"/orden", map[string]string{"Origin": "http://127.0.0.1:8120"}); w.Code != 200 {
+			t.Errorf("orden a %s: %d %s", d, w.Code, w.Body)
+		}
+	}
+	for _, ruta := range []string{"/", "/demos/demo-1/", "/demos/demo-2/"} {
+		b := pedir(s, "GET", ruta, nil).Body.String()
+		i, j := strings.Index(b, scriptLocal), strings.Index(b, "<script")
+		if i < 0 || i != j || !strings.Contains(b, scriptRecarga+"</body>") {
+			t.Errorf("%s: falta lo de local en su sitio: %.300s", ruta, b)
+		}
+	}
+	if !strings.HasPrefix(string(conLocal([]byte("<p>sin head"))), scriptLocal) {
+		t.Error("sin <head>, GWD_LOCAL va al principio")
+	}
+
+	// La recarga: una página escucha y le llega el aviso.
+	srv := httptest.NewServer(s)
+	defer srv.Close()
+	r, err := http.Get(srv.URL + "/__gwd/recarga")
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer r.Body.Close()
+	lec := bufio.NewReader(r.Body)
+	if l, _ := lec.ReadString('\n'); !strings.HasPrefix(l, "retry:") {
+		t.Fatalf("primero va retry: %q", l)
+	}
+	listo := make(chan string, 1)
+	go func() {
+		for {
+			l, err := lec.ReadString('\n')
+			if err != nil || strings.HasPrefix(l, "data:") {
+				listo <- l
+				return
+			}
+		}
+	}()
+	time.Sleep(50 * time.Millisecond)
+	s.Recargar()
+	select {
+	case l := <-listo:
+		if l != "data: recarga\n" {
+			t.Errorf("aviso: %q", l)
+		}
+	case <-time.After(3 * time.Second):
+		t.Fatal("no llegó la recarga")
+	}
+}
+
+// La guardia de Host y Origin (motor/taller), delante de todo: en mimir el nombre es gwd.systems.
+func TestHostYOrigen(t *testing.T) {
+	h := nuevo(t, true)
+	casos := []struct {
+		host, origen string
+		codigo       int
+	}{
+		{"127.0.0.1:8120", "", 200},
+		{"localhost:8120", "http://localhost:8120", 200},
+		{"gwd.systems", "", 200},
+		{"gwd.systems", "https://gwd.systems", 200},
+		{"100.101.102.103:8120", "", 200},
+		{"Mimir-Falso.tail.ts.net.:8120", "http://mimir-falso.tail.ts.net:8120", 200},
+		{"malo.example", "", 403},
+		{"127.0.0.1:8120", "https://malo.example", 403},
+		{"127.0.0.1:8120", "null", 403},
+	}
+	for _, c := range casos {
+		for _, m := range []string{"GET", "POST"} {
+			ruta := "/demos/demo-1/estado"
+			if m == "POST" {
+				ruta = "/demos/demo-1/orden"
+			}
+			w := pedir(h, m, ruta, map[string]string{"Host": c.host, "Origin": c.origen})
+			if w.Code != c.codigo {
+				t.Errorf("%s %s, Host %q, Origin %q: %d, esperaba %d", m, ruta, c.host, c.origen, w.Code, c.codigo)
+			}
+		}
+	}
+}
+
+// Qué cambio hace qué en gwd -local.
+func TestClase(t *testing.T) {
+	for ruta, c := range map[string]string{
+		"motor/clima/clima.go":                "go",
+		"servidor/gwd.go":                     "go",
+		"demos/demo-02/sim/config/entes.json": "go",
+		"demos/demo-02/contrato/lugar.json":   "go",
+		"demos/demo-01/vista/main.js":         "vista",
+		"motor/vista/cielo.js":                "vista",
+		"landing/src/main.js":                 "landing",
+		"landing/index.html":                  "landing",
+		"landing/LEEME.md":                    "",
+		"demos/demo-01/sim/LEEME.md":          "",
+	} {
+		if got := clase(ruta); got != c {
+			t.Errorf("%s: %q, esperaba %q", ruta, got, c)
+		}
+	}
+}
