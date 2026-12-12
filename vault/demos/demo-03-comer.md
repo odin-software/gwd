@@ -1,0 +1,42 @@
+---
+tipo: demo
+numero: 3
+fecha: 2026-12-11
+estado: en definición
+---
+
+# Demo 3 — Comer
+
+En definición con Kendry desde el 2026-12-11. Falta el lugar, que investiga `chief-of-staff` ([[m-0026-un-pastizal-con-epoca-seca|m-0026]]).
+
+## Qué demuestra
+
+El primer mundo donde un [[ente|ente]] le cambia algo al mundo y el mundo se lo devuelve, y el primero con memoria: cuánta planta queda depende de lo que pasó ayer ([[d-0035-el-demo-3-es-comer|D-0035]]).
+
+La cadena: llueve, la planta crece, el ente se la come, queda menos, el ente va a otro sitio o espera.
+
+## La forma, aprobada
+
+| Qué | Cómo queda | Decisión |
+|---|---|---|
+| El dato del ente | `energía`, una reserva. El hambre es lo que el ente nota cuando anda baja. | [[d-0036-energia-como-dato-y-necesidad-como-forma\|D-0036]] |
+| Necesidad | Una forma, no un sistema: un dato, su margen y qué lo sacia. Calor y energía son los dos casos. | [[d-0036-energia-como-dato-y-necesidad-como-forma\|D-0036]] |
+| Lo que se come | Una cosa con su reserva. Comer pasa reserva de la cosa al ente, convertida con un número. Crecer la sube con agua y sol. | [[d-0037-comer-es-pasar-reserva\|D-0037]] |
+| El gasto | Estar vivo (número por clase, curva por calor del cuerpo) y hacer (costo por acción). | [[d-0038-el-gasto-tiene-dos-partes\|D-0038]] |
+| En cero | El ente queda `agotado`: solo va, despacio, a lo más cercano que se coma. Nadie muere. Por ahora. | [[d-0039-en-cero-el-ente-queda-agotado\|D-0039]] |
+| La lista | Es de cada clase de ente, y una necesidad puede estar dos veces con márgenes distintos. | [[d-0040-la-lista-es-de-cada-clase-de-ente\|D-0040]] |
+
+## Condiciones
+
+- La energía es un sistema que puede faltar: el Demo 2 tiene que seguir corriendo igual sin él ([[d-0038-el-gasto-tiene-dos-partes|D-0038]]).
+- Son 4 o 5 entes. Lectura de Claude: dos clases, varios de cada una, todos comiendo plantas.
+- Otro lugar: un pastizal o sabana con época seca marcada.
+- Corre vivo, sin días calculados ([[d-0034-un-demo-es-una-sola-cosa-y-esta-vivo|D-0034]]).
+
+## Lo que falta
+
+- El lugar, las plantas y los entes (m-0026).
+- Cómo guarda el mundo su memoria cuando el servidor se reinicia. Le toca a `arquitecto`.
+- "Quién toma qué" con más de dos entes.
+- El contrato y las reglas escritas una por una.
+- Nacer y morir quedan para después.

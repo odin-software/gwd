@@ -27,6 +27,7 @@ El nombre es provisional. La idea completa, en palabras de Kendry, está en [[vi
 - [[demo-02-contrato|Demo 2 — El contrato]] — versión 3.
 - [[demo-02-reglas-del-calor-de-las-cosas|Demo 2 — Las reglas del calor de las cosas]] — forma aprobada; números provisionales hasta verlos correr.
 - [[demo-02-reglas-de-notar-y-reaccionar|Demo 2 — Las reglas de notar y reaccionar]] — forma aprobada; números provisionales hasta verlos correr.
+- [[demo-03-comer|Demo 3 — Comer]] — en definición: la forma está aprobada; falta el lugar.
 
 ## Encargos
 
@@ -112,6 +113,7 @@ El nombre es provisional. La idea completa, en palabras de Kendry, está en [[vi
 - [[d-0037-comer-es-pasar-reserva|D-0037 — Comer es pasar reserva de una cosa a un ente]]
 - [[d-0038-el-gasto-tiene-dos-partes|D-0038 — El gasto tiene dos partes, y la energía es un sistema que puede faltar]]
 - [[d-0039-en-cero-el-ente-queda-agotado|D-0039 — En cero, el ente queda agotado]] — por ahora.
+- [[d-0040-la-lista-es-de-cada-clase-de-ente|D-0040 — La lista es de cada clase de ente, y una necesidad puede estar dos veces]]
 
 ## Preguntas abiertas
 
