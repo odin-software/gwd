@@ -43,6 +43,7 @@ El nombre es provisional. La idea completa, en palabras de Kendry, está en [[vi
 - [[m-0008-conectar-la-vista-a-la-simulacion|Encargo m-0008 — Conectar la vista a la simulación]] — de `master` para `visual`. Cerrado: la vista lee la simulación.
 - [[m-0013-como-se-ve-el-demo-2|Encargo m-0013 — Cómo se ve el Demo 2, y el archivo del lugar]] — de `master` para `visual`. Abierto.
 - [[m-0015-el-vault-en-el-celular|Encargo m-0015 — Ver el vault desde el celular]] — de `master` para `chief-of-staff`. Cerrado: [[lector-del-vault|El lector del vault]], en http://rambo-studio.taila7c6cd.ts.net:8125/.
+- [[m-0028-la-prueba-de-lagartos-en-una-caja|Encargo m-0028 — La prueba de lagartos en una caja, como terrario]] — de `master` para `visual`. Abierto.
 - [[m-0027-la-memoria-de-un-mundo-vivo|Encargo m-0027 — La memoria de un mundo vivo]] — de `master` para `arquitecto`. Cerrado: se guarda lo que no sale del instante, y el rato apagado se vive (A-0009).
 - [[m-0026-un-pastizal-con-epoca-seca|Encargo m-0026 — Un pastizal con época seca]] — de `master` para `chief-of-staff`. Contestado: [[la-sabana-de-darwin|La sabana de Darwin]] (Top End, ualabí ágil y ganso urraca). Cinco decisiones por tomar con Kendry.
 - [[m-0025-la-noche-se-ve-y-la-pagina-dice-menos|Encargo m-0025 — La noche se ve, y la página dice menos]] — de `master` para `visual`. Abierto.
@@ -116,6 +117,7 @@ El nombre es provisional. La idea completa, en palabras de Kendry, está en [[vi
 - [[d-0039-en-cero-el-ente-queda-agotado|D-0039 — En cero, el ente queda agotado]] — por ahora.
 - [[d-0040-la-lista-es-de-cada-clase-de-ente|D-0040 — La lista es de cada clase de ente, y una necesidad puede estar dos veces]]
 - [[d-0041-el-top-end-sin-fuego-ni-inundacion|D-0041 — El Demo 3 es el Top End, sin fuego ni inundación]]
+- [[d-0042-la-prueba-de-lagartos-en-una-caja|D-0042 — El primer experimento físico: la prueba de lagartos en una caja, como terrario]]
 
 ## Preguntas abiertas
 
