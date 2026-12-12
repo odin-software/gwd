@@ -19,7 +19,19 @@ Un programa de mapeo de proyección y VJ para presentaciones en vivo, hecho con 
 - **Estado:** el repositorio Community está archivado desde el 18 de mayo de 2026, con 32 commits y 11 estrellas. El sitio ofrece dos programas, Studio y Pro, y dice que son gratis; el repositorio dice que Pro es de pago. Las dos páginas no coinciden.
 - **Cuidado con la red:** al abrir levanta dos servidores, puertos 9001 y 9002, que escuchan en `0.0.0.0`. Choca con [[d-0018-lo-que-se-prueba-se-ve-por-tailscale|D-0018]].
 
+## Lo que entra en vivo (segunda lectura, 2026-12-12)
+
+Kendry señaló que las noticias del sitio hablaban de algo en vivo. Leídos el [blog](https://ghostarcade.live/blog), el [registro de cambios](https://ghostarcade.live/changelog) y la [guía de páginas de Three.js](https://ghostarcade.live/docs/contribute/threejs). Corrige lo dicho arriba: sí hay entradas vivas.
+
+- **Datos en vivo (DataHub, Pro 2.3.0, 12 de diciembre de 2026).** Recibe datos de "any JSON API, a WebSocket or server-sent event stream, an MQTT broker", o de un archivo. Mueven controles, capas de datos y shaders. Son datos, no imagen. El `gwd` ya emite el mundo por ese mismo tipo de flujo.
+- **Una página de Three.js como capa (Pro).** Un solo archivo HTML con todo adentro, de hasta 512 KB. Three.js lo pone el programa (revisión 184). No puede cargar nada de la red: "no fetch, textures, fonts or models from a URL". Pro abre la página en una ventana oculta y pasa sus cuadros.
+- **Captura de ventana y de pantalla en macOS** (cambios de la 2.1.5, 21 de octubre de 2026). Sigue a la ventana si se mueve. Las páginas no dicen que sirva para mapear un navegador; es lectura de Claude que sí.
+- **Cámaras, Kinect v1, y entrada por Spout** (Windows) y Syphon (Mac). Lo del NDI no coincide entre páginas.
+- **No hay** capa de página web por dirección ni navegador embebido.
+
 ## Sin verificar
 
-- Si la capa "escena de Three.js" puede cargar una escena que lee datos en vivo.
+- Si la captura de ventana sirve para mapear una página nuestra corriendo en el navegador.
+- Si los datos del DataHub pueden llegar a una página de Three.js cargada como capa.
+- Si la edición Studio, la que no pide tarjeta gráfica moderna, trae la capa de página y la captura.
 - Si Studio o Pro reciben imagen por Syphon o NDI; las páginas solo hablan de salida.
