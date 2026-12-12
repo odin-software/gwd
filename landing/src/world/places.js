@@ -1,7 +1,8 @@
 import * as THREE from 'three';
-import { mergeGeometries, mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
+import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
 import { lerp, smooth } from './ruido.js';
 import { crearVivo } from './vivo.js';
+import { crearPalmas } from './palma.js';
 
 // Azar con semilla: el mismo lugar se construye siempre igual.
 function rng(seed) {
@@ -132,35 +133,6 @@ function contactTexture() {
   g.fillStyle = grad;
   g.fillRect(0, 0, 8, 64);
   return new THREE.CanvasTexture(c);
-}
-
-// Una palma: tronco y penca por penca, cada una caída por su peso.
-function palmGeometry(H, R, seed) {
-  const r = rng(seed);
-  const parts = [];
-  const trunk = new THREE.CylinderGeometry(0.12, 0.2, H, 7, 1);
-  trunk.translate(0, H / 2, 0);
-  parts.push(paint(trunk, [0.5, 0.45, 0.38]));
-  const n = 19;
-  for (let i = 0; i < n; i++) {
-    const len = R * (0.75 + r() * 0.35);
-    const g = new THREE.PlaneGeometry(len, len * 0.15, 10, 2);
-    const p = g.attributes.position;
-    const lift = 0.1 + r() * 1.1, droop = 0.6 + r() * 0.7;
-    for (let j = 0; j < p.count; j++) {
-      const X = p.getX(j) + len / 2;
-      const t = X / len;
-      const W = p.getY(j) * (0.2 + 0.8 * Math.sin(Math.PI * Math.min(1, t * 0.96 + 0.04)));
-      const y = lift * t * len * 0.5 - droop * t * t * len * 0.85 - Math.abs(W) * 0.45;
-      p.setXYZ(j, X * (1 - 0.18 * t * droop), y, W);
-    }
-    g.rotateY((i / n) * Math.PI * 2 + r() * 0.5);
-    g.translate(0, H, 0);
-    parts.push(paint(g, [0.2, 0.36, 0.17], 0.5, r));
-  }
-  const geo = mergeGeometries(parts);
-  geo.computeVertexNormals();
-  return geo;
 }
 
 // Fachadas: ventanas de día y, de noche, algunas encendidas.
@@ -430,23 +402,20 @@ function buildAzotea(world) {
   }
   scene.add(trees);
 
-  // Palmas entre las casas, y una palma real pegada a la azotea.
-  const palmMat = new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide });
-  const P = 300;
-  const palms = new THREE.InstancedMesh(palmGeometry(11, 3.4, 5), palmMat, P);
-  for (let i = 0; i < P; i++) {
+  // Palmas entre las casas, y una grande pegada a la azotea: la palma de coco del Demo 1, que se
+  // ve y se mueve como allá (palma.js).
+  const lejos = [];
+  for (let i = 0; i < 300; i++) {
     const sc = 0.8 + r() * 0.6;
-    o.position.set((r() - 0.5) * 1700, G, -24 - Math.pow(r(), 1.2) * 430);
-    o.scale.set(sc, sc * (0.9 + r() * 0.5), sc);
-    o.rotation.set((r() - 0.5) * 0.12, r() * 6, (r() - 0.5) * 0.12);
-    o.updateMatrix();
-    palms.setMatrixAt(i, o.matrix);
+    const x = (r() - 0.5) * 1700, z = -24 - Math.pow(r(), 1.2) * 430;
+    lejos.push({ x, y: G, z, alto: 11 * sc * (0.9 + r() * 0.5), radio: 3.4 * sc });
+    r(); r(); r(); // los tres sorteos del giro de antes, para no mover nada más
   }
-  scene.add(palms);
-  const royal = new THREE.Mesh(palmGeometry(28.5, 3.9, 9), palmMat);
-  royal.position.set(10.8, G, -13.5);
-  royal.castShadow = true;
-  scene.add(royal);
+  const palmas = crearPalmas(lejos, { semilla: 5 });
+  const grande = crearPalmas([{ x: 10.8, y: G, z: -13.5, alto: 28.5, radio: 3.9 }], { semilla: 9, sombra: true });
+  scene.add(...palmas.mallas, ...grande.mallas);
+  let antes = null;
+  const hacia = new THREE.Vector3();
 
   return {
     update(s) {
@@ -460,8 +429,12 @@ function buildAzotea(world) {
       seaU.uTime.value = s.seconds;
       for (const kd of kinds) kd.mat.emissiveIntensity = 1.6 * smooth(0.45, 0.06, day);
       wet.material.opacity = 0.34 * s.wet;
-      royal.rotation.z = Math.sin(s.seconds * 0.7) * 0.006 * (0.4 + s.wind);
-      royal.rotation.x = Math.sin(s.seconds * 0.53 + 1) * 0.004 * (0.4 + s.wind);
+      // Las palmas: el viento del mundo, hacia donde sopla (s.from es de donde viene).
+      const dt = antes === null ? 0 : Math.max(0, Math.min(0.1, s.seconds - antes));
+      antes = s.seconds;
+      world.dir((s.from * Math.PI) / 180, 0, hacia).negate();
+      palmas.actualizar(s.dato, dt, hacia.x, hacia.z);
+      grande.actualizar(s.dato, dt, hacia.x, hacia.z);
 
       // Ropa: cuelga de arriba, se inclina con la brisa y ondea.
       const t = s.seconds;
