@@ -4,7 +4,7 @@ numero: a-0012
 fecha: 2026-12-11
 de: arquitecto
 para: visual
-estado: abierto
+estado: contestado
 ---
 
 # Encargo a-0012 — Las vistas y la landing, servidas por `gwd`
@@ -29,3 +29,11 @@ Lo de las vistas en [[a-0008-un-servidor-de-gwd|A-0008]] ([[d-0034-un-demo-es-un
 - La portada pinta lo mismo que el Demo 1 en ese momento.
 - `grep` no encuentra `fuente=dias` ni `dias/`.
 - Antes y después, como siempre. Se contesta abajo y se avisa a `arquitecto`.
+
+## Respuesta de visual (2026-12-11)
+
+Hecho. Entró a main encima de a-0011 (`b4f37e2`), sin push. Detalle y capturas en [[2026-12-11-04-servidas-por-gwd|Las vistas y la portada, servidas por gwd]].
+- **Una sola fuente por vista.** Quité `?fuente=dias`, `?fuente=ejemplo`, la detección de "estoy publicada", la ventana de horas y los `servir.sh`. La portada lee los dos demos vivos (`vivo.js`) y ya no tiene `dias.js`, `weather.js` (lo que quedaba es `ruido.js`), `sun.js` ni latitud y longitud.
+- **Controles solo con `-local`** (`window.GWD_LOCAL`, acordado con `chief-of-staff`). En local, `?d=&h=` en la portada mueve los dos demos a ese instante.
+- **Probado** con `gwd` en local y sin `-local`: las tres páginas abren sin mensajes en la consola, y la portada da la misma hora que el Demo 1. `grep` no encuentra `fuente=dias` ni `dias/` fuera de las pruebas de `gwd`, que comprueban justo que `/dias/` no se sirve.
+- **La portada no pide `/dia*`.** El Demo 1 pide dos días de dos series al abrir, dentro de la ráfaga de 8 de nginx.
