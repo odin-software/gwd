@@ -10,7 +10,9 @@ La prueba de lagartos dentro de una caja, vista por tres caras ([[d-0042-la-prue
 
 ## La caja
 
-Kendry, 2026-12-12: "una caja de 1 de alto y 2 de ancho basicamente, asi es una cara, la otra es 1,1 y la de arriba es tambien como 1:2". Es decir: 2 de ancho, 1 de fondo, 1 de alto. El proyector ve el frente (2×1), un lado (1×1) y arriba (2×1).
+Primero, 2026-12-12: "una caja de 1 de alto y 2 de ancho basicamente". Luego Kendry trajo la caja que se va a usar, en cm: frente 25.5 × 28.5, lado 28.5 × 30 ("como la que uno vería en un terrario a la altura de los ojos"), arriba 30 × 25.5. Cuadran: 25.5 de ancho, 30 de fondo y 28.5 de alto. En la escena, una unidad son 20 cm.
+
+![[caja-real-tres-caras.jpg]]
 
 ## Lo que hay (sin aprobar)
 

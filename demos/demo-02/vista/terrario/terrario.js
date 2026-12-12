@@ -1,6 +1,6 @@
-// El terrario (D-0042, m-0028): la prueba de los lagartos dentro de una caja de 2 de ancho, 1 de
-// fondo y 1 de alto, vista por tres caras con cámaras sin perspectiva: el frente (2×1), un lado
-// (1×1) y arriba (2×1). Las tres van en un solo cuadro, dobladas como la caja abierta:
+// El terrario (D-0042, m-0028): la prueba de los lagartos dentro de una caja de Kendry (25.5 cm de
+// ancho, 30 de fondo, 28.5 de alto), vista por tres caras con cámaras sin perspectiva: el frente,
+// un lado y arriba. Las tres van en un solo cuadro, dobladas como la caja abierta:
 //
 //   lado derecho:  [ arriba  ][ ··· ]      lado izquierdo:  [ ··· ][ arriba  ]
 //                  [ frente  ][lado ]                       [lado ][ frente  ]
@@ -24,7 +24,10 @@ window.shaderParamDefs = [
 const P = () => window.shaderParams || {};
 
 // --- La caja, en las mismas unidades que los lagartos (el chuckwalla mide 0.4).
-const ANCHO = 2, FONDO = 1, ALTO = 1;
+// La caja de Kendry (2026-12-12), en cm: frente 25.5 × 28.5, lado 30 × 28.5, arriba 25.5 × 30.
+// Una unidad son 20 cm: el chuckwalla (0.4) ocupa un tercio del frente.
+const CM = 1 / 20;
+const ANCHO = 25.5 * CM, FONDO = 30 * CM, ALTO = 28.5 * CM;
 const AX = ANCHO / 2, AZ = FONDO / 2;
 const ARENA = 0.1; // el sustrato: se ve de canto contra el vidrio
 
@@ -113,8 +116,8 @@ for (let i = 0; i < pp.count; i++) {
 }
 piedraG.computeVertexNormals();
 const piedra = new THREE.Mesh(piedraG.toNonIndexed(), new THREE.MeshLambertMaterial({ color: '#7a4630', flatShading: true }));
-piedra.position.set(0.38, ARENA, -0.06);
-piedra.scale.set(0.5, 0.85, 0.48);
+piedra.position.set(0.12, ARENA, -0.22);
+piedra.scale.set(0.42, 0.85, 0.55);
 piedra.castShadow = piedra.receiveShadow = true;
 escena.add(piedra);
 piedra.updateMatrixWorld();
@@ -127,7 +130,7 @@ piedra.updateMatrixWorld();
   const tonos = ['#6e5a48', '#8a6f55', '#5c4a3c', '#9a8068'];
   for (let i = 0; i < 26; i++) {
     const x = -AX + 0.06 + azar() * (ANCHO - 0.12), z = -AZ + 0.06 + azar() * (FONDO - 0.12);
-    if (Math.hypot((x - 0.38) / 0.42, (z + 0.06) / 0.33) < 1) continue; // no encima de la piedra
+    if (Math.hypot((x - 0.12) / 0.36, (z + 0.22) / 0.38) < 1) continue; // no encima de la piedra
     const r = 0.008 + azar() * 0.02;
     const m = new THREE.Mesh(g, new THREE.MeshLambertMaterial({ color: tonos[i % tonos.length], flatShading: true }));
     m.position.set(x, alto(x, z) + r * 0.3, z);
@@ -144,14 +147,14 @@ const superficie = crearSuperficie(alto, [piedra]);
 const chuck = crearLagarto('chuckwalla', superficie);
 const espi = crearLagarto('espinoso', superficie);
 escena.add(chuck.objeto, espi.objeto);
-chuck.colocar(0.25, -0.05, -Math.PI / 2);
-espi.colocar(-0.5, 0.15, -Math.PI / 2);
+chuck.colocar(0.2, -0.22, -Math.PI / 2);
+espi.colocar(-0.1, 0.5, -Math.PI / 2);
 
 const rutas = {
-  chuck: [[-0.55, -0.2], [-0.1, -0.28], [0.3, -0.06], [0.72, 0.22], [0.15, 0.3], [-0.45, 0.12]],
-  espi: [[-0.35, 0.3], [-0.8, 0.12], [-0.72, -0.28], [-0.25, -0.2], [-0.55, 0.15]],
+  chuck: [[-0.38, 0.3], [-0.38, -0.4], [0.12, -0.22], [0.42, 0.25], [-0.05, 0.5], [-0.42, 0.0]],
+  espi: [[-0.4, 0.55], [0.05, 0.62], [0.42, 0.55], [0.4, 0.2], [-0.3, 0.35]],
 };
-const quietos = { chuck: [[0.0, -0.05], [0.3, -0.05]], espi: [[-0.8, 0.15], [-0.5, 0.15]] };
+const quietos = { chuck: [[-0.12, -0.22], [0.15, -0.22]], espi: [[-0.4, 0.5], [-0.12, 0.5]] };
 const iRuta = { chuck: 0, espi: 0 };
 const MODOS = ['camina', 'se_asolea', 'despliega', 'frio', 'se_resguarda'];
 let modo = null, modoActual = 'camina', cambio = 0;
@@ -185,12 +188,14 @@ izquierda.position.set(-AX - 0.5, 0, 0);
 izquierda.lookAt(0, 0, 0);
 // lookAt deja la y de las cámaras de lado en 0; el encuadre va de 0 a ALTO.
 
-// La caja abierta ocupa 3×2 cuadros; cada cara, en fracciones del lienzo (x, y desde abajo, ancho, alto).
+// La caja abierta: el frente y el lado abajo, arriba encima del frente; cada cara, en fracciones del lienzo (x, y desde abajo, ancho, alto).
 function caras() {
   const d = P().lado !== 'izquierdo';
+  const W = ANCHO + FONDO, H = ALTO + FONDO;
+  const a = ANCHO / W, f = FONDO / W, h = ALTO / H, t = FONDO / H;
   return d
-    ? [[frente, 0, 0, 2 / 3, 1 / 2], [derecha, 2 / 3, 0, 1 / 3, 1 / 2], [techo, 0, 1 / 2, 2 / 3, 1 / 2]]
-    : [[frente, 1 / 3, 0, 2 / 3, 1 / 2], [izquierda, 0, 0, 1 / 3, 1 / 2], [techo, 1 / 3, 1 / 2, 2 / 3, 1 / 2]];
+    ? [[frente, 0, 0, a, h], [derecha, a, 0, f, h], [techo, 0, h, a, t]]
+    : [[frente, f, 0, a, h], [izquierda, 0, 0, f, h], [techo, f, h, a, t]];
 }
 
 function ajustar() { render.setSize(innerWidth, innerHeight); }
