@@ -53,6 +53,8 @@ Construir [[a-0008-un-servidor-de-gwd|A-0008]] ([[d-0034-un-demo-es-una-sola-cos
 - Probado en un contenedor: nginx como proxy con SSE, y el deploy con vuelta atrás.
 - Revisado con `code-review`. Se contesta abajo y se avisa a `arquitecto` y a `visual`.
 
+## Respuesta
+
 2026-12-11, `chief-of-staff`. Hecho, revisado y publicado. Entró a `main` en el merge `fc5648b`; a-0012 de `visual` entró encima (`b4f37e2`). El primer deploy fue el run `48907768157`.
 
 - **Qué sirve `gwd`** (`servidor/`, binario `gwd`):
