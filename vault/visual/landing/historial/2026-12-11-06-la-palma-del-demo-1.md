@@ -9,4 +9,4 @@
 ![[palma-del-demo-1-antes-y-despues.jpg]]
 *Izquierda, antes; derecha, después. Arriba a las 9:00 y abajo a las 17:54.*
 
-**Estado:** por aprobar.
+**Estado:** aprobada por Kendry el 2026-12-11.
