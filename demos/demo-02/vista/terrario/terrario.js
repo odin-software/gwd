@@ -144,24 +144,51 @@ piedra.updateMatrixWorld();
 const superficie = crearSuperficie(alto, [piedra]);
 
 // --- Los lagartos y lo que hacen, como en la prueba, con recorridos que caben en la caja.
-const chuck = crearLagarto('chuckwalla', superficie);
-const espi = crearLagarto('espinoso', superficie);
-escena.add(chuck.objeto, espi.objeto);
-chuck.colocar(0.2, -0.22, -Math.PI / 2);
-espi.colocar(-0.1, 0.5, -Math.PI / 2);
-
+//
+// Ghost Arcade abre una copia de la página por cada capa, y cada cara es una capa: para que los
+// lagartos coincidan en las tres, todas calculan lo mismo. La función es una vuelta de CICLO
+// segundos que empieza a la misma hora del reloj de la computadora en todas las copias
+// (Date.now() / CICLO), en pasos fijos de 1/60 s, con lagartos nuevos de semilla fija. Una copia
+// que se abre a media vuelta se pone al día antes de mostrar nada. La vuelta termina con los dos
+// quietos en su sitio, donde empieza la siguiente, así el reinicio casi no se nota.
+const CICLO = 40, PASO = 1 / 60, TRAMO = 8;
+const MODOS = ['camina', 'se_asolea', 'despliega', 'frio', 'se_resguarda'];
 const rutas = {
   chuck: [[-0.38, 0.3], [-0.38, -0.4], [0.12, -0.22], [0.42, 0.25], [-0.05, 0.5], [-0.42, 0.0]],
   espi: [[-0.4, 0.55], [0.05, 0.62], [0.42, 0.55], [0.4, 0.2], [-0.3, 0.35]],
 };
 const quietos = { chuck: [[-0.12, -0.22], [0.15, -0.22]], espi: [[-0.4, 0.5], [-0.12, 0.5]] };
-const iRuta = { chuck: 0, espi: 0 };
-const MODOS = ['camina', 'se_asolea', 'despliega', 'frio', 'se_resguarda'];
-let modo = null, modoActual = 'camina', cambio = 0;
+const semillas = { chuck: 1103, espi: 2207 };
+const especies = { chuck: 'chuckwalla', espi: 'espinoso' };
+
+let lagartos = null, iRuta, modoActual, pasos = 0, vuelta = null, modo = null;
+
+function nuevos() {
+  if (lagartos) for (const l of Object.values(lagartos)) {
+    escena.remove(l.objeto);
+    l.objeto.traverse((o) => {
+      o.geometry?.dispose();
+      for (const m of [].concat(o.material || [])) { for (const t of Object.values(m)) if (t?.isTexture) t.dispose(); m.dispose(); }
+    });
+  }
+  lagartos = {};
+  for (const k of ['chuck', 'espi']) {
+    const l = crearLagarto(especies[k], superficie, semillas[k]);
+    const [[ax, az], [x, z]] = quietos[k];
+    l.colocar(x, z, Math.atan2(ax - x, az - z)); // mirando como llega a su sitio
+    l.objeto.traverse((o) => { if (o.isMesh) o.castShadow = true; });
+    escena.add(l.objeto);
+    lagartos[k] = l;
+  }
+  iRuta = { chuck: 0, espi: 0 };
+  modoActual = null;
+  pasos = 0;
+}
 
 function aplicar(m) {
   modoActual = m;
-  for (const [l, k] of [[chuck, 'chuck'], [espi, 'espi']]) {
+  for (const k of ['chuck', 'espi']) {
+    const l = lagartos[k];
     l.estado.hace = m === 'frio' || m === 'camina' ? 'se_asolea' : m;
     l.estado.calor = m === 'frio' ? 0.05 : m === 'se_resguarda' ? 0.2 : 0.75;
     if (m !== 'camina' && !l.andando) {
@@ -169,6 +196,34 @@ function aplicar(m) {
       if (Math.hypot(l.cabeza.x - x, l.cabeza.z - z) > 0.05) l.ir([{ x: ax, z: az }, { x, z }]);
     }
   }
+}
+
+// Un paso fijo de la vuelta.
+function paso() {
+  const t = pasos * PASO;
+  const m = modo === 'solo' ? MODOS[Math.min(MODOS.length - 1, Math.floor(t / TRAMO))] : modo;
+  if (m !== modoActual) aplicar(m);
+  if (m === 'camina') {
+    for (const k of ['chuck', 'espi']) {
+      const l = lagartos[k];
+      if (!l.andando) { const [x, z] = rutas[k][iRuta[k]++ % rutas[k].length]; l.ir([{ x, z }]); }
+    }
+  }
+  lagartos.chuck.actualizar(PASO);
+  lagartos.espi.actualizar(PASO);
+  pasos++;
+}
+
+// Lleva la vuelta a la hora del reloj. Devuelve si ya está al día (si no, la cara queda negra).
+function alDia() {
+  const ahora = Date.now() / 1000;
+  const pedido = P().modo || 'solo';
+  const v = Math.floor(ahora / CICLO);
+  if (v !== vuelta || pedido !== modo) { vuelta = v; modo = pedido; nuevos(); }
+  const meta = Math.floor((ahora - v * CICLO) / PASO);
+  const hasta = performance.now() + 25; // no más de 25 ms por cuadro poniéndose al día
+  while (pasos < meta && performance.now() < hasta) paso();
+  return meta - pasos < 4;
 }
 
 // --- Las tres cámaras, sin perspectiva; cada una ve exactamente su cara de la caja.
@@ -202,24 +257,10 @@ function ajustar() { render.setSize(innerWidth, innerHeight); }
 addEventListener('resize', ajustar);
 ajustar();
 
-const reloj = new THREE.Clock();
 let cuadros = 0;
 function cuadro() {
   requestAnimationFrame(cuadro);
-  const dt = Math.min(reloj.getDelta(), 0.05);
-  const pedido = P().modo || 'solo';
-  if (pedido !== modo) { modo = pedido; cambio = 0; aplicar(modo === 'solo' ? 'camina' : modo); }
-  if (modo === 'solo') {
-    cambio += dt;
-    if (cambio > 8) { cambio = 0; aplicar(MODOS[(MODOS.indexOf(modoActual) + 1) % MODOS.length]); }
-  }
-  if (modoActual === 'camina') {
-    for (const [l, k] of [[chuck, 'chuck'], [espi, 'espi']]) {
-      if (!l.andando) { const [x, z] = rutas[k][iRuta[k]++ % rutas[k].length]; l.ir([{ x, z }]); }
-    }
-  }
-  chuck.actualizar(dt);
-  espi.actualizar(dt);
+  const listo = alDia();
 
   const W = innerWidth, H = innerHeight;
   render.setScissorTest(false);
@@ -238,9 +279,9 @@ function cuadro() {
     render.setViewport(x, y, w, h);
     render.setScissor(x, y, w, h);
     render.clear(); // también la profundidad: cada cara se dibuja aparte
-    render.render(escena, cam);
+    if (listo) render.render(escena, cam);
   }
   window.terrario.cuadros = ++cuadros;
 }
-window.terrario = { chuck, espi, aplicar, cuadros: 0 };
+window.terrario = { get lagartos() { return lagartos; }, get pasos() { return pasos; }, cuadros: 0 };
 requestAnimationFrame(cuadro);

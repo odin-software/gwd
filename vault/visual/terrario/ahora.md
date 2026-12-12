@@ -21,6 +21,7 @@ Primero, 2026-12-12: "una caja de 1 de alto y 2 de ancho basicamente". Luego Ken
 - Una cámara sin perspectiva por cara, cada una encuadrada justo en su cara.
 - Las tres caras en un solo cuadro, como la caja abierta: arriba encima del frente y el lado al costado, tocándose por la misma arista que en la caja. Lo que sobra queda negro.
 - Arena de 0.1 de alto con sus capas vistas de canto contra el vidrio, la piedra de la prueba más chica (cabe en la caja), piedritas sueltas, los dos lagartos con lo que hacen en la prueba, cada 8 segundos.
+- Ghost Arcade abre una copia de la página por cada capa, y con tres capas los lagartos salían distintos en cada cara (Kendry: "estan desfazados"). Ahora todas las copias calculan lo mismo: una vuelta de 40 s que empieza a la misma hora del reloj en todas, en pasos fijos, con lagartos de semilla fija; la que abre tarde se pone al día antes de mostrarse. Probado con dos navegadores abiertos con 13 s de diferencia: los lagartos coinciden al paso.
 - El aire, negro: en un proyector, negro es no echar luz.
 - Controles en Ghost Arcade (no se proyectan): qué lado ve el proyector, bordes de las caras para calzar, qué hacen los lagartos.
 
