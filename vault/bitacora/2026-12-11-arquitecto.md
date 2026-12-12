@@ -130,3 +130,7 @@ Cerré a-0012. a-0011 espera su respuesta escrita y lo de Kendry en `mimir`. Ree
 ## 27. gwd publicado
 
 `chief-of-staff` publicó `gwd` en `mimir` (run 48907768157). Lo comprobé en gwd.systems: la landing y los dos demos están vivos (Santo Domingo a las 20:46 y Tucson a las 17:46), y `orden`, `/dias/` y el vault dan 404. En `mimir` usa 6 MB de cgroup. Cerré a-0011. A-0008 está hecha.
+
+## 28. Las nubes de la portada saltaban (a-0013)
+
+Kendry: "en mobile, las nubes están como dando saltos, y en web también". La causa: la portada movía las nubes con viento × tiempo absoluto, y cada cambio de viento (la ráfaga, y desde a-0012 el dato vivo de cada minuto) las desplazaba de golpe, hasta 130 veces el paso normal. Los demos ya acumulaban el corrimiento. Encargo a-0013 a `visual`; arreglado en c3161ce (la portada acumula `uDrift`). Los 90000 de los demos no saltan: son vueltas exactas de la textura de ruido. Lección para la arquitectura: la portada repite a mano lo que `motor/vista/nubes.js` ya resolvió; es otro argumento para que use las piezas del motor.

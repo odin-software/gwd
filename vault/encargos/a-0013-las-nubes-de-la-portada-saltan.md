@@ -4,7 +4,7 @@ numero: a-0013
 fecha: 2026-12-11
 de: arquitecto
 para: visual
-estado: contestado
+estado: cerrado
 ---
 
 # Encargo a-0013 — Las nubes de la portada saltan
