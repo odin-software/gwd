@@ -4,7 +4,7 @@
 #   (cd servidor && CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -o gwd-linux-amd64 ./cmd/gwd)
 # Lo corre el workflow; se puede correr a mano desde cualquier carpeta.
 set -euo pipefail
-RAIZ="$(cd "$(dirname "$0")/.." && pwd)"
+RAIZ="$(cd "$(dirname "$0")/.." && pwd -P)"
 C="$RAIZ/servidor/contenido"
 cd "$RAIZ"
 
@@ -13,6 +13,11 @@ find "$C" -mindepth 1 ! -name .gitkeep -delete
 
 copiar() { # copiar <archivo>...: cada uno a la misma ruta dentro de contenido/
     for f in "$@"; do
+        # Ni enlaces simbólicos ni carpetas enlazadas: cp los seguiría y metería lo que apuntan.
+        if [ -L "$f" ] || [ "$(realpath "$f")" != "$RAIZ/$f" ]; then
+            echo "Error: $f es (o pasa por) un enlace simbólico; no se copia nada así" >&2
+            exit 1
+        fi
         mkdir -p "$C/$(dirname "$f")"
         cp "$f" "$C/$f"
     done

@@ -20,7 +20,7 @@ fi
 install -m 755 "$AQUI/gwd-systems-deploy" /usr/local/bin/gwd-systems-deploy
 install -m 755 "$AQUI/gwd-systems-nginx" /usr/local/sbin/gwd-systems-nginx
 install -d -m 755 /usr/local/share/gwd-systems
-install -m 644 "$AQUI/nginx-gwd.systems.conf" /usr/local/share/gwd-systems/nginx-gwd.systems.conf
+install -m 644 "$AQUI/nginx-gwd.systems.conf" "$AQUI/nginx-gwd-systems-zonas.conf" /usr/local/share/gwd-systems/
 install -m 644 "$AQUI/gwd.service" /etc/systemd/system/gwd.service
 systemctl daemon-reload
 systemctl enable gwd

@@ -113,6 +113,17 @@ func TestPublicoNoTieneOrden(t *testing.T) {
 			}
 		}
 	}
+	// Un día cada minuto es caro: en público el paso más fino es PasoMinimo; en local, 1.
+	for ruta, codigo := range map[string]int{"/demos/demo-1/dia?fecha=2026-08-15&paso=1": 400,
+		"/demos/demo-2/dia-entes?fecha=2026-08-15&paso=4": 400, "/demos/demo-2/dia-entes?fecha=2026-08-15&paso=5": 200,
+		"/demos/demo-1/dia-cerca?fecha=2026-08-15": 200} {
+		if w := pedir(h, "GET", ruta, nil); w.Code != codigo {
+			t.Errorf("%s: %d, esperaba %d", ruta, w.Code, codigo)
+		}
+	}
+	if w := pedir(nuevo(t, true), "GET", "/demos/demo-1/dia?fecha=2026-08-15&paso=1", nil); w.Code != 200 {
+		t.Errorf("paso=1 en local: %d", w.Code)
+	}
 	if b := pedir(h, "GET", "/", nil).Body.String(); strings.Contains(b, "GWD_LOCAL") || strings.Contains(b, "__gwd") {
 		t.Errorf("en público la página trae lo de local: %s", b)
 	}

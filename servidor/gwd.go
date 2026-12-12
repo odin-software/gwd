@@ -11,6 +11,7 @@ import (
 	"net/http"
 	"path"
 	"regexp"
+	"strconv"
 	"strings"
 	"sync"
 	"time"
@@ -126,6 +127,9 @@ var deLanding = regexp.MustCompile(`^[A-Za-z0-9][A-Za-z0-9._-]*\.(js|css|woff2?|
 // se le den y, lo que no tiene extensión, sus datos (estado, flujo, dia...).
 func (s *Servidor) demo(prefijo, vista string, datos http.Handler, extra map[string]string) http.Handler {
 	datos = http.StripPrefix(strings.TrimSuffix(prefijo, "/"), datos)
+	// Un día entero a la vez por demo: dos a la vez se estorban (cada uno le cambia al mundo el
+	// momento que tiene repasado) y en el Demo 2 cuatro juntos tardan 12 s en vez de 0,3.
+	var unDia sync.Mutex
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		nombre := strings.TrimPrefix(r.URL.Path, prefijo)
 		if ruta, ok := extra[nombre]; ok {
@@ -136,8 +140,29 @@ func (s *Servidor) demo(prefijo, vista string, datos http.Handler, extra map[str
 			s.deVista(w, r, vista, nombre)
 			return
 		}
+		if !s.op.Local && strings.HasPrefix(nombre, "dia") && pasoChico(r) {
+			taller.ErrorJSON(w, http.StatusBadRequest, fmt.Sprintf("en público, paso va de %d a 60 minutos", PasoMinimo))
+			return
+		}
+		if strings.HasPrefix(nombre, "dia") {
+			unDia.Lock()
+			defer unDia.Unlock()
+		}
 		datos.ServeHTTP(w, r)
 	})
+}
+
+// PasoMinimo es el paso más fino de un día entero (dia, dia-cerca...) sin -local: un día cada
+// minuto cuesta una décima de segundo de CPU con el mundo tomado, y mimir tiene una sola.
+const PasoMinimo = 5
+
+func pasoChico(r *http.Request) bool {
+	p := r.URL.Query().Get("paso")
+	if p == "" {
+		return false // el demo usa 10
+	}
+	n, err := strconv.Atoi(p)
+	return err == nil && n < PasoMinimo
 }
 
 // De una vista sale solo index.html, .js y .css de su carpeta, sin subcarpetas ni pruebas: nada

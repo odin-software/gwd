@@ -1,19 +1,24 @@
 #!/bin/bash
 # /usr/local/sbin/gwd-systems-nginx — pone el vhost de gwd.systems que pasa todo a gwd (proxy), en
-# lugar del sitio estático. Idempotente: si ya está igual, no hace nada. Solo cambia si gwd ya
+# lugar del sitio estático, con sus zonas de límites (conf.d/gwd-systems-zonas.conf). Idempotente: si ya está igual, no hace nada. Solo cambia si gwd ya
 # responde; si nginx -t falla o, ya cambiado, gwd.systems no responde por nginx, deja el vhost
 # como estaba. Así el sitio nunca queda caído. Lo llaman instalar-en-mimir.sh y gwd-systems-deploy.
-# Para probarlo fuera de mimir: GWD_SYSTEMS_NGINX, GWD_SYSTEMS_PLANTILLA, GWD_PUERTO.
+# Para probarlo fuera de mimir: GWD_SYSTEMS_NGINX, GWD_SYSTEMS_PLANTILLAS, GWD_PUERTO.
 set -euo pipefail
 NGINX="${GWD_SYSTEMS_NGINX:-/etc/nginx}"
-PLANTILLA="${GWD_SYSTEMS_PLANTILLA:-/usr/local/share/gwd-systems/nginx-gwd.systems.conf}"
+PLANTILLAS="${GWD_SYSTEMS_PLANTILLAS:-/usr/local/share/gwd-systems}"
+PLANTILLA="$PLANTILLAS/nginx-gwd.systems.conf"
+PLANTILLA_ZONAS="$PLANTILLAS/nginx-gwd-systems-zonas.conf"
 PUERTO="${GWD_PUERTO:-8098}"
 DOMINIO=gwd.systems
 SITIO="$NGINX/sites-available/$DOMINIO"
+ZONAS="$NGINX/conf.d/gwd-systems-zonas.conf"
 LE=/etc/letsencrypt
 
-[ -f "$PLANTILLA" ] || { echo "Error: falta $PLANTILLA (corre instalar-en-mimir.sh)" >&2; exit 1; }
-if [ -f "$SITIO" ] && cmp -s "$PLANTILLA" "$SITIO"; then
+for f in "$PLANTILLA" "$PLANTILLA_ZONAS"; do
+    [ -f "$f" ] || { echo "Error: falta $f (corre instalar-en-mimir.sh)" >&2; exit 1; }
+done
+if cmp -s "$PLANTILLA" "$SITIO" && cmp -s "$PLANTILLA_ZONAS" "$ZONAS"; then
     echo "nginx: $DOMINIO ya pasa todo a gwd."
     exit 0
 fi
@@ -26,15 +31,18 @@ codigo() { curl -s -m 5 -o /dev/null -w '%{http_code}' "$@" || true; }
 
 # La primera vez se guarda el vhost estático (el de certbot) por si hay que volver a mano.
 [ -f "$SITIO" ] && [ ! -f "$SITIO.antes-a-0011" ] && cp -p "$SITIO" "$SITIO.antes-a-0011"
-ANTES="$(mktemp)"; trap 'rm -f "$ANTES"' EXIT
+ANTES="$(mktemp)"; ANTES_ZONAS="$(mktemp)"; trap 'rm -f "$ANTES" "$ANTES_ZONAS"' EXIT
 HABIA=0; [ -f "$SITIO" ] && { cp -p "$SITIO" "$ANTES"; HABIA=1; }
+HABIA_ZONAS=0; [ -f "$ZONAS" ] && { cp -p "$ZONAS" "$ANTES_ZONAS"; HABIA_ZONAS=1; }
 volver() {
     if [ "$HABIA" = 1 ]; then cp -p "$ANTES" "$SITIO"; else rm -f "$SITIO" "$NGINX/sites-enabled/$DOMINIO"; fi
+    if [ "$HABIA_ZONAS" = 1 ]; then cp -p "$ANTES_ZONAS" "$ZONAS"; else rm -f "$ZONAS"; fi
     nginx -t >/dev/null 2>&1 && systemctl reload nginx
     echo "Error: $1. El vhost de $DOMINIO quedó como estaba." >&2
     exit 1
 }
 
+install -m 644 "$PLANTILLA_ZONAS" "$ZONAS"
 install -m 644 "$PLANTILLA" "$SITIO"
 ln -sfn "$SITIO" "$NGINX/sites-enabled/$DOMINIO"
 nginx -t || volver "nginx -t falló con el vhost nuevo"

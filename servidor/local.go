@@ -98,7 +98,9 @@ func Vigilar(raiz string, oyentes []net.Listener, hosts []string) error {
 	if err := v.compilar(); err != nil {
 		return err
 	}
-	v.arrancar()
+	if h := v.arrancar(); h != nil {
+		v.cambiarA(h)
+	}
 
 	senal := make(chan os.Signal, 1)
 	signal.Notify(senal, os.Interrupt, syscall.SIGTERM)
@@ -108,7 +110,7 @@ func Vigilar(raiz string, oyentes []net.Listener, hosts []string) error {
 	for {
 		select {
 		case <-senal:
-			v.parar()
+			v.parar(v.actual)
 			return nil
 		case <-tic.C:
 		}
@@ -133,8 +135,12 @@ func Vigilar(raiz string, oyentes []net.Listener, hosts []string) error {
 				fmt.Fprintf(os.Stderr, "gwd: no compila; sigue el de antes\n")
 				continue
 			}
-			v.parar()
-			v.arrancar()
+			// El de antes sigue atendiendo hasta que el nuevo diga que está listo.
+			if h := v.arrancar(); h != nil {
+				v.cambiarA(h)
+			} else {
+				fmt.Fprintf(os.Stderr, "gwd: el nuevo no arrancó; sigue el de antes\n")
+			}
 		case clases["landing"]:
 			v.landing()
 			v.recargar()
@@ -148,10 +154,15 @@ type vigia struct {
 	raiz, bin string
 	archivos  []*os.File
 	hosts     []string
-	hijo      *exec.Cmd
-	entrada   io.WriteCloser
-	termino   chan struct{}
-	parado    *atomic.Bool // se paró a propósito: que no avise que se cayó
+	actual    *hijo
+}
+
+// hijo es un gwd arrancado por el de afuera.
+type hijo struct {
+	cmd     *exec.Cmd
+	entrada io.WriteCloser
+	termino chan struct{}
+	parado  atomic.Bool // se paró a propósito: que no avise que se cayó
 }
 
 func (v *vigia) compilar() error {
@@ -162,53 +173,87 @@ func (v *vigia) compilar() error {
 	return c.Run()
 }
 
-func (v *vigia) arrancar() {
+// arrancar arranca un hijo y espera a que diga "gwd: listo". Si muere antes (una configuración
+// que no carga) o tarda demasiado, da nil.
+func (v *vigia) arrancar() *hijo {
 	args := []string{"-hijo", fmt.Sprint(len(v.archivos)), "-repo", v.raiz}
 	if len(v.hosts) > 0 {
 		args = append(args, "-host", strings.Join(v.hosts, ","))
 	}
 	c := exec.Command(v.bin, args...)
 	c.ExtraFiles = v.archivos
-	c.Stdout, c.Stderr = os.Stdout, os.Stderr
+	c.Stderr = os.Stderr
+	salida, err := c.StdoutPipe()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "gwd: %v\n", err)
+		return nil
+	}
 	entrada, err := c.StdinPipe()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "gwd: %v\n", err)
-		return
+		return nil
 	}
 	if err := c.Start(); err != nil {
 		fmt.Fprintf(os.Stderr, "gwd: no arranca: %v\n", err)
-		return
+		return nil
 	}
-	v.hijo, v.entrada, v.termino, v.parado = c, entrada, make(chan struct{}), &atomic.Bool{}
-	go func(c *exec.Cmd, fin chan struct{}, parado *atomic.Bool) {
-		err := c.Wait()
-		close(fin)
-		if !parado.Load() {
-			fmt.Fprintf(os.Stderr, "gwd: el servidor se cayó (%v); se vuelve a arrancar al guardar un cambio de Go\n", err)
+	h := &hijo{cmd: c, entrada: entrada, termino: make(chan struct{})}
+	listo := make(chan struct{})
+	go func() {
+		// Lo que escribe el hijo pasa tal cual; la línea "gwd: listo" dice que ya atiende.
+		sc := bufio.NewScanner(salida)
+		avisado := false
+		for sc.Scan() {
+			fmt.Println(sc.Text())
+			if !avisado && sc.Text() == "gwd: listo" {
+				avisado = true
+				close(listo)
+			}
 		}
-	}(c, v.termino, v.parado)
+	}()
+	go func() {
+		err := c.Wait()
+		close(h.termino)
+		if !h.parado.Load() {
+			fmt.Fprintf(os.Stderr, "gwd: el servidor terminó (%v)\n", err)
+		}
+	}()
+	select {
+	case <-listo:
+		return h
+	case <-h.termino:
+	case <-time.After(30 * time.Second):
+		fmt.Fprintln(os.Stderr, "gwd: el nuevo no dijo que estaba listo en 30 s")
+		v.parar(h)
+	}
+	return nil
 }
 
-func (v *vigia) parar() {
-	if v.hijo == nil {
+// cambiarA para al hijo de antes y deja a h.
+func (v *vigia) cambiarA(h *hijo) {
+	viejo := v.actual
+	v.actual = h
+	v.parar(viejo)
+}
+
+func (v *vigia) parar(h *hijo) {
+	if h == nil {
 		return
 	}
-	c, fin := v.hijo, v.termino
-	v.hijo = nil
-	v.parado.Store(true)
-	_ = v.entrada.Close()
-	_ = c.Process.Signal(syscall.SIGTERM)
+	h.parado.Store(true)
+	_ = h.entrada.Close()
+	_ = h.cmd.Process.Signal(syscall.SIGTERM)
 	select {
-	case <-fin:
+	case <-h.termino:
 	case <-time.After(3 * time.Second):
-		_ = c.Process.Kill()
-		<-fin
+		_ = h.cmd.Process.Kill()
+		<-h.termino
 	}
 }
 
 func (v *vigia) recargar() {
-	if v.hijo != nil {
-		_, _ = io.WriteString(v.entrada, "recarga\n")
+	if v.actual != nil {
+		_, _ = io.WriteString(v.actual.entrada, "recarga\n")
 	}
 }
 

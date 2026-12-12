@@ -49,12 +49,16 @@ func main() {
 		if err != nil {
 			log.Fatal(err)
 		}
-		hosts = append(append(hosts, hs...), nombre)
+		hosts = append(hosts, hs...)
+		enTailscale := false
 		fmt.Fprintln(os.Stderr, "Abre:")
-		for _, ln := range oyentes {
+		for i, ln := range oyentes {
 			fmt.Fprintf(os.Stderr, "  http://%s/  ·  /demos/demo-1/  ·  /demos/demo-2/\n", ln.Addr())
+			enTailscale = enTailscale || (ip != "" && hs[i] == ip)
 		}
-		if nombre != "" {
+		// El nombre de MagicDNS solo vale si escucha en la IP de Tailscale.
+		if nombre != "" && enTailscale {
+			hosts = append(hosts, nombre)
 			fmt.Fprintf(os.Stderr, "  http://%s:%s/  (por nombre, en Tailscale)\n", nombre, puerto(oyentes[0].Addr().String()))
 		}
 		if err := servidor.Vigilar(raiz, oyentes, hosts); err != nil {
@@ -100,7 +104,8 @@ func correrHijo(n int, repo string, hosts []string) {
 		log.Fatal(err)
 	}
 	go s.EscucharAlDeAfuera(os.Stdin)
-	fmt.Fprintln(os.Stderr, "gwd: listo")
+	// El de afuera espera esta línea, en la salida estándar, para cambiar al hijo de antes.
+	fmt.Println("gwd: listo")
 	log.Fatal(taller.Servir(s, oyentes))
 }
 

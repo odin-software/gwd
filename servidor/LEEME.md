@@ -14,7 +14,7 @@ Abre http://127.0.0.1:8120/ (landing), http://127.0.0.1:8120/demos/demo-1/ y htt
 
 Al guardar:
 
-- **Go o una configuración** (`motor/`, `demos/*/sim/`, `servidor/`, `demos/demo-02/contrato/lugar.json`): recompila y reinicia. Si no compila, escribe el error y sigue el de antes. Las páginas abiertas se recargan solas.
+- **Go o una configuración** (`motor/`, `demos/*/sim/`, `servidor/`, `demos/demo-02/contrato/lugar.json`): recompila y arranca uno nuevo; el de antes sigue atendiendo hasta que el nuevo está listo. Si no compila o no arranca (una configuración que no carga), escribe el error y sigue el de antes. Las páginas abiertas se recargan solas.
 - **Una vista** (`demos/*/vista/`, `motor/vista/`): las páginas se recargan.
 - **La landing** (`landing/src/`, `landing/index.html`, `landing/public/`): corre `pnpm build` y recarga. Busca `pnpm` en el PATH o en `~/Library/pnpm`, y `node` en el PATH o en `~/.nvm`; si falta, lo dice.
 
@@ -29,6 +29,8 @@ Con `-local`, a cada HTML se le agrega `<script>window.GWD_LOCAL=true</script>` 
 | `/demos/demo-2/` | `demos/demo-02/vista/` y los datos: los mismos más `dia-cosas`, `dia-entes`; `lugar.json` es `demos/demo-02/contrato/lugar.json` |
 | `/motor/vista/` | `motor/vista/*.js` |
 | `POST /demos/demo-N/orden` | Solo con `-local`. Sin él, 404. |
+
+Un día entero (`dia`, `dia-cerca`…) sale de a uno por demo, y sin `-local` el `paso` más fino es 5 minutos (`PasoMinimo`): cuesta CPU de verdad. En mimir, nginx además limita por IP (`despliegue/gwd-systems/nginx-gwd-systems-zonas.conf`).
 
 Nada más: ni la raíz del repositorio, ni el vault, ni `.md`, `herramientas/`, `pruebas/`, `prueba-*` o `servir.*`. La guardia de Host y Origin es la de `motor/taller`.
 
