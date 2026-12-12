@@ -25,20 +25,30 @@ function solid(geo, mat, x, y, z, parent) {
   return m;
 }
 
-function blotches(seed) {
+// Dónde se ve el agua en un muro mojado (alfa): chorreras que bajan desde la tapa y la franja
+// de abajo, donde salpica. Solo se ve con el muro mojado (s.wet, el mojado del Demo 1).
+function wetStreaks(seed, w = 1024) {
   const c = document.createElement('canvas');
-  c.width = 512; c.height = 64;
+  c.width = w; c.height = 128;
   const g = c.getContext('2d');
   const r = rng(seed);
   g.fillStyle = '#000';
-  g.fillRect(0, 0, 512, 64);
-  for (let i = 0; i < 16; i++) {
-    const x = r() * 512, w = 10 + r() * 34, h = 12 + r() * 44;
-    const grad = g.createRadialGradient(x, 0, 0, x, 0, Math.max(w, h));
-    grad.addColorStop(0, 'rgba(255,255,255,0.9)');
+  g.fillRect(0, 0, w, 128);
+  const top = g.createLinearGradient(0, 0, 0, 40);
+  top.addColorStop(0, 'rgba(255,255,255,0.75)');
+  top.addColorStop(1, 'rgba(255,255,255,0)');
+  g.fillStyle = top; g.fillRect(0, 0, w, 40);
+  const foot = g.createLinearGradient(0, 128, 0, 84);
+  foot.addColorStop(0, 'rgba(255,255,255,0.8)');
+  foot.addColorStop(1, 'rgba(255,255,255,0)');
+  g.fillStyle = foot; g.fillRect(0, 84, w, 44);
+  for (let i = 0; i < w / 20; i++) {
+    const x = r() * w, len = (0.3 + r() * 0.7) * 128, wd = 2 + r() * 9;
+    const grad = g.createLinearGradient(0, 0, 0, len);
+    grad.addColorStop(0, `rgba(255,255,255,${0.5 + r() * 0.4})`);
     grad.addColorStop(1, 'rgba(255,255,255,0)');
     g.fillStyle = grad;
-    g.fillRect(x - w, 0, w * 2, h);
+    g.fillRect(x, 0, wd, len);
   }
   const t = new THREE.CanvasTexture(c);
   t.colorSpace = THREE.NoColorSpace;
@@ -46,7 +56,9 @@ function blotches(seed) {
 }
 
 // Superficie pintada a mano por código: grano, manchas y chorreras.
-function surface(seed, base, { w = 1024, h = 1024, stains = 26, drips = 0, joints = 0, strata = 0, repeat = [1, 1] } = {}) {
+// grain: el repello, granitos de unos centímetros que también dan relieve (bumpMap); stretch es
+// cuánto más ancho que alto sale un pixel en el mundo, para que el grano no salga estirado.
+function surface(seed, base, { w = 1024, h = 1024, stains = 26, stainAlpha = 0.16, drips = 0, joints = 0, strata = 0, grain = 0, stretch = 1, repeat = [1, 1] } = {}) {
   const c = document.createElement('canvas');
   c.width = w; c.height = h;
   const g = c.getContext('2d');
@@ -57,7 +69,7 @@ function surface(seed, base, { w = 1024, h = 1024, stains = 26, drips = 0, joint
     const x = r() * w, y = r() * h, rad = (0.08 + r() * 0.4) * Math.min(w, h);
     const grad = g.createRadialGradient(x, y, 0, x, y, rad);
     const dark = r() < 0.7;
-    grad.addColorStop(0, dark ? 'rgba(40,36,30,0.16)' : 'rgba(255,252,240,0.16)');
+    grad.addColorStop(0, dark ? `rgba(40,36,30,${stainAlpha})` : `rgba(255,252,240,${stainAlpha})`);
     grad.addColorStop(1, 'rgba(0,0,0,0)');
     g.fillStyle = grad;
     g.fillRect(x - rad, y - rad, rad * 2, rad * 2);
@@ -86,14 +98,42 @@ function surface(seed, base, { w = 1024, h = 1024, stains = 26, drips = 0, joint
     img.data[i] += n; img.data[i + 1] += n; img.data[i + 2] += n;
   }
   g.putImageData(img, 0, 0);
-  const t = new THREE.CanvasTexture(c);
-  t.colorSpace = THREE.SRGBColorSpace;
-  t.wrapS = t.wrapT = THREE.RepeatWrapping;
-  t.repeat.set(...repeat);
-  t.anisotropy = 8;
+  const tex = (canvas, space) => {
+    const t = new THREE.CanvasTexture(canvas);
+    t.colorSpace = space;
+    t.wrapS = t.wrapT = THREE.RepeatWrapping;
+    t.repeat.set(...repeat);
+    t.anisotropy = 8;
+    return t;
+  };
+  const t = tex(c, THREE.SRGBColorSpace);
+  if (grain) {
+    // El mismo grano en el color (apenas) y en el relieve.
+    const bc = document.createElement('canvas');
+    bc.width = w; bc.height = h;
+    const bg = bc.getContext('2d');
+    bg.fillStyle = '#808080';
+    bg.fillRect(0, 0, w, h);
+    const n = Math.round((w * h) / (40 * stretch) * grain);
+    for (let i = 0; i < n; i++) {
+      const x = r() * w, y = r() * h, rad = 1.2 + r() * r() * 4;
+      const up = r() < 0.5;
+      const k = 0.35 + r() * 0.5;
+      bg.fillStyle = up ? `rgba(255,255,255,${k})` : `rgba(0,0,0,${k})`;
+      bg.beginPath(); bg.ellipse(x, y, rad, rad * stretch, 0, 0, Math.PI * 2); bg.fill();
+      g.fillStyle = up ? `rgba(255,252,244,${k * 0.07})` : `rgba(40,36,30,${k * 0.07})`;
+      g.beginPath(); g.ellipse(x, y, rad, rad * stretch, 0, 0, Math.PI * 2); g.fill();
+    }
+    t.needsUpdate = true;
+    t.userData.bump = tex(bc, THREE.NoColorSpace);
+  }
   return t;
 }
-const textured = (map) => new THREE.MeshStandardMaterial({ map, roughness: 0.96, metalness: 0 });
+const textured = (map) => {
+  const m = new THREE.MeshStandardMaterial({ map, roughness: 0.96, metalness: 0 });
+  if (map.userData.bump) { m.bumpMap = map.userData.bump; m.bumpScale = 0.7; }
+  return m;
+};
 
 // Ruido 3D para dar bulto a las piedras.
 function hash3(x, y, z) {
@@ -213,12 +253,13 @@ void main() {
 function buildAzotea(world) {
   const { scene } = world;
   const r = rng(1900);
-  const concrete = textured(surface(5, '#b9b3a6', { w: 512, h: 512, stains: 18 }));
-  const lime = textured(surface(3, '#ebe4d4', { w: 2048, h: 256, stains: 14, drips: 46 }));
-  const limeSide = textured(surface(4, '#ebe4d4', { w: 1024, h: 256, stains: 10, drips: 26 }));
+  // Sin chorreras pintadas: el agua sale solo cuando el muro está mojado (más abajo).
+  const concrete = textured(surface(5, '#b9b3a6', { w: 512, h: 512, stains: 10, stainAlpha: 0.07, grain: 1 }));
+  const lime = textured(surface(3, '#ebe4d4', { w: 2048, h: 256, stains: 14, stainAlpha: 0.1, grain: 1, stretch: 2.36 }));
+  const limeSide = textured(surface(4, '#ebe4d4', { w: 1024, h: 256, stains: 10, stainAlpha: 0.1, grain: 1, stretch: 3.96 }));
   const capMat = std(0xcfc8b8);
 
-  const floor = new THREE.Mesh(new THREE.PlaneGeometry(18, 15), textured(surface(2, '#c6c0b2', { stains: 22, joints: 3 })));
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(18, 15), textured(surface(2, '#c6c0b2', { stains: 22, joints: 3, grain: 0.8, stretch: 1.2 })));
   floor.rotation.x = -Math.PI / 2;
   floor.position.set(0, 0, 2.5);
   floor.receiveShadow = true;
@@ -242,13 +283,19 @@ function buildAzotea(world) {
   const s3 = shade(15, 1.1, 0.36); s3.rotation.set(-Math.PI / 2, 0, -Math.PI / 2); s3.position.set(-8.33, 0.004, 2.5); scene.add(s3);
   const s4 = shade(15, 1.1, 0.36); s4.rotation.set(-Math.PI / 2, 0, Math.PI / 2); s4.position.set(8.33, 0.004, 2.5); scene.add(s4);
 
-  // El muro que se moja y se seca.
-  const wet = new THREE.Mesh(
-    new THREE.PlaneGeometry(18, 0.95),
-    new THREE.MeshBasicMaterial({ color: 0x1d1b17, alphaMap: blotches(7), transparent: true, opacity: 0, depthWrite: false }),
-  );
-  wet.position.set(0, 0.475, -4.875);
-  scene.add(wet);
+  // Los muros que se mojan y se secan: el agua en la cara de adentro de los tres, y todo lo de la
+  // azotea un poco más oscuro mientras está mojado.
+  const wetMat = new THREE.MeshBasicMaterial({ color: 0x1d1b17, alphaMap: wetStreaks(7), transparent: true, opacity: 0, depthWrite: false });
+  const wetSideMat = wetMat.clone();
+  wetSideMat.alphaMap = wetStreaks(8, 896);
+  const wetFront = new THREE.Mesh(new THREE.PlaneGeometry(18, 0.95), wetMat);
+  wetFront.position.set(0, 0.475, -4.875);
+  const wetLeft = new THREE.Mesh(new THREE.PlaneGeometry(15, 0.95), wetSideMat);
+  wetLeft.rotation.y = Math.PI / 2; wetLeft.position.set(-8.875, 0.475, 2.5);
+  const wetRight = new THREE.Mesh(new THREE.PlaneGeometry(15, 0.95), wetSideMat);
+  wetRight.rotation.y = -Math.PI / 2; wetRight.position.set(8.875, 0.475, 2.5);
+  scene.add(wetFront, wetLeft, wetRight);
+  const soaks = [concrete, lime, limeSide, floor.material];
 
   // Columna con las varillas esperando el segundo piso.
   solid(new THREE.BoxGeometry(0.32, 1.5, 0.32), concrete, -7.4, 0.75, -4.4, scene);
@@ -428,7 +475,8 @@ function buildAzotea(world) {
       seaU.uGlow.value = m.glow * s.sunVis;
       seaU.uTime.value = s.seconds;
       for (const kd of kinds) kd.mat.emissiveIntensity = 1.6 * smooth(0.45, 0.06, day);
-      wet.material.opacity = 0.34 * s.wet;
+      wetMat.opacity = wetSideMat.opacity = 0.42 * s.wet;
+      for (const mat of soaks) mat.color.setScalar(1 - 0.3 * s.wet);
       // Las palmas: el viento del mundo, hacia donde sopla (s.from es de donde viene).
       const dt = antes === null ? 0 : Math.max(0, Math.min(0.1, s.seconds - antes));
       antes = s.seconds;
