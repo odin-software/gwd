@@ -100,3 +100,4 @@ Kendry corrió el instalador en `mimir` y pidió el push. El run `48907768157` p
 ## 15. m-0026, el lugar del Demo 3
 
 Un agente investigó el pastizal. Recomienda la sabana de Darwin, con el ualabí ágil y el ganso urraca (`f53f2bf`). Contesté el encargo y le avisé a `master`.
+- Aviso de `master`: Kendry aceptó el Top End con el ualabí y el ganso, aunque aún no lee la ficha. El fuego y la inundación simulada quedan fuera a propósito (D-0041). El demo corre todo el año (D-0034). Faltan por decidir la reserva verde o seca y el rincón.
