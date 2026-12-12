@@ -16,4 +16,4 @@
 ![[ropa-tela-de-verdad.jpg]]
 *Arriba, antes (dos cuadros, 10:00). En medio, después, a la misma hora con 3 km/h de viento. Abajo, el 2 de diciembre a las 15:00, con 25 km/h, en dos cuadros.*
 
-**Estado:** por aprobar.
+**Estado:** aprobada por Kendry el 2026-12-11.
