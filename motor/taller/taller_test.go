@@ -5,8 +5,6 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"net/url"
-	"os"
-	"path/filepath"
 	"testing"
 )
 
@@ -73,49 +71,22 @@ func TestGuardia(t *testing.T) {
 	}
 }
 
-// Archivos sirve la vista, el contrato y motor/vista, y nada de fuera de esas carpetas: toda ruta
-// con un tramo ".." da 404, también escrita %2e%2e o con %2f (v-0004).
-func TestArchivosSinSubir(t *testing.T) {
-	raiz := t.TempDir()
-	escribir := func(ruta string) {
-		p := filepath.Join(raiz, ruta)
-		if err := os.MkdirAll(filepath.Dir(p), 0o755); err != nil {
-			t.Fatal(err)
-		}
-		if err := os.WriteFile(p, []byte("x"), 0o644); err != nil {
-			t.Fatal(err)
-		}
-	}
-	for _, r := range []string{"CLAUDE.md", "vault/inicio.md", "motor/vista/cielo.js", "demo/vista/main.js", "demo/contrato/lugar.json", "demo/sim/go.mod"} {
-		escribir(r)
-	}
-	mux := http.NewServeMux()
-	Archivos(mux, filepath.Join(raiz, "demo"), filepath.Join(raiz, "motor/vista"))
-	h := SinSubir(mux)
-	for _, ruta := range []string{"/motor/vista/cielo.js", "/vista/main.js", "/contrato/lugar.json"} {
-		if w := pedir(t, h, ruta, "127.0.0.1", ""); w.Code != 200 {
-			t.Errorf("%s: %d", ruta, w.Code)
-		}
-	}
+// SinSubir contesta 404 a toda ruta con un tramo "..", también escrito %2e%2e o con %2f o %5c
+// (v-0004); lo demás pasa.
+func TestSinSubir(t *testing.T) {
+	h := SinSubir(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) { w.WriteHeader(http.StatusOK) }))
 	for _, ruta := range []string{
 		"/motor/vista/../../CLAUDE.md",
 		"/motor/vista/%2e%2e/%2e%2e/CLAUDE.md",
 		"/motor/vista/..%2f..%2fCLAUDE.md",
 		"/motor/vista/..%5c..%5cCLAUDE.md",
-		"/vista/../sim/go.mod",
-		"/CLAUDE.md",
-		"/vault/inicio.md",
-		"/sim/go.mod",
-		"/motor/",
+		"/demos/demo-1/../../vault/inicio.md",
 	} {
 		if w := pedir(t, h, ruta, "127.0.0.1", ""); w.Code != http.StatusNotFound {
 			t.Errorf("%s: %d (esperaba 404)", ruta, w.Code)
 		}
 	}
-	// Con las carpetas vacías no se sirve nada.
-	mux = http.NewServeMux()
-	Archivos(mux, "", "")
-	if w := pedir(t, SinSubir(mux), "/vista/main.js", "127.0.0.1", ""); w.Code != http.StatusNotFound {
-		t.Errorf("sin carpeta, /vista/ dio %d", w.Code)
+	if w := pedir(t, h, "/motor/vista/cielo.js", "127.0.0.1", ""); w.Code != http.StatusOK {
+		t.Errorf("ruta limpia: %d", w.Code)
 	}
 }

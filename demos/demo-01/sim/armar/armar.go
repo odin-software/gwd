@@ -5,6 +5,7 @@ package armar
 
 import (
 	"fmt"
+	"io/fs"
 
 	"gwd/motor/clima"
 	"gwd/motor/comun"
@@ -15,8 +16,14 @@ import (
 
 // Cargar arma el mundo del Demo 1: tiempo, clima y mojarse para cada cosa.
 func Cargar(rutaMundo string, rutasCosas ...string) (*mundo.Mundo, error) {
+	return CargarDe(nil, rutaMundo, rutasCosas...)
+}
+
+// CargarDe es Cargar leyendo de fsys, o del disco si fsys es nil (gwd lo usa con lo que lleva
+// dentro).
+func CargarDe(fsys fs.FS, rutaMundo string, rutasCosas ...string) (*mundo.Mundo, error) {
 	var cfg mundo.Config
-	if err := mundo.LeerJSON(rutaMundo, &cfg); err != nil {
+	if err := mundo.LeerJSONDe(fsys, rutaMundo, &cfg); err != nil {
 		return nil, err
 	}
 	if cfg.Clima == nil {
@@ -33,7 +40,7 @@ func Cargar(rutaMundo string, rutasCosas ...string) (*mundo.Mundo, error) {
 	sistemas := []comun.Sistema{t, c}
 	for _, r := range rutasCosas {
 		var cc mojarse.Config
-		if err := mundo.LeerJSON(r, &cc); err != nil {
+		if err := mundo.LeerJSONDe(fsys, r, &cc); err != nil {
 			return nil, err
 		}
 		s, err := mojarse.Nuevo(cc)

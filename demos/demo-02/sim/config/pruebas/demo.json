@@ -4,6 +4,5 @@
  "lugar": "lugar.json",
  "calor": "calor.json",
  "notar": "entes.json",
- "temporada": {"desde_mes": 5, "hasta_mes": 8},
  "medir": {"piedra_buena": "losa", "piedra_peor": "repisa", "sombra": "alero", "grieta": "cueva"}
 }

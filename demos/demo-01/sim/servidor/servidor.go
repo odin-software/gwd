@@ -1,6 +1,7 @@
-// Package servidor deja ver el mundo por HTTP: los datos del contrato, un flujo que los
-// empuja, las órdenes del taller y un día entero en el mismo formato del día de ejemplo. El
-// reloj, las guardias y los archivos de la vista son del motor (motor/taller). Ver LEEME.md.
+// Package servidor deja ver el mundo del Demo 1 por HTTP: los datos del contrato, un flujo que
+// los empuja, las órdenes del taller (solo en local) y un día entero en el mismo formato del día
+// de ejemplo. gwd (servidor/ en la raíz) lo monta en /demos/demo-1/ y pone la guardia y los
+// archivos de la vista. Ver LEEME.md.
 package servidor
 
 import (
@@ -29,44 +30,31 @@ func NuevoReloj(ahora func() time.Time) *Reloj { return taller.NuevoReloj(ahora)
 
 // Servidor atiende la vista.
 type Servidor struct {
-	mundo   *mundo.Mundo
-	reloj   *Reloj
-	carpeta string // demos/demo-01, para servir la vista y el contrato
-	// motorVista es la carpeta motor/vista del repositorio (el cielo, las nubes, las cortinas),
-	// que la vista importa como /motor/vista/. Vacía, no se sirve. Ver ConMotorVista.
-	motorVista string
-	hosts      []string
+	mundo *mundo.Mundo
+	reloj *Reloj
 
 	mu     sync.Mutex
 	avisos map[chan struct{}]bool
 }
 
-// Nuevo arma el servidor. carpeta puede ir vacía para no servir archivos. hosts son los
-// nombres por los que se le puede hablar (su IP de Tailscale y su nombre de MagicDNS), además
-// de 127.0.0.1, localhost y ::1, que valen siempre.
-func Nuevo(m *mundo.Mundo, r *Reloj, carpeta string, hosts ...string) *Servidor {
-	return &Servidor{mundo: m, reloj: r, carpeta: carpeta, hosts: hosts, avisos: map[chan struct{}]bool{}}
+// Nuevo arma el servidor.
+func Nuevo(m *mundo.Mundo, r *Reloj) *Servidor {
+	return &Servidor{mundo: m, reloj: r, avisos: map[chan struct{}]bool{}}
 }
 
-// ConMotorVista hace que el servidor atienda también /motor/vista/ con los archivos de esa
-// carpeta (motor/vista del repositorio). Solo esa carpeta: nunca la raíz del repositorio, para no
-// exponer el vault (encargo v-0004). Vacía, no se sirve.
-func (s *Servidor) ConMotorVista(carpeta string) *Servidor {
-	s.motorVista = carpeta
-	return s
-}
-
-// Manejador da las rutas.
-func (s *Servidor) Manejador() http.Handler {
+// Manejador da las rutas de los datos. POST /orden existe solo con conOrden (gwd -local); sin
+// él, esa ruta da 404.
+func (s *Servidor) Manejador(conOrden bool) http.Handler {
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /estado", s.estado)
 	mux.HandleFunc("GET /flujo", s.flujo)
-	mux.HandleFunc("POST /orden", s.orden)
-	mux.HandleFunc("OPTIONS /orden", func(w http.ResponseWriter, r *http.Request) { w.WriteHeader(http.StatusNoContent) })
+	if conOrden {
+		mux.HandleFunc("POST /orden", s.orden)
+		mux.HandleFunc("OPTIONS /orden", func(w http.ResponseWriter, r *http.Request) { w.WriteHeader(http.StatusNoContent) })
+	}
 	mux.HandleFunc("GET /dia", s.dia)
 	mux.HandleFunc("GET /dia-cerca", s.diaCerca)
-	taller.Archivos(mux, s.carpeta, s.motorVista)
-	return taller.Guardia(taller.SinSubir(mux), s.hosts...)
+	return mux
 }
 
 // ---- Lo que viaja -----------------------------------------------------------------------
@@ -317,8 +305,7 @@ func (s *Servidor) dia(w http.ResponseWriter, r *http.Request) {
 }
 
 // DiaCSV es el día que empieza en inicio (medianoche del lugar), una fila cada paso minutos,
-// con las columnas del día de ejemplo del contrato. Lo dan /dia y cmd/dias: los dos tienen que
-// dar los mismos bytes (A-0005, A-0007).
+// con las columnas del día de ejemplo del contrato. Lo da /dia.
 func DiaCSV(m *mundo.Mundo, inicio time.Time, paso int) string {
 	var b strings.Builder
 	// La columna rayos va solo si el mundo trae rayos (Demo 2), al final.
@@ -352,7 +339,7 @@ func (s *Servidor) diaCerca(w http.ResponseWriter, r *http.Request) {
 }
 
 // DiaCercaCSV es la lluvia de cerca del día que empieza en inicio, una fila por nube cercana cada
-// paso minutos. Lo dan /dia-cerca y cmd/dias, con los mismos bytes (A-0007).
+// paso minutos. Lo da /dia-cerca.
 func DiaCercaCSV(m *mundo.Mundo, inicio time.Time, paso int) string {
 	var b strings.Builder
 	b.WriteString("momento,rumbo,distancia,fuerza\n")

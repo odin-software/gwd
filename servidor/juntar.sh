@@ -1,0 +1,63 @@
+#!/bin/bash
+# Copia a servidor/contenido/ lo que gwd lleva dentro para mimir, con las rutas del repositorio, y
+# comprueba que no se cuele nada que no deba salir. Antes: pnpm build en landing/. Después:
+#   (cd servidor && CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -o gwd-linux-amd64 ./cmd/gwd)
+# Lo corre el workflow; se puede correr a mano desde cualquier carpeta.
+set -euo pipefail
+RAIZ="$(cd "$(dirname "$0")/.." && pwd -P)"
+C="$RAIZ/servidor/contenido"
+cd "$RAIZ"
+
+[ -f landing/dist/index.html ] || { echo "Error: falta landing/dist/index.html; corre pnpm build en landing/" >&2; exit 1; }
+find "$C" -mindepth 1 ! -name .gitkeep -delete
+
+copiar() { # copiar <archivo>...: cada uno a la misma ruta dentro de contenido/
+    for f in "$@"; do
+        # Ni enlaces simbólicos ni carpetas enlazadas: cp los seguiría y metería lo que apuntan.
+        if [ -L "$f" ] || [ "$(realpath "$f")" != "$RAIZ/$f" ]; then
+            echo "Error: $f es (o pasa por) un enlace simbólico; no se copia nada así" >&2
+            exit 1
+        fi
+        mkdir -p "$C/$(dirname "$f")"
+        cp "$f" "$C/$f"
+    done
+}
+shopt -s nullglob
+# La landing: su página, robots.txt si hay y assets/ (sin subcarpetas).
+copiar landing/dist/index.html landing/dist/assets/*.*
+[ -f landing/dist/robots.txt ] && copiar landing/dist/robots.txt
+# Las vistas: index.html, .js y .css del primer nivel, sin pruebas.
+for n in 01 02; do
+    for f in "demos/demo-$n/vista/"*.html "demos/demo-$n/vista/"*.js "demos/demo-$n/vista/"*.css; do
+        case "${f##*/}" in prueba-*) ;; *) copiar "$f" ;; esac
+    done
+    # La configuración de cada simulación (sin la de pruebas).
+    copiar "demos/demo-$n/sim/config/"*.json
+done
+copiar motor/vista/*.js demos/demo-02/contrato/lugar.json
+
+# ---- Nada del vault sale ---------------------------------------------------------------------
+MALOS="$(mktemp)"; trap 'rm -f "$MALOS"' EXIT
+malo() { printf '  %s (%s)\n' "$1" "$2" >> "$MALOS"; }
+cd "$C"
+while IFS= read -r -d '' p; do
+    p="${p#./}"
+    [ "$p" = .gitkeep ] && continue
+    case "$p" in *[Vv][Aa][Uu][Ll][Tt]*) malo "$p" "nombra vault" ;; esac
+    if [ -L "$p" ] || [ ! -f "$p" ]; then malo "$p" "no es un archivo normal"; continue; fi
+    [[ "$p" =~ ^landing/dist/(index\.html|robots\.txt|assets/[A-Za-z0-9][A-Za-z0-9._-]*\.(js|css|woff2?|svg|png|jpe?g|webp|avif|ico))$ ]] ||
+    [[ "$p" =~ ^demos/demo-0[12]/vista/[a-z0-9][a-z0-9-]*\.(html|js|css)$ && "${p##*/}" != prueba-* ]] ||
+    [[ "$p" =~ ^demos/demo-0[12]/sim/config/[a-z0-9][a-z0-9-]*\.json$ ]] ||
+    [[ "$p" =~ ^motor/vista/[a-z0-9][a-z0-9-]*\.js$ ]] ||
+    [ "$p" = demos/demo-02/contrato/lugar.json ] ||
+        malo "$p" "no está en la lista de lo que sale"
+done < <(find . -mindepth 1 ! -type d -print0)
+# Nada del contenido puede nombrar el vault (rutas, enlaces, textos copiados de notas).
+while IFS= read -r f; do malo "${f#./}" "su contenido nombra vault"; done < <(grep -rIil -D skip 'vault' . || true)
+
+if [ -s "$MALOS" ]; then
+    echo "Error: contenido/ trae cosas que no deben salir a gwd.systems:" >&2
+    sort -u "$MALOS" >&2
+    exit 1
+fi
+echo "contenido/ listo: $(find . -type f ! -name .gitkeep | wc -l | tr -d ' ') archivos"

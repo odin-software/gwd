@@ -6,15 +6,7 @@ Desde a-0001 (A-0002, 2026-12-09) los sistemas viven en el motor (`motor/`, mód
 
 ## Levantarla
 
-```sh
-./servir.sh                         # arranca a la hora real de Santo Domingo, ritmo 1
-./servir.sh -ir-a 2026-08-15T14:00  # arranca en ese momento
-PUERTO=8125 ./servir.sh             # otro puerto (por defecto 8124)
-```
-
-Escucha en `127.0.0.1` y en la dirección de Tailscale de la máquina, nunca en `0.0.0.0` (D-0018): `-escuchar` solo acepta IPs escritas como número que sean de la máquina o de Tailscale (100.64.0.0/10), y escribe las direcciones completas al arrancar. Esa regla, la guardia de Host y Origin, el reloj y servir los archivos de la vista son de `motor/taller`, iguales para los dos demos. Además de los datos, sirve la vista (`/vista/`) y el contrato (`/contrato/`) desde la carpeta del demo, así que la vista se puede abrir en el mismo servidor.
-
-También sirve `/motor/vista/` (el cielo, las nubes, las cortinas y los rumbos que la vista importa, encargo v-0004) desde la carpeta que diga `-motor-vista`: por defecto `../../../motor/vista`, la del repositorio vista desde `sim/`; vacía, no se sirve. Es lo único que sale de fuera de la carpeta del demo: nunca la raíz del repositorio ni el vault. Toda ruta con un tramo `..` (también escrito `%2e%2e` o `..%2f`) da 404, en cualquier ruta, sin redirigir.
+Ya no tiene servidor propio: la monta `gwd` en `/demos/demo-1/` (A-0008). Desde la raíz del repositorio, `go -C servidor run ./cmd/gwd -local` (ver `servidor/LEEME.md`). Las rutas de abajo van bajo ese prefijo: `/demos/demo-1/estado`, `/demos/demo-1/flujo`… `gwd` pone la guardia de Host y Origin y sirve la vista.
 
 ## Cómo le pide los datos la vista
 
@@ -25,7 +17,7 @@ Todo es JSON o CSV por HTTP. La simulación decide su paso: la vista no debe sup
 Los datos de este momento y cómo está el reloj del taller.
 
 ```sh
-curl http://127.0.0.1:8124/estado
+curl http://127.0.0.1:8120/demos/demo-1/estado
 ```
 
 ```json
@@ -52,12 +44,12 @@ curl http://127.0.0.1:8124/estado
 Empuja el mismo JSON de `/estado` cada segundo, y enseguida después de cada orden. Con `?cada=200` empuja cada 200 ms (de 100 a 60 000).
 
 ```js
-const flujo = new EventSource('http://127.0.0.1:8124/flujo?cada=500');
+const flujo = new EventSource('flujo?cada=500');
 flujo.onmessage = (e) => { const { datos, reloj } = JSON.parse(e.data); /* pintar */ };
 ```
 
 ```sh
-curl -N http://127.0.0.1:8124/flujo
+curl -N http://127.0.0.1:8120/demos/demo-1/flujo
 ```
 
 ### `GET /dia?fecha=AAAA-MM-DD&paso=10` y `GET /dia-cerca?fecha=…&paso=10`
@@ -68,7 +60,7 @@ Un día entero, en CSV, con las mismas columnas que los días de ejemplo del con
 
 ## Cómo le manda órdenes
 
-`POST /orden` con un JSON. Contesta con el mismo JSON de `/estado`, ya con la orden cumplida; si no la entiende, contesta 400 con `{"error": "..."}`.
+`POST /orden` con un JSON, solo con `gwd -local`; en público esa ruta no existe (404). Contesta con el mismo JSON de `/estado`, ya con la orden cumplida; si no la entiende, contesta 400 con `{"error": "..."}`.
 
 | Orden | JSON |
 |---|---|
@@ -78,38 +70,32 @@ Un día entero, en CSV, con las mismas columnas que los días de ejemplo del con
 | `ir_a` | `{"orden": "ir_a", "momento": "2026-08-15T15:40"}` (hora de Santo Domingo; también vale con segundos o solo la fecha) |
 
 ```sh
-curl -X POST -H 'Content-Type: application/json' -d '{"orden":"ir_a","momento":"2026-08-15T15:40"}' http://127.0.0.1:8124/orden
-curl -X POST -H 'Content-Type: application/json' -d '{"orden":"ritmo","valor":600}' http://127.0.0.1:8124/orden
+curl -X POST -H 'Content-Type: application/json' -d '{"orden":"ir_a","momento":"2026-08-15T15:40"}' http://127.0.0.1:8120/demos/demo-1/orden
+curl -X POST -H 'Content-Type: application/json' -d '{"orden":"ritmo","valor":600}' http://127.0.0.1:8120/demos/demo-1/orden
 ```
 
 Saltar con `ir_a` da exactamente lo mismo que llegar dejando correr el tiempo, también para `mojado` (D-0020).
 
 La orden tiene que ir con `Content-Type: application/json` (si no, 415) y sin nada después del JSON (si no, 400).
 
-**Desde otra página.** El servidor solo atiende peticiones dirigidas a `127.0.0.1`, `localhost`, `[::1]`, su IP de Tailscale o su nombre de MagicDNS (que `servir.sh` le pasa con `-nombre`); con otro `Host` contesta 403. Una página servida desde cualquiera de esos nombres, en cualquier puerto (por ejemplo la vista con su `servir.sh`, en 8123), puede leer y mandar órdenes: vale `http://localhost:8123` hablándole a `http://127.0.0.1:8124` y al revés. Páginas de otros sitios reciben 403.
+**Desde otra página.** La guardia de Host y Origin es de `gwd` (con `motor/taller`): ver `servidor/LEEME.md`.
 
 ## Cómo está hecha
 
 | Carpeta | Qué es |
 |---|---|
-| `armar/` | Junta los sistemas del Demo 1 en orden (tiempo, clima y mojarse para cada cosa) y lee la configuración (`armar.Cargar`). Sus pruebas: saltar contra llegar, el mundo inventado, errores de configuración y las huellas de enero y agosto. |
-| `servidor/` | HTTP con las rutas y los datos del contrato del Demo 1. El reloj, las guardias y los archivos de la vista vienen de `motor/taller`. |
+| `armar/` | Junta los sistemas del Demo 1 en orden (tiempo, clima y mojarse para cada cosa) y lee la configuración (`armar.Cargar`; `armar.CargarDe` lee de lo que `gwd` lleva dentro). Sus pruebas: saltar contra llegar, el mundo inventado, errores de configuración y las huellas de enero y agosto. |
+| `servidor/` | Las rutas y los datos del contrato del Demo 1, como paquete que `gwd` monta en `/demos/demo-1/`. El reloj viene de `motor/taller`. |
 | `pruebas/clima/`, `pruebas/mojarse/` | Las comprobaciones de las notas de reglas con los números de Santo Domingo y el lugar que se moja. Solo pruebas: el código del clima y de mojarse está en el motor. |
 | `cmd/medir` | Corre muchos años y pone lo simulado al lado de lo medido en Santo Domingo. Cuenta con `motor/clima/medida`. |
 | `cmd/huella` | La huella de un año, para comprobar que dos máquinas dan lo mismo. |
-| `cmd/dias` | Los días de `/dia` y `/dia-cerca` en archivos, `<salida>/<serie>/AAAA-MM-DD.csv`, byte por byte iguales, para gwd.systems (A-0005, A-0007). |
-| `cmd/sim` | El servidor. |
 | `config/` | Los números de Santo Domingo y del lugar que se moja (D-0022). |
 
 Del motor: la pizarra (`comun`), `tiempo`, `clima`, `mojarse`, `mundo` (corre los sistemas y lee JSON), `azar`, `cuentas` y `taller`.
 
 **La configuración.** `config/santo-domingo.json` es el mundo: dónde está (para el sol) y todos los números del clima. `lluvia.agua_por_mes` (doce números, opcional) multiplica el agua de cada aguacero según el mes; si falta, vale 1. `temperatura.arrastre_del_dia` (opcional, de 0 a menos de 1) es cuánto de lo que se corrió la temperatura ayer arrastra hoy; si falta, o con 0, cada día sale por su cuenta, bit por bit como antes. `temperatura.aguacero_por_hora` (opcional, 24 números por época) dice qué parte del corte del aguacero (`temperatura.aguacero`) le toca a uno que empieza a cada hora del día, de 0:00 a 23:00, en línea recta entre dos horas (regla 4, punto 5; D-0030); si falta, vale 1 a toda hora, bit por bit como antes. `lluvia.rayos` (opcional) dice qué parte de los aguaceros trae rayos, por ánimo y época, y hasta cuántos km están `cerca`; si falta, el mundo no deja `rayos`. La mínima y la máxima de cada mes son las de un día seco (D-0028), a mitad de mes. El clima de Tucson (m-0014, m-0016) vive desde a-0001 en el Demo 2 (`demos/demo-02/sim/config/tucson.json`, con su `armar_tucson.py`). Los dos guiones sacan la curva del corte por hora con `motor/clima/corte_por_hora.py` (m-0019), que es del clima y no de un lugar; los JSON salen siempre de los guiones, no se editan a mano. `config/lugar.json` son los ritmos del lugar que se moja. Cambiar un número es cambiar el JSON; el código no nombra ningún lugar. `config/armar_santo_domingo.py` deja escrito de dónde salió cada número (desde los CSV del vault). En `motor/config/pruebas/` hay un mundo inventado (dos ánimos, tres épocas, otro lugar) y un charco, los mundos de prueba del motor; las pruebas de `armar/` y `servidor/` también los cargan, sin tocar el código.
 
-```sh
-go run ./cmd/sim -mundo ../../../motor/config/pruebas/inventado.json -cosa ../../../motor/config/pruebas/charco.json
-```
-
-**Las pruebas.** Desde a-0001, las que miden Santo Domingo están aquí; las de forma con el mundo inventado y el charco (el agua del mes, arrastre 0, el corte parejo, el charco), en `motor/`; y las de Tucson (la máxima con la de ayer y las tardes con rayos, el corte por hora con saltar es llegar), en el Demo 2. La prueba de `/dia` con rayos usa Santo Domingo con rayos armado en la prueba, porque Tucson ya no está aquí. Lo que se comprueba, encargo por encargo: las comprobaciones de las dos notas de reglas (150 años sorteados; desde m-0009, también la duración de los aguaceros y la lluvia de cada mes; desde m-0011, el agua de cada aguacero por mes, también con el mundo inventado), el salto contra la llegada (valores, `lluvia_cerca` y momento), la configuración inventada, las huellas de enero y de agosto de 2026, que tienen que dar igual en cualquier máquina, y el servidor (órdenes, Host, Origin, parámetros y CSV). Desde m-0016, también el arrastre (con 0 da lo mismo que sin él; saltar es llegar; la correlación con ayer y la dispersión, en tres tramos), los rayos (sin rayos no hay dato; no cambian nada más; cerca y lejos según la distancia) y Tucson (la máxima con la de ayer y las tardes con rayos, en tres tramos). Desde m-0019, el corte por hora (en 1 a toda hora da lo mismo que sin la curva, en los tres mundos; sale de la hora en que empieza el aguacero; saltar es llegar). Todas siguen, repartidas como se dice al principio. Desde a-0001, también el motor tiene las suyas del taller (dónde se escucha, Host y Origin, no subir de carpeta).
+**Las pruebas.** Desde a-0001, las que miden Santo Domingo están aquí; las de forma con el mundo inventado y el charco (el agua del mes, arrastre 0, el corte parejo, el charco), en `motor/`; y las de Tucson (la máxima con la de ayer y las tardes con rayos, el corte por hora con saltar es llegar), en el Demo 2. La prueba de `/dia` con rayos usa Santo Domingo con rayos armado en la prueba, porque Tucson ya no está aquí. Lo que se comprueba, encargo por encargo: las comprobaciones de las dos notas de reglas (150 años sorteados; desde m-0009, también la duración de los aguaceros y la lluvia de cada mes; desde m-0011, el agua de cada aguacero por mes, también con el mundo inventado), el salto contra la llegada (valores, `lluvia_cerca` y momento), la configuración inventada, las huellas de enero y de agosto de 2026, que tienen que dar igual en cualquier máquina, y el servidor (órdenes, parámetros y CSV; Host y Origin, desde a-0011, en `servidor/` de la raíz). Desde m-0016, también el arrastre (con 0 da lo mismo que sin él; saltar es llegar; la correlación con ayer y la dispersión, en tres tramos), los rayos (sin rayos no hay dato; no cambian nada más; cerca y lejos según la distancia) y Tucson (la máxima con la de ayer y las tardes con rayos, en tres tramos). Desde m-0019, el corte por hora (en 1 a toda hora da lo mismo que sin la curva, en los tres mundos; sale de la hora en que empieza el aguacero; saltar es llegar). Todas siguen, repartidas como se dice al principio. Desde a-0001, también el motor tiene las suyas del taller (dónde se escucha, Host y Origin, no subir de carpeta).
 
 **Cómo se sigue la memoria sin romper el salto.** Lo que se corre la temperatura de un día no se guarda: se vuelve a sacar desde los sorteos de los días anteriores, que dependen solo de su fecha, mirando hacia atrás hasta que un día pesa menos de una milésima (con 0.7, 20 días). Así una fecha da lo mismo se llegue como se llegue (D-0020). La suma se escala para que un día se aparte de su mes lo mismo que sin arrastre.
 

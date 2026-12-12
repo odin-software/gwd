@@ -101,10 +101,10 @@ func TestElReinicioNoSeNota(t *testing.T) {
 		m := cargar(t, ruta)
 		zona := m.Tiempo.Zona()
 		cfg := m.Notar.Config()
-		tem := m.Demo.Temporada
 		revisados := 0
 		for _, anio := range []int{2026, 2077, 2213} {
-			for d := time.Date(anio, time.Month(tem.DesdeMes), 2, 0, 0, 0, 0, zona); int(d.Month()) <= tem.HastaMes; d = d.AddDate(0, 0, 1) {
+			// Todo el año (D-0034), un día sí y otro no, para que tarde lo de antes.
+			for d := time.Date(anio, 1, 2+anio%2, 0, 0, 0, 0, zona); d.Year() == anio; d = d.AddDate(0, 0, 2) {
 				antes := d.Add(time.Duration(cfg.ReinicioHora)*time.Hour - time.Millisecond).UnixMilli()
 				p := m.En(antes)
 				q := m.En(antes + 1)
@@ -134,13 +134,13 @@ func TestElReinicioNoSeNota(t *testing.T) {
 				revisados++
 			}
 		}
-		if revisados < 300 {
+		if revisados < 3*181 {
 			t.Fatalf("%s: solo %d días", ruta, revisados)
 		}
 	}
 }
 
-// Una hora de reinicio que no cae de noche todos los días de la temporada no se acepta.
+// Una hora de reinicio que no cae de noche todos los días del año no se acepta.
 func TestReinicioDeDiaNoSeAcepta(t *testing.T) {
 	dir := t.TempDir()
 	copiar := func(de, a string, cambiar func(string) string) {

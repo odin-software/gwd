@@ -45,7 +45,7 @@ func main() {
 		maximo[i] = math.Inf(-1)
 	}
 	for _, s := range series {
-		dias = append(dias, medida.Dias(s, r, m.Demo.Temporada.HastaMes)...)
+		dias = append(dias, medida.Dias(s, r)...)
 		for i, x := range s.Maximo {
 			maximo[i] = math.Max(maximo[i], x)
 		}
@@ -53,7 +53,7 @@ func main() {
 	s0 := series[0]
 	cfg := m.Notar.Config()
 	mesesT := []int{}
-	for mes := m.Demo.Temporada.DesdeMes; mes <= m.Demo.Temporada.HastaMes; mes++ {
+	for mes := medida.DesdeMes; mes <= medida.HastaMes; mes++ {
 		mesesT = append(mesesT, mes)
 	}
 	delMes := func(mes int, f func(d medida.Dia) bool) []medida.Dia {
@@ -95,7 +95,7 @@ func main() {
 	}
 
 	fmt.Printf("Corrida: %d temporadas (%d a %d, %s a %s), %d días, una muestra por minuto. Mediana y, entre paréntesis, del 10 al 90 %%.\n\n",
-		len(anios), *desde, *hasta, meses[m.Demo.Temporada.DesdeMes], meses[m.Demo.Temporada.HastaMes], len(dias))
+		len(anios), *desde, *hasta, meses[medida.DesdeMes], meses[medida.HastaMes], len(dias))
 
 	// ---- El calor de las cosas ----
 	fmt.Println("### El calor de las cosas, en días despejados")

@@ -1,0 +1,49 @@
+# /etc/systemd/system/gwd.service — gwd: la landing y los demos vivos de gwd.systems (A-0008).
+# Lo instala instalar-en-mimir.sh; el binario lo pone gwd-systems-deploy en cada push a main.
+[Unit]
+Description=gwd - la landing y los demos vivos de GWD (gwd.systems)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+DynamicUser=yes
+# Solo en 127.0.0.1, detrás de nginx. Sin -local: nadie manda órdenes.
+ExecStart=/usr/local/bin/gwd -escuchar 127.0.0.1:8098 -host gwd.systems
+Restart=on-failure
+RestartSec=3s
+KillSignal=SIGTERM
+TimeoutStopSec=10s
+
+# Medido en la Mac (a-0011, 2026-12-11): 21 MB de RSS y 2 a 5 MB de heap con los dos demos y 40
+# flujos abiertos (20 cada segundo, 20 cada 250 ms). Con 64 MB de techo hay margen de sobra.
+MemoryHigh=48M
+MemoryMax=64M
+# Go no lee el techo del cgroup: con esto el GC aprieta antes.
+Environment=GOMEMLIMIT=32MiB
+TasksMax=64
+
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectKernelLogs=true
+ProtectControlGroups=true
+ProtectClock=true
+ProtectHostname=true
+ProtectProc=invisible
+ProcSubset=pid
+RestrictNamespaces=true
+RestrictRealtime=true
+RestrictSUIDSGID=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+LockPersonality=true
+MemoryDenyWriteExecute=true
+SystemCallArchitectures=native
+CapabilityBoundingSet=
+
+[Install]
+WantedBy=multi-user.target

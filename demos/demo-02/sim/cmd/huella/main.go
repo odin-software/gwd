@@ -1,4 +1,5 @@
-// huella corre una temporada entera del Demo 2 con una muestra cada tantos minutos y saca la
+// huella corre la temporada que se mide del Demo 2 (abril a septiembre, medida.DesdeMes a
+// HastaMes, la misma de siempre, para comparar con las huellas anotadas) con una muestra cada tantos minutos y saca la
 // huella (SHA-256) de todos los valores de la pizarra, bit por bit. Si dos máquinas dan la misma
 // huella, una fecha da el mismo día en las dos.
 //
@@ -18,6 +19,7 @@ import (
 	"time"
 
 	"gwd/demo-02/sim/armar"
+	"gwd/demo-02/sim/medida"
 	"gwd/demo-02/sim/servidor"
 )
 
@@ -32,12 +34,11 @@ func main() {
 		log.Fatal(err)
 	}
 	zona := m.Tiempo.Zona()
-	t0 := m.Demo.Temporada
 	exacta, redondeada := sha256.New(), sha256.New()
 	var b [8]byte
 	n := 0
-	fin := time.Date(*anio, time.Month(t0.HastaMes)+1, 1, 0, 0, 0, 0, zona)
-	for t := time.Date(*anio, time.Month(t0.DesdeMes), 1, 0, 0, 0, 0, zona); t.Before(fin); t = t.Add(time.Duration(*paso) * time.Minute) {
+	fin := time.Date(*anio, medida.HastaMes+1, 1, 0, 0, 0, 0, zona)
+	for t := time.Date(*anio, medida.DesdeMes, 1, 0, 0, 0, 0, zona); t.Before(fin); t = t.Add(time.Duration(*paso) * time.Minute) {
 		p := m.En(t.UnixMilli())
 		var ks []string
 		for k := range p.Valores {

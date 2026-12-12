@@ -4,7 +4,6 @@ import (
 	"encoding/json"
 	"net/http"
 	"net/http/httptest"
-	"net/url"
 	"strings"
 	"testing"
 	"time"
@@ -39,8 +38,8 @@ func nuevoBanco(t *testing.T) *banco {
 	}
 	b := &banco{t: t, ahora: time.Date(2026, 8, 15, 18, 0, 0, 0, time.UTC)}
 	r := NuevoReloj(func() time.Time { return b.ahora })
-	b.srv = Nuevo(m, r, "", "100.101.102.103", "mimir-falso.tail.ts.net")
-	b.h = b.srv.Manejador()
+	b.srv = Nuevo(m, r)
+	b.h = b.srv.Manejador(true)
 	return b
 }
 
@@ -144,52 +143,21 @@ func TestOrdenesMalas(t *testing.T) {
 	}
 }
 
-func TestHostYOrigen(t *testing.T) {
-	casos := []struct {
-		nombre, host, origen string
-		codigo               int
-		cors                 bool
-	}{
-		{"127.0.0.1 sin origen", "127.0.0.1:8124", "", 200, false},
-		{"localhost", "localhost:8124", "", 200, false},
-		{"::1", "[::1]:8124", "", 200, false},
-		{"IP de Tailscale", "100.101.102.103:8124", "", 200, false},
-		{"MagicDNS", "mimir-falso.tail.ts.net:8124", "", 200, false},
-		{"MagicDNS con punto y mayúsculas", "Mimir-Falso.tail.ts.net.:8124", "", 200, false},
-		{"vista en 127.0.0.1", "127.0.0.1:8124", "http://127.0.0.1:8123", 200, true},
-		{"vista en localhost hablando a 127.0.0.1", "127.0.0.1:8124", "http://localhost:8123", 200, true},
-		{"vista en 127.0.0.1 hablando a localhost", "localhost:8124", "http://127.0.0.1:8123", 200, true},
-		{"vista por Tailscale", "mimir-falso.tail.ts.net:8124", "http://mimir-falso.tail.ts.net:8123", 200, true},
-		{"otra página", "127.0.0.1:8124", "https://evil.example", 403, false},
-		{"origen null", "127.0.0.1:8124", "null", 403, false},
-		{"DNS cambiado", "evil.example:8124", "", 403, false},
-		{"DNS cambiado con su origen", "evil.example:8124", "http://evil.example:8124", 403, false},
-		{"otra IP", "192.168.1.5:8124", "", 403, false},
+// Sin conOrden (gwd sin -local) /orden no existe: 404, no 403.
+func TestSinOrden(t *testing.T) {
+	m, err := armar.Cargar(rutaInventado, rutaCharco)
+	if err != nil {
+		t.Fatal(err)
 	}
-	b := nuevoBanco(t)
-	for _, c := range casos {
-		for _, p := range []struct{ metodo, ruta, cuerpo string }{
-			{"GET", "/estado", ""},
-			{"POST", "/orden", `{"orden":"pausar"}`},
-		} {
-			w := b.pedir(p.metodo, p.ruta, p.cuerpo, func(r *http.Request) {
-				r.Host = c.host
-				if c.origen != "" {
-					r.Header.Set("Origin", c.origen)
-				}
-			})
-			if w.Code != c.codigo {
-				t.Errorf("%s, %s %s: código %d, esperaba %d", c.nombre, p.metodo, p.ruta, w.Code, c.codigo)
-			}
-			if got := w.Header().Get("Access-Control-Allow-Origin") != ""; got != c.cors {
-				t.Errorf("%s: CORS %v, esperaba %v", c.nombre, got, c.cors)
-			}
+	h := Nuevo(m, NuevoReloj(time.Now)).Manejador(false)
+	for _, metodo := range []string{"POST", "OPTIONS"} {
+		r := httptest.NewRequest(metodo, "/orden", strings.NewReader(`{"orden":"pausar"}`))
+		r.Header.Set("Content-Type", "application/json")
+		w := httptest.NewRecorder()
+		h.ServeHTTP(w, r)
+		if w.Code != http.StatusNotFound {
+			t.Errorf("%s /orden sin -local: %d", metodo, w.Code)
 		}
-	}
-	// La pregunta previa del navegador también pasa por la guardia.
-	w := b.pedir("OPTIONS", "/orden", "", func(r *http.Request) { r.Header.Set("Origin", "http://localhost:8123") })
-	if w.Code != 204 || w.Header().Get("Access-Control-Allow-Headers") != "Content-Type" {
-		t.Errorf("OPTIONS: %d %v", w.Code, w.Header())
 	}
 }
 
@@ -326,11 +294,11 @@ func TestDiaConRayos(t *testing.T) {
 	}
 	m := mundo.Nuevo(cfg.Nombre, ti, c)
 	m.Tiempo, m.Clima = ti, c
-	srv := Nuevo(m, NuevoReloj(time.Now), "", "100.101.102.103", "")
+	srv := Nuevo(m, NuevoReloj(time.Now))
 	r := httptest.NewRequest("GET", "/dia?fecha=2026-07-20&paso=60", nil)
 	r.Host = "127.0.0.1:8124"
 	w := httptest.NewRecorder()
-	srv.Manejador().ServeHTTP(w, r)
+	srv.Manejador(false).ServeHTTP(w, r)
 	filas := strings.Split(strings.TrimSuffix(w.Body.String(), "\n"), "\n")
 	if w.Code != 200 || !strings.HasSuffix(filas[0], ",mojado,rayos") || len(filas) != 25 {
 		t.Fatalf("%d, encabezado %q, %d filas", w.Code, filas[0], len(filas))
@@ -340,61 +308,5 @@ func TestDiaConRayos(t *testing.T) {
 		if r := c[len(c)-1]; len(c) != 10 || (r != "no" && r != "lejos" && r != "cerca") {
 			t.Fatalf("fila %q", f)
 		}
-	}
-}
-
-// pedirCrudo manda la ruta tal cual, sin limpiarla (como curl --path-as-is).
-func pedirCrudo(t *testing.T, h http.Handler, ruta string) *httptest.ResponseRecorder {
-	t.Helper()
-	u, err := url.ParseRequestURI(ruta)
-	if err != nil {
-		t.Fatal(err)
-	}
-	r := httptest.NewRequest("GET", "/", nil)
-	r.RequestURI, r.URL, r.Host = ruta, u, "127.0.0.1:8124"
-	w := httptest.NewRecorder()
-	h.ServeHTTP(w, r)
-	return w
-}
-
-// /motor/vista/ sirve los archivos de motor/vista del repositorio, y nada de fuera de esa carpeta
-// (encargo v-0004): ni el CLAUDE.md, ni el vault, ni la carpeta del demo.
-func TestMotorVista(t *testing.T) {
-	m, err := armar.Cargar(rutaInventado, rutaCharco)
-	if err != nil {
-		t.Fatal(err)
-	}
-	// Desde aquí (sim/servidor), la carpeta del demo es ../.. y motor/vista, ../../../../motor/vista.
-	h := Nuevo(m, NuevoReloj(time.Now), "../..").ConMotorVista("../../../../motor/vista").Manejador()
-
-	w := pedirCrudo(t, h, "/motor/vista/cielo.js")
-	if w.Code != 200 || !strings.Contains(w.Header().Get("Content-Type"), "javascript") || w.Body.Len() == 0 {
-		t.Fatalf("cielo.js: %d %q, %d bytes", w.Code, w.Header().Get("Content-Type"), w.Body.Len())
-	}
-	if w := pedirCrudo(t, h, "/vista/main.js"); w.Code != 200 {
-		t.Fatalf("/vista/ dejó de servirse: %d", w.Code)
-	}
-	for _, ruta := range []string{
-		"/motor/vista/../../CLAUDE.md",
-		"/motor/vista/../../vault/inicio.md",
-		"/motor/vista/%2e%2e/%2e%2e/CLAUDE.md",
-		"/motor/vista/..%2f..%2fCLAUDE.md",
-		"/motor/vista/%2e%2e%2f%2e%2e%2fCLAUDE.md",
-		"/motor/vista/..%5c..%5cCLAUDE.md",
-		"/motor/vista/../../demos/demo-01/sim/go.mod",
-		"/vista/../../../CLAUDE.md",
-		"/CLAUDE.md",
-		"/motor/",
-		"/vault/inicio.md",
-	} {
-		if w := pedirCrudo(t, h, ruta); w.Code != http.StatusNotFound {
-			t.Errorf("%s: %d (esperaba 404)", ruta, w.Code)
-		}
-	}
-
-	// Con la carpeta vacía, /motor/vista/ no se sirve.
-	h = Nuevo(m, NuevoReloj(time.Now), "../..").ConMotorVista("").Manejador()
-	if w := pedirCrudo(t, h, "/motor/vista/cielo.js"); w.Code != http.StatusNotFound {
-		t.Fatalf("con la carpeta vacía, cielo.js dio %d", w.Code)
 	}
 }

@@ -5,7 +5,7 @@ Los sistemas de GWD y lo que comparten, aparte de los demos (A-0002, encargo a-0
 Dos partes en la misma carpeta:
 
 - **La simulación:** el módulo Go `gwd/motor` (`go.mod` aquí). Cada demo lo trae con `replace gwd/motor => ../../../motor`.
-- **La vista:** `vista/` (de `visual`): `cielo.js`, `nubes.js`, `cortina.js`, `rumbos.js` y `servir.py`. Go no la mira. Las vistas de los demos la importan como `/motor/vista/...`.
+- **La vista:** `vista/` (de `visual`): `cielo.js`, `nubes.js`, `cortina.js`, `rumbos.js`. Go no la mira; la sirve `gwd`. Las vistas de los demos la importan como `/motor/vista/...`.
 
 ## Qué hay
 
@@ -21,8 +21,8 @@ Dos partes en la misma carpeta:
 | `tender` | Acercarse a un valor a su ritmo, con cuentas que dan lo mismo en cualquier procesador. |
 | `lugar` | Lee el archivo del lugar (cosas, dónde están, qué les tapa el sol, cuántos caben). |
 | `azar`, `cuentas` | Sorteos que dependen solo de una llave, y cuentas que dan lo mismo en arm64 y amd64. |
-| `mundo` | `Mundo` corre los sistemas en orden; `Config` es el archivo de un mundo; `LeerJSON` lee sin aceptar nombres desconocidos. Qué sistemas lleva cada mundo lo decide el `armar` de cada demo. |
-| `taller` | Lo que comparten los servidores de los demos y no es de ningún contrato: el reloj del taller, dónde se escucha (solo 127.0.0.1 o Tailscale, D-0018), la guardia de Host y Origin, y servir `/vista/`, `/contrato/` y `/motor/vista/` sin dejar subir de carpeta (v-0004). |
+| `mundo` | `Mundo` corre los sistemas en orden; `Config` es el archivo de un mundo; `LeerJSON` (y `LeerJSONDe`, desde un `fs.FS`) lee sin aceptar nombres desconocidos. Qué sistemas lleva cada mundo lo decide el `armar` de cada demo. |
+| `taller` | Lo que comparten los demos y `gwd` y no es de ningún contrato: el reloj del taller, dónde se escucha (solo 127.0.0.1 o Tailscale, D-0018), la guardia de Host y Origin, y no dejar subir de carpeta (v-0004). |
 
 ## Las reglas
 

@@ -1,59 +1,66 @@
 #!/bin/bash
-# /usr/local/bin/gwd-systems-deploy — publica un build de la landing en la raiz web de gwd.systems.
-# Lo invoca gh-deploy-run (via sudo) con el directorio ya extraido y validado.
-# Para probarlo fuera de mimir se puede cambiar la raiz web y la direccion de la comprobacion:
-#   GWD_SYSTEMS_WEBROOT=/tmp/web GWD_SYSTEMS_BASE=http://127.0.0.1:8080 gwd-systems-deploy dist
+# /usr/local/bin/gwd-systems-deploy — instala un binario nuevo de gwd (gwd.systems) y lo verifica.
+# Lo llama gh-deploy (servicio "gwd-systems", como root) con la ruta del binario recibido. Si el
+# nuevo no queda sano, vuelve al anterior (.prev). Si queda sano, se asegura de que nginx le pase
+# el sitio (gwd-systems-nginx; la primera vez es el cambio de estático a proxy, después no hace nada).
+# Para probarlo fuera de mimir: GWD_BIN, GWD_PUERTO, GWD_SYSTEMCTL, GWD_ESPERA, GWD_SIN_ELF, GWD_NGINX.
 set -euo pipefail
 
-SRC="${1:?uso: gwd-systems-deploy <directorio-con-el-build>}"
-WEBROOT="${GWD_SYSTEMS_WEBROOT:-/var/www/gwd.systems}"
-DOMINIO=gwd.systems
+NUEVO="${1:?uso: gwd-systems-deploy <ruta-del-binario>}"
+DESTINO="${GWD_BIN:-/usr/local/bin/gwd}"
+PUERTO="${GWD_PUERTO:-8098}"
+SYSTEMCTL="${GWD_SYSTEMCTL:-systemctl}"
+ESPERA="${GWD_ESPERA:-20}"
+NGINX_GWD="${GWD_NGINX:-/usr/local/sbin/gwd-systems-nginx}"
 
-[ -d "$SRC" ] || { echo "Error: $SRC no es un directorio" >&2; exit 1; }
-[ -f "$SRC/index.html" ] || { echo "Error: falta index.html en $SRC — build incompleto?" >&2; exit 1; }
-[ -d "$SRC/assets" ] || { echo "Error: falta assets/ en $SRC — build incompleto?" >&2; exit 1; }
-[ -n "$(find "$SRC/assets" -maxdepth 1 -name '*.js' -print -quit)" ] || { echo "Error: no hay ningun .js en $SRC/assets — build incompleto?" >&2; exit 1; }
-
-# Respaldo para volver atras.
-HAY_PREV=0
-if [ -d "$WEBROOT" ] && [ -n "$(ls -A "$WEBROOT" 2>/dev/null)" ]; then
-    rm -rf "$WEBROOT.prev"
-    cp -a "$WEBROOT" "$WEBROOT.prev"
-    HAY_PREV=1
+[ -f "$NUEVO" ] || { echo "Error: no existe $NUEVO" >&2; exit 1; }
+if [ "${GWD_SIN_ELF:-}" != 1 ]; then
+    file "$NUEVO" | grep -q "ELF.*x86-64" || { echo "Error: no es un binario ELF x86-64 de Linux" >&2; exit 1; }
 fi
 
-mkdir -p "$WEBROOT"
-rsync -a --delete "$SRC"/ "$WEBROOT"/
-if [ "$(id -u)" -eq 0 ]; then chown -R root:root "$WEBROOT"; fi
-find "$WEBROOT" -type d -exec chmod 0755 {} +
-find "$WEBROOT" -type f -exec chmod 0644 {} +
+TIENE_PREV=0
+if [ -f "$DESTINO" ]; then cp -p "$DESTINO" "$DESTINO.prev"; TIENE_PREV=1; fi
+# Con mv, nunca "Text file busy" aunque el binario viejo siga corriendo.
+install -m 0755 "$NUEVO" "$DESTINO.nuevo"
+mv "$DESTINO.nuevo" "$DESTINO"
 
-# Si la comprobacion falla, se vuelve a poner la version anterior (queda tambien en .prev).
-fallo() {
-    if [ "$HAY_PREV" -eq 1 ]; then
-        rsync -a --delete "$WEBROOT.prev"/ "$WEBROOT"/
-        echo "Error: comprobacion fallo ($1). Se repuso la version anterior (copia en $WEBROOT.prev)." >&2
-    else
-        echo "Error: comprobacion fallo ($1). No habia version anterior." >&2
-    fi
-    exit 1
+# Sano = la landing y los dos demos responden, no hay órdenes (404) y un flujo empuja datos.
+# El cuerpo se guarda antes de mirarlo: con pipefail, `curl | grep -q` falla si grep cierra antes.
+sano() {
+    local base="http://127.0.0.1:$PUERTO" h=(-H "Host: gwd.systems") r ruta
+    r=$(curl -s -m 5 -o /dev/null -w '%{http_code} %{content_type}' "${h[@]}" "$base/") && [[ "$r" == "200 text/html"* ]] || return 1
+    for ruta in /demos/demo-1/ /demos/demo-2/ /demos/demo-1/estado /demos/demo-2/estado; do
+        r=$(curl -s -m 5 -o /dev/null -w '%{http_code}' "${h[@]}" "$base$ruta") && [ "$r" = 200 ] || return 1
+    done
+    r=$(curl -s -m 5 -o /dev/null -w '%{http_code}' "${h[@]}" -X POST -H 'Content-Type: application/json' -d '{"orden":"pausar"}' "$base/demos/demo-1/orden") && [ "$r" = 404 ] || return 1
+    # curl corta a los 3 s (el flujo no termina): lo que importa es que haya empujado algo.
+    r=$(curl -sN -m 3 "${h[@]}" "$base/demos/demo-2/flujo" || true)
+    [[ "$r" == "data: {"* ]] || return 1
 }
 
-sleep 1
-# Por HTTPS contra este mismo servidor si ya hay certificado; si no (primer deploy), por HTTP.
-if [ -n "${GWD_SYSTEMS_BASE:-}" ]; then
-    BASE="$GWD_SYSTEMS_BASE"; RESOLVE=()
-elif [ -d "/etc/letsencrypt/live/$DOMINIO" ]; then
-    BASE="https://$DOMINIO"; RESOLVE=(--resolve "$DOMINIO:443:127.0.0.1")
-else
-    BASE="http://$DOMINIO"; RESOLVE=(--resolve "$DOMINIO:80:127.0.0.1")
-fi
-TMPH="$(mktemp)"; trap 'rm -f "$TMPH"' EXIT
-pedir() { curl -s -m 10 ${RESOLVE[@]+"${RESOLVE[@]}"} -o "$TMPH" -w '%{http_code} %{content_type}' "$BASE$1" || true; }
+esperar_sano() {
+    local i
+    for ((i = 0; i < ESPERA; i++)); do
+        sleep 1
+        sano && return 0
+    done
+    return 1
+}
 
-[ "$(pedir /)" = "200 text/html" ] || fallo "/ debe ser 200 text/html"
-grep -qi "<title>" "$TMPH" || fallo "/ no trae su titulo"
-JS="$(basename "$(find "$WEBROOT/assets" -maxdepth 1 -name '*.js' -print -quit)")"
-case "$(pedir "/assets/$JS")" in "200 text/javascript"*|"200 application/javascript"*) ;; *) fallo "js con content-type incorrecto" ;; esac
-[ "$(pedir /no-existe-gwd/ | cut -d' ' -f1)" = 404 ] || fallo "404 de ruta inventada"
-echo "gwd.systems publicado y verificado"
+"$SYSTEMCTL" restart gwd
+if ! esperar_sano; then
+    echo "Error: health check falló con el binario nuevo" >&2
+    "$SYSTEMCTL" status gwd --no-pager -n 10 >&2 || true
+    if [ "$TIENE_PREV" = 1 ]; then
+        cp -p "$DESTINO.prev" "$DESTINO.nuevo"
+        mv "$DESTINO.nuevo" "$DESTINO"
+        "$SYSTEMCTL" reset-failed gwd 2>/dev/null || true
+        "$SYSTEMCTL" restart gwd
+        if esperar_sano; then echo "Restaurado el binario anterior." >&2; else echo "ATENCION: tampoco responde el anterior." >&2; fi
+    else
+        echo "No había binario anterior que restaurar." >&2
+    fi
+    exit 1
+fi
+echo "gwd desplegado y verificado"
+"$NGINX_GWD" || { echo "ATENCION: gwd quedó bien, pero nginx no pasó a usarlo (ver arriba)." >&2; exit 1; }
