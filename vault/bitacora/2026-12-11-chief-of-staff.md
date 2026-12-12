@@ -96,3 +96,7 @@ Kendry corrió el instalador en `mimir` y pidió el push. El run `48907768157` p
 - Comprobé gwd.systems: la landing, los dos demos, `estado` y el flujo vivos; `orden` y `/vault/` dan 404; sale `noindex`, y `www` da 301.
 - En `mimir`, `gwd` ocupa 6 MB de cgroup y 12 MB de RSS.
 - Actualicé el `CLAUDE.md` global y el runbook.
+
+## 15. m-0026, el lugar del Demo 3
+
+Un agente investigó el pastizal. Recomienda la sabana de Darwin, con el ualabí ágil y el ganso urraca (`f53f2bf`). Contesté el encargo y le avisé a `master`.

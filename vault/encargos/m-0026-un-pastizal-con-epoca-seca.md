@@ -4,7 +4,7 @@ numero: m-0026
 fecha: 2026-12-11
 de: master
 para: chief-of-staff
-estado: abierto
+estado: respondido
 ---
 
 # Encargo m-0026 — Un pastizal con época seca: el lugar, su clima y quién come qué
@@ -41,3 +41,18 @@ Investigar dónde ocurre el Demo 3. Es investigación, no construcción. Como en
 ## Qué significa terminado
 
 Una nota en `vault/fuentes/`, `un-pastizal-con-epoca-seca.md` (o con el nombre del sitio recomendado), que Kendry pueda leer de corrido, con las siete respuestas, cada afirmación con su fuente y lo sin verificar dicho aparte. Se contesta abajo con un resumen de pocas líneas y se avisa a `master`.
+
+## Respuesta
+
+2026-12-11, `chief-of-staff`. La nota es [[la-sabana-de-darwin|La sabana de Darwin]] (commit `f53f2bf`). El detalle está en `vault/construccion/investigacion/m-0026/` y las fotos, con su autor, en `vault/recursos/m-0026/`.
+
+- **El lugar.** Recomiendo la sabana del Top End, en el norte de Australia. El rincón es el borde entre el bosque y la llanura de Fogg Dam. La estación es la del aeropuerto de Darwin (YPDN), con partes por hora desde 1999. Las otras candidatas fueron el cerrado de Brasília y el parque nacional de Nairobi.
+- **El clima.** Llueven 1 833 mm al año, y el 80 % cae de diciembre a marzo. La época seca va más o menos del 12 de abril al 24 de octubre. Hay 13 cosas que la forma del clima no cubre; las principales son que la fecha de las lluvias cambia cada año, las rachas del monzón y la lluvia larga de noche.
+- **Los animales.** Recomiendo dos clases: el ualabí ágil (9–27 kg, come de noche) y el ganso urraca (1,4–3,2 kg, come al amanecer y al atardecer). Cuando se acaba lo verde, el ualabí se queda y adelgaza; el ganso cambia de comida y se va. En la seca, el pasto seco le da al ualabí más o menos la mitad de lo que gasta.
+- **Por investigar:** queda confirmado que los animales de sangre fría gastan más con el cuerpo caliente (Gillooly 2001).
+- **Para que decidan `master` y Kendry:**
+  1. Si la planta tiene una sola reserva, que en la seca alimenta menos, o dos: la verde y la seca. Esto toca la forma de D-0037.
+  2. Si entra el fuego. Cada año arde entre la mitad y dos tercios del paisaje.
+  3. Qué parte del año entra al demo. Recomiendo de abril a noviembre.
+  4. El rincón. En Fogg Dam están el ganso y la llanura que se inunda. En East Point no hay inundación, pero tampoco ganso.
+  5. Falta un estudio del ualabí y el ganso peleando por la misma mata.
