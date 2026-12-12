@@ -98,3 +98,17 @@ De [[un-dia-de-clima-en-santo-domingo|Un día de clima en Santo Domingo]], 2026-
 ## De `master`, 2026-12-11 (el Demo 3, comer)
 
 - Que un animal de sangre fría gasta más energía mientras más caliente tiene el cuerpo, y cuánto más. Dicho de memoria por Claude al proponer la energía como dato; sin verificar.
+
+## Lo que dejó sin verificar el m-0026 (la sabana de Darwin), 2026-12-11
+
+De [[la-sabana-de-darwin|La sabana de Darwin]]. Lo de la sangre fría que estaba arriba quedó confirmado ahí (Gillooly y otros 2001): el gasto se multiplica por algo más de 2 por cada 10 °C de cuerpo.
+
+- **Cuándo terminan las lluvias del norte de Australia:** la regla de 50 mm contados hacia atrás es de Claude; leer el trabajo de la BoM y el CSIRO sobre el final de las lluvias (*Climate Services*, 2023–2024), y cuántas temporadas tienen un falso comienzo (se dice que de 30 a 50 %).
+- **El promedio del monzón en Darwin (29 de diciembre) y los ciclones por temporada** en aguas del Territorio (2 a 3): leídos solo por el buscador.
+- **Cuánto cambia la lluvia entre el aeropuerto de Darwin y Fogg Dam**, a unos 45 km.
+- **La proteína del sorgo anual y del arroz silvestre** a lo largo del año, y una medición de cuánto rebrota un pasto nativo del Top End por día.
+- **Cuántos días aguanta sin comer** un ualabí ágil o un ganso urraca.
+- **Qué pasa cuando un ualabí y un ganso quieren la misma mata**, y si el búfalo desplaza al ualabí del verde.
+- **Si los ualabíes se juntan en el aeropuerto de Darwin en la seca** (el plan de fauna del aeropuerto).
+- **El gasto del ualabí ágil medido en él** (en el campo, con calor húmedo y al saltar), y no en canguros del árido.
+- **Cuánto gasta el ganso urraca** quieto, andando y con calor, y cuánto aprovecha del pasto y de los bulbos.
