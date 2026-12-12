@@ -1,0 +1,241 @@
+// El terrario (D-0042, m-0028): la prueba de los lagartos dentro de una caja de 2 de ancho, 1 de
+// fondo y 1 de alto, vista por tres caras con cámaras sin perspectiva: el frente (2×1), un lado
+// (1×1) y arriba (2×1). Las tres van en un solo cuadro, dobladas como la caja abierta:
+//
+//   lado derecho:  [ arriba  ][ ··· ]      lado izquierdo:  [ ··· ][ arriba  ]
+//                  [ frente  ][lado ]                       [lado ][ frente  ]
+//
+// Cada cara toca a su vecina por la misma arista que en la caja, así Ghost Arcade las calza
+// moviendo esquinas. Lo que no es caja queda negro: en un proyector, negro es no echar luz.
+//
+// Es una capa de Three.js de Ghost Arcade (https://ghostarcade.live/docs/contribute/threejs):
+// un solo archivo, sin red, Three.js lo pone el programa, sin addons ni setPixelRatio, y los
+// controles en window.shaderParams. `hacer.mjs` lo arma en `terrario.html`.
+
+import * as THREE from 'three';
+import { crearLagarto, crearSuperficie } from '../lagarto.js';
+
+window.shaderParams = { lado: 'derecho', guias: false, modo: 'solo' };
+window.shaderParamDefs = [
+  { name: 'lado', type: 'select', options: ['derecho', 'izquierdo'], default: 'derecho', label: 'Lado que ve el proyector' },
+  { name: 'guias', type: 'boolean', default: false, label: 'Bordes de las caras (para calzar)' },
+  { name: 'modo', type: 'select', options: ['solo', 'camina', 'se_asolea', 'despliega', 'frio', 'se_resguarda'], default: 'solo', label: 'Qué hacen' },
+];
+const P = () => window.shaderParams || {};
+
+// --- La caja, en las mismas unidades que los lagartos (el chuckwalla mide 0.4).
+const ANCHO = 2, FONDO = 1, ALTO = 1;
+const AX = ANCHO / 2, AZ = FONDO / 2;
+const ARENA = 0.1; // el sustrato: se ve de canto contra el vidrio
+
+const render = new THREE.WebGLRenderer({ antialias: true });
+render.setClearColor(0x000000, 1);
+render.shadowMap.enabled = true;
+render.shadowMap.type = THREE.PCFSoftShadowMap;
+render.autoClear = false;
+document.body.appendChild(render.domElement);
+
+const escena = new THREE.Scene();
+
+// La luz de la mañana, desde arriba, adelante y a la derecha: así las tres caras tienen luz.
+const sol = new THREE.DirectionalLight('#fff1d8', 3.0);
+sol.position.set(1.4, 2.4, 1.6);
+sol.castShadow = true;
+sol.shadow.mapSize.set(2048, 2048);
+Object.assign(sol.shadow.camera, { left: -1.4, right: 1.4, top: 1.4, bottom: -1.4, near: 0.1, far: 8 });
+sol.shadow.bias = -0.0004;
+sol.shadow.normalBias = 0.01;
+escena.add(sol);
+escena.add(new THREE.HemisphereLight('#c8dcf5', '#b08a62', 1.1));
+
+// --- La arena: arriba ondula un poco; de canto, contra el vidrio, se ven sus capas.
+const alto = (x, z) => ARENA + 0.015 * Math.sin(x * 3.1) * Math.cos(z * 2.3);
+
+function capas() {
+  const c = document.createElement('canvas');
+  c.width = 64; c.height = 128;
+  const g = c.getContext('2d');
+  let s = 11;
+  const azar = () => ((s = (s * 16807) % 2147483647) / 2147483647);
+  const tonos = ['#b8956a', '#a8845c', '#c4a276', '#96744f', '#b08c62'];
+  for (let y = 0; y < c.height; y += 2 + Math.floor(azar() * 6)) {
+    g.fillStyle = tonos[Math.floor(azar() * tonos.length)];
+    g.fillRect(0, y, c.width, 8);
+  }
+  for (let i = 0; i < 900; i++) {
+    g.fillStyle = azar() < 0.5 ? 'rgba(60,40,20,0.35)' : 'rgba(240,220,190,0.3)';
+    g.fillRect(azar() * c.width, azar() * c.height, 1, 1);
+  }
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  t.wrapS = THREE.RepeatWrapping;
+  return t;
+}
+
+const arriba = new THREE.PlaneGeometry(ANCHO, FONDO, 100, 50).rotateX(-Math.PI / 2);
+const pa = arriba.attributes.position;
+for (let i = 0; i < pa.count; i++) pa.setY(i, alto(pa.getX(i), pa.getZ(i)));
+arriba.computeVertexNormals();
+const mArena = new THREE.Mesh(arriba, new THREE.MeshLambertMaterial({ color: '#c9a77c' }));
+mArena.receiveShadow = true;
+escena.add(mArena);
+
+// Los cuatro cantos: una tira que va del fondo de la caja al borde ondulado de arriba.
+const texCapas = capas();
+const mCanto = new THREE.MeshLambertMaterial({ map: texCapas });
+for (const [x0, z0, x1, z1] of [[-AX, AZ, AX, AZ], [AX, AZ, AX, -AZ], [AX, -AZ, -AX, -AZ], [-AX, -AZ, -AX, AZ]]) {
+  const n = 80, pos = [], uv = [], idx = [];
+  const largo = Math.hypot(x1 - x0, z1 - z0);
+  for (let i = 0; i <= n; i++) {
+    const t = i / n, x = x0 + (x1 - x0) * t, z = z0 + (z1 - z0) * t, y = alto(x, z);
+    pos.push(x, 0, z, x, y, z);
+    uv.push(t * largo * 2, 0, t * largo * 2, y / ARENA * 0.5);
+    if (i < n) { const a = i * 2; idx.push(a, a + 2, a + 1, a + 1, a + 2, a + 3); }
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+  g.setIndex(idx);
+  g.computeVertexNormals();
+  escena.add(new THREE.Mesh(g, mCanto));
+}
+
+// --- La piedra: la misma de la prueba (domo de base ancha), más chica para que quepa.
+const piedraG = new THREE.IcosahedronGeometry(1, 3);
+const pp = piedraG.attributes.position;
+for (let i = 0; i < pp.count; i++) {
+  const v = new THREE.Vector3().fromBufferAttribute(pp, i);
+  const y = Math.max(0, v.y);
+  const abre = 1 + 0.45 * (1 - y);
+  v.set(v.x * 0.55 * abre, y * 0.34 - 0.02, v.z * 0.45 * abre);
+  v.multiplyScalar(1 + 0.04 * Math.sin(v.x * 17 + v.z * 11));
+  pp.setXYZ(i, v.x, v.y, v.z);
+}
+piedraG.computeVertexNormals();
+const piedra = new THREE.Mesh(piedraG.toNonIndexed(), new THREE.MeshLambertMaterial({ color: '#7a4630', flatShading: true }));
+piedra.position.set(0.38, ARENA, -0.06);
+piedra.scale.set(0.5, 0.85, 0.48);
+piedra.castShadow = piedra.receiveShadow = true;
+escena.add(piedra);
+piedra.updateMatrixWorld();
+
+// Unas piedritas sueltas en la arena.
+{
+  let s = 5;
+  const azar = () => ((s = (s * 16807) % 2147483647) / 2147483647);
+  const g = new THREE.DodecahedronGeometry(1, 0);
+  const tonos = ['#6e5a48', '#8a6f55', '#5c4a3c', '#9a8068'];
+  for (let i = 0; i < 26; i++) {
+    const x = -AX + 0.06 + azar() * (ANCHO - 0.12), z = -AZ + 0.06 + azar() * (FONDO - 0.12);
+    if (Math.hypot((x - 0.38) / 0.42, (z + 0.06) / 0.33) < 1) continue; // no encima de la piedra
+    const r = 0.008 + azar() * 0.02;
+    const m = new THREE.Mesh(g, new THREE.MeshLambertMaterial({ color: tonos[i % tonos.length], flatShading: true }));
+    m.position.set(x, alto(x, z) + r * 0.3, z);
+    m.scale.set(r * (1 + azar() * 0.6), r * 0.6, r);
+    m.rotation.set(azar() * 3, azar() * 3, azar() * 3);
+    m.castShadow = m.receiveShadow = true;
+    escena.add(m);
+  }
+}
+
+const superficie = crearSuperficie(alto, [piedra]);
+
+// --- Los lagartos y lo que hacen, como en la prueba, con recorridos que caben en la caja.
+const chuck = crearLagarto('chuckwalla', superficie);
+const espi = crearLagarto('espinoso', superficie);
+escena.add(chuck.objeto, espi.objeto);
+chuck.colocar(0.25, -0.05, -Math.PI / 2);
+espi.colocar(-0.5, 0.15, -Math.PI / 2);
+
+const rutas = {
+  chuck: [[-0.55, -0.2], [-0.1, -0.28], [0.3, -0.06], [0.72, 0.22], [0.15, 0.3], [-0.45, 0.12]],
+  espi: [[-0.35, 0.3], [-0.8, 0.12], [-0.72, -0.28], [-0.25, -0.2], [-0.55, 0.15]],
+};
+const quietos = { chuck: [[0.0, -0.05], [0.3, -0.05]], espi: [[-0.8, 0.15], [-0.5, 0.15]] };
+const iRuta = { chuck: 0, espi: 0 };
+const MODOS = ['camina', 'se_asolea', 'despliega', 'frio', 'se_resguarda'];
+let modo = null, modoActual = 'camina', cambio = 0;
+
+function aplicar(m) {
+  modoActual = m;
+  for (const [l, k] of [[chuck, 'chuck'], [espi, 'espi']]) {
+    l.estado.hace = m === 'frio' || m === 'camina' ? 'se_asolea' : m;
+    l.estado.calor = m === 'frio' ? 0.05 : m === 'se_resguarda' ? 0.2 : 0.75;
+    if (m !== 'camina' && !l.andando) {
+      const [[ax, az], [x, z]] = quietos[k];
+      if (Math.hypot(l.cabeza.x - x, l.cabeza.z - z) > 0.05) l.ir([{ x: ax, z: az }, { x, z }]);
+    }
+  }
+}
+
+// --- Las tres cámaras, sin perspectiva; cada una ve exactamente su cara de la caja.
+const LEJOS = 3;
+const frente = new THREE.OrthographicCamera(-AX, AX, ALTO, 0, 0.01, LEJOS);
+frente.position.set(0, 0, AZ + 0.5);
+frente.lookAt(0, 0, 0);
+const techo = new THREE.OrthographicCamera(-AX, AX, AZ, -AZ, 0.01, LEJOS);
+techo.position.set(0, ALTO + 0.5, 0);
+techo.up.set(0, 0, -1); // arriba en la imagen es el fondo de la caja: el frente toca la cara de frente
+techo.lookAt(0, 0, 0);
+const derecha = new THREE.OrthographicCamera(-AZ, AZ, ALTO, 0, 0.01, LEJOS);
+derecha.position.set(AX + 0.5, 0, 0);
+derecha.lookAt(0, 0, 0);
+const izquierda = new THREE.OrthographicCamera(-AZ, AZ, ALTO, 0, 0.01, LEJOS);
+izquierda.position.set(-AX - 0.5, 0, 0);
+izquierda.lookAt(0, 0, 0);
+// lookAt deja la y de las cámaras de lado en 0; el encuadre va de 0 a ALTO.
+
+// La caja abierta ocupa 3×2 cuadros; cada cara, en fracciones del lienzo (x, y desde abajo, ancho, alto).
+function caras() {
+  const d = P().lado !== 'izquierdo';
+  return d
+    ? [[frente, 0, 0, 2 / 3, 1 / 2], [derecha, 2 / 3, 0, 1 / 3, 1 / 2], [techo, 0, 1 / 2, 2 / 3, 1 / 2]]
+    : [[frente, 1 / 3, 0, 2 / 3, 1 / 2], [izquierda, 0, 0, 1 / 3, 1 / 2], [techo, 1 / 3, 1 / 2, 2 / 3, 1 / 2]];
+}
+
+function ajustar() { render.setSize(innerWidth, innerHeight); }
+addEventListener('resize', ajustar);
+ajustar();
+
+const reloj = new THREE.Clock();
+let cuadros = 0;
+function cuadro() {
+  requestAnimationFrame(cuadro);
+  const dt = Math.min(reloj.getDelta(), 0.05);
+  const pedido = P().modo || 'solo';
+  if (pedido !== modo) { modo = pedido; cambio = 0; aplicar(modo === 'solo' ? 'camina' : modo); }
+  if (modo === 'solo') {
+    cambio += dt;
+    if (cambio > 8) { cambio = 0; aplicar(MODOS[(MODOS.indexOf(modoActual) + 1) % MODOS.length]); }
+  }
+  if (modoActual === 'camina') {
+    for (const [l, k] of [[chuck, 'chuck'], [espi, 'espi']]) {
+      if (!l.andando) { const [x, z] = rutas[k][iRuta[k]++ % rutas[k].length]; l.ir([{ x, z }]); }
+    }
+  }
+  chuck.actualizar(dt);
+  espi.actualizar(dt);
+
+  const W = innerWidth, H = innerHeight;
+  render.setScissorTest(false);
+  render.setClearColor(0x000000, 1);
+  render.clear();
+  render.setScissorTest(true);
+  for (const [cam, fx, fy, fw, fh] of caras()) {
+    let x = Math.round(fx * W), y = Math.round(fy * H), w = Math.round((fx + fw) * W) - x, h = Math.round((fy + fh) * H) - y;
+    if (P().guias) {
+      render.setScissor(x, y, w, h);
+      render.setClearColor(0xffffff, 1);
+      render.clear();
+      render.setClearColor(0x000000, 1);
+      x += 2; y += 2; w -= 4; h -= 4;
+    }
+    render.setViewport(x, y, w, h);
+    render.setScissor(x, y, w, h);
+    render.clear(); // también la profundidad: cada cara se dibuja aparte
+    render.render(escena, cam);
+  }
+  window.terrario.cuadros = ++cuadros;
+}
+window.terrario = { chuck, espi, aplicar, cuadros: 0 };
+requestAnimationFrame(cuadro);
