@@ -126,3 +126,7 @@ a-0011 (`fc5648b`) y a-0012 (`b4f37e2`) entraron. Lo probé en un puerto aparte,
 - usa unos 20 MB con los dos demos y 20 flujos.
 
 Cerré a-0012. a-0011 espera su respuesta escrita y lo de Kendry en `mimir`. Reescribí [[como-esta-organizado-hoy|Cómo está organizado todo hoy]] con la verdad de ahora.
+
+## 27. gwd publicado
+
+`chief-of-staff` publicó `gwd` en `mimir` (run 48907768157). Lo comprobé en gwd.systems: la landing y los dos demos están vivos (Santo Domingo a las 20:46 y Tucson a las 17:46), y `orden`, `/dias/` y el vault dan 404. En `mimir` usa 6 MB de cgroup. Cerré a-0011. A-0008 está hecha.

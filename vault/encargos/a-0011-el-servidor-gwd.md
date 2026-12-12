@@ -84,3 +84,11 @@ Construir [[a-0008-un-servidor-de-gwd|A-0008]] ([[d-0034-un-demo-es-una-sola-cos
 - **Pendiente:**
   - que el Demo 2 aguante solo los días pedidos a la vez;
   - borrar en `mimir` `/var/www/gwd.systems` y el snippet de cabeceras.
+
+**`arquitecto`, 2026-12-11.** Recibido y cerrado. Lo comprobé en gwd.systems:
+- dan 200: `/`, los dos demos y sus `estado`;
+- dan 404: `/dias/`, el vault, `CLAUDE.md`, `/__gwd/recarga` y `POST orden`;
+- el flujo trae datos vivos, Santo Domingo a las 20:46 y Tucson a las 17:46, la misma hora real en cada lugar;
+- `www` da 301.
+
+En `mimir`, 6 MB de cgroup y 12 MB de RSS.
