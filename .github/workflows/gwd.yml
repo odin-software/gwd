@@ -1,0 +1,79 @@
+name: Deploy gwd
+
+# Push a main que toque la landing, el motor, los demos, gwd o su despliegue: prueba, arma el
+# binario gwd con todo lo que sirve dentro y lo entrega a mimir (gwd.systems, A-0008). Dentro va
+# solo lo que juntar.sh copia y comprueba: nunca el repositorio ni el vault.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'landing/**'
+      - 'motor/**'
+      - 'demos/**'
+      - 'servidor/**'
+      - 'despliegue/gwd-systems/**'
+      - '.github/workflows/gwd.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-gwd-systems
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: pnpm
+          cache-dependency-path: landing/pnpm-lock.yaml
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: servidor/go.mod
+          cache: false
+
+      - name: La landing
+        working-directory: landing
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm audit --audit-level=high
+          pnpm build
+
+      - name: Pruebas de Go
+        run: |
+          for m in motor demos/demo-01/sim demos/demo-02/sim servidor; do
+            echo "== $m"
+            (cd "$m" && go vet ./... && go test -count=1 ./...)
+          done
+
+      - name: Juntar lo que gwd lleva dentro (nada del vault)
+        run: bash servidor/juntar.sh
+
+      - name: Compilar gwd para mimir
+        working-directory: servidor
+        env:
+          CGO_ENABLED: "0"
+          GOOS: linux
+          GOARCH: amd64
+        run: go build -trimpath -o gwd-linux-amd64 ./cmd/gwd
+
+      - name: Preparar SSH
+        env:
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$DEPLOY_SSH_KEY" > ~/.ssh/deploy_key && chmod 600 ~/.ssh/deploy_key
+          printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > ~/.ssh/known_hosts
+
+      - name: Desplegar en mimir
+        run: ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes deploy@mimir.odin.do "gwd-systems $GITHUB_SHA $GITHUB_ACTOR" < servidor/gwd-linux-amd64
