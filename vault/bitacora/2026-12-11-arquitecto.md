@@ -117,3 +117,12 @@ Kendry: "dale push". Subí `main` (45 commits, hasta `a771666`), y el workflow p
 - las series de los demos (`dia-entes`) dan 404, porque están apagados.
 
 Los CSV siguen saliendo como `application/octet-stream`, porque a-0009 no se aplicó en `mimir`. Ya no vale la pena aplicarlo: a-0011 quita `/dias/` entero.
+
+## 26. gwd en main
+
+a-0011 (`fc5648b`) y a-0012 (`b4f37e2`) entraron. Lo probé en un puerto aparte, como saldría en público:
+- dan 200: `/`, los dos demos, sus `estado`, `lugar.json` y `motor/vista`;
+- dan 404: `/dias/`, el vault, `CLAUDE.md`, `LEEME.md`, `/__gwd/recarga` y `POST orden`;
+- usa unos 20 MB con los dos demos y 20 flujos.
+
+Cerré a-0012. a-0011 espera su respuesta escrita y lo de Kendry en `mimir`. Reescribí [[como-esta-organizado-hoy|Cómo está organizado todo hoy]] con la verdad de ahora.

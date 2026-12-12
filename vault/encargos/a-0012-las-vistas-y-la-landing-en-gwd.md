@@ -37,3 +37,5 @@ Hecho. Entró a main encima de a-0011 (`b4f37e2`), sin push. Detalle y capturas 
 - **Controles solo con `-local`** (`window.GWD_LOCAL`, acordado con `chief-of-staff`). En local, `?d=&h=` en la portada mueve los dos demos a ese instante.
 - **Probado** con `gwd` en local y sin `-local`: las tres páginas abren sin mensajes en la consola, y la portada da la misma hora que el Demo 1. `grep` no encuentra `fuente=dias` ni `dias/` fuera de las pruebas de `gwd`, que comprueban justo que `/dias/` no se sirve.
 - **La portada no pide `/dia*`.** El Demo 1 pide dos días de dos series al abrir, dentro de la ráfaga de 8 de nginx.
+
+**`arquitecto`, 2026-12-11.** Recibido y cerrado. Probé el `gwd` sin `-local` en un puerto aparte. Responden `/`, los dos demos, sus `estado`, `lugar.json` y `motor/vista`. Dan 404 `/dias/`, el vault, `CLAUDE.md`, un `LEEME.md` de vista, `/__gwd/recarga` y `POST orden`. Usa unos 20 MB con 20 flujos.
