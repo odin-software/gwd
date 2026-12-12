@@ -342,29 +342,98 @@ function buildAzotea(world) {
 
   const yaw = Math.atan2(-(b.z - a.z), b.x - a.x);
   const pinMat = std(0xc7a070, 0.8);
+  // La ropa es tela de verdad: una malla de puntos con resortes (Verlet), colgada de los ganchos,
+  // que están clavados en la cuerda. Entre gancho y gancho la tela cede; el viento la empuja.
+  // Cuatro piezas, unos 800 puntos: menos de un milisegundo por cuadro.
+  const ropeLen = a.distanceTo(b);
+  const SEP = 0.075; // metros entre puntos de la malla
   const cloths = [
     [0.2, 1.7, 1.35, 0xf1eee4],
     [0.45, 0.75, 0.85, 0x3d8a8c],
     [0.62, 0.62, 1.05, 0x9c5f7c],
     [0.83, 0.95, 0.6, 0xd8c486],
   ].map(([t, w, h, color], i) => {
-    const geo = new THREE.PlaneGeometry(w, h, 30, 22);
-    geo.translate(0, -h / 2, 0);
+    const nx = Math.max(4, Math.round(w / SEP) + 1), ny = Math.max(4, Math.round(h / SEP) + 1);
+    const dx = w / (nx - 1), dy = h / (ny - 1);
+    const geo = new THREE.PlaneGeometry(w, h, nx - 1, ny - 1); // filas de arriba abajo, como la malla
     const mat = new THREE.MeshStandardMaterial({ color, roughness: 0.95, side: THREE.DoubleSide, emissive: color, emissiveIntensity: 0 });
     const mesh = new THREE.Mesh(geo, mat);
-    mesh.position.copy(curve.getPoint(t));
-    mesh.rotation.y = yaw;
+    // Echa sombra, pero no la recibe: con el mapa de sombras, grueso para algo tan fino, la tela
+    // se sombreaba a sí misma con manchas dentadas que cambiaban en cada cuadro.
     mesh.castShadow = true;
-    mesh.receiveShadow = true;
+    mesh.frustumCulled = false;
     scene.add(mesh);
+    const n = nx * ny;
+    const pos = new Float32Array(n * 3), prev = new Float32Array(n * 3);
+    const fixed = new Map(); // índice → [x, y, z] del gancho
     const pins = Math.max(2, Math.round(w / 0.42));
-    for (let j = 0; j <= pins; j++) {
-      const pin = new THREE.Mesh(new THREE.BoxGeometry(0.014, 0.075, 0.03), pinMat);
-      pin.position.set(-w / 2 + (j * w) / pins, 0.012, 0);
-      mesh.add(pin);
+    const pinCols = new Set(Array.from({ length: pins + 1 }, (_, j) => Math.round((j * (nx - 1)) / pins)));
+    for (let col = 0; col < nx; col++) {
+      const top = curve.getPoint(t + (col / (nx - 1) - 0.5) * (w / ropeLen));
+      for (let row = 0; row < ny; row++) {
+        const k = (row * nx + col) * 3;
+        pos[k] = top.x; pos[k + 1] = top.y - 0.025 - row * dy; pos[k + 2] = top.z;
+      }
+      if (pinCols.has(col)) {
+        fixed.set(col, [top.x, top.y - 0.025, top.z]);
+        const pin = new THREE.Mesh(new THREE.BoxGeometry(0.014, 0.075, 0.03), pinMat);
+        pin.position.set(top.x, top.y - 0.012, top.z);
+        pin.rotation.y = yaw;
+        scene.add(pin);
+      }
     }
-    return { mesh, w, h, pins, base: geo.attributes.position.array.slice(), phase: i * 1.9 + 0.4 };
+    prev.set(pos);
+    // Resortes: los de la trama, los de las diagonales y, saltando uno, los que le dan cuerpo.
+    const links = [];
+    const link = (p, q, len) => links.push(p, q, len);
+    const D = Math.hypot(dx, dy);
+    for (let row = 0; row < ny; row++) for (let col = 0; col < nx; col++) {
+      const p = row * nx + col;
+      if (col + 1 < nx) link(p, p + 1, dx);
+      if (row + 1 < ny) link(p, p + nx, dy);
+      if (col + 1 < nx && row + 1 < ny) { link(p, p + nx + 1, D); link(p + 1, p + nx, D); }
+      if (col + 2 < nx) link(p, p + 2, dx * 2);
+      if (row + 2 < ny) link(p, p + nx * 2, dy * 2);
+    }
+    return { mesh, nx, ny, pos, prev, fixed, links: Float32Array.from(links), phase: i * 1.9 + 0.4, acc: 0 };
   });
+  // La cara de la ropa mira hacia aquí (a lo largo de la cuerda, el viento que le pega de frente).
+  const clothNormal = new THREE.Vector3(-(b.z - a.z), 0, b.x - a.x).normalize();
+
+  // Un paso de la tela: gravedad, viento con ráfagas y un temblor que recorre la tela.
+  function stepCloth(c, h, time, wind, wx, wz) {
+    const { pos, prev, nx, ny, links, fixed } = c;
+    const face = wx * clothNormal.x + wz * clothNormal.z; // cuánto le pega de frente
+    for (let p = 0; p < nx * ny; p++) {
+      const k = p * 3;
+      const col = p % nx, row = (p / nx) | 0;
+      const x = pos[k], y = pos[k + 1], z = pos[k + 2];
+      const gust = 0.55 + 0.45 * Math.sin(time * 1.3 + c.phase + x * 0.8);
+      const flutter = Math.sin(time * 3.1 + col * 0.45 + row * 0.3 + c.phase) * 0.6 + Math.sin(time * 5.3 - col * 0.7 + c.phase * 2.1) * 0.3;
+      const push = (face * 7 * gust + flutter * (0.4 + 1.6 * wind)) * wind;
+      const ax = clothNormal.x * push + wx * wind * 1.2;
+      const az = clothNormal.z * push + wz * wind * 1.2;
+      const vx = (x - prev[k]) * 0.985, vy = (y - prev[k + 1]) * 0.985, vz = (z - prev[k + 2]) * 0.985;
+      prev[k] = x; prev[k + 1] = y; prev[k + 2] = z;
+      pos[k] = x + vx + ax * h * h;
+      pos[k + 1] = y + vy - 9.8 * h * h;
+      pos[k + 2] = z + vz + az * h * h;
+    }
+    for (let it = 0; it < 6; it++) {
+      for (let l = 0; l < links.length; l += 3) {
+        const p = links[l] * 3, q = links[l + 1] * 3, rest = links[l + 2];
+        const ex = pos[q] - pos[p], ey = pos[q + 1] - pos[p + 1], ez = pos[q + 2] - pos[p + 2];
+        const d = Math.hypot(ex, ey, ez) || 1e-6;
+        const f = ((d - rest) / d) * 0.5;
+        pos[p] += ex * f; pos[p + 1] += ey * f; pos[p + 2] += ez * f;
+        pos[q] -= ex * f; pos[q + 1] -= ey * f; pos[q + 2] -= ez * f;
+      }
+      for (const [col, g] of fixed) { pos[col * 3] = g[0]; pos[col * 3 + 1] = g[1]; pos[col * 3 + 2] = g[2]; }
+    }
+  }
+  // Que cuelgue quieta antes del primer cuadro.
+  for (const c of cloths) for (let i = 0; i < 90; i++) stepCloth(c, 1 / 60, 0, 0, 0, 0);
+  let clothTime = 0;
 
   // La ciudad: casas bajas hasta el malecón, torres al fondo, y el mar.
   const G = -22;
@@ -484,25 +553,15 @@ function buildAzotea(world) {
       palmas.actualizar(s.dato, dt, hacia.x, hacia.z);
       grande.actualizar(s.dato, dt, hacia.x, hacia.z);
 
-      // Ropa: cuelga de arriba, se inclina con la brisa y ondea.
-      const t = s.seconds;
-      const wind = s.wind;
+      // Ropa: la tela da pasos fijos de 1/60 s con el tiempo de la página (quieta si no hay
+      // movimiento, con prefers-reduced-motion).
+      const wind = Math.min(1.5, s.wind);
+      clothTime += dt;
       for (const c of cloths) {
+        c.acc = Math.min(c.acc + dt, 4 / 60);
+        while (c.acc >= 1 / 60) { stepCloth(c, 1 / 60, clothTime, wind, hacia.x, hacia.z); c.acc -= 1 / 60; }
         const p = c.mesh.geometry.attributes.position;
-        const arr = p.array;
-        for (let i = 0; i < arr.length; i += 3) {
-          const x = c.base[i];
-          const u = x / c.w + 0.5;
-          const v = Math.max(0, -c.base[i + 1] / c.h);
-          const k = Math.pow(v, 1.35);
-          const pins = Math.abs(Math.sin(Math.PI * u * c.pins));
-          const pleat = Math.sin(u * c.pins * 6.283 + 1.57) * 0.035 * (0.35 + v * 0.65);
-          const belly = Math.sin(Math.PI * u) * (0.12 + 0.5 * wind) * k;
-          const ripple = Math.sin(t * 2.3 - x * 3.4 + c.phase) * 0.09 + Math.sin(t * 4.1 - x * 6.3 + c.phase * 2.3) * 0.04;
-          arr[i + 2] = pleat * Math.min(1, v * 12) + (belly + ripple * (0.3 + wind)) * (0.6 + c.h * 0.4) * (v > 0 ? 1 : 0);
-          arr[i] = x * (1 - 0.04 * k) + Math.sin(t * 1.4 + c.phase) * 0.025 * wind * k;
-          arr[i + 1] = c.base[i + 1] - pins * 0.035 * (1 - v) * Math.min(1, v * 12) + k * 0.05 * wind * c.h;
-        }
+        p.array.set(c.pos);
         p.needsUpdate = true;
         c.mesh.geometry.computeVertexNormals();
         // A contraluz la tela deja pasar el sol.
