@@ -15,11 +15,15 @@
 import * as THREE from 'three';
 import { crearLagarto, crearSuperficie } from '../lagarto.js';
 
-window.shaderParams = { lado: 'derecho', guias: false, modo: 'solo' };
+// `hacer.mjs` arma dos archivos: el terrario entero, y el que sigue al chuckwalla (cambia 'no' por
+// 'chuckwalla' y 1 por 2.2 en estas dos listas).
+window.shaderParams = { lado: 'derecho', guias: false, modo: 'solo', sigue: 'no', acerca: 1 };
 window.shaderParamDefs = [
   { name: 'lado', type: 'select', options: ['derecho', 'izquierdo'], default: 'derecho', label: 'Lado que ve el proyector' },
   { name: 'guias', type: 'boolean', default: false, label: 'Bordes de las caras (para calzar)' },
   { name: 'modo', type: 'select', options: ['solo', 'camina', 'se_asolea', 'despliega', 'frio', 'se_resguarda'], default: 'solo', label: 'Qué hacen' },
+  { name: 'sigue', type: 'select', options: ['no', 'chuckwalla', 'espinoso'], default: 'no', label: 'A quién sigue' },
+  { name: 'acerca', type: 'number', min: 1, max: 4, default: 1, label: 'Cuánto acerca al seguir' },
 ];
 const P = () => window.shaderParams || {};
 
@@ -183,6 +187,7 @@ function nuevos() {
   iRuta = { chuck: 0, espi: 0 };
   modoActual = null;
   pasos = 0;
+  seguir(true);
 }
 
 function aplicar(m) {
@@ -212,6 +217,7 @@ function paso() {
   lagartos.chuck.actualizar(PASO);
   lagartos.espi.actualizar(PASO);
   pasos++;
+  seguir(false);
 }
 
 // Lleva la vuelta a la hora del reloj. Devuelve si ya está al día (si no, la cara queda negra).
@@ -224,6 +230,20 @@ function alDia() {
   const hasta = performance.now() + 25; // no más de 25 ms por cuadro poniéndose al día
   while (pasos < meta && performance.now() < hasta) paso();
   return meta - pasos < 4;
+}
+
+// --- Seguir a un lagarto: el centro de su cuerpo, suavizado en los pasos fijos (no en los
+// cuadros), así las copias de cada cara encuadran igual.
+const foco = new THREE.Vector3();
+const quiere = new THREE.Vector3();
+function seguir(deUna) {
+  const quien = P().sigue === 'espinoso' ? lagartos.espi : lagartos.chuck;
+  const medio = quien === lagartos.espi ? 0.11 : 0.17; // media cabeza más medio cuerpo, hacia atrás
+  quiere.copy(quien.cabeza);
+  quiere.x += Math.sin(quien.rumbo) * medio;
+  quiere.z += Math.cos(quien.rumbo) * medio;
+  if (deUna) foco.copy(quiere);
+  else foco.lerp(quiere, 1 - Math.exp(-PASO * 2.5));
 }
 
 // --- Las tres cámaras, sin perspectiva; cada una ve exactamente su cara de la caja.
@@ -253,6 +273,21 @@ function caras() {
     : [[frente, f, 0, a, h], [izquierda, 0, 0, f, h], [techo, f, h, a, t]];
 }
 
+// Cada cámara ve su cara entera o, al seguir, un pedazo 'acerca' veces más chico centrado en el
+// lagarto, sin salirse de la caja y con el piso abajo.
+const entre = (c, medio, lim) => Math.min(lim - medio, Math.max(-lim + medio, c));
+function encuadrar() {
+  const z = P().sigue && P().sigue !== 'no' ? Math.max(1, Number(P().acerca) || 1) : 1;
+  const w = ANCHO / z, d = FONDO / z, h = ALTO / z;
+  const fx = entre(foco.x, w / 2, AX), fz = entre(foco.z, d / 2, AZ);
+  const piso = Math.min(ALTO - h, Math.max(0, foco.y - 0.3 * h));
+  const poner = (cam, l, r, t, b) => { cam.left = l; cam.right = r; cam.top = t; cam.bottom = b; cam.updateProjectionMatrix(); };
+  poner(frente, fx - w / 2, fx + w / 2, piso + h, piso);
+  poner(derecha, -fz - d / 2, -fz + d / 2, piso + h, piso); // en la cámara derecha, x es -z
+  poner(izquierda, fz - d / 2, fz + d / 2, piso + h, piso);
+  poner(techo, fx - w / 2, fx + w / 2, -fz + d / 2, -fz - d / 2); // en la de arriba, y es -z
+}
+
 function ajustar() { render.setSize(innerWidth, innerHeight); }
 addEventListener('resize', ajustar);
 ajustar();
@@ -261,6 +296,7 @@ let cuadros = 0;
 function cuadro() {
   requestAnimationFrame(cuadro);
   const listo = alDia();
+  if (listo) encuadrar();
 
   const W = innerWidth, H = innerHeight;
   render.setScissorTest(false);

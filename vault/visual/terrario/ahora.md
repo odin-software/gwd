@@ -33,3 +33,11 @@ Arriba, con el lado derecho; abajo, con el izquierdo. Los bordes blancos son la 
 
 - **De frente y de lado, la caja es casi toda negra**: los lagartos y la piedra ocupan el tercio de abajo. Recomendación: subir lo que hay adentro (una piedra alta al fondo, una mata seca) antes que pintar una pared de fondo, que haría ver la caja como televisor.
 - **Dónde va el proyector** y si tiene Ghost Arcade Pro (la capa de Three.js es de Pro).
+
+## Siguiendo al chuckwalla
+
+Kendry, 2026-12-12: "podrías también hacer una igual pero siguiendo el chuckwalla". `terrario-chuckwalla.html`: la misma página, que de entrada sigue al chuckwalla y acerca 2.2 veces. Cada cara ve un pedazo de su cara centrado en el lagarto, sin salirse de la caja y con el piso abajo. El encuadre se suaviza en los pasos fijos, así las tres copias encuadran igual. En los controles se escoge a quién sigue (nadie, el chuckwalla o el espinoso) y cuánto acerca, de 1 a 4.
+
+![[siguiendo-al-chuckwalla.jpg]]
+
+Al acercar, las caras ya no se tocan por sus aristas como en la caja: cada una muestra al lagarto desde su lado, a su escala.

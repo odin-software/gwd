@@ -1,7 +1,8 @@
 // Arma el terrario en un solo archivo, como lo pide Ghost Arcade (sin red, sin import map, hasta
 // 512 KB): pega lagarto.js y terrario.js en un módulo que solo importa 'three'.
 //   node hacer.mjs   →  terrario.html (para Ghost Arcade) y terrario-prueba.html (para el navegador:
-//                        el mismo, con Three.js r184 de jsdelivr)
+//                        el mismo, con Three.js r184 de jsdelivr); terrario-chuckwalla.html y su
+//                        -prueba, iguales pero siguiendo al chuckwalla de cerca
 
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -45,6 +46,19 @@ ${modulo}
 
 const final = pagina('');
 writeFileSync(join(aqui, 'terrario.html'), final);
+// El que sigue al chuckwalla: el mismo, con otros valores de entrada en los controles.
+const chuck = final
+  .replace("sigue: 'no', acerca: 1 }", "sigue: 'chuckwalla', acerca: 2.2 }")
+  .replace("default: 'no', label: 'A quién sigue'", "default: 'chuckwalla', label: 'A quién sigue'")
+  .replace("max: 4, default: 1, label", "max: 4, default: 2.2, label")
+  .replace('<title>GWD — terrario de lagartos</title>', '<title>GWD — terrario, siguiendo al chuckwalla</title>');
+if (chuck === final || (chuck.match(/chuckwalla', acerca: 2.2|default: 'chuckwalla'|default: 2.2/g) || []).length !== 3) throw new Error('no se pudo armar el del chuckwalla');
+writeFileSync(join(aqui, 'terrario-chuckwalla.html'), chuck);
+writeFileSync(join(aqui, 'terrario-chuckwalla-prueba.html'), chuck.replace('</style>\n', `</style>
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.184.0/build/three.module.js" } }
+</script>
+`));
 writeFileSync(join(aqui, 'terrario-prueba.html'), pagina(`<script type="importmap">
 { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.184.0/build/three.module.js" } }
 </script>
