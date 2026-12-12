@@ -15,4 +15,4 @@
 
 **Queda fuera del cuadro en el celular.** En vertical, el tinaco no entra, igual que antes.
 
-**Estado:** por aprobar.
+**Estado:** publicado tal como va (Kendry, 2026-12-12); las matas se siguen viendo mañana.
