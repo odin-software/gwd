@@ -12,4 +12,4 @@
 ![[muros-repello-y-mojado.jpg]]
 *Izquierda arriba, antes (9:00, seco, con chorreras pintadas); derecha arriba, después. En medio, el 5 de diciembre: mojado tras un aguacero (15:00) y secándose (15:45). Abajo, de noche: antes y después.*
 
-**Estado:** por aprobar.
+**Estado:** aprobado por Kendry el 2026-12-11.
