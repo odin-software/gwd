@@ -21,6 +21,9 @@ export class World {
 
     this.sky = createSky();
     this.sky.uniforms.uSeed.value = cfg.seed;
+    this.corrido = new THREE.Vector2(); // lo que ha soplado sobre las nubes (a-0013)
+    this.antes = null; // el instante de la simulación en el cuadro anterior, en ms
+    this.antesReal = null; // y el del reloj de la página
     this.scene.add(this.sky.mesh);
 
     this.scene.fog = new THREE.FogExp2(0xffffff, cfg.fog);
@@ -99,9 +102,21 @@ export class World {
     u.uRain.value = w.rain;
     u.uGlow.value = m.glow;
     u.uWarmAmount.value = m.warmAmount;
-    // Las nubes van con el viento: uWind apunta hacia de donde viene.
+    // Las nubes van con el viento (v apunta hacia de donde viene). Se acumula lo que ha soplado,
+    // como en los demos (motor/vista/nubes.js): si el viento cambia, cambia la velocidad, no la
+    // posición (a-0013). Viento × hora absoluta hacía saltar la nube entera en cada cambio.
     const v = this.dir((w.from * Math.PI) / 180, 0, new THREE.Vector3());
-    u.uWind.value.set(v.x, v.z).multiplyScalar(0.006 * (0.4 + w.wind));
+    const ms = date.getTime();
+    // Los segundos de la simulación desde el cuadro anterior. Si el reloj va hacia atrás (se
+    // corrige al llegar un mensaje), si salta (ir_a en local) o si la pestaña estuvo dormida,
+    // la nube no se mueve en ese cuadro: sigue desde donde estaba.
+    const real = performance.now();
+    const dt = this.antes == null ? 0 : (ms - this.antes) / 1000;
+    const despierta = this.antesReal != null && real - this.antesReal < 500;
+    this.antes = ms;
+    this.antesReal = real;
+    if (despierta && dt > 0 && dt < 600) this.corrido.addScaledVector(new THREE.Vector2(v.x, v.z), 0.006 * (0.4 + w.wind) * dt);
+    u.uDrift.value.copy(this.corrido);
 
     this.scene.fog.color.setRGB(...m.horizon);
 

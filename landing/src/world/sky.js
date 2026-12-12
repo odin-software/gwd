@@ -45,7 +45,7 @@ precision highp float;
 varying vec3 vDir;
 uniform vec3 uSun, uZenith, uHorizon, uWarm, uSunColor, uCloudLit, uCloudShade;
 uniform float uTime, uCover, uSeed, uDay, uRain, uGlow, uWarmAmount;
-uniform vec2 uWind;
+uniform vec2 uDrift; // cuánto ha soplado el viento sobre las nubes, acumulado
 
 float hash(vec2 p) {
   p = fract(p * vec2(123.34, 456.21));
@@ -84,12 +84,12 @@ void main() {
 
   if (d.y > 0.0) {
     // Cirros altos, finos y estirados.
-    vec2 q = d.xz / (d.y + 0.25) * vec2(0.45, 2.1) + uWind * uTime * 0.35 + uSeed * 1.7;
+    vec2 q = d.xz / (d.y + 0.25) * vec2(0.45, 2.1) + uDrift * 0.35 + uSeed * 1.7;
     float ci = smoothstep(0.5, 0.82, fbm(q)) * 0.3 * smoothstep(0.04, 0.3, d.y);
     col = mix(col, uCloudLit, ci);
 
     // Cumulos: borde definido, cara al sol clara y base mas oscura.
-    vec2 p = d.xz / (d.y + 0.11) * 1.25 + uWind * uTime + uSeed;
+    vec2 p = d.xz / (d.y + 0.11) * 1.25 + uDrift + uSeed;
     float n = fbm(p) * 0.78 + fbm(p * 3.1 + 5.0) * 0.22;
     float th = mix(0.74, 0.3, uCover);
     float dens = smoothstep(th, th + 0.09, n);
@@ -131,7 +131,7 @@ export function createSky() {
     uRain: { value: 0 },
     uGlow: { value: 1 },
     uWarmAmount: { value: 0 },
-    uWind: { value: new THREE.Vector2(0.004, 0.001) },
+    uDrift: { value: new THREE.Vector2() },
   };
   const mesh = new THREE.Mesh(
     new THREE.SphereGeometry(1, 48, 24),
