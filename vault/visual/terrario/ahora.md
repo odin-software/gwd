@@ -47,3 +47,11 @@ Al acercar, las caras ya no se tocan por sus aristas como en la caja: cada una m
 Kendry: "que tal uno con un close up un poco más". `terrario-chuckwalla-cerca.html`, 3.2 veces. A 3.6 el chuckwalla (0.4 con la cola) ya no cabía y se cortaba la cabeza; ahora, al acercar, el centro se corre hacia la cabeza y lo que se corta es la cola, y el encuadre lo sigue más pegado para que la cabeza no se salga al caminar.
 
 ![[chuckwalla-de-cerca.jpg]]
+
+## Arriba, con profundidad
+
+Kendry: "a la toma que es desde arriba, le damos algo de profundidad para que sí parezca que está como dentro". La cara de arriba se dibuja como una ventana vista desde un ojo encima de la tapa (cámara con perspectiva descentrada: el cuadro es justo la tapa). El piso queda abajo y más chico, y se ven las paredes de adentro bajar hasta la arena, oscuras arriba y con algo de luz abajo. Las paredes solo las ve esa cámara. Controles: "Arriba con profundidad" (sí/no) y "Altura del ojo sobre la tapa" (15 a 150 cm, de entrada 45: más alto, menos hondo).
+
+![[arriba-con-profundidad.jpg]]
+
+Sale de un punto de vista: desde otro sitio la caja se ve torcida. Con la tapa a la altura de la cintura y uno mirando desde arriba, el error es chico.

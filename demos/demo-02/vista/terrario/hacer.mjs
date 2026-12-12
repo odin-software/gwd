@@ -49,14 +49,14 @@ const final = pagina('');
 writeFileSync(join(aqui, 'terrario.html'), final);
 // El que sigue al chuckwalla: el mismo, con otros valores de entrada en los controles.
 const chuck = final
-  .replace("sigue: 'no', acerca: 1 }", "sigue: 'chuckwalla', acerca: 2.2 }")
+  .replace("sigue: 'no', acerca: 1,", "sigue: 'chuckwalla', acerca: 2.2,")
   .replace("default: 'no', label: 'A quién sigue'", "default: 'chuckwalla', label: 'A quién sigue'")
   .replace("max: 4, default: 1, label", "max: 4, default: 2.2, label")
   .replace('<title>GWD — terrario de lagartos</title>', '<title>GWD — terrario, siguiendo al chuckwalla</title>');
 if (chuck === final || (chuck.match(/chuckwalla', acerca: 2.2|default: 'chuckwalla'|default: 2.2/g) || []).length !== 3) throw new Error('no se pudo armar el del chuckwalla');
 writeFileSync(join(aqui, 'terrario-chuckwalla.html'), chuck);
 // Y uno más de cerca (Kendry: "un close up un poco más").
-const cerca = chuck.replace("acerca: 2.2 }", "acerca: 3.2 }").replace("max: 4, default: 2.2, label", "max: 4, default: 3.2, label")
+const cerca = chuck.replace("acerca: 2.2,", "acerca: 3.2,").replace("max: 4, default: 2.2, label", "max: 4, default: 3.2, label")
   .replace('siguiendo al chuckwalla</title>', 'el chuckwalla de cerca</title>');
 if ((cerca.match(/3\.2/g) || []).length !== 2) throw new Error('no se pudo armar el de cerca');
 writeFileSync(join(aqui, 'terrario-chuckwalla-cerca.html'), cerca);

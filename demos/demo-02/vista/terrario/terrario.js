@@ -17,13 +17,15 @@ import { crearLagarto, crearSuperficie } from '../lagarto.js';
 
 // `hacer.mjs` arma dos archivos: el terrario entero, y el que sigue al chuckwalla (cambia 'no' por
 // 'chuckwalla' y 1 por 2.2 en estas dos listas).
-window.shaderParams = { lado: 'derecho', guias: false, modo: 'solo', sigue: 'no', acerca: 1 };
+window.shaderParams = { lado: 'derecho', guias: false, modo: 'solo', sigue: 'no', acerca: 1, hondo: true, ojo: 45 };
 window.shaderParamDefs = [
   { name: 'lado', type: 'select', options: ['derecho', 'izquierdo'], default: 'derecho', label: 'Lado que ve el proyector' },
   { name: 'guias', type: 'boolean', default: false, label: 'Bordes de las caras (para calzar)' },
   { name: 'modo', type: 'select', options: ['solo', 'camina', 'se_asolea', 'despliega', 'frio', 'se_resguarda'], default: 'solo', label: 'Qué hacen' },
   { name: 'sigue', type: 'select', options: ['no', 'chuckwalla', 'espinoso'], default: 'no', label: 'A quién sigue' },
   { name: 'acerca', type: 'number', min: 1, max: 4, default: 1, label: 'Cuánto acerca al seguir' },
+  { name: 'hondo', type: 'boolean', default: true, label: 'Arriba con profundidad' },
+  { name: 'ojo', type: 'number', min: 15, max: 150, default: 45, label: 'Altura del ojo sobre la tapa (cm)' },
 ];
 const P = () => window.shaderParams || {};
 
@@ -89,7 +91,9 @@ escena.add(mArena);
 
 // Los cuatro cantos: una tira que va del fondo de la caja al borde ondulado de arriba.
 const texCapas = capas();
-const mCanto = new THREE.MeshLambertMaterial({ map: texCapas });
+// De los dos lados: desde afuera es el canto contra el vidrio; desde arriba, con profundidad, se ve
+// por dentro, al pie de las paredes.
+const mCanto = new THREE.MeshLambertMaterial({ map: texCapas, side: THREE.DoubleSide });
 for (const [x0, z0, x1, z1] of [[-AX, AZ, AX, AZ], [AX, AZ, AX, -AZ], [AX, -AZ, -AX, -AZ], [-AX, -AZ, -AX, AZ]]) {
   const n = 80, pos = [], uv = [], idx = [];
   const largo = Math.hypot(x1 - x0, z1 - z0);
@@ -105,6 +109,33 @@ for (const [x0, z0, x1, z1] of [[-AX, AZ, AX, AZ], [AX, AZ, AX, -AZ], [AX, -AZ, 
   g.setIndex(idx);
   g.computeVertexNormals();
   escena.add(new THREE.Mesh(g, mCanto));
+}
+
+// --- Las paredes por dentro: solo las ve la cámara de arriba cuando mira con profundidad (van en
+// la capa PAREDES, que las otras cámaras no miran). Oscuras arriba y con algo de la luz de la
+// arena abajo, como un pozo: es lo que dice "adentro".
+const PAREDES = 1;
+{
+  const c = document.createElement('canvas');
+  c.width = 4; c.height = 256;
+  const g = c.getContext('2d');
+  const grad = g.createLinearGradient(0, 0, 0, 256);
+  grad.addColorStop(0, '#0e0b08');
+  grad.addColorStop(0.6, '#3a2e22');
+  grad.addColorStop(1, '#7d6449');
+  g.fillStyle = grad; g.fillRect(0, 0, 4, 256);
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  const m = new THREE.MeshBasicMaterial({ map: t }); // sin luz: el sol casi no les da, y solo se ven negras
+  const fuera = 0.003; // un pelo afuera del canto de arena, para que no se peleen
+  for (const [largo, x, z, giro] of [[ANCHO, 0, AZ + fuera, Math.PI], [ANCHO, 0, -AZ - fuera, 0], [FONDO, AX + fuera, 0, -Math.PI / 2], [FONDO, -AX - fuera, 0, Math.PI / 2]]) {
+    const pared = new THREE.Mesh(new THREE.PlaneGeometry(largo, ALTO - ARENA + 0.03), m);
+    pared.position.set(x, (ALTO + ARENA - 0.03) / 2, z);
+    pared.rotation.y = giro;
+    pared.receiveShadow = true;
+    pared.layers.set(PAREDES);
+    escena.add(pared);
+  }
 }
 
 // --- La piedra: la misma de la prueba (domo de base ancha), más chica para que quepa.
@@ -259,6 +290,13 @@ const techo = new THREE.OrthographicCamera(-AX, AX, AZ, -AZ, 0.01, LEJOS);
 techo.position.set(0, ALTO + 0.5, 0);
 techo.up.set(0, 0, -1); // arriba en la imagen es el fondo de la caja: el frente toca la cara de frente
 techo.lookAt(0, 0, 0);
+// Con profundidad: la cara de arriba como una ventana, vista desde un ojo encima de la tapa. El
+// cuadro es justo la tapa (proyección descentrada): lo de abajo se achica y las paredes de adentro
+// se ven bajar hasta el piso.
+const pozo = new THREE.PerspectiveCamera();
+pozo.up.set(0, 0, -1);
+pozo.layers.enable(PAREDES);
+const camArriba = () => (P().hondo === false ? techo : pozo);
 const derecha = new THREE.OrthographicCamera(-AZ, AZ, ALTO, 0, 0.01, LEJOS);
 derecha.position.set(AX + 0.5, 0, 0);
 derecha.lookAt(0, 0, 0);
@@ -273,8 +311,8 @@ function caras() {
   const W = ANCHO + FONDO, H = ALTO + FONDO;
   const a = ANCHO / W, f = FONDO / W, h = ALTO / H, t = FONDO / H;
   return d
-    ? [[frente, 0, 0, a, h], [derecha, a, 0, f, h], [techo, 0, h, a, t]]
-    : [[frente, f, 0, a, h], [izquierda, 0, 0, f, h], [techo, f, h, a, t]];
+    ? [[frente, 0, 0, a, h], [derecha, a, 0, f, h], [camArriba(), 0, h, a, t]]
+    : [[frente, f, 0, a, h], [izquierda, 0, 0, f, h], [camArriba(), f, h, a, t]];
 }
 
 // Cada cámara ve su cara entera o, al seguir, un pedazo 'acerca' veces más chico centrado en el
@@ -290,6 +328,14 @@ function encuadrar() {
   poner(derecha, -fz - d / 2, -fz + d / 2, piso + h, piso); // en la cámara derecha, x es -z
   poner(izquierda, fz - d / 2, fz + d / 2, piso + h, piso);
   poner(techo, fx - w / 2, fx + w / 2, -fz + d / 2, -fz - d / 2); // en la de arriba, y es -z
+  // El ojo, encima del medio de lo que se ve; la ventana, la tapa (o el pedazo que se sigue).
+  const D = Math.max(15, Number(P().ojo) || 45) * CM;
+  const n = 0.02;
+  pozo.position.set(fx, ALTO + D, fz);
+  pozo.lookAt(fx, 0, fz);
+  pozo.updateMatrixWorld();
+  pozo.projectionMatrix.makePerspective((-w / 2) * n / D, (w / 2) * n / D, (d / 2) * n / D, (-d / 2) * n / D, n, D + ALTO + 1);
+  pozo.projectionMatrixInverse.copy(pozo.projectionMatrix).invert();
 }
 
 function ajustar() { render.setSize(innerWidth, innerHeight); }
