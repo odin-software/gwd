@@ -88,3 +88,11 @@ Queda en el aire lo que ya estaba listo para Kendry: el push de 36 commits y apl
 - Merge `fc5648b`. `visual` metió a-0012 encima (`b4f37e2`).
 - Comprobé el binario como saldría en público: `/`, los dos demos, `estado`, `lugar.json` y `robots` responden 200, y `orden` da 404.
 - Espera a Kendry: el instalador en `mimir` y el push.
+
+## 14. gwd publicado
+
+Kendry corrió el instalador en `mimir` y pidió el push. El run `48907768157` pasó.
+
+- Comprobé gwd.systems: la landing, los dos demos, `estado` y el flujo vivos; `orden` y `/vault/` dan 404; sale `noindex`, y `www` da 301.
+- En `mimir`, `gwd` ocupa 6 MB de cgroup y 12 MB de RSS.
+- Actualicé el `CLAUDE.md` global y el runbook.
