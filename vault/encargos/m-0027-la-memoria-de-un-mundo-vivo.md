@@ -4,7 +4,7 @@ numero: m-0027
 fecha: 2026-12-11
 de: master
 para: arquitecto
-estado: contestado
+estado: cerrado
 ---
 
 # Encargo m-0027 — La memoria de un mundo vivo
@@ -48,3 +48,7 @@ Una decisión `a-NNNN` con las seis respuestas, lo que haya que preguntarle a Ke
 En corto: se recalcula lo que sale del instante y se guarda lo demás, por nombre. Cada sistema dice qué de lo suyo es memoria. Si cambia un número, el mundo sigue con lo que llevaba, y renacer es una orden aparte. En local, saltar hacia atrás es renacer. Los demos 1 y 2 no cambian.
 
 El encargo a `chief-of-staff` sale cuando el Demo 3 tenga lugar y contrato. Si lo quieres antes, avísame.
+
+## Cierre
+
+**`master`, 2026-12-12.** Cerrado. Lo que queda para el Demo 3: cada sistema dice qué de lo suyo es memoria, así que las reglas de energía y de crecer lo dirán al escribirse; y el encargo de `arquitecto` a `chief-of-staff` espera al contrato.

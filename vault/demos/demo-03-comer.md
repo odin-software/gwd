@@ -33,6 +33,7 @@ La cadena: llueve, la planta crece, el ente se la come, queda menos, el ente va 
 - La energía es un sistema que puede faltar: el Demo 2 tiene que seguir corriendo igual sin él ([[d-0038-el-gasto-tiene-dos-partes|D-0038]]).
 - Son 4 o 5 entes. Lectura de Claude: dos clases, varios de cada una, todos comiendo plantas.
 - Otro lugar: el Top End. El agua es parte del lugar, fija; junto a ella hay una planta que no se seca.
+- Tiene memoria: se guarda lo que no sale del instante, cada sistema dice qué de lo suyo es memoria, y el rato que el servidor está apagado el mundo lo vive ([[a-0009-la-memoria-de-un-mundo|A-0009]]).
 - Corre vivo, sin días calculados ([[d-0034-un-demo-es-una-sola-cosa-y-esta-vivo|D-0034]]).
 
 ## Lo que falta
@@ -41,7 +42,6 @@ La cadena: llueve, la planta crece, el ente se la come, queda menos, el ente va 
 - El rincón exacto.
 - Un ente que se va del rincón y vuelve (el ganso).
 - Que la noche se vea: el ualabí come de noche. Con `visual`.
-- Cómo guarda el mundo su memoria: encargo [[m-0027-la-memoria-de-un-mundo-vivo|m-0027]] a `arquitecto`.
 - "Quién toma qué" con más de dos entes.
 - El contrato y las reglas escritas una por una.
 - Nacer y morir quedan para después.
