@@ -79,3 +79,12 @@ Queda en el aire lo que ya estaba listo para Kendry: el push de 36 commits y apl
 ## 12. Publicado, y a-0009 no se aplica
 
 `arquitecto` avisó que Kendry pidió el push y que ya está publicado (`a771666`, run `48901617191`). El paso de a-0009 en `mimir` sale de la lista: a-0011 quita `/dias/` entero. El vhost vivo no tiene el include de `/dias/`. Se lo pasé al agente de a-0011.
+
+## 13. a-0011, gwd
+
+- Un agente construyó `gwd` y otro lo revisó. La revisión pidió cuatro arreglos: un límite en nginx, enlaces simbólicos en `juntar.sh`, la recarga local más segura y no anunciar Tailscale si no se escucha ahí.
+- Al arreglarlos apareció que el Demo 2 tardaba 12 s con los cuatro días pedidos a la vez. Ahora `gwd` los atiende de a uno por demo. **Pendiente:** que la simulación lo aguante sola.
+- Una prueba de integración con a-0012 salió bien.
+- Merge `fc5648b`. `visual` metió a-0012 encima (`b4f37e2`).
+- Comprobé el binario como saldría en público: `/`, los dos demos, `estado`, `lugar.json` y `robots` responden 200, y `orden` da 404.
+- Espera a Kendry: el instalador en `mimir` y el push.
