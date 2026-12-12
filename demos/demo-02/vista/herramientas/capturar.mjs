@@ -2,7 +2,8 @@
 //
 //   node herramientas/capturar.mjs <carpeta-de-salida> [horas...] [--fps] [--escala=2] [--tamano=1600x900] [--extra=nubes=0.5] [--evaluar=<expresión>]
 //
-// Necesita la vista servida en http://127.0.0.1:8126/vista/ (ver servir.sh).
+// Necesita `gwd -local` corriendo (las horas se le mandan como órdenes: mueven el reloj del Demo 2
+// para todos los que miran). La dirección sale de GWD_VISTA (por defecto http://127.0.0.1:8120/demos/demo-2/).
 // Por defecto: 06:30 09:30 14:00 18:00, el 20 de julio (otra fecha: --extra=fecha=2026-04-15).
 
 import { spawn } from 'node:child_process';
@@ -53,7 +54,7 @@ try {
   await enviar('Runtime.enable');
   await enviar('Emulation.setDeviceMetricsOverride', { width: ancho, height: alto, deviceScaleFactor: escala, mobile: false });
   for (const hora of lista) {
-    const url = `${process.env.VISTA_URL || "http://127.0.0.1:8126/vista/"}?hora=${hora}&ritmo=0${extra ? '&' + extra : ''}`;
+    const url = `${process.env.GWD_VISTA || "http://127.0.0.1:8120/demos/demo-2/"}?hora=${hora}&ritmo=0${extra ? '&' + extra : ''}`;
     await enviar('Page.enable');
     await enviar('Page.navigate', { url });
     // Espera a que la vista haya pintado de verdad: la primera vez, compilar los shaders tarda.

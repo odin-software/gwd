@@ -4,27 +4,21 @@ La vista del Demo 1: la azotea de Santo Domingo mirando al noroeste, en Three.js
 
 ## Abrirla
 
-**Con la simulación** (lo normal): levántala con `../sim/servir.sh` y abre http://127.0.0.1:8124/vista/ o, por Tailscale, http://rambo-studio.taila7c6cd.ts.net:8124/vista/. La simulación sirve la vista ella misma. El panel le manda sus órdenes (pausa, velocidad, fecha y la línea del día), y todos los que miran ven el mismo reloj.
+La sirve `gwd`, el servidor de GWD, en `/demos/demo-1/`, junto con su simulación (D-0034, A-0008). Se levanta con `gwd -local` desde la raíz (el comando está en `servidor/LEEME.md`) y se abre http://127.0.0.1:8120/demos/demo-1/ o, por Tailscale, http://100.97.89.53:8120/demos/demo-1/. Al guardar un archivo, el navegador recarga solo. Three.js se carga de jsDelivr, así que hace falta internet.
 
-**Con el día de ejemplo**, para trabajar un elemento sin la simulación:
+Hay una sola fuente: el Demo 1 que corre. La vista pide sus días enteros (`dia`, `dia-cerca`) y escucha su reloj (`flujo`), con rutas relativas a la página.
 
-```sh
-./servir.sh
-```
+**En local** (`gwd -local`), el panel trae los controles: pausa, velocidad, fecha y la línea del día. Son órdenes (`orden`): cambian el reloj de la simulación para todos los que miran. **En público** no hay controles ni órdenes: el panel solo dice el momento y los datos. La vista lo sabe por `window.GWD_LOCAL`, que `gwd` pone en la página solo con `-local`.
 
-Después abre http://127.0.0.1:8123/vista/ en el navegador. Si la máquina tiene Tailscale, `servir.sh` escucha también en su dirección de Tailscale y la imprime al arrancar (en el Studio, http://rambo-studio.taila7c6cd.ts.net:8123/vista/), para verla desde la laptop o el celular. Nunca escucha en `0.0.0.0` ([[d-0018-lo-que-se-prueba-se-ve-por-tailscale|D-0018]]). Se sirven la carpeta `demos/demo-01` (la vista lee el día de ejemplo en `../contrato/`) y las piezas de vista del motor en `/motor/vista/`, con `motor/vista/servir.py`; nunca la raíz del repositorio. Three.js se carga de jsDelivr, así que hace falta internet.
-
-Mueve el ratón para que aparezca el panel del taller. La línea del día se arrastra.
+Mueve el ratón para que aparezca el panel. En local, la línea del día se arrastra.
 
 Parámetros en la dirección, para pruebas:
 
 | Parámetro | Qué hace |
 |---|---|
-| `?hora=15:40` | Empieza a esa hora. Sin él, empieza a la hora real de Santo Domingo. |
-| `?ritmo=60` | Velocidad inicial. `ritmo=0` empieza en pausa. |
+| `?fecha=2026-09-27`, `?hora=15:40` | Solo en local: salta a esa fecha y hora. Son órdenes: cambian el reloj para todos. |
+| `?ritmo=60` | Solo en local: la velocidad (`ritmo=0`, en pausa). También es una orden. |
 | `?panel=0` | Sin panel. `panel=1` lo muestra desde el inicio. |
-| `?fuente=sim`, `?fuente=ejemplo` o `?fuente=dias` | De dónde salen los datos. Sin él: la simulación si responde en el mismo servidor; si no, el día de ejemplo. Publicada (fuera de localhost y de Tailscale), los días guardados en `/dias/demo-01/<serie>/AAAA-MM-DD.csv` (a-0008), con su propio reloj; `&dias=<url>` los busca en otro lado. `&sim=http://127.0.0.1:8124` apunta a una simulación en otro servidor. |
-| `?fecha=2026-09-27` | Con la simulación, salta a esa fecha. Con la simulación, `fecha`, `hora` y `ritmo` se le mandan como órdenes: cambian su reloj para todos. |
 | `?sombras=0` | Sin las sombras de las nubes, para comparar. |
 | `?viento=25` | Fuerza el viento (km/h) en copas, palmas y ropa. Para comparar. |
 | `?copas=viejas` | Las copas sin pintar. Para comparar. |
@@ -38,15 +32,15 @@ Con la vista servida:
 node herramientas/capturar.mjs <carpeta> [08:00 12:00 ...] [--panel] [--fps] [--escala=2] [--tamano=1600x900]
 ```
 
-Con la simulación: `--extra='fuente=sim&sim=http://127.0.0.1:8124&fecha=2026-09-27'` (ojo: mueve su reloj). Usa Chrome sin ventana, espera a que la vista pinte y avisa si la página tuvo errores. De vez en cuando Chrome sin ventana devuelve una captura negra: se repite. `--extra=sombras=0` agrega parámetros a la dirección. `--fps` mide los cuadros por segundo y `--escala=2` simula una pantalla retina. Sin horas, captura siete momentos del día de ejemplo.
+Necesita `gwd -local`; la dirección sale de `GWD_VISTA` (por defecto http://127.0.0.1:8120/demos/demo-1/). Las horas son órdenes: mueven el reloj del demo. `--extra=fecha=2026-09-27` salta a otra fecha. Usa Chrome sin ventana, espera a que la vista pinte y avisa si la página tuvo errores. De vez en cuando Chrome sin ventana devuelve una captura negra: se repite. `--extra=sombras=0` agrega parámetros a la dirección. `--fps` mide los cuadros por segundo y `--escala=2` simula una pantalla retina. Sin horas, captura siete momentos del día en que esté la simulación.
 
 ## Los archivos
 
 | Archivo | Qué hace |
 |---|---|
 | `main.js` | Arranca todo; el reloj; pinta cada cuadro con los datos del momento |
-| `fuente.js` | De dónde salen los datos: la simulación (días enteros por `/dia` y `/dia-cerca`, el reloj por `/flujo`, las órdenes por `/orden`) o el día de ejemplo |
-| `datos.js` | Lee un día en CSV (el de ejemplo o el de la simulación) y da los datos del contrato en cualquier minuto, interpolados; también `lluvia_cerca` |
+| `fuente.js` | De dónde salen los datos: el Demo 1 vivo (días enteros por `dia` y `dia-cerca`, el reloj por `flujo`, y solo en local las órdenes por `orden`) |
+| `datos.js` | Lee un día en CSV (el de `dia`) y da los datos del contrato en cualquier minuto, interpolados; también `lluvia_cerca` |
 | `escena.js` | La escena: la azotea, el muro, la ciudad, la arboleda y las palmas, las montañas medidas y las luces |
 | `/motor/vista/cielo.js` | El fondo del cielo y los colores de cada momento |
 | `/motor/vista/nubes.js` | Las nubes: una capa que el shader del cielo atraviesa paso a paso, con ruido 3D y sombra propia |

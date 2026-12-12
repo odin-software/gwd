@@ -6,36 +6,23 @@ A gwd.systems sale solo lo construido, `dist/`, y nunca el repositorio. Todavía
 
 ## Levantarla
 
-```sh
-pnpm install
-pnpm dev                                  # http://localhost:5173/
-pnpm dev --host 100.97.89.53              # por Tailscale: http://100.97.89.53:5173/ (con la IP, no con el nombre); nunca 0.0.0.0
-```
-
-Con `?h=16` se ve el cielo a esa hora del lugar, y con `?d=2026-12-02`, otro día.
+La sirve `gwd`, el servidor de GWD, junto con los dos demos ([A-0008](../vault/arquitectura/decisiones/a-0008-un-servidor-de-gwd.md), D-0034): `/` es esta página (`dist/`), y `/demos/demo-1/` y `/demos/demo-2/` son los mundos que corren. Con `gwd -local` (el comando, en el LEEME de `servidor/`), al guardar un archivo de aquí `gwd` corre `vite build` y el navegador recarga solo.
 
 ## El cielo
 
-El de Santo Domingo sale de los días de la simulación (D-0033, A-0005), no de `weather.js`. La página lee `dias/demo-01/dia/AAAA-MM-DD.csv` (`src/world/dias.js`, a-0008): el mismo CSV de `/dia` del Demo 1, cada 10 minutos, con la fecha de Santo Domingo. Al publicar los saca el workflow. Para `pnpm dev`, se ponen en `public/dias/`, que no entra al repositorio. Para sacarlos, desde la raíz del repositorio (a-0005 y a-0007; el comando escribe una carpeta por serie):
+Es el de los mundos que corren (`src/world/vivo.js`): Santo Domingo, el del Demo 1 en `/demos/demo-1/`; Tucson, el del Demo 2 en `/demos/demo-2/`. La página lee `estado` y escucha `flujo`: los datos del contrato de cada minuto y el reloj de la simulación, y va de un minuto al siguiente en línea recta. Así pinta lo mismo que la vista del demo en ese momento, con su hora. Mientras un mundo no responde, su vista no se pinta y se avisa en la consola.
 
-```sh
-(cd demos/demo-01/sim && go run ./cmd/dias -desde "$(TZ=America/Santo_Domingo date -v-3d +%F)" -dias 404 -salida ../../../landing/public/dias/demo-01)
-```
-
-- Si falta el día, se usa el más cercano (hasta 7 días hacia cada lado), con su misma hora.
-- Si no hay ninguno, el cielo queda despejado y en calma, con el sol de la cuenta, y se avisa en la consola.
-- Tucson lee `dias/demo-02/dia/` con la fecha de Tucson (a-0010), el año entero. Sus rayos no se pintan en la portada.
-- Para sacar los dos: `D=$(TZ=America/Santo_Domingo date -v-3d +%F); for n in 01 02; do (cd demos/demo-$n/sim && go run ./cmd/dias -desde $D -dias 404 -salida ../../../landing/public/dias/demo-$n); done`
-
-`node scripts/shots.mjs` acepta `HORAS='9,15,22'` y `QUERY='&d=2026-12-02'` para fijar las horas y el día.
+- La regla de los demos para la lluvia: `1 - exp(-lluvia/8)`. El sol también sale de la simulación.
+- Los rayos de Tucson no se pintan en la portada.
+- Con `gwd -local`, `?d=2026-07-15&h=18.2` (hora de Santo Domingo) mueve los dos demos a ese instante, para revisar otra luz. Es una orden: la ven todos los que miran. En público no hay saltos.
 
 ## Construirla
 
 ```sh
+pnpm install
 pnpm build      # deja la página en dist/
-pnpm preview    # sirve dist/ en http://localhost:4173/
 ```
 
 ## Capturas
 
-`node scripts/shots.mjs <carpeta> [url]` usa el Chrome instalado y saca el hero a varias horas, la página entera de día y de noche, y la versión de celular. Sin `<carpeta>`, la guarda en `shots/`, que no entra al repositorio.
+`node scripts/shots.mjs <carpeta> [url]` usa el Chrome instalado y saca el hero a varias horas, la página entera de día y de noche, y la versión de celular. Necesita `gwd -local` (por defecto en http://127.0.0.1:8120/): las horas se le mandan a los demos como órdenes. Acepta `HORAS='9,15,22'` y `QUERY='&d=2026-12-02'`. Sin `<carpeta>`, la guarda en `shots/`, que no entra al repositorio.

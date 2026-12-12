@@ -1,5 +1,6 @@
-// El panel del taller (V-0006): aparece al mover el ratón y se esconde solo.
-// Sus controles son las órdenes del contrato: pausar y seguir, ritmo, ir_a.
+// El panel (V-0006): aparece al mover el ratón y se esconde solo. Muestra el momento y los datos.
+// Con `gwd -local` trae además los controles, que son las órdenes del contrato: pausar y seguir,
+// ritmo, ir_a. En público no hay controles: la línea del día solo marca la hora.
 
 const PUNTOS_CARDINALES = ['N', 'NNE', 'NE', 'ENE', 'E', 'ESE', 'SE', 'SSE', 'S', 'SSO', 'SO', 'OSO', 'O', 'ONO', 'NO', 'NNO'];
 const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
@@ -52,25 +53,27 @@ export function crearTaller(reloj, fuente, { mostrar = true } = {}) {
   window.addEventListener('keydown', aparecer);
 
   const nota = panel.querySelector('.nota');
-  if (fuente.tipo === 'sim') {
+  if (fuente.local) {
     fecha.disabled = false;
     fecha.title = 'Saltar a una fecha';
-    nota.textContent = 'La simulación: el clima que sortea, en vivo.';
-  } else if (fuente.tipo === 'dias') {
-    fecha.disabled = false;
-    fecha.title = 'Saltar a una fecha';
-    nota.textContent = 'Los días que dejó la simulación: el clima que sorteó, guardado.';
+    nota.textContent = 'La simulación en vivo, en local: el panel la mueve.';
+  } else {
+    panel.querySelector('.controles').style.display = 'none';
+    linea.disabled = true;
+    nota.textContent = 'El mundo vivo, a la hora de Santo Domingo.';
   }
 
-  // Las órdenes del contrato van a la fuente: con la simulación, a su servidor.
-  pausa.addEventListener('click', () => fuente.pausar(!reloj.pausado));
-  ritmo.addEventListener('change', () => fuente.ritmo(Number(ritmo.value)));
-  // Al arrastrar, la vista se mueve sola; al soltar, se le manda el salto.
-  linea.addEventListener('input', () => { reloj.minuto = Number(linea.value); });
-  linea.addEventListener('change', () => fuente.irA(fuente.fecha(), Number(linea.value)));
-  fecha.addEventListener('change', () => { if (fecha.value) fuente.irA(fecha.value, reloj.minuto); });
-  linea.addEventListener('pointerdown', () => { arrastrando = true; });
-  window.addEventListener('pointerup', () => { arrastrando = false; });
+  // Las órdenes del contrato van a la fuente, que solo las manda con `gwd -local`.
+  if (fuente.local) {
+    pausa.addEventListener('click', () => fuente.pausar(!reloj.pausado));
+    ritmo.addEventListener('change', () => fuente.ritmo(Number(ritmo.value)));
+    // Al arrastrar, la vista se mueve sola; al soltar, se le manda el salto.
+    linea.addEventListener('input', () => { reloj.minuto = Number(linea.value); });
+    linea.addEventListener('change', () => fuente.irA(fuente.fecha(), Number(linea.value)));
+    fecha.addEventListener('change', () => { if (fecha.value) fuente.irA(fecha.value, reloj.minuto); });
+    linea.addEventListener('pointerdown', () => { arrastrando = true; });
+    window.addEventListener('pointerup', () => { arrastrando = false; });
+  }
 
   function actualizar(d) {
     if (!arrastrando) linea.value = String(Math.floor(d.minuto));

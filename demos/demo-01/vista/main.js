@@ -1,13 +1,12 @@
-// Demo 1 — la vista. La escena en bloques, la luz del sol del contrato y el taller, con los
-// datos de la simulación o del día de ejemplo (fuente.js).
+// Demo 1 — la vista. La escena en bloques, la luz del sol del contrato y el panel, con los
+// datos del Demo 1 vivo que sirve gwd (fuente.js, D-0034).
 //
 // Parámetros de la dirección, para capturas y pruebas:
-//   ?fuente=sim|ejemplo   de dónde salen los datos (sin él: la simulación si responde)
-//   ?fecha=2026-08-15     con la simulación, salta a esa fecha
-//   ?hora=15:40   empieza a esa hora (si no, a la hora real de Santo Domingo o la de la simulación)
-//   ?ritmo=60     velocidad inicial; ritmo=0 deja el tiempo quieto
-//   Con la simulación, ?fecha, ?hora y ?ritmo se le mandan como órdenes: cambian su reloj.
-//   ?panel=0      sin el panel del taller
+//   Solo con `gwd -local` (en público no hay órdenes), se le mandan a la simulación y cambian su reloj:
+//   ?fecha=2026-08-15     salta a esa fecha
+//   ?hora=15:40   salta a esa hora
+//   ?ritmo=60     velocidad; ritmo=0 la pausa
+//   ?panel=0      sin el panel
 //   ?sombras=0    sin las sombras de las nubes, para comparar
 //   ?viento=25    fuerza el viento en las copas (km/h), para comparar
 //   ?mojado=0.5   fuerza qué tan mojado está el muro (y ?secando=1 para verlo secándose), para comparar
@@ -112,8 +111,8 @@ function ajustarTamano() {
 window.addEventListener('resize', ajustarTamano);
 ajustarTamano();
 
-const fuente = await crearFuente(parametros, reloj);
-if (fuente.tipo === 'sim') { // con los días, ?fecha y ?hora ya los tomó la fuente y el reloj
+const fuente = await crearFuente(reloj);
+if (fuente.local) {
   // Lo que pide la dirección se le manda a la simulación como órdenes.
   const r = parametros.get('ritmo');
   if (r === '0') fuente.pausar(true);

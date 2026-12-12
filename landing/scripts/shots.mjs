@@ -5,7 +5,7 @@ import puppeteer from 'puppeteer-core';
 import { mkdirSync } from 'node:fs';
 
 const out = process.argv[2] || 'shots';
-const base = process.argv[3] || 'http://localhost:5173/';
+const base = process.argv[3] || 'http://127.0.0.1:8120/';
 const only = process.argv[4];
 // QUERY se agrega a cada vista (p. ej. QUERY='&d=2026-12-02' para fijar la fecha).
 const extra = process.env.QUERY || '';
@@ -22,8 +22,9 @@ async function open(query, w, h) {
   page.on('pageerror', (e) => errors.push(String(e)));
   page.on('console', (m) => ['error', 'warning', 'warn'].includes(m.type()) && errors.push(m.text()));
   await page.setViewport({ width: w, height: h, deviceScaleFactor: 1 });
-  await page.goto(base + query, { waitUntil: 'networkidle0' });
-  await new Promise((r) => setTimeout(r, 2200));
+  // Con el flujo abierto la red nunca queda quieta: se espera a que carguen y a que el salto llegue.
+  await page.goto(base + query, { waitUntil: 'load' });
+  await new Promise((r) => setTimeout(r, 3000));
   return page;
 }
 

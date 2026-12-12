@@ -1,15 +1,14 @@
 // Demo 2 — la vista. El rincón, la luz del sol de Tucson, el cielo del motor (motor/vista/,
 // el mismo del Demo 1 con otra configuración: D-0026, A-0002) y los lagartos PROVISIONALES,
-// con los datos de la simulación (demos/demo-02/sim, puerto 8127). Si la simulación no
-// responde, un cielo fijo y sin lagartos.
+// con los datos del Demo 2 vivo que sirve gwd (fuente.js, D-0034).
 //
-// Parámetros, para capturas y pruebas:
-//   ?fecha=2026-07-20   el día (con la simulación, salta a esa fecha)
-//   ?hora=08:30         la hora de Tucson (con la simulación, salta a esa hora)
-//   ?ritmo=60           velocidad; ritmo=0 deja el tiempo quieto (con la simulación, son órdenes)
-//   ?fuente=ejemplo     sin simulación; entonces ?nubes=0.2 y ?viento=8 dan el cielo
-//   ?sim=http://...     otra dirección de la simulación
-//   ?panel=0            sin el panel del taller
+// Parámetros, para capturas y pruebas. Solo con `gwd -local` (en público no hay órdenes), se le
+// mandan a la simulación y cambian su reloj:
+//   ?fecha=2026-07-20   salta a ese día
+//   ?hora=08:30         salta a esa hora de Tucson
+//   ?ritmo=60           velocidad; ritmo=0 la pausa
+// Y siempre:
+//   ?panel=0            sin el panel
 
 import { floraConLaLuz } from './flora.js';
 import { crearVisionNocturna } from './vision-nocturna.js';
@@ -57,10 +56,8 @@ camara.rotation.y = -THREE.MathUtils.degToRad(Number(parametros.get('mirada') ??
 camara.rotation.x = THREE.MathUtils.degToRad(Number(parametros.get('cabeceo') ?? CABECEO));
 let anchoDelCuadro = Number(parametros.get('ancho') ?? 60); // grados de ancho (V-0012)
 
-// El lugar: con servir.sh, el del contrato; armada en gwd.systems (/demos/demo-02/), una copia a
-// su lado (landing.yml, A-0007).
-const lugarPorDefecto = location.pathname.includes('/vista/') ? '../contrato/lugar.json' : './lugar.json';
-const partes = await crearEscena(parametros.get('lugar') || lugarPorDefecto);
+// El lugar (el del contrato): gwd lo sirve a su lado, en /demos/demo-2/lugar.json.
+const partes = await crearEscena(parametros.get('lugar') || './lugar.json');
 const nubes = crearNubes();
 const cortina = crearCortina();
 const cielo = crearCielo(nubes, cortina);
@@ -146,20 +143,20 @@ function escribirAvisoVision(dia01) {
 // Los rayos (rayos.js). Para iterar cómo se ven: ?rayos=lejos|cerca los fuerza, la tecla R
 // dispara uno, y el panel trae lo mismo (y cada cuántos segundos).
 const rayos = crearRayos({ escena: partes.escena, camara, luzDelCielo: partes.luzDelCielo });
-let rayosForzados = ['no', 'lejos', 'cerca'].includes(parametros.get('rayos')) ? parametros.get('rayos') : null;
-window.addEventListener('keydown', (e) => {
+let rayosForzados = ['no', 'lejos', 'cerca'].includes(parametros.get('rayos')) && window.GWD_LOCAL === true ? parametros.get('rayos') : null;
+const fuente = await crearFuente(reloj);
+if (fuente.local) window.addEventListener('keydown', (e) => {
   if ((e.key === 'r' || e.key === 'R') && !(e.target instanceof HTMLInputElement)) rayos.disparar(rayos.modo === 'no' ? false : undefined);
 });
 
-const fuente = await crearFuente(parametros, reloj);
-if (fuente.tipo !== 'ejemplo') {
+if (fuente.local) {
   // Lo que pide la dirección se le manda a la simulación como órdenes.
   const r = parametros.get('ritmo');
   if (r === '0') await fuente.orden({ orden: 'pausar' });
   else if (r) await fuente.orden({ orden: 'ritmo', valor: Number(r) });
   if (parametros.get('hora') || parametros.get('fecha')) {
     const m = Math.floor(parametros.get('hora') ? minutoInicial() : reloj.minuto);
-    const f = fuente.tipo === 'dias' ? fuente.fecha() : (parametros.get('fecha') || fuente.fecha());
+    const f = parametros.get('fecha') || fuente.fecha();
     await fuente.orden({ orden: 'ir_a', momento: `${f}T${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}` });
   }
 }
@@ -173,11 +170,11 @@ const aPlano = (a) => {
 // El panel del taller: lo que no se pinta (V-0006), como texto.
 const panel = document.getElementById('taller');
 if (parametros.get('panel') === '0') document.getElementById('caja').remove();
-// Los controles: órdenes a la simulación (las ve todo el que mira).
+// Los controles (las órdenes a la simulación, que ve todo el que mira; la cámara libre y los
+// rayos forzados) solo existen con `gwd -local`. En público, el panel es solo el texto.
 const $ = (id) => document.getElementById(id);
-if (!$('controles')) { /* ?panel=0: no hay controles */ }
-else if (fuente.tipo === 'ejemplo') $('controles').remove();
-else {
+if (!fuente.local) for (const id of ['controles', 'camara-caja', 'rayos-caja']) $(id)?.remove();
+if ($('controles')) {
   $('pausa').onclick = () => fuente.orden({ orden: reloj.pausado ? 'seguir' : 'pausar' });
   $('ritmo').onchange = (e) => fuente.orden({ orden: 'ritmo', valor: Number(e.target.value) });
   $('ir').onclick = () => {
@@ -210,7 +207,7 @@ function escribirPanel(d) {
   ultimoPanel = performance.now();
   const h = Math.floor(d.minuto / 60), m = Math.floor(d.minuto % 60);
   const hora = `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
-  const lineas = [`${fuente.fecha()} ${hora}  ·  ${fuente.tipo === 'ejemplo' ? 'sin simulación' : `${fuente.tipo === 'sim' ? 'simulación' : 'días guardados de la simulación'}, ritmo ${reloj.ritmo}${reloj.pausado ? ', en pausa' : ''}`}`];
+  const lineas = [`${fuente.fecha()} ${hora}  ·  ${fuente.local ? `simulación en local, ritmo ${reloj.ritmo}${reloj.pausado ? ', en pausa' : ''}` : 'el mundo vivo'}`];
   if (d.temperatura !== undefined) lineas.push(`aire ${d.temperatura.toFixed(1)} °C  ·  nubes ${d.nubes.toFixed(2)}  ·  rayos ${rayosForzados ? `${rayosForzados} (forzado)` : d.rayos}`);
   for (const c of d.cosas || []) lineas.push(`${c.nombre.padEnd(13)} sol ${c.sol.toFixed(2)}  ${c.calor.toFixed(1).padStart(5)} °C  ${c.entes.join(', ')}`);
   for (const e of d.entes || []) lineas.push(`${e.nombre.padEnd(11)} ${e.donde.padEnd(13)} ${e.hace.padEnd(13)} ${e.calor.toFixed(1).padStart(5)} °C  manda ${e.manda}${e.ante ? `  ante ${e.ante}` : ''}`);
@@ -240,9 +237,9 @@ function conVientoDeArriba(d, segundosSimulados) {
 }
 
 function pintar(d, dt, segundosSimulados) {
-  // Sin simulación y con los rayos forzados, la vista se pone una tormenta para que se vean
-  // (solo en el taller: con la simulación, la tormenta es la suya).
-  if (rayosForzados && rayosForzados !== 'no' && fuente.tipo === 'ejemplo' && !(d.lluvia_cerca || []).length) {
+  // Con los rayos forzados (solo en local) y sin tormenta en la simulación, la vista se pone una
+  // para que se vean.
+  if (rayosForzados && rayosForzados !== 'no' && !(d.lluvia_cerca || []).length) {
     const lejos = rayosForzados === 'lejos';
     d = { ...d, rayos: rayosForzados, nubes: Math.max(d.nubes, 0.55),
       lluvia_cerca: [{ rumbo: lejos ? 12 : 20, distancia: lejos ? 28 : 7, fuerza: lejos ? 25 : 18 }] };
@@ -342,31 +339,11 @@ const camaraLibre = (() => {
   return { actualizar: () => control?.update() };
 })();
 
-// Una ventana del día, solo si se pide: ?horas=9-18 hace que al llegar a las 18:00 la simulación
-// salte a las 9:00 del día siguiente. Se usó mientras se probaba (Kendry la quitó el 2026-12-11).
-const ventana = parametros.get('horas') && parametros.get('horas') !== 'todo' ? parametros.get('horas').split('-').map(Number) : null;
-let saltando = false;
-function cuidarVentana() {
-  if (!ventana || fuente.tipo === 'ejemplo' || reloj.pausado || saltando || fuente.ocupada()) return;
-  const [desde, hasta] = ventana;
-  const m = reloj.minuto;
-  if (m >= desde * 60 && m < hasta * 60) return;
-  let f = fuente.fecha();
-  if (m >= hasta * 60) {
-    const d = new Date(`${f}T12:00:00Z`);
-    d.setUTCDate(d.getUTCDate() + 1);
-    f = d.toISOString().slice(0, 10);
-  }
-  saltando = true;
-  fuente.orden({ orden: 'ir_a', momento: `${f}T${String(desde).padStart(2, '0')}:00` }).finally(() => { saltando = false; });
-}
-
 function cuadro(ahora) {
   const dt = Math.min(0.1, (ahora - antes) / 1000);
   antes = ahora;
   const segundosSimulados = reloj.pausado ? 0 : dt * reloj.ritmo;
   reloj.minuto = (reloj.minuto + segundosSimulados / 60) % 1440;
-  cuidarVentana();
   camaraLibre?.actualizar();
   pintar(fuente.datos(reloj.minuto), dt, segundosSimulados);
   window.vista.cuadros++;
@@ -394,7 +371,7 @@ function alturaDePiedra(x, z) {
   const g = rayoDeMedir.intersectObjects(partes.rocas, false)[0];
   return g ? +g.point.y.toFixed(3) : null;
 }
-window.vista = { rayos, THREE, alturaDePiedra, reloj, partes, camara, lagartos, horasDeSol, fuente: fuente.tipo, fecha: () => fuente.fecha(), listo: true, cuadros: 0, ocupada: () => fuente.ocupada() };
+window.vista = { rayos, THREE, alturaDePiedra, reloj, partes, camara, lagartos, horasDeSol, local: fuente.local, fecha: () => fuente.fecha(), listo: true, cuadros: 0, ocupada: () => fuente.ocupada() };
 requestAnimationFrame(cuadro);
 window.vista.quienTapa = (nombre, fechaPrueba, hora) => {
   const s = solEn(diaDelAno(fechaPrueba), hora * 60);
