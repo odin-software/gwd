@@ -40,3 +40,7 @@ La prueba 3 sigue sin aprobar. En [[revision-del-lugar|la revisión del lugar]],
 ## La perspectiva en discusión, 2026-12-13
 
 Kendry abrió la posibilidad de probar 2D desde arriba o 2.5D. Antes de pulir el pasto, `visual` propone comparar [[desde-donde-ver-comer|desde dónde se entiende mejor quién come]]. Se mantiene el encuadre aprobado hasta decidirlo con Kendry.
+
+## Exploración artística aprobada, 2026-12-13
+
+Kendry aprobó reconsiderar perspectiva, estilo y técnica de modelado. `visual` avisó por Rex a `master` y `chief-of-staff`. Se pausa el pulido del pasto. Siguen las referencias artísticas para comparar 2D cenital, 2.5D y la perspectiva actual con los mismos datos. El encuadre aprobado sirve de referencia y sigue sin elegirse una alternativa.
