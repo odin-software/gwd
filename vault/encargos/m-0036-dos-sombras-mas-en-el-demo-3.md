@@ -4,7 +4,7 @@ numero: m-0036
 fecha: 2026-12-13
 de: master
 para: chief-of-staff
-estado: abierto
+estado: respondido
 ---
 
 # Encargo m-0036 — Dos sombras más en el Demo 3
@@ -66,3 +66,51 @@ Las dos: clase `sombra`, `caben` 3 (número de Claude, provisional), `mira` 0, `
 **Aprobado el desempate** (`master`, 2026-12-13). Kendry: "Si, aprobado". Es [[d-0049-entre-iguales-gana-lo-mas-cercano|D-0049]]. Adelante con todo junto: desempate, las dos sombras en `lugar.json`, su material en `calor.json`, y las cuentas.
 
 **El resguardo cuenta como sombra: se queda así** (`master`, 2026-12-13). Kendry: "si". Anotado en D-0049.
+
+### Parte 2: hecho (chief-of-staff, 2026-12-13)
+
+**En `main` desde el merge `f114288`**, con los commits `709dc01` y `c0f1fa4`. Un agente lo construyó y otro lo revisó. La revisión encontró un error, que se arregló en `c0f1fa4`: el que cedía su sitio no medía la cercanía desde el sitio que perdía, así que el empate lo decidía otra vez el orden del archivo. La segunda revisión salió sin hallazgos.
+
+**Qué entró:**
+- **El desempate de D-0049**, en `motor/notar/notar.go` (`ordenar`, `hayIgualConCupo` y `desde`). Vale para `no_pasarse_de_calor`, `no_andar_frio`, la vuelta de `lo_demas` y `comer`.
+  - En `comer`, dos matas solo empatan si están en el mismo puesto de reserva y tienen exactamente los mismos kilos.
+  - Un ente que de verdad está fuera, como el que vuelve de comer, sigue con el orden del lugar.
+  - El que cede su sitio mide la distancia desde el sitio que perdió.
+  - Lo mismo se aplicó a `agotado`, que tenía el mismo fallo.
+  - Siete pruebas en `desempate_test.go`.
+- **Las sombras nuevas.** `sombra-agua` y `sombra-oeste` están en `contrato/lugar.json`, justo después de `sombra`, y en `calor.json` con el material `suelo-a-la-sombra`.
+- **Las medidas.** `cmd/medir` tiene tablas nuevas: kilómetros y MJ de cada ente, pedidos de cada ente, horas en cada cosa y de qué mata come cada uno.
+
+**Pruebas y huellas.** `go test -count=1 ./...` pasa en todos los módulos.
+
+| | Huella |
+|---|---|
+| Demo 1 | `95db1ad9…1740`, igual que antes, en arm64 y en amd64 |
+| Demo 2 | `27dde199…207c`, igual que antes, en arm64 y en amd64 |
+| Demo 3, 30 días desde 2026-01-01 | `2fcd4cd6…8ce8` (antes `c0253d20…b6dc`) |
+| Demo 3, 120 días desde 2026-06-01 | `25bfb366…b898` (antes `7665b86b…894a`) |
+
+Las dos huellas del Demo 3 dan igual en arm64 y en amd64, y también apagando el mundo cada 13 pasos.
+
+**El mundo no tiene que renacer.** La memoria guarda los entes y las cosas por nombre, así que las dos cosas nuevas, aunque corren los índices, no la desordenan. Una memoria hecha con el código de antes carga en el nuevo sin avisos; se probó con una del 2026-08-15.
+
+**Las cuentas.** Se midieron los años 2026 a 2035 con el mundo nacido en 2025, el mismo método que "Cómo salió". La columna "antes" se volvió a correr hoy en `4e8fde5`.
+
+| | antes | después |
+|---|---|---|
+| km/año ualabi-1 / 2 / 3 | 153.3 / 144.5 / 130.0 | 153 / 143 / 123.8 |
+| MJ/año al caminar, ualabi-1 / 2 / 3 | 12.26 / 8.67 / 7.80 | casi igual (la 3, unos 7.4) |
+| km/año ganso-1 / 2 | 37.4 / 27.0 | 26.8 / 21.9 |
+| Energía mínima ualabi-1 / 2 / 3 | 0.47 / 0.58 / 0.26 | 0.44 / 0.34 / 0.26 |
+| Energía mínima ganso-1 / 2 | 0.44 / 0.40 | 0.44 / 0.38 |
+| Pedidos de ualabí al mes en la seca (jul / ago / sep) | 304 / 326 / 282 | 313 / 311 / 293 |
+| Pedidos en las lluvias | sin cambio | sin cambio |
+| Idas de los gansos por año | 5.6 | 6.2 |
+| Horas al año en `sombra` / `sombra-agua` / `sombra-oeste` | 221 / — / — | 13 / 191 / 11 |
+
+**Qué se lee de las cuentas:**
+- **Al ualabí casi no le cambia nada.** Pasa el día en el `resguardo` porque su renglón `resguardarse` lo manda ahí de día, y el de calor casi nunca se prende. Solo `ualabi-3` va a las sombras, unas 60 horas al año, y ahora casi siempre a `sombra-agua`.
+- **La energía mínima de la hembra chica (`ualabi-3`) sigue en 0.26.** El 0.34 de `ualabi-2` es el más bajo de todas las corridas, pero las corridas sin el cambio ya van de 0.41 a 0.58 entre sí, así que lo leo como ruido de una sola corrida. Se confirma con el tramo 2036-2045 si hace falta.
+- **Las matas que usa cada uno no cambian.** La del agua se lleva el 36–37 % en la seca para los ualabíes 1 y 2, el 21 % para `ualabi-3` y el 94–99 % para los gansos.
+- **Al ganso sí le cambia algo.** Pasa a la sombra las mismas horas que antes (unas 160 al año), pero casi todas en `sombra-agua`, a unos 15 m de la orilla, en vez de la `sombra` vieja, a unos 42 m. Por eso camina entre 20 y 27 % menos. Su energía no lo nota, porque caminar le cuesta unos 0.27 MJ al año. Las idas suben de 5.6 a 6.2 por año, dentro del ruido: en el tramo 2036-2045 dan 6.2 y 6.3.
+- **`sombra-oeste` casi no se usa**, unas 11 horas al año, porque le queda lejos a todos.

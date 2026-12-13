@@ -133,3 +133,13 @@ Su `comer` empieza con la energía por debajo de 0.99 (antes 0.7): come siempre 
 **La memoria.** No hace falta cambiar `nacimiento`. Lo que guarda la memoria (dónde está cada ente, su calor, su energía, qué renglón `comer` tiene prendido, por la palabra del punto) sigue valiendo con los números nuevos. Un ganso que despierte con 0.8 de energía empieza a comer en el paso siguiente, y la condición del sol alto se mira en cada paso, no se guarda.
 
 **`cmd/ganso-calor`** cuenta además cuándo los manda resguardarse con el sol arriba, las horas que comen en todos los días y la energía media por hora.
+
+## Dos sombras más y el desempate (m-0036, 2026-12-13)
+
+Entró en `main` con el merge `f114288`. Los detalles y las cuentas están en [[m-0036-dos-sombras-mas-en-el-demo-3|m-0036]].
+
+- **Cómo escoge sitio un ente.** Entre sitios que valen lo mismo, gana el más cercano, y donde ya está cuenta como a 0 m. Si el más cercano está lleno, va a otro igual de bueno con cupo, y solo pide cuando no queda ninguno ([[d-0049-entre-iguales-gana-lo-mas-cercano|D-0049]]). El que cede su sitio mide la distancia desde el sitio que perdió. El que de verdad está fuera, como el que vuelve de comer, sigue con el orden del lugar.
+- **El lugar** suma `sombra-agua` [14.8, 1.8, 0] y `sombra-oeste` [-25.61, -34.90, 0], las dos con el material `suelo-a-la-sombra`. El resguardo también cuenta como sombra, porque es del mismo material (Kendry, en `master`).
+- **Huellas.** Demo 3, 30 días desde el 2026-01-01: `2fcd4cd6…8ce8`. 120 días desde el 2026-06-01: `25bfb366…b898`. Las dos son iguales en arm64 y en amd64. Las de los demos 1 y 2 no cambian.
+- **No hace falta renacer el mundo.** La memoria guarda por nombre, así que las cosas nuevas no la desordenan.
+- **Lo que cambió:** el ganso descansa en `sombra-agua` y camina entre 20 y 27 % menos. Al ualabí casi no le cambia nada.

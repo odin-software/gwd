@@ -7,3 +7,7 @@ Un agente lo construyó y otro lo revisó sin encontrar errores; entró a `main`
 ## 2. m-0034, cuándo se resguarda
 
 Un agente lo construyó y otro lo revisó; entró a `main`. El ganso ya come en las dos puntas del día: hicieron falta a la vez el sol alto (50°) y comer mientras su energía esté por debajo de 0,99. Lo único que cambia de lado es que el ualabí pide sitio entre un 10 y un 25 % más en la seca. No hace falta renacer.
+
+## 3. m-0036, dos sombras más y el desempate
+
+Contesté primero la pregunta: hasta ahora el empate entre sombras lo decidía el orden del archivo, y el resguardo empata con la sombra. Kendry aprobó el desempate por cercanía y por cupo (D-0049) y que el resguardo siga contando como sombra. Un agente construyó todo junto y otro lo revisó. La revisión encontró que el que cede su sitio no medía la distancia desde el sitio que perdía; se arregló y la segunda revisión salió sin hallazgos. Entró a `main` en `f114288`. No hace falta renacer. El ganso camina menos porque usa la sombra junto al agua; al ualabí casi no le cambia nada.
