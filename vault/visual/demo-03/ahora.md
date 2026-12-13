@@ -88,3 +88,7 @@ Kendry aprobó [[2026-12-13-09-apoyo|el apoyo de las manos en descanso y el ritm
 ## El ualabí en el paisaje
 
 [[2026-12-13-10-escala|Prueba de escala]] pendiente de opinión. Recomiendo conservar la escala y afinar las puntas del pasto de cerca. Las posiciones y las acciones siguen siendo ejemplos.
+
+## Seguimiento en el taller
+
+[[2026-12-13-11-seguir|Cámara de seguimiento]] disponible en el demo vivo local con el modelo compartido del ualabí. Pendiente de opinión. El paisaje del estudio y el ganso aún no se han integrado con el acabado nuevo.

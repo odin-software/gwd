@@ -24,3 +24,5 @@ Las imágenes conservan cada comparación. Los enlaces a los estudios abren la v
 5. [[2026-12-13-09-apoyo|Las manos y el ritmo del paso]] · [[ualabi-5-paso.mp4|Comparación simultánea]].
 
 6. [[2026-12-13-10-escala|Tres ualabíes en el paisaje]].
+
+7. [[2026-12-13-11-seguir|Seguir a un animal en el Demo 3 vivo]].
