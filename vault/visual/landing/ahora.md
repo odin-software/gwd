@@ -10,9 +10,11 @@ Encargo [[m-0025-la-noche-se-ve-y-la-pagina-dice-menos|m-0025]], de [[d-0034-un-
 
 - **Los edificios**: ventanas a tamaño real, balcones corridos y techos de torre (Kendry, 2026-12-12: "si, aprobados"). El color de las fachadas quedó como estaba.
 
-## Ahora: el mar
+- **El mar**, con la raya del horizonte (Kendry, 2026-12-12: "Si, asi esta buena").
 
-Kendry, 2026-12-12: "tal vez le podemos dar un toquesito al mar". Es lo último de la landing antes del Demo 3.
+## Ahora
+
+La landing queda cerrada por ahora; se pasa al Demo 3 (Kendry, 2026-12-12).
 
 ## Guardado: el atardecer y la noche
 

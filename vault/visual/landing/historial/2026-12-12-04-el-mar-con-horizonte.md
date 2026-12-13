@@ -14,4 +14,4 @@
 ![[el-mar-con-horizonte.jpg]]
 *De arriba abajo: mediodía antes, mediodía después, 17:30 antes, 17:30 después.*
 
-**Estado:** por ver con Kendry.
+**Estado:** aprobado (Kendry, 2026-12-12: "Si, asi esta buena").
