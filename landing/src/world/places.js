@@ -195,6 +195,13 @@ function facade(seed, cols, rows, bay) {
   }
   a.fillStyle = 'rgba(60,56,50,0.16)';
   for (let y = 0; y <= rows; y++) a.fillRect(0, y * ch - 1, 512, Math.max(2, ch * 0.05));
+  // En edificios y torres, la sombra que la losa del balcón deja en la pared, justo debajo.
+  if (rows > 3) for (let y = 0; y < rows; y++) {
+    const g = a.createLinearGradient(0, y * ch, 0, y * ch + ch * 0.32);
+    g.addColorStop(0, 'rgba(40,36,32,0.42)');
+    g.addColorStop(1, 'rgba(40,36,32,0)');
+    a.fillStyle = g; a.fillRect(0, y * ch, 512, ch * 0.32);
+  }
   for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
     if (r() < 0.08) continue; // un paño ciego
     const wide = r() < 0.25;
@@ -584,6 +591,7 @@ function buildAzotea(world) {
   }
   const tanks = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.62, 0.68, 1.3, 10), new THREE.MeshLambertMaterial(), N);
   let nt = 0;
+  const altos = [];
   const o = new THREE.Object3D();
   const col = new THREE.Color();
   for (let i = 0; i < N; i++) {
@@ -606,6 +614,7 @@ function buildAzotea(world) {
     kd.mesh.setMatrixAt(kd.n, o.matrix);
     col.setHex(palette[Math.floor(r() * palette.length)]).multiplyScalar(0.8 + r() * 0.2);
     kd.mesh.setColorAt(kd.n++, col);
+    if (tower || mid) altos.push({ x, z, h, wd, dp, giro: o.rotation.y, tower, col: col.getHex() });
     if (!tower && r() < 0.6) {
       o.position.set(x + (r() - 0.5) * wd * 0.5, G + h + 0.65, z + (r() - 0.5) * dp * 0.5);
       o.scale.set(1, 1, 1);
@@ -615,6 +624,56 @@ function buildAzotea(world) {
     }
   }
   for (const kd of kinds) kd.mesh.count = kd.n;
+
+  // Relieve de edificios y torres: una losa que sobresale en cada piso (los balcones corridos de
+  // Santo Domingo), un pretil arriba y, en las torres, el cuarto de máquinas con sus tinacos y alguna
+  // antena. Con su propio azar, para no mover la ciudad.
+  const ra = rng(61);
+  const caja = new THREE.BoxGeometry(1, 1, 1);
+  const nLosas = altos.reduce((n, b) => n + Math.max(1, Math.floor(b.h / 3 + 0.3)), 0);
+  const losas = new THREE.InstancedMesh(caja, new THREE.MeshLambertMaterial(), nLosas);
+  const cuartos = new THREE.InstancedMesh(caja, new THREE.MeshLambertMaterial(), altos.length * 2);
+  const antenas = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.08, 0.12, 1, 5), new THREE.MeshLambertMaterial({ color: 0x55595c }), altos.length);
+  let nl = 0, nc = 0, na = 0;
+  const pon = (m, i, x, y, z, sx, sy, sz, giro) => {
+    o.position.set(x, y, z); o.scale.set(sx, sy, sz); o.rotation.set(0, giro, 0); o.updateMatrix();
+    m.setMatrixAt(i, o.matrix);
+  };
+  for (const b of altos) {
+    const pisos = Math.max(1, Math.floor(b.h / 3 + 0.3)), fh = b.h / pisos;
+    const vuelo = b.tower ? 0.5 + ra() * 0.3 : 0.35 + ra() * 0.25;
+    const claro = col.setHex(b.col).multiplyScalar(1.12).getHex();
+    for (let k = 1; k < pisos; k++) {
+      pon(losas, nl, b.x, G + k * fh, b.z, b.wd + vuelo * 2, 0.3, b.dp + vuelo * 2, b.giro);
+      losas.setColorAt(nl++, col.setHex(claro));
+    }
+    // El pretil, un poco más alto que una losa.
+    pon(losas, nl, b.x, G + b.h + 0.45, b.z, b.wd + 0.3, 0.9, b.dp + 0.3, b.giro);
+    losas.setColorAt(nl++, col.setHex(claro));
+    if (b.tower) {
+      const cw = b.wd * (0.35 + ra() * 0.2), cd = b.dp * (0.35 + ra() * 0.2), ch = 3 + ra() * 1.5;
+      const cx = b.x + (ra() - 0.5) * (b.wd - cw) * 0.6, cz = b.z + (ra() - 0.5) * (b.dp - cd) * 0.6;
+      pon(cuartos, nc, cx, G + b.h + ch / 2, cz, cw, ch, cd, b.giro);
+      cuartos.setColorAt(nc++, col.setHex(b.col).multiplyScalar(0.92));
+      if (ra() < 0.5) { // un segundo volumen más bajo: escalera o tanque de concreto
+        const w2 = b.wd * 0.2, d2 = b.dp * 0.25;
+        pon(cuartos, nc, b.x - (cx - b.x) * 0.8, G + b.h + 1.1, b.z - (cz - b.z) * 0.8, w2, 2.2, d2, b.giro);
+        cuartos.setColorAt(nc++, col.setHex(b.col).multiplyScalar(0.88));
+      }
+      for (let t = 0, nt2 = 2 + Math.floor(ra() * 3); t < nt2; t++) {
+        o.position.set(b.x + (ra() - 0.5) * b.wd * 0.7, G + b.h + 0.65, b.z + (ra() - 0.5) * b.dp * 0.7);
+        o.scale.set(1, 1, 1); o.rotation.set(0, 0, 0); o.updateMatrix();
+        tanks.setMatrixAt(nt, o.matrix);
+        tanks.setColorAt(nt++, col.setHex(ra() < 0.6 ? 0x1c262d : 0x2a4a66));
+      }
+      if (ra() < 0.6) {
+        const alto = 5 + ra() * 7;
+        pon(antenas, na++, cx + (ra() - 0.5) * cw * 0.6, G + b.h + ch + alto / 2, cz, 1, alto, 1, 0);
+      }
+    }
+  }
+  losas.count = nl; cuartos.count = nc; antenas.count = na;
+  scene.add(losas, cuartos, antenas);
   tanks.count = nt;
   scene.add(tanks);
 
