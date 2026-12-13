@@ -9,10 +9,10 @@ import (
 // La luna, con la teoría de Jean Meeus, "Astronomical Algorithms" (2.ª edición, 1998),
 // capítulo 47 (posición), 22 (nutación, la versión corta), 12 (hora sideral), 13 (de
 // eclípticas a ecuatoriales), 40 (paralaje: la luna vista desde el lugar y no desde el centro
-// de la Tierra) y 48 (la parte iluminada). De las tablas 47.A y 47.B van los términos de
-// más de unas 0.002° (32 de longitud y distancia, 20 de latitud); lo que se deja fuera
-// suma unos segundos de arco. El error medido contra el Observatorio Naval de Estados Unidos
-// está en luna_test.go.
+// de la Tierra) y 48 (la parte iluminada). De las tablas 47.A y 47.B van 32 términos de
+// longitud y distancia y 20 de latitud; quedan fuera, entre otros, dos de longitud de
+// 0.0021° y uno de distancia de 4421 m, y el error medido sigue bajo 0.02°. El error
+// medido contra JPL Horizons (NASA) está en luna_test.go.
 //
 // Igual que el sol: sin refracción del aire, y cada producto que se suma en float64(...)
 // con los ángulos de cuentas, para que dé lo mismo en arm64 y amd64.
