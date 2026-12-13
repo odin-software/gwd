@@ -67,7 +67,7 @@ export function suelo(escena){
   geo.setAttribute('uv',new T.Float32BufferAttribute(uv,2));
   const piso=new T.Mesh(geo,new T.MeshLambertMaterial({vertexColors:true,map:mapa}));
   piso.receiveShadow=true;escena.add(piso);
-  return {xs,zs,posiciones};
+  return {xs,zs,posiciones,piso};
 }
 
 export function charca(escena,tiempo){

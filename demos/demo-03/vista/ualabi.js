@@ -196,6 +196,7 @@ export function ualabi(){
     const peso=(1-suave(y,55.4,57.2))*(1-suave(u,.33,.68));
     p.setXYZ(i,x+masca*peso*.15,y-masca*peso*.48,z);
   });
+  const apoyos=Array.from({length:4},()=>new T.Vector3());
   const extremidades=base.patas.map(({s,des,pie,pierna,mano},j)=>{
     let dx=0,dy=0,dz=0,inclinacion=0,apoyoX=0,apoyoY=0;
     const talon=10+des;
@@ -223,10 +224,12 @@ export function ualabi(){
       dy=camina*lento.alza*4.6+salta*(altura+rapido.alza*10);
       dz=reposo*s*5;
       inclinacion=salta*rapido.alza*.36+camina*.16*sin(2*PI*lento.vuelo)*lento.alza;
+      apoyos[j].set(des+dx,dy,s*10+dz);
       pie.rotation.z=inclinacion;
       pie.position.set(talon+dx,2+dy,dz).sub(new T.Vector3(talon,2,0).applyQuaternion(pie.quaternion));
       apoyoX=camina*delante.x;
       apoyoY=camina*delante.alza*3.4;
+      apoyos[j+2].set(-36-7*reposo+apoyoX,20*(1-peso)+apoyoY+altura,s*(9+2*reposo));
       pata();brazo(peso);
     };
   });
@@ -269,5 +272,5 @@ export function ualabi(){
     orejas[1].rotation.z=-.27+.14*Math.pow(Math.max(0,cos(1.25*t)),30)-.38*salta-.48*reposo;
     return {centro,altura,bocado,velocidad:(camina*zancada/periodo+salta*78/.64)/100};
   }
-  return {animal,animar};
+  return {animal,animar,apoyos};
 }

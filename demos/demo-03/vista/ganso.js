@@ -181,6 +181,7 @@ export function ganso(){
   }
   let abiertas=false;
   const giro=V(0,0,1);
+  const apoyos=patas.map(()=>new T.Vector3());
   function animar(t,{comer=0,andar=0,volar=0,descansar=0,pedir=0,agua=0}={}){
     const fase=2*PI*t*2.82;
     const paso=t/.84,respira=.24*sin(t*2.26);
@@ -211,7 +212,7 @@ export function ganso(){
     cuello.trazar();
     const cierre=Math.max(.72*reposo,Math.pow(Math.max(0,cos(1.65*t+1.4)),180));
     ojos.forEach((o,i)=>{if(i%2)o.visible=cierre<.5;else o.scale.y=.84*(1-.96*cierre)});
-    for(const {huesos,pie,s} of patas){
+    for(const [j,{huesos,pie,s}] of patas.entries()){
       const f=(paso+(s+1)/4)%1;
       const avance=suave(f,.59,1),recoge=Math.max(0,(f-.59)/.41);
       const alto=sin(PI*recoge)**2;
@@ -235,11 +236,12 @@ export function ganso(){
       const plegar=suave(reposo,.35,1);
       c.lerp(V(5,5.2,s*2),plegar);d.lerp(V(4,4.4,s*2),plegar);
       pie.position.lerp(V(3,4.7,s*1.6),plegar);
+      apoyos[j].set(pie.position.x-4,pie.position.y-.88,pie.position.z);
       g.copy(pie.position);e.copy(g).lerp(c,.14);
       huesos.trazar();
     }
     return {centro,altura:alza,bocado:picar,velocidad:andar*.30/.84+vuelo*1.7};
   }
   animar(0);
-  return {animal,animar};
+  return {animal,animar,apoyos};
 }

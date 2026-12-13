@@ -1,6 +1,7 @@
 // Misma orientación que el Mirador: este hacia -X, norte hacia +Z.
 import * as THREE from 'three';
 import { campo, distancia, altura, pradera, suelo, charca, zonas } from './terreno.js';
+import { contactos } from './contacto.js';
 import { bosque } from './bosque.js';
 import { sabana } from './sabana.js';
 import { ribera } from './ribera.js';
@@ -81,7 +82,8 @@ function cobertura(zona) {
 }
 
 export function crearRincon(escena,lugar,{densidad=11}={}) {
-  suelo(escena);
+  const {piso}=suelo(escena);
+  const apoyar=contactos(piso.material);
   const zona=zonas(lugar),pasto=cobertura(zona);
   const reloj={value:0},brisa={value:0},copas={value:0},amplitudPasto={value:1};
   const entorno={escena,altura,distancia,pradera,campo,tiempo:brisa,lugar,reservas:pasto};
@@ -169,5 +171,5 @@ export function crearRincon(escena,lugar,{densidad=11}={}) {
     puestos.set(clave,puesto);
     return puesto;
   }
-  return {pasto,sitioDe,actualizar,altura};
+  return {pasto,sitioDe,actualizar,altura,apoyar};
 }

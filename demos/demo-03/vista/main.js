@@ -37,7 +37,7 @@ controles.target.copy(MIRA);
 controles.enabled = local; // en público, solo la vista entera
 controles.update();
 
-const { pasto, sitioDe, actualizar, altura } = crearRincon(escena, lugar, { densidad: THREE.MathUtils.clamp(Number(P.get('densidad') || 11) || 11, .1, 44) });
+const { pasto, sitioDe, actualizar, altura, apoyar } = crearRincon(escena, lugar, { densidad: THREE.MathUtils.clamp(Number(P.get('densidad') || 11) || 11, .1, 44) });
 
 const hemi = new THREE.HemisphereLight('#c8daf0', '#6a5a48', 0.9); escena.add(hemi);
 const sol = new THREE.DirectionalLight('#fff3df', 2.6);
@@ -194,8 +194,9 @@ render.setAnimationLoop((ahora) => {
     }
     v.iniciado = true;
     if (!reloj?.pausado) v.fase += dt * (paso > .001 ? Math.min(ritmo, 2) : 1);
-    v.modelo.animar(v.fase,v.pesos);
+    v.alza=v.modelo.animar(v.fase,v.pesos).altura;
   }
+  apoyar(entes);
   seguimiento?.actualizar();
   // Adaptación más fuerte al observar un animal que al mirar todo el lugar.
   const iluminacion = hemi.intensity + .35 * sol.intensity;

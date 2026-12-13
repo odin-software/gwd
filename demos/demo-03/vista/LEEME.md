@@ -6,6 +6,7 @@ El rincón del borde de Fogg Dam (encuadre aprobado en `vault/visual/demo-03/enc
 - `terreno.js` comparte el relieve, la charca y los contornos de las matas con el estudio del Mirador. La vista convierte este en −X y norte en +Z.
 - `bosque.js`, `ribera.js` y `sabana.js` dibujan la vegetación. La primera prueba de pasto sigue usando `pasto.js` por separado.
 - `escena.js` asigna cada raíz a una mancha, actualiza altura y color con `verde` y `seco` y calcula los puestos. Fuera de las manchas, el pasto es parte del paisaje y no consume reservas.
+- `contacto.js` oscurece el terreno bajo cada animal según la altura del cuerpo y de sus apoyos en centímetros. La sombra que proyecta la luz se calcula por separado.
 - `main.js`: la cámara, la luz (de `sol_*` y `luna_*`), los entes en la cosa donde están (`donde`) y el texto.
 - `pruebas/pasto/`: la prueba del pasto sola, con épocas de ejemplo y controles por mata. No la sirve `gwd`: se abre con cualquier servidor estático desde la raíz del repositorio.
 - Parámetros: `?panel=0` (sin texto), `?matas=0` (sin la línea de verde/seco), `?densidad=N` (densidad relativa de la sabana, 11 por defecto).
