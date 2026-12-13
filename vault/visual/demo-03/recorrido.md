@@ -32,3 +32,5 @@ Las imágenes conservan cada comparación. Los enlaces a los estudios abren la v
 9. [[2026-12-13-13-ganso|El ganso urraca de cerca y en vuelo]].
 
 10. [[2026-12-13-14-pasto-de-cerca|El pasto bajo el pico y el hocico]].
+
+11. [[2026-12-13-15-contacto|El apoyo de los animales en el suelo]].

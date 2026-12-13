@@ -103,4 +103,8 @@ Kendry pidió continuar con el ganso. [[2026-12-13-13-ganso|Primer modelo integr
 
 ## El pasto de cerca
 
-[[2026-12-13-14-pasto-de-cerca|Comparación de la orilla y la sabana]] pendiente de opinión de Kendry. Visual recomienda revisar después la sombra de contacto bajo los animales echados.
+[[2026-12-13-14-pasto-de-cerca|Comparación de la orilla y la sabana]] revisada con Kendry. Dio el sí para pasar a las sombras de contacto.
+
+## Sombras de contacto
+
+[[2026-12-13-15-contacto|Comparación bajo los árboles y en la orilla]]. Visual recomienda mantener el efecto corto y suave bajo el vientre. Pendiente de opinión de Kendry.
