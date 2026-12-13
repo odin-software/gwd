@@ -31,3 +31,7 @@ Kendry dio por buena la postura de comer y pidió seguir con lo que quedaba del 
 [[2026-12-13-09-apoyo|Corrección del apoyo y del paso]]. Se modeló la mano en descanso y se ajustó el ritmo a 1,08 segundos por ciclo.
 
 Kendry aprobó ambos ajustes. [[ualabi-5-paso.mp4|Comparación guardada]].
+
+## Sexta prueba
+
+[[2026-12-13-10-escala|Tres tamaños en el paisaje]]. Composiciones de prueba con la misma cámara del Mirador.

@@ -84,3 +84,7 @@ Kendry aceptó la corrección. [[2026-12-13-07-comer|Postura de comer]] pendient
 Kendry aceptó la postura de comer. [[2026-12-13-08-movimiento|Movimientos del ualabí]] en el estudio independiente. Falta comprobarlos a escala en el paisaje y conectarlos a los datos de la simulación.
 
 Kendry aprobó [[2026-12-13-09-apoyo|el apoyo de las manos en descanso y el ritmo del paso]]. Sigue la prueba de escala en el paisaje.
+
+## El ualabí en el paisaje
+
+[[2026-12-13-10-escala|Prueba de escala]] pendiente de opinión. Recomiendo conservar la escala y afinar las puntas del pasto de cerca. Las posiciones y las acciones siguen siendo ejemplos.

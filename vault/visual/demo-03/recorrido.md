@@ -22,3 +22,5 @@ Las imágenes conservan cada comparación. Los enlaces a los estudios abren la v
 4. [[2026-12-13-08-movimiento|El bocado, el paso, el pedido, el salto y el descanso]] · [[ualabi-4-ciclo.mp4|Clip guardado]].
 
 5. [[2026-12-13-09-apoyo|Las manos y el ritmo del paso]] · [[ualabi-5-paso.mp4|Comparación simultánea]].
+
+6. [[2026-12-13-10-escala|Tres ualabíes en el paisaje]].
