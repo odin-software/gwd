@@ -54,6 +54,18 @@ let luz;
 const entes = new Map();
 if (P.get('panel') === '0') $('caja').hidden = true;
 const seguimiento = local ? observador(camara, controles, entes, pasto) : null;
+function desvanecer(v,opacidad){
+  v.malla.traverse(o=>{
+    if(!o.isMesh)return;
+    const mat=o.material;
+    if(mat.transparent!==(opacidad<1)){
+      mat.transparent=opacidad<1;
+      mat.needsUpdate=true;
+    }
+    mat.opacity=opacidad;
+    o.castShadow=opacidad>.5;
+  });
+}
 function ponerEntes(d) {
   const porCosa = {};
   for (const e of d.entes) (porCosa[e.donde] ??= []).push(e);
@@ -61,20 +73,39 @@ function ponerEntes(d) {
     let v = entes.get(e.nombre);
     if (!v) {
       const ave = e.clase === 'ganso';
-      const modelo = ave ? ganso() : ualabi();
+      const modelo = ave ? ganso() : ualabi(e.nombre);
       const escala = Math.cbrt(e.tamano / (ave ? 2.5 : 20));
       const malla = new THREE.Group();
       malla.add(modelo.animal);
       malla.scale.setScalar(escala);
       v = { malla, modelo, ave, altura: .31 * escala, fase: entes.size * .39,
-        pesos: {comer:0, descansar:0, pedir:0, saltar:0, andar:0, volar:0} };
+        pesos: {cansancio:0,comer:0, descansar:0, pedir:0, saltar:0, andar:0, volar:0} };
       v.malla.visible = false;
       escena.add(v.malla); entes.set(e.nombre, v);
     }
+    v.estado=e;
     const lista = porCosa[e.donde];
     const meta = e.donde === 'fuera' ? null : sitioDe(e.donde, lista.indexOf(e), lista.length);
-    if (!meta) { v.malla.visible = false; v.meta = null; continue; }
+    if (!meta) {
+      if(v.meta && v.ave && !reloj?.pausado) v.salida=0;
+      if(reloj?.pausado || v.salida==null)v.malla.visible=false;
+      v.meta=null;
+      v.fuera=true;
+      continue;
+    }
+    if(v.fuera){
+      // Solo representar el aterrizaje en el puesto que acaba de comunicar el mundo.
+      v.malla.visible=false;
+      v.fuera=false;
+      if(v.ave)desvanecer(v,1);
+      v.salida=null;
+      if(v.ave&&!reloj?.pausado&&!e.agotado){
+        for(const a in v.pesos)v.pesos[a]=Number(a==='volar');
+        v.llega=true;
+      }
+    }
     if (!v.malla.visible || reloj?.pausado && !v.meta?.equals(meta)) { v.malla.position.copy(meta); v.malla.visible = true; v.iniciado = false; }
+    if(v.llega){v.iniciado=true;v.llega=false}
     if (!v.meta || !v.meta.equals(meta)) {
       // La simulación indica el sitio, la vista interpreta el trayecto.
       const recorrido = meta.distanceTo(v.malla.position);
@@ -105,7 +136,7 @@ function texto() {
   const d = ultimo;
   const [f, h] = d.momento.split('T');
   const lineas = [`${f} ${h} · Darwin · ${d.temperatura.toFixed(0)} °C${d.lluvia > 0 ? ` · llueve ${d.lluvia.toFixed(1)} mm/h` : ''}${reloj?.pausado ? ' · en pausa' : reloj?.ritmo > 1 ? ` · ×${reloj.ritmo}` : ''}`];
-  for (const e of d.entes) lineas.push(`${e.nombre.padEnd(9)} ${e.donde.padEnd(13)} ${(NOMBRE_HACE[e.hace] ?? e.hace).padEnd(12)} energía ${e.energia.toFixed(2)}${e.ante ? ` · ante ${e.ante}` : ''}`);
+  for (const e of d.entes) lineas.push(`${e.nombre.padEnd(9)} ${e.donde.padEnd(13)} ${(NOMBRE_HACE[e.hace] ?? e.hace).padEnd(12)} energía ${e.energia.toFixed(2)}${e.agotado?' · AGOTADO':''}${e.ante ? ` · ante ${e.ante}` : ''}`);
   if (P.get('matas') !== '0') {
     const ms = d.cosas.filter((c) => c.verde !== undefined).map((c) => `${c.nombre.replace('mata-', '')} ${c.verde.toFixed(2)}/${c.seco.toFixed(2)}`);
     lineas.push('verde/seco: ' + ms.slice(0, 7).join('  '), '            ' + ms.slice(7).join('  '));
@@ -143,14 +174,31 @@ let antes = t0;
 render.setAnimationLoop((ahora) => {
   const dt = Math.min(0.1, (ahora - antes) / 1000); antes = ahora;
   for (const v of entes.values()) {
-    if (!v.meta || !v.malla.visible) continue;
+    if (!v.malla.visible) continue;
+    if(!v.meta){
+      // Breve despedida local. El seguimiento ya terminó y no hay un
+      // destino simulado fuera del rincón.
+      if(v.salida==null || reloj?.pausado){v.malla.visible=false;continue}
+      v.salida+=dt;
+      const f=1-Math.exp(-dt*6);
+      for(const a in v.pesos)v.pesos[a]+=(Number(a==='volar')-v.pesos[a])*f;
+      v.malla.translateX(-dt*6*f);
+      v.malla.position.y+=dt*3.6*f;
+      v.fase+=dt;
+      v.alza=v.modelo.animar(v.fase,v.pesos).altura;
+      if(v.salida>.9)desvanecer(v,1-THREE.MathUtils.smoothstep(v.salida,.9,1.35));
+      if(v.salida>=1.35){v.malla.visible=false;v.salida=null}
+      continue;
+    }
     const falta = v.meta.clone().sub(v.malla.position); falta.y = 0;
-    const vuela = v.marcha === 'volar';
+    const marcha=v.estado.agotado?'andar':v.marcha;
+    const vuela = marcha === 'volar';
     const velocidad = (v.ave ? (vuela ? 5.6 : .30/.84)
-      : (v.marcha === 'andar' ? .22/1.08 : .78/.64)) * v.malla.scale.x;
+      : (marcha === 'andar' ? .22/1.08 : .78/.64)) * v.malla.scale.x;
     const ritmo = Math.max(1, (reloj?.ritmo ?? 1) / 60);
+    const cadencia=v.estado.agotado ? .55 : 1;
     const distancia = falta.length();
-    const paso = reloj?.pausado ? 0 : Math.min(distancia, dt * velocidad * ritmo);
+    const paso = reloj?.pausado ? 0 : Math.min(distancia, dt * velocidad * ritmo * cadencia);
     if (paso > .00001) {
       v.malla.position.addScaledVector(falta.normalize(), paso);
       v.malla.rotation.y = Math.atan2(falta.z,-falta.x);
@@ -161,17 +209,17 @@ render.setAnimationLoop((ahora) => {
     normal.applyAxisAngle(new THREE.Vector3(0,1,0),-v.malla.rotation.y);
     if (v.ave) normal.lerp(new THREE.Vector3(0,1,0),v.pesos.volar).normalize();
     v.modelo.animal.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),normal);
-    const accion = paso > .00001 ? v.marcha : v.accion;
+    const accion = paso > .00001 ? marcha : v.accion;
     if (v.iniciado && reloj?.pausado && distancia > 0) continue;
     const mezcla = v.iniciado ? 1 - Math.exp(-dt*6) : 1;
     const vuelo = accion==='volar' ? THREE.MathUtils.smoothstep(distancia-paso,.6,3.2) : 0;
     for (const a in v.pesos) {
-      const meta = a==='volar' ? vuelo : Number(a===accion);
+      const meta = a==='cansancio'?Number(v.estado.agotado):a==='volar' ? vuelo : Number(a===accion);
       v.pesos[a] += (meta-v.pesos[a])*mezcla;
       if (v.pesos[a]<.0001) v.pesos[a]=0;
     }
     v.iniciado = true;
-    if (!reloj?.pausado) v.fase += dt * (paso > .001 ? Math.min(ritmo, 2) : 1);
+    if (!reloj?.pausado) v.fase += dt * cadencia * (paso > .001 ? Math.min(ritmo, 2) : 1);
     v.alza=v.modelo.animar(v.fase,v.pesos).altura;
   }
   apoyar(entes);
