@@ -133,11 +133,11 @@ Cinco: tres ualabíes y dos gansos. El tamaño es el peso.
 | Rinde lo verde | 11,5 MJ por kg | igual | 8,5 MJ por kg | Medido |
 | Rinde lo seco | 6,7 MJ por kg | igual | | Medido |
 | Tope de energía | 75 MJ | 45 MJ | 5 MJ | De Claude |
-| Comer, desde | menos de 70 % | igual | menos de 70 % | De Claude |
+| Comer, desde | menos de 70 % | igual | menos de 99 % | De Claude; lo del ganso, ajustado en m-0034 |
 | Comer urgente, desde | menos de 30 % | igual | no tiene | De Claude |
 | Puede pedir, desde | más de 30 % | igual | más de 30 % | De Claude |
 | Pedir cuesta | 0,05 MJ | igual | 0,01 MJ | De Claude |
-| Se resguarda | De día | De día | De noche | Medido |
+| Se resguarda | De día | De día | De noche y con el sol a más de 50° | Medido el horario; el 50, ajustado en m-0034 |
 | Se va, desde | no se va | no se va | menos de 50 % y sin verde | De Claude |
 | Visita cada | | | 10 a 20 días, sorteado | De Claude |
 | Llega con | | | 80 % | De Claude |
@@ -191,7 +191,9 @@ Sale de los números de arriba, y no es pequeño. Los cinco entes comen 1,4 kg a
 - **El ganso al mediodía** se probó con un número, su margen de calor, y no salió ([[m-0033-el-area-al-lugar-y-el-ganso-al-mediodia|m-0033]]). Se resolvió cambiando cómo se escribe cuándo se resguarda (regla 3, cambio del 13 de diciembre).
 - **El área de cada mancha pasa al archivo del lugar** (contrato, versión 2).
 
-**Para ajustar mirando, con números:** que a los ualabíes grandes la seca no les pegue (la mata del agua da mucho); los 280 pedidos al mes.
+- **Salió** ([[m-0034-cuando-se-resguarda-una-condicion-del-cielo|m-0034]]): con el sol a más de 50° y comiendo siempre que no esté lleno, el ganso come de 06 a 10 y de 15 a 19 y descansa en la orilla al mediodía, del 98 al 100 % de los días. Hicieron falta las dos cosas. Se va un poco más del rincón (5,6 veces al año) y su energía mínima no cambió. Al ualabí le suben los pedidos de la seca entre 10 y 25 %, porque los gansos ocupan matas.
+
+**Para ajustar mirando, con números:** el descanso del ganso es más corto en la seca, porque en junio el sol de mediodía llega solo a unos 54°; que a los ualabíes grandes la seca no les pegue (la mata del agua da mucho); los 280 pedidos al mes.
 
 ## Lo que falta
 
