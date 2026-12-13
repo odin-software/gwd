@@ -21,7 +21,7 @@ Primer elemento. Referencias juntadas: [[visual/demo-03/referencias-pasto|refere
 
 Prueba 1 hecha: [[visual/demo-03/elementos/pasto|el pasto]], página `demos/demo-03/vista/pruebas/pasto/`. El sorgo va a su altura real y tapa a los animales en el pasto entero (Kendry: "si, dejalo real"). Kendry, a la prueba 1: "si, conectalo a la simulación". La vista viva está en `/demos/demo-3/` (gwd -local), con el pasto de cada mata saliendo de la simulación; se va mirando ahí. No se hace push hasta tener más elementos (Kendry, 2026-12-13: "no hagamos push entonces").
 
-Prueba 2 del pasto: por manchas, con máscaras de comer, secarse y alto (en la ficha). Siguiente: los animales, en su propia página de prueba, como los lagartos (pedido de Kendry); referencias en camino.
+Prueba 2 del pasto: por manchas, con máscaras de comer, secarse y alto (en la ficha). Prueba 3: más variedad y menos brillo. Siguiente: los animales, en su propia página de prueba, como los lagartos (pedido de Kendry). Referencias escogidas: a1, a3, a7 y a8 para el ualabí; a9, a13, a15 y a16 para el ganso (Kendry: "si, esas que dijiste").
 
 Después: cómo se notan lo verde y lo seco de cada mancha, una mancha comida, cada ente y su energía, y la noche.
 

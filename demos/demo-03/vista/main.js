@@ -18,7 +18,7 @@ render.setPixelRatio(Math.min(devicePixelRatio, 2));
 render.shadowMap.enabled = true;
 render.shadowMap.type = THREE.PCFSoftShadowMap;
 render.toneMapping = THREE.ACESFilmicToneMapping;
-render.toneMappingExposure = 1.35;
+render.toneMappingExposure = 1.2;
 
 const escena = new THREE.Scene();
 escena.background = new THREE.Color('#b9cde0');

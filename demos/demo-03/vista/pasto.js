@@ -46,7 +46,7 @@ function ruido2(semilla) {
 // shader la escala. Cada vértice trae `aCruz`, el medio ancho de la hoja hacia un lado, aparte de la
 // línea del centro, para poder ensancharla de lejos.
 function geometriaDeMatita(azar, hojas = 7, tramos = 4) {
-  const pos = [], cruz = [], alto = [], idx = [];
+  const pos = [], cruz = [], alto = [], idx = [], hoja = [];
   for (let b = 0; b < hojas; b++) {
     const ang = azar() * Math.PI * 2;
     const dir = new THREE.Vector3(Math.cos(ang), 0, Math.sin(ang));
@@ -54,6 +54,7 @@ function geometriaDeMatita(azar, hojas = 7, tramos = 4) {
     const abre = 0.05 + azar() * 0.18;   // cuánto se abre la hoja hacia afuera
     const largo = 0.75 + azar() * 0.25;
     const ancho = 0.012 + azar() * 0.01;
+    const h = azar();  // cada hoja trae su azar: unas son viejas y están secas aunque la mata esté verde
     const base = pos.length / 3;
     for (let s = 0; s <= tramos; s++) {
       const t = s / tramos;
@@ -64,6 +65,7 @@ function geometriaDeMatita(azar, hojas = 7, tramos = 4) {
         pos.push(dir.x * fuera, y, dir.z * fuera);
         cruz.push(lado.x * w * k, 0, lado.z * w * k);
         alto.push(t);
+        hoja.push(h);
       }
     }
     for (let s = 0; s < tramos; s++) {
@@ -75,6 +77,7 @@ function geometriaDeMatita(azar, hojas = 7, tramos = 4) {
   g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
   g.setAttribute('aCruz', new THREE.Float32BufferAttribute(cruz, 3));
   g.setAttribute('aAlto', new THREE.Float32BufferAttribute(alto, 1));
+  g.setAttribute('aHoja', new THREE.Float32BufferAttribute(hoja, 1));
   g.setAttribute('normal', new THREE.Float32BufferAttribute(pos.map((_, i) => (i % 3 === 1 ? 1 : 0)), 3));
   g.setIndex(idx);
   return g;
@@ -85,6 +88,8 @@ const MAX_MATAS = 24;
 const GLSL_COMUN = /* glsl */ `
   attribute vec3 aCruz;
   attribute float aAlto;
+  attribute float aHoja;
+  attribute vec2 aVar;            // x: tamaño de la matita (0 chica, 1 macollo grande); y: tono (azulado a amarillento)
   attribute vec4 aDatos;          // x: índice de la mata; y, z: azar; w: cerca del borde (0 a 1)
   attribute vec3 aMascara;        // x: orden en que se come; y: orden en que se seca (0 a 1 dentro de su mata); z: alto del lugar
   uniform float uVerde[${MAX_MATAS}];
@@ -98,6 +103,9 @@ const GLSL_COMUN = /* glsl */ `
   varying float vCant;
   varying float vTipo;
   varying float vAzar;
+  varying float vSeca;
+  varying float vTono;
+  varying float vLugar;
 
   // Mueve la matita: altura según lo que queda, tumba lo seco, mece con el viento, ensancha lejos.
   vec3 matita(vec3 p, out float visible) {
@@ -118,7 +126,10 @@ const GLSL_COMUN = /* glsl */ `
     float altoParejo = mix(1.0, mix(0.25, 1.0, cant), crece);
     float comido = (1.0 - cant) * (1.0 - 0.6 * crece);
     float e = smoothstep(aMascara.x - 0.05, aMascara.x + 0.05, comido * 1.1 - 0.05);
-    float alto = lleno * (0.75 + 0.5 * r2) * (1.0 + 0.22 * aMascara.z) * altoParejo * mix(1.0, 0.05 + 0.1 * r2, e);
+    float tam = aVar.x;
+    // Tres tamaños: pasto bajo entre las matas (un 20 %), matitas, y macollos grandes y altos.
+    float porTam = tam < 0.2 ? 0.18 + tam : (0.65 + 0.6 * (tam - 0.2) / 0.8);
+    float alto = lleno * porTam * (0.85 + 0.3 * r2) * (1.0 + 0.25 * aMascara.z) * altoParejo * mix(1.0, 0.05 + 0.1 * r2, e);
     visible = 1.0 - e * step(0.5, r1);  // en los claros, la mitad de las matitas ya no está: se ve la tierra
     // Lo verde también va por manchas: unas partes se secan antes que otras.
     fv = smoothstep(aMascara.y - 0.2, aMascara.y + 0.2, fv * 1.4 - 0.2);
@@ -135,6 +146,10 @@ const GLSL_COMUN = /* glsl */ `
     // Viento suave.
     float m = sin(uTiempo * 1.3 + o.x * 0.35 + o.z * 0.2 + r1 * 6.0) * 0.5 + sin(uTiempo * 2.1 + o.x * 0.9) * 0.2;
     q.x += m * 0.06 * aAlto * aAlto * alto;
+    // Hojas secas dentro de lo verde: un 12 % siempre (hojas viejas), más a medida que se seca.
+    vSeca = step(aHoja, 0.12 + 0.88 * (1.0 - fv));
+    vTono = aVar.y;
+    vLugar = aMascara.z;
     vAlto = aAlto; vFv = fv; vCant = cant; vTipo = tipo; vAzar = r2;
     return q * visible;
   }
@@ -182,14 +197,21 @@ export function crearPasto({ matas, ojo, semilla = 7, densidad = 9, region, acep
   // Las máscaras. Comer: claros de 2 a 4 m. Secarse: manchas más grandes, de 6 a 10 m. El alto del
   // lugar: ondas suaves de 8 a 12 m. Las dos primeras se pasan a orden dentro de cada mata (0 a 1),
   // para que la fracción comida o seca de la mancha sea la que dice la simulación.
-  const rc = ruido2(semilla + 1), rs = ruido2(semilla + 2), ra = ruido2(semilla + 3);
-  const mascara = new Float32Array(k * 3);
+  const rc = ruido2(semilla + 1), rs = ruido2(semilla + 2), ra = ruido2(semilla + 3), rt = ruido2(semilla + 4), rg = ruido2(semilla + 5);
+  const mascara = new Float32Array(k * 3), variedad = new Float32Array(k * 2);
   const porMata = new Map();
   for (let j = 0; j < k; j++) {
     const x = mats[j * 16 + 12], z = mats[j * 16 + 14];
     mascara[j * 3] = rc(x / 3.2, z / 3.2) + 0.25 * (azar() - 0.5);
     mascara[j * 3 + 1] = rs(x / 8, z / 8) + 0.15 * (azar() - 0.5);
     mascara[j * 3 + 2] = ra(x / 10, z / 10);
+    // Tamaño por grupos: donde el ruido sube hay macollos grandes juntos; donde baja, pasto chico.
+    const grupo = rg(x / 1.6, z / 1.6);
+    variedad[j * 2] = Math.min(1, Math.max(0, 0.5 + grupo * 0.9 + (azar() - 0.5) * 0.6));
+    variedad[j * 2 + 1] = Math.min(1, Math.max(0, 0.5 + rt(x / 2.2, z / 2.2) * 1.1 + (azar() - 0.5) * 0.3));
+    // Los macollos grandes también son más anchos.
+    const ancho = 0.75 + 0.7 * variedad[j * 2];
+    for (const c of [0, 2, 8, 10]) mats[j * 16 + c] *= ancho;
     const m = datos[j * 4];
     if (!porMata.has(m)) porMata.set(m, []);
     porMata.get(m).push(j);
@@ -201,6 +223,7 @@ export function crearPasto({ matas, ojo, semilla = 7, densidad = 9, region, acep
     }
   }
   geo.setAttribute('aMascara', new THREE.InstancedBufferAttribute(mascara, 3));
+  geo.setAttribute('aVar', new THREE.InstancedBufferAttribute(variedad, 2));
 
   const uniforms = {
     uVerde: { value: new Array(MAX_MATAS).fill(1) },
@@ -209,15 +232,15 @@ export function crearPasto({ matas, ojo, semilla = 7, densidad = 9, region, acep
     uTiempo: { value: 0 },
     uOjo: { value: ojo.clone() },
     uAnchoLejos: { value: 1 / 14 },
-    uBrillo: { value: 1.3 },
+    uBrillo: { value: 1.12 },
     // Colores (sRGB medidos en las fotos; THREE.Color los pasa a lineal).
     uVerdeBajo: { value: new THREE.Color('#6e8a38') },
-    uVerdeAlto: { value: new THREE.Color('#a6b955') },
+    uVerdeAlto: { value: new THREE.Color('#94a54c') },
     uCresta: { value: new THREE.Color('#7a4f30') },
     uSecoBajo: { value: new THREE.Color('#6f5238') },
     uSecoAlto: { value: new THREE.Color('#b08a5a') },
     uHymBajo: { value: new THREE.Color('#56902c') },
-    uHymAlto: { value: new THREE.Color('#9cc84e') },
+    uHymAlto: { value: new THREE.Color('#8db848') },
   };
   matas.forEach((m, i) => { uniforms.uTipo.value[i] = m.tipo; });
 
@@ -229,16 +252,21 @@ export function crearPasto({ matas, ojo, semilla = 7, densidad = 9, region, acep
       .replace('#include <begin_vertex>', 'float visible; vec3 transformed = matita(position, visible);');
     sh.fragmentShader = /* glsl */ `
       uniform vec3 uVerdeBajo, uVerdeAlto, uCresta, uSecoBajo, uSecoAlto, uHymBajo, uHymAlto; uniform float uBrillo;
-      varying float vAlto; varying float vFv; varying float vCant; varying float vTipo; varying float vAzar;
+      varying float vAlto; varying float vFv; varying float vCant; varying float vTipo; varying float vAzar; varying float vSeca; varying float vTono; varying float vLugar;
     ` + sh.fragmentShader.replace('#include <color_fragment>', /* glsl */ `
       vec3 vb = vTipo > 0.5 && vTipo < 1.5 ? uHymBajo : uVerdeBajo;
       vec3 va = vTipo > 0.5 && vTipo < 1.5 ? uHymAlto : uVerdeAlto;
       vec3 verde = mix(vb, va, smoothstep(0.0, 0.8, vAlto));
+      // El tono de cada matita: unas tiran a azulado, otras a amarillento.
+      verde *= mix(vec3(0.86, 0.97, 1.05), vec3(1.1, 1.03, 0.82), vTono);
       vec3 seco = mix(uSecoBajo, uSecoAlto, smoothstep(0.0, 0.8, vAlto));
-      vec3 c = mix(seco, verde, vFv);
+      seco *= mix(vec3(0.92, 0.94, 0.98), vec3(1.06, 1.0, 0.9), vTono);
+      vec3 c = mix(seco, verde, 1.0 - vSeca);
       // La cresta rojiza de espigas del sorgo alto y verde (p1).
       if (vTipo < 0.5) c = mix(c, uCresta, smoothstep(0.86, 0.97, vAlto) * smoothstep(0.5, 0.9, vCant) * (0.35 + 0.65 * vFv) * step(0.45, vAzar));
       c *= 0.8 + 0.4 * vAzar;
+      // Manchas grandes de más y menos luz (de 8 a 12 m): el pastizal no es parejo de lejos (p11).
+      c *= 1.0 + 0.16 * vLugar;
       // Abajo, entre las hojas, está oscuro.
       c *= mix(mix(0.7, 0.6, vFv), 1.0, smoothstep(0.0, 0.5, vAlto));
       c *= uBrillo;

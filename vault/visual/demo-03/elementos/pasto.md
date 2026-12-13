@@ -48,6 +48,21 @@ Kendry, después de verla con la simulación: "necesitamos para que se sienta re
 |---|---|
 | ![[prueba-2-comida-10.jpg]] | ![[prueba-2-comida-7.2.jpg]] |
 
+## Prueba 3: más variedad y menos brillo (2026-12-13)
+
+Kendry: "aún me queda todo como medio igual, tal vez es el color del mundo que está como muy bright… tal vez necesitemos más variedad en grupo de tamaños".
+
+Causas, según Claude: las matitas eran todas la misma forma con tamaños parecidos, todo el verde era igual de verde, y el brillo estaba subido para igualar fotos de día nublado.
+- **Tamaños por grupos:** un 20 % de pasto bajo entre las matas, matitas, y macollos grandes, altos y anchos que se juntan donde sube un ruido de 1,5 m.
+- **Hojas secas dentro de lo verde:** un 12 % siempre (hojas viejas), y más a medida que la mata se seca. Lo verde deja de ser plano.
+- **Tono por matita:** unas tiran a azulado y otras a amarillento, en grupos de unos 2 m.
+- **Manchas grandes de más y menos luz**, de 8 a 12 m, para que de lejos no sea parejo (p11).
+- **Menos brillo:** exposición de 1,35 a 1,2, el pasto de 1,3 a 1,12, y las puntas lima más apagadas.
+
+| Lluvias | Empieza la seca | Mosaico | Seca comida, 7:12 |
+|---|---|---|---|
+| ![[prueba-3-lluvias-10.jpg]] | ![[prueba-3-bajada-10.jpg]] | ![[prueba-3-mosaico-10.jpg]] | ![[prueba-3-comida-7.2.jpg]] |
+
 ## Decidido
 
 - **El sorgo va a su altura real.** Kendry, 2026-12-12: "si, dejalo real".
