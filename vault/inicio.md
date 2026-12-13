@@ -137,6 +137,7 @@ El nombre es provisional. La idea completa, en palabras de Kendry, está en [[vi
 - [[d-0046-el-rincon-del-demo-3-mide-40-metros|D-0046 — El rincón del Demo 3 mide unos 40 m]]
 - [[d-0047-visual-corre-en-codex-a-prueba|D-0047 — `visual` corre en Codex, a prueba]]
 - [[d-0048-la-sombra-que-se-ve-y-el-sitio-al-que-se-va|D-0048 — La sombra que se ve y el sitio al que se va]]
+- [[d-0049-entre-iguales-gana-lo-mas-cercano|D-0049 — Entre sitios que valen lo mismo, gana el más cercano]]
 
 ## Preguntas abiertas
 

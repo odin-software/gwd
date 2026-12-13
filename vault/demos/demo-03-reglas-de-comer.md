@@ -112,6 +112,8 @@ Lo que sale sin regla aparte: cadenas que se frenan solas; en la seca, sin energ
 
 No hay estudio del ualabí y el ganso disputando una mata ([[la-sabana-de-darwin|La sabana de Darwin]], punto 7): lo que salga entre las dos clases lo ponen estas reglas.
 
+**Cambio del 2026-12-13: entre sitios que valen lo mismo, gana el más cercano** ([[d-0049-entre-iguales-gana-lo-mas-cercano|D-0049]]). Aprobado por Kendry: "Si, aprobado". Si el más cercano está lleno, se prueba el siguiente que vale lo mismo y tiene cupo; solo se pide sitio cuando no queda ninguno. Hizo falta al pasar de una sombra a tres ([[d-0048-la-sombra-que-se-ve-y-el-sitio-al-que-se-va|D-0048]]).
+
 ## Los números, provisionales
 
 No se aprueban uno por uno: se ponen, se dice de dónde sale cada uno y se ajustan al verlos correr. **Medido** quiere decir que sale de una fuente de [[la-sabana-de-darwin|La sabana de Darwin]], casi siempre por una cuenta sobre mediciones en parientes (canguros, gansos nivales), no en estos animales. **De Claude** quiere decir puesto a ojo.

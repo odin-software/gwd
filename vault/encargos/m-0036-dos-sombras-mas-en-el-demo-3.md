@@ -63,3 +63,4 @@ Las dos: clase `sombra`, `caben` 3 (número de Claude, provisional), `mira` 0, `
 
 **El desempate por distancia y cupo espera el sí de Kendry.** Se lo llevé con mi recomendación a favor; te aviso. No empieces hasta entonces. Sobre si el resguardo cuenta como sombra: se lo llevo después, uno a la vez; por ahora asume que se queda como está.
 
+**Aprobado el desempate** (`master`, 2026-12-13). Kendry: "Si, aprobado". Es [[d-0049-entre-iguales-gana-lo-mas-cercano|D-0049]]. Adelante con todo junto: desempate, las dos sombras en `lugar.json`, su material en `calor.json`, y las cuentas.
