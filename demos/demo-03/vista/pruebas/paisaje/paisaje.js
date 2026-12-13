@@ -1,5 +1,6 @@
 // Maqueta a escala del lugar, sin conexión al reloj ni a las reservas.
 import * as T from 'three';
+import { fauna } from './fauna.js';
 import { bosque } from './bosque.js';
 import { sabana } from './sabana.js';
 import { ribera } from './ribera.js';
@@ -95,6 +96,7 @@ const amplitudPasto={value:1};
 const entorno={escena,altura,distancia,pradera,campo,tiempo:tiempoPasto,lugar};
 ribera(entorno);sabana({...entorno,amplitudPasto});
 const mostrarBosque=bosque({...entorno,tiempo:tiempoCopas});
+const animales=fauna({escena,lugar,sol,render,xs,zs,posiciones});
 // Reflejo de la misma orilla, visto desde debajo del plano del agua.
 const reflejo=new T.WebGLRenderTarget(1024,768);
 const agua=new T.Mesh(new T.PlaneGeometry(16,12),new T.ShaderMaterial({
@@ -205,7 +207,21 @@ const puntos=lugar.cosas.map(c=>{
   $('#sitios').append(etiqueta);
   return {etiqueta,p:V(-este,altura(-este,norte)+.2,norte)};
 });
+const aro=$('#localizador');
+let aviso;
+function localizar(id){
+  clearTimeout(aviso);
+  aro.hidden=true;
+  const p=animales.focos[id];
+  if(!p||vista!=='general'||params.has('limpio'))return;
+  const punto=V(p.x,p.y+.24,p.z).project(cam);
+  aro.style.left=(1+punto.x)*50+'%';
+  aro.style.top=(1-punto.y)*50+'%';
+  aro.hidden=false;
+  aviso=setTimeout(()=>aro.hidden=true,2300);
+}
 function marcar(){
+  aro.hidden=true;
   for(const {etiqueta,p} of puntos){
     const {x,y}=p.clone().project(cam);
     etiqueta.style.left=(1+x)*50+'%';
@@ -243,18 +259,28 @@ function elegir(nombre){
     resguardo:[16,-52,min(40/aspect,max(17,min(20,30/aspect)))],
     bosque:[-14,-47,min(40/aspect,max(18,min(20,30/aspect)))]
   };
+  for(const [id,p] of Object.entries(animales.focos)){
+    vistas[id]=[p.x,p.z-(p.y+.29)/Math.tan(ang),max(2.28,3.12/aspect)];
+  }
+  const previa=vista;
   vista=Object.hasOwn(vistas,nombre)?nombre:'general';
-  amplitudPasto.value=vista==='arbol' ? .32 : 1;
+  amplitudPasto.value=cerca() ? .32 : 1;
   [x,z,h]=vistas[vista]; w=h*aspect;
   for(const b of botones)b.setAttribute('aria-pressed',b.dataset.vista===vista);
   encuadrar();
+  localizar(previa);
 }
+function cerca(){return vista==='arbol'||Object.hasOwn(animales.focos,vista)}
 function tamano(){
   render.setPixelRatio(min(devicePixelRatio,1.65,2160/innerWidth,1600/innerHeight));
   render.setSize(innerWidth,innerHeight,false);
   elegir(vista);
 }
-for(const b of botones)b.onclick=()=>elegir(b.dataset.vista);
+for(const b of botones){
+  b.onclick=()=>elegir(b.dataset.vista);
+  b.onpointerenter=()=>localizar(b.dataset.vista);
+  b.onfocus=()=>localizar(b.dataset.vista);
+}
 const canvas=render.domElement;
 let inicio=null,pendiente=false;
 canvas.onpointerdown=e=>{
@@ -289,7 +315,7 @@ function comparar(anterior){
   mostrarBosque(anterior);
   render.shadowMap.needsUpdate=true;
   $('#antes').setAttribute('aria-pressed',anterior);
-  $('#antes').textContent=anterior?'Ver nuevo':'Ver anterior';
+  $('#antes').textContent=anterior?'Bosque nuevo':'Bosque anterior';
 }
 $('#antes').onclick=()=>{comparar($('#antes').getAttribute('aria-pressed')!=='true');encuadrar()};
 $('#antes').hidden=params.has('limpio');
@@ -297,6 +323,7 @@ comparar(params.has('antes'));
 tamano();boton();
 $('#estado').hidden=true;
 $('nav').hidden=params.has('limpio');
+$('#fauna').hidden=params.has('limpio');
 $('#refugio').hidden=params.has('limpio');
 if(params.has('sitios'))$('#mapa').click();
 let antes=performance.now();
@@ -305,8 +332,9 @@ render.setAnimationLoop(ahora=>{
   const dt=min(.1,(ahora-antes)/1000);
   antes=ahora;
   tiempo.value+=dt;
+  animales.actualizar(tiempo.value);
   // En primer plano el pasto se mece más despacio que la copa.
-  tiempoPasto.value+=dt*(vista==='arbol' ? .25 : 1);
-  tiempoCopas.value+=dt*(vista==='arbol' ? .4 : 1);
+  tiempoPasto.value+=dt*(cerca() ? .25 : 1);
+  tiempoCopas.value+=dt*(cerca() ? .4 : 1);
   render.render(escena,cam);
 });
