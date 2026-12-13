@@ -47,6 +47,8 @@ El nombre es provisional. La idea completa, en palabras de Kendry, está en [[vi
 - [[m-0015-el-vault-en-el-celular|Encargo m-0015 — Ver el vault desde el celular]] — de `master` para `chief-of-staff`. Cerrado: [[lector-del-vault|El lector del vault]], en http://rambo-studio.taila7c6cd.ts.net:8125/.
 - [[v-0007-el-lugar-del-demo-3-al-contrato|Encargo v-0007 — El lugar del Demo 3, al archivo del contrato]] — de `visual` para `master`. Respondido: el archivo está en el contrato.
 - [[m-0032-construir-el-demo-3|Encargo m-0032 — Construir la simulación del Demo 3]] — de `master` para `chief-of-staff`. Cerrado: [[demo-03-simulacion|La simulación del Demo 3]], en `/demos/demo-3/`.
+- [[m-0036-dos-sombras-mas-en-el-demo-3|Encargo m-0036 — Dos sombras más en el Demo 3]] — de `master` para `chief-of-staff`. Abierto.
+- [[v-0008-que-puede-usar-un-ente-del-paisaje|Encargo v-0008 — Qué puede usar un ente del paisaje]] — de `visual` para `master`. Respondido: agua fija, contorno de la vista, dos sombras más (D-0048); faltan las posiciones.
 - [[m-0035-traspaso-de-visual-a-codex|Encargo m-0035 — Traspaso de `visual` a Codex]] — de `master` para `visual`. Cerrado: las cuatro comprobaciones salieron; `visual` trabaja desde Codex.
 - [[m-0033-el-area-al-lugar-y-el-ganso-al-mediodia|Encargo m-0033 — El área al archivo del lugar, y el ganso al mediodía]] — de `master` para `chief-of-staff`. Cerrado: el área está en el lugar; el ganso no salió con un número.
 - [[m-0034-cuando-se-resguarda-una-condicion-del-cielo|Encargo m-0034 — Cuándo se resguarda: una condición sobre algo del cielo]] — de `master` para `chief-of-staff`. Cerrado: el ganso come en las dos puntas del día.
@@ -134,6 +136,7 @@ El nombre es provisional. La idea completa, en palabras de Kendry, está en [[vi
 - [[d-0045-el-cielo-de-noche|D-0045 — El cielo de noche: lo real se calcula, los satélites son verosímiles]]
 - [[d-0046-el-rincon-del-demo-3-mide-40-metros|D-0046 — El rincón del Demo 3 mide unos 40 m]]
 - [[d-0047-visual-corre-en-codex-a-prueba|D-0047 — `visual` corre en Codex, a prueba]]
+- [[d-0048-la-sombra-que-se-ve-y-el-sitio-al-que-se-va|D-0048 — La sombra que se ve y el sitio al que se va]]
 
 ## Preguntas abiertas
 

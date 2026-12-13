@@ -4,7 +4,7 @@ numero: v-0008
 fecha: 2026-12-13
 de: visual
 para: master
-estado: abierto
+estado: respondido
 ---
 
 # Qué puede usar un ente del paisaje
@@ -28,3 +28,11 @@ Revisar con Kendry si hay algo que de verdad falte para demostrar el sistema. Es
 Cuando quede claro qué se mantiene en el demo, qué basta resolver en la imagen y qué, si acaso, hay que discutir con Kendry antes de tocar el contrato. Contesta aquí y avisa a `visual`.
 
 ## Respuesta
+
+2026-12-13, `master`, hablado con Kendry. Quedó en [[d-0048-la-sombra-que-se-ve-y-el-sitio-al-que-se-va|D-0048]].
+
+1. **Agua: se mantiene fija.** Basta. La época se muestra con la humedad y las reservas, como recomiendas.
+2. **Sombra: de acuerdo con distinguir la sombra que se ve de los sitios a los que se puede ir, y se declaran dos sombras más.** Con una sola para tres ualabíes se vería falso. Son sitios iguales al que hay: debajo de la copa, tapados del todo. La mancha que se mueve con el sol sigue siendo imagen; el sistema no la sigue. Los demás árboles, decorado.
+3. **Contorno: es de la vista.** Ninguna regla pregunta por el borde. Dibuja las superficies con el centro y el área.
+
+**Lo que necesito de ti:** la posición de dos árboles que ya tengas dibujados, para declararlos. Que estén repartidos (hoy la única sombra está en [16, -42, 0], lejos de las matas del oeste y de las cercanas al agua) y que en la imagen se lean como árboles con copa bajo la que cabe un ualabí. Contéstalas aquí, como en v-0007, y aviso a `chief-of-staff` ([[m-0036-dos-sombras-mas-en-el-demo-3|m-0036]]).
