@@ -2,18 +2,28 @@ package crecer
 
 import (
 	"math"
+	"strings"
 	"testing"
 
 	"gwd/motor/comun"
+	"gwd/motor/lugar"
 )
+
+// lugarDe arma un lugar con una mata m de area metros cuadrados y una piedra.
+func lugarDe(area float64) *lugar.Lugar {
+	return &lugar.Lugar{Cosas: []lugar.Cosa{
+		{Nombre: "m", Caben: 1, Clase: "mata", Area: area},
+		{Nombre: "piedra", Caben: 1},
+	}}
+}
 
 func sistema(t *testing.T) *Sistema {
 	t.Helper()
 	cfg := Config{Mojado: "mojado",
 		Plantas: map[string]Planta{"pasto": {TopeKgM2: 0.3, CreceSiMojadoDe: 0.2, CreceGM2Dia: 2,
 			SecaSiMojadoBajoDe: 0.05, ASecoDosTerciosDias: 12, SecoSeGastaDosTerciosDias: 366}},
-		Matas: map[string]Mata{"m": {Planta: "pasto", AreaM2: 100}}}
-	s, err := Nuevo(cfg, []string{"m", "piedra"})
+		Matas: map[string]Mata{"m": {Planta: "pasto"}}}
+	s, err := Nuevo(cfg, lugarDe(100))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -66,8 +76,26 @@ func TestSeSeca(t *testing.T) {
 
 func TestNoSeConfundeDeMata(t *testing.T) {
 	cfg := Config{Mojado: "mojado", Plantas: map[string]Planta{"pasto": {TopeKgM2: 1}},
-		Matas: map[string]Mata{"otra": {Planta: "pasto", AreaM2: 1}}}
-	if _, err := Nuevo(cfg, []string{"m"}); err == nil {
+		Matas: map[string]Mata{"otra": {Planta: "pasto"}}}
+	if _, err := Nuevo(cfg, lugarDe(1)); err == nil {
 		t.Fatal("una mata que no está en el lugar se aceptó")
+	}
+}
+
+// El tope sale del área del lugar por los kilos por metro de la planta (m-0033), y una mata sin
+// área en el lugar no se acepta.
+func TestElTopeSaleDelLugar(t *testing.T) {
+	cfg := Config{Mojado: "mojado", Plantas: map[string]Planta{"pasto": {TopeKgM2: 0.3}},
+		Matas: map[string]Mata{"m": {Planta: "pasto"}}}
+	s, err := Nuevo(cfg, lugarDe(95))
+	if err != nil {
+		t.Fatal(err)
+	}
+	kg, area := 0.3, 95.0
+	if tope := s.Tope("m"); tope != float64(kg*area) {
+		t.Fatalf("el tope es %g kg, y son 0.3 kg/m² en 95 m²", tope)
+	}
+	if _, err := Nuevo(cfg, lugarDe(0)); err == nil || !strings.Contains(err.Error(), "area") {
+		t.Fatalf("una mata sin área se aceptó (%v)", err)
 	}
 }

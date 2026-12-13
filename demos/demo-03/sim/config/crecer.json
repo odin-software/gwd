@@ -28,56 +28,43 @@
  },
  "matas": {
   "mata-del-agua": {
-   "planta": "hymenachne",
-   "area_m2": 60
+   "planta": "hymenachne"
   },
   "mata-01": {
-   "planta": "sorgo",
-   "area_m2": 95
+   "planta": "sorgo"
   },
   "mata-02": {
-   "planta": "sorgo",
-   "area_m2": 95
+   "planta": "sorgo"
   },
   "mata-03": {
-   "planta": "sorgo",
-   "area_m2": 95
+   "planta": "sorgo"
   },
   "mata-04": {
-   "planta": "sorgo",
-   "area_m2": 95
+   "planta": "sorgo"
   },
   "mata-05": {
-   "planta": "sorgo",
-   "area_m2": 95
+   "planta": "sorgo"
   },
   "mata-06": {
-   "planta": "sorgo",
-   "area_m2": 95
+   "planta": "sorgo"
   },
   "mata-07": {
-   "planta": "sorgo",
-   "area_m2": 95
+   "planta": "sorgo"
   },
   "mata-08": {
-   "planta": "sorgo",
-   "area_m2": 95
+   "planta": "sorgo"
   },
   "mata-09": {
-   "planta": "sorgo",
-   "area_m2": 95
+   "planta": "sorgo"
   },
   "mata-10": {
-   "planta": "sorgo",
-   "area_m2": 95
+   "planta": "sorgo"
   },
   "mata-11": {
-   "planta": "sorgo",
-   "area_m2": 95
+   "planta": "sorgo"
   },
   "mata-12": {
-   "planta": "sorgo",
-   "area_m2": 95
+   "planta": "sorgo"
   }
  }
 }

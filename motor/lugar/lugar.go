@@ -32,6 +32,10 @@ type Cosa struct {
 	// una mata, si está junto al agua (no baja de mojado). Los lugares de antes no los traen.
 	Clase       string `json:"clase,omitempty"`
 	JuntoAlAgua bool   `json:"junto_al_agua,omitempty"`
+	// Desde la versión 2 del contrato del Demo 3: cuánto suelo cubre una mata, en metros
+	// cuadrados (m-0033). Es del lugar; crecer saca de ahí el tope de pasto. Una mata lo lleva
+	// mayor que 0; las demás cosas, y los lugares de antes, no lo traen.
+	Area float64 `json:"area,omitempty"`
 }
 
 // Tramo es un pedazo del horizonte que tapa el sol por debajo de una altura.
@@ -72,6 +76,9 @@ func (l *Lugar) Validar() error {
 		}
 		if c.Mira < 0 || c.Mira > 360 || c.Inclinacion < 0 || c.Inclinacion > 90 {
 			return fmt.Errorf("lugar: %s: mira va de 0 a 360 e inclinacion de 0 a 90", c.Nombre)
+		}
+		if c.Area < 0 || (c.Clase == "mata" && c.Area <= 0) {
+			return fmt.Errorf("lugar: %s: area va en metros cuadrados, mayor que 0 en una mata", c.Nombre)
 		}
 		for _, t := range c.Tapa {
 			if t.Desde < 0 || t.Desde > 360 || t.Hasta < 0 || t.Hasta > 360 || t.Altura < 0 || t.Altura > 90 {

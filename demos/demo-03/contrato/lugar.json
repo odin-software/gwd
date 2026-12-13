@@ -7,6 +7,7 @@
       "nombre": "mata-del-agua",
       "clase": "mata",
       "junto_al_agua": true,
+      "area": 60,
       "caben": 2,
       "posicion": [
         0,
@@ -21,6 +22,7 @@
       "nombre": "mata-01",
       "clase": "mata",
       "junto_al_agua": false,
+      "area": 95,
       "caben": 3,
       "posicion": [
         -10,
@@ -35,6 +37,7 @@
       "nombre": "mata-02",
       "clase": "mata",
       "junto_al_agua": false,
+      "area": 95,
       "caben": 3,
       "posicion": [
         0,
@@ -49,6 +52,7 @@
       "nombre": "mata-03",
       "clase": "mata",
       "junto_al_agua": false,
+      "area": 95,
       "caben": 3,
       "posicion": [
         10,
@@ -63,6 +67,7 @@
       "nombre": "mata-04",
       "clase": "mata",
       "junto_al_agua": false,
+      "area": 95,
       "caben": 3,
       "posicion": [
         -15,
@@ -77,6 +82,7 @@
       "nombre": "mata-05",
       "clase": "mata",
       "junto_al_agua": false,
+      "area": 95,
       "caben": 3,
       "posicion": [
         -5,
@@ -91,6 +97,7 @@
       "nombre": "mata-06",
       "clase": "mata",
       "junto_al_agua": false,
+      "area": 95,
       "caben": 3,
       "posicion": [
         5,
@@ -105,6 +112,7 @@
       "nombre": "mata-07",
       "clase": "mata",
       "junto_al_agua": false,
+      "area": 95,
       "caben": 3,
       "posicion": [
         15,
@@ -119,6 +127,7 @@
       "nombre": "mata-08",
       "clase": "mata",
       "junto_al_agua": false,
+      "area": 95,
       "caben": 3,
       "posicion": [
         -20,
@@ -133,6 +142,7 @@
       "nombre": "mata-09",
       "clase": "mata",
       "junto_al_agua": false,
+      "area": 95,
       "caben": 3,
       "posicion": [
         -10,
@@ -147,6 +157,7 @@
       "nombre": "mata-10",
       "clase": "mata",
       "junto_al_agua": false,
+      "area": 95,
       "caben": 3,
       "posicion": [
         0,
@@ -161,6 +172,7 @@
       "nombre": "mata-11",
       "clase": "mata",
       "junto_al_agua": false,
+      "area": 95,
       "caben": 3,
       "posicion": [
         10,
@@ -175,6 +187,7 @@
       "nombre": "mata-12",
       "clase": "mata",
       "junto_al_agua": false,
+      "area": 95,
       "caben": 3,
       "posicion": [
         20,

@@ -185,7 +185,7 @@ func CargarDe(fsys fs.FS, rutaDemo string) (*Mundo, error) {
 			return nil, fmt.Errorf("%s: la mata %s no dice de qué planta es", d.Crecer, k.Nombre)
 		}
 	}
-	cr, err := crecer.Nuevo(ccr, cosas)
+	cr, err := crecer.Nuevo(ccr, l)
 	if err != nil {
 		return nil, err
 	}

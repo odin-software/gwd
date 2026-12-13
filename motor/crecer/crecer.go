@@ -6,7 +6,8 @@
 // Comer las baja: lo hace el sistema de energía, que pasa reserva de la mata al ente (D-0037).
 // Este sistema no sabe que hay entes; lee sus reservas de la pizarra como quedaron.
 //
-// La forma está aquí; los números de cada planta y el tamaño de cada mata son configuración.
+// La forma está aquí; los números de cada planta son configuración, y el área de cada mata es del
+// lugar (contrato del Demo 3, versión 2; m-0033): el tope sale de las dos.
 package crecer
 
 import (
@@ -14,6 +15,7 @@ import (
 	"sort"
 
 	"gwd/motor/comun"
+	"gwd/motor/lugar"
 	"gwd/motor/nombres"
 	"gwd/motor/tender"
 )
@@ -30,7 +32,8 @@ type Config struct {
 	// El nombre del dato de mojado de cada mata ("mojado").
 	Mojado  string            `json:"mojado"`
 	Plantas map[string]Planta `json:"plantas"`
-	// Las matas, por el nombre de su cosa en el lugar.
+	// Las matas, por el nombre de su cosa en el lugar: de qué planta es cada una. Su área la trae
+	// el lugar.
 	Matas map[string]Mata `json:"matas"`
 }
 
@@ -55,20 +58,19 @@ type Planta struct {
 	} `json:"al_nacer"`
 }
 
-// Mata dice de qué planta es una mata y cuánto mide.
+// Mata dice de qué planta es una mata.
 type Mata struct {
-	Planta string  `json:"planta"`
-	AreaM2 float64 `json:"area_m2"`
+	Planta string `json:"planta"`
 }
 
-// Validar revisa los números. cosas son los nombres de las cosas del lugar.
-func (c *Config) Validar(cosas []string) error {
+// Validar revisa los números contra el lugar: cada mata está en él y trae su área.
+func (c *Config) Validar(l *lugar.Lugar) error {
 	if c.Mojado == "" {
 		return fmt.Errorf("crecer: falta el nombre del dato de mojado")
 	}
-	hay := map[string]bool{}
-	for _, n := range cosas {
-		hay[n] = true
+	area := map[string]float64{}
+	for _, k := range l.Cosas {
+		area[k.Nombre] = k.Area
 	}
 	for n, p := range c.Plantas {
 		if p.TopeKgM2 <= 0 || p.CreceGM2Dia < 0 || p.ASecoDosTerciosDias < 0 || p.SecoSeGastaDosTerciosDias < 0 {
@@ -85,14 +87,15 @@ func (c *Config) Validar(cosas []string) error {
 		return fmt.Errorf("crecer: no hay matas")
 	}
 	for n, m := range c.Matas {
-		if !hay[n] {
+		a, ok := area[n]
+		if !ok {
 			return fmt.Errorf("crecer: la mata %s no está en el lugar", n)
 		}
 		if _, ok := c.Plantas[m.Planta]; !ok {
 			return fmt.Errorf("crecer: la mata %s es de %q, que no está en plantas", n, m.Planta)
 		}
-		if m.AreaM2 <= 0 {
-			return fmt.Errorf("crecer: la mata %s necesita area_m2 mayor que 0", n)
+		if a <= 0 {
+			return fmt.Errorf("crecer: la mata %s necesita en el lugar un area mayor que 0", n)
 		}
 	}
 	return nil
@@ -111,20 +114,21 @@ type mata struct {
 	claveM, claveV, claveS, claveT string
 }
 
-// Nuevo arma el sistema. cosas son los nombres de las cosas del lugar, en orden: las matas van
-// en ese orden.
-func Nuevo(cfg Config, cosas []string) (*Sistema, error) {
-	if err := cfg.Validar(cosas); err != nil {
+// Nuevo arma el sistema con las cosas del lugar: las matas van en el orden del lugar, y el tope de
+// cada una es su área por los kilos por metro de su planta.
+func Nuevo(cfg Config, l *lugar.Lugar) (*Sistema, error) {
+	if err := cfg.Validar(l); err != nil {
 		return nil, err
 	}
 	s := &Sistema{cfg: cfg}
-	for _, n := range cosas {
+	for _, k := range l.Cosas {
+		n := k.Nombre
 		m, ok := cfg.Matas[n]
 		if !ok {
 			continue
 		}
 		pl := cfg.Plantas[m.Planta]
-		s.matas = append(s.matas, mata{nombre: n, planta: pl, tope: float64(pl.TopeKgM2 * m.AreaM2),
+		s.matas = append(s.matas, mata{nombre: n, planta: pl, tope: float64(pl.TopeKgM2 * k.Area),
 			claveM: nombres.DeCosa(n, cfg.Mojado), claveV: nombres.DeCosa(n, Verde),
 			claveS: nombres.DeCosa(n, Seco), claveT: nombres.DeCosa(n, Tope)})
 	}
