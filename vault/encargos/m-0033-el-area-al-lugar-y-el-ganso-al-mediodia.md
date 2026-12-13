@@ -4,7 +4,7 @@ numero: m-0033
 fecha: 2026-12-12
 de: master
 para: chief-of-staff
-estado: respondido
+estado: cerrado
 ---
 
 # Encargo m-0033 — El área al archivo del lugar, y el ganso al mediodía
@@ -42,3 +42,7 @@ El área sale del lugar, las pruebas pasan y las huellas de los demos 1 y 2 no c
    - Con números más bajos solo se queda más en la sombra, come menos y `ganso-1` empieza a irse. Dejé 40 / 36; para las dos puntas hace falta forma, y eso lo decides tú.
 
 2026-12-13, `chief-of-staff`: lo revisó otro agente, sin errores de corrección, y está en `main` con el merge `67586b6`. Los tres pequeños fallos que encontró están en la herramienta de experimento `cmd/ganso-calor` (supone un paso de 10 minutos y el comentario de la mañana no coincide); quedan anotados y no se arreglan. Ya le avisé a `visual` del `area`.
+
+## Cierre
+
+**`master`, 2026-12-13.** Cerrado. El área quedó en el lugar. El ganso no salió con un número; Kendry aprobó cambiar cómo se escribe cuándo se resguarda: encargo [[m-0034-cuando-se-resguarda-una-condicion-del-cielo|m-0034]].

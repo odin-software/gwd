@@ -66,10 +66,21 @@ Aprobada por Kendry el 2026-12-12: "Sí, bueno." Es la primera vez que dos clase
 
 **Cuándo se resguarda cada clase es un dato suyo:** de día, de noche, con lluvia. En el Demo 2 era siempre "de noche y con lluvia"; los lagartos quedan igual, con ese dato.
 
+**Cambio del 2026-12-13: cuándo se resguarda es una condición sobre algo del cielo.** Aprobado por Kendry: "Sí, ya entendí, me parece." En vez de tres palabras fijas, cada clase trae una o más condiciones, cada una un dato del cielo con su margen:
+
+| Lo que decimos | Cómo queda escrito |
+|---|---|
+| de noche | el sol está por debajo del horizonte |
+| de día | el sol está por encima del horizonte |
+| cuando llueve | la lluvia es más que cero |
+| con el sol alto | el sol está a más de cierta altura |
+
+Las tres primeras dan lo mismo que antes; los lagartos y el ualabí no cambian. La cuarta es del ganso, que se resguarda de noche y con el sol alto, y le quedan libres las dos puntas del día. Salió de construir: con el calor solo no se lograba, porque la tarde es más caliente que la mañana y el ganso ya no volvía a comer ([[m-0033-el-area-al-lugar-y-el-ganso-al-mediodia|m-0033]]). Es el segundo escalón de [[d-0030-numero-curva-o-variante|D-0030]]: una tabla en vez de una palabra. Claude descartó que el hambre dependa de la hora: sería ponerle horario.
+
 Lo que sale sin regla aparte:
 
 - El ualabí come de noche, porque de día lo primero que le toca es resguardarse. Sale de día solo con la energía muy baja, como en la seca.
-- El ganso come al amanecer y al atardecer: de noche se resguarda y al mediodía lo saca el calor. Nadie le puso horario.
+- El ganso come al amanecer y al atardecer: se resguarda de noche y con el sol alto. Nadie le puso horario. (Antes decía "al mediodía lo saca el calor"; no era cierto en Darwin.)
 - Ninguno trae "no andar frío".
 
 ## Regla 4 — Irse y volver
@@ -177,7 +188,7 @@ Sale de los números de arriba, y no es pequeño. Los cinco entes comen 1,4 kg a
 **Decidido el mismo día:**
 
 - **Los pedidos de la seca se aceptan como salieron**, sin regla nueva. Kendry: "Sí, lo aceptamos como salió." Se equivocó la expectativa de Claude, no las reglas: cuando lo único verde está junto al agua, es creíble que ahí se junten todos. Si al verlo resulta demasiado, se baja con números.
-- **El ganso al mediodía** se prueba primero con un número, su margen de calor ([[d-0030-numero-curva-o-variante|D-0030]]). Encargo [[m-0033-el-area-al-lugar-y-el-ganso-al-mediodia|m-0033]].
+- **El ganso al mediodía** se probó con un número, su margen de calor, y no salió ([[m-0033-el-area-al-lugar-y-el-ganso-al-mediodia|m-0033]]). Se resolvió cambiando cómo se escribe cuándo se resguarda (regla 3, cambio del 13 de diciembre).
 - **El área de cada mancha pasa al archivo del lugar** (contrato, versión 2).
 
 **Para ajustar mirando, con números:** que a los ualabíes grandes la seca no les pegue (la mata del agua da mucho); los 280 pedidos al mes.
