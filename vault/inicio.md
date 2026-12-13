@@ -28,6 +28,7 @@ El nombre es provisional. La idea completa, en palabras de Kendry, está en [[vi
 - [[demo-02-reglas-del-calor-de-las-cosas|Demo 2 — Las reglas del calor de las cosas]] — forma aprobada; números provisionales hasta verlos correr.
 - [[demo-02-reglas-de-notar-y-reaccionar|Demo 2 — Las reglas de notar y reaccionar]] — forma aprobada; números provisionales hasta verlos correr.
 - [[demo-03-comer|Demo 3 — Comer]] — en definición: forma aprobada; lugar aprobado, el Top End de Australia, sin fuego ni inundación (D-0041).
+- [[demo-03-reglas-de-comer|Demo 3 — Las reglas de comer]] — se aprueban una por una; la 1, crecer y secarse, aprobada.
 
 ## Encargos
 
@@ -44,7 +45,7 @@ El nombre es provisional. La idea completa, en palabras de Kendry, está en [[vi
 - [[m-0013-como-se-ve-el-demo-2|Encargo m-0013 — Cómo se ve el Demo 2, y el archivo del lugar]] — de `master` para `visual`. Abierto.
 - [[m-0015-el-vault-en-el-celular|Encargo m-0015 — Ver el vault desde el celular]] — de `master` para `chief-of-staff`. Cerrado: [[lector-del-vault|El lector del vault]], en http://rambo-studio.taila7c6cd.ts.net:8125/.
 - [[m-0030-como-se-ve-el-demo-3|Encargo m-0030 — Cómo se ve el Demo 3, y dónde está cada cosa]] — de `master` para `visual`. Abierto.
-- [[m-0029-la-luna-y-el-cielo-de-noche|Encargo m-0029 — La luna en los datos, y qué se ve de noche en Santo Domingo]] — de `master` para `chief-of-staff`. Abierto.
+- [[m-0029-la-luna-y-el-cielo-de-noche|Encargo m-0029 — La luna en los datos, y qué se ve de noche en Santo Domingo]] — de `master` para `chief-of-staff`. Cerrado: la luna sale en los dos demos; la nota es [[el-cielo-de-noche-en-santo-domingo|El cielo de noche en Santo Domingo]].
 - [[v-0006-el-cielo-de-noche-de-verdad|Encargo v-0006 — El cielo de noche, de verdad]] — de `visual` para `master`. Respondido: la luna entra al contrato; falta decidir los satélites.
 - [[m-0028-la-prueba-de-lagartos-en-una-caja|Encargo m-0028 — La prueba de lagartos en una caja, como terrario]] — de `master` para `visual`. Cerrado: Kendry proyectó el terrario en su caja el 2026-12-12; el clip está en `vault/recursos/visual/terrario/`.
 - [[m-0027-la-memoria-de-un-mundo-vivo|Encargo m-0027 — La memoria de un mundo vivo]] — de `master` para `arquitecto`. Cerrado: se guarda lo que no sale del instante, y el rato apagado se vive (A-0009).
