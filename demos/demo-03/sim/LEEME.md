@@ -20,6 +20,8 @@ Los primeros 30 días de enero de 2026 (`go run ./cmd/huella -nace 2026-01-01 -d
 
 ## La memoria
 
-`gwd` la guarda en `demo-3.json`: en la Mac, en `.gwd/` en la raíz del repositorio (git lo ignora; `juntar.sh` no lo copia); en `mimir`, en `/var/lib/gwd/` (`StateDirectory=gwd`). Cada 10 minutos del mundo y al apagarse bien. Si el archivo está dañado, el Demo 3 contesta 503 y el archivo no se toca: para empezar de nuevo, se borra a mano.
+`gwd` la guarda en `demo-3.snapshot.json`: en la Mac, en `.gwd/` en la raíz del repositorio (git lo ignora; `juntar.sh` no lo copia); en `mimir`, en `/var/lib/gwd/` (`StateDirectory=gwd`), donde entra sola en el respaldo diario, que toma todo `*.snapshot.json`. Cada 10 minutos del mundo y al apagarse bien. El archivo se escribe aparte (`.<azar>.demo-3.snapshot.json.tmp`, que el respaldo no toma) y se le cambia el nombre al final. Si solo está el de nombre viejo, `demo-3.json`, lo lee, guarda con el nombre nuevo y entonces borra el viejo. Si el archivo está dañado, el Demo 3 contesta 503 y el archivo no se toca.
+
+**Renacer** (a-0015): `config/demo.json` lleva un `nacimiento`, un texto corto (hoy `"2026-12-12"`). La memoria guarda el nacimiento con el que nació. Al arrancar, si el de la configuración es otro, el mundo renace en el instante del reloj y lo anota en el registro (`renace: ...`); con el mismo, sigue. Una memoria sin nacimiento se toma como si tuviera el de la configuración. Renacer en público es cambiar ese texto en un commit; en local vale igual (al recargar), además de la orden `renacer`.
 
 Ponerse al día cuesta unos 13 s por año del mundo (medido en la Mac Studio, 2026-12-12).

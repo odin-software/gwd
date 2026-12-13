@@ -14,9 +14,10 @@ Restart=on-failure
 RestartSec=3s
 KillSignal=SIGTERM
 TimeoutStopSec=10s
-# La memoria de los mundos vivos (A-0009): /var/lib/gwd/demo-3.json. Con DynamicUser, systemd la
-# crea y le da el dueño; es lo único en que gwd puede escribir. gwd guarda cada 10 minutos del
-# mundo y al recibir SIGTERM.
+# La memoria de los mundos vivos (A-0009): /var/lib/gwd/demo-3.snapshot.json. Con DynamicUser,
+# systemd la crea en /var/lib/private/gwd y le da el dueño; es lo único en que gwd puede escribir.
+# gwd guarda cada 10 minutos del mundo y al recibir SIGTERM. El respaldo diario de mimir toma todo
+# *.snapshot.json de /var/lib/private (a-0015); los .snapshot.json.tmp a medias, no.
 StateDirectory=gwd
 StateDirectoryMode=0750
 

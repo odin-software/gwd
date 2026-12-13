@@ -27,13 +27,15 @@ Hecha el 2026-12-12 por un subagente de `chief-of-staff`, en la rama `worktree-a
 
 **En el demo:** la configuración (`config/`), el armado, el servidor (`estado`, `flujo` y, con `-local`, `orden`; sin `/dia`), la huella y las cuentas.
 
-**En `gwd`:** monta `/demos/demo-3/` y guarda la memoria en `demo-3.json`:
+**En `gwd`:** monta `/demos/demo-3/` y guarda la memoria en `demo-3.snapshot.json` (hasta a-0015 se llamaba `demo-3.json`; si solo está ese, lo lee y lo pasa al nombre nuevo):
 
 - en la Mac, en `.gwd/`, que git ignora y que `juntar.sh` no copia;
-- en `mimir`, en `/var/lib/gwd/`, con `StateDirectory=gwd`;
+- en `mimir`, en `/var/lib/gwd/`, con `StateDirectory=gwd`; el respaldo diario la toma por el nombre (`*.snapshot.json`);
 - con `-memoria` se escoge otra carpeta.
 
-Guarda cada 10 minutos del mundo, al recibir SIGTERM o Ctrl-C, y al cambiar de hijo en `-local`. El archivo se escribe aparte y se le cambia el nombre al final. Mientras el Demo 3 no tenga vista, `/demos/demo-3/` da una página mínima con los enlaces a sus datos. Esa página la genera `gwd`; no se escribió nada en `vista/`.
+Guarda cada 10 minutos del mundo, al recibir SIGTERM o Ctrl-C, y al cambiar de hijo en `-local`. El archivo se escribe aparte (termina en `.snapshot.json.tmp`) y se le cambia el nombre al final.
+
+**Renacer con un commit** (a-0015, 2026-12-12): `config/demo.json` lleva `nacimiento` (`"2026-12-12"`) y la memoria guarda con cuál nació. Si al arrancar la configuración dice otro, el mundo renace en el instante del reloj y lo anota en el registro; si dice el mismo, o la memoria no trae ninguno, sigue. Mientras el Demo 3 no tenga vista, `/demos/demo-3/` da una página mínima con los enlaces a sus datos. Esa página la genera `gwd`; no se escribió nada en `vista/`.
 
 ## Huellas
 
@@ -74,7 +76,7 @@ Diez años, de 2026 a 2035, con el mundo nacido el 1 de enero de 2025, sobre el 
 8. **Números de Claude, provisionales:** `hasta: 0.4` del renglón urgente, `minimo_kg: 0.2` y los bocados.
 9. **`seco` en partes del tope** podría pasar de 1 en teoría (verde que se seca sobre un seco lleno). En los diez años no pasó; el servidor lo corta a 1.
 10. **Del clima de Darwin** (lo trabajó otro agente, `clima-de-darwin.md`): los años salen demasiado parecidos entre sí, y eso pide una variante, no un número; los días con ≥0.2 mm salen un 7 % de más.
-11. **El respaldo.** A-0014 pide que `demo-3.json` entre en el respaldo diario de `mimir`, como el snapshot de Inisherin. Ese guion vive en `dotfiles`, fuera de este repositorio, y no lo toqué. Queda pendiente para `chief-of-staff` y Kendry.
+11. **El respaldo.** Resuelto en a-0015 sin tocar `dotfiles`: el archivo pasó a llamarse `demo-3.snapshot.json`, y el guion de respaldos de `mimir` ya copia y revisa todo `*.snapshot.json` de `/var/lib/private`.
 12. **En público, si la memoria va por delante de la hora real**, el mundo espera a que la hora lo alcance, y lo anota en el registro. Solo pasaría si alguien copia a `mimir` una memoria hecha en local con ritmo alto.
 
 ## Lo que se arregló en el camino

@@ -5,6 +5,8 @@ import (
 	"encoding/json"
 	"net/http"
 	"net/http/httptest"
+	"reflect"
+	"strings"
 	"testing"
 	"time"
 
@@ -206,5 +208,94 @@ func TestCongelar(t *testing.T) {
 	s2.vuelta()
 	if s2.vivo.Instante() == antes {
 		t.Fatal("descongelado, no avanzó")
+	}
+}
+
+// a-0015: la memoria guarda su nacimiento. Con otro nacimiento en la configuración, el mundo
+// renace en el instante del reloj y lo dice; con el mismo, sigue; una memoria sin nacimiento (de
+// antes de a-0015) se toma como si tuviera el de la configuración.
+func TestNacimiento(t *testing.T) {
+	ahora := time.Date(2026, 1, 10, 3, 0, 0, 0, time.UTC)
+	s, _ := armado(t, nil, fijo(ahora))
+	orden(t, s, `{"orden":"pausar"}`)
+	orden(t, s, `{"orden":"ir_a","momento":"2026-01-12T12:00"}`)
+	for s.vuelta() {
+	}
+	vivido := s.vivo.Instante()
+	mem, err := s.Memoria()
+	if err != nil {
+		t.Fatal(err)
+	}
+	a, err := LeerArchivo(mem)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if a.Nacimiento == "" || a.Nacimiento != s.mundo.Demo.Nacimiento {
+		t.Fatalf("la memoria guarda el nacimiento %q", a.Nacimiento)
+	}
+	con := func(nac string) []byte {
+		t.Helper()
+		b := a
+		b.Nacimiento = nac
+		out, err := json.Marshal(b)
+		if err != nil {
+			t.Fatal(err)
+		}
+		return out
+	}
+	m, err := armar.Cargar("../config/demo.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	arrancar := func(b []byte) (*Servidor, *taller.Reloj, []string) {
+		t.Helper()
+		r := taller.NuevoReloj(fijo(ahora.Add(time.Hour)))
+		v, avisos, err := Arrancar(m, b, r, true)
+		if err != nil {
+			t.Fatal(err)
+		}
+		return Nuevo(m, v, r, true), r, avisos
+	}
+
+	// El mismo: sigue.
+	if s2, _, avisos := arrancar(con(a.Nacimiento)); s2.vivo.Instante() != vivido || len(avisos) != 0 {
+		t.Fatalf("con el mismo nacimiento no siguió: %d (%v)", s2.vivo.Instante()-vivido, avisos)
+	}
+	// Sin nacimiento: sigue, y al guardar ya lleva el de la configuración.
+	s2, _, avisos := arrancar(con(""))
+	if s2.vivo.Instante() != vivido || len(avisos) != 0 {
+		t.Fatalf("sin nacimiento no siguió: %d (%v)", s2.vivo.Instante()-vivido, avisos)
+	}
+	if b, _ := s2.Memoria(); !bytes.Equal(b, mem) {
+		t.Fatal("sin nacimiento, la memoria que sigue no es la misma")
+	}
+
+	// Otro: renace en el instante del reloj, que en local sigue como estaba, y lo dice.
+	s3, r3, avisos := arrancar(con("otro"))
+	inst, ritmo, pausado := r3.Estado()
+	if s3.vivo.Instante() != inst || len(avisos) != 1 || !strings.Contains(avisos[0], "renace") {
+		t.Fatalf("con otro nacimiento no renació: %d, %d, %v", s3.vivo.Instante(), inst, avisos)
+	}
+	if a.Reloj == nil || inst != a.Reloj.Instante || ritmo != a.Reloj.Ritmo || pausado != a.Reloj.Pausado {
+		t.Fatalf("al renacer, el reloj de local no siguió como estaba")
+	}
+	// Renacer así es lo mismo que nacer en ese instante.
+	fresco, err := m.Vivo()
+	if err != nil {
+		t.Fatal(err)
+	}
+	fresco.Nacer(inst)
+	if !reflect.DeepEqual(s3.vivo.Memoria(), fresco.Memoria()) {
+		t.Fatal("renacer por el nacimiento no es lo mismo que nacer ahí")
+	}
+	// Y lo que guarda lleva el nacimiento de la configuración.
+	b, _ := s3.Memoria()
+	if a3, _ := LeerArchivo(b); a3.Nacimiento != m.Demo.Nacimiento {
+		t.Fatalf("después de renacer guarda el nacimiento %q", a3.Nacimiento)
+	}
+
+	// Una memoria dañada sigue siendo dañada aunque traiga otro nacimiento.
+	if _, _, err := Arrancar(m, []byte(`{"nacimiento":"otro","memoria":{}}`), taller.NuevoReloj(nil), true); err == nil {
+		t.Fatal("se aceptó una memoria dañada con otro nacimiento")
 	}
 }
