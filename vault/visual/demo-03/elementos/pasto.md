@@ -32,6 +32,22 @@ Página: `demos/demo-03/vista/pruebas/pasto/`, con `pasto.js`. El encuadre es el
 |---|---|---|
 | ![[prueba-1-comida-10.jpg]] | ![[prueba-1-mosaico-10.jpg]] | ![[prueba-1-comida-7.2.jpg]] |
 
+## Prueba 2: por manchas, no parejo (2026-12-13)
+
+Kendry, después de verla con la simulación: "necesitamos para que se sienta real, algo de variación en la distribución del estado del pasto, obviamente believable y que sea como así estilo un mask".
+
+- **Tres máscaras de ruido**, fijas para cada lugar del suelo. **Comer** hace claros de 2 a 4 m. **Secarse** va en manchas de 6 a 10 m. **El alto del lugar** son ondas suaves de 8 a 12 m.
+- Las dos primeras ordenan las matitas dentro de su mata, así la fracción comida o seca de la mancha es la que dice la simulación. Cuando una mata pierde un 30 %, se come el 30 % de sus matitas, siempre por los mismos claros, y no baja todo parejo.
+- **Lo que falta de una mata se lee distinto según la época.** Cuando está verde, lo que falta es pasto que todavía no creció, y toda la mancha queda más baja. Cuando está seca, lo que falta es lo comido: claros de rastrojo y tierra entre matas enteras (p7). En la hymenachne, que no se seca, lo que falta es siempre comido.
+
+| Lluvias | Empieza la seca | Mosaico |
+|---|---|---|
+| ![[prueba-2-lluvias-10.jpg]] | ![[prueba-2-bajada-10.jpg]] | ![[prueba-2-mosaico-10.jpg]] |
+
+| Seca, comida cerca del agua | La misma, 7:12 |
+|---|---|
+| ![[prueba-2-comida-10.jpg]] | ![[prueba-2-comida-7.2.jpg]] |
+
 ## Decidido
 
 - **El sorgo va a su altura real.** Kendry, 2026-12-12: "si, dejalo real".

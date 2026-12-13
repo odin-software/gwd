@@ -26,6 +26,22 @@ function azarConSemilla(semilla) {
   };
 }
 
+// Ruido de valores 2D suave (fbm de 4 octavas), entre -1 y 1 más o menos.
+function ruido2(semilla) {
+  const h = (i, j) => {
+    let t = (i * 374761393 + j * 668265263 + semilla * 1274126177) | 0;
+    t = Math.imul(t ^ (t >>> 13), 1274126177);
+    return ((t ^ (t >>> 16)) >>> 0) / 4294967296 * 2 - 1;
+  };
+  const suave = (t) => t * t * (3 - 2 * t);
+  const v = (x, y) => {
+    const i = Math.floor(x), j = Math.floor(y), fx = suave(x - i), fy = suave(y - j);
+    const a = h(i, j), b = h(i + 1, j), c = h(i, j + 1), d = h(i + 1, j + 1);
+    return a + (b - a) * fx + (c - a) * fy + (a - b - c + d) * fx * fy;
+  };
+  return (x, y) => v(x, y) * 0.53 + v(x * 2.03 + 17, y * 2.03) * 0.27 + v(x * 4.1, y * 4.1 + 31) * 0.13 + v(x * 8.3 + 5, y * 8.3) * 0.07;
+}
+
 // Una matita: varias hojas que salen de la base en abanico. La altura va normalizada (0 a 1): el
 // shader la escala. Cada vértice trae `aCruz`, el medio ancho de la hoja hacia un lado, aparte de la
 // línea del centro, para poder ensancharla de lejos.
@@ -70,6 +86,7 @@ const GLSL_COMUN = /* glsl */ `
   attribute vec3 aCruz;
   attribute float aAlto;
   attribute vec4 aDatos;          // x: índice de la mata; y, z: azar; w: cerca del borde (0 a 1)
+  attribute vec3 aMascara;        // x: orden en que se come; y: orden en que se seca (0 a 1 dentro de su mata); z: alto del lugar
   uniform float uVerde[${MAX_MATAS}];
   uniform float uSeco[${MAX_MATAS}];
   uniform float uTipo[${MAX_MATAS}];
@@ -93,9 +110,18 @@ const GLSL_COMUN = /* glsl */ `
     float lleno = tipo < 0.5 ? 1.8 : (tipo < 1.5 ? 0.7 : 1.5);
     // En el borde de la mancha, más bajo y más ralo: así se juntan sin raya.
     lleno *= 1.0 - 0.25 * aDatos.w;
-    // Comer deja rastrojo: la matita baja hasta un 6 % de su alto; algunas desaparecen (tierra).
-    float alto = lleno * (0.75 + 0.5 * r2) * mix(0.06, 1.0, pow(cant, 0.8));
-    visible = step(r1, 0.3 + 0.7 * cant);
+    // Lo que falta de una mata (1 - cant) se reparte con una máscara, no parejo en toda la mancha.
+    // En las lluvias, lo que falta es pasto que todavía no creció: toda la mancha más baja.
+    // En la seca, lo que falta es lo comido: claros de rastrojo y tierra entre matas enteras (p7).
+    // La máscara ordena las matitas de cada mata: las primeras en comerse son las de los claros.
+    float crece = tipo > 0.5 && tipo < 1.5 ? 0.0 : fv;  // la hymenachne no se seca: lo que le falta es comido
+    float altoParejo = mix(1.0, mix(0.25, 1.0, cant), crece);
+    float comido = (1.0 - cant) * (1.0 - 0.6 * crece);
+    float e = smoothstep(aMascara.x - 0.05, aMascara.x + 0.05, comido * 1.1 - 0.05);
+    float alto = lleno * (0.75 + 0.5 * r2) * (1.0 + 0.22 * aMascara.z) * altoParejo * mix(1.0, 0.05 + 0.1 * r2, e);
+    visible = 1.0 - e * step(0.5, r1);  // en los claros, la mitad de las matitas ya no está: se ve la tierra
+    // Lo verde también va por manchas: unas partes se secan antes que otras.
+    fv = smoothstep(aMascara.y - 0.2, aMascara.y + 0.2, fv * 1.4 - 0.2);
     vec4 o = modelMatrix * instanceMatrix * vec4(0.0, 0.0, 0.0, 1.0);
     float lejos = length(o.xyz - uOjo);
     float ensancha = max(1.0, lejos * uAnchoLejos);
@@ -152,6 +178,29 @@ export function crearPasto({ matas, ojo, semilla = 7, densidad = 9, region, acep
   }
   const datos = datos2, mats = mats2;
   geo.setAttribute('aDatos', new THREE.InstancedBufferAttribute(datos.subarray(0, k * 4), 4));
+
+  // Las máscaras. Comer: claros de 2 a 4 m. Secarse: manchas más grandes, de 6 a 10 m. El alto del
+  // lugar: ondas suaves de 8 a 12 m. Las dos primeras se pasan a orden dentro de cada mata (0 a 1),
+  // para que la fracción comida o seca de la mancha sea la que dice la simulación.
+  const rc = ruido2(semilla + 1), rs = ruido2(semilla + 2), ra = ruido2(semilla + 3);
+  const mascara = new Float32Array(k * 3);
+  const porMata = new Map();
+  for (let j = 0; j < k; j++) {
+    const x = mats[j * 16 + 12], z = mats[j * 16 + 14];
+    mascara[j * 3] = rc(x / 3.2, z / 3.2) + 0.25 * (azar() - 0.5);
+    mascara[j * 3 + 1] = rs(x / 8, z / 8) + 0.15 * (azar() - 0.5);
+    mascara[j * 3 + 2] = ra(x / 10, z / 10);
+    const m = datos[j * 4];
+    if (!porMata.has(m)) porMata.set(m, []);
+    porMata.get(m).push(j);
+  }
+  for (const lista of porMata.values()) {
+    for (const c of [0, 1]) {
+      const orden = lista.slice().sort((a, b) => mascara[a * 3 + c] - mascara[b * 3 + c]);
+      orden.forEach((j, r) => { mascara[j * 3 + c] = (r + 0.5) / orden.length; });
+    }
+  }
+  geo.setAttribute('aMascara', new THREE.InstancedBufferAttribute(mascara, 3));
 
   const uniforms = {
     uVerde: { value: new Array(MAX_MATAS).fill(1) },
