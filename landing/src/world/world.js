@@ -29,8 +29,6 @@ export class World {
     this.scene.add(this.sky.mesh);
     this.estrellas = crearEstrellas(cfg, this.sky.uniforms);
     this.scene.add(...this.estrellas.mallas);
-    // Cuánta luz echa la ciudad al cielo, de 0 a 1, sacada del brillo del cielo del lugar (D-0045).
-    this.ciudad = Math.min(1, Math.max(0, (21.5 - (cfg.cieloBrillo ?? 21.8)) / 4));
 
     this.scene.fog = new THREE.FogExp2(0xffffff, cfg.fog);
 
@@ -93,6 +91,10 @@ export class World {
     const ahora = this.momento();
     if (!ahora) return false;
     const { sp, mp, w, dato, date, local } = ahora;
+    // El brillo del cielo del lugar, en mag/arcsec²: el del archivo del lugar (lugar.cielo.brillo);
+    // mientras no llega, el de la configuración. De él sale cuánta luz echa la ciudad, de 0 a 1.
+    const brillo = cfg.vivo.lugar()?.cielo?.brillo ?? cfg.cieloBrillo ?? 21.8;
+    const ciudad = Math.min(1, Math.max(0, (21.5 - brillo) / 4));
     this.dir(sp.az, sp.el, this.sunDir);
     // Cuánto alumbra la luna, de 0 a 1 (llena y alta). La media luna da como la décima parte de la
     // llena (0,02 contra 0,2 lux), de ahí la potencia; baja, se apaga en el aire
@@ -104,7 +106,7 @@ export class World {
       lunaLuz = Math.pow(mp.ilum, 3.3) * smoothstep(-0.01, 0.5, sm);
     }
     const se = Math.sin(sp.el);
-    const m = skyModel(se, cfg.haze + w.cover * 0.25, this.ciudad);
+    const m = skyModel(se, cfg.haze + w.cover * 0.25, ciudad);
     const u = this.sky.uniforms;
 
     u.uSun.value.copy(this.sunDir);
@@ -157,7 +159,7 @@ export class World {
       this.sun.castShadow = lunar > 0.05;
     }
     this.moon.intensity = mp ? 0 : 0.22 * night;
-    this.estrellas.update(date, { sunEl: sp.el, lunaLuz, moonEl: mp ? mp.el : -1 }, this.camera, this.escala ?? 1);
+    this.estrellas.update(date, { sunEl: sp.el, lunaLuz, moonEl: mp ? mp.el : -1, brillo }, this.camera, this.escala ?? 1);
     this.hemi.color.setRGB(
       lerp(m.zenith[0], m.horizon[0], 0.6), lerp(m.zenith[1], m.horizon[1], 0.6), lerp(m.zenith[2], m.horizon[2], 0.6),
     );

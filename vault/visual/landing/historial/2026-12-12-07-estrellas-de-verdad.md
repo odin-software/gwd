@@ -11,7 +11,7 @@
   - las nubes las tapan, con la misma densidad que pinta el cielo.
 - **Los planetas:** Mercurio, Venus, Marte, Júpiter y Saturno, con los elementos aproximados de JPL (válidos de 1800 a 2050) y su magnitud. Comprobado contra JPL Horizons el 13 de diciembre de 2026 a las 2:00 en Santo Domingo: Marte, exacto a la centésima; Júpiter, a 0,03°, y su brillo, −2,3 contra −2,28.
 - **Los satélites, verosímiles:** solo con el sol entre −6° y −30° (abajo es de noche, arriba todavía les da el sol), cerca de 1,5 por hora, y cada uno cruza en 1 a 10 minutos.
-- El brillo del cielo vive por ahora en la configuración de la portada (`cieloBrillo`). Cuando `chief-of-staff` entregue m-0031, llegará en el archivo del lugar como `lugar.cielo.brillo`.
+- El brillo del cielo se lee del archivo del lugar de cada demo, `lugar.cielo.brillo` (m-0031). El de la configuración solo sirve mientras carga. De paso, la luna se suaviza entre un minuto y el siguiente, como el sol: antes habría saltado casi su propio ancho cada minuto.
 
 **Dos tropiezos.**
 - **Un `smoothstep` con los bordes al revés da cero en esta GPU.** Por eso las estrellas no tenían brillo. El mismo error estaba en el borde de la luna y en las cortinas de lluvia lejana, que con eso quizá nunca se vieron en Mac. Regla: en GLSL, `smoothstep(a, b, x)` siempre con a < b; para invertirla, `1.0 - smoothstep(...)`.

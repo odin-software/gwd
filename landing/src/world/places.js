@@ -986,8 +986,8 @@ export const SANTO_DOMINGO = {
   shadowCenter: [0, 0, 0],
   fog: 0.0016, haze: 0.3,
   lat: 18.49, lon: -69.93,
-  // Brillo del cielo en el cenit, noche clara sin luna, en mag/arcsec² (D-0045). Llegará en el archivo
-  // del lugar como lugar.cielo.brillo (m-0031); hasta entonces, el mismo número aquí.
+  // Brillo del cielo en el cenit, noche clara sin luna, en mag/arcsec² (D-0045). Manda el del archivo
+  // del lugar (lugar.cielo.brillo, m-0031); este es solo para mientras carga.
   cieloBrillo: 17.3,
   bounce: 0x8a8478, seed: 4.2,
   build: buildAzotea,

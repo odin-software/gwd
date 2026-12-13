@@ -7,8 +7,8 @@
 //
 // ruta: la del demo desde la raíz del sitio, p. ej. 'demos/demo-1/'.
 
-const CAMPOS = ['sol_altura', 'nubes', 'lluvia', 'viento_fuerza', 'temperatura', 'mojado'];
-const RUMBOS = ['sol_rumbo', 'viento_rumbo'];
+const CAMPOS = ['sol_altura', 'luna_altura', 'luna_iluminada', 'nubes', 'lluvia', 'viento_fuerza', 'temperatura', 'mojado'];
+const RUMBOS = ['sol_rumbo', 'luna_rumbo', 'viento_rumbo'];
 const MINUTO = 60000;
 
 // El momento de los datos ('AAAA-MM-DDTHH:MM', hora del lugar) en minutos, para restar.
@@ -38,10 +38,15 @@ export function crearVivo(ruta) {
     })
     .catch((err) => console.warn(`No responde el mundo en /${ruta}: la vista no se pinta.`, err));
 
+  // El lugar del demo (lo fijo del contrato): de aquí sale lugar.cielo.brillo (D-0045, m-0031).
+  let lugar = null;
+  fetch(`${base}lugar.json`).then((r) => (r.ok ? r.json() : null)).then((l) => { lugar = l; }).catch(() => {});
+
   const corrido = () => (reloj.pausado ? 0 : (performance.now() - reloj.recibido) * reloj.ritmo);
 
   return {
     listo,
+    lugar: () => lugar,
     // El instante de la simulación (Date, en UTC) y su hora del lugar. null hasta que responde.
     ahora() {
       if (!reloj) return null;

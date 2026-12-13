@@ -4,7 +4,7 @@ import { NUBES_GLSL } from './sky.js';
 
 // El cielo de noche de verdad (D-0045): las estrellas del catálogo y los planetas en su sitio para la
 // fecha, la hora y el lugar, y solo las que se verían con el brillo del cielo del lugar
-// (`cfg.cieloBrillo`, en mag/arcsec²; el-cielo-de-noche-en-santo-domingo.md). Los satélites son
+// (lugar.cielo.brillo, en mag/arcsec²; el-cielo-de-noche-en-santo-domingo.md). Los satélites son
 // verosímiles: cruzan solo en las dos horas después de oscurecer y antes del alba.
 // El catálogo es J2000; la precesión se aplica en matrizCielo. Comprobado contra JPL Horizons.
 
@@ -167,22 +167,21 @@ export function crearEstrellas(cfg, cieloU) {
   const estrellas = new THREE.Points(geo, mat(1));
   const otros = new THREE.Points(geoP, mat(0));
   for (const p of [estrellas, otros]) { p.frustumCulled = false; p.renderOrder = -9; }
-  const limiteLugar = magnitudLimite(cfg.cieloBrillo ?? 21.8);
   const mC = new THREE.Matrix3();
   let ultimoPlaneta = -1, planetasAhora = [];
 
   return {
     mallas: [estrellas, otros],
     // date: el instante real; sunEl y moon: alturas en radianes; lunaLuz de 0 a 1.
-    update(date, { sunEl, lunaLuz, moonEl }, camara, escala) {
+    update(date, { sunEl, lunaLuz, moonEl, brillo }, camara, escala) {
       for (const p of [estrellas, otros]) p.position.copy(camara.position);
       const s = Math.sin(sunEl);
       // El crepúsculo se come las estrellas: a −18° el cielo es de noche, a −6° casi no queda ninguna.
       const crep = Math.max(0, Math.min(1, (s + 0.31) / 0.21));
       // La luna llena alta le quita de 0,4 a 0,8 magnitudes a una ciudad, y mucho más a un sitio oscuro.
-      const oscuro = Math.max(0, (cfg.cieloBrillo ?? 21.8) - 17.3) / 4.5;
+      const oscuro = Math.max(0, brillo - 17.3) / 4.5;
       const luna = lunaLuz * Math.max(0, Math.sin(moonEl)) * (0.8 + 2.6 * oscuro);
-      const lim = limiteLugar - luna - crep * 6.5;
+      const lim = magnitudLimite(brillo) - luna - crep * 6.5;
       for (const m of [estrellas.material, otros.material]) {
         m.uniforms.uLimite.value = lim;
         m.uniforms.uEscala.value = escala;
