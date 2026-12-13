@@ -29,9 +29,22 @@ Lo que sale sin regla aparte:
 
 Fuera a propósito: el sol. En el Top End la luz sobra todo el año y manda el agua. Si un mundo más frío u oscuro lo pide, entra como un margen más de esta regla.
 
+## Regla 2 — Gastar y comer
+
+Aprobada por Kendry el 2026-12-12: "Sí, me parece." Junta lo de [[d-0037-comer-es-pasar-reserva|D-0037]], [[d-0038-el-gasto-tiene-dos-partes|D-0038]] y [[d-0039-en-cero-el-ente-queda-agotado|D-0039]], más los puntos 3 a 5, que son nuevos.
+
+1. **Estar vivo gasta.** Cada ente pierde energía todo el tiempo, según su clase y, con una curva, según el calor.
+2. **Hacer gasta.** Caminar cuesta por distancia, y pedirle el sitio a otro tiene su costo.
+3. **Comer es estar junto a una mata y pasar reserva.** Cada rato el ente le saca un bocado, que es un número de su clase. La mata pierde el bocado entero y el ente gana la parte que le rinde.
+4. **Escoge de qué reserva come.** Si la mata tiene verde, come verde, que rinde más. Si no, come seco, si su clase puede.
+5. **Deja de comer cuando está lleno.** La energía tiene un tope, y al llegar a él el renglón de comer deja de tocarle.
+6. **Lo que no puede pagar no lo hace**, y en cero queda `agotado`.
+7. **La energía de cada ente es memoria** ([[a-0009-la-memoria-de-un-mundo|A-0009]]).
+
+Lo que sale sin regla aparte: al ganso el seco no le sirve, así que cuando se acaba lo verde no tiene qué comer ahí. El ualabí sigue con lo seco, que le rinde menos de lo que gasta, y adelgaza.
+
 ## Lo que falta
 
-- Regla 2: gastar y comer.
 - Regla 3: la lista de cada clase de ente.
 - "Quién toma qué" con más de dos entes.
 - Un ente que se va del rincón y vuelve.
