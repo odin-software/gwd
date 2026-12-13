@@ -32,7 +32,7 @@ export function ualabi(){
   const color=c=>new T.Color(c);
   // Anillos elípticos sobre el eje de cada volumen. El cuarto valor
   // mide el radio de perfil y el quinto, el del costado.
-  function forma(filas,pintar,padre=animal){
+  function forma(filas,pintar,padre=animal,horizontal=false){
     const pos=[],rgb=[],idx=[],n=32;
     const curva=datos=>new T.CatmullRomCurve3(datos,false,'catmullrom',.42);
     const eje=curva(filas.map(([x,y,z])=>new T.Vector3(x,y,z)));
@@ -40,7 +40,7 @@ export function ualabi(){
     const pasos=(filas.length-1)*5;
     for(let i=0;i<=pasos;i++){
       const t=i/pasos,o=eje.getPoint(t),d=eje.getTangent(t);
-      const arriba=new T.Vector3(-d.y,d.x,0).normalize();
+      const arriba=horizontal?new T.Vector3(1,0,0):new T.Vector3(-d.y,d.x,0).normalize();
       const lateral=new T.Vector3().crossVectors(d,arriba);
       const r=radios.getPoint(t);
       for(let j=0;j<n;j++){
@@ -90,13 +90,20 @@ export function ualabi(){
       (t,u)=>color('#ba8658').lerp(color('#432e25'),suave(t,.57,.94))
         .lerp(color('#ebcb98'),suave(u,.1,.48)).lerp(color('#885044'),suave(u,.53,.82)),oreja);
     const z=s*10,des=s===1?0:4;
-    forma([[4+des,23,z,0,0],[7+des,19,z,4,3.2],[9+des,10,z,2.8,2.5],[10+des,4,z,2.2,2],[10+des,2,z,0,0]],'#c39462');
     forma([[-12+des,1,z,0,0],[-10+des,1.22,z,1.2,2.1],[-4+des,1.7,z,1.6,2.2],
       [8+des,2.3,z,2.25,2.35],[11+des,2.45,z,1.8,1.8],[12+des,2.4,z,0,0]],
       t=>color('#46342b').lerp(color('#c29d70'),suave(t,.18,.65)));
-    forma([[-8,27,z,0,0],[-5,29,z,7,4.8],[2,33,z,13,7],[10,34,z,12,6.9],[17,33,z,7,4.5],[20,31,z,0,0]],
-      (t,u,v,p)=>lomo(t,u).lerp(color('#eac88e'),1-suave(Math.abs(p.y-32+p.x*.26),1,4.4))
-        .lerp(color('#d0a36f'),1-suave(p.y,20,28)));
+    // La cadera y la pata comparten superficie. Las secciones horizontales
+    // permiten desplazar el talón sin que el pliegue del muslo se cierre.
+    forma([[6,46.5,z,0,0],[6,45,z,6.3,3.5],[6,41,z,10.6,5.9],
+      [6,35,z,13.2,7],[5.5,30,z,13.3,6.9],[4.5,26,z,11.7,6.1],
+      [4.2+des*.25,23,z,9,5],[5+des*.65,20.8,z,5.9,3.9],
+      [6.6+des*.94,18,z,3.85,3.2],[8+des,14,z,3.2,2.8],
+      [9+des,10,z,2.8,2.5],[10+des,4,z,2.2,2],[10+des,2,z,0,0]],
+      (t,u,v,p)=>lomo(t,(p.y-33)/13)
+        .lerp(color('#eac88e'),1-suave(Math.abs(p.y-32+p.x*.26),1,4.4))
+        .lerp(color('#d0a36f'),1-suave(p.y,20,28))
+        .lerp(color('#c39462'),1-suave(p.y,13,22)),animal,true);
     forma([[-24,49,s*7,0,0],[-24,43,s*8,5,4],[-23,35,s*9,3.6,3.2],[-26,28,s*8,2.5,2.2],
       [-28,24,s*7,1.5,1.55],[-27,21,s*6,1.45,1.5],[-25,20,s*6,0,0]],
       t=>color('#a56b3e').lerp(color('#e2bd86'),suave(t,.21,.56)).lerp(color('#3c2921'),suave(t,.58,.81)));
