@@ -2,7 +2,7 @@ import * as T from 'three';
 
 // Una mata por instancia. Los tres abanicos comparten la brisa con los tallos
 // vecinos, pero difieren en la inclinación, el tamaño y la edad de las hojas.
-export function sabana({escena, altura, distancia, campo, tiempo, amplitudPasto, pradera, reservas, densidad=11}) {
+export function sabana({escena, altura, distancia, campo, tiempo, amplitudPasto, pradera, reservas, zona, densidad=11}) {
   let semilla = 1739;
   const azar = () => (semilla = semilla * 16807 % 2147483647) / 2147483647;
   const suave = T.MathUtils.smoothstep;
@@ -44,6 +44,23 @@ export function sabana({escena, altura, distancia, campo, tiempo, amplitudPasto,
     const h=(.14+.32*azar())*(1+.61*f);
     color.copy(oliva).lerp(miel,.38+.41*f).multiplyScalar(.69+.3*azar());
     grupos[j%2].push(x,altura(x,z)-.03,z,h,.45+azar()*.21,azar()-.5,color.r,color.g,color.b);
+  }
+  // Brotes entre las macollas, con las reservas de la misma mancha.
+  if(zona){
+    const guardar=semilla;
+    const {ids,n,paso,origenX,origenZ}=zona;
+    for(let i=0;i<ids.length;i++){
+      if(!ids[i]||azar()>.28)continue;
+      const x=origenX+(i%n+azar())*paso;
+      const z=origenZ+(Math.floor(i/n)+azar())*paso;
+      if(distancia(x,z)<.38)continue;
+      const f=campo(x*2.3,z*2.3);
+      if(azar()>.48+.48*f)continue;
+      const h=.06+.095*azar()+.035*f;
+      color.copy(oliva).lerp(miel,.37+.28*f).multiplyScalar(.58+.44*azar());
+      grupos[i%2].push(x,altura(x,z)-.018,z,h,.09+.12*azar(),azar()-.5,color.r,color.g,color.b);
+    }
+    semilla=guardar;
   }
   for (const [tipo, datos] of grupos.entries()) {
     if (!datos.length) continue;

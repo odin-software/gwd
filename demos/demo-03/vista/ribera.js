@@ -11,10 +11,10 @@ export function ribera({escena, altura, distancia, campo, tiempo, reservas}) {
   const color = hex => new T.Color(hex);
   const raiz = color('#324329'), crema = color('#ffe5a0'), oliva = color('#aab849');
   const p=[], tonos=[], viento=[], indices=[];
-  const raices=[];
-  let raizActual;
+  const raices=[], alturas=[];
+  let raizActual, altoActual;
   function punto(x,y,z,c,v=0) {
-    if(reservas)raices.push(...raizActual);
+    if(reservas){raices.push(...raizActual);alturas.push(altoActual)}
     p.push(x,y,z);
     tonos.push(c.r,c.g,c.b);
     viento.push(v);
@@ -72,7 +72,7 @@ export function ribera({escena, altura, distancia, campo, tiempo, reservas}) {
     const h=junco ? entre(.54,1.01) : (.15+.55*manchas)*entre(.64,1.17)*(.47+.53*paso);
     const c=color('#407346').lerp(oliva,.13+.67*manchas)
       .lerp(color('#cb9b4b'),junco?.47:seco).multiplyScalar(entre(.79,1.02));
-    raizActual=[x,y,z];
+    raizActual=[x,y,z];altoActual=h;
     abanico(x,y,z,h,c,junco);
     if(azar()<(junco?.36:.08)) espiga(x,y,z,h*entre(1.05,1.5),c,false);
     if(!junco && campo(x*1.8+6,z*1.8)>.52 && azar()<.22)
@@ -92,6 +92,7 @@ export function ribera({escena, altura, distancia, campo, tiempo, reservas}) {
     sh.fragmentShader=sh.fragmentShader.replace('#include <normal_fragment_begin>', '#include <normal_fragment_begin>\n normal*=faceDirection;');
   };
   if(reservas){
+    g.setAttribute('altoPlanta',new T.Float32BufferAttribute(alturas,1));
     g.setAttribute('raiz',new T.Float32BufferAttribute(raices,3));
     reservas.conectar(g,mat,false);
   }

@@ -31,8 +31,9 @@ function cobertura(zona) {
         uniform vec2 reservas[${valores.length}];
         uniform vec4 foco;
         attribute float zona;
-        ${instancias?'':'attribute vec3 raiz;'}
+        ${instancias?'':'attribute vec3 raiz; attribute float altoPlanta;'}
       `+sh.vertexShader.replace('#include <project_vertex>',`
+        float alturaHoja=${instancias?'forma.x':'altoPlanta'};
         if(zona>.5){
           vec2 r=reservas[int(zona)];
           float total=clamp(r.x+r.y,0.,1.);
@@ -42,6 +43,7 @@ function cobertura(zona) {
           float queda=smoothstep(orden-.08,orden+.08,total);
           float crecimiento=mix(1.,.25+.75*total,verde);
           float alto=mix(.08,crecimiento,mix(queda,1.,verde*.72));
+          alturaHoja*=alto;
           transformed.y=raiz.y+(transformed.y-raiz.y)*alto;
           transformed.xz=mix(raiz.xz,transformed.xz,.36+.64*alto);
           vec3 tono=mix(vec3(.72,.39,.11),vec3(.27,.37,.09),smoothstep(orden-.17,orden+.17,verde));
@@ -49,10 +51,20 @@ function cobertura(zona) {
           vColor.rgb=mix(vColor.rgb,tono*clamp(brillo*3.4,.22,1.35),.73);
         }
         if(foco.w>.5){
+          // Bajar solo lo que se interpone entre el ojo y el animal.
+          // Conservar las hojas bajas y dejar crecer el fondo.
           vec3 eje=normalize(cameraPosition-foco.xyz);
-          vec3 delta=raiz-foco.xyz;
-          float radio=length(delta-eje*max(0.,dot(eje,delta)));
-          transformed=mix(raiz,transformed,smoothstep(.51,1.03,radio));
+          float horizontal=length(eje.xz);
+          vec2 frente=eje.xz/max(.001,horizontal);
+          vec2 delta=raiz.xz-foco.xz;
+          float fondo=dot(delta,frente);
+          float lado=abs(dot(delta,vec2(-frente.y,frente.x)));
+          float peso=smoothstep(.02,.32,horizontal)*smoothstep(-.59,-.14,fondo)*(1.-smoothstep(.5,.96,lado));
+          float limite=max(.092,foco.y-raiz.y-.32+max(0.,fondo-.34)*eje.y/max(.08,horizontal));
+          float h=max(.001,alturaHoja);
+          float escala=mix(1.,min(1.,limite/h),peso);
+          transformed.y=raiz.y+(transformed.y-raiz.y)*escala;
+          transformed.xz=mix(raiz.xz,transformed.xz,.23+.77*escala);
         }
         #include <project_vertex>
       `);
@@ -74,7 +86,7 @@ export function crearRincon(escena,lugar,{densidad=11}={}) {
   const reloj={value:0},brisa={value:0},copas={value:0},amplitudPasto={value:1};
   const entorno={escena,altura,distancia,pradera,campo,tiempo:brisa,lugar,reservas:pasto};
   ribera(entorno);
-  sabana({...entorno,densidad,amplitudPasto});
+  sabana({...entorno,densidad,amplitudPasto,zona});
   const pies=[];
   bosque({...entorno,tiempo:copas,pies})(false);
   const {agua,reflejo}=charca(escena,reloj);
