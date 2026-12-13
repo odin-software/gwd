@@ -70,8 +70,10 @@ export function bosque({escena, altura, distancia, campo, tiempo, lugar}) {
     }
   }
 
+  const pies=[];
   function arbol(x,z,s,nivel) {
     if(distancia(x,z)<.6)return;
+    pies.push({x,z,s,nivel});
     const pie=V(x,altura(x,z)-.13,z), fase=r(0,2*PI);
     const desde=(p,a,d,h)=>p.clone().add(polar(a,d*s,h*s));
     const nudo=desde(pie,fase,.29,1.46);
@@ -137,6 +139,9 @@ export function bosque({escena, altura, distancia, campo, tiempo, lugar}) {
     }
   }
 
+
+
+  const matorrales=[];
   // Sotobosque bajo y discontinuo. Un claro junto a cada resguardo.
   for(let i=0;i<500;i++){
     const x=r(-46,46),z=r(-68,-5);
@@ -146,6 +151,7 @@ export function bosque({escena, altura, distancia, campo, tiempo, lugar}) {
     for(let j=0;j<5;j++){
       const xx=x+cos(j*2.4)*tam*r(.25,1.22),zz=z+sin(j*2.4)*tam*r(.25,1.22);
       const s=tam*r(.48,.92);
+      matorrales.push({x:xx,z:zz,s,tono});
       penacho(V(xx,altura(xx,zz)+s*.37,zz),s,tono,0);
     }
   }
@@ -174,18 +180,99 @@ export function bosque({escena, altura, distancia, campo, tiempo, lugar}) {
     escena.add(mesh);
   }
 
-  const nuevo=eucalipto(-este,norte,altura,tiempo);
-  escena.add(nuevo);
+  // El ejemplar aprobado se conserva en las dos versiones. En el resto
+  // se reutilizan variantes con distinta altura de horquilla y forma de copa.
+  escena.add(eucalipto(-este,norte,altura,tiempo));
+  const nuevos=new T.Group();
+  escena.add(nuevos);
+  const variantes=new Map();
+  for(const {x,z,s,nivel} of pies.slice(1)){
+    const lejos=nivel===0 || Math.abs(x)>39 || z < -62;
+    const id=lejos ? 5+Math.floor(r(0,3)) : Math.floor(r(0,5));
+    if(!variantes.has(id))variantes.set(id,[]);
+    const resguardo=z<-40 && x>8;
+    const entrada=Math.hypot(x-16,z+48)<6;
+    const ejemplar=new T.Object3D();
+    ejemplar.position.set(x,altura(x,z)-.045,z);
+    ejemplar.rotation.y=r(0,2*PI);
+    const ancho=s*r(.73,1.04)*(entrada ? .83 : 1);
+    ejemplar.scale.set(ancho,s*r(.88,1.16),ancho*r(.82,1.15));
+    ejemplar.updateMatrix();
+    const color=C(resguardo?'#b3dacf':'#fffce2').multiplyScalar(r(.74,1.12));
+    variantes.get(id).push({matriz:ejemplar.matrix,color});
+  }
+  for(const [id,grupo] of variantes){
+    const modelo=eucalipto(0,0,()=>0,tiempo,id);
+    for(const pieza of modelo.children){
+      const lote=new T.InstancedMesh(pieza.geometry,pieza.material,grupo.length);
+      grupo.forEach(({matriz,color},i)=>{
+        lote.setMatrixAt(i,matriz);
+        lote.setColorAt(i,color);
+      });
+      lote.castShadow=pieza.castShadow;
+      lote.receiveShadow=pieza.receiveShadow;
+      nuevos.add(lote);
+    }
+  }
+  // Los arbustos se resuelven en un solo lote de ramillas enlazadas.
+  const brotes=lote();
+  for(const {x,z,s,tono} of matorrales){
+    if(Math.hypot(x-16,z+48)<2.5)continue;
+    const base=V(x,altura(x,z)-.06,z);
+    const n=z<-60?9:30;
+    for(let j=0;j<n;j++){
+      const a=j*2.4+r(-.18,.18),d=r(.16,1.06);
+      const raiz=base.clone().add(polar(a,d*.26*s,0));
+      const p=base.clone().add(polar(a,d*s,s*(1.05-d*.48)*r(.57,1.35)));
+      const m=raiz.clone().lerp(p,.63);m.y+=s*.19;
+      const v=polar(a+PI/2,s*r(.11,.24),s*r(-.12,.12));
+      const c=tono.clone().multiplyScalar(r(.62,1.17)*(1+.36*cos(a)));
+      const k=punto(brotes,raiz,c.clone().multiplyScalar(.25));
+      punto(brotes,m.clone().add(v),c);
+      punto(brotes,p,c.clone().lerp(C('#e1c96a'),r(.04,.31)));
+      punto(brotes,m.sub(v),c);
+      brotes.i.push(k,k+1,k+2,k,k+2,k+3);
+    }
+  }
+  const bajo=new T.BufferGeometry();
+  bajo.setAttribute('position',new T.Float32BufferAttribute(brotes.p,3));
+  bajo.setAttribute('color',new T.Float32BufferAttribute(brotes.c,3));
+  bajo.setIndex(brotes.i);
+  const normales=new Float32Array(brotes.p.length);
+  for(let i=1;i<normales.length;i+=3)normales[i]=1;
+  bajo.setAttribute('normal',new T.BufferAttribute(normales,3));
+  const arbustos=new T.Mesh(bajo,originales[2].material);
+  arbustos.receiveShadow=true;
+  nuevos.add(arbustos);
+  // El contacto acompaña el relieve, incluso donde se cruzan las raíces.
+  const contactos=lote();
+  for(const {x,z,s} of pies.slice(1)){
+    const k=punto(contactos,V(x,altura(x,z)+.028,z),C('#ffffff'));
+    for(let j=0;j<12;j++){
+      const a=j*PI/6,xx=x+s*1.05*cos(a),zz=z+s*1.05*sin(a);
+      punto(contactos,V(xx,altura(xx,zz)+.028,zz),C('#000000'));
+      contactos.i.push(k,k+1+(j+1)%12,k+1+j);
+    }
+  }
+  const huellas=new T.BufferGeometry();
+  huellas.setAttribute('position',new T.Float32BufferAttribute(contactos.p,3));
+  huellas.setAttribute('color',new T.Float32BufferAttribute(contactos.c,3));
+  huellas.setIndex(contactos.i);
+  nuevos.add(new T.Mesh(huellas,new T.ShaderMaterial({
+    transparent:true,depthWrite:false,vertexColors:true,
+    vertexShader:'varying float a; void main(){a=color.r; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+    fragmentShader:'varying float a; void main(){gl_FragColor=vec4(.12,.08,.04,.69*a);}'
+  })));
   return anterior=>{
-    nuevo.visible=!anterior;
-    originales.forEach((m,i)=>m.geometry.setDrawRange(anterior?0:finAnterior[i],Infinity));
+    nuevos.visible=!anterior;
+    originales.forEach((m,i)=>{m.visible=anterior;m.geometry.setDrawRange(finAnterior[i],Infinity)});
   };
 }
 
-// Árbol de la ribera. Coordenadas locales en metros desde el cuello de la raíz.
-function eucalipto(x,z,altura,tiempo){
+function eucalipto(x,z,altura,tiempo,modelo=-1){
+  const unico=modelo<0, fondo=modelo>=5;
   const {sin,cos,PI}=Math, V=(...v)=>new T.Vector3(...v), C=c=>new T.Color(c);
-  let semilla=938;
+  let semilla=unico?938:941+modelo*7103;
   const r=(a=0,b=1)=>a+(b-a)*(semilla=semilla*16807%2147483647)/2147483647;
   const arbol=new T.Group(), nivel=altura(x,z);
   arbol.position.set(x,nivel,z);
@@ -197,8 +284,12 @@ function eucalipto(x,z,altura,tiempo){
   }
   // Anillos perpendiculares al eje. Las estrías siguen la curva de la rama.
   function rama(camino,ancho,fin,caras=8,raiz=false){
+    if(!unico){
+      caras=Math.min(caras,fondo?4:7);
+      if(fondo && ancho<.035)return;
+    }
     const curva=new T.CatmullRomCurve3(camino);
-    const n=(camino.length-1)*(caras>10?5:2);
+    const n=(camino.length-1)*(unico?(caras>10?5:2):1);
     const marco=curva.computeFrenetFrames(n,false);
     const fase=r(0,6.28);
     for(let i=0;i<=n;i++){
@@ -219,7 +310,7 @@ function eucalipto(x,z,altura,tiempo){
       }
     }
   }
-  for(let i=0;i<8;i++){
+  for(let i=0;i<(fondo?0:unico?8:4);i++){
     const a=i*2.4,l=r(.65,1.25),u=cos(a)*l,w=sin(a)*l;
     rama([V(-.04,.46,0),V(u*.38,.16,w*.42),V(u*.68,.055,w*.61),
       V(u,altura(x+u,z+w)-nivel-.045,w)],.19,.025,9,true);
@@ -229,19 +320,20 @@ function eucalipto(x,z,altura,tiempo){
 
   // Cada penacho agrupa ramillas con hojas estrechas y algo caídas.
   function penacho(p,s,tono){
-    for(let j=0;j<53;j++){
+    for(let j=0;j<(unico?53:fondo?7:18);j++){
       const a=r(0,PI*2),l=s*Math.sqrt(r()),h=r(-.44,.59)*s;
       const u=cos(a),w=sin(a);
       const centro=p.clone().add(V(u*l,h-.21*l,w*l*.87));
       const luz=T.MathUtils.clamp(.45+.5*h/s+.22*u-.2*w+r(-.14,.14),0,1);
       const color=C('#254a3b').lerp(tono,luz).lerp(C('#cdd875'),luz**4*.69);
       const ang=r(-.85,.85)+a;
-      for(let k=0;k<10;k++){
-        const theta=ang+r(-1.35,1.35),len=r(.22,.52)*s;
+      for(let k=0;k<(unico?10:fondo?4:7);k++){
+        const escala=unico?1:fondo?1.8:1.31;
+        const theta=ang+r(-1.35,1.35),len=r(.22,.52)*s*escala;
         const origen=centro.clone().add(V(r(-.1,.1),r(-.06,.08),r(-.1,.1)));
         const extremo=origen.clone().add(V(cos(theta)*len,-len*r(.28,1.18),sin(theta)*len));
         const mitad=origen.clone().lerp(extremo,.43);mitad.y+=len*.2;
-        const lado=V(-sin(theta),r(-.46,.46),cos(theta)).multiplyScalar(r(.04,.084)*s);
+        const lado=V(-sin(theta),r(-.46,.46),cos(theta)).multiplyScalar(r(.04,.084)*s*escala*(unico?1:1.18));
         const c=color.clone().multiplyScalar(r(.66,1.29)),v=.025+.018*l;
         const id=punto(hojas,origen,c,v);
         punto(hojas,mitad.clone().add(lado),c,v+.005);
@@ -254,10 +346,16 @@ function eucalipto(x,z,altura,tiempo){
   // Las horquillas se dibujan individualmente para dejar ventanas entre copas.
   function brazo(inicio,via,ancho,s){
     const camino=[inicio,...via.map(p=>V(...p))];
+    if(!unico){
+      // Sólo el extremo es libre. Los nudos compartidos siguen unidos.
+      const extremo=camino.at(-1);
+      extremo.x+=r(-.63,.63);extremo.y+=r(-.48,.82);extremo.z+=r(-.4,.4);
+      s*=r(.78,1.21);
+    }
     rama(camino,ancho,.028,ancho>.12?16:9);
     const tono=C('#547d49').lerp(C('#8faa59'),r());
     const punta=camino.at(-1);
-    for(let i=0;i<6;i++){
+    for(let i=0;i<(unico?6:fondo?4:5);i++){
       const a=i*2.4+r(-.45,.45),l=r(.46,1.31)*s;
       const p=punta.clone().add(V(cos(a)*l,r(-.14,.91)*s,sin(a)*l));
       const arranque=i%3?punta:camino.at(-2);
@@ -279,6 +377,7 @@ function eucalipto(x,z,altura,tiempo){
   rama([V(-1.56,3.13,.12),V(-1.24,3.27,.24),V(-1.09,3.54,.29)],.027,.004,5);
   rama([V(.77,3.43,.17),V(1.02,3.78,.44),V(.99,4.08,.47),V(1.22,4.34,.52)],.06,.007,6);
   rama([V(.99,4.08,.47),V(.87,4.27,.51),V(.88,4.46,.56)],.024,.004,5);
+  if(unico){
   // Sombra de contacto sobre el relieve al pie de la corteza.
   const suelo=new T.PlaneGeometry(2.7,2.7,32,32);
   suelo.rotateX(-Math.PI/2);
@@ -290,11 +389,25 @@ function eucalipto(x,z,altura,tiempo){
     fragmentShader:'varying vec2 p;void main(){gl_FragColor=vec4(.13,.08,.04,.64*(1.-smoothstep(.2,1.28,length(p))));}'
   });
   arbol.add(new T.Mesh(suelo,contacto));
+  }
   for(const l of [tronco,hojas]){
     const g=new T.BufferGeometry();
     g.setAttribute('position',new T.Float32BufferAttribute(l.p,3));
     g.setAttribute('color',new T.Float32BufferAttribute(l.c,3));
-    g.setIndex(l.i);g.computeVertexNormals();
+    g.setIndex(l.i);
+    if(!unico){
+      const pos=g.attributes.position;
+      const apertura=[.83,1.12,.94,1.19,.91,1.05,.9,1.16][modelo];
+      const giro=[.18,-.13,.06,-.19,.17,-.12,.12,.17][modelo];
+      for(let i=0;i<pos.count;i++){
+        const y=pos.getY(i), t=T.MathUtils.smoothstep(y,.4,5);
+        const fino=.7+.3*t;
+        pos.setX(i,pos.getX(i)*apertura*fino+giro*t*y);
+        pos.setZ(i,pos.getZ(i)*fino);
+        pos.setY(i,y+(.98-apertura)*t*3.1);
+      }
+    }
+    g.computeVertexNormals();
     const mat=new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide});
     if(l===hojas){
       g.setAttribute('brisa',new T.Float32BufferAttribute(l.v,1));
@@ -302,7 +415,7 @@ function eucalipto(x,z,altura,tiempo){
         sh.uniforms.t=tiempo;
         sh.vertexShader='uniform float t; attribute float brisa;\n'+sh.vertexShader
           .replace('#include <defaultnormal_vertex>','vec3 transformedNormal=normalMatrix*vec3(0.,1.,0.);')
-          .replace('#include <begin_vertex>', 'vec3 transformed=position; transformed.x+=brisa*(sin(position.x*1.6+position.z-t*1.5)+0.35*sin(position.z*3.1-t*2.4));');
+          .replace('#include <begin_vertex>', 'vec3 transformed=position; float fase=0.;\n#ifdef USE_INSTANCING\n fase=instanceMatrix[3].x*.81+instanceMatrix[3].z;\n#endif\n transformed.x+=brisa*(sin(position.x*1.6+position.z+fase-t*1.5)+0.35*sin(position.z*3.1-t*2.4));');
         sh.fragmentShader=sh.fragmentShader.replace('#include <normal_fragment_begin>', '#include <normal_fragment_begin>\n normal*=faceDirection;');
       };
     }

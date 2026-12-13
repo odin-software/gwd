@@ -21,9 +21,12 @@ svg{display:block;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap
 .sitio{pointer-events:none;transform:translate(-50%,-50%);padding:4px 8px;font-size:12px;font-weight:520;text-align:center}
 @media(max-width:550px){button{font-size:13px;padding:11px 9px}.sitio{font-size:10px;padding:3px 5px}}
 @media(max-width:350px){button{padding:10px 6px}}
+#refugio{position:fixed;top:15px;left:15px;background:#15241ee6;border:1px solid #fff5}
+#refugio[aria-pressed=true]{background:#fff1cc}
 </style>
 <div id="estado" role="status">Preparando el paisaje…</div>
 <div id="sitios" hidden></div>
+<button id="refugio" data-vista="resguardo" hidden>Resguardo</button>
 <button id="antes" hidden aria-pressed="false">Ver anterior</button>
 <nav hidden aria-label="Vistas del paisaje">
 <button data-vista="general">Mirador</button>
