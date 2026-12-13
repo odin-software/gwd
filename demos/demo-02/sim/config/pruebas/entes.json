@@ -1,7 +1,6 @@
 {
  "paso_segundos": 15,
  "reinicio_hora": 2,
- "noche_si_sol_bajo_de": -2,
  "entes": [
   {
    "nombre": "uno",
@@ -12,7 +11,7 @@
    "pedir": {"desde": 28, "dura_minutos": 2},
    "margen_para_cambiar": 1,
    "lista": [
-    {"tipo": "resguardarse", "sitio": "cueva", "de_noche": true},
+    {"tipo": "resguardarse", "sitio": "cueva", "cuando": [{"dato": "sol_altura", "menos_de": -2}]},
     {"tipo": "no_andar_frio", "nombre": "tiene_frio", "bajo_de": 30, "sin_sol_se_queda_en": "cueva"},
     {"tipo": "no_pasarse_de_calor", "nombre": "tiene_calor", "empieza_a": 38, "baja_hasta": 33},
     {"tipo": "lo_demas", "a_gusto": [30, 37], "tras_a_gusto_minutos": 45, "fuera_minutos": [10, 60]}
@@ -28,7 +27,7 @@
    "pedir": {"desde": 25, "dura_minutos": 0},
    "margen_para_cambiar": 0,
    "lista": [
-    {"tipo": "resguardarse", "sitio": "cueva", "de_noche": true, "con_lluvia": true},
+    {"tipo": "resguardarse", "sitio": "cueva", "cuando": [{"dato": "sol_altura", "menos_de": -2}, {"dato": "lluvia", "mas_de": 0}]},
     {"tipo": "no_pasarse_de_calor", "empieza_a": 36, "baja_hasta": 31},
     {"tipo": "ceder", "dura_minutos": 3, "no_vuelve_a_pedir_minutos": 20},
     {"tipo": "no_andar_frio", "bajo_de": 27, "sin_sol_se_queda_en": "cueva"},
@@ -45,7 +44,7 @@
    "pedir": {"desde": 22, "dura_minutos": 1},
    "margen_para_cambiar": 0.5,
    "lista": [
-    {"tipo": "resguardarse", "sitio": "cueva", "de_noche": true, "con_lluvia": true},
+    {"tipo": "resguardarse", "sitio": "cueva", "cuando": [{"dato": "sol_altura", "menos_de": -2}, {"dato": "lluvia", "mas_de": 0}]},
     {"tipo": "no_pasarse_de_calor", "empieza_a": 35, "baja_hasta": 30},
     {"tipo": "no_andar_frio", "bajo_de": 26, "sin_sol_se_queda_en": "cueva"},
     {"tipo": "ceder", "dura_minutos": 1, "no_vuelve_a_pedir_minutos": 5},

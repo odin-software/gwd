@@ -1,5 +1,4 @@
 {
- "noche_si_sol_bajo_de": 0,
  "clases": {
   "ualabi": {
    "cuerpo_dos_tercios_minutos": 30,
@@ -9,7 +8,7 @@
    "lista": [
     {"tipo": "no_pasarse_de_calor", "empieza_a": 40, "baja_hasta": 36, "hace": "descansa"},
     {"tipo": "comer", "nombre": "comer_urgente", "energia_bajo_de": 0.3, "hasta": 0.4, "come": ["verde", "seco"], "minimo_kg": 0.2, "hace": "descansa"},
-    {"tipo": "resguardarse", "sitio": "resguardo", "de_dia": true, "hace": "se_resguarda"},
+    {"tipo": "resguardarse", "sitio": "resguardo", "cuando": [{"dato": "sol_altura", "mas_de": 0}], "hace": "se_resguarda"},
     {"tipo": "ceder", "dura_minutos": 10, "no_vuelve_a_pedir_minutos": 60, "hace": "descansa"},
     {"tipo": "comer", "energia_bajo_de": 0.7, "hasta": 1, "come": ["verde", "seco"], "minimo_kg": 0.2, "hace": "descansa"},
     {"tipo": "lo_demas", "hace": "descansa"}
@@ -28,7 +27,7 @@
    "pedir": {"energia_desde": 0.3, "dura_minutos": 10},
    "margen_para_cambiar": 0,
    "lista": [
-    {"tipo": "resguardarse", "sitio": "orilla", "de_noche": true, "hace": "se_resguarda"},
+    {"tipo": "resguardarse", "sitio": "orilla", "cuando": [{"dato": "sol_altura", "menos_de": 0}], "hace": "se_resguarda"},
     {"tipo": "no_pasarse_de_calor", "empieza_a": 40, "baja_hasta": 36, "hace": "descansa"},
     {"tipo": "ceder", "dura_minutos": 10, "no_vuelve_a_pedir_minutos": 60, "hace": "descansa"},
     {"tipo": "comer", "energia_bajo_de": 0.7, "hasta": 1, "come": ["verde"], "minimo_kg": 0.2, "hace": "descansa"},

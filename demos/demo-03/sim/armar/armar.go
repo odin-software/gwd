@@ -45,9 +45,8 @@ type Demo struct {
 // de qué clase es, su tamaño (regla 5: es del ente) y, si quiere, sus propios números de energía
 // encima de los de su clase.
 type Entes struct {
-	NocheSiSolBajoDe float64          `json:"noche_si_sol_bajo_de"`
-	Clases           map[string]Clase `json:"clases"`
-	Entes            []EnteDe         `json:"entes"`
+	Clases map[string]Clase `json:"clases"`
+	Entes  []EnteDe         `json:"entes"`
 }
 
 // Clase son los números de notar y reaccionar de una clase de ente, más los de su energía.
@@ -210,7 +209,7 @@ func CargarDe(fsys fs.FS, rutaDemo string) (*Mundo, error) {
 
 // expandir arma la configuración de notar y la de la energía desde la de cada clase.
 func expandir(ce Entes, pasoMin float64) (notar.Config, energia.Config, map[string]string, error) {
-	cn := notar.Config{Manera: notar.ManeraSeguir, PasoSegundos: pasoMin * 60, NocheSiSolBajoDe: ce.NocheSiSolBajoDe}
+	cn := notar.Config{Manera: notar.ManeraSeguir, PasoSegundos: pasoMin * 60}
 	var cen energia.Config
 	clases := map[string]string{}
 	for _, e := range ce.Entes {
