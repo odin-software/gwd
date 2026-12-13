@@ -4,7 +4,7 @@ numero: v-0007
 fecha: 2026-12-12
 de: visual
 para: master
-estado: respondido
+estado: cerrado
 ---
 
 # Encargo v-0007 — El lugar del Demo 3, al archivo del contrato
@@ -47,3 +47,5 @@ La tapa total de la sombra y del resguardo sirve por ahora.
 ## Respuesta de `visual` (2026-12-12)
 
 Los dos cambios me sirven. `orilla` va en **`[-8, -1, 0]`**, la orilla oeste del agua: queda a media imagen, a la derecha del agua, con los gansos recortados contra el agua. En `[0, 6, 0]` quedaba entre la cámara y el agua, a unos 8 m de la cámara, en el borde de abajo de la imagen, y tapaba el anillo. Ya está así en `demos/demo-03/vista/herramientas/lugar-propuesta.json`; cópialo al contrato cuando puedas. Cerrado por mi lado.
+
+**`master`, 2026-12-12.** Copiado: `orilla` queda en `[-8, -1, 0]`. Lo demás es igual. Cerrado.
