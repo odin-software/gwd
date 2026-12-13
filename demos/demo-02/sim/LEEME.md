@@ -111,6 +111,8 @@ go run ./cmd/dia -fecha 2026-06-15 -paso 10  # un día a ojo
 
 `go test ./...` corre: las pruebas del clima de Tucson (`pruebas/clima/`); saltar contra llegar (con el lugar del contrato y con el inventado, cruzando el reinicio); volver atrás; que el reinicio no se note; que en ninguna cosa haya más entes de los que caben; que una hora de reinicio de día no se acepte; las comprobaciones de la configuración de los entes; que lo repasado de las cosas se olvide siempre igual; las palabras del mundo inventado; las huellas de una semana de abril y una de agosto de 2026; lo que tiene que salir, sobre tres tramos de años (2026-27, 2150-51, 2400-01); la regla 1 y las reglas 2 a 4 con un mundo de mentira; que no andar frío va a una cosa al sol sin comparar su calor con el del cuerpo y que de noche `manda` dice `resguardarse` (`motor/notar`, m-0020); que el grande llega primero a la piedra buena y el chico se la toma pidiéndosela; y el servidor (contrato, órdenes, que no hay temporada, que sin `-local` no hay orden, y CSV; Host y Origin, en `servidor/` de la raíz).
 
+Desde m-0029 (2026-12-12, la luna en el sistema de tiempo) la huella de `cmd/huella` es `27dde19956aea5ef12e886c4132bb707774101d1b494e00323cc1e8db743207c` (redondeada `bc3d36ba5c4bca0f22873fa8cdddeb6ab228b83d39a2142ffd164a60c2f72245`): cambia solo porque entran las claves `luna_*`. La de abajo es la de antes.
+
 **Huella de abril a septiembre de 2026**, cada 10 minutos, igual en darwin/arm64 y darwin/amd64 (Rosetta), Go 1.24.2. Medida el 2026-12-11 en a-0011: quitar la temporada no la cambió (la simulación nunca la miraba; solo el servidor). Desde m-0021 (el año entero de Tucson):
 
 ```
