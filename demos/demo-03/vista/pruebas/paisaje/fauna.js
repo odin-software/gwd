@@ -1,5 +1,5 @@
 import * as T from 'three';
-import {ualabi} from '../ualabi/ualabi.js';
+import {ualabi} from '../../ualabi.js';
 
 // Tres composiciones de estudio, independientes de la jornada simulada.
 // El modelo de referencia representa al mayor. Se conserva la proporción

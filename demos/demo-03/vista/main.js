@@ -1,10 +1,12 @@
 // La vista del Demo 3: el rincón de Fogg Dam con la simulación viva (estado y flujo, servidos por
 // gwd en /demos/demo-3/). El pasto sale de `verde` y `seco` de cada mata; los entes se ponen en la
-// cosa donde están (`donde`). El cielo, la luz de noche y los animales son provisionales.
+// cosa donde están (`donde`). El cielo, la luz de noche y los gansos son provisionales.
 
+import { observador } from './observador.js';
+import { ualabi } from './ualabi.js';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { crearRincon, crearEnte, OJO, MIRA } from './escena.js';
+import { crearRincon, crearGanso, OJO, MIRA } from './escena.js';
 
 const $ = (id) => document.getElementById(id);
 const P = new URLSearchParams(location.search);
@@ -65,24 +67,42 @@ function luz(d) {
 
 // Los entes: uno por nombre; caminan al sitio de su cosa.
 const entes = new Map();
+if (P.get('panel') === '0') $('caja').hidden = true;
+const seguimiento = local ? observador(camara, controles, entes, pasto) : null;
 function ponerEntes(d) {
   const porCosa = {};
   for (const e of d.entes) (porCosa[e.donde] ??= []).push(e);
   for (const e of d.entes) {
     let v = entes.get(e.nombre);
     if (!v) {
-      v = { malla: crearEnte(e.clase), meta: null };
-      const t = Math.min(1.15, Math.max(0.6, e.tamano / 20));
-      v.malla.scale.setScalar(e.clase === 'ganso' ? Math.min(1.1, Math.max(0.8, e.tamano / 3)) : t);
+      if (e.clase === 'ualabi') {
+        const modelo = ualabi(), escala = Math.cbrt(e.tamano / 20);
+        const malla = new THREE.Group();
+        malla.add(modelo.animal);
+        malla.scale.setScalar(escala);
+        v = { malla, modelo, altura: .31 * escala, fase: entes.size * .39,
+          pesos: {comer:0, descansar:0, pedir:0, saltar:0, andar:0} };
+      } else {
+        const malla = crearGanso();
+        malla.scale.setScalar(Math.min(1.1, Math.max(.8,e.tamano/3)));
+        v = { malla, altura: .43 * malla.scale.x };
+      }
       v.malla.visible = false;
       escena.add(v.malla); entes.set(e.nombre, v);
     }
     const lista = porCosa[e.donde];
     const meta = e.donde === 'fuera' ? null : sitioDe(e.donde, lista.indexOf(e), lista.length);
     if (!meta) { v.malla.visible = false; v.meta = null; continue; }
-    if (!v.malla.visible) { v.malla.position.copy(meta); v.malla.visible = true; }
+    if (!v.malla.visible || reloj?.pausado && !v.meta?.equals(meta)) { v.malla.position.copy(meta); v.malla.visible = true; v.iniciado = false; }
+    if (!v.meta || !v.meta.equals(meta)) {
+      v.marcha = meta.distanceTo(v.malla.position) < 1.5 ? 'andar' : 'saltar';
+    }
     v.meta = meta;
+    v.accion = {come:'comer', descansa:'descansar', se_resguarda:'descansar', pide:'pedir'}[e.hace];
   }
+  const presentes = new Set(d.entes.map(e => e.nombre));
+  for (const [nombre, v] of entes) if (!presentes.has(nombre)) v.malla.visible = false;
+  seguimiento?.listar();
 }
 
 let ultimo = null, reloj = null;
@@ -108,6 +128,9 @@ function texto() {
   $('taller').textContent = lineas.join('\n');
 }
 
+function tam() { render.setSize(innerWidth, innerHeight, false); camara.aspect = innerWidth / innerHeight; camara.updateProjectionMatrix(); }
+addEventListener('resize', tam); tam();
+
 seguir(await (await fetch(`${base}/estado`)).json());
 new EventSource(`${base}/flujo?cada=250`).onmessage = (e) => seguir(JSON.parse(e.data));
 
@@ -123,10 +146,6 @@ if (local) {
   $('ritmo').onchange = (e) => orden({ orden: 'ritmo', valor: Number(e.target.value) });
   $('ir').onclick = () => { const f = $('fecha').value, h = $('hora').value || '07:00'; if (f) orden({ orden: 'ir_a', momento: `${f}T${h}` }); };
 }
-if (P.get('panel') === '0') $('caja').hidden = true;
-
-function tam() { render.setSize(innerWidth, innerHeight, false); camara.aspect = innerWidth / innerHeight; camara.updateProjectionMatrix(); }
-addEventListener('resize', tam); tam();
 const t0 = performance.now();
 let antes = t0;
 render.setAnimationLoop((ahora) => {
@@ -134,9 +153,25 @@ render.setAnimationLoop((ahora) => {
   for (const v of entes.values()) {
     if (!v.meta || !v.malla.visible) continue;
     const falta = v.meta.clone().sub(v.malla.position); falta.y = 0;
-    const paso = Math.min(falta.length(), dt * 2.5 * Math.max(1, (reloj?.ritmo ?? 1) / 60));
-    if (paso > 0.001) { v.malla.position.addScaledVector(falta.normalize(), paso); v.malla.rotation.y = Math.atan2(falta.x, falta.z); }
+    const velocidad = v.modelo ? (v.marcha === 'andar' ? .22/1.08 : .78/.64) * v.malla.scale.x : 2.5;
+    const ritmo = Math.max(1, (reloj?.ritmo ?? 1) / 60);
+    const paso = reloj?.pausado ? 0 : Math.min(falta.length(), dt * velocidad * ritmo);
+    if (paso > 0) {
+      v.malla.position.addScaledVector(falta.normalize(), paso);
+      v.malla.rotation.y = v.modelo ? Math.atan2(falta.z,-falta.x) : Math.atan2(falta.x,falta.z);
+    }
+    if (v.modelo) {
+      const accion = paso > 0 ? v.marcha : v.accion;
+      if (v.iniciado && reloj?.pausado && falta.length() > 0) continue;
+      const mezcla = v.iniciado ? 1 - Math.exp(-dt*6) : 1;
+      for (const a in v.pesos) v.pesos[a] += (Number(a===accion)-v.pesos[a])*mezcla;
+      v.iniciado = true;
+      if (!reloj?.pausado) v.fase += dt * (paso > .001 ? Math.min(ritmo, 2) : 1);
+      v.modelo.animar(v.fase,v.pesos);
+    }
   }
+  seguimiento?.actualizar();
+  render.toneMappingExposure = seguimiento?.activo() ? 2.25 : 1.2;
   pasto.actualizar((ahora - t0) / 1000, camara.position);
   render.render(escena, camara);
 });

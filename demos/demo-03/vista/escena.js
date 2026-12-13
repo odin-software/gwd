@@ -1,5 +1,5 @@
 // El rincón del Demo 3 armado desde lugar.json: el suelo, el agua, el pasto de cada mata y, por
-// ahora provisionales, los árboles de la sombra, el borde del bosque y los animales de escala.
+// ahora provisionales, los árboles de la sombra, el borde del bosque y el ganso de escala.
 // Ejes: contrato x al este, y al norte; escena x al este, z al sur (norte -Z), arriba +Y.
 
 import * as THREE from 'three';
@@ -103,21 +103,14 @@ export function crearRincon(escena, lugar, { densidad = 11 } = {}) {
   return { pasto, sitioDe };
 }
 
-// Provisional: un ualabí y un ganso de formas simples, solo para escala y para ver dónde está cada uno.
-export function crearEnte(clase) {
+// Modelo provisional del ganso.
+export function crearGanso() {
   const g = new THREE.Group();
-  if (clase === 'ganso') {
-    const b = new THREE.MeshLambertMaterial({ color: '#e8e6e0' }), n = new THREE.MeshLambertMaterial({ color: '#1b1b1d' });
-    const cuerpo = new THREE.Mesh(new THREE.CapsuleGeometry(0.13, 0.25, 4, 8), b); cuerpo.rotation.x = Math.PI / 2; cuerpo.position.y = 0.42; g.add(cuerpo);
-    const cuello = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.05, 0.35, 6), n); cuello.position.set(0, 0.68, 0.2); g.add(cuello);
-    const cab = new THREE.Mesh(new THREE.SphereGeometry(0.06, 8, 6), n); cab.position.set(0, 0.86, 0.22); g.add(cab);
-    const patas = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.3, 0.03), new THREE.MeshLambertMaterial({ color: '#c96a3a' })); patas.position.y = 0.15; g.add(patas);
-  } else {
-    const m = new THREE.MeshLambertMaterial({ color: '#8a7660' });
-    const cuerpo = new THREE.Mesh(new THREE.CapsuleGeometry(0.17, 0.3, 4, 8), m); cuerpo.position.y = 0.38; cuerpo.rotation.x = 0.5; g.add(cuerpo);
-    const cab = new THREE.Mesh(new THREE.SphereGeometry(0.09, 8, 6), m); cab.position.set(0, 0.68, 0.12); g.add(cab);
-    const cola = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.05, 0.6, 6), m); cola.position.set(0, 0.12, -0.3); cola.rotation.x = 1.3; g.add(cola);
-  }
+  const b = new THREE.MeshLambertMaterial({ color: '#e8e6e0' }), n = new THREE.MeshLambertMaterial({ color: '#1b1b1d' });
+  const cuerpo = new THREE.Mesh(new THREE.CapsuleGeometry(0.13, 0.25, 4, 8), b); cuerpo.rotation.x = Math.PI / 2; cuerpo.position.y = 0.42; g.add(cuerpo);
+  const cuello = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.05, 0.35, 6), n); cuello.position.set(0, 0.68, 0.2); g.add(cuello);
+  const cab = new THREE.Mesh(new THREE.SphereGeometry(0.06, 8, 6), n); cab.position.set(0, 0.86, 0.22); g.add(cab);
+  const patas = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.3, 0.03), new THREE.MeshLambertMaterial({ color: '#c96a3a' })); patas.position.y = 0.15; g.add(patas);
   g.traverse((o) => { o.castShadow = true; });
   return g;
 }

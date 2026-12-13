@@ -11,6 +11,12 @@
   #controles { display: flex; gap: 6px; margin-bottom: 6px; font: 12px system-ui, sans-serif; color: #eef1f5; align-items: center; }
   #controles button, #controles select, #controles input { font: inherit; }
   #taller { margin: 0; color: #eef1f5; font: 11px/1.45 ui-monospace, Menlo, monospace; white-space: pre; }
+  #observador:not([hidden]) { position:fixed; top:12px; left:50%; transform:translateX(-50%); display:flex; gap:3px; padding:5px; background:#15241ef0; border:1px solid #fff4; border-radius:28px; white-space:nowrap; }
+  #observador :is(button,select) { font:14px system-ui; color:#fff9e8; background:transparent; border:0; border-radius:22px; padding:10px 12px; cursor:pointer; }
+  #observador option { background:#15241e; }
+  #observador [aria-pressed=true], #observador #volver { background:#fff1cc; color:#222c23; }
+  #caja { max-width:calc(100vw - 46px); max-height:44vh; overflow:auto; }
+  @media(max-width:470px){#observador :is(button,select){font-size:12px;padding:11px 6px}}
 </style>
 <script type="importmap">
 { "imports": {
@@ -22,6 +28,12 @@
 </head>
 <body>
 <canvas id="lienzo"></canvas>
+<nav id="observador" aria-label="Cámara del taller" hidden>
+  <select id="animal" aria-label="Seguir animal"><option value="">Seguir animal</option></select>
+  <button id="despejar" aria-pressed="true" title="Apartar el pasto que tapa al animal" hidden>Despejar</button>
+  <button id="datos">Datos</button>
+  <button id="volver" hidden>Volver</button>
+</nav>
 <div id="caja">
   <div id="controles" hidden>
     <button id="pausa" type="button">pausa</button>

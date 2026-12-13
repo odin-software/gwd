@@ -1,0 +1,111 @@
+import * as THREE from 'three';
+
+// El seguimiento pertenece al navegador. No envía órdenes al reloj.
+export function observador(camara, controles, entes, pasto) {
+  const $ = id => document.getElementById(id);
+  const selector = $('animal'), volver = $('volver'), despejar = $('despejar');
+  const botonDatos = $('datos');
+  const canvas = controles.domElement;
+  const foco = new THREE.Vector3(), anterior = new THREE.Vector3();
+  const opciones = new Map();
+  let elegido = null, origen = null, inicio = null;
+  $('observador').hidden = false;
+  const solicitado = new URLSearchParams(location.search).get('seguir');
+  let pendiente = solicitado;
+  function datos(mostrar) {
+    $('caja').hidden = !mostrar;
+    botonDatos.setAttribute('aria-pressed', mostrar);
+  }
+  datos(!$('caja').hidden);
+  botonDatos.onclick = () => datos($('caja').hidden);
+
+  function cambiar(nombre) {
+    const v = entes.get(nombre);
+    pendiente = null;
+    if (!v?.malla.visible) {
+      if (origen) {
+        camara.position.copy(origen.ojo);
+        controles.target.copy(origen.centro);
+        controles.enablePan = origen.pan;
+        controles.minDistance = origen.min;
+        controles.maxDistance = origen.max;
+        controles.maxPolarAngle = origen.polar;
+        datos(origen.datos);
+      }
+      origen = elegido = null;
+      selector.value = '';
+      pasto.despejar(null);
+    } else {
+      if (!origen) {
+        origen = {ojo: camara.position.clone(), centro: controles.target.clone(), datos: !$('caja').hidden,
+          pan: controles.enablePan, min: controles.minDistance, max: controles.maxDistance, polar: controles.maxPolarAngle};
+        datos(false);
+      }
+      elegido = v;
+      selector.value = nombre;
+      controles.enablePan = false;
+      controles.minDistance = 1.25;
+      controles.maxDistance = 18;
+      controles.maxPolarAngle = Math.PI * .48;
+      anterior.copy(v.malla.position);
+      controles.target.copy(anterior);
+      controles.target.y += v.altura;
+      const distancia = Math.max(2.65, 2.85 / camara.aspect) * Math.max(.86, v.malla.scale.x);
+      camara.position.set(.19, .52, -.83);
+      if (!v.modelo) camara.position.set(.83, .52, .19);
+      camara.position.applyQuaternion(v.malla.quaternion).multiplyScalar(distancia).add(controles.target);
+    }
+    volver.hidden = despejar.hidden = !elegido;
+    controles.update();
+    actualizar();
+  }
+  function actualizar() {
+    if (!elegido) return;
+    if (!elegido.malla.visible) return cambiar('');
+    foco.subVectors(elegido.malla.position, anterior);
+    camara.position.add(foco);
+    controles.target.add(foco);
+    anterior.copy(elegido.malla.position);
+    pasto.despejar(despejar.getAttribute('aria-pressed') === 'true' ? controles.target : null);
+  }
+  function listar() {
+    for (const [nombre, v] of entes) {
+      if (!opciones.has(nombre)) {
+        const op = new Option(nombre.replace('ualabi-', 'Ualabí ').replace('ganso-', 'Ganso '), nombre);
+        selector.add(op);
+        opciones.set(nombre, op);
+      }
+      opciones.get(nombre).disabled = !v.malla.visible;
+    }
+    if (pendiente && entes.get(pendiente)?.malla.visible) cambiar(pendiente);
+    actualizar();
+  }
+  selector.onchange = () => cambiar(selector.value);
+  volver.onclick = () => cambiar('');
+  despejar.onclick = () => {
+    despejar.setAttribute('aria-pressed', despejar.getAttribute('aria-pressed') !== 'true');
+    actualizar();
+  };
+  window.addEventListener('keydown', e => { if (e.key === 'Escape' && elegido) cambiar(''); });
+  // Dar un margen de toque a las siluetas pequeñas sin confundir el giro con un clic.
+  canvas.addEventListener('pointerdown', e => {
+    inicio = e.isPrimary && e.button === 0 ? {x:e.clientX, y:e.clientY} : null;
+  });
+  canvas.addEventListener('pointercancel', () => { inicio = null; });
+  canvas.addEventListener('pointerup', e => {
+    if (!inicio || Math.hypot(e.clientX-inicio.x, e.clientY-inicio.y)>5) return;
+    inicio = null;
+    let cerca = 24, nombre;
+    for (const [id, v] of entes) {
+      if (!v.malla.visible) continue;
+      foco.copy(v.malla.position);
+      foco.y += v.altura;
+      foco.project(camara);
+      if (Math.abs(foco.z)>1) continue;
+      const d = Math.hypot((foco.x+1)*innerWidth/2-e.clientX,(1-foco.y)*innerHeight/2-e.clientY);
+      if (d<cerca) { cerca=d; nombre=id; }
+    }
+    if (nombre && entes.get(nombre)!==elegido) cambiar(nombre);
+  });
+  return { listar, actualizar, activo: () => !!elegido };
+}

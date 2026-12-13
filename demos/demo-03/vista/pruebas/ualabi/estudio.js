@@ -1,5 +1,5 @@
 import * as T from 'three';
-import {ualabi} from './ualabi.js';
+import {ualabi} from '../../ualabi.js';
 const escena=new T.Scene(),cam=new T.OrthographicCamera(-1,1,1,-1,.01,30);
 const render=new T.WebGLRenderer({antialias:true});
 render.shadowMap.enabled=true;

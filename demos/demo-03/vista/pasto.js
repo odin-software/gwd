@@ -231,6 +231,7 @@ export function crearPasto({ matas, ojo, semilla = 7, densidad = 9, region, acep
     uTipo: { value: new Array(MAX_MATAS).fill(0) },
     uTiempo: { value: 0 },
     uOjo: { value: ojo.clone() },
+    uFoco: { value: new THREE.Vector4() },
     uAnchoLejos: { value: 1 / 14 },
     uBrillo: { value: 1.12 },
     // Colores (sRGB medidos en las fotos; THREE.Color los pasa a lineal).
@@ -247,9 +248,20 @@ export function crearPasto({ matas, ojo, semilla = 7, densidad = 9, region, acep
   const mat = new THREE.MeshLambertMaterial({ side: THREE.DoubleSide });
   mat.onBeforeCompile = (sh) => {
     Object.assign(sh.uniforms, uniforms);
-    sh.vertexShader = GLSL_COMUN + sh.vertexShader
+    // Solo en el pase de color. Las sombras y la cantidad de pasto se conservan.
+    sh.vertexShader = 'uniform vec4 uFoco;\n' + GLSL_COMUN + sh.vertexShader
       .replace('#include <beginnormal_vertex>', 'vec3 objectNormal = normalize(mix(vec3(normal), vec3(0.0, 1.0, 0.0), 0.5));')
       .replace('#include <begin_vertex>', 'float visible; vec3 transformed = matita(position, visible);');
+    sh.vertexShader = sh.vertexShader.replace('#include <project_vertex>', `
+      if (uFoco.w > .5) {
+        vec3 eje = normalize(uOjo-uFoco.xyz);
+        vec3 delta = instanceMatrix[3].xyz-uFoco.xyz;
+        float delante = max(0., dot(delta,eje));
+        float radio = length(delta-eje*delante);
+        transformed *= smoothstep(.55,1.08,radio);
+      }
+      #include <project_vertex>
+    `);
     sh.fragmentShader = /* glsl */ `
       uniform vec3 uVerdeBajo, uVerdeAlto, uCresta, uSecoBajo, uSecoAlto, uHymBajo, uHymAlto; uniform float uBrillo;
       varying float vAlto; varying float vFv; varying float vCant; varying float vTipo; varying float vAzar; varying float vSeca; varying float vTono; varying float vLugar;
@@ -300,6 +312,10 @@ export function crearPasto({ matas, ojo, semilla = 7, densidad = 9, region, acep
       if (i === undefined) return;
       uniforms.uVerde.value[i] = verde;
       uniforms.uSeco.value[i] = seco;
+    },
+    despejar(centro) {
+      if (centro) uniforms.uFoco.value.set(centro.x,centro.y,centro.z,1);
+      else uniforms.uFoco.value.w = 0;
     },
     actualizar(t, ojoNuevo) {
       uniforms.uTiempo.value = t;
