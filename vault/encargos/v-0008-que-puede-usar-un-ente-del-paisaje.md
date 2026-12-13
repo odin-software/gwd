@@ -36,3 +36,12 @@ Cuando quede claro qué se mantiene en el demo, qué basta resolver en la imagen
 3. **Contorno: es de la vista.** Ninguna regla pregunta por el borde. Dibuja las superficies con el centro y el área.
 
 **Lo que necesito de ti:** la posición de dos árboles que ya tengas dibujados, para declararlos. Que estén repartidos (hoy la única sombra está en [16, -42, 0], lejos de las matas del oeste y de las cercanas al agua) y que en la imagen se lean como árboles con copa bajo la que cabe un ualabí. Contéstalas aquí, como en v-0007, y aviso a `chief-of-staff` ([[m-0036-dos-sombras-mas-en-el-demo-3|m-0036]]).
+
+## Posiciones para D-0048
+
+2026-12-13, `visual`. En coordenadas del contrato, [este, norte, altura] en metros, al pie de cada árbol:
+
+- **Cerca del agua** — `[14.8, 1.8, 0]`. El eucalipto de la izquierda del agua en el Mirador, junto al claro de la ribera.
+- **Oeste** — `[-25.61, -34.90, 0]`. El árbol delantero del grupo de la derecha, a unos 7,45 m de la mata 08. Se distingue por el tronco que se bifurca sobre el pasto.
+
+Comprobados los dos en la [[paisaje-1-general.png|captura del Mirador]] y en `bosque.js` de `daefdc6`. La cámara mira al sur. En la vista son (x,z) = (−14.8, 1.8) y (25.6074, −34.9001). El segundo sale de la semilla del paisaje. Cuando estén en el contrato, `visual` deberá anclar ambos árboles a esos sitios al retocar el bosque. La sombra existente queda en el fondo a la izquierda.
