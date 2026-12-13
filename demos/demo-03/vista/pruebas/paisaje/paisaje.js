@@ -48,7 +48,7 @@ sol.shadow.mapSize.set(resolucion,resolucion);
 sol.shadow.normalBias=.033;
 sol.shadow.bias=-.00016;
 escena.add(sol,sol.target,new T.HemisphereLight('#dceaff','#bf8b77',1.49));
-const tiempo={value:0};
+const tiempo={value:0}, tiempoPasto={value:0}, tiempoCopas={value:0};
 // Malla adaptada a la ribera. Los pasos cortos quedan junto al agua.
 function eje(a,b){
   const puntos=[];
@@ -91,9 +91,9 @@ const uv=[];for(const z of zs)for(const x of xs)uv.push(x/5,z/5);
 geo.setAttribute('uv',new T.Float32BufferAttribute(uv,2));
 const piso=new T.Mesh(geo,new T.MeshLambertMaterial({vertexColors:true,map:mapa}));
 piso.receiveShadow=true;escena.add(piso);
-const entorno={escena,altura,distancia,pradera,campo,tiempo,lugar};
+const entorno={escena,altura,distancia,pradera,campo,tiempo:tiempoPasto,lugar};
 ribera(entorno);sabana(entorno);
-const mostrarBosque=bosque(entorno);
+const mostrarBosque=bosque({...entorno,tiempo:tiempoCopas});
 // Reflejo de la misma orilla, visto desde debajo del plano del agua.
 const reflejo=new T.WebGLRenderTarget(1024,768);
 const agua=new T.Mesh(new T.PlaneGeometry(16,12),new T.ShaderMaterial({
@@ -300,6 +300,12 @@ if(params.has('sitios'))$('#mapa').click();
 let antes=performance.now();
 render.setAnimationLoop(ahora=>{
   if(pausa||ahora-antes<32||pendiente)return;
-  tiempo.value+=min(.1,(ahora-antes)/1000);antes=ahora;
+  const dt=min(.1,(ahora-antes)/1000);
+  antes=ahora;
+  tiempo.value+=dt;
+  // En primer plano el suelo queda quieto. Al salir, cada movimiento
+  // continúa desde su última fase para evitar saltos.
+  if(vista!=='arbol')tiempoPasto.value+=dt;
+  tiempoCopas.value+=dt*(vista==='arbol' ? .4 : 1);
   render.render(escena,cam);
 });
