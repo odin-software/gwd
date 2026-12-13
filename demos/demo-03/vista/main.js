@@ -171,7 +171,11 @@ render.setAnimationLoop((ahora) => {
     }
   }
   seguimiento?.actualizar();
-  render.toneMappingExposure = seguimiento?.activo() ? 2.25 : 1.2;
+  // Compensar la poca luz en el visor local sin cambiar el cielo ni el reloj.
+  const iluminacion = hemi.intensity + .35 * sol.intensity;
+  render.toneMappingExposure = seguimiento?.activo()
+    ? THREE.MathUtils.clamp(1.85 / iluminacion, 1.2, 46)
+    : 1.2;
   pasto.actualizar((ahora - t0) / 1000, camara.position);
   render.render(escena, camara);
 });
