@@ -19,13 +19,16 @@ import (
 // ser las de un día seco), y con m-0019 (el corte del aguacero por hora, 2026-12-09; igual en
 // darwin/arm64 y darwin/amd64). Si esta prueba falla en otra máquina, una fecha no da el mismo día
 // ahí; si falla en todas, cambió el clima (y hay que sacar la huella de nuevo a propósito).
-const huellaEnero2026 = "735e3dba55ee8b17635f335ced694c23ac3a485187e9cea727d24e9d1ea9c713"
+// Cambió con m-0029 (2026-12-12), junto con la de agosto, solo porque la pizarra ganó
+// luna_altura, luna_rumbo y luna_iluminada: sin esas tres daban las de antes (735e3dba… y
+// b1c44237…); iguales en darwin/arm64 y darwin/amd64.
+const huellaEnero2026 = "e1f78e2aa117f8ebede51e18d4b9ef2a45dc175b76eff2fd9af26817c1350e12"
 
 // La de agosto de 2026 pasa por la época de lluvias: aguaceros con lo fuerte, mojado y lluvia
 // de cerca. Se sacó igual, en las tres máquinas. Volvió a cambiar con m-0011 (el agua del mes,
 // 2026-12-08), y dio lo mismo en darwin/arm64 y darwin/amd64; la de enero no cambió, porque enero
 // tiene agua 1. Cambió las dos con m-0016 (2026-12-09), como la de enero, y otra vez con m-0019.
-const huellaAgosto2026 = "b1c4423755a4967465856358bc043fbdddd7714347584db8f17319c7e06d7037"
+const huellaAgosto2026 = "17c2a241a41567ae518e24d16cb27d0ecf743980964a11991ec9d31b037e35e0"
 
 func TestHuellaDeEnero(t *testing.T) {
 	if got, _, _ := huella(t, 1); got != huellaEnero2026 {

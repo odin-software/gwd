@@ -231,10 +231,13 @@ func TestNuncaCabenMasDeLosQueCaben(t *testing.T) {
 // m-0019 (el corte del aguacero por hora en el clima de Tucson del Demo 1), el mismo día, y otra
 // vez con m-0020 (no andar frío ya no compara calores; iguales en arm64 y amd64), y con v-0005
 // (el lugar nuevo del contrato, 2026-12-11; iguales en arm64 y amd64), y con m-0021, el agua de
-// marzo, que llega al 1-15 de abril (solo la de abril; iguales en arm64 y amd64).
+// marzo, que llega al 1-15 de abril (solo la de abril; iguales en arm64 y amd64). Cambiaron las
+// dos con m-0029 (2026-12-12) solo porque la pizarra ganó luna_altura, luna_rumbo y
+// luna_iluminada: sin esas tres daban las de antes (40130ffc… y 63d79ba9…); iguales en arm64 y
+// amd64.
 var huellas = map[string]string{
-	"2026-04-10": "40130ffc23cac45b4ebeb65b40cfebe615fbf67b2c07184b7e6c95445cdf9115",
-	"2026-08-10": "63d79ba9335e1714b2be1590182cf60e2d733835bf6a7e3797d1085cf562a2cc",
+	"2026-04-10": "fbb3ca882fdc9681d7e4768c31d57ea1c604f4119a2d0b50a35cf59dd04a422d",
+	"2026-08-10": "9bc94b06d5d55a069719270338bd0954726e45850fbaecf456f8ed35aecdfb30",
 }
 
 func TestHuella(t *testing.T) {

@@ -59,18 +59,21 @@ func (s *Servidor) Manejador(conOrden bool) http.Handler {
 
 // ---- Lo que viaja -----------------------------------------------------------------------
 
-// Datos son los valores del contrato (versión 3) en un momento.
+// Datos son los valores del contrato (versión 4) en un momento.
 type Datos struct {
-	Momento      string    `json:"momento"`
-	SolAltura    float64   `json:"sol_altura"`
-	SolRumbo     float64   `json:"sol_rumbo"`
-	Lluvia       float64   `json:"lluvia"`
-	Nubes        float64   `json:"nubes"`
-	Temperatura  float64   `json:"temperatura"`
-	VientoFuerza float64   `json:"viento_fuerza"`
-	VientoRumbo  float64   `json:"viento_rumbo"`
-	Mojado       float64   `json:"mojado"`
-	LluviaCerca  []Cercano `json:"lluvia_cerca"`
+	Momento       string    `json:"momento"`
+	SolAltura     float64   `json:"sol_altura"`
+	SolRumbo      float64   `json:"sol_rumbo"`
+	LunaAltura    float64   `json:"luna_altura"`
+	LunaRumbo     float64   `json:"luna_rumbo"`
+	LunaIluminada float64   `json:"luna_iluminada"`
+	Lluvia        float64   `json:"lluvia"`
+	Nubes         float64   `json:"nubes"`
+	Temperatura   float64   `json:"temperatura"`
+	VientoFuerza  float64   `json:"viento_fuerza"`
+	VientoRumbo   float64   `json:"viento_rumbo"`
+	Mojado        float64   `json:"mojado"`
+	LluviaCerca   []Cercano `json:"lluvia_cerca"`
 	// Rayos es del contrato del Demo 2 (no, lejos o cerca). Solo va si el mundo trae rayos, así
 	// el Demo 1 queda igual.
 	Rayos string `json:"rayos,omitempty"`
@@ -103,20 +106,32 @@ func redondear(x float64, dec int) float64 {
 	return math.Round(float64(x*f)) / f
 }
 
+// rumboContrato deja un rumbo ya redondeado de 0 a menos de 360: 359.996 se redondea a 360, que
+// es el norte.
+func rumboContrato(r float64) float64 {
+	if r >= 360 {
+		return 0
+	}
+	return r
+}
+
 // DatosDe saca los datos del contrato de una pizarra, ya redondeados.
 func DatosDe(p *comun.Pizarra) Datos {
 	v := p.Valores
 	d := Datos{
-		Momento:      p.Momento.Format("2006-01-02T15:04"),
-		SolAltura:    redondear(v["sol_altura"], 2),
-		SolRumbo:     redondear(v["sol_rumbo"], 2),
-		Lluvia:       redondear(v["lluvia"], 2),
-		Nubes:        redondear(v["nubes"], 3),
-		Temperatura:  redondear(v["temperatura"], 2),
-		VientoFuerza: redondear(v["viento_fuerza"], 2),
-		VientoRumbo:  redondear(v["viento_rumbo"], 1),
-		Mojado:       redondear(v["mojado"], 3),
-		LluviaCerca:  []Cercano{},
+		Momento:       p.Momento.Format("2006-01-02T15:04"),
+		SolAltura:     redondear(v["sol_altura"], 2),
+		SolRumbo:      redondear(v["sol_rumbo"], 2),
+		LunaAltura:    redondear(v["luna_altura"], 2),
+		LunaRumbo:     rumboContrato(redondear(v["luna_rumbo"], 2)),
+		LunaIluminada: redondear(v["luna_iluminada"], 3),
+		Lluvia:        redondear(v["lluvia"], 2),
+		Nubes:         redondear(v["nubes"], 3),
+		Temperatura:   redondear(v["temperatura"], 2),
+		VientoFuerza:  redondear(v["viento_fuerza"], 2),
+		VientoRumbo:   redondear(v["viento_rumbo"], 1),
+		Mojado:        redondear(v["mojado"], 3),
+		LluviaCerca:   []Cercano{},
 	}
 	if r, ok := v["rayos"]; ok {
 		d.Rayos = clima.NombreRayos(int(r))
@@ -310,14 +325,14 @@ func DiaCSV(m *mundo.Mundo, inicio time.Time, paso int) string {
 	var b strings.Builder
 	// La columna rayos va solo si el mundo trae rayos (Demo 2), al final.
 	_, conRayos := m.En(inicio.UnixMilli()).Valores["rayos"]
-	b.WriteString("momento,sol_altura,sol_rumbo,lluvia,nubes,temperatura,viento_fuerza,viento_rumbo,mojado")
+	b.WriteString("momento,sol_altura,sol_rumbo,luna_altura,luna_rumbo,luna_iluminada,lluvia,nubes,temperatura,viento_fuerza,viento_rumbo,mojado")
 	if conRayos {
 		b.WriteString(",rayos")
 	}
 	b.WriteString("\n")
 	for minuto := 0; minuto < 1440; minuto += paso {
 		d := DatosDe(m.En(inicio.Add(time.Duration(minuto) * time.Minute).UnixMilli()))
-		fmt.Fprintf(&b, "%s,%g,%g,%g,%g,%g,%g,%g,%g", d.Momento, d.SolAltura, d.SolRumbo, d.Lluvia,
+		fmt.Fprintf(&b, "%s,%g,%g,%g,%g,%g,%g,%g,%g,%g,%g,%g", d.Momento, d.SolAltura, d.SolRumbo, d.LunaAltura, d.LunaRumbo, d.LunaIluminada, d.Lluvia,
 			d.Nubes, d.Temperatura, d.VientoFuerza, d.VientoRumbo, d.Mojado)
 		if conRayos {
 			b.WriteString("," + d.Rayos)
