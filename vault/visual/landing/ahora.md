@@ -16,6 +16,8 @@ Encargo [[m-0025-la-noche-se-ve-y-la-pagina-dice-menos|m-0025]], de [[d-0034-un-
 
 La landing queda cerrada por ahora; se pasa al Demo 3 (Kendry, 2026-12-12).
 
+**Queda abierto:** el cielo de noche de verdad (luna, estrellas y satélites), pedido a `master` con el encargo [[v-0006-el-cielo-de-noche-de-verdad|v-0006]]. Mientras tanto, `visual` junta referencias de cielos de noche en la ciudad.
+
 ## Guardado: el atardecer y la noche
 
 **Qué pasa hoy** (medido el 2026-12-11 en Santo Domingo; el sol se pone a las 18:00). Brillo medio de la azotea, de 0 a 100:
