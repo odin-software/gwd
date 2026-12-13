@@ -48,3 +48,7 @@ Kendry aprobó reconsiderar perspectiva, estilo y técnica de modelado. `visual`
 ## Referencias de arte, 2026-12-13
 
 Lista [[direcciones-de-arte|la lámina de cuatro direcciones]]. `visual` recomienda comparar la ilustración 2D oblicua (B) y la miniatura con volumen (C). Falta que Kendry elija qué tomar de las referencias antes de dibujar.
+
+## Primera lectura de la lámina, 2026-12-13
+
+A Kendry le gustan C2 y C4. De B1 le interesa la manera de ver el mundo aunque le gusta menos el arte. En [[direcciones-de-arte|la lámina]], `visual` propone probar una sola escena 3D desde dos ángulos antes de decidir el encuadre. Sigue por confirmar.

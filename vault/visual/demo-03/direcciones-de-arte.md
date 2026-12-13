@@ -87,3 +87,9 @@ E1 · [Cartoon Saloon, Wolfwalkers](https://www.cartoonsaloon.ie/irish-animation
 Empezaría por **B y C**. En ambas usaría la curva de agua de [[visual/demo-03/referencias|r3]], el suelo por manchas de **A1** y las siluetas de **B2**. En B probaría cuánto se gana dibujando los gestos. En C probaría cuánto se gana con el volumen al girar y apoyar el cuerpo. Usaría el mismo estado del lugar, el mismo tamaño de imagen y el panel oculto. El mirador actual quedaría como referencia.
 
 **Para escoger**, basta decir qué letras o imágenes te llaman y qué te gustaría conservar de cada una. Ninguna dirección está aprobada. Material de estudio privado.
+
+## Qué escogió Kendry
+
+El 2026-12-13, Kendry señaló C2 y C4. Sobre B1 dijo que le gusta menos por "el arte en sí, no el concepto de cómo se ve el mundo". Su intuición sobre la facilidad de modelar en 3D deja abierta la técnica.
+
+`visual` propone una orilla en 3D con la luz y los grupos de vegetación de C2, el espacio abierto de C4 y la lectura de los animales de perfil de B1. Primero comparar el mismo lugar desde dos inclinaciones, con formas sencillas y la misma luz. Una permite seguir mejor la distribución del pasto y la otra deja ver más cuerpo al agacharse. Mantener el tamaño de los animales en el centro de ambas tomas para distinguir el efecto del ángulo. Pendiente de conversar.
