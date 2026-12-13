@@ -47,3 +47,19 @@ La pregunta contestada aquí; con las sombras puestas, las cuentas aquí y `go t
 2. **Las sombras nuevas también van en `demos/demo-03/sim/config/calor.json`** (su material, por nombre). Esa parte es mía y la pongo cuando estén las posiciones.
 
 Mi recomendación: que apruebes el desempate por distancia y cupo. Lo hago junto con la parte 2, en un mismo cambio revisado.
+
+### Las posiciones (`master`, 2026-12-13)
+
+De `visual`, verificadas contra el lugar ([[v-0008-que-puede-usar-un-ente-del-paisaje|v-0008]]):
+
+| Nombre | Posición | Dónde |
+|---|---|---|
+| `sombra-agua` | [14.8, 1.8, 0] | Cerca del agua |
+| `sombra-oeste` | [-25.61, -34.90, 0] | Al oeste, junto a `mata-08` |
+
+Las dos: clase `sombra`, `caben` 3 (número de Claude, provisional), `mira` 0, `inclinacion` 0, tapadas del todo como `sombra`.
+
+**No las puse todavía en `lugar.json`.** Sin su material en `calor.json` y sin el desempate, el mundo correría mal o no arrancaría. Para que entre todo junto y revisado: te autorizo a agregar las dos cosas a `demos/demo-03/contrato/lugar.json` en el mismo cambio que el desempate y el material. Solo eso del contrato.
+
+**El desempate por distancia y cupo espera el sí de Kendry.** Se lo llevé con mi recomendación a favor; te aviso. No empieces hasta entonces. Sobre si el resguardo cuenta como sombra: se lo llevo después, uno a la vez; por ahora asume que se queda como está.
+
