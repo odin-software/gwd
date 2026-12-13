@@ -78,7 +78,15 @@ function postura(comiendo){
   // Solo estos tres volúmenes cambian de forma para alcanzar el pasto.
   const brazoBajo=s=>[[-28,31,s*7,0,0],[-29,26,s*8,5,4],[-27,18,s*9,3.6,3.2],
     [-31,10,s*9,2.5,2.2],[-34,3,s*9,1.5,1.55],[-36,1.24,s*9,1.3,1.5],[-39,.54,s*9,0,0]];
-  if(comiendo)return {cuerpo,patas:[-1,1].map(s=>({mano:forma(brazoBajo(s),'#a56b3e')}))};
+  // El codo se pliega junto al pecho. La muñeca queda por encima
+  // de la palma y la mano conserva su grosor hasta los dedos.
+  const brazoEchado=s=>[[-29,18,s*7,0,0],[-30,14,s*8,4.7,4],
+    [-27,7,s*9,3.5,3.1],[-34,3.3,s*10,2.35,2.3],
+    [-40,1.73,s*11,1.61,1.7],[-44,1.24,s*11,1.18,1.64],[-47.5,.56,s*11,0,0]];
+  if(comiendo)return {cuerpo,patas:[-1,1].map(s=>({
+    mano:forma(brazoBajo(s),'#a56b3e'),
+    echada:forma(brazoEchado(s),'#a56b3e').geometry.attributes.position
+  }))};
   const cabeza=new T.Group();animal.add(cabeza);
 
 
@@ -153,6 +161,8 @@ function paso(fase,apoyo,largo){
   const vuelo=Math.max(0,(fase-apoyo)/(1-apoyo));
   return {x:largo*(fase-apoyo/2-suave(vuelo,0,1)),alza:sin(PI*vuelo),vuelo};
 }
+// Unidades del modelo en centímetros y tiempo en segundos.
+const zancada=22,periodo=1.08;
 export function ualabi(){
   const base=postura(false),baja=postura(true);
   const {animal,cabeza,orejas,ojos,labios}=base;
@@ -197,22 +207,26 @@ export function ualabi(){
         mezcla(y+altura+cadera+(dy-altura-cadera)*tobillo,yDoblada,reposo),
         z+dz*tobillo+reposo*s*3*flex);
     });
+    const {mano:bajaMano,echada}=baja.patas[j];
+    const apoyo=bajaMano.geometry.attributes.position;
     const brazo=mover(mano,(p,i,x,y,z,u)=>{
       const punta=suave(u,.28,.81);
-      const h=Math.max(.02,y*.54-3.3*sin(PI*u));
-      p.setXYZ(i,x+apoyoX*punta-9*reposo*punta+salta*(7*sin(PI*u)-6),
-        mezcla(y,h,reposo)+altura+(cadera+respira)*(1-punta)+apoyoY*punta+salta*(7*punta-9+4*(1-suave(u,0,.3))),
-        z+reposo*s*2*punta);
-    },baja.patas[j].mano);
+      x+=reposo*(echada.getX(i)-apoyo.getX(i));
+      y+=reposo*(echada.getY(i)-apoyo.getY(i));
+      z+=reposo*(echada.getZ(i)-apoyo.getZ(i));
+      p.setXYZ(i,x+apoyoX*punta+salta*(7*sin(PI*u)-6),
+        y+altura+(cadera+respira)*(1-punta)+apoyoY*punta+salta*(7*punta-9+4*(1-suave(u,0,.3))),
+        z);
+    },bajaMano);
     return (peso,lento,rapido,delante)=>{
       dx=camina*lento.x+salta*(rapido.x-des*.75)-reposo*(s===1?12:6);
-      dy=camina*lento.alza*6+salta*(altura+rapido.alza*10);
+      dy=camina*lento.alza*4.6+salta*(altura+rapido.alza*10);
       dz=reposo*s*5;
-      inclinacion=salta*rapido.alza*.36;
+      inclinacion=salta*rapido.alza*.36+camina*.16*sin(2*PI*lento.vuelo)*lento.alza;
       pie.rotation.z=inclinacion;
       pie.position.set(talon+dx,2+dy,dz).sub(new T.Vector3(talon,2,0).applyQuaternion(pie.quaternion));
       apoyoX=camina*delante.x;
-      apoyoY=camina*delante.alza*5;
+      apoyoY=camina*delante.alza*3.4;
       pata();brazo(peso);
     };
   });
@@ -220,22 +234,22 @@ export function ualabi(){
   function animar(t,pesos){
     const {comer,andar,saltar,descansar,pedir}=pesos;
     reposo=descansar;camina=andar;salta=saltar;
-    const lento=t/1.68%1,rapido=t/.64%1;
-    const atras=paso(lento,.61,22),delante=paso((lento+.5)%1,.61,22);
+    const lento=t/periodo%1,rapido=t/.64%1;
+    const atras=paso(lento,.62,zancada),delante=paso((lento+.5)%1,.62,zancada);
     const brinco=paso(rapido,.344,78);
     const aire=brinco.vuelo*.42;
     altura=salta*490.5*aire*(.42-aire);
-    cadera=-salta*5*sin(PI*Math.min(1,rapido/.344))-camina*1.3*cos(4*PI*lento);
+    cadera=-salta*5*sin(PI*Math.min(1,rapido/.344))+camina*(1.55*atras.alza-.55*delante.alza);
     const peso=comer+camina+reposo+salta*.38;
     const ciclo=t%3.8;
     bocado=comer*suave(ciclo,.45,.98)*(1-suave(ciclo,3.03,3.78));
     masca=bocado*(.5+.5*cos(14*t));
     respira=.35*sin(2.65*t)*(1-salta);
-    morro=6*bocado+camina*(6+1.1*cos(2*PI*lento))+pedir*2;
+    morro=6*bocado+camina*(6+1.3*delante.alza-1.6*atras.alza)+pedir*2;
     cabeceo=-salta*7+respira*.5;
     ejeX=-salta*5-pedir*4-comer*.7*sin(3*t);
     colaX=camina*delante.x;
-    puntaCola=delante.alza*4;
+    puntaCola=delante.alza*2.6;
     colaY=20+altura*.64+7*cos(2*PI*rapido);
     torso(peso);rabo();
     for(const moverPata of extremidades)moverPata(peso,atras,brinco,delante);
@@ -253,7 +267,7 @@ export function ualabi(){
     });
     orejas[0].rotation.z=.28-.32*salta-.47*reposo+.15*pedir;
     orejas[1].rotation.z=-.27+.14*Math.pow(Math.max(0,cos(1.25*t)),30)-.38*salta-.48*reposo;
-    return {centro,altura,bocado};
+    return {centro,altura,bocado,velocidad:(camina*zancada/periodo+salta*78/.64)/100};
   }
   return {animal,animar};
 }

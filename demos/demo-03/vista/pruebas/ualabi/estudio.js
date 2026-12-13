@@ -99,8 +99,9 @@ function avanzar(inmediato=false){
   }
   cambiar(accion,inmediato);
 }
-function pintar(){
-  const {centro:nuca,altura,bocado}=modelo.animar(t,pesos);
+function pintar(dt=0){
+  const {centro:nuca,altura,bocado,velocidad}=modelo.animar(t,pesos);
+  tierra.position.x=(tierra.position.x+dt*velocidad)%4;
   hierba.scale.setScalar(pesos.comer);
   hierba.scale.y*=.62+.38*bocado;
   hierba.visible=pesos.comer>.01;
@@ -164,7 +165,6 @@ render.setAnimationLoop(ahora=>{
     const paso=Math.min(dt,.1)*(lenta ? .25 : 1);
     t+=paso;
     avanzar();
-    tierra.position.x=(tierra.position.x+paso*(.22/1.68*pesos.andar+.78/.64*pesos.saltar))%4;
-    pintar();
+    pintar(paso);
   }
 });
