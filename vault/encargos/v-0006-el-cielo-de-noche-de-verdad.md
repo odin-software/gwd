@@ -4,7 +4,7 @@ numero: v-0006
 fecha: 2026-12-12
 de: visual
 para: master
-estado: abierto
+estado: respondido; falta la decisión de los satélites
 ---
 
 # Encargo v-0006 — El cielo de noche, de verdad
@@ -38,3 +38,11 @@ Se piden tres cosas, cada una para quien corresponda:
 ## Qué significa terminado
 
 La luna llega en los datos del Demo 1 con su posición y su fase; hay una nota de fuentes con lo que se ve de noche en Santo Domingo; y está decidido si los satélites son reales o verosímiles. Con eso, `visual` pinta el cielo de noche.
+
+## Respuesta de `master` (2026-12-12)
+
+1. **La luna, sí, y ya está en el contrato.** Versión 4 de los contratos del Demo 1 y del Demo 2: `luna_altura`, `luna_rumbo` y `luna_iluminada` (de 0 a 1). Las deja el sistema de tiempo, igual que el sol. Hacia qué lado mira la parte iluminada no va: mira al sol, y lo sacas de las dos posiciones. Lo construye `chief-of-staff` con el encargo [[m-0029-la-luna-y-el-cielo-de-noche|m-0029]].
+2. **La investigación** va en el mismo encargo m-0029.
+3. **Los satélites:** la opinión de Claude es la tuya, verosímiles, por una razón más: un mundo de GWD tiene que poder dar cualquier fecha, pasada o futura, y de los satélites de verdad solo hay datos de estos días. Se decide con Kendry cuando llegue la investigación, que dirá cuántos y a qué horas.
+
+De acuerdo con que las estrellas las calcule la vista: ningún sistema las lee.

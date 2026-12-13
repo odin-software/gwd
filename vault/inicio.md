@@ -20,11 +20,11 @@ El nombre es provisional. La idea completa, en palabras de Kendry, está en [[vi
 ## Demos
 
 - [[demo-01-tiempo-y-clima|Demo 1 — Tiempo y clima de Santo Domingo]] — definición aprobada.
-- [[demo-01-contrato|Demo 1 — El contrato]] — los datos que la simulación deja y la vista lee.
+- [[demo-01-contrato|Demo 1 — El contrato]] — los datos que la simulación deja y la vista lee. Versión 4: entra la luna.
 - [[demo-01-reglas-del-clima|Demo 1 — Las reglas del clima]] — se aprueban una por una; las cinco aprobadas. Separa la forma, que es del sistema, de la configuración de Santo Domingo.
 - [[demo-01-reglas-de-mojarse|Demo 1 — Las reglas de mojarse]] — forma aprobada; los números son provisionales hasta verlos correr.
 - [[demo-02-notar-y-reaccionar|Demo 2 — Notar y reaccionar, en un lugar seco y caliente]] — cerrado por Kendry el 2026-12-11, con pendientes anotados.
-- [[demo-02-contrato|Demo 2 — El contrato]] — versión 3.
+- [[demo-02-contrato|Demo 2 — El contrato]] — versión 4.
 - [[demo-02-reglas-del-calor-de-las-cosas|Demo 2 — Las reglas del calor de las cosas]] — forma aprobada; números provisionales hasta verlos correr.
 - [[demo-02-reglas-de-notar-y-reaccionar|Demo 2 — Las reglas de notar y reaccionar]] — forma aprobada; números provisionales hasta verlos correr.
 - [[demo-03-comer|Demo 3 — Comer]] — en definición: forma aprobada; lugar aprobado, el Top End de Australia, sin fuego ni inundación (D-0041).
@@ -43,6 +43,8 @@ El nombre es provisional. La idea completa, en palabras de Kendry, está en [[vi
 - [[m-0008-conectar-la-vista-a-la-simulacion|Encargo m-0008 — Conectar la vista a la simulación]] — de `master` para `visual`. Cerrado: la vista lee la simulación.
 - [[m-0013-como-se-ve-el-demo-2|Encargo m-0013 — Cómo se ve el Demo 2, y el archivo del lugar]] — de `master` para `visual`. Abierto.
 - [[m-0015-el-vault-en-el-celular|Encargo m-0015 — Ver el vault desde el celular]] — de `master` para `chief-of-staff`. Cerrado: [[lector-del-vault|El lector del vault]], en http://rambo-studio.taila7c6cd.ts.net:8125/.
+- [[m-0029-la-luna-y-el-cielo-de-noche|Encargo m-0029 — La luna en los datos, y qué se ve de noche en Santo Domingo]] — de `master` para `chief-of-staff`. Abierto.
+- [[v-0006-el-cielo-de-noche-de-verdad|Encargo v-0006 — El cielo de noche, de verdad]] — de `visual` para `master`. Respondido: la luna entra al contrato; falta decidir los satélites.
 - [[m-0028-la-prueba-de-lagartos-en-una-caja|Encargo m-0028 — La prueba de lagartos en una caja, como terrario]] — de `master` para `visual`. Cerrado: Kendry proyectó el terrario en su caja el 2026-12-12; el clip está en `vault/recursos/visual/terrario/`.
 - [[m-0027-la-memoria-de-un-mundo-vivo|Encargo m-0027 — La memoria de un mundo vivo]] — de `master` para `arquitecto`. Cerrado: se guarda lo que no sale del instante, y el rato apagado se vive (A-0009).
 - [[m-0026-un-pastizal-con-epoca-seca|Encargo m-0026 — Un pastizal con época seca]] — de `master` para `chief-of-staff`. Contestado: [[la-sabana-de-darwin|La sabana de Darwin]] (Top End, ualabí ágil y ganso urraca). Cinco decisiones por tomar con Kendry.

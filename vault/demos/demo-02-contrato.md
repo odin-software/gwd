@@ -1,7 +1,7 @@
 ---
 tipo: contrato
 demo: 2
-version: 3
+version: 4
 fecha: 2026-12-08
 duena: master
 ---
@@ -14,7 +14,7 @@ Tiene tres partes: lo del cielo, lo de cada [[ente|cosa]] y lo de cada [[ente|en
 
 ## Lo del cielo
 
-Igual que en el [[demo-01-contrato|contrato del Demo 1]], con los mismos nombres, unidades y rangos: `momento`, `sol_altura`, `sol_rumbo`, `lluvia`, `nubes`, `temperatura`, `viento_fuerza`, `viento_rumbo` y la lista `lluvia_cerca`.
+Igual que en el [[demo-01-contrato|contrato del Demo 1]], con los mismos nombres, unidades y rangos: `momento`, `sol_altura`, `sol_rumbo`, `luna_altura`, `luna_rumbo`, `luna_iluminada`, `lluvia`, `nubes`, `temperatura`, `viento_fuerza`, `viento_rumbo` y la lista `lluvia_cerca`.
 
 - `momento` es la hora de Tucson. Arizona no cambia la hora en el año: siempre va siete horas detrás de la hora universal (sin verificar; está en "Sin verificar" de [[el-desierto-de-sonora|El desierto de Sonora]]).
 - `temperatura` es la del aire. En Tucson, de abril a septiembre, entre unos 5 y 45 grados.
@@ -96,4 +96,5 @@ Lo mismo que en el Demo 1: `pausar`, `seguir`, `ritmo` e `ir_a`.
 
 - **Versión 1, 8 de diciembre de 2026.** La primera, aprobada por Kendry.
 - **Versión 2, 9 de diciembre de 2026.** Entra `rayos` en lo del cielo ([[d-0028-lo-que-tucson-le-cambio-al-clima|D-0028]]).
+- **Versión 4, 12 de diciembre de 2026.** Entran los tres datos de la luna, que deja el sistema de tiempo en todos los mundos ([[demo-01-contrato|contrato del Demo 1]], versión 4). Ningún ente los lee.
 - **Versión 3, 9 de diciembre de 2026.** `manda` gana `resguardarse`: guardarse de noche o con lluvia ya no sale como `no_andar_frio` ([[demo-02-reglas-de-notar-y-reaccionar|regla 3]]).
