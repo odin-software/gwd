@@ -1,6 +1,7 @@
 // La vista del Demo 3: el rincón de Fogg Dam con la simulación viva (estado y flujo, servidos por
 // gwd en /demos/demo-3/). El pasto sale de `verde` y `seco` de cada mata; los entes se ponen en la
-// cosa donde están (`donde`). El cielo y la luz nocturna son provisionales.
+// cosa donde están (`donde`).
+import { iluminar } from './luz.js';
 
 import { observador } from './observador.js';
 import { ganso } from './ganso.js';
@@ -46,32 +47,7 @@ Object.assign(sol.shadow.camera, { left: -45, right: 45, top: 45, bottom: -45, n
 sol.shadow.bias = -0.0004; sol.shadow.normalBias = 0.02;
 escena.add(sol, sol.target); sol.target.position.set(0, 0, -25);
 
-const rumbo = (az, el) => new THREE.Vector3(-Math.sin(az) * Math.cos(el), Math.sin(el), Math.cos(az) * Math.cos(el));
-const R = Math.PI / 180;
-const CIELO_NOCHE = new THREE.Color('#859bd1'), CIELO_DIA = new THREE.Color('#dceaff');
-const TIERRA_NOCHE = new THREE.Color('#464463'), TIERRA_DIA = new THREE.Color('#bf8b77');
-const DIA = new THREE.Color('#b9cde0'), ALBA = new THREE.Color('#e8c9a6'), NOCHE = new THREE.Color('#0b1018');
-
-// La luz sale de sol_altura y sol_rumbo (y de la luna de noche). Provisional hasta trabajar el cielo.
-function luz(d) {
-  const el = d.sol_altura * R, alto = Math.max(0, Math.sin(el));
-  if (d.sol_altura > -2) {
-    sol.position.copy(sol.target.position).addScaledVector(rumbo(d.sol_rumbo * R, Math.max(el, 0.02)), 150);
-    const calido = 1 - Math.min(1, alto / 0.5);
-    sol.color.set('#fff6e8').lerp(new THREE.Color('#ffb070'), calido * 0.8);
-    sol.intensity = 2.8 * Math.min(1, alto * 4) * (1 - 0.6 * (d.nubes ?? 0));
-  } else if ((d.luna_altura ?? -1) > 0) {
-    sol.position.copy(sol.target.position).addScaledVector(rumbo(d.luna_rumbo * R, d.luna_altura * R), 150);
-    sol.color.set('#a9b3c2');
-    sol.intensity = 0.35 * Math.pow(d.luna_iluminada ?? 0, 1.5) * Math.min(1, Math.sin(d.luna_altura * R) * 4);
-  } else sol.intensity = 0;
-  const dia = Math.min(1, Math.max(0, (d.sol_altura + 6) / 12));
-  hemi.color.copy(CIELO_NOCHE).lerp(CIELO_DIA,dia);
-  hemi.groundColor.copy(TIERRA_NOCHE).lerp(TIERRA_DIA,dia);
-  hemi.intensity = 0.055 + 1.35 * dia * (1 - 0.3 * (d.nubes ?? 0));
-  const cielo = NOCHE.clone().lerp(DIA.clone().lerp(ALBA, (1 - Math.min(1, alto / 0.5)) * 0.6), dia);
-  escena.background.copy(cielo); escena.fog.color.copy(cielo);
-}
+let luz;
 
 // Los entes: uno por nombre; caminan al sitio de su cosa.
 const entes = new Map();
@@ -119,7 +95,7 @@ function seguir(m) {
   if (!m.datos) return;
   ultimo = m.datos;
   for (const c of ultimo.cosas) if (c.verde !== undefined) pasto.poner(c.nombre, c.verde, c.seco);
-  luz(ultimo);
+  luz=iluminar(hemi,sol,escena,ultimo);
   ponerEntes(ultimo);
   texto();
 }
@@ -199,13 +175,10 @@ render.setAnimationLoop((ahora) => {
   apoyar(entes);
   seguimiento?.actualizar();
   // Adaptación más fuerte al observar un animal que al mirar todo el lugar.
-  const iluminacion = hemi.intensity + .35 * sol.intensity;
   const cerca = seguimiento?.activo();
-  render.toneMappingExposure = cerca
-    ? THREE.MathUtils.clamp(2.5 / iluminacion, 1.45, 46)
-    : THREE.MathUtils.clamp(1.9 / iluminacion, 1.18, 25);
+  render.toneMappingExposure=luz.exposicion*(cerca?luz.cerca:1);
   camara.updateMatrixWorld();
-  actualizar(dt,camara,render,Math.min(1,iluminacion*.38)*Math.min(1,iluminacion+.08),cerca);
+  actualizar(dt,camara,render,luz,cerca);
   render.render(escena, camara);
 });
 window.vista = { escena, pasto, datos: () => ultimo };

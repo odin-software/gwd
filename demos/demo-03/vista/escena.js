@@ -102,7 +102,10 @@ export function crearRincon(escena,lugar,{densidad=11}={}) {
     brisa.value+=dt*(cerca ? .25 : 1);
     copas.value+=dt*(cerca ? .4 : 1);
     amplitudPasto.value=cerca ? .32 : 1;
-    agua.material.uniforms.luz.value=luz;
+    const u=agua.material.uniforms;
+    u.luz.value=luz.agua;
+    u.tinte.value.copy(luz.tinte);
+    u.reflejo.value=luz.reflejo;
     // El reflejo cambia con la cámara y el cielo, las ondas en cada cuadro.
     matriz.multiplyMatrices(camara.projectionMatrix,camara.matrixWorldInverse);
     if(reloj.value-ultimo<.25 && previa.equals(matriz))return;
