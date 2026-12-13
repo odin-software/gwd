@@ -129,3 +129,5 @@ De [[el-cielo-de-noche-en-santo-domingo|El cielo de noche en Santo Domingo]].
 - **Que CelesTrak bloquee las descargas repetidas desde el 26 de marzo de 2026**, leído en una guía de terceros.
 - **Que la noche natural sin luna dé unos 0,8 mililux** con las estrellas, y que una calle con faroles dé de 10 a 20 lux.
 - **Que la cúpula de luz de Darwin se vea desde Fogg Dam.**
+- La hora de Darwin: nueve horas y media delante de la hora universal, sin cambio en el año. Dicho de memoria en el contrato del Demo 3.
+- Que calcular el calor del cuerpo como el de una cosa sirva para un animal de sangre caliente (contrato del Demo 3).

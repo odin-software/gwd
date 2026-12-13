@@ -1,0 +1,88 @@
+---
+tipo: contrato
+demo: 3
+version: 1
+fecha: 2026-12-12
+duena: master
+estado: propuesta de Claude, por aprobar
+---
+
+# Demo 3 — El contrato
+
+Los datos que la simulación del [[demo-03-comer|Demo 3]] deja y la vista lee. Lo escribió Claude a partir de las reglas aprobadas ([[demo-03-reglas-de-comer|Las reglas de comer]]). Esta nota es de `master`: para cambiarla se pide con un encargo.
+
+Tiene tres partes, como el del Demo 2: lo del cielo, lo de cada cosa y lo de cada ente.
+
+## Lo del cielo
+
+Igual que en el [[demo-02-contrato|contrato del Demo 2]], versión 5, con los mismos nombres, unidades y rangos: `momento`, `sol_altura`, `sol_rumbo`, `luna_altura`, `luna_rumbo`, `luna_iluminada`, `lluvia`, `nubes`, `temperatura`, `viento_fuerza`, `viento_rumbo`, `rayos` y la lista `lluvia_cerca`.
+
+- `momento` es la hora de Darwin, que no cambia en el año: nueve horas y media delante de la hora universal (sin verificar).
+- No hay un `mojado` del lugar: aquí `mojado` es de cada mata.
+
+## Lo de cada cosa
+
+`cosas` es una lista: un elemento por cada sitio donde un ente puede estar. Hay de tres clases, y la clase se nota en qué datos trae ([[d-0002-un-sistema-aplica-donde-existe-lo-que-necesita|D-0002]]): las matas traen reservas; la sombra y el resguardo, no.
+
+| De cada cosa | Qué es | Unidad | Rango | Quién lo deja |
+|---|---|---|---|---|
+| `nombre` | Cómo se llama. No cambia. | Texto, como `mata-del-agua` | | La configuración del lugar |
+| `sol` | Cuánto sol le da ahora | Fracción | 0 a 1 | El calor de las cosas |
+| `calor` | Qué tan caliente está | Grados Celsius | Sin tope | El calor de las cosas |
+| `caben` | Cuántos entes caben. No cambia. | Número entero | 1 en adelante | La configuración del lugar |
+| `entes` | Los nombres de los que están ahí ahora | Lista de textos | De 0 a `caben` | Notar y reaccionar |
+| `mojado` | Solo en las matas. Qué tanta agua tiene a mano: hace de agua del suelo. | Fracción | 0 a 1 | Mojarse |
+| `verde` | Solo en las matas. Cuánto verde le queda, de su tope. | Fracción | 0 a 1 | Crecer |
+| `seco` | Solo en las matas. Cuánto seco le queda, de su tope. | Fracción | 0 a 1 | Crecer |
+
+- `verde` y `seco` van como fracción del tope de esa mata, para que la vista no necesite saber cuánto pasto es. El tope es un número de la configuración.
+- Comer baja `verde` o `seco`; eso lo hace el sistema de energía, pasando reserva ([[d-0037-comer-es-pasar-reserva|D-0037]]).
+
+## Lo de cada ente
+
+`entes` es otra lista: un elemento por cada ente. Son 4 o 5, de dos clases.
+
+| De cada ente | Qué es | Unidad | Rango |
+|---|---|---|---|
+| `nombre` | Cómo se llama. No cambia. | Texto | |
+| `clase` | De qué clase es | Texto: `ualabi`, `ganso` | |
+| `tamano` | Su tamaño, que decide quién cede. No cambia. | Número | Más de 0 |
+| `donde` | En qué cosa está, o `fuera` si se fue del rincón | Texto | |
+| `hace` | Qué está haciendo | Texto: `come`, `descansa`, `se_resguarda`, `pide`, `visita` | |
+| `ante` | A quién le pide, o ante quién acaba de ceder. Casi siempre vacío. | Texto | |
+| `calor` | Qué tanto calor siente | Grados Celsius | Sin tope |
+| `energia` | Cuánta le queda, de su tope | Fracción | 0 a 1 |
+| `agotado` | Si está en cero ([[d-0039-en-cero-el-ente-queda-agotado\|D-0039]]) | Sí o no | |
+| `manda` | Cuál renglón de su lista manda ahora | Texto: `resguardarse`, `no_pasarse_de_calor`, `comer_urgente`, `ceder`, `comer`, `irse`, `lo_demas` | |
+
+- `clase` y `tamano` son nuevos frente al Demo 2: con varios entes de la misma clase hacen falta los dos.
+- `visita` es lo que hace un ente que volvió a mirar y todavía no decide si se queda (regla 4).
+- `calor` es, como en el Demo 2, el del cuerpo calculado como el de una cosa. En un animal de sangre caliente es una aproximación a "cuánto calor siente", y está sin verificar.
+
+## El archivo del lugar
+
+`demos/demo-03/contrato/lugar.json`, con el mismo formato del Demo 2, más:
+
+- el bloque `cielo` con `brillo`: 21,85 en Fogg Dam;
+- de cada cosa, `clase`: `mata`, `sombra` o `resguardo`;
+- de cada mata, `junto_al_agua`: sí o no. Una mata junto al agua no baja de `mojado`.
+
+Lo llena `visual` primero, con Kendry (encargo [[m-0030-como-se-ve-el-demo-3|m-0030]]). Lo que el lugar tiene que cumplir está en ese encargo.
+
+## Lo que se guarda
+
+Es memoria, según [[a-0009-la-memoria-de-un-mundo|A-0009]]: de cada mata, `mojado`, `verde` y `seco`; de cada ente, `energia`, `donde`, y cuándo le toca volver si está fuera. Lo demás sale del instante.
+
+## Lo que el taller le puede pedir a la simulación
+
+Lo mismo que en el Demo 2 (`pausar`, `seguir`, `ritmo`, `ir_a`), más `renacer`, que A-0009 pide como orden aparte. En local, saltar hacia atrás es renacer.
+
+## Lo que queda fuera, a propósito
+
+- El fuego y la inundación ([[d-0041-el-top-end-sin-fuego-ni-inundacion|D-0041]]).
+- Nacer y morir ([[d-0035-el-demo-3-es-comer|D-0035]]).
+- El sol como condición para crecer (regla 1).
+
+## Historia
+
+- **Versión 1, 12 de diciembre de 2026.** La primera, propuesta por Claude.

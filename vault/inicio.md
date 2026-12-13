@@ -28,7 +28,8 @@ El nombre es provisional. La idea completa, en palabras de Kendry, está en [[vi
 - [[demo-02-reglas-del-calor-de-las-cosas|Demo 2 — Las reglas del calor de las cosas]] — forma aprobada; números provisionales hasta verlos correr.
 - [[demo-02-reglas-de-notar-y-reaccionar|Demo 2 — Las reglas de notar y reaccionar]] — forma aprobada; números provisionales hasta verlos correr.
 - [[demo-03-comer|Demo 3 — Comer]] — en definición: forma aprobada; lugar aprobado, el Top End de Australia, sin fuego ni inundación (D-0041).
-- [[demo-03-reglas-de-comer|Demo 3 — Las reglas de comer]] — se aprueban una por una; aprobadas la 1, crecer y secarse; la 2, gastar y comer; la 3, la lista de cada clase; y la 4, irse y volver.
+- [[demo-03-reglas-de-comer|Demo 3 — Las reglas de comer]] — se aprueban una por una; aprobadas la 1, crecer y secarse; la 2, gastar y comer; las cinco aprobadas; faltan los números.
+- [[demo-03-contrato|Demo 3 — El contrato]] — versión 1, propuesta de Claude por aprobar.
 
 ## Encargos
 

@@ -2,7 +2,7 @@
 tipo: reglas
 demo: 3
 fecha: 2026-12-12
-estado: en aprobación, una por una
+estado: las cinco reglas aprobadas; los números, por poner
 duena: master
 ---
 
@@ -87,6 +87,21 @@ Números de la clase: cada cuántos días visita y con cuánta energía llega. Q
 
 El "comer" del Demo 2 (irse un rato del lugar) es esta misma forma con otros números.
 
+## Regla 5 — Quién toma qué, con más de dos
+
+Aprobada por Kendry el 2026-12-12: "sí". La regla 5 del Demo 2 sigue igual ([[demo-02-reglas-de-notar-y-reaccionar|notar y reaccionar]]): uno pide y le cuesta; el otro decide con su lista si cede. Se agregan tres cosas:
+
+1. **El tamaño es de cada ente, no de la clase.** Entre dos que pueden pedir, cede el de menor tamaño.
+2. **Si en el sitio caben varios y está lleno, el que llega le pide al más chico de los que están.** A uno solo.
+3. **A igual tamaño, se queda el que ya estaba.**
+
+En este demo, con números: pedir cuesta energía, y solo puede pedir quien la tenga por encima de un margen. Cada mata dice cuántos caben comiendo a la vez.
+
+Lo que sale sin regla aparte: cadenas que se frenan solas; en la seca, sin energía para pedir, se acaban las disputas; el que llega primero se lleva lo verde.
+
+No hay estudio del ualabí y el ganso disputando una mata ([[la-sabana-de-darwin|La sabana de Darwin]], punto 7): lo que salga entre las dos clases lo ponen estas reglas.
+
 ## Lo que falta
 
-- "Quién toma qué" con más de dos entes.
+- Los números de cada clase y de cada mata, provisionales.
+- El contrato: [[demo-03-contrato|propuesta]], por aprobar.
