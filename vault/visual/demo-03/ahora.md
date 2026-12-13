@@ -15,9 +15,11 @@ Kendry, 2026-12-12: "r6 r10, r1, r3, r12" ([[visual/demo-03/referencias|referenc
 - **r10:** el ganso de cerca, en el barro: blanco y negro, con su pico y su cabeza de bulto.
 - **r12:** la luz del amanecer en la llanura, dorada, que es la hora del ganso.
 
-## Ahora: la dirección visual
+## Ahora: el pasto
 
-Cómo se notan lo verde y lo seco de cada mancha, una mancha comida, cada ente y su energía, y la noche.
+Primer elemento. Referencias juntadas: [[visual/demo-03/referencias-pasto|referencias del pasto]] (p1–p14). Falta que Kendry diga qué le gusta de cada una.
+
+Después: cómo se notan lo verde y lo seco de cada mancha, una mancha comida, cada ente y su energía, y la noche.
 
 ## Antes: el encuadre
 
