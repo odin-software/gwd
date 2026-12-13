@@ -1,7 +1,7 @@
 package mojarse_test
 
 // Las comprobaciones de "Cómo se comprueba" en vault/demos/demo-01-reglas-de-mojarse.md, con el
-// lugar del Demo 1 (config/lugar.json). La del charco, que no pide tocar el código, vive en
+// lugar del Demo 1 (config/mojarse.json). La del charco, que no pide tocar el código, vive en
 // motor/mojarse.
 
 import (
@@ -69,7 +69,7 @@ func mojado(m *mundo.Mundo, t time.Time) float64 {
 func TestAguaceroDeTarde(t *testing.T) {
 	zona := time.FixedZone("SD", -4*3600)
 	ag := time.Date(2026, 8, 15, 15, 0, 0, 0, zona)
-	m, _ := mundoDePrueba(t, "../../config/lugar.json", ag)
+	m, _ := mundoDePrueba(t, "../../config/mojarse.json", ag)
 	if v := mojado(m, ag.Add(30*time.Minute)); v < 0.99 {
 		t.Errorf("al escampar debería estar empapado; está en %.2f", v)
 	}
@@ -82,7 +82,7 @@ func TestAguaceroDeTarde(t *testing.T) {
 func TestAguaceroDeNoche(t *testing.T) {
 	zona := time.FixedZone("SD", -4*3600)
 	ag := time.Date(2026, 8, 15, 21, 0, 0, 0, zona)
-	m, _ := mundoDePrueba(t, "../../config/lugar.json", ag)
+	m, _ := mundoDePrueba(t, "../../config/mojarse.json", ag)
 	if v := mojado(m, time.Date(2026, 8, 15, 23, 0, 0, 0, zona)); v <= 0 {
 		t.Errorf("a las 23:00 debería seguir algo mojado")
 	}
@@ -93,7 +93,7 @@ func TestAguaceroDeNoche(t *testing.T) {
 
 // Los números del lugar dan los tiempos de la tabla de la regla (segunda parte).
 func TestRitmosDelLugar(t *testing.T) {
-	c := cargarCosa(t, "../../config/lugar.json")
+	c := cargarCosa(t, "../../config/mojarse.json")
 	empapar := func(lluvia float64) float64 {
 		m, min := 0.0, 0.0
 		for m < 1 {
@@ -126,7 +126,7 @@ func TestRitmosDelLugar(t *testing.T) {
 // Sin clima en el mundo, mojarse sigue con lo que haya: nunca se moja, y nada se cae.
 func TestSinClima(t *testing.T) {
 	ti, _ := tiempo.Nuevo(tiempo.Config{Latitud: 18.47, Longitud: -69.87, HorasRespectoAUTC: -4})
-	mo, err := mojarse.Nuevo(cargarCosa(t, "../../config/lugar.json"))
+	mo, err := mojarse.Nuevo(cargarCosa(t, "../../config/mojarse.json"))
 	if err != nil {
 		t.Fatal(err)
 	}

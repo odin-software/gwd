@@ -73,7 +73,7 @@ func pedir(h http.Handler, metodo, ruta string, cab map[string]string) *httptest
 func TestRutas(t *testing.T) {
 	h := nuevo(t, false)
 	bien := []string{"/", "/assets/index-ab1.js", "/robots.txt", "/demos/demo-1/", "/demos/demo-2/", "/demos/demo-1/main.js",
-		"/demos/demo-2/lugar.json", "/motor/vista/cielo.js", "/demos/demo-1/estado", "/demos/demo-2/estado",
+		"/demos/demo-1/lugar.json", "/demos/demo-2/lugar.json", "/motor/vista/cielo.js", "/demos/demo-1/estado", "/demos/demo-2/estado",
 		"/demos/demo-1/dia?fecha=2026-08-15", "/demos/demo-1/dia-cerca?fecha=2026-08-15",
 		"/demos/demo-2/dia-cosas?fecha=2026-01-15", "/demos/demo-2/dia-entes?fecha=2026-01-15"}
 	for _, ruta := range bien {
@@ -83,8 +83,8 @@ func TestRutas(t *testing.T) {
 	}
 	mal := []string{"/notas.md", "/dias/x.csv", "/CLAUDE.md", "/vault/inicio.md", "/demos/", "/demos/demo-1/LEEME.md",
 		"/demos/demo-1/servir.sh", "/demos/demo-2/prueba-lagartos.html", "/demos/demo-2/herramientas/lugar.py",
-		"/demos/demo-2/pruebas/cielo/x.png", "/demos/demo-1/contrato/dia-de-ejemplo.csv", "/demos/demo-1/lugar.json",
-		"/motor/vista/servir.py", "/motor/go.mod", "/demos/demo-01/sim/config/lugar.json", "/servidor/go.mod",
+		"/demos/demo-2/pruebas/cielo/x.png", "/demos/demo-1/contrato/dia-de-ejemplo.csv",
+		"/motor/vista/servir.py", "/motor/go.mod", "/demos/demo-01/sim/config/mojarse.json", "/servidor/go.mod",
 		"/motor/vista/%2e%2e/%2e%2e/CLAUDE.md", "/demos/demo-1/..%2f..%2fCLAUDE.md", "/__gwd/recarga"}
 	for _, ruta := range mal {
 		if w := pedir(h, "GET", ruta, nil); w.Code != http.StatusNotFound {
@@ -223,6 +223,7 @@ func TestClase(t *testing.T) {
 		"motor/clima/clima.go":                "go",
 		"servidor/gwd.go":                     "go",
 		"demos/demo-02/sim/config/entes.json": "go",
+		"demos/demo-01/contrato/lugar.json":   "go",
 		"demos/demo-02/contrato/lugar.json":   "go",
 		"demos/demo-01/vista/main.js":         "vista",
 		"motor/vista/cielo.js":                "vista",

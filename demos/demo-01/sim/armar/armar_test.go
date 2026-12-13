@@ -11,7 +11,7 @@ import (
 
 const (
 	rutaSD     = "../config/santo-domingo.json"
-	rutaLugar  = "../config/lugar.json"
+	rutaLugar  = "../config/mojarse.json"
 	rutaInvent = "../../../../motor/config/pruebas/inventado.json"
 	rutaCharco = "../../../../motor/config/pruebas/charco.json"
 )

@@ -34,7 +34,7 @@ for n in 01 02; do
     # La configuración de cada simulación (sin la de pruebas).
     copiar "demos/demo-$n/sim/config/"*.json
 done
-copiar motor/vista/*.js demos/demo-02/contrato/lugar.json
+copiar motor/vista/*.js demos/demo-01/contrato/lugar.json demos/demo-02/contrato/lugar.json
 
 # ---- Nada del vault sale ---------------------------------------------------------------------
 MALOS="$(mktemp)"; trap 'rm -f "$MALOS"' EXIT
@@ -49,7 +49,7 @@ while IFS= read -r -d '' p; do
     [[ "$p" =~ ^demos/demo-0[12]/vista/[a-z0-9][a-z0-9-]*\.(html|js|css)$ && "${p##*/}" != prueba-* ]] ||
     [[ "$p" =~ ^demos/demo-0[12]/sim/config/[a-z0-9][a-z0-9-]*\.json$ ]] ||
     [[ "$p" =~ ^motor/vista/[a-z0-9][a-z0-9-]*\.js$ ]] ||
-    [ "$p" = demos/demo-02/contrato/lugar.json ] ||
+    [[ "$p" =~ ^demos/demo-0[12]/contrato/lugar\.json$ ]] ||
         malo "$p" "no está en la lista de lo que sale"
 done < <(find . -mindepth 1 ! -type d -print0)
 # Nada del contenido puede nombrar el vault (rutas, enlaces, textos copiados de notas).
