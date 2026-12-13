@@ -267,10 +267,12 @@ void main() {
   float n2 = noise(q * 2.9 - vec2(uTime * 0.17, 0.0));
   vec3 N = normalize(vec3((n1 - 0.5) * 0.3, 1.0, (n2 - 0.5) * 0.3));
   float fres = pow(1.0 - max(dot(V, N), 0.0), 3.0);
-  vec3 col = mix(uDeep, uHorizon, 0.18 + 0.6 * fres);
+  // El Caribe se ve más oscuro que el cielo hasta el horizonte: las olas reflejan cielo más alto
+  // que el del borde, y sobre el mar la bruma es menos que sobre la ciudad. Así queda la raya.
+  vec3 col = mix(uDeep, uHorizon, 0.1 + 0.45 * fres);
   float spec = pow(max(dot(reflect(-V, N), uSun), 0.0), 160.0);
-  float fog = 1.0 - exp(-dist * dist * uFog * uFog);
-  col = mix(col, uHorizon, fog);
+  float fog = 1.0 - exp(-dist * dist * uFog * uFog * 0.12);
+  col = mix(col, uHorizon * 0.82, fog);
   col += uSunColor * spec * 7.0 * uGlow * (1.0 - 0.55 * fog);
   gl_FragColor = vec4(col, 1.0);
   #include <tonemapping_fragment>
@@ -710,7 +712,7 @@ function buildAzotea(world) {
     update(s) {
       const day = s.model.day;
       const m = s.model;
-      seaU.uDeep.value.setRGB(0.004 * (0.1 + day), 0.15 * (0.1 + day), 0.23 * (0.1 + day));
+      seaU.uDeep.value.setRGB(0.008 * (0.1 + day), 0.16 * (0.1 + day), 0.3 * (0.1 + day));
       seaU.uHorizon.value.setRGB(...m.horizon);
       seaU.uSun.value.copy(world.sunDir);
       seaU.uSunColor.value.setRGB(...m.sunColor);
