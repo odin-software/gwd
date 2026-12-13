@@ -25,3 +25,7 @@ Kendry aceptó la corrección del muslo. [[2026-12-13-07-comer|Postura de comer]
 ## Cuarta prueba
 
 Kendry dio por buena la postura de comer y pidió seguir con lo que quedaba del ualabí. [[2026-12-13-08-movimiento|El estudio animado]] permite ver cada movimiento por separado. Al integrar, usar los desplazamientos observados para distinguir paso y salto. Comprobar el tamaño en el Mirador y los apoyos sobre el relieve antes de fijar esa elección.
+
+## Quinta prueba
+
+[[2026-12-13-09-apoyo|Corrección del apoyo y del paso]]. Se modeló la mano en descanso y se ajustó el ritmo a 1,08 segundos por ciclo.

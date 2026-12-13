@@ -20,3 +20,5 @@ Las imágenes conservan cada comparación. Los enlaces a los estudios abren la v
 3. [[2026-12-13-07-comer|Postura de comer]] y [estudio interactivo](http://rambo-studio.taila7c6cd.ts.net:8137/?comer).
 
 4. [[2026-12-13-08-movimiento|El bocado, el paso, el pedido, el salto y el descanso]] · [[ualabi-4-ciclo.mp4|Clip guardado]].
+
+5. [[2026-12-13-09-apoyo|Las manos y el ritmo del paso]] · [[ualabi-5-paso.mp4|Comparación simultánea]].
