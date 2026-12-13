@@ -1,0 +1,15 @@
+# Ualabí ágil · Primera prueba
+
+[Abrir el estudio](http://rambo-studio.taila7c6cd.ts.net:8137/). Arrastrar para girar. La vista Mirador usa la inclinación de 31° con el animal ampliado.
+
+| a1 · Glen Fergus, CC BY-SA 3.0 | Perfil |
+|---|---|
+| ![[ualabi-perfil-01.jpg]] | ![[ualabi-1-perfil.png]] |
+
+| Mirador | Cabeza |
+|---|---|
+| ![[ualabi-1-mirador.png]] | ![[ualabi-1-cabeza.png]] |
+
+De [[referencias-animales|a1]] tomé la cabeza pequeña, el muslo ancho, la franja clara y la cola apoyada. El tamaño es provisional. Recomiendo conservar la silueta y suavizar las uniones del muslo y la mandíbula antes de trabajar la postura de comer de a3. Solo se mueve una oreja.
+
+Se revisó el talón al 160 % y las tres cámaras en Chrome a 390 × 844. Brillo medio en gris de perfil, Mirador y cabeza a 1600 × 1000 de 89,9, 103,3 y 78,8 sobre 255. Código en `9900e14`.
