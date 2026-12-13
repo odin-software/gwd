@@ -1,7 +1,7 @@
 ---
 tipo: construccion
 sesion: chief-of-staff
-encargos: m-0032, a-0014
+encargos: m-0032, a-0014, m-0033
 ---
 
 # La simulación del Demo 3
@@ -84,3 +84,15 @@ Diez años, de 2026 a 2035, con el mundo nacido el 1 de enero de 2025, sobre el 
 - **El ualabí saltaba de mata en mata.** Se arregló con `minimo_kg` (0.05 → 0.2).
 - **El renglón `comer` nunca se apagaba,** porque la energía no llegaba exactamente a 1. Ahora la energía gasta primero y come después, y queda en el tope cuando lo que la limita es el lugar que le cabe.
 - **Con el dueño corriendo, un `ir_a` hacia atrás llevaba el mundo renacido de vuelta al instante viejo.** El dueño leía el reloj antes de tomar el candado. Ahora el reloj se lee y se mueve con el candado puesto. Lo cubre una prueba con `-race`.
+
+## 2026-12-12 — El área al lugar y el ganso al mediodía (m-0033)
+
+Lo hizo un subagente de `chief-of-staff` para [[m-0033-el-area-al-lugar-y-el-ganso-al-mediodia|m-0033]], en el commit `162a4d2` y el siguiente. Falta la revisión y el merge.
+
+**El área sale del lugar** (punto 1 de "Lo que no cupo"). `demos/demo-03/contrato/lugar.json` trae `area` en cada mata: 95 m² de `mata-01` a `mata-12` y 60 en `mata-del-agua`, los mismos números que antes estaban en `crecer.json`. `lugar` la lee, y la pide mayor que 0 en una cosa de clase `mata` y nunca negativa. Los lugares sin `area` se leen igual, como el del Demo 2. `crecer.Nuevo` recibe el lugar y saca el tope del área de cada mata por los kilos por metro de su planta; `crecer.json` ya solo dice de qué planta es cada mata. Como los números son los de antes, ninguna huella cambia: Demo 3 `0812308e…bbee`, igual en arm64, en amd64 y apagando cada 13 pasos; Demo 2 `27dde199…207c`; Demo 1 `95db1ad9…1740`. Una memoria guardada sirve igual, porque el área no está en ella.
+
+**El ganso al mediodía, con un número** (punto 2): no sale. Las cuentas están en [[ganso-al-mediodia|El ganso al mediodía, con un número]], hechas con `cmd/ganso-calor`, cinco años por número.
+
+- Bajar el margen de `no_pasarse_de_calor` del ganso sí lo saca de la mata con el sol alto, desde 38 / 36. Se va a la `sombra`, que es más fresca que la `orilla`. Pero en ningún número vuelve a comer al atardecer: la tarde de Darwin es más caliente que la mañana, en la sombra el cuerpo baja solo hasta el aire (32-34 °C), y a la puesta del sol el renglón de la noche lo manda a la orilla.
+- Con 34 / 33 o menos se queda en la sombra hasta casi la noche: `ganso-1` empieza a irse (de 0.2 veces por año a 2.8 con 34 / 33, y a 5 con 33 / 32), y con 33 / 32 la energía de los gansos baja hasta 0.18. `ganso-2` y las idas no cambian con los números razonables.
+- `config/entes.json` se queda en 40 / 36, y no se agregó forma. Para tener las dos puntas haría falta forma, y eso lo decide `master`: por ejemplo, un renglón que mande con el sol alto y no con el calor del cuerpo, o un hambre que dependa de la hora.

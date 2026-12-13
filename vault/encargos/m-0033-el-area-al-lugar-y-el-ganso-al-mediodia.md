@@ -31,3 +31,12 @@ Prueba con el margen de calor del ganso, sin tocar la forma: bájalo hasta que e
 ## Qué significa terminado
 
 El área sale del lugar, las pruebas pasan y las huellas de los demos 1 y 2 no cambian; dos líneas con lo del ganso; aviso a `master`.
+
+## Respuesta
+
+2026-12-12, `chief-of-staff` (lo hizo un subagente; falta la revisión y el merge). Detalle en [[demo-03-simulacion|La simulación del Demo 3]], sección m-0033, y en [[ganso-al-mediodia|El ganso al mediodía, con un número]].
+
+1. **El área ya sale del lugar.** `lugar.json` trae `area` en cada mata (95 y 60), `lugar` la lee y `crecer` saca el tope de ahí; `crecer.json` ya no la trae. Son los mismos números de antes, así que ninguna huella cambia: Demo 1 `95db1ad9…1740`, Demo 2 `27dde199…207c` y Demo 3 `0812308e…bbee`, en arm64 y en amd64. La memoria de ahora sirve igual: no hace falta otro `nacimiento`. Falta que `visual` ponga `area` en su `lugar-propuesta.json`.
+2. **El ganso:**
+   - Con un número, el sol alto sí lo saca de la mata (se va a la sombra desde 38 / 36), pero no vuelve a comer al atardecer: la tarde de Darwin es más caliente que la mañana, y a la puesta del sol el renglón de la noche lo manda a la orilla.
+   - Con números más bajos solo se queda más en la sombra, come menos y `ganso-1` empieza a irse. Dejé 40 / 36; para las dos puntas hace falta forma, y eso lo decides tú.

@@ -1,0 +1,173 @@
+// ganso-calor corre el Demo 3 varios años y cuenta, de los gansos, a qué hora comen, a qué hora
+// los manda el calor, dónde pasan el día, cuándo se van y su energía (m-0033).
+//
+//	go run ./cmd/ganso-calor -demo config/demo.json -nace 2025 -desde 2026 -hasta 2030
+package main
+
+import (
+	"flag"
+	"fmt"
+	"log"
+	"strings"
+	"time"
+
+	"gwd/demo-03/sim/armar"
+	"gwd/motor/energia"
+	"gwd/motor/nombres"
+)
+
+func main() {
+	rutaDemo := flag.String("demo", "config/demo.json", "configuración del demo")
+	nace := flag.Int("nace", 2025, "año en que nace")
+	desde := flag.Int("desde", 2026, "primer año que se cuenta")
+	hasta := flag.Int("hasta", 2030, "último año")
+	flag.Parse()
+	m, err := armar.Cargar(*rutaDemo)
+	if err != nil {
+		log.Fatal(err)
+	}
+	v, err := m.Vivo()
+	if err != nil {
+		log.Fatal(err)
+	}
+	zona := m.Tiempo.Zona()
+	v.Nacer(time.Date(*nace, 1, 1, 0, 0, 0, 0, zona).UnixMilli())
+	v.Avanzar(time.Date(*desde, 1, 1, 0, 0, 0, 0, zona).UnixMilli())
+	fin := time.Date(*hasta+1, 1, 1, 0, 0, 0, 0, zona).UnixMilli()
+
+	// Por temporada (0: lluvias, dic-abr; 1: seca, may-nov) y hora: pasos presentes, comiendo,
+	// mandados por el calor, en la sombra o el resguardo, en la orilla.
+	var pres, come, calor, sombra, orilla [2][24]int
+	var enSum, enMin [12]float64
+	var enN [12]int
+	for i := range enMin {
+		enMin[i] = 1
+	}
+	idas := map[string]int{}
+	fuera := map[string]int{}
+	antes := map[string]bool{}
+	pasoH := float64(m.PasoMs) / 3600000
+	// Por ganso y día: pasos comiendo en la mañana (06-10), al mediodía (11-15) y en la tarde
+	// (16-19), pasos mandados por el calor entre 11 y 16, y si estuvo fuera algún paso.
+	type dia struct {
+		man, med, tar, calor int
+		fuera                bool
+	}
+	hoy := map[string]*dia{}
+	var dias, puntas, conCalor [2]int
+	var hMan, hMed, hTar [2]int // pasos comiendo en los días con calor
+	diaDe := -1
+	temp := 0
+	cerrar := func() {
+		for _, d := range hoy {
+			if d.fuera {
+				continue
+			}
+			dias[temp]++
+			if d.calor >= 6 {
+				conCalor[temp]++
+				hMan[temp] += d.man
+				hMed[temp] += d.med
+				hTar[temp] += d.tar
+				if d.man > 0 && d.tar > 0 {
+					puntas[temp]++
+				}
+			}
+		}
+		hoy = map[string]*dia{}
+	}
+	for v.Instante()+v.PasoMs() <= fin {
+		v.Paso()
+		p := v.Ultima()
+		mo := p.Momento
+		t := 1
+		if mes := mo.Month(); mes == 12 || mes <= 4 {
+			t = 0
+		}
+		h := mo.Hour()
+		if mo.YearDay() != diaDe {
+			cerrar()
+			diaDe, temp = mo.YearDay(), t
+		}
+		for _, e := range m.Notar.EnPalabras(p) {
+			if m.Clases[e.Nombre] != "ganso" {
+				continue
+			}
+			en := p.ValorO(nombres.DeEnte(e.Nombre, energia.Energia), -1)
+			mi := int(mo.Month()) - 1
+			enSum[mi] += en
+			enN[mi]++
+			if en < enMin[mi] {
+				enMin[mi] = en
+			}
+			d := hoy[e.Nombre]
+			if d == nil {
+				d = &dia{}
+				hoy[e.Nombre] = d
+			}
+			if e.Donde == "fuera" {
+				d.fuera = true
+				fuera[e.Nombre]++
+				if antes[e.Nombre] {
+					idas[e.Nombre]++
+				}
+				antes[e.Nombre] = false
+				continue
+			}
+			antes[e.Nombre] = true
+			pres[t][h]++
+			if e.Hace == "come" && strings.HasPrefix(e.Donde, "mata") {
+				come[t][h]++
+				switch {
+				case h >= 6 && h < 11:
+					d.man++
+				case h >= 11 && h < 16:
+					d.med++
+				case h >= 16 && h < 20:
+					d.tar++
+				}
+			}
+			if e.Manda == "no_pasarse_de_calor" {
+				calor[t][h]++
+				if h >= 11 && h < 16 {
+					d.calor++
+				}
+			}
+			switch e.Donde {
+			case "sombra", "resguardo":
+				sombra[t][h]++
+			case "orilla":
+				orilla[t][h]++
+			}
+		}
+	}
+	cerrar()
+	anios := float64(*hasta - *desde + 1)
+	fmt.Printf("%s, %d-%d\n", *rutaDemo, *desde, *hasta)
+	for t, nom := range []string{"lluvias (dic-abr)", "seca (may-nov)"} {
+		fmt.Printf("\n%s: hora, %% de los pasos presentes: comiendo / mandados por el calor / en sombra o resguardo / en la orilla\n", nom)
+		for h := 0; h < 24; h++ {
+			n := float64(pres[t][h])
+			if n == 0 {
+				continue
+			}
+			fmt.Printf("%02d  %5.1f  %5.1f  %5.1f  %5.1f\n", h, 100*float64(come[t][h])/n, 100*float64(calor[t][h])/n,
+				100*float64(sombra[t][h])/n, 100*float64(orilla[t][h])/n)
+		}
+	}
+	for t, nom := range []string{"lluvias", "seca"} {
+		fmt.Printf("%s: %d días-ganso en el rincón; con al menos una hora mandado por el calor entre 11 y 16: %.0f %%; de esos, come en la mañana y en la tarde: %.0f %%\n",
+			nom, dias[t], 100*float64(conCalor[t])/float64(dias[t]), 100*float64(puntas[t])/float64(max(conCalor[t], 1)))
+		n := float64(max(conCalor[t], 1)) * 6
+		fmt.Printf("  en esos días, horas comiendo: mañana (06-11) %.1f, mediodía (11-16) %.1f, tarde (16-20) %.1f\n",
+			float64(hMan[t])/n, float64(hMed[t])/n, float64(hTar[t])/n)
+	}
+	fmt.Printf("\nenergía de los gansos por mes (promedio/mínimo):")
+	for i := range enSum {
+		fmt.Printf(" %.2f/%.2f", enSum[i]/float64(enN[i]), enMin[i])
+	}
+	fmt.Println()
+	for _, n := range []string{"ganso-1", "ganso-2"} {
+		fmt.Printf("%s: %.1f idas por año, %.0f días fuera por año\n", n, float64(idas[n])/anios, float64(fuera[n])*pasoH/24/anios)
+	}
+}

@@ -10,6 +10,7 @@ La sabana de Darwin, con memoria (encargos m-0032 y a-0014; A-0009). Qué hace y
 | `huella/`, `cmd/huella` | La huella: SHA-256 de todos los valores de cada paso, bit por bit. `-apagar N` guarda la memoria y sigue con un mundo nuevo cada N pasos: tiene que dar lo mismo. |
 | `medida/`, `cmd/medir` | Las siete cuentas de m-0032, varios años: `go run ./cmd/medir -nace 2025 -desde 2026 -hasta 2035`. |
 | `cmd/dia` | Un día, una línea por mata y por ente; `-traza` da cada paso. |
+| `cmd/ganso-calor` | De los gansos, varios años: a qué hora comen, cuándo los manda el calor, dónde pasan el día, cuándo se van y su energía (m-0033, `vault/construccion/investigacion/m-0033/`). |
 | `cmd/medir-clima` | El clima de Darwin contra lo medido (m-0032, `clima-de-darwin.md`). |
 
 ## La huella
