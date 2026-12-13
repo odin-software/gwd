@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { lerp, smooth, sunThroughClouds, gust } from './ruido.js';
 const smoothstep = (a, b, x) => smooth(a, b, x);
 import { skyModel, createSky } from './sky.js';
+import { crearEstrellas } from './estrellas.js';
 
 // Un mundo: el mismo cielo, el mismo sol y el mismo clima para cualquier
 // lugar. Lo único que cambia de un lugar a otro es `cfg` (los números) y
@@ -26,6 +27,10 @@ export class World {
     this.antes = null; // el instante de la simulación en el cuadro anterior, en ms
     this.antesReal = null; // y el del reloj de la página
     this.scene.add(this.sky.mesh);
+    this.estrellas = crearEstrellas(cfg, this.sky.uniforms);
+    this.scene.add(...this.estrellas.mallas);
+    // Cuánta luz echa la ciudad al cielo, de 0 a 1, sacada del brillo del cielo del lugar (D-0045).
+    this.ciudad = Math.min(1, Math.max(0, (21.5 - (cfg.cieloBrillo ?? 21.8)) / 4));
 
     this.scene.fog = new THREE.FogExp2(0xffffff, cfg.fog);
 
@@ -99,7 +104,7 @@ export class World {
       lunaLuz = Math.pow(mp.ilum, 3.3) * smoothstep(-0.01, 0.5, sm);
     }
     const se = Math.sin(sp.el);
-    const m = skyModel(se, cfg.haze + w.cover * 0.25, cfg.ciudad ?? 0);
+    const m = skyModel(se, cfg.haze + w.cover * 0.25, this.ciudad);
     const u = this.sky.uniforms;
 
     u.uSun.value.copy(this.sunDir);
@@ -152,6 +157,7 @@ export class World {
       this.sun.castShadow = lunar > 0.05;
     }
     this.moon.intensity = mp ? 0 : 0.22 * night;
+    this.estrellas.update(date, { sunEl: sp.el, lunaLuz, moonEl: mp ? mp.el : -1 }, this.camera, this.escala ?? 1);
     this.hemi.color.setRGB(
       lerp(m.zenith[0], m.horizon[0], 0.6), lerp(m.zenith[1], m.horizon[1], 0.6), lerp(m.zenith[2], m.horizon[2], 0.6),
     );
@@ -179,6 +185,7 @@ export class World {
     renderer.setScissor(x, y, w, h);
     renderer.setScissorTest(true);
     renderer.toneMappingExposure = this.exposure;
+    this.escala = renderer.getPixelRatio();
     renderer.render(this.scene, cam);
   }
 }

@@ -985,7 +985,10 @@ export const SANTO_DOMINGO = {
   eye: [0.2, 1.62, 8.2], look: [0, 5.3, -20], fov: 44,
   shadowCenter: [0, 0, 0],
   fog: 0.0016, haze: 0.3,
-  ciudad: 1, // una ciudad grande: pocas estrellas y el cielo anaranjado encima
+  lat: 18.49, lon: -69.93,
+  // Brillo del cielo en el cenit, noche clara sin luna, en mag/arcsec² (D-0045). Llegará en el archivo
+  // del lugar como lugar.cielo.brillo (m-0031); hasta entonces, el mismo número aquí.
+  cieloBrillo: 17.3,
   bounce: 0x8a8478, seed: 4.2,
   build: buildAzotea,
   // Su cielo es el del Demo 1 que corre (D-0033, D-0034).
@@ -999,7 +1002,8 @@ export const TUCSON = {
   eye: [0.4, 1.5, 7.2], look: [0, 4.6, -20], fov: 44,
   shadowCenter: [0, 0, -3],
   fog: 0.00021, haze: 0.05,
-  ciudad: 0.3, // las afueras de una ciudad que cuida su cielo de noche (sin verificar)
+  lat: 32.27, lon: -111.15,
+  cieloBrillo: 20.7, // el medio de la zona 4b del atlas, en Gates Pass
   bounce: 0xa98562, seed: 9.6,
   build: buildSonora,
   // Su cielo es el del Demo 2 que corre (D-0034). Sus rayos no se pintan en la portada.

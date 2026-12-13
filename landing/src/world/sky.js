@@ -36,21 +36,9 @@ export function skyModel(se, haze, ciudad = 0) {
   };
 }
 
-const vertex = /* glsl */ `
-varying vec3 vDir;
-void main() {
-  vDir = position;
-  vec4 p = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
-  gl_Position = p.xyww;
-}`;
-
-const fragment = /* glsl */ `
-precision highp float;
-varying vec3 vDir;
-uniform vec3 uSun, uMoon, uZenith, uHorizon, uWarm, uSunColor, uCloudLit, uCloudShade;
-uniform float uTime, uCover, uSeed, uDay, uRain, uGlow, uWarmAmount, uCiudad, uMoonVis;
-uniform vec2 uDrift; // cuánto ha soplado el viento sobre las nubes, acumulado
-
+// El ruido y la densidad de los cúmulos, compartidos con las estrellas (estrellas.js) para que las
+// nubes las tapen. Usa uDrift, uSeed y uCover, que declara cada shader.
+export const NUBES_GLSL = /* glsl */ `
 float hash(vec2 p) {
   p = fract(p * vec2(123.34, 456.21));
   p += dot(p, p + 45.32);
@@ -66,7 +54,31 @@ float fbm(vec2 p) {
   for (int i = 0; i < 6; i++) { s += a * noise(p); p = p * 2.03 + vec2(17.1, 9.2); a *= 0.5; }
   return s;
 }
+float densidadNubes(vec3 d) {
+  if (d.y <= 0.0) return 0.0;
+  vec2 p = d.xz / (d.y + 0.11) * 1.25 + uDrift + uSeed;
+  float n = fbm(p) * 0.78 + fbm(p * 3.1 + 5.0) * 0.22;
+  float th = mix(0.74, 0.3, uCover);
+  return smoothstep(th, th + 0.09, n) * (0.35 + 0.65 * smoothstep(0.0, 0.16, d.y));
+}
+`;
 
+const vertex = /* glsl */ `
+varying vec3 vDir;
+void main() {
+  vDir = position;
+  vec4 p = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+  gl_Position = p.xyww;
+}`;
+
+const fragment = /* glsl */ `
+precision highp float;
+varying vec3 vDir;
+uniform vec3 uSun, uMoon, uZenith, uHorizon, uWarm, uSunColor, uCloudLit, uCloudShade;
+uniform float uTime, uCover, uSeed, uDay, uRain, uGlow, uWarmAmount, uCiudad, uMoonVis;
+uniform vec2 uDrift; // cuánto ha soplado el viento sobre las nubes, acumulado
+
+${NUBES_GLSL}
 void main() {
   vec3 d = normalize(vDir);
   float h = max(d.y, 0.0);
@@ -79,12 +91,7 @@ void main() {
   col += uSunColor * (pow(sd, 420.0) * 1.6 + pow(sd, 28.0) * 0.2 + pow(sd, 5.0) * 0.07) * uGlow;
   col += uSunColor * smoothstep(0.99986, 0.99995, dot(d, uSun)) * 24.0 * uGlow;
 
-  // Estrellas: con la luz de la ciudad solo quedan las más brillantes, unas pocas.
-  vec3 q = d * 260.0;
-  vec3 qi = floor(q);
-  float st = hash(qi.xy + qi.z * 37.0);
-  float tw = 0.75 + 0.25 * sin(uTime * 1.7 + st * 80.0);
-  col += vec3(0.9, 0.95, 1.0) * step(mix(0.9975, 0.99985, uCiudad), st) * smoothstep(0.5, 0.1, length(fract(q) - 0.5)) * (1.0 - uDay) * (1.0 - smoothstep(0.0, 0.12, uDay)) * tw * smoothstep(0.02, 0.2, d.y);
+  // Las estrellas y los planetas de verdad van aparte (estrellas.js).
 
   // La luna: un disco de medio grado, alumbrado por donde le da el sol (la fase sale sola de las
   // dos direcciones), con un halo ancho. Baja, amarillenta. Las nubes la tapan, más abajo.
@@ -102,7 +109,7 @@ void main() {
       vec3 n = xy.x * rgt + xy.y * upv - sqrt(1.0 - r2) * uMoon;
       float lit = smoothstep(-0.04, 0.06, dot(n, uSun));
       float manchas = 0.86 + 0.14 * noise(xy * 2.3 + 4.0);
-      float borde = smoothstep(1.0, 0.86, sqrt(r2));
+      float borde = 1.0 - smoothstep(0.86, 1.0, sqrt(r2));
       col = mix(col, tinte * (0.015 + 3.2 * lit * manchas), borde * uMoonVis);
     }
     float halo = (pow(max(c, 0.0), 9000.0) * 0.5 + pow(max(c, 0.0), 600.0) * 0.08) * fase * fase;
@@ -132,7 +139,7 @@ void main() {
     // Lluvia a lo lejos: cortinas bajo las nubes del horizonte.
     float az = atan(d.x, -d.z);
     float cell = smoothstep(0.55, 0.8, noise(vec2(az * 2.4 + uSeed * 3.0, uTime * 0.0015)));
-    float shaft = cell * uRain * smoothstep(0.3, 0.03, d.y);
+    float shaft = cell * uRain * (1.0 - smoothstep(0.03, 0.3, d.y));
     float streak = 0.7 + 0.3 * noise(vec2(az * 110.0 + d.y * 34.0, d.y * 9.0 - uTime * 0.5));
     col = mix(col, uCloudShade * 0.8, shaft * 0.8 * streak);
   }
