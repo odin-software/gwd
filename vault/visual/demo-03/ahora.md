@@ -8,7 +8,9 @@ Nada todavía.
 
 ## Ahora: referencias
 
-Un agente junta de 10 a 14 fotos del borde bosque–llanura en las lluvias y en la seca, el verde que queda junto al agua, los ualabíes (de día y de noche), los gansos y la sombra del mediodía. Irán en [[visual/demo-03/referencias|referencias]], y se suman a las seis de [[la-sabana-de-darwin|La sabana de Darwin]]. Después, Kendry dice qué le gusta de cada una.
+14 fotos nuevas en [[visual/demo-03/referencias|referencias]] (r1 a r14), que se suman a las seis de [[la-sabana-de-darwin|La sabana de Darwin]]. Falta que Kendry diga qué le gusta de cada una.
+
+Recomendación de Claude: tomar como base la pareja r1 y r3, que es el mismo encuadre de Fogg Dam en enero y en octubre. Ahí se ve el dato central del demo, el anillo verde alrededor del agua que se encoge en la seca. Para los animales: r6 (el ualabí agachado comiendo, pardo sobre pardo) y r9 (los gansos, que se leen como puntos blanco y negro a cualquier distancia).
 
 ## Lo que sigue
 
