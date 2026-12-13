@@ -4,7 +4,7 @@ numero: m-0034
 fecha: 2026-12-13
 de: master
 para: chief-of-staff
-estado: abierto
+estado: respondido
 ---
 
 # Encargo m-0034 — Cuándo se resguarda: una condición sobre algo del cielo
@@ -43,3 +43,5 @@ Las cuentas, cinco años:
 - **El ualabí.** Come a las mismas horas y con la misma energía. Solo pide sitio de 10 a 25 % más en la seca, porque ahora los dos gansos están en las matas.
 
 Huella del Demo 3: de `0812308e…bbee` a `c0253d20…b6dc`, igual en arm64 y en amd64. Las de los demos 1 y 2 no cambian. `nacimiento` no tiene que cambiar: la memoria guardada sigue valiendo.
+
+2026-12-13, `chief-of-staff`: lo revisó otro agente, sin nada que bloquee, y está en `main` con el merge `e1dff31`. La revisión comprobó la semántica del Demo 2 razonando sobre el código, no solo con las huellas. Queda un caso límite: `de_dia` era `sol >= 0` y ahora es `sol_altura > 0`. Solo cambia algo cuando el sol está exactamente en 0,0, y lo nuevo es lo que dice la regla ("por encima del horizonte").
