@@ -14,7 +14,7 @@ Abre http://127.0.0.1:8120/ (landing), http://127.0.0.1:8120/demos/demo-1/ y htt
 
 Al guardar:
 
-- **Go o una configuración** (`motor/`, `demos/*/sim/`, `servidor/`, `demos/demo-02/contrato/lugar.json`): recompila y arranca uno nuevo; el de antes sigue atendiendo hasta que el nuevo está listo. Si no compila o no arranca (una configuración que no carga), escribe el error y sigue el de antes. Las páginas abiertas se recargan solas.
+- **Go o una configuración** (`motor/`, `demos/*/sim/`, `servidor/`, `demos/*/contrato/lugar.json`): recompila y arranca uno nuevo; el de antes sigue atendiendo hasta que el nuevo está listo. Si no compila o no arranca (una configuración que no carga), escribe el error y sigue el de antes. Las páginas abiertas se recargan solas.
 - **Una vista** (`demos/*/vista/`, `motor/vista/`): las páginas se recargan.
 - **La landing** (`landing/src/`, `landing/index.html`, `landing/public/`): corre `pnpm build` y recarga. Busca `pnpm` en el PATH o en `~/Library/pnpm`, y `node` en el PATH o en `~/.nvm`; si falta, lo dice.
 
@@ -25,7 +25,7 @@ Con `-local`, a cada HTML se le agrega `<script>window.GWD_LOCAL=true</script>` 
 | Ruta | Qué |
 |---|---|
 | `/` | `landing/dist/index.html`, y `/assets/…` |
-| `/demos/demo-1/` | `demos/demo-01/vista/` (`index.html`, `.js`, `.css`) y los datos: `estado`, `flujo`, `dia`, `dia-cerca` |
+| `/demos/demo-1/` | `demos/demo-01/vista/` (`index.html`, `.js`, `.css`) y los datos: `estado`, `flujo`, `dia`, `dia-cerca`; `lugar.json` es `demos/demo-01/contrato/lugar.json` |
 | `/demos/demo-2/` | `demos/demo-02/vista/` y los datos: los mismos más `dia-cosas`, `dia-entes`; `lugar.json` es `demos/demo-02/contrato/lugar.json` |
 | `/motor/vista/` | `motor/vista/*.js` |
 | `POST /demos/demo-N/orden` | Solo con `-local`. Sin él, 404. |

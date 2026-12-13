@@ -223,6 +223,7 @@ func TestClase(t *testing.T) {
 		"motor/clima/clima.go":                "go",
 		"servidor/gwd.go":                     "go",
 		"demos/demo-02/sim/config/entes.json": "go",
+		"demos/demo-01/contrato/lugar.json":   "go",
 		"demos/demo-02/contrato/lugar.json":   "go",
 		"demos/demo-01/vista/main.js":         "vista",
 		"motor/vista/cielo.js":                "vista",

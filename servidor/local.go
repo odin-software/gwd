@@ -358,8 +358,8 @@ func foto(raiz string) map[string]string {
 			return nil
 		})
 	}
-	// Solo el primer nivel: las vistas, motor/vista, el lugar del Demo 2 y la página de la landing.
-	for _, d := range []string{"demos/demo-01/vista", "demos/demo-02/vista", "motor/vista", "demos/demo-02/contrato", "landing"} {
+	// Solo el primer nivel: las vistas, motor/vista, el lugar de cada demo y la página de la landing.
+	for _, d := range []string{"demos/demo-01/vista", "demos/demo-02/vista", "motor/vista", "demos/demo-01/contrato", "demos/demo-02/contrato", "landing"} {
 		es, _ := os.ReadDir(filepath.Join(raiz, d))
 		for _, e := range es {
 			if e.IsDir() {
