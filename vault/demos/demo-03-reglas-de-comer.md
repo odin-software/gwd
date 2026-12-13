@@ -2,7 +2,7 @@
 tipo: reglas
 demo: 3
 fecha: 2026-12-12
-estado: las cinco reglas aprobadas; los números, por poner
+estado: las cinco reglas aprobadas; números provisionales puestos
 duena: master
 ---
 
@@ -101,7 +101,59 @@ Lo que sale sin regla aparte: cadenas que se frenan solas; en la seca, sin energ
 
 No hay estudio del ualabí y el ganso disputando una mata ([[la-sabana-de-darwin|La sabana de Darwin]], punto 7): lo que salga entre las dos clases lo ponen estas reglas.
 
+## Los números, provisionales
+
+No se aprueban uno por uno: se ponen, se dice de dónde sale cada uno y se ajustan al verlos correr. **Medido** quiere decir que sale de una fuente de [[la-sabana-de-darwin|La sabana de Darwin]], casi siempre por una cuenta sobre mediciones en parientes (canguros, gansos nivales), no en estos animales. **De Claude** quiere decir puesto a ojo.
+
+La energía va en megajulios (MJ); el pasto, en kilos de materia seca.
+
+### Los entes
+
+Cinco: tres ualabíes y dos gansos. El tamaño es el peso.
+
+| | Ualabí macho | Ualabí hembra (dos) | Ganso (dos) | De dónde |
+|---|---|---|---|---|
+| Tamaño | 20 | 12 y 10 | 2,5 y 2 | Medido (pesos) |
+| Estar vivo, al día | 3,9 MJ | 2,7 MJ | 1,0 MJ | Ualabí, medido en canguros; ganso, de Claude |
+| Curva por calor | Plana de 15 a 45 °C | igual | Plana | Medido en canguros; ganso, de Claude |
+| Caminar 1 km | 0,08 MJ | 0,06 MJ | 0,01 MJ | Ualabí, medido; ganso, de Claude |
+| Come al día, verde | 0,49 kg | 0,36 kg | 0,15 kg | Medido |
+| Come al día, seco | 0,32 kg | 0,25 kg | No lo come | Medido; lo del ganso es una simplificación |
+| Rinde lo verde | 11,5 MJ por kg | igual | 8,5 MJ por kg | Medido |
+| Rinde lo seco | 6,7 MJ por kg | igual | | Medido |
+| Tope de energía | 75 MJ | 45 MJ | 5 MJ | De Claude |
+| Comer, desde | menos de 70 % | igual | menos de 70 % | De Claude |
+| Comer urgente, desde | menos de 30 % | igual | no tiene | De Claude |
+| Puede pedir, desde | más de 30 % | igual | más de 30 % | De Claude |
+| Pedir cuesta | 0,05 MJ | igual | 0,01 MJ | De Claude |
+| Se resguarda | De día | De día | De noche | Medido |
+| Se va, desde | no se va | no se va | menos de 50 % y sin verde | De Claude |
+| Visita cada | | | 10 a 20 días, sorteado | De Claude |
+| Llega con | | | 80 % | De Claude |
+| Cada cuánto decide | 10 min | 10 min | 10 min | De Claude |
+
+Lo que estos números dan, en cuenta gruesa: con verde, una hembra saca 4,1 MJ al día y gasta 2,7; le sobra. Solo con seco saca 1,7; le falta 1 al día, y su reserva le dura unos 45 días. La seca dura unos 195. Lo que la salva es la mata del agua, que no alcanza para todos.
+
+**Simplificaciones, a propósito:** el ganso de verdad vive en la seca de bulbos que saca del barro, y antes de irse come pasto maduro que le rinde poco. Aquí solo come verde. El ualabí de verdad amplía la dieta a ramas, raíces y frutos. Aquí solo tiene lo seco.
+
+### Las matas
+
+| | Mata de sabana | Mata del agua | De dónde |
+|---|---|---|---|
+| Planta | Sorgo anual | Hymenachne | Medido |
+| Tope de verde | 0,3 kg por m² | 0,3 kg por m² | Medido |
+| Crece, con agua | 2 g por m² al día | 10 g por m² al día | Cuenta sobre lo medido |
+| Lo verde pasa a seco | En 5 semanas sin agua | No se seca | Medido |
+| Lo seco se gasta | 0,3 % al día | | De Claude |
+| `mojado` se seca | En unas 3 semanas | No baja | De Claude |
+| Caben comiendo | 2 | 2 | De Claude |
+
+### El tamaño del rincón
+
+Sale de los números de arriba, y no es pequeño. Los cinco entes comen 1,4 kg al día. La sabana da 2 g por m² al día en las lluvias. Para que en las lluvias sobre, hacen falta unos **1 200 a 1 500 m² de pasto**: un rincón de unos 40 m de lado. En un rincón de 6 m, como el del Demo 2, pelarían todo en días aun lloviendo. Por decidir con Kendry y con `visual`.
+
 ## Lo que falta
 
-- Los números de cada clase y de cada mata, provisionales.
-- El contrato: [[demo-03-contrato|propuesta]], por aprobar.
+- El tamaño del rincón.
+- El archivo del lugar (`visual`, m-0030).
+- Construirlo (`chief-of-staff`).

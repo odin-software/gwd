@@ -4,12 +4,12 @@ demo: 3
 version: 1
 fecha: 2026-12-12
 duena: master
-estado: propuesta de Claude, por aprobar
+estado: aprobado por Kendry el 2026-12-12
 ---
 
 # Demo 3 — El contrato
 
-Los datos que la simulación del [[demo-03-comer|Demo 3]] deja y la vista lee. Lo escribió Claude a partir de las reglas aprobadas ([[demo-03-reglas-de-comer|Las reglas de comer]]). Esta nota es de `master`: para cambiarla se pide con un encargo.
+Los datos que la simulación del [[demo-03-comer|Demo 3]] deja y la vista lee. Lo escribió Claude a partir de las reglas aprobadas ([[demo-03-reglas-de-comer|Las reglas de comer]]); Kendry lo aprobó el 2026-12-12 ("sí, aprobado"). Esta nota es de `master`: para cambiarla se pide con un encargo.
 
 Tiene tres partes, como el del Demo 2: lo del cielo, lo de cada cosa y lo de cada ente.
 
@@ -85,4 +85,4 @@ Lo mismo que en el Demo 2 (`pausar`, `seguir`, `ritmo`, `ir_a`), más `renacer`,
 
 ## Historia
 
-- **Versión 1, 12 de diciembre de 2026.** La primera, propuesta por Claude.
+- **Versión 1, 12 de diciembre de 2026.** La primera, propuesta por Claude y aprobada por Kendry.
