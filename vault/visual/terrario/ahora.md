@@ -55,3 +55,7 @@ Kendry: "a la toma que es desde arriba, le damos algo de profundidad para que s�
 ![[arriba-con-profundidad.jpg]]
 
 Sale de un punto de vista: desde otro sitio la caja se ve torcida. Con la tapa a la altura de la cintura y uno mirando desde arriba, el error es chico.
+
+## En pausa
+
+Kendry, 2026-12-12: "volvemos a la programación inicial". El terrario queda como va: tres páginas (`terrario.html`, `terrario-chuckwalla.html`, `terrario-chuckwalla-cerca.html`), todas con la cara de arriba honda. Falta, para dar por terminado [[m-0028-la-prueba-de-lagartos-en-una-caja|m-0028]], la captura o el clip de la caja real con el proyector. Siguen por decidir los dos puntos de arriba.

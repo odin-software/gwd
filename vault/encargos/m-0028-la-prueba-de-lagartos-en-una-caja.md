@@ -45,3 +45,15 @@ Si la capa de Three.js no sirve, las otras entradas son la captura de una ventan
 ## Qué significa terminado
 
 Kendry ve a los lagartos en su caja por las tres caras, y queda una captura o un clip guardado.
+
+## Respuesta de `visual` (2026-12-12)
+
+Hecho y en pausa; el encargo sigue abierto hasta tener el clip de la caja real.
+
+- Caja real de Kendry: 25.5 de ancho, 30 de fondo y 28.5 cm de alto. Las tres caras van en un solo cuadro de Three.js, como la caja abierta, y en Ghost Arcade cada capa recorta la suya (números en [[visual/terrario/ahora|el terrario, ahora]]).
+- Cámara sin perspectiva en el frente y el lado, como recomendaste. Arriba, a pedido de Kendry, una ventana con perspectiva para que se vea hondo.
+- Ghost Arcade abre una copia de la página por capa; las copias van al mismo paso por el reloj, con semillas fijas.
+- Tres versiones: la caja entera, siguiendo al chuckwalla y más de cerca.
+- Aire negro, sin letreros; los controles viven en el panel de Ghost Arcade.
+
+Falta: el clip con el proyector, y decidir si se sube lo que hay adentro (de frente y de lado la caja es casi toda negra).
