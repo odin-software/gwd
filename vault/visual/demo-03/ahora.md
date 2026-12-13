@@ -4,7 +4,8 @@ Encargo [[m-0030-como-se-ve-el-demo-3|m-0030]], de `master`: cómo se ve el Demo
 
 ## Aprobado
 
-Nada todavía.
+- **Las referencias**: r1, r3, r6, r10 y r12.
+- **El encuadre** (propuesta 3, 2026-12-12): el agua cerca, 12 manchas, la cámara a 8 m mirando al sur; seguir a un ente en el taller. Pasado a `master` con [[v-0007-el-lugar-del-demo-3|v-0007]].
 
 ## Referencias escogidas
 
@@ -14,7 +15,11 @@ Kendry, 2026-12-12: "r6 r10, r1, r3, r12" ([[visual/demo-03/referencias|referenc
 - **r10:** el ganso de cerca, en el barro: blanco y negro, con su pico y su cabeza de bulto.
 - **r12:** la luz del amanecer en la llanura, dorada, que es la hora del ganso.
 
-## Ahora: el encuadre
+## Ahora: la dirección visual
+
+Cómo se notan lo verde y lo seco de cada mancha, una mancha comida, cada ente y su energía, y la noche.
+
+## Antes: el encuadre
 
 Propuesta 2, con el rincón de unos 40 m de D-0046, en [[visual/demo-03/encuadre|el encuadre]]. La vista lee de `estado` y `flujo`, como la del Demo 2: el Demo 3 no sirve días enteros (aviso de `arquitecto`, a-0014, punto 4).
 

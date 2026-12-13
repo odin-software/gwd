@@ -12,7 +12,7 @@ Kendry, 2026-12-12, sobre la propuesta 2. Por qué tan pocas matas: "si, tiene s
 - **La cámara**, a 8 m de alto y 14 m al norte del agua, mirando al sur, con unos 65° de ancho.
 - Las posiciones están en `demos/demo-03/vista/herramientas/lugar-propuesta.json`, con el formato del contrato. El origen es el centro del agua; `x` va al este e `y` al norte, en metros. Caben 3 en cada mancha y 5 en el agua, en la sombra y en el resguardo.
 
-**Por decidir:** si Kendry aprueba este encuadre, se le pasa la lista a `master` para el `lugar.json` del contrato.
+**Aprobado** por Kendry el 2026-12-12: "si". La lista se le pasó a `master` con el encargo [[v-0007-el-lugar-del-demo-3|v-0007]].
 
 
 ## Propuesta 2: el rincón de unos 40 m
