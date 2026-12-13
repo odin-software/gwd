@@ -1,5 +1,22 @@
 # Demo 3: el encuadre
 
+## Propuesta 2: el rincón de unos 40 m
+
+`master`, 2026-12-12: el rincón mide unos 40 m, no 24 ([[d-0046-el-rincon-del-demo-3-mide-40-metros|D-0046]]). Cinco entes necesitan de 1 200 a 1 500 m² de pasto, y una "mata" es una mancha de pasto, no una planta.
+
+![[encuadre-propuesta-2.png]]
+
+- **Seis manchas de sorgo** de unos 185 m², a entre 11 y 41 m del agua, más el anillo verde del agua (unos 60 m²): en total, unos 1 180 m² de pasto.
+- **La cámara sube a 8 m**, como el mirador de Fogg Dam, mirando al sur, con unos 65° de ancho. Desde ahí cabe el rincón entero.
+- **Cuánto mide un animal en pantalla** (cuenta de Claude, en una pantalla de 900 px de alto): un ualabí o un ganso de unos 0,7 m mide unos 45 px en la mancha más cercana, a unos 20 m, y unos 15 px junto al agua, a unos 55 m. Cerca se lee bien; junto al agua es una silueta. El ganso, blanco y negro, se lee mejor que el ualabí, que es pardo sobre pardo.
+
+### Por decidir
+
+1. **El agua lejos o cerca.** Hoy está al fondo, como en r1 y r3. Pero en la seca todos terminan junto al agua, y ahí es donde menos se leen. Recomendación: **voltearlo**, con el agua y su anillo cerca de la cámara y las manchas yéndose hacia el fondo. Así lo que más cuenta (el anillo que se encoge, todos juntándose en él) queda grande, y lo lejos sigue leyéndose como lejos.
+2. **Acercarse a un ente.** Recomendación: la vista entera por defecto y, en el taller, poder seguir a uno, como en el terrario. En público, solo la vista entera.
+
+## Propuesta 1 (24 m, reemplazada)
+
 Propuesta de Claude, 2026-12-12, para [[m-0030-como-se-ve-el-demo-3|m-0030]]. Sale de r1 y r3, el borde de Fogg Dam visto desde el muro de la represa ([[visual/demo-03/referencias|referencias]]).
 
 ![[encuadre-propuesta-1.png]]

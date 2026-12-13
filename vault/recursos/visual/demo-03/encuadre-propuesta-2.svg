@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="720" viewBox="0 0 900 720" font-family="Helvetica, Arial, sans-serif" font-size="13">
+<rect width="900" height="720" fill="#f4f1ea"/>
+<text x="20" y="30" font-size="16" font-weight="bold">Demo 3 — encuadre, propuesta 2: el rincón de unos 40 m (visto desde arriba; 1 cuadro = 4 m)</text>
+<line x1="120.0" y1="80" x2="120.0" y2="578.8" stroke="#e2ddd2"/>
+<line x1="154.4" y1="80" x2="154.4" y2="578.8" stroke="#e2ddd2"/>
+<line x1="188.8" y1="80" x2="188.8" y2="578.8" stroke="#e2ddd2"/>
+<line x1="223.2" y1="80" x2="223.2" y2="578.8" stroke="#e2ddd2"/>
+<line x1="257.6" y1="80" x2="257.6" y2="578.8" stroke="#e2ddd2"/>
+<line x1="292.0" y1="80" x2="292.0" y2="578.8" stroke="#e2ddd2"/>
+<line x1="326.4" y1="80" x2="326.4" y2="578.8" stroke="#e2ddd2"/>
+<line x1="360.79999999999995" y1="80" x2="360.79999999999995" y2="578.8" stroke="#e2ddd2"/>
+<line x1="395.2" y1="80" x2="395.2" y2="578.8" stroke="#e2ddd2"/>
+<line x1="429.59999999999997" y1="80" x2="429.59999999999997" y2="578.8" stroke="#e2ddd2"/>
+<line x1="464.0" y1="80" x2="464.0" y2="578.8" stroke="#e2ddd2"/>
+<line x1="498.4" y1="80" x2="498.4" y2="578.8" stroke="#e2ddd2"/>
+<line x1="532.8" y1="80" x2="532.8" y2="578.8" stroke="#e2ddd2"/>
+<line x1="567.2" y1="80" x2="567.2" y2="578.8" stroke="#e2ddd2"/>
+<line x1="601.5999999999999" y1="80" x2="601.5999999999999" y2="578.8" stroke="#e2ddd2"/>
+<line x1="120" y1="80.0" x2="601.5999999999999" y2="80.0" stroke="#e2ddd2"/>
+<line x1="120" y1="114.4" x2="601.5999999999999" y2="114.4" stroke="#e2ddd2"/>
+<line x1="120" y1="148.8" x2="601.5999999999999" y2="148.8" stroke="#e2ddd2"/>
+<line x1="120" y1="183.2" x2="601.5999999999999" y2="183.2" stroke="#e2ddd2"/>
+<line x1="120" y1="217.6" x2="601.5999999999999" y2="217.6" stroke="#e2ddd2"/>
+<line x1="120" y1="252.0" x2="601.5999999999999" y2="252.0" stroke="#e2ddd2"/>
+<line x1="120" y1="286.4" x2="601.5999999999999" y2="286.4" stroke="#e2ddd2"/>
+<line x1="120" y1="320.79999999999995" x2="601.5999999999999" y2="320.79999999999995" stroke="#e2ddd2"/>
+<line x1="120" y1="355.2" x2="601.5999999999999" y2="355.2" stroke="#e2ddd2"/>
+<line x1="120" y1="389.59999999999997" x2="601.5999999999999" y2="389.59999999999997" stroke="#e2ddd2"/>
+<line x1="120" y1="424.0" x2="601.5999999999999" y2="424.0" stroke="#e2ddd2"/>
+<line x1="120" y1="458.4" x2="601.5999999999999" y2="458.4" stroke="#e2ddd2"/>
+<line x1="120" y1="492.79999999999995" x2="601.5999999999999" y2="492.79999999999995" stroke="#e2ddd2"/>
+<line x1="120" y1="527.2" x2="601.5999999999999" y2="527.2" stroke="#e2ddd2"/>
+<line x1="120" y1="561.5999999999999" x2="601.5999999999999" y2="561.5999999999999" stroke="#e2ddd2"/>
+<rect x="120" y="58" width="481.59999999999997" height="22" fill="#2f4a33"/><text x="270" y="73" fill="#fff">bosque al fondo, una raya oscura</text>
+<ellipse cx="446.8" cy="123.0" rx="64.5" ry="34.4" fill="#8fd14f"/><ellipse cx="446.8" cy="123.0" rx="47.3" ry="20.639999999999997" fill="#7e9bb0"/><text x="420.8" y="127.0" fill="#fff">agua fija</text>
+<text x="613.5999999999999" y="119.0">mata-del-agua:</text><text x="613.5999999999999" y="135.0">el anillo verde,</text><text x="613.5999999999999" y="151.0">~60 m², no se seca</text>
+<polygon points="288,243 277,277 246,295 215,304 178,304 153,277 152,243 159,213 178,183 215,175 246,192 270,213" fill="#d9b25a" fill-opacity="0.8" stroke="#a5843a"/>
+<text x="192.6" y="243.4">mata 1</text><text x="184.6" y="258.4" font-size="11" fill="#5a4a20">a 24 m del agua</text>
+<polygon points="435,243 417,274 392,294 361,311 324,304 304,274 299,243 300,210 324,182 361,182 392,193 422,210" fill="#d9b25a" fill-opacity="0.8" stroke="#a5843a"/>
+<text x="338.79999999999995" y="243.4">mata 2</text><text x="330.79999999999995" y="258.4" font-size="11" fill="#5a4a20">a 11 m del agua</text>
+<polygon points="576,261 560,290 540,316 507,332 473,317 454,290 440,261 442,225 473,204 507,202 540,205 572,225" fill="#d9b25a" fill-opacity="0.8" stroke="#a5843a"/>
+<text x="485.0" y="260.6">mata 3</text><text x="477.0" y="275.6" font-size="11" fill="#5a4a20">a 11 m del agua</text>
+<polygon points="350,381 343,411 324,441 288,450 256,433 233,411 215,381 225,347 256,329 288,321 324,321 350,347" fill="#d9b25a" fill-opacity="0.8" stroke="#a5843a"/>
+<text x="265.7" y="381.0">mata 4</text><text x="257.7" y="396.0" font-size="11" fill="#5a4a20">a 29 m del agua</text>
+<polygon points="495,390 494,423 471,451 434,452 403,440 373,423 359,390 377,358 403,339 434,323 471,328 491,358" fill="#d9b25a" fill-opacity="0.8" stroke="#a5843a"/>
+<text x="411.9" y="389.59999999999997">mata 5</text><text x="403.9" y="404.59999999999997" font-size="11" fill="#5a4a20">a 25 m del agua</text>
+<polygon points="427,519 425,554 396,576 361,577 328,573 296,554 291,519 308,489 328,464 361,448 396,461 414,489" fill="#d9b25a" fill-opacity="0.8" stroke="#a5843a"/>
+<text x="338.79999999999995" y="518.5999999999999">mata 6</text><text x="330.79999999999995" y="533.5999999999999" font-size="11" fill="#5a4a20">a 41 m del agua</text>
+<circle cx="206.0" cy="123.0" r="38.699999999999996" fill="#3d5a3f" opacity="0.9"/>
+<circle cx="193.95999999999998" cy="116.12" r="4" fill="#ece7dc"/>
+<circle cx="219.76" cy="131.6" r="4" fill="#ece7dc"/>
+<circle cx="206.86" cy="140.2" r="4" fill="#ece7dc"/>
+<text x="14" y="119.0">sombra:</text><text x="14" y="135.0">eucaliptos</text>
+<polygon points="360.79999999999995,673.4 -0.3999999999999915,80.0 722.0,80.0" fill="#000" opacity="0.04"/>
+<line x1="360.79999999999995" y1="673.4" x2="-0.3999999999999915" y2="80.0" stroke="#555" stroke-dasharray="4 4"/><line x1="360.79999999999995" y1="673.4" x2="722.0" y2="80.0" stroke="#555" stroke-dasharray="4 4"/>
+<rect x="348.79999999999995" y="665.4" width="24" height="16" fill="#222"/>
+<text x="380.79999999999995" y="671.4">cámara: a 8 m de alto (como el mirador</text><text x="380.79999999999995" y="687.4">de Fogg Dam), mirando al sur</text>
+<text x="20" y="712" fill="#555">Seis manchas de sorgo de ~185 m² y el anillo del agua: ~1180 m² de pasto (D-0046).</text>
+</svg>

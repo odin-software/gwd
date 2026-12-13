@@ -16,6 +16,8 @@ Kendry, 2026-12-12: "r6 r10, r1, r3, r12" ([[visual/demo-03/referencias|referenc
 
 ## Ahora: el encuadre
 
+Propuesta 2, con el rincón de unos 40 m de D-0046, en [[visual/demo-03/encuadre|el encuadre]]. La vista lee de `estado` y `flujo`, como la del Demo 2: el Demo 3 no sirve días enteros (aviso de `arquitecto`, a-0014, punto 4).
+
 ## Lo que sigue
 
 1. **La dirección visual**: cómo se notan lo verde y lo seco de cada mata, una mata comida, cada ente y su energía, y la noche.
