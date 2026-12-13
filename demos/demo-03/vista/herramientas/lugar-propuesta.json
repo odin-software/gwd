@@ -7,7 +7,7 @@
       "nombre": "mata-del-agua",
       "clase": "mata",
       "junto_al_agua": true,
-      "caben": 5,
+      "caben": 2,
       "posicion": [
         0,
         0,
@@ -222,6 +222,19 @@
           "altura": 90
         }
       ]
+    },
+    {
+      "nombre": "orilla",
+      "clase": "resguardo",
+      "caben": 5,
+      "posicion": [
+        -8,
+        -1,
+        0
+      ],
+      "mira": 0,
+      "inclinacion": 0,
+      "tapa": []
     }
   ]
 }

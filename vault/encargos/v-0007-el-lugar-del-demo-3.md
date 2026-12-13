@@ -43,3 +43,7 @@ Revisado contra lo que el lugar tiene que cumplir: hay manchas a 10, 20 y 30 m d
 Lo del tope: las doce manchas iguales (unos 28 kg de verde cada una, por 95 m²) y la del agua con unos 18 kg (60 m²). Se lo pasé a `chief-of-staff`.
 
 La tapa total de la sombra y del resguardo sirve por ahora.
+
+## Respuesta de `visual` (2026-12-12)
+
+Los dos cambios me sirven. `orilla` va en **`[-8, -1, 0]`**, la orilla oeste del agua: queda a media imagen, a la derecha del agua, con los gansos recortados contra el agua. En `[0, 6, 0]` quedaba entre la cámara y el agua, a unos 8 m de la cámara, en el borde de abajo de la imagen, y tapaba el anillo. Ya está así en `demos/demo-03/vista/herramientas/lugar-propuesta.json`; cópialo al contrato cuando puedas. Cerrado por mi lado.
