@@ -92,7 +92,8 @@ geo.setAttribute('uv',new T.Float32BufferAttribute(uv,2));
 const piso=new T.Mesh(geo,new T.MeshLambertMaterial({vertexColors:true,map:mapa}));
 piso.receiveShadow=true;escena.add(piso);
 const entorno={escena,altura,distancia,pradera,campo,tiempo,lugar};
-ribera(entorno);sabana(entorno);bosque(entorno);
+ribera(entorno);sabana(entorno);
+const mostrarArbol=bosque(entorno);
 // Reflejo de la misma orilla, visto desde debajo del plano del agua.
 const reflejo=new T.WebGLRenderTarget(1024,768);
 const agua=new T.Mesh(new T.PlaneGeometry(16,12),new T.ShaderMaterial({
@@ -236,6 +237,7 @@ function elegir(nombre){
   const aspect=innerWidth/innerHeight;
   const vistas={
     general:[0,-26,min(97/aspect,max(42,min(46,54/aspect)))],
+    arbol:[-14.8,-5.5,max(10.7,10.9/aspect)],
     orilla:[0,-3,min(42/aspect,max(17,min(19,31/aspect)))],
     bosque:[-14,-47,min(40/aspect,max(18,min(20,30/aspect)))]
   };
@@ -280,6 +282,15 @@ function boton(){
 }
 $('#pausa').onclick=()=>{pausa=!pausa;boton()};
 window.addEventListener('resize',tamano);
+function comparar(anterior){
+  mostrarArbol(anterior);
+  render.shadowMap.needsUpdate=true;
+  $('#antes').setAttribute('aria-pressed',anterior);
+  $('#antes').textContent=anterior?'Ver nuevo':'Ver anterior';
+}
+$('#antes').onclick=()=>{comparar($('#antes').getAttribute('aria-pressed')!=='true');encuadrar()};
+$('#antes').hidden=params.has('limpio');
+comparar(params.has('antes'));
 tamano();boton();
 $('#estado').hidden=true;
 $('nav').hidden=params.has('limpio');
