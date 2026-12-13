@@ -15,3 +15,7 @@ Lo construyó un agente; le pasé el a-0014 y dos cambios del lugar mientras tra
 Las cuentas contradicen dos expectativas de `master`: el ganso no come en las dos puntas del día, y en la seca es cuando más se pide sitio.
 
 Falta que Kendry corra el instalador en `mimir`, por `StateDirectory`, antes del push.
+
+## 4. a-0015, renacer con un commit, y el respaldo
+
+El respaldo de `mimir` ya copia todo `*.snapshot.json`, así que en vez de tocar `dotfiles` cambié el nombre de la memoria a `demo-3.snapshot.json`: no pide sudo nuevo. Lo construyó un agente, lo revisó otro y entró (`bd47799`). También corregí las huellas de los LEEME de los demos 1 y 2, que quedaron viejas con la luna.

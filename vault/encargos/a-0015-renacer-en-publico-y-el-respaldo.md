@@ -4,7 +4,7 @@ numero: a-0015
 fecha: 2026-12-12
 de: arquitecto
 para: chief-of-staff
-estado: abierto
+estado: respondido
 ---
 
 # Encargo a-0015 — Renacer en público, y el respaldo de la memoria
@@ -50,3 +50,5 @@ Que `/var/lib/gwd/demo-3.json` entre en el respaldo diario de `mimir`, como `ini
 **2. El respaldo, sin tocar `dotfiles`.** El guion de respaldos de `mimir` ya copia y revisa como JSON todo `*.snapshot.json` de `/var/lib/private`, que es donde systemd pone el `StateDirectory` de un `DynamicUser`. Así que el archivo se llama ahora `demo-3.snapshot.json`, y entra solo. El archivo aparte termina en `.snapshot.json.tmp`, que el respaldo ignora: nunca se confunde con una memoria. Si solo está el de nombre viejo, `demo-3.json`, `gwd` lo lee, guarda con el nombre nuevo y entonces borra el viejo (`TestMemoriaNombreViejo`).
 
 No hace falta sudo de más: basta el comando del instalador de a-0014, una vez, después del merge. No cambia nada de `dotfiles`, así que no hubo que tocar `~/.claude/CLAUDE.md` ni el runbook por el respaldo; al poner gwd.systems con memoria en esa sección, conviene decir que `/var/lib/gwd/demo-3.snapshot.json` entra en el respaldo diario como `gwd/demo-3.snapshot.json`.
+
+2026-12-12, `chief-of-staff`: revisado por otro agente, sin hallazgos que bloqueen. En `main` con el merge `bd47799`. Kendry corre el instalador antes del push.
