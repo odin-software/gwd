@@ -2,7 +2,7 @@ import * as T from 'three';
 
 // El borde del bosque se abre en ensenadas. Las dos copas de la orilla
 // conservan las ramas finas y la corteza incluso en la cámara cercana.
-export function bosque({escena, altura, distancia, campo, tiempo}) {
+export function bosque({escena, altura, distancia, campo, tiempo, lugar}) {
   let semilla = 30517;
   function r(a=0,b=1) {
     semilla = semilla*16807%2147483647;
@@ -109,7 +109,12 @@ export function bosque({escena, altura, distancia, campo, tiempo}) {
     }
   }
 
-  arbol(-14.8,1.8,1.04,2);
+  // Conservar la secuencia original para el resto del paisaje.
+  const sitio=lugar.cosas.find(c=>c.nombre==='sombra-agua');
+  const [este,norte]=sitio?.posicion??[14.8,1.8];
+  arbol(-este,norte,1.04,2);
+  const finAnterior=[ramas,copas,hojas].map(l=>l.i.length);
+  const originales=[];
   arbol(16.6,-2,1.16,2);
   for(const [x,z] of [[-16,-42],[16,-48]]) {
     for(let i=0;i<5;i++)arbol(x+cos(i*2.4)*r(2,5),z-2+sin(i*2.4)*2,r(1.25,2.12),1);
@@ -159,6 +164,157 @@ export function bosque({escena, altura, distancia, campo, tiempo}) {
     const mesh=new T.Mesh(geo,mat);
     mesh.castShadow=l!==hojas;
     mesh.receiveShadow=true;
+    originales.push(mesh);
     escena.add(mesh);
   }
+
+  const nuevo=eucalipto(-este,norte,altura,tiempo);
+  escena.add(nuevo);
+  return anterior=>{
+    nuevo.visible=!anterior;
+    originales.forEach((m,i)=>m.geometry.setDrawRange(anterior?0:finAnterior[i],Infinity));
+  };
+}
+
+// Árbol de la ribera. Coordenadas locales en metros desde el cuello de la raíz.
+function eucalipto(x,z,altura,tiempo){
+  const {sin,cos,PI}=Math, V=(...v)=>new T.Vector3(...v), C=c=>new T.Color(c);
+  let semilla=938;
+  const r=(a=0,b=1)=>a+(b-a)*(semilla=semilla*16807%2147483647)/2147483647;
+  const arbol=new T.Group(), nivel=altura(x,z);
+  arbol.position.set(x,nivel,z);
+  const lote=()=>({p:[],c:[],i:[],v:[]});
+  const tronco=lote(),hojas=lote();
+  function punto(l,p,c,v=0){
+    l.p.push(p.x,p.y,p.z);l.c.push(c.r,c.g,c.b);l.v.push(v);
+    return l.v.length-1;
+  }
+  // Anillos perpendiculares al eje. Las estrías siguen la curva de la rama.
+  function rama(camino,ancho,fin,caras=8,raiz=false){
+    const curva=new T.CatmullRomCurve3(camino);
+    const n=(camino.length-1)*(caras>10?5:2);
+    const marco=curva.computeFrenetFrames(n,false);
+    const fase=r(0,6.28);
+    for(let i=0;i<=n;i++){
+      const t=i/n,p=curva.getPointAt(t);
+      const radio=fin+(ancho-fin)*(1-t)**(raiz?2.1:1.12);
+      const base=tronco.v.length;
+      for(let j=0;j<caras;j++){
+        const a=2*PI*j/caras;
+        const v=marco.normals[i].clone().multiplyScalar(cos(a)).addScaledVector(marco.binormals[i],sin(a));
+        const estria=sin(a*7+fase+t*4)*.52+sin(a*11-t*5)*.3+.18*sin(3*a);
+        const q=p.clone().addScaledVector(v,radio*(1+.075*estria+.046*sin(16*t+fase)));
+        const b=q.y+.48*estria+.23*sin(q.x*8+q.z*6);
+        const c=C('#543c35').lerp(C('#946448'),T.MathUtils.smoothstep(b,.05,1.7))
+          .lerp(C('#e0cba7'),T.MathUtils.smoothstep(b,1.7,2.36))
+          .multiplyScalar((.88+.18*estria+.09*sin(4*a+12*t))*r(.91,1.07));
+        const k=punto(tronco,q,c),sig=base+(j+1)%caras;
+        if(i)tronco.i.push(k-caras,sig-caras,k,k,sig-caras,sig);
+      }
+    }
+  }
+  for(let i=0;i<8;i++){
+    const a=i*2.4,l=r(.65,1.25),u=cos(a)*l,w=sin(a)*l;
+    rama([V(-.04,.46,0),V(u*.38,.16,w*.42),V(u*.68,.055,w*.61),
+      V(u,altura(x+u,z+w)-nivel-.045,w)],.19,.025,9,true);
+  }
+  const pie=V(0,-.13,0),bajo=V(-.28,2.02,.06),cruz=V(.11,3.13,-.12);
+  rama([pie,V(-.06,.49,.03),V(-.24,1.15,.1),bajo,V(-.03,2.58,-.08),cruz],.49,.205,32,true);
+
+  // Cada penacho agrupa ramillas con hojas estrechas y algo caídas.
+  function penacho(p,s,tono){
+    for(let j=0;j<53;j++){
+      const a=r(0,PI*2),l=s*Math.sqrt(r()),h=r(-.44,.59)*s;
+      const u=cos(a),w=sin(a);
+      const centro=p.clone().add(V(u*l,h-.21*l,w*l*.87));
+      const luz=T.MathUtils.clamp(.45+.5*h/s+.22*u-.2*w+r(-.14,.14),0,1);
+      const color=C('#254a3b').lerp(tono,luz).lerp(C('#cdd875'),luz**4*.69);
+      const ang=r(-.85,.85)+a;
+      for(let k=0;k<10;k++){
+        const theta=ang+r(-1.35,1.35),len=r(.22,.52)*s;
+        const origen=centro.clone().add(V(r(-.1,.1),r(-.06,.08),r(-.1,.1)));
+        const extremo=origen.clone().add(V(cos(theta)*len,-len*r(.28,1.18),sin(theta)*len));
+        const mitad=origen.clone().lerp(extremo,.43);mitad.y+=len*.2;
+        const lado=V(-sin(theta),r(-.46,.46),cos(theta)).multiplyScalar(r(.04,.084)*s);
+        const c=color.clone().multiplyScalar(r(.66,1.29)),v=.025+.018*l;
+        const id=punto(hojas,origen,c,v);
+        punto(hojas,mitad.clone().add(lado),c,v+.005);
+        punto(hojas,extremo,c.clone().multiplyScalar(1.19),v+.022);
+        punto(hojas,mitad.sub(lado),c,v+.005);
+        hojas.i.push(id,id+1,id+2,id,id+2,id+3);
+      }
+    }
+  }
+  // Las horquillas se dibujan individualmente para dejar ventanas entre copas.
+  function brazo(inicio,via,ancho,s){
+    const camino=[inicio,...via.map(p=>V(...p))];
+    rama(camino,ancho,.028,ancho>.12?16:9);
+    const tono=C('#547d49').lerp(C('#8faa59'),r());
+    const punta=camino.at(-1);
+    for(let i=0;i<6;i++){
+      const a=i*2.4+r(-.45,.45),l=r(.46,1.31)*s;
+      const p=punta.clone().add(V(cos(a)*l,r(-.14,.91)*s,sin(a)*l));
+      const arranque=i%3?punta:camino.at(-2);
+      const medio=arranque.clone().lerp(p,.56).add(V(r(-.16,.16),.21,r(-.18,.18)));
+      rama([arranque,medio,p],.04,.008,5);
+      penacho(p,r(.53,.91)*s,tono);
+    }
+  }
+  brazo(bajo,[[-.82,2.58,.15],[-1.75,2.79,.42],[-2.47,3.21,.38],[-3.39,3.85,.14]],.155,.89);
+  brazo(V(-1.75,2.79,.42),[[-2.12,3.27,1],[-2.26,3.85,1.39]],.074,.62);
+  brazo(cruz,[[.77,3.43,.17],[1.64,3.64,.54],[2.32,4.25,.56],[2.96,4.46,.38]],.164,.94);
+  brazo(V(1.64,3.64,.54),[[1.72,4.33,1.05],[1.97,4.65,1.65]],.093,.78);
+  brazo(cruz,[[-.12,3.92,-.36],[-.76,4.55,-.48],[-1.56,5.39,-.9]],.18,1.14);
+  brazo(V(-.12,3.92,-.36),[[.42,4.93,-.68],[.59,5.65,-1.16],[1.19,6.25,-1.46]],.131,1.06);
+  brazo(V(-.76,4.55,-.48),[[-1.23,5.46,.45],[-.53,6.07,.94]],.095,.87);
+  brazo(V(.77,3.43,.17),[[1.38,4,-.68],[2.51,4.23,-1.7]],.096,.84);
+  // Ramillas bajo el borde de los penachos y una punta seca en la horquilla.
+  rama([V(-1.75,2.79,.42),V(-1.56,3.13,.12),V(-1.65,3.51,.04),V(-1.45,3.86,-.05)],.058,.008,6);
+  rama([V(-1.56,3.13,.12),V(-1.24,3.27,.24),V(-1.09,3.54,.29)],.027,.004,5);
+  rama([V(.77,3.43,.17),V(1.02,3.78,.44),V(.99,4.08,.47),V(1.22,4.34,.52)],.06,.007,6);
+  rama([V(.99,4.08,.47),V(.87,4.27,.51),V(.88,4.46,.56)],.024,.004,5);
+  // Sombra de contacto sobre el relieve al pie de la corteza.
+  const suelo=new T.PlaneGeometry(2.7,2.7,32,32);
+  suelo.rotateX(-Math.PI/2);
+  const pos=suelo.attributes.position;
+  for(let i=0;i<pos.count;i++)pos.setY(i,altura(x+pos.getX(i),z+pos.getZ(i))-nivel+.013);
+  const contacto=new T.ShaderMaterial({
+    transparent:true,depthWrite:false,
+    vertexShader:'varying vec2 p;void main(){p=position.xz;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+    fragmentShader:'varying vec2 p;void main(){gl_FragColor=vec4(.13,.08,.04,.64*(1.-smoothstep(.2,1.28,length(p))));}'
+  });
+  arbol.add(new T.Mesh(suelo,contacto));
+  for(const l of [tronco,hojas]){
+    const g=new T.BufferGeometry();
+    g.setAttribute('position',new T.Float32BufferAttribute(l.p,3));
+    g.setAttribute('color',new T.Float32BufferAttribute(l.c,3));
+    g.setIndex(l.i);g.computeVertexNormals();
+    const mat=new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide});
+    if(l===hojas){
+      g.setAttribute('brisa',new T.Float32BufferAttribute(l.v,1));
+      mat.onBeforeCompile=sh=>{
+        sh.uniforms.t=tiempo;
+        sh.vertexShader='uniform float t; attribute float brisa;\n'+sh.vertexShader
+          .replace('#include <defaultnormal_vertex>','vec3 transformedNormal=normalMatrix*vec3(0.,1.,0.);')
+          .replace('#include <begin_vertex>', 'vec3 transformed=position; transformed.x+=brisa*(sin(position.x*1.6+position.z-t*1.5)+0.35*sin(position.z*3.1-t*2.4));');
+        sh.fragmentShader=sh.fragmentShader.replace('#include <normal_fragment_begin>', '#include <normal_fragment_begin>\n normal*=faceDirection;');
+      };
+    }
+    if(l===tronco)mat.onBeforeCompile=sh=>{
+      sh.vertexShader='varying vec3 local;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n local=position;');
+      sh.fragmentShader='varying vec3 local;\n'+sh.fragmentShader.replace('#include <color_fragment>', `
+        #include <color_fragment>
+        float a=atan(local.z-.09,local.x+.18);
+        float h=local.y;
+        float veta=a*24.+sin(h*5.+a*3.)*.8+sin(a*17.-h*3.);
+        float grieta=sin(veta)*.44+sin(veta*2.6+h)*.27+sin(veta*4.4)*.23;
+        float placa=smoothstep(.38,.52,grieta+.42*sin(h*5.7+a*8.));
+        diffuseColor.rgb*=1.+(grieta*.32-placa*.37)*(1.-smoothstep(2.,3.,h));
+        diffuseColor.rgb+=vec3(.18,.11,.055)*placa*smoothstep(.8,2.,h);
+      `);
+    };
+    const m=new T.Mesh(g,mat);m.castShadow=true;m.receiveShadow=l===tronco;
+    arbol.add(m);
+  }
+  return arbol;
 }
