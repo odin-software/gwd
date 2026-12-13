@@ -979,6 +979,7 @@ export const SANTO_DOMINGO = {
   eye: [0.2, 1.62, 8.2], look: [0, 5.3, -20], fov: 44,
   shadowCenter: [0, 0, 0],
   fog: 0.0016, haze: 0.3,
+  ciudad: 1, // una ciudad grande: pocas estrellas y el cielo anaranjado encima
   bounce: 0x8a8478, seed: 4.2,
   build: buildAzotea,
   // Su cielo es el del Demo 1 que corre (D-0033, D-0034).
@@ -992,6 +993,7 @@ export const TUCSON = {
   eye: [0.4, 1.5, 7.2], look: [0, 4.6, -20], fov: 44,
   shadowCenter: [0, 0, -3],
   fog: 0.00021, haze: 0.05,
+  ciudad: 0.3, // las afueras de una ciudad que cuida su cielo de noche (sin verificar)
   bounce: 0xa98562, seed: 9.6,
   build: buildSonora,
   // Su cielo es el del Demo 2 que corre (D-0034). Sus rayos no se pintan en la portada.

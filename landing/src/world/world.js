@@ -37,7 +37,7 @@ export class World {
     this.sun.shadow.normalBias = 0.03;
     this.scene.add(this.sun, this.sun.target);
 
-    this.moon = new THREE.DirectionalLight(0x8fa8d8, 0);
+    this.moon = new THREE.DirectionalLight(0xa9b3c2, 0); // luz de luna, apenas fría: en la ciudad, las ventanas alumbran más que ella
     this.moon.position.set(-0.4, 0.8, 0.5);
     this.scene.add(this.moon);
 
@@ -86,7 +86,7 @@ export class World {
     const { sp, w, dato, date, local } = ahora;
     this.dir(sp.az, sp.el, this.sunDir);
     const se = Math.sin(sp.el);
-    const m = skyModel(se, cfg.haze + w.cover * 0.25);
+    const m = skyModel(se, cfg.haze + w.cover * 0.25, cfg.ciudad ?? 0);
     const u = this.sky.uniforms;
 
     u.uSun.value.copy(this.sunDir);
@@ -102,6 +102,7 @@ export class World {
     u.uRain.value = w.rain;
     u.uGlow.value = m.glow;
     u.uWarmAmount.value = m.warmAmount;
+    u.uCiudad.value = m.ciudad;
     // Las nubes van con el viento (v apunta hacia de donde viene). Se acumula lo que ha soplado,
     // como en los demos (motor/vista/nubes.js): si el viento cambia, cambia la velocidad, no la
     // posición (a-0013). Viento × hora absoluta hacía saltar la nube entera en cada cambio.
