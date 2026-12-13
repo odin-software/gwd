@@ -32,3 +32,7 @@ Propuesta 2, con el rincón de unos 40 m de D-0046, en [[visual/demo-03/encuadre
 ## Lo que sigue
 
 1. **La dirección visual**: cómo se notan lo verde y lo seco de cada mata, una mata comida, cada ente y su energía, y la noche.
+
+## Revisión con Codex, 2026-12-13
+
+La prueba 3 sigue sin aprobar. En [[revision-del-lugar|la revisión del lugar]], `visual` propone probar formas distintas de pasto con la misma luz. Al integrar los animales, comprobar primero que se vean los puestos de la mata del agua. Hoy se salen por abajo en la vista viva.
