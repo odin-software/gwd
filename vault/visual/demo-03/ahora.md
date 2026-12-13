@@ -69,10 +69,6 @@ Kendry dio el sí a extender el Mirador 1 al lugar entero. [[2026-12-13-02-paisa
 
 [[2026-12-13-03-superficies|Primera propuesta]] en el marcador del paisaje. Pendiente de opinión. Consulta [[v-0008-que-puede-usar-un-ente-del-paisaje|v-0008]] a `master` sobre qué basta resolver visualmente.
 
-## Los árboles · Referencias
+## Los árboles
 
-Mientras llega m-0036, `visual` propone empezar por el eucalipto a la izquierda del agua. [[referencias-arboles|Selección T1 a T5 y comparación con C2]]. Pendiente de Kendry. La posición ya está en [[v-0008-que-puede-usar-un-ente-del-paisaje|v-0008]].
-
-## Primera prueba del eucalipto
-
-Kendry aceptó la selección de referencias. [[2026-12-13-04-eucalipto|El eucalipto de la ribera]] se puede comparar con el anterior. Falta su opinión sobre la forma y el volumen del follaje. Los demás árboles conservan el modelo anterior.
+Kendry aprobó [[referencias-arboles|las referencias]] y la dirección del [[2026-12-13-04-eucalipto|eucalipto de la ribera]]. Pendiente de su opinión sobre [[2026-12-13-05-bosque|el bosque y el resguardo]]. La prueba ya lee las dos sombras de m-0036 del contrato v2. El paisaje sigue separado de la simulación.
