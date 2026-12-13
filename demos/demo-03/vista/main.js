@@ -1,12 +1,13 @@
 // La vista del Demo 3: el rincón de Fogg Dam con la simulación viva (estado y flujo, servidos por
 // gwd en /demos/demo-3/). El pasto sale de `verde` y `seco` de cada mata; los entes se ponen en la
-// cosa donde están (`donde`). El cielo, la luz de noche y los gansos son provisionales.
+// cosa donde están (`donde`). El cielo y la luz nocturna son provisionales.
 
 import { observador } from './observador.js';
+import { ganso } from './ganso.js';
 import { ualabi } from './ualabi.js';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { crearRincon, crearGanso, OJO, MIRA } from './escena.js';
+import { crearRincon, OJO, MIRA } from './escena.js';
 
 const $ = (id) => document.getElementById(id);
 const P = new URLSearchParams(location.search);
@@ -82,18 +83,14 @@ function ponerEntes(d) {
   for (const e of d.entes) {
     let v = entes.get(e.nombre);
     if (!v) {
-      if (e.clase === 'ualabi') {
-        const modelo = ualabi(), escala = Math.cbrt(e.tamano / 20);
-        const malla = new THREE.Group();
-        malla.add(modelo.animal);
-        malla.scale.setScalar(escala);
-        v = { malla, modelo, altura: .31 * escala, fase: entes.size * .39,
-          pesos: {comer:0, descansar:0, pedir:0, saltar:0, andar:0} };
-      } else {
-        const malla = crearGanso();
-        malla.scale.setScalar(Math.min(1.1, Math.max(.8,e.tamano/3)));
-        v = { malla, altura: .43 * malla.scale.x };
-      }
+      const ave = e.clase === 'ganso';
+      const modelo = ave ? ganso() : ualabi();
+      const escala = Math.cbrt(e.tamano / (ave ? 2.5 : 20));
+      const malla = new THREE.Group();
+      malla.add(modelo.animal);
+      malla.scale.setScalar(escala);
+      v = { malla, modelo, ave, altura: .31 * escala, fase: entes.size * .39,
+        pesos: {comer:0, descansar:0, pedir:0, saltar:0, andar:0, volar:0} };
       v.malla.visible = false;
       escena.add(v.malla); entes.set(e.nombre, v);
     }
@@ -102,7 +99,10 @@ function ponerEntes(d) {
     if (!meta) { v.malla.visible = false; v.meta = null; continue; }
     if (!v.malla.visible || reloj?.pausado && !v.meta?.equals(meta)) { v.malla.position.copy(meta); v.malla.visible = true; v.iniciado = false; }
     if (!v.meta || !v.meta.equals(meta)) {
-      v.marcha = meta.distanceTo(v.malla.position) < 1.5 ? 'andar' : 'saltar';
+      // La simulación indica el sitio, la vista interpreta el trayecto.
+      const recorrido = meta.distanceTo(v.malla.position);
+      v.marcha = v.ave ? (recorrido > 6 ? 'volar' : 'andar')
+        : (recorrido < 1.5 ? 'andar' : 'saltar');
     }
     v.meta = meta;
     v.accion = {come:'comer', descansa:'descansar', se_resguarda:'descansar', pide:'pedir'}[e.hace];
@@ -167,27 +167,34 @@ render.setAnimationLoop((ahora) => {
   for (const v of entes.values()) {
     if (!v.meta || !v.malla.visible) continue;
     const falta = v.meta.clone().sub(v.malla.position); falta.y = 0;
-    const velocidad = v.modelo ? (v.marcha === 'andar' ? .22/1.08 : .78/.64) * v.malla.scale.x : 2.5;
+    const vuela = v.marcha === 'volar';
+    const velocidad = (v.ave ? (vuela ? 5.6 : .30/.84)
+      : (v.marcha === 'andar' ? .22/1.08 : .78/.64)) * v.malla.scale.x;
     const ritmo = Math.max(1, (reloj?.ritmo ?? 1) / 60);
-    const paso = reloj?.pausado ? 0 : Math.min(falta.length(), dt * velocidad * ritmo);
-    if (paso > 0) {
+    const distancia = falta.length();
+    const paso = reloj?.pausado ? 0 : Math.min(distancia, dt * velocidad * ritmo);
+    if (paso > .00001) {
       v.malla.position.addScaledVector(falta.normalize(), paso);
-      v.malla.rotation.y = v.modelo ? Math.atan2(falta.z,-falta.x) : Math.atan2(falta.x,falta.z);
+      v.malla.rotation.y = Math.atan2(falta.z,-falta.x);
     }
     const {x,z}=v.malla.position;
     v.malla.position.y=altura(x,z);
-    if (v.modelo) {
-      const normal=new THREE.Vector3(altura(x-.4,z)-altura(x+.4,z),.8,altura(x,z-.4)-altura(x,z+.4)).normalize();
-      normal.applyAxisAngle(new THREE.Vector3(0,1,0),-v.malla.rotation.y);
-      v.modelo.animal.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),normal);
-      const accion = paso > 0 ? v.marcha : v.accion;
-      if (v.iniciado && reloj?.pausado && falta.length() > 0) continue;
-      const mezcla = v.iniciado ? 1 - Math.exp(-dt*6) : 1;
-      for (const a in v.pesos) v.pesos[a] += (Number(a===accion)-v.pesos[a])*mezcla;
-      v.iniciado = true;
-      if (!reloj?.pausado) v.fase += dt * (paso > .001 ? Math.min(ritmo, 2) : 1);
-      v.modelo.animar(v.fase,v.pesos);
+    const normal=new THREE.Vector3(altura(x-.4,z)-altura(x+.4,z),.8,altura(x,z-.4)-altura(x,z+.4)).normalize();
+    normal.applyAxisAngle(new THREE.Vector3(0,1,0),-v.malla.rotation.y);
+    if (v.ave) normal.lerp(new THREE.Vector3(0,1,0),v.pesos.volar).normalize();
+    v.modelo.animal.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),normal);
+    const accion = paso > .00001 ? v.marcha : v.accion;
+    if (v.iniciado && reloj?.pausado && distancia > 0) continue;
+    const mezcla = v.iniciado ? 1 - Math.exp(-dt*6) : 1;
+    const vuelo = accion==='volar' ? THREE.MathUtils.smoothstep(distancia-paso,.6,3.2) : 0;
+    for (const a in v.pesos) {
+      const meta = a==='volar' ? vuelo : Number(a===accion);
+      v.pesos[a] += (meta-v.pesos[a])*mezcla;
+      if (v.pesos[a]<.0001) v.pesos[a]=0;
     }
+    v.iniciado = true;
+    if (!reloj?.pausado) v.fase += dt * (paso > .001 ? Math.min(ritmo, 2) : 1);
+    v.modelo.animar(v.fase,v.pesos);
   }
   seguimiento?.actualizar();
   // Adaptación más fuerte al observar un animal que al mirar todo el lugar.

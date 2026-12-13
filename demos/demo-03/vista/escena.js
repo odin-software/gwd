@@ -159,15 +159,3 @@ export function crearRincon(escena,lugar,{densidad=11}={}) {
   }
   return {pasto,sitioDe,actualizar,altura};
 }
-
-// Modelo provisional del ganso.
-export function crearGanso() {
-  const g = new THREE.Group();
-  const b = new THREE.MeshLambertMaterial({ color: '#e8e6e0' }), n = new THREE.MeshLambertMaterial({ color: '#1b1b1d' });
-  const cuerpo = new THREE.Mesh(new THREE.CapsuleGeometry(0.13, 0.25, 4, 8), b); cuerpo.rotation.x = Math.PI / 2; cuerpo.position.y = 0.42; g.add(cuerpo);
-  const cuello = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.05, 0.35, 6), n); cuello.position.set(0, 0.68, 0.2); g.add(cuello);
-  const cab = new THREE.Mesh(new THREE.SphereGeometry(0.06, 8, 6), n); cab.position.set(0, 0.86, 0.22); g.add(cab);
-  const patas = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.3, 0.03), new THREE.MeshLambertMaterial({ color: '#c96a3a' })); patas.position.y = 0.15; g.add(patas);
-  g.traverse((o) => { o.castShadow = true; });
-  return g;
-}

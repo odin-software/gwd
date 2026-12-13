@@ -55,7 +55,7 @@ export function observador(camara, controles, entes, pasto) {
       camara.zoom = 2*camara.top/(Math.max(2.25,2.85/aspecto)*Math.max(.86,v.malla.scale.x));
       const distancia = Math.max(3.2,2*camara.top/camara.zoom);
       camara.position.set(.19, .52, .83);
-      if (!v.modelo) camara.position.set(.83, .52, .19);
+      if (v.ave) camara.position.set(-.32, .46, .83);
       camara.position.applyQuaternion(v.malla.quaternion).multiplyScalar(distancia).add(controles.target);
     }
     volver.hidden = despejar.hidden = !elegido;
@@ -67,6 +67,11 @@ export function observador(camara, controles, entes, pasto) {
     if (!elegido) return;
     if (!elegido.malla.visible) return cambiar('');
     foco.subVectors(elegido.malla.position, anterior);
+    if (elegido.ave) {
+      // Seguir el ascenso sin transmitir la oscilación de cada aletazo.
+      const alza=.62*elegido.malla.scale.x*THREE.MathUtils.smoothstep(elegido.pesos.volar,.22,.91);
+      foco.y+=alza+elegido.altura+anterior.y-controles.target.y;
+    }
     camara.position.add(foco);
     controles.target.add(foco);
     anterior.copy(elegido.malla.position);

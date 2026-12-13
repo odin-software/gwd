@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ganso urraca · Demo 3</title>
+<style>
+body{overflow:hidden;margin:0;background:#39362b;color:#fff8e3;font:15px system-ui}
+canvas{display:block;max-width:100vw;max-height:100dvh;touch-action:none;cursor:grab}
+header,nav{position:fixed;left:50%;transform:translateX(-50%);white-space:nowrap}
+header{top:5%;text-align:center;text-shadow:0 1px 5px #30221480;pointer-events:none}
+h1{font:normal 30px Georgia;margin:5px}
+small{letter-spacing:.16em;font-size:10px}
+nav{bottom:4%;text-align:center;background:#26291fef;padding:5px;border-radius:30px}
+button{cursor:pointer;font:inherit;font-size:13px;border:0;border-radius:24px;color:inherit;background:none;padding:10px 13px}
+button[aria-pressed=true]{background:#fcf0cc;color:#342c24}
+@media(max-height:520px){header{top:3%}header small{display:none}h1{font-size:20px}nav{bottom:3%}}
+@media(max-width:420px){button{padding:10px 7px}}
+@media(max-width:340px){button{padding:9px 5px;font-size:12px}}
+#acciones{border-bottom:1px solid #ffffff29;padding-bottom:4px;margin-bottom:4px}
+#estado{font:italic 17px Georgia;display:block;margin-top:7px}
+button:focus-visible{outline:2px solid white}
+button:hover{box-shadow:inset 0 0 0 1px #ffffff60}
+@media(max-width:650px){#acciones{display:grid;grid-template-columns:repeat(4,1fr)}nav{bottom:3%;border-radius:18px}button{padding:9px 7px}}
+@media(max-height:530px){header{left:12%;font-size:0}header h1{font-size:16px}nav{bottom:1%}button{padding:5px 10px}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script>
+<header><small>DEMO 03 · ESTUDIO DE FAUNA</small><h1>Ganso urraca</h1>Arrastra para girar<span id="estado"></span></header>
+<nav>
+<div id="acciones">
+<button data-accion="ciclo">Secuencia</button><button data-accion="quieto">De pie</button><button data-accion="comer">Barro</button><button data-accion="agua">Agua</button><button data-accion="andar">Paso</button>
+<button data-accion="volar">Vuelo</button><button data-accion="pedir">Pedir</button><button data-accion="descansar">Descanso</button>
+</div>
+<button data-vista>Perfil</button><button data-vista>Mirador</button><button data-vista>Cabeza</button>
+<button id="lento" aria-pressed="false" aria-label="Cuarto de velocidad">¼×</button><button id="pausa">Pausa</button>
+</nav>
+<script type="module" src="estudio.js"></script>
+</html>
