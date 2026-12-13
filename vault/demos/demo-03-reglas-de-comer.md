@@ -43,8 +43,36 @@ Aprobada por Kendry el 2026-12-12: "Sí, me parece." Junta lo de [[d-0037-comer-
 
 Lo que sale sin regla aparte: al ganso el seco no le sirve, así que cuando se acaba lo verde no tiene qué comer ahí. El ualabí sigue con lo seco, que le rinde menos de lo que gasta, y adelgaza.
 
+## Regla 3 — La lista de cada clase
+
+Aprobada por Kendry el 2026-12-12: "Sí, bueno." Es la primera vez que dos clases traen listas distintas ([[d-0040-la-lista-es-de-cada-clase-de-ente|D-0040]]). El orden y los márgenes son provisionales.
+
+**El ualabí:**
+
+1. no pasarse de calor;
+2. energía muy baja: comer;
+3. resguardarse, de día, en el borde del bosque;
+4. ceder;
+5. energía baja: comer;
+6. lo demás: descansar.
+
+**El ganso:**
+
+1. resguardarse, de noche, junto al agua;
+2. no pasarse de calor;
+3. ceder;
+4. energía baja: comer, solo lo verde;
+5. lo demás: descansar.
+
+**Cuándo se resguarda cada clase es un dato suyo:** de día, de noche, con lluvia. En el Demo 2 era siempre "de noche y con lluvia"; los lagartos quedan igual, con ese dato.
+
+Lo que sale sin regla aparte:
+
+- El ualabí come de noche, porque de día lo primero que le toca es resguardarse. Sale de día solo con la energía muy baja, como en la seca.
+- El ganso come al amanecer y al atardecer: de noche se resguarda y al mediodía lo saca el calor. Nadie le puso horario.
+- Ninguno trae "no andar frío".
+
 ## Lo que falta
 
-- Regla 3: la lista de cada clase de ente.
 - "Quién toma qué" con más de dos entes.
 - Un ente que se va del rincón y vuelve.
