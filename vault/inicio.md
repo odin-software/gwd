@@ -120,6 +120,7 @@ El nombre es provisional. La idea completa, en palabras de Kendry, está en [[vi
 - [[d-0040-la-lista-es-de-cada-clase-de-ente|D-0040 — La lista es de cada clase de ente, y una necesidad puede estar dos veces]]
 - [[d-0041-el-top-end-sin-fuego-ni-inundacion|D-0041 — El Demo 3 es el Top End, sin fuego ni inundación]]
 - [[d-0042-la-prueba-de-lagartos-en-una-caja|D-0042 — El primer experimento físico: la prueba de lagartos en una caja, como terrario]]
+- [[d-0043-la-planta-tiene-dos-reservas|D-0043 — La planta tiene dos reservas, verde y seca]]
 
 ## Preguntas abiertas
 

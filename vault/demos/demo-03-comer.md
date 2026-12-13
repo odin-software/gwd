@@ -24,6 +24,7 @@ La cadena: llueve, la planta crece, el ente se la come, queda menos, el ente va 
 | El dato del ente | `energía`, una reserva. El hambre es lo que el ente nota cuando anda baja. | [[d-0036-energia-como-dato-y-necesidad-como-forma\|D-0036]] |
 | Necesidad | Una forma, no un sistema: un dato, su margen y qué lo sacia. Calor y energía son los dos casos. | [[d-0036-energia-como-dato-y-necesidad-como-forma\|D-0036]] |
 | Lo que se come | Una cosa con su reserva. Comer pasa reserva de la cosa al ente, convertida con un número. Crecer la sube con agua y sol. | [[d-0037-comer-es-pasar-reserva\|D-0037]] |
+| La planta | Dos reservas: verde, que crece con el agua, y seca, a la que lo verde pasa cuando falta agua. Cada una rinde distinto. | [[d-0043-la-planta-tiene-dos-reservas\|D-0043]] |
 | El gasto | Estar vivo (número por clase, curva por calor del cuerpo) y hacer (costo por acción). | [[d-0038-el-gasto-tiene-dos-partes\|D-0038]] |
 | En cero | El ente queda `agotado`: solo va, despacio, a lo más cercano que se coma. Nadie muere. Por ahora. | [[d-0039-en-cero-el-ente-queda-agotado\|D-0039]] |
 | La lista | Es de cada clase de ente, y una necesidad puede estar dos veces con márgenes distintos. | [[d-0040-la-lista-es-de-cada-clase-de-ente\|D-0040]] |
@@ -38,7 +39,6 @@ La cadena: llueve, la planta crece, el ente se la come, queda menos, el ente va 
 
 ## Lo que falta
 
-- Si la planta tiene una reserva o dos, verde y seca (toca D-0037).
 - El rincón exacto.
 - Un ente que se va del rincón y vuelve (el ganso).
 - Que la noche se vea: el ualabí come de noche. Con `visual`.
