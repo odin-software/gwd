@@ -30,6 +30,7 @@ escena.fog = new THREE.Fog(escena.background.clone(), 60, 260);
 
 const camara = new THREE.OrthographicCamera(-1,1,1,-1,.1,240);
 camara.position.copy(OJO);
+camara.layers.enable(1);
 const controles = new OrbitControls(camara, render.domElement);
 controles.minZoom=.9;
 controles.maxZoom=70;
@@ -38,7 +39,7 @@ controles.target.copy(MIRA);
 controles.enabled = local; // en público, solo la vista entera
 controles.update();
 
-const { pasto, sitioDe, actualizar, altura, apoyar } = crearRincon(escena, lugar, { densidad: THREE.MathUtils.clamp(Number(P.get('densidad') || 11) || 11, .1, 44) });
+const { pasto, sitioDe, actualizar, altura, apoyar, mojar } = crearRincon(escena, lugar, { densidad: THREE.MathUtils.clamp(Number(P.get('densidad') || 11) || 11, .1, 44) });
 
 const hemi = new THREE.HemisphereLight('#c8daf0', '#6a5a48', 0.9); escena.add(hemi);
 const sol = new THREE.DirectionalLight('#fff3df', 2.6);
@@ -95,6 +96,7 @@ function seguir(m) {
   if (!m.datos) return;
   ultimo = m.datos;
   for (const c of ultimo.cosas) if (c.verde !== undefined) pasto.poner(c.nombre, c.verde, c.seco);
+  mojar(ultimo.cosas);
   luz=iluminar(hemi,sol,escena,ultimo);
   ponerEntes(ultimo);
   texto();
@@ -178,7 +180,7 @@ render.setAnimationLoop((ahora) => {
   const cerca = seguimiento?.activo();
   render.toneMappingExposure=luz.exposicion*(cerca?luz.cerca:1);
   camara.updateMatrixWorld();
-  actualizar(dt,camara,render,luz,cerca);
+  actualizar(dt,camara,render,luz,cerca,ultimo);
   render.render(escena, camara);
 });
 window.vista = { escena, pasto, datos: () => ultimo };

@@ -2,7 +2,7 @@ import * as T from 'three';
 
 // El borde del bosque se abre en ensenadas. Las dos copas de la orilla
 // conservan las ramas finas y la corteza incluso en la cámara cercana.
-export function bosque({escena, altura, distancia, campo, tiempo, lugar, pies=[]}) {
+export function bosque({escena, altura, distancia, campo, tiempo, viento={value:new T.Vector2(1,0)}, lugar, pies=[]}) {
   let semilla = 30517;
   function r(a=0,b=1) {
     semilla = semilla*16807%2147483647;
@@ -168,10 +168,10 @@ export function bosque({escena, altura, distancia, campo, tiempo, lugar, pies=[]
     }
     const mat=new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide});
     if(l===hojas)mat.onBeforeCompile=shader=>{
-      shader.uniforms.reloj=tiempo;
+      shader.uniforms.reloj=tiempo;shader.uniforms.aire=viento;
       shader.fragmentShader=shader.fragmentShader.replace('#include <normal_fragment_begin>', '#include <normal_fragment_begin>\n normal*=faceDirection;');
-      shader.vertexShader='uniform float reloj;\n'+shader.vertexShader.replace('#include <begin_vertex>',
-        'vec3 transformed=position; transformed.x+=.027*sin(position.x*1.5+position.z-reloj*1.5);');
+      shader.vertexShader='uniform vec2 aire; uniform float reloj;\n'+shader.vertexShader.replace('#include <begin_vertex>',
+        'vec3 transformed=position; transformed.xz+=aire*.027*sin(position.x*1.5+position.z-reloj*1.5);');
     };
     const mesh=new T.Mesh(geo,mat);
     mesh.castShadow=l!==hojas;
@@ -182,7 +182,7 @@ export function bosque({escena, altura, distancia, campo, tiempo, lugar, pies=[]
 
   // El ejemplar aprobado se conserva en las dos versiones. En el resto
   // se reutilizan variantes con distinta altura de horquilla y forma de copa.
-  escena.add(eucalipto(-este,norte,altura,tiempo));
+  escena.add(eucalipto(-este,norte,altura,tiempo,-1,viento));
   const nuevos=new T.Group();
   escena.add(nuevos);
   const variantes=new Map();
@@ -202,7 +202,7 @@ export function bosque({escena, altura, distancia, campo, tiempo, lugar, pies=[]
     variantes.get(id).push({matriz:ejemplar.matrix,color});
   }
   for(const [id,grupo] of variantes){
-    const modelo=eucalipto(0,0,()=>0,tiempo,id);
+    const modelo=eucalipto(0,0,()=>0,tiempo,id,viento);
     for(const pieza of modelo.children){
       const lote=new T.InstancedMesh(pieza.geometry,pieza.material,grupo.length);
       grupo.forEach(({matriz,color},i)=>{
@@ -269,7 +269,7 @@ export function bosque({escena, altura, distancia, campo, tiempo, lugar, pies=[]
   };
 }
 
-function eucalipto(x,z,altura,tiempo,modelo=-1){
+function eucalipto(x,z,altura,tiempo,modelo,viento){
   const unico=modelo<0, fondo=modelo>=5;
   const {sin,cos,PI}=Math, V=(...v)=>new T.Vector3(...v), C=c=>new T.Color(c);
   let semilla=unico?938:941+modelo*7103;
@@ -412,10 +412,10 @@ function eucalipto(x,z,altura,tiempo,modelo=-1){
     if(l===hojas){
       g.setAttribute('brisa',new T.Float32BufferAttribute(l.v,1));
       mat.onBeforeCompile=sh=>{
-        sh.uniforms.t=tiempo;
-        sh.vertexShader='uniform float t; attribute float brisa;\n'+sh.vertexShader
+        sh.uniforms.t=tiempo;sh.uniforms.aire=viento;
+        sh.vertexShader='uniform vec2 aire; uniform float t; attribute float brisa;\n'+sh.vertexShader
           .replace('#include <defaultnormal_vertex>','vec3 transformedNormal=normalMatrix*vec3(0.,1.,0.);')
-          .replace('#include <begin_vertex>', 'vec3 transformed=position; float fase=0.;\n#ifdef USE_INSTANCING\n fase=instanceMatrix[3].x*.81+instanceMatrix[3].z;\n#endif\n transformed.x+=brisa*(sin(position.x*1.6+position.z+fase-t*1.5)+0.35*sin(position.z*3.1-t*2.4));');
+          .replace('#include <begin_vertex>', 'vec3 transformed=position; float fase=0.; vec2 soplo=aire;\n#ifdef USE_INSTANCING\n soplo=(transpose(mat3(instanceMatrix))*vec3(aire.x,0.,aire.y)).xz; fase=instanceMatrix[3].x*.81+instanceMatrix[3].z;\n#endif\n transformed.xz+=soplo*brisa*(.45+sin(position.x*1.6+position.z+fase-t*1.5)+0.35*sin(position.z*3.1-t*2.4));');
         sh.fragmentShader=sh.fragmentShader.replace('#include <normal_fragment_begin>', '#include <normal_fragment_begin>\n normal*=faceDirection;');
       };
     }

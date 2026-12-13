@@ -74,14 +74,14 @@ export function charca(escena,tiempo){
   // Reflejo de la misma orilla, visto desde debajo del plano del agua.
   const reflejo=new T.WebGLRenderTarget(1024,768);
   const agua=new T.Mesh(new T.PlaneGeometry(16,12),new T.ShaderMaterial({
-    uniforms:{mapa:{value:reflejo.texture},t:tiempo,luz:{value:1},tinte:{value:C("#ffffff")},reflejo:{value:1.8}},
+    uniforms:{mapa:{value:reflejo.texture},t:tiempo,lluvia:{value:0},luz:{value:1},tinte:{value:C("#ffffff")},reflejo:{value:1.8}},
     vertexShader:`varying vec3 p; varying vec2 uvPantalla;
       void main(){
         p=(modelMatrix*vec4(position,1.)).xyz;
         gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);
         uvPantalla=gl_Position.xy*.5+.5;
       }`,
-    fragmentShader:`uniform sampler2D mapa; uniform float t,luz,reflejo; uniform vec3 tinte;
+    fragmentShader:`uniform sampler2D mapa; uniform float t,luz,reflejo,lluvia; uniform vec3 tinte;
       varying vec3 p; varying vec2 uvPantalla;
       float rand(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
       float ruido(vec2 p){
@@ -97,6 +97,16 @@ export function charca(escena,tiempo){
         vec3 color=mix(vec3(.037,.135,.159),vec3(.58,.46,.28),sol*.76+.10+m*.19);
         color=mix(color,imagen,.18+.35*sol);
         color+=vec3(1.,.79,.39)*(smoothstep(.28,.5,ola+m*.53)*(.11+sol*.95));
+        if(lluvia>0.){
+          vec2 celda=u*4.1;
+          float fase=t*1.84+rand(floor(celda));
+          vec2 indice=floor(celda)+floor(fase)*vec2(5.,7.);
+          float edad=fract(fase);
+          vec2 centro=.3+.4*vec2(rand(indice),rand(indice+14.));
+          float radio=length(fract(celda)-centro);
+          float aro=1.-smoothstep(.006,.032,abs(radio-.29*edad));
+          color+=vec3(.22,.26,.32)*aro*(1.-edad)*step(rand(indice-7.),lluvia);
+        }
         gl_FragColor=vec4(color*luz*tinte,1.);
         #include <tonemapping_fragment>
         #include <colorspace_fragment>

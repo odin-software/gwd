@@ -1,6 +1,7 @@
 // Misma orientación que el Mirador: este hacia -X, norte hacia +Z.
 import * as THREE from 'three';
 import { campo, distancia, altura, pradera, suelo, charca, zonas } from './terreno.js';
+import { humedad, precipitacion } from './clima.js';
 import { contactos } from './contacto.js';
 import { bosque } from './bosque.js';
 import { sabana } from './sabana.js';
@@ -86,8 +87,10 @@ export function crearRincon(escena,lugar,{densidad=11}={}) {
   const apoyar=contactos(piso.material);
   const zona=zonas(lugar),pasto=cobertura(zona);
   const reloj={value:0},brisa={value:0},copas={value:0},amplitudPasto={value:1};
-  const entorno={escena,altura,distancia,pradera,campo,tiempo:brisa,lugar,reservas:pasto};
-  ribera(entorno);
+  const viento={value:new THREE.Vector2()},objetivoViento=new THREE.Vector2();
+  const mojar=humedad(piso,zona),llover=precipitacion(escena,viento);
+  const entorno={escena,viento,altura,distancia,pradera,campo,tiempo:brisa,lugar,reservas:pasto};
+  ribera({...entorno,vientoAire:viento});
   sabana({...entorno,densidad,amplitudPasto,zona});
   const pies=[];
   bosque({...entorno,tiempo:copas,pies})(false);
@@ -97,12 +100,17 @@ export function crearRincon(escena,lugar,{densidad=11}={}) {
   const frustum=new THREE.Frustum(), matriz=new THREE.Matrix4();
   let ultimo=-10;
   const previa=new THREE.Matrix4();
-  function actualizar(dt,camara,render,luz,cerca){
+  function actualizar(dt,camara,render,luz,cerca,d){
+    // El contrato da el origen del viento, este hacia -X y norte hacia +Z.
+    const a=THREE.MathUtils.degToRad(d.viento_rumbo);
+    objetivoViento.set(Math.sin(a),-Math.cos(a)).multiplyScalar(Math.min(1.8,d.viento_fuerza/12));
+    viento.value.lerp(objetivoViento,1-Math.exp(-dt*2));
     reloj.value+=dt;
     brisa.value+=dt*(cerca ? .25 : 1);
     copas.value+=dt*(cerca ? .4 : 1);
     amplitudPasto.value=cerca ? .32 : 1;
     const u=agua.material.uniforms;
+    u.lluvia.value=llover(dt,camara,d,luz);
     u.luz.value=luz.agua;
     u.tinte.value.copy(luz.tinte);
     u.reflejo.value=luz.reflejo;
@@ -113,6 +121,7 @@ export function crearRincon(escena,lugar,{densidad=11}={}) {
     ultimo=reloj.value;
     previa.copy(matriz);
     espejo.copy(camara);
+    espejo.layers.disable(1);
     espejo.position.y*=-1;
     const objetivo=camara.getWorldDirection(new THREE.Vector3());
     objetivo.y*=-1;
@@ -174,5 +183,5 @@ export function crearRincon(escena,lugar,{densidad=11}={}) {
     puestos.set(clave,puesto);
     return puesto;
   }
-  return {pasto,sitioDe,actualizar,altura,apoyar};
+  return {pasto,sitioDe,actualizar,altura,apoyar,mojar};
 }
