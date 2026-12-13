@@ -17,7 +17,7 @@ const rutaDemo = "../config/demo.json"
 // La huella de los primeros 30 días de enero de 2026, igual en darwin/arm64 y darwin/amd64
 // (Rosetta). Si cambia un número o una regla, cambia: se vuelve a sacar con cmd/huella en las dos
 // máquinas y se anota aquí y en LEEME.md.
-const huella30Enero = "c0253d2098578cb97a2b345db41afb3f03e976b65a6600915d3751a2fc5ab6dc"
+const huella30Enero = "2fcd4cd6ba121aac920d94913b829db87f7f59bf0c1e764695be3f6140d58ce8"
 
 func TestHuellaDeEnero(t *testing.T) {
 	h, err := huella.De(rutaDemo, "2026-01-01", 30, 0)

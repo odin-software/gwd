@@ -37,6 +37,8 @@
   "mata-11": "pasto",
   "mata-12": "pasto",
   "sombra": "suelo-a-la-sombra",
+  "sombra-agua": "suelo-a-la-sombra",
+  "sombra-oeste": "suelo-a-la-sombra",
   "resguardo": "suelo-a-la-sombra",
   "orilla": "orilla"
  }

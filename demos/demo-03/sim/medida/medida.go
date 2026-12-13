@@ -42,6 +42,12 @@ type Anio struct {
 	SabanaVerdeKg  [12]float64
 	SabanaComeKg   [12]float64
 	SabanaComeSeco [12]float64
+	// 8. Lo que camina cada ente (metros por mes), los pedidos de cada uno por mes, dónde pasa
+	// los pasos (por cosa, por mes) y de qué cosa come (por cosa, por mes). Desde m-0036.
+	AnduvoMes map[string]*[12]float64
+	PidioMes  map[string]*[12]int
+	DondeMes  [12]map[string]map[string]int
+	ComeEnMes [12]map[string]map[string]int
 
 	pasosMes [12]int
 	diasMes  [12]int
@@ -94,11 +100,17 @@ func Correr(m *armar.Mundo, nace, desde, hasta int) ([]*Anio, error) {
 	mandaAntes := map[string]string{}
 	for a := desde; a <= hasta; a++ {
 		r := &Anio{Anio: a, ComeHora: map[string]*[24]int{}, EnergiaMes: map[string]*[12]float64{},
-			EnergiaMinMes: map[string]*[12]float64{}, DiasAgotado: map[string]int{}}
+			EnergiaMinMes: map[string]*[12]float64{}, DiasAgotado: map[string]int{},
+			AnduvoMes: map[string]*[12]float64{}, PidioMes: map[string]*[12]int{}}
 		for i := range r.Pedidos {
 			r.Pedidos[i], r.Cede[i], r.AguaComio[i] = map[string]int{}, map[string]int{}, map[string]float64{}
+			r.DondeMes[i], r.ComeEnMes[i] = map[string]map[string]int{}, map[string]map[string]int{}
+			for _, e := range entes {
+				r.DondeMes[i][e], r.ComeEnMes[i][e] = map[string]int{}, map[string]int{}
+			}
 		}
 		for _, e := range entes {
+			r.AnduvoMes[e], r.PidioMes[e] = &[12]float64{}, &[12]int{}
 			r.EnergiaMes[e], r.EnergiaMinMes[e] = &[12]float64{}, &[12]float64{}
 			for i := range r.EnergiaMinMes[e] {
 				r.EnergiaMinMes[e][i] = 1
@@ -186,6 +198,12 @@ func Correr(m *armar.Mundo, nace, desde, hasta int) ([]*Anio, error) {
 				}
 				if p.ValorO(nombres.DeEnte(n, notar.Pidio), 0) > 0 {
 					r.Pedidos[mes][cl]++
+					r.PidioMes[n][mes]++
+				}
+				r.AnduvoMes[n][mes] += p.ValorO(nombres.DeEnte(n, notar.Anduvo), 0)
+				r.DondeMes[mes][n][e.Donde]++
+				if come >= 0 {
+					r.ComeEnMes[mes][n][m.Lugar.Cosas[come].Nombre]++
 				}
 				if e.Manda == "ceder" && mandaAntes[n] != "ceder" && e.Ante != "" {
 					r.Cede[mes][cl+" ante "+clase[e.Ante]]++

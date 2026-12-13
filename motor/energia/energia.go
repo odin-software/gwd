@@ -267,3 +267,12 @@ func (s *Sistema) Topes() map[string]float64 {
 	}
 	return r
 }
+
+// CaminarMJKm da lo que le cuesta a cada ente caminar un kilómetro, por nombre (para medir).
+func (s *Sistema) CaminarMJKm() map[string]float64 {
+	r := map[string]float64{}
+	for _, e := range s.entes {
+		r[e.Nombre] = e.CaminarMJKm
+	}
+	return r
+}

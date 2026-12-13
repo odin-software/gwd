@@ -148,7 +148,7 @@ func main() {
 				}
 			}
 			switch e.Donde {
-			case "sombra", "resguardo":
+			case "sombra", "sombra-agua", "sombra-oeste", "resguardo":
 				sombra[t][h]++
 			case "orilla":
 				orilla[t][h]++

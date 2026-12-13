@@ -58,6 +58,9 @@ type Sistema struct {
 	paso   int64
 	valido bool
 	est    []Estado
+	// antes es dónde estaba cada ente al empezar el paso: de ahí se mide la cercanía del que
+	// perdió un sitio en este paso y quedó sin dónde (D-0049).
+	antes  []int
 	ultimo mundo // lo que notaron en el último paso
 }
 
@@ -405,6 +408,7 @@ func (s *Sistema) pierde(a, o int) int {
 func (s *Sistema) decidir(k int64, w mundo) {
 	s.ultimo = w
 	antes := make([]int, len(s.est))
+	s.antes = antes
 	for i := range s.est {
 		antes[i] = s.est[i].Donde
 		s.est[i].ComeEn, s.est[i].Pidio = -1, false
@@ -583,7 +587,8 @@ func (s *Sistema) decidirUno(i int, k int64, w mundo) {
 
 	// Regla 4: los sitios que le sirven, del mejor al peor, con cuánto sirve cada uno.
 	var lista []int
-	var vale func(c int) float64 // más es mejor
+	var vale func(c int) float64    // más es mejor
+	var iguales func(c int) float64 // lo que vale cada sitio, para probar otro igual con cupo (D-0049)
 	switch p.Tipo {
 	case TipoIrse:
 		s.irse(i, p, k)
@@ -600,7 +605,7 @@ func (s *Sistema) decidirUno(i int, k int64, w mundo) {
 				lista = append(lista, c)
 			}
 		}
-		sort.SliceStable(lista, func(a, b int) bool { return vale(lista[a]) > vale(lista[b]) })
+		s.ordenar(lista, vale, st.Donde, s.desde(i))
 		if st.Donde != Fuera {
 			if r, _ := s.sirve(p, st.Donde, w); r > 0 {
 				if mejor, _ := s.sirve(p, lista[0], w); r == mejor {
@@ -610,7 +615,7 @@ func (s *Sistema) decidirUno(i int, k int64, w mundo) {
 				}
 			}
 		}
-		vale = nil
+		iguales, vale = vale, nil
 		defer func() {
 			if st.pide < 0 && st.Donde != Fuera {
 				if r, _ := s.sirve(p, st.Donde, w); r > 0 {
@@ -655,13 +660,15 @@ func (s *Sistema) decidirUno(i int, k int64, w mundo) {
 			s.irA(i, st.Donde) // se queda donde está
 			return
 		}
-		// Vuelve de comer: al sitio que lo deja más a gusto.
+		// Vuelve de comer: al sitio que lo deja más a gusto. Aquí siempre está fuera, así que entre
+		// sitios iguales no hay cercanía que mirar y queda el orden del lugar (D-0049).
 		centro := float64((p.AGusto[0] + p.AGusto[1]) / 2)
 		vale = func(c int) float64 { return -math.Abs(w.calor[c] - centro) }
 		lista = append(lista, e.alcance...)
 	}
 	if vale != nil {
-		sort.SliceStable(lista, func(a, b int) bool { return vale(lista[a]) > vale(lista[b]) })
+		s.ordenar(lista, vale, st.Donde, s.desde(i))
+		iguales = vale
 		// Regla 6 para el sitio: si donde está le sirve casi como el mejor, se queda.
 		if st.Donde != Fuera && e.MargenParaCambiar > 0 {
 			for _, c := range lista {
@@ -682,6 +689,10 @@ func (s *Sistema) decidirUno(i int, k int64, w mundo) {
 			s.irA(i, c)
 			return
 		}
+		// D-0049: si otro que vale lo mismo tiene cupo, va a ese sin pedir (sigue la lista).
+		if iguales != nil && s.hayIgualConCupo(lista, c, iguales) {
+			continue
+		}
 		// Regla 5: lo pide, si puede pedir y no lo cedió hace poco.
 		if s.puedePedir(i) && k >= st.noPedir[c] {
 			// Regla 5 del Demo 3, punto 2: si caben varios y está lleno, le pide al más chico de los
@@ -701,6 +712,51 @@ func (s *Sistema) decidirUno(i int, k int64, w mundo) {
 	}
 	// Nada le sirve con sitio: se queda donde está.
 	s.irA(i, st.Donde)
+}
+
+// desde da de dónde se mide la cercanía del ente i: donde está o, si acaba de perder su sitio
+// en este paso (quedó fuera al ceder), el sitio que perdió. Fuera de verdad no tiene dónde: Fuera.
+func (s *Sistema) desde(i int) int {
+	if d := s.est[i].Donde; d != Fuera || i >= len(s.antes) {
+		return d
+	}
+	return s.antes[i]
+}
+
+// ordenar pone la lista del sitio que más vale al que menos (regla 4). Entre los que valen lo
+// mismo gana el más cercano a desde, y donde ya está (donde) queda primero aunque otro esté a la
+// misma distancia, para no mudarse sin razón (D-0049). Si desde es Fuera no hay cercanía: entre
+// iguales queda el orden en que vienen, el del lugar.
+func (s *Sistema) ordenar(lista []int, vale func(c int) float64, donde, desde int) {
+	cerca := func(c int) float64 {
+		if desde == Fuera {
+			return 0
+		}
+		return s.distancia(desde, c)
+	}
+	sort.SliceStable(lista, func(a, b int) bool {
+		ca, cb := lista[a], lista[b]
+		va, vb := vale(ca), vale(cb)
+		if va != vb {
+			return va > vb
+		}
+		if da, db := cerca(ca), cerca(cb); da != db {
+			return da < db
+		}
+		return ca == donde && cb != donde
+	})
+}
+
+// hayIgualConCupo dice si en la lista hay otro sitio que vale lo mismo que c y tiene cupo
+// (D-0049: solo se pide sitio cuando ninguno igual tiene).
+func (s *Sistema) hayIgualConCupo(lista []int, c int, vale func(c int) float64) bool {
+	v := vale(c)
+	for _, o := range lista {
+		if o != c && vale(o) == v && len(s.ocupan(o)) < s.cosas[o].Caben {
+			return true
+		}
+	}
+	return false
 }
 
 // ---- Demo 3: comer, irse, agotado ----------------------------------------------------------
@@ -813,8 +869,8 @@ func (s *Sistema) agotado(i int, w mundo) {
 				continue
 			}
 			d := 0.0
-			if st.Donde >= 0 {
-				d = s.distancia(st.Donde, c)
+			if desde := s.desde(i); desde >= 0 {
+				d = s.distancia(desde, c)
 			}
 			if d < dist {
 				mejor, dist = c, d
