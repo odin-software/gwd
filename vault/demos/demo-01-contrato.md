@@ -1,7 +1,7 @@
 ---
 tipo: contrato
 demo: 1
-version: 4
+version: 5
 fecha: 2026-11-29
 duena: master
 ---
@@ -88,6 +88,20 @@ Fuente: la guía de instrumentos y métodos de observación de la OMM (WMO-No. 8
 
 La primera versión de esta guía decía "fuerte a más de unos 7.5", de memoria. Ese número es la frontera que usa Estados Unidos, no la de la OMM. Se usa la de la OMM porque su clase "fuerte" llega hasta 50 y deja lugar al aguacero tropical.
 
+## El archivo del lugar
+
+Agregado en la versión 5 ([[d-0045-el-cielo-de-noche|D-0045]]). Lo que el lugar tiene de fijo y la vista necesita va en un archivo dentro del contrato, igual que en el Demo 2:
+
+`demos/demo-01/contrato/lugar.json` (en la raíz del repositorio, fuera del vault)
+
+| Dato | Qué es | Unidad | Rango |
+|---|---|---|---|
+| `cielo_brillo` | El brillo del cielo en lo más alto, en noche clara y sin luna. Es el resplandor del lugar. Más alto es más oscuro: así lo miden los astrónomos. | Magnitudes por segundo de arco cuadrado | 16 a 22 |
+
+Santo Domingo: 17,3. Es un valor de trabajo, sin medición hecha en la ciudad ([[el-cielo-de-noche-en-santo-domingo|El cielo de noche en Santo Domingo]]).
+
+De él saca la vista hasta qué estrella se ve y el color del cielo. Lo que la luna y las nubes le cambian lo pone la vista. Ningún sistema lo lee.
+
 ## Un día de ejemplo
 
 Para que la vista se pueda probar sin esperar a la simulación hay un día grabado, el 15 de agosto, con un valor cada diez minutos:
@@ -107,6 +121,7 @@ La columna `mojado` también está escrita a mano, con una cuenta provisional: s
 - El mismo día se corrigió la guía de la lluvia con las clases verificadas de la OMM. Los datos del contrato no cambiaron.
 - **Aclaración del 8 de diciembre de 2026, sin cambiar de versión.** `nubes` cuenta la nube baja y media; los cirros quedan fuera por ahora (regla 3 de [[demo-01-reglas-del-clima|Las reglas del clima]]).
 - **Versión 3, 8 de diciembre de 2026.** Se agregó `lluvia_cerca`, pedida por `visual` en el encargo [[v-0003-la-lluvia-de-lejos|v-0003]] ([[d-0024-los-aguaceros-son-de-la-zona|D-0024]]). El día de ejemplo ganó un archivo para ella.
+- **Versión 5, 12 de diciembre de 2026.** Nace el archivo del lugar, con `cielo_brillo`, pedido por `visual` ([[d-0045-el-cielo-de-noche|D-0045]]).
 - **Versión 4, 12 de diciembre de 2026.** Se agregaron `luna_altura`, `luna_rumbo` y `luna_iluminada`, pedidas por `visual` en el encargo [[v-0006-el-cielo-de-noche-de-verdad|v-0006]] con el sí de Kendry. Las deja el sistema de tiempo.
 - El día de ejemplo ganó las tres columnas de la luna el mismo 12 de diciembre. A diferencia del resto, no están escritas a mano: son las que da la simulación para esa fecha.
 - **Versión 2, 8 de diciembre de 2026.** Se agregó `mojado`, que deja el sistema de mojarse ([[d-0019-mojado-es-un-dato-de-cada-cosa|D-0019]]). El día de ejemplo ganó esa columna. La pregunta de `ir_a` quedó contestada en [[d-0020-el-clima-se-sortea-en-dos-pisos|D-0020]]: sí, ve el mismo día.

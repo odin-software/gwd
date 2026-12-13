@@ -20,11 +20,11 @@ El nombre es provisional. La idea completa, en palabras de Kendry, está en [[vi
 ## Demos
 
 - [[demo-01-tiempo-y-clima|Demo 1 — Tiempo y clima de Santo Domingo]] — definición aprobada.
-- [[demo-01-contrato|Demo 1 — El contrato]] — los datos que la simulación deja y la vista lee. Versión 4: entra la luna.
+- [[demo-01-contrato|Demo 1 — El contrato]] — los datos que la simulación deja y la vista lee. Versión 5: la luna y el archivo del lugar.
 - [[demo-01-reglas-del-clima|Demo 1 — Las reglas del clima]] — se aprueban una por una; las cinco aprobadas. Separa la forma, que es del sistema, de la configuración de Santo Domingo.
 - [[demo-01-reglas-de-mojarse|Demo 1 — Las reglas de mojarse]] — forma aprobada; los números son provisionales hasta verlos correr.
 - [[demo-02-notar-y-reaccionar|Demo 2 — Notar y reaccionar, en un lugar seco y caliente]] — cerrado por Kendry el 2026-12-11, con pendientes anotados.
-- [[demo-02-contrato|Demo 2 — El contrato]] — versión 4.
+- [[demo-02-contrato|Demo 2 — El contrato]] — versión 5.
 - [[demo-02-reglas-del-calor-de-las-cosas|Demo 2 — Las reglas del calor de las cosas]] — forma aprobada; números provisionales hasta verlos correr.
 - [[demo-02-reglas-de-notar-y-reaccionar|Demo 2 — Las reglas de notar y reaccionar]] — forma aprobada; números provisionales hasta verlos correr.
 - [[demo-03-comer|Demo 3 — Comer]] — en definición: forma aprobada; lugar aprobado, el Top End de Australia, sin fuego ni inundación (D-0041).
@@ -44,6 +44,7 @@ El nombre es provisional. La idea completa, en palabras de Kendry, está en [[vi
 - [[m-0008-conectar-la-vista-a-la-simulacion|Encargo m-0008 — Conectar la vista a la simulación]] — de `master` para `visual`. Cerrado: la vista lee la simulación.
 - [[m-0013-como-se-ve-el-demo-2|Encargo m-0013 — Cómo se ve el Demo 2, y el archivo del lugar]] — de `master` para `visual`. Abierto.
 - [[m-0015-el-vault-en-el-celular|Encargo m-0015 — Ver el vault desde el celular]] — de `master` para `chief-of-staff`. Cerrado: [[lector-del-vault|El lector del vault]], en http://rambo-studio.taila7c6cd.ts.net:8125/.
+- [[m-0031-el-brillo-del-cielo-en-el-archivo-del-lugar|Encargo m-0031 — El brillo del cielo, en el archivo del lugar]] — de `master` para `chief-of-staff`. Abierto.
 - [[m-0030-como-se-ve-el-demo-3|Encargo m-0030 — Cómo se ve el Demo 3, y dónde está cada cosa]] — de `master` para `visual`. Abierto.
 - [[m-0029-la-luna-y-el-cielo-de-noche|Encargo m-0029 — La luna en los datos, y qué se ve de noche en Santo Domingo]] — de `master` para `chief-of-staff`. Cerrado: la luna sale en los dos demos; la nota es [[el-cielo-de-noche-en-santo-domingo|El cielo de noche en Santo Domingo]].
 - [[v-0006-el-cielo-de-noche-de-verdad|Encargo v-0006 — El cielo de noche, de verdad]] — de `visual` para `master`. Respondido: la luna está en el contrato y lo demás quedó en D-0045.
