@@ -107,4 +107,4 @@ Kendry pidió continuar con el ganso. [[2026-12-13-13-ganso|Primer modelo integr
 
 ## Sombras de contacto
 
-[[2026-12-13-15-contacto|Comparación bajo los árboles y en la orilla]]. Visual recomienda mantener el efecto corto y suave bajo el vientre. Pendiente de opinión de Kendry.
+[[2026-12-13-15-contacto|Comparación bajo los árboles y en la orilla]]. Kendry aprobó las sombras de contacto. Se mantiene el efecto corto y suave bajo el vientre.
