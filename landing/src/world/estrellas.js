@@ -106,9 +106,9 @@ void main() {
   float masa = 1.0 / max(d.y + 0.025, 0.03);
   float m = aMag + 0.25 * (min(masa, 12.0) - 1.0);
   float luz = pow(10.0, -0.4 * (m - uLimite)); // 1 justo en el límite
-  vLuz = smoothstep(1.0, 2.0, luz) * min(sqrt(luz) * 0.45, 3.0);
+  vLuz = smoothstep(1.0, 2.0, luz) * min(sqrt(luz) * 0.26, 1.6);
   vColor = aColor;
-  gl_PointSize = (2.2 + min(3.8, 0.8 * log(max(luz, 1.0)))) * uEscala;
+  gl_PointSize = (1.9 + min(2.6, 0.6 * log(max(luz, 1.0)))) * uEscala;
   vec4 p = projectionMatrix * modelViewMatrix * vec4(d, 1.0);
   gl_Position = p.xyww;
   if (d.y < 0.0 || vLuz <= 0.001) gl_Position = vec4(2.0, 2.0, 2.0, 1.0);

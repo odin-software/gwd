@@ -12,14 +12,14 @@ export function skyModel(se, haze, ciudad = 0) {
   const day = smooth(-0.1, 0.22, se);
   const high = smooth(0.0, 0.32, se);
   const tw = Math.exp(-Math.pow((se - 0.03) / 0.15, 2));
-  let zenith = mix3(mix3([0.0035, 0.006, 0.016], [0.0040, 0.0039, 0.0042], ciudad), [0.035, 0.17, 0.56], day);
+  let zenith = mix3(mix3([0.0035, 0.006, 0.016], [0.0040, 0.0041, 0.0046], ciudad), [0.035, 0.17, 0.56], day);
   zenith = [zenith[0] + tw * 0.03, zenith[1] + tw * 0.012, zenith[2] + tw * 0.05];
-  let horizon = mix3(mix3([0.008, 0.013, 0.028], [0.03, 0.024, 0.02], ciudad), [0.46, 0.64, 0.84], day);
+  let horizon = mix3(mix3([0.008, 0.013, 0.028], [0.024, 0.023, 0.023], ciudad), [0.46, 0.64, 0.84], day);
   horizon = mix3(horizon, [0.86 * day, 0.87 * day, 0.88 * day], haze * 0.6);
   const warm = [1.0, 0.4, 0.13].map((c) => c * (0.15 + 0.85 * smooth(-0.14, 0.04, se)));
   const sunColor = mix3([1.0, 0.3, 0.07], [1.0, 0.95, 0.86], high);
   const litDay = mix3(sunColor, [1, 1, 1], 0.35 + 0.65 * high);
-  const cloudLit = mix3(mix3([0.02, 0.026, 0.045], [0.04, 0.034, 0.03], ciudad), litDay, day).map((c) => c * (0.3 + 0.82 * day));
+  const cloudLit = mix3(mix3([0.02, 0.026, 0.045], [0.033, 0.032, 0.032], ciudad), litDay, day).map((c) => c * (0.3 + 0.82 * day));
   const cloudShade = mix3(zenith, horizon, 0.55).map((c) => c * 0.62 + 0.004);
   return {
     day,
