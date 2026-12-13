@@ -14,14 +14,16 @@ Dos partes en la misma carpeta:
 | `comun` | La pizarra: cada sistema deja y lee datos por nombre; ningún sistema importa a otro. |
 | `tiempo` | El momento, el sol (fórmulas de NOAA) y la luna (Meeus, comprobada contra JPL Horizons en `luna_test.go`). |
 | `clima` | Las reglas del clima. `clima/medida` lo corre muchos años y cuenta lo que contaron los informes; `clima/corte_por_hora.py` saca la curva del corte del aguacero por hora para los guiones que arman la configuración de cada lugar. |
-| `mojarse` | Mojarse, para una cosa. |
+| `mojarse` | Mojarse, para una cosa. Dos maneras (`"manera"`): `repaso` (la de siempre, que recalcula desde el ancla) y `seguir` (con memoria: sigue desde el valor del paso anterior; la usa el Demo 3, una por mata). `no_baja_de` y `al_nacer`. |
+| `crecer` | Lo verde y lo seco de cada mata (Demo 3): crece hacia su tope con el suelo mojado, se seca sin agua, lo seco se gasta. Tiene memoria. |
+| `energia` | La energía de los entes que la tienen (Demo 3): gastan por vivir, caminar y pedir; comen de las reservas de la mata en que están. Un mundo sin este sistema corre igual que antes. |
 | `calor` | El calor de las cosas. |
-| `notar` | Notar y reaccionar. Los tipos de punto de la lista son la forma; la palabra que se ve en `manda` es la del punto en la configuración (`nombre`, o su `tipo` si falta). |
+| `notar` | Notar y reaccionar. Los tipos de punto de la lista son la forma; la palabra que se ve en `manda` es la del punto en la configuración (`nombre`, o su `tipo` si falta). Dos maneras (`"manera"`): `repaso` (Demo 2, recalcula desde el ancla) y `seguir` (Demo 3, con memoria). Con `seguir` hay además `comer` (renglones repetidos, `energia_bajo_de`/`hasta`) e `irse`, y `de_dia`/`de_noche` dicen cuándo vale un renglón. |
 | `nombres` | Cómo se llaman en la pizarra los datos de cada cosa y de cada ente (`cosa:<id>:<dato>`, `ente:<id>:<dato>`). |
 | `tender` | Acercarse a un valor a su ritmo, con cuentas que dan lo mismo en cualquier procesador. |
 | `lugar` | Lee el archivo del lugar (cosas, dónde están, qué les tapa el sol, cuántos caben). |
 | `azar`, `cuentas` | Sorteos que dependen solo de una llave, y cuentas que dan lo mismo en arm64 y amd64. |
-| `mundo` | `Mundo` corre los sistemas en orden; `Config` es el archivo de un mundo; `LeerJSON` (y `LeerJSONDe`, desde un `fs.FS`) lee sin aceptar nombres desconocidos. Qué sistemas lleva cada mundo lo decide el `armar` de cada demo. |
+| `mundo` | `Mundo` corre los sistemas en orden; `Vivo` (memoria.go) es un mundo con memoria (A-0009): nace, da pasos, da su `Memoria` y la `Recuerda` por nombre; `Config` es el archivo de un mundo; `LeerJSON` (y `LeerJSONDe`, desde un `fs.FS`) lee sin aceptar nombres desconocidos. Qué sistemas lleva cada mundo lo decide el `armar` de cada demo. |
 | `taller` | Lo que comparten los demos y `gwd` y no es de ningún contrato: el reloj del taller, dónde se escucha (solo 127.0.0.1 o Tailscale, D-0018), la guardia de Host y Origin, y no dejar subir de carpeta (v-0004). |
 
 ## Las reglas

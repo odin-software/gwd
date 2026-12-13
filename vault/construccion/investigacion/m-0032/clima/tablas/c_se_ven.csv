@@ -1,0 +1,25 @@
+epoca,animo,en_ventana,aguaceros,venir_vc,irse_vc
+lluvias,Cargado,False,761,0.4350,0.3062
+lluvias,Cargado,True,930,0.6452,0.3570
+lluvias,De temporal,False,1012,0.4269,0.3577
+lluvias,De temporal,True,579,0.6528,0.4111
+lluvias,Tranquilo,False,399,0.3684,0.1529
+lluvias,Tranquilo,True,45,0.0889,0.0889
+retirada,Cargado,False,82,0.4756,0.2683
+retirada,Cargado,True,130,0.5769,0.3538
+retirada,De temporal,False,46,0.4348,0.3043
+retirada,De temporal,True,45,0.6667,0.5111
+retirada,Tranquilo,False,73,0.3836,0.1644
+retirada,Tranquilo,True,7,0.0000,0.0000
+seca,Cargado,False,46,0.2609,0.2174
+seca,Cargado,True,67,0.5075,0.3284
+seca,De temporal,False,31,0.1935,0.2258
+seca,De temporal,True,10,0.2000,0.1000
+seca,Tranquilo,False,91,0.2198,0.1209
+seca,Tranquilo,True,15,0.0000,0.0000
+subida,Cargado,False,179,0.4637,0.3184
+subida,Cargado,True,316,0.6456,0.3038
+subida,De temporal,False,74,0.4189,0.2162
+subida,De temporal,True,47,0.6596,0.4468
+subida,Tranquilo,False,173,0.3295,0.1387
+subida,Tranquilo,True,17,0.0000,0.0588

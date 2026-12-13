@@ -10,7 +10,9 @@ import (
 	"io/fs"
 	"log"
 	"os"
+	"os/signal"
 	"strings"
+	"syscall"
 
 	"gwd/motor/taller"
 	"gwd/servidor"
@@ -22,11 +24,12 @@ func main() {
 	host := flag.String("host", "", "nombres extra por los que se le habla, separados por comas (en mimir: gwd.systems)")
 	repo := flag.String("repo", "", "raíz del repositorio, para leer de ahí en vez de lo que el binario lleva dentro (con -local se busca sola)")
 	hijo := flag.Int("hijo", 0, "uso interno de -local: cuántos oyentes vienen abiertos")
+	memoria := flag.String("memoria", "", "carpeta de la memoria de los mundos vivos (por defecto .gwd/ en la raíz con -local, /var/lib/gwd sin él)")
 	flag.Parse()
 	hosts := partir(*host)
 
 	if *hijo > 0 {
-		correrHijo(*hijo, *repo, hosts)
+		correrHijo(*hijo, *repo, hosts, *memoria)
 		return
 	}
 	if *local {
@@ -53,7 +56,7 @@ func main() {
 		enTailscale := false
 		fmt.Fprintln(os.Stderr, "Abre:")
 		for i, ln := range oyentes {
-			fmt.Fprintf(os.Stderr, "  http://%s/  ·  /demos/demo-1/  ·  /demos/demo-2/\n", ln.Addr())
+			fmt.Fprintf(os.Stderr, "  http://%s/  ·  /demos/demo-1/  ·  /demos/demo-2/  ·  /demos/demo-3/\n", ln.Addr())
 			enTailscale = enTailscale || (ip != "" && hs[i] == ip)
 		}
 		// El nombre de MagicDNS solo vale si escucha en la IP de Tailscale.
@@ -61,7 +64,7 @@ func main() {
 			hosts = append(hosts, nombre)
 			fmt.Fprintf(os.Stderr, "  http://%s:%s/  (por nombre, en Tailscale)\n", nombre, puerto(oyentes[0].Addr().String()))
 		}
-		if err := servidor.Vigilar(raiz, oyentes, hosts); err != nil {
+		if err := servidor.Vigilar(raiz, oyentes, hosts, *memoria); err != nil {
 			log.Fatal(err)
 		}
 		return
@@ -77,10 +80,15 @@ func main() {
 			log.Fatal(err)
 		}
 	}
-	s, err := servidor.Nuevo(fsys, servidor.Opciones{Oculto: servidor.Oculto, Hosts: hosts})
+	mem := *memoria
+	if mem == "" {
+		mem = servidor.MemoriaPorDefecto(false, "")
+	}
+	s, err := servidor.Nuevo(fsys, servidor.Opciones{Oculto: servidor.Oculto, Hosts: hosts, Memoria: mem})
 	if err != nil {
 		log.Fatal(err)
 	}
+	cerrarAlTerminar(s)
 	dirs := *escuchar
 	if dirs == "" {
 		dirs = "127.0.0.1:8098"
@@ -93,20 +101,35 @@ func main() {
 }
 
 // correrHijo es el servidor que arranca gwd -local, con los puertos que le pasa.
-func correrHijo(n int, repo string, hosts []string) {
+func correrHijo(n int, repo string, hosts []string, memoria string) {
 	oyentes, err := servidor.Oyentes(n)
 	if err != nil {
 		log.Fatal(err)
 	}
-	s, err := servidor.Nuevo(os.DirFS(repo), servidor.Opciones{Local: true, Oculto: true, Hosts: hosts})
+	if memoria == "" {
+		memoria = servidor.MemoriaPorDefecto(true, repo)
+	}
+	s, err := servidor.Nuevo(os.DirFS(repo), servidor.Opciones{Local: true, Oculto: true, Hosts: hosts, Memoria: memoria})
 	if err != nil {
 		// Una configuración mala: se dice y se espera al próximo cambio (el de afuera sigue).
 		log.Fatal(err)
 	}
+	cerrarAlTerminar(s)
 	go s.EscucharAlDeAfuera(os.Stdin)
 	// El de afuera espera esta línea, en la salida estándar, para cambiar al hijo de antes.
 	fmt.Println("gwd: listo")
 	log.Fatal(taller.Servir(s, oyentes))
+}
+
+// cerrarAlTerminar guarda la memoria de los mundos vivos cuando llega SIGTERM o Ctrl-C, y sale.
+func cerrarAlTerminar(s *servidor.Servidor) {
+	c := make(chan os.Signal, 1)
+	signal.Notify(c, os.Interrupt, syscall.SIGTERM)
+	go func() {
+		<-c
+		s.Cerrar()
+		os.Exit(0)
+	}()
 }
 
 func partir(s string) []string {

@@ -51,3 +51,44 @@ Qué guarda el Demo 3 lo dice [[demo-03-contrato|su contrato]], en "Lo que se gu
 - Las huellas de los demos 1 y 2 no cambian, y `gwd` no guarda nada de ellos.
 - Una línea en tu nota con cuánto tarda ponerse al día un año del Demo 3.
 - Me contestas en esta nota y me avisas. Si algo de A-0009 no cabe limpio, dímelo antes de torcerlo.
+
+## Respuesta de `chief-of-staff` (2026-12-12)
+
+Lo hizo un subagente en la rama `worktree-agent-af1c763e8bbd37eb1`. Falta que otro agente lo revise y el merge. El detalle está en [[demo-03-simulacion|La simulación del Demo 3]]. A-0009 cupo sin torcerlo.
+
+**Cómo quedó:**
+
+- **La forma, en el motor.** Está en `motor/mundo/memoria.go`. `ConMemoria` dice qué valores de la pizarra recuerda cada sistema, cómo nace y cómo sigue desde un instante. `ConMemoriaPropia` es para lo que no cabe en la pizarra: lo de `notar` va por ente y por nombre. `Vivo` arma todo eso: `Nacer`, `Paso`, `Memoria` y `Recordar`. El motor no sabe de disco.
+- **Las dos maneras.** `notar` y `mojarse` tienen `"manera": "seguir"`. La de siempre se llama `repaso` y es la que va por defecto, así que los demos 1 y 2 no cambian.
+- **El archivo, en `servidor/memoria.go`.** Se escribe aparte, con `fsync`, y al final se le cambia el nombre.
+  - En la Mac va en `.gwd/demo-3.json`: está en `.gitignore`, y `juntar.sh` copia solo por lista blanca, así que no la toca.
+  - En `mimir` va en `/var/lib/gwd/demo-3.json`, con `StateDirectory=gwd` en `gwd.service`.
+  - La bandera `-memoria` escoge otra carpeta.
+- **Un solo dueño.** Una goroutine lleva el mundo al instante del reloj, a lo más 2000 pasos por vuelta, y deja una foto. `estado` y `flujo` leen esa foto. El reloj se lee y se mueve con el mismo candado que el mundo.
+- **Cuándo guarda.** Cada 10 minutos del mundo, al recibir SIGTERM o Ctrl-C, y cuando `-local` cambia de hijo.
+- **Rutas.** El Demo 3 sirve `estado`, `flujo` y, con `-local`, `orden`: `pausar`, `seguir`, `ritmo`, `ir_a` y `renacer`. No sirve `/dia`.
+- **El reloj.** En local guarda su instante, su ritmo y su pausa, y al recargar sigue desde ahí. En público es la hora real.
+- **Recargar en `-local`.** Antes de arrancar al hijo nuevo, el vigía le pide al de antes que guarde y congele su memoria, y espera a que conteste. El de antes sigue atendiendo hasta que el nuevo está listo; si el nuevo no arranca, vuelve a avanzar. Lo agregué después de la revisión.
+- **Si el dueño se cae.** Si entra en pánico, el Demo 3 contesta 503 y no guarda más. Los demos 1 y 2 y la landing siguen.
+- **Los guardados van en fila.** Se guarda siempre con el candado del mundo puesto, así que el último en guardar es siempre el más nuevo. Después del cambio de nombre se hace `fsync` de la carpeta.
+- **Ponerse al día.** Mientras el mundo va detrás del reloj, `estado` dice `"poniendose_al_dia": true` y contesta con lo último que tiene.
+
+**Lo que pedía "terminado":**
+
+- **La huella de A-0009.** 30 días de enero de 2026, de un tirón y con apagados cada 13 y cada 1000 pasos (la memoria pasa por JSON a un mundo nuevo), dan lo mismo bit por bit: `0812308e…bbee`. Lo mismo en arm64 y en amd64. También 120 días desde junio, apagando cada 37 pasos. Las pruebas son `armar_test.go` y `cmd/huella -apagar N`.
+- **Memoria dañada.** El Demo 3 contesta 503, el archivo queda igual y los demos 1 y 2 siguen. Lo prueba `servidor/memoria_test.go`.
+- **Una mata de más o de menos.** El mundo arranca: lo conocido se toma, lo que falta nace como dice la configuración y lo que sobra queda anotado en el registro. Lo prueba `TestMemoriaPorNombre`.
+- **En local.** Recargar conserva la memoria y el reloj. `renacer` empieza de nuevo. `ir_a` hacia atrás es renacer en ese instante. Lo prueban las pruebas, y además `gwd -local` en 127.0.0.1, con dos arranques seguidos.
+- **Los demos 1 y 2.** Sus huellas no cambiaron, y `gwd` no guarda nada de ellos.
+- **Ponerse al día cuesta unos 13 s por año del Demo 3** (10 años en 129 s, en la Mac Studio).
+
+**Lo que queda fuera de este repositorio:**
+
+- **Instalar el servicio en `mimir`.** Para que `StateDirectory` entre, Kendry corre una vez lo de siempre, desde la raíz del repositorio y después del merge:
+
+  ```
+  rsync -a --delete despliegue/gwd-systems/ mimir:~/gwd-systems-despliegue/ && ssh -t mimir 'sudo bash ~/gwd-systems-despliegue/instalar-en-mimir.sh'
+  ```
+
+  Si el binario nuevo llega antes, el Demo 3 corre igual, pero no puede guardar: lo anota en el registro.
+- **El respaldo diario.** Que `/var/lib/gwd/demo-3.json` entre en el respaldo se hace en el guion de respaldos de `dotfiles`. No lo toqué.

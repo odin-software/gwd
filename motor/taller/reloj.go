@@ -82,6 +82,18 @@ func (r *Reloj) IrA(instante int64) {
 	r.baseReal = r.ahora()
 }
 
+// Fijar pone el reloj en un instante, con su ritmo y su pausa: un mundo con memoria, en local,
+// sigue desde donde quedó (encargo a-0014, punto 5).
+func (r *Reloj) Fijar(instante int64, ritmo float64, pausado bool) error {
+	if !(ritmo > 0) || ritmo > 1e6 || math.IsInf(ritmo, 0) {
+		return fmt.Errorf("el ritmo va de más de 0 hasta 1000000")
+	}
+	r.mu.Lock()
+	defer r.mu.Unlock()
+	r.base, r.baseReal, r.ritmo, r.pausado = instante, r.ahora(), ritmo, pausado
+	return nil
+}
+
 // Estado da cómo está el reloj.
 func (r *Reloj) Estado() (instante int64, ritmo float64, pausado bool) {
 	r.mu.Lock()

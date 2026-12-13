@@ -80,7 +80,7 @@ func Tailscale() (ip, nombre string) {
 // Vigilar es gwd -local: compila y arranca al hijo con los oyentes ya abiertos, y lo cambia o le
 // pide recargar cuando cambia algo en raiz. hosts van a la guardia del hijo. No vuelve hasta que
 // le llega Ctrl-C.
-func Vigilar(raiz string, oyentes []net.Listener, hosts []string) error {
+func Vigilar(raiz string, oyentes []net.Listener, hosts []string, memoria string) error {
 	var archivos []*os.File
 	for _, ln := range oyentes {
 		f, err := ln.(*net.TCPListener).File()
@@ -90,7 +90,7 @@ func Vigilar(raiz string, oyentes []net.Listener, hosts []string) error {
 		archivos = append(archivos, f)
 	}
 	bin := filepath.Join(raiz, "servidor", ".bin", "gwd")
-	v := &vigia{raiz: raiz, bin: bin, archivos: archivos, hosts: hosts}
+	v := &vigia{raiz: raiz, bin: bin, archivos: archivos, hosts: hosts, memoria: memoria}
 
 	if !esArchivo(filepath.Join(raiz, rutaLanding, "index.html")) {
 		v.landing()
@@ -135,11 +135,16 @@ func Vigilar(raiz string, oyentes []net.Listener, hosts []string) error {
 				fmt.Fprintf(os.Stderr, "gwd: no compila; sigue el de antes\n")
 				continue
 			}
-			// El de antes sigue atendiendo hasta que el nuevo diga que está listo.
+			// El de antes guarda la memoria y la congela, para que el nuevo siga desde ahí, y sigue
+			// atendiendo hasta que el nuevo diga que está listo.
+			v.guardar()
 			if h := v.arrancar(); h != nil {
 				v.cambiarA(h)
 			} else {
 				fmt.Fprintf(os.Stderr, "gwd: el nuevo no arrancó; sigue el de antes\n")
+				if v.actual != nil {
+					_, _ = io.WriteString(v.actual.entrada, "seguir\n")
+				}
 			}
 		case clases["landing"]:
 			v.landing()
@@ -154,15 +159,20 @@ type vigia struct {
 	raiz, bin string
 	archivos  []*os.File
 	hosts     []string
+	memoria   string
 	actual    *hijo
 }
 
+// lineaGuardado es lo que contesta un hijo cuando guardó su memoria.
+const lineaGuardado = "gwd: guardado"
+
 // hijo es un gwd arrancado por el de afuera.
 type hijo struct {
-	cmd     *exec.Cmd
-	entrada io.WriteCloser
-	termino chan struct{}
-	parado  atomic.Bool // se paró a propósito: que no avise que se cayó
+	cmd      *exec.Cmd
+	entrada  io.WriteCloser
+	termino  chan struct{}
+	guardado chan struct{} // un aviso por cada "gwd: guardado"
+	parado   atomic.Bool   // se paró a propósito: que no avise que se cayó
 }
 
 func (v *vigia) compilar() error {
@@ -179,6 +189,9 @@ func (v *vigia) arrancar() *hijo {
 	args := []string{"-hijo", fmt.Sprint(len(v.archivos)), "-repo", v.raiz}
 	if len(v.hosts) > 0 {
 		args = append(args, "-host", strings.Join(v.hosts, ","))
+	}
+	if v.memoria != "" {
+		args = append(args, "-memoria", v.memoria)
 	}
 	c := exec.Command(v.bin, args...)
 	c.ExtraFiles = v.archivos
@@ -197,7 +210,7 @@ func (v *vigia) arrancar() *hijo {
 		fmt.Fprintf(os.Stderr, "gwd: no arranca: %v\n", err)
 		return nil
 	}
-	h := &hijo{cmd: c, entrada: entrada, termino: make(chan struct{})}
+	h := &hijo{cmd: c, entrada: entrada, termino: make(chan struct{}), guardado: make(chan struct{}, 1)}
 	listo := make(chan struct{})
 	go func() {
 		// Lo que escribe el hijo pasa tal cual; la línea "gwd: listo" dice que ya atiende.
@@ -208,6 +221,12 @@ func (v *vigia) arrancar() *hijo {
 			if !avisado && sc.Text() == "gwd: listo" {
 				avisado = true
 				close(listo)
+			}
+			if sc.Text() == lineaGuardado {
+				select {
+				case h.guardado <- struct{}{}:
+				default:
+				}
 			}
 		}
 	}()
@@ -227,6 +246,28 @@ func (v *vigia) arrancar() *hijo {
 		v.parar(h)
 	}
 	return nil
+}
+
+// guardar le pide al hijo de ahora que guarde y congele la memoria, y espera a que diga que lo
+// hizo: así el nuevo la lee como quedó.
+func (v *vigia) guardar() {
+	h := v.actual
+	if h == nil {
+		return
+	}
+	select { // un aviso viejo no cuenta
+	case <-h.guardado:
+	default:
+	}
+	if _, err := io.WriteString(h.entrada, "guardar\n"); err != nil {
+		return
+	}
+	select {
+	case <-h.guardado:
+	case <-h.termino:
+	case <-time.After(30 * time.Second):
+		fmt.Fprintln(os.Stderr, "gwd: el de antes no guardó su memoria en 30 s; el nuevo arranca con la que hay")
+	}
 }
 
 // cambiarA para al hijo de antes y deja a h.
@@ -338,7 +379,7 @@ func foto(raiz string) map[string]string {
 		f[filepath.ToSlash(rel)] = fmt.Sprint(fi.ModTime().UnixNano(), fi.Size())
 	}
 	// Árboles enteros (Go, configuraciones, la landing).
-	for _, d := range []string{"motor", "servidor", "demos/demo-01/sim", "demos/demo-02/sim", "landing/src", "landing/public"} {
+	for _, d := range []string{"motor", "servidor", "demos/demo-01/sim", "demos/demo-02/sim", "demos/demo-03/sim", "landing/src", "landing/public"} {
 		_ = filepath.WalkDir(filepath.Join(raiz, d), func(p string, e fs.DirEntry, err error) error {
 			if err != nil {
 				return nil
@@ -359,7 +400,7 @@ func foto(raiz string) map[string]string {
 		})
 	}
 	// Solo el primer nivel: las vistas, motor/vista, el lugar de cada demo y la página de la landing.
-	for _, d := range []string{"demos/demo-01/vista", "demos/demo-02/vista", "motor/vista", "demos/demo-01/contrato", "demos/demo-02/contrato", "landing"} {
+	for _, d := range []string{"demos/demo-01/vista", "demos/demo-02/vista", "demos/demo-03/vista", "motor/vista", "demos/demo-01/contrato", "demos/demo-02/contrato", "demos/demo-03/contrato", "landing"} {
 		es, _ := os.ReadDir(filepath.Join(raiz, d))
 		for _, e := range es {
 			if e.IsDir() {
@@ -398,7 +439,7 @@ func clase(rel string) string {
 			return "landing"
 		}
 		return ""
-	case strings.HasPrefix(rel, "demos/demo-01/vista/"), strings.HasPrefix(rel, "demos/demo-02/vista/"), strings.HasPrefix(rel, "motor/vista/"):
+	case strings.HasPrefix(rel, "demos/demo-01/vista/"), strings.HasPrefix(rel, "demos/demo-02/vista/"), strings.HasPrefix(rel, "demos/demo-03/vista/"), strings.HasPrefix(rel, "motor/vista/"):
 		return "vista"
 	case strings.HasSuffix(rel, ".go"), strings.HasSuffix(rel, "/go.mod"), strings.HasSuffix(rel, ".json"):
 		return "go"
@@ -436,14 +477,23 @@ func Oyentes(n int) ([]net.Listener, error) {
 	return ls, nil
 }
 
-// EscucharAlDeAfuera lee la entrada: "recarga" recarga las páginas; cuando se cierra (el de
-// afuera terminó o cambia de hijo), el hijo sale.
+// EscucharAlDeAfuera lee la entrada: "recarga" recarga las páginas; "guardar" guarda la memoria
+// de los mundos vivos y los congela (va a arrancar un hijo nuevo, que la lee), y contesta
+// "gwd: guardado"; "seguir" los descongela (el nuevo no arrancó). Cuando la entrada se cierra (el
+// de afuera terminó o cambió de hijo), el hijo guarda, si no está congelado, y sale.
 func (s *Servidor) EscucharAlDeAfuera(r io.Reader) {
 	sc := bufio.NewScanner(r)
 	for sc.Scan() {
-		if strings.TrimSpace(sc.Text()) == "recarga" {
+		switch strings.TrimSpace(sc.Text()) {
+		case "recarga":
 			s.Recargar()
+		case "guardar":
+			s.Congelar()
+			fmt.Println(lineaGuardado)
+		case "seguir":
+			s.Descongelar()
 		}
 	}
+	s.Cerrar()
 	os.Exit(0)
 }

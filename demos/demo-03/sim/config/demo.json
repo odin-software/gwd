@@ -1,0 +1,10 @@
+{
+ "nota": "Las rutas van desde esta carpeta. El clima es el del motor con los números de Darwin; el lugar, el del contrato (v-0007).",
+ "mundo": "darwin.json",
+ "lugar": "../../contrato/lugar.json",
+ "paso_minutos": 10,
+ "calor": "calor.json",
+ "mojarse": "mojarse.json",
+ "crecer": "crecer.json",
+ "entes": "entes.json"
+}

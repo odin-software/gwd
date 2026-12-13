@@ -1,0 +1,67 @@
+{
+ "noche_si_sol_bajo_de": 0,
+ "clases": {
+  "ualabi": {
+   "cuerpo_dos_tercios_minutos": 30,
+   "no_pasa_nunca_de": 45,
+   "pedir": {"energia_desde": 0.3, "dura_minutos": 10},
+   "margen_para_cambiar": 0,
+   "lista": [
+    {"tipo": "no_pasarse_de_calor", "empieza_a": 40, "baja_hasta": 36, "hace": "descansa"},
+    {"tipo": "comer", "nombre": "comer_urgente", "energia_bajo_de": 0.3, "hasta": 0.4, "come": ["verde", "seco"], "minimo_kg": 0.2, "hace": "descansa"},
+    {"tipo": "resguardarse", "sitio": "resguardo", "de_dia": true, "hace": "se_resguarda"},
+    {"tipo": "ceder", "dura_minutos": 10, "no_vuelve_a_pedir_minutos": 60, "hace": "descansa"},
+    {"tipo": "comer", "energia_bajo_de": 0.7, "hasta": 1, "come": ["verde", "seco"], "minimo_kg": 0.2, "hace": "descansa"},
+    {"tipo": "lo_demas", "hace": "descansa"}
+   ],
+   "hace": {"al_sol": "descansa", "resguardado": "descansa", "pide": "pide", "fuera": "come", "come": "come", "visita": "visita"},
+   "energia": {
+    "curva_por_calor": [[15, 1], [45, 1]],
+    "pedir_mj": 0.05,
+    "fuera_energia": 0.8,
+    "al_nacer": 0.8
+   }
+  },
+  "ganso": {
+   "cuerpo_dos_tercios_minutos": 20,
+   "no_pasa_nunca_de": 45,
+   "pedir": {"energia_desde": 0.3, "dura_minutos": 10},
+   "margen_para_cambiar": 0,
+   "lista": [
+    {"tipo": "resguardarse", "sitio": "orilla", "de_noche": true, "hace": "se_resguarda"},
+    {"tipo": "no_pasarse_de_calor", "empieza_a": 40, "baja_hasta": 36, "hace": "descansa"},
+    {"tipo": "ceder", "dura_minutos": 10, "no_vuelve_a_pedir_minutos": 60, "hace": "descansa"},
+    {"tipo": "comer", "energia_bajo_de": 0.7, "hasta": 1, "come": ["verde"], "minimo_kg": 0.2, "hace": "descansa"},
+    {"tipo": "irse", "energia_bajo_de": 0.5, "visita_dias": [10, 20], "llega_a": "orilla"},
+    {"tipo": "lo_demas", "hace": "descansa"}
+   ],
+   "hace": {"al_sol": "descansa", "resguardado": "descansa", "pide": "pide", "fuera": "come", "come": "come", "visita": "visita"},
+   "energia": {
+    "tope_mj": 5,
+    "vivir_mj_dia": 1.0,
+    "curva_por_calor": [[15, 1], [45, 1]],
+    "caminar_mj_km": 0.01,
+    "pedir_mj": 0.01,
+    "come": [{"reserva": "verde", "bocado_kg_hora": 0.025, "rinde_mj_kg": 8.5}],
+    "fuera_energia": 0.8,
+    "al_nacer": 0.8
+   }
+  }
+ },
+ "entes": [
+  {"nombre": "ualabi-1", "clase": "ualabi", "tamano": 20,
+   "energia": {"tope_mj": 75, "vivir_mj_dia": 3.9, "caminar_mj_km": 0.08,
+               "come": [{"reserva": "verde", "bocado_kg_hora": 0.049, "rinde_mj_kg": 11.5},
+                        {"reserva": "seco", "bocado_kg_hora": 0.032, "rinde_mj_kg": 6.7}]}},
+  {"nombre": "ualabi-2", "clase": "ualabi", "tamano": 12,
+   "energia": {"tope_mj": 45, "vivir_mj_dia": 2.7, "caminar_mj_km": 0.06,
+               "come": [{"reserva": "verde", "bocado_kg_hora": 0.036, "rinde_mj_kg": 11.5},
+                        {"reserva": "seco", "bocado_kg_hora": 0.025, "rinde_mj_kg": 6.7}]}},
+  {"nombre": "ualabi-3", "clase": "ualabi", "tamano": 10,
+   "energia": {"tope_mj": 45, "vivir_mj_dia": 2.7, "caminar_mj_km": 0.06,
+               "come": [{"reserva": "verde", "bocado_kg_hora": 0.036, "rinde_mj_kg": 11.5},
+                        {"reserva": "seco", "bocado_kg_hora": 0.025, "rinde_mj_kg": 6.7}]}},
+  {"nombre": "ganso-1", "clase": "ganso", "tamano": 2.5},
+  {"nombre": "ganso-2", "clase": "ganso", "tamano": 2}
+ ]
+}

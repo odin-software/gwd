@@ -50,7 +50,7 @@ jobs:
 
       - name: Pruebas de Go
         run: |
-          for m in motor demos/demo-01/sim demos/demo-02/sim servidor; do
+          for m in motor demos/demo-01/sim demos/demo-02/sim demos/demo-03/sim servidor; do
             echo "== $m"
             (cd "$m" && go vet ./... && go test -count=1 ./...)
           done
