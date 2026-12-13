@@ -119,8 +119,14 @@ export function bosque({escena, altura, distancia, campo, tiempo, lugar}) {
   for(const [x,z] of [[-16,-42],[16,-48]]) {
     for(let i=0;i<5;i++)arbol(x+cos(i*2.4)*r(2,5),z-2+sin(i*2.4)*2,r(1.25,2.12),1);
   }
+  const oeste=lugar.cosas.find(c=>c.nombre==='sombra-oeste');
   for(const lado of [-1,1]) {
-    for(let i=0;i<8;i++)arbol(lado*r(24,37),r(-39,1),r(.82,1.64),1);
+    for(let i=0;i<8;i++){
+      // Mantener las tres extracciones para no mover los otros árboles.
+      const x=lado*r(24,37),z=r(-39,1),s=r(.82,1.64);
+      if(oeste && lado===1 && i===5)arbol(-oeste.posicion[0],oeste.posicion[1],s,1);
+      else arbol(x,z,s,1);
+    }
   }
   for(let z=-50;z>=-100;z-=5.8) {
     for(let x=-70;x<70;x+=5.4) {
