@@ -72,7 +72,21 @@ Lo que sale sin regla aparte:
 - El ganso come al amanecer y al atardecer: de noche se resguarda y al mediodía lo saca el calor. Nadie le puso horario.
 - Ninguno trae "no andar frío".
 
+## Regla 4 — Irse y volver
+
+Aprobada por Kendry el 2026-12-12: "sí". Es para el ganso, pero la forma sirve para cualquier ente.
+
+1. **Irse es un renglón más de la lista.** Le toca cuando el ente tiene la energía baja y en el rincón no queda nada que le sirva comer. En la lista del ganso va justo después de comer.
+2. **Fuera del rincón, el ente queda resumido** ([[d-0008-lo-que-nadie-mira-queda-resumido|D-0008]]): se da por hecho que come en otra parte, y su energía se queda en un nivel cómodo.
+3. **Vuelve de visita cada tanto:** cada ciertos días, con algo de azar, regresa y mira.
+4. **Si encuentra verde, se queda. Si no, se vuelve a ir.**
+
+No vuelve por fecha: si un año llueve tarde, volvería a un rincón amarillo. Cada ente decide por su cuenta, sin bandada.
+
+Números de la clase: cada cuántos días visita y con cuánta energía llega. Que un ente esté fuera, y cuándo le toca la próxima visita, es memoria.
+
+El "comer" del Demo 2 (irse un rato del lugar) es esta misma forma con otros números.
+
 ## Lo que falta
 
 - "Quién toma qué" con más de dos entes.
-- Un ente que se va del rincón y vuelve.
