@@ -96,7 +96,9 @@ Agregado en la versión 5 ([[d-0045-el-cielo-de-noche|D-0045]]). Lo que el lugar
 
 | Dato | Qué es | Unidad | Rango |
 |---|---|---|---|
-| `cielo_brillo` | El brillo del cielo en lo más alto, en noche clara y sin luna. Es el resplandor del lugar. Más alto es más oscuro: así lo miden los astrónomos. | Magnitudes por segundo de arco cuadrado | 16 a 22 |
+| `cielo.brillo` | El brillo del cielo en lo más alto, en noche clara y sin luna. Es el resplandor del lugar. Más alto es más oscuro: así lo miden los astrónomos. | Magnitudes por segundo de arco cuadrado | 16 a 22 |
+
+En el archivo va dentro de un bloque `cielo`: `"cielo": { "brillo": 17.3 }`. El bloque se llama por lo que es y no por quién lo lee; la simulación lo deja pasar entero sin revisarlo, así un dato nuevo del cielo no obliga a tocarla (recomendación de `arquitecto`, con el nombre cambiado por `master`).
 
 Santo Domingo: 17,3. Es un valor de trabajo, sin medición hecha en la ciudad ([[el-cielo-de-noche-en-santo-domingo|El cielo de noche en Santo Domingo]]).
 
@@ -121,7 +123,7 @@ La columna `mojado` también está escrita a mano, con una cuenta provisional: s
 - El mismo día se corrigió la guía de la lluvia con las clases verificadas de la OMM. Los datos del contrato no cambiaron.
 - **Aclaración del 8 de diciembre de 2026, sin cambiar de versión.** `nubes` cuenta la nube baja y media; los cirros quedan fuera por ahora (regla 3 de [[demo-01-reglas-del-clima|Las reglas del clima]]).
 - **Versión 3, 8 de diciembre de 2026.** Se agregó `lluvia_cerca`, pedida por `visual` en el encargo [[v-0003-la-lluvia-de-lejos|v-0003]] ([[d-0024-los-aguaceros-son-de-la-zona|D-0024]]). El día de ejemplo ganó un archivo para ella.
-- **Versión 5, 12 de diciembre de 2026.** Nace el archivo del lugar, con `cielo_brillo`, pedido por `visual` ([[d-0045-el-cielo-de-noche|D-0045]]).
+- **Versión 5, 12 de diciembre de 2026.** Nace el archivo del lugar, con `cielo.brillo`, pedido por `visual` ([[d-0045-el-cielo-de-noche|D-0045]]).
 - **Versión 4, 12 de diciembre de 2026.** Se agregaron `luna_altura`, `luna_rumbo` y `luna_iluminada`, pedidas por `visual` en el encargo [[v-0006-el-cielo-de-noche-de-verdad|v-0006]] con el sí de Kendry. Las deja el sistema de tiempo.
 - El día de ejemplo ganó las tres columnas de la luna el mismo 12 de diciembre. A diferencia del resto, no están escritas a mano: son las que da la simulación para esa fecha.
 - **Versión 2, 8 de diciembre de 2026.** Se agregó `mojado`, que deja el sistema de mojarse ([[d-0019-mojado-es-un-dato-de-cada-cosa|D-0019]]). El día de ejemplo ganó esa columna. La pregunta de `ir_a` quedó contestada en [[d-0020-el-clima-se-sortea-en-dos-pisos|D-0020]]: sí, ve el mismo día.

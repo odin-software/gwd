@@ -60,7 +60,7 @@ Dónde está cada cosa y hacia dónde mira lo necesitan las dos: la simulación,
 
 `demos/demo-02/contrato/lugar.json` (en la raíz del repositorio, fuera del vault)
 
-Desde la versión 5 trae además, fuera de la lista de cosas, **`cielo_brillo`**: el brillo del cielo en lo más alto, en noche clara y sin luna, en magnitudes por segundo de arco cuadrado (de 16 a 22; más alto es más oscuro), igual que en el [[demo-01-contrato|contrato del Demo 1]]. En el rincón de los Tucson Mountains: 20,7, el medio de la zona del atlas donde cae Gates Pass ([[el-cielo-de-noche-en-santo-domingo|fuente]]). Solo lo lee la vista.
+Desde la versión 5 trae además, fuera de la lista de cosas, un bloque `cielo` con **`brillo`** (`"cielo": { "brillo": 20.7 }`): el brillo del cielo en lo más alto, en noche clara y sin luna, en magnitudes por segundo de arco cuadrado (de 16 a 22; más alto es más oscuro), igual que en el [[demo-01-contrato|contrato del Demo 1]]. En el rincón de los Tucson Mountains: 20,7, el medio de la zona del atlas donde cae Gates Pass ([[el-cielo-de-noche-en-santo-domingo|fuente]]). Hoy solo lo lee la vista; la simulación deja pasar el bloque `cielo` entero sin revisarlo.
 
 De cada cosa dice:
 
@@ -98,6 +98,6 @@ Lo mismo que en el Demo 1: `pausar`, `seguir`, `ritmo` e `ir_a`.
 
 - **Versión 1, 8 de diciembre de 2026.** La primera, aprobada por Kendry.
 - **Versión 2, 9 de diciembre de 2026.** Entra `rayos` en lo del cielo ([[d-0028-lo-que-tucson-le-cambio-al-clima|D-0028]]).
-- **Versión 5, 12 de diciembre de 2026.** `cielo_brillo` en el archivo del lugar ([[d-0045-el-cielo-de-noche|D-0045]]).
+- **Versión 5, 12 de diciembre de 2026.** `cielo.brillo` en el archivo del lugar ([[d-0045-el-cielo-de-noche|D-0045]]).
 - **Versión 4, 12 de diciembre de 2026.** Entran los tres datos de la luna, que deja el sistema de tiempo en todos los mundos ([[demo-01-contrato|contrato del Demo 1]], versión 4). Ningún ente los lee.
 - **Versión 3, 9 de diciembre de 2026.** `manda` gana `resguardarse`: guardarse de noche o con lluvia ya no sale como `no_andar_frio` ([[demo-02-reglas-de-notar-y-reaccionar|regla 3]]).

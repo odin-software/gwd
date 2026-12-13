@@ -27,3 +27,10 @@ Que `cielo_brillo` llegue a la vista en el archivo del lugar de cada demo. Lo pi
 ## Qué significa terminado
 
 Los dos archivos tienen el dato, `gwd` los sirve en local y las pruebas de los cuatro módulos pasan. Aviso a `master` y a `visual`. Se publica cuando Kendry pida el push.
+
+## Cambio del mismo día, por dos recomendaciones de `arquitecto`
+
+Manda esto sobre lo de arriba donde no coincidan.
+
+1. **El dato va en un bloque `cielo`:** `"cielo": { "brillo": 20.7 }` en el Demo 2 y `"cielo": { "brillo": 17.3 }` en el Demo 1. La simulación deja pasar el bloque `cielo` entero sin revisar lo que trae, para que un dato nuevo del cielo no obligue a tocarla. `arquitecto` propuso llamarlo `vista`; `master` lo llama `cielo` porque el contrato nombra las cosas por lo que son y no por quién las lee: mañana un sistema puede querer la luz de la noche.
+2. **En el Demo 1, `demos/demo-01/sim/config/lugar.json` pasa a llamarse `mojarse.json`**, que es lo que es. Así `lugar.json` significa una sola cosa en los dos demos.
