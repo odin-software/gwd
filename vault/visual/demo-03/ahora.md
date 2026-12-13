@@ -52,3 +52,7 @@ Lista [[direcciones-de-arte|la lámina de cuatro direcciones]]. `visual` recomie
 ## Primera lectura de la lámina, 2026-12-13
 
 A Kendry le gustan C2 y C4. De B1 le interesa la manera de ver el mundo aunque le gusta menos el arte. En [[direcciones-de-arte|la lámina]], `visual` propone probar una sola escena 3D desde dos ángulos antes de decidir el encuadre. Sigue por confirmar.
+
+## El acabado de C2, 2026-12-13
+
+Kendry confirmó que le gusta mucho el acabado artístico de C2. Para juzgarlo en la sabana, `visual` propone que la primera comparación de ángulos incluya un tramo de orilla trabajado en detalle, con el resto del terreno en formas simples. El primer elemento sigue siendo el pasto. La técnica y la cámara siguen abiertas.
