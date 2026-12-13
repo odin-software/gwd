@@ -1,0 +1,110 @@
+import * as T from 'three';
+
+// Una mata por instancia. Los tres abanicos comparten la brisa con los tallos
+// vecinos, pero difieren en la inclinación, el tamaño y la edad de las hojas.
+export function sabana({escena, altura, distancia, campo, tiempo, pradera}) {
+  let semilla = 1739;
+  const azar = () => (semilla = semilla * 16807 % 2147483647) / 2147483647;
+  const suave = T.MathUtils.smoothstep;
+  const oliva = new T.Color('#899045'), cobre = new T.Color('#c48343');
+  const miel = new T.Color('#d9ac5b'), crema = new T.Color('#f1d092');
+  const color = new T.Color();
+  const grupos = [[], [], []];
+
+  // Los últimos metros, donde empieza el bosque, se deshacen en claros.
+  // Fuera del encuadre principal hay menos matas, pero de mayor diámetro.
+  for (let i = 0; i < 89000; i++) {
+    const x = azar() * 110 - 55, z = azar() * 79 - 55;
+    const lejos = suave(Math.max(Math.abs(x), -z - 10, z + 19), 28, 45);
+    if (azar() < lejos * .76) continue;
+    const d = distancia(x,z);
+    if (d <= 3.1) continue;
+    const f = campo(x*.61, z*.61), fino = campo(x*1.7, z*1.7);
+    const grupo = pradera(x,z);
+    const borde = suave(d,3.1,4.35) * suave(z + 2*f,-55,-45);
+    if (azar() > borde * (.075 + grupo*.86 + fino*.13)) continue;
+    const alto = (.14 + grupo*1.08) * (.79 + azar()*.44 + .21*f);
+    const h = azar() < .18 ? alto*.36 : alto;
+    const ancho = (.31 + .45*h) * (.8 + azar()*.4) * (1 + lejos*.56);
+    const oro = campo(x*.26+2, z*.26) + .34*f;
+    color.copy(cobre).lerp(miel,suave(oro,-.71,.45))
+      .lerp(crema,.48*suave(fino+.46*oro,.18,.91))
+      .lerp(oliva,.83*(1-suave(d+f*2,3.1,8))+.14*suave(-oro,0,.8))
+      .multiplyScalar(.82+.21*f+.24*azar());
+    const espiga = h>.58 && azar()<.27+.23*f;
+    const tipo = espiga ? 2 : azar()<.5 ? 0 : 1;
+    grupos[tipo].push(x,altura(x,z)-.026,z,h,ancho,azar()-.5,color.r,color.g,color.b);
+  }
+
+  for (const [tipo, datos] of grupos.entries()) {
+    if (!datos.length) continue;
+    const puntos = [], colores = [], indices = [];
+    function vertice(x,y,z,c) {
+      puntos.push(x,y,z);
+      colores.push(c.r,c.g,c.b);
+    }
+    // Gradiente de sombra en las raíces y filo claro donde se dobla la hoja.
+    function hoja(x,y,z,w,tono,punta) {
+      const k = puntos.length/3;
+      const base = new T.Color(.31,.25,.22);
+      vertice(-w,0,0,base);
+      vertice(w,0,0,base);
+      vertice(x*.32-w*.67,y*.62,z*.32,tono);
+      vertice(x*.32+w*.67,y*.62,z*.32,tono);
+      vertice(x,y,z,punta);
+      indices.push(k,k+1,k+2,k+2,k+1,k+3,k+2,k+3,k+4);
+    }
+    for (let j=0;j<5;j++) {
+      const a = j*2.4 + tipo*.87, l = .24 + azar()*.41;
+      const c = new T.Color(1,.99,.96).multiplyScalar(.74+.35*azar());
+      hoja(l*Math.cos(a),1.12-.57*l+.17*azar(),l*Math.sin(a),.054+.037*azar(),
+        c,c.clone().multiplyScalar(1.48));
+    }
+    if (tipo===2) {
+      for (const lado of [-1,1]) {
+        const x = lado*.15, y = 1.04 + azar()*.24;
+        const c = new T.Color(.71,.5,.34);
+        hoja(x,y,.05,.017,c,c);
+        const k = puntos.length/3;
+        vertice(x*.52,y*.84,.04,c);
+        vertice(x-.039,y,.05,c);
+        vertice(x+.039,y,.05,c);
+        vertice(x+.06,y+.18,.08,new T.Color(1.48,1.13,.87));
+        indices.push(k,k+1,k+2,k+1,k+2,k+3);
+      }
+    }
+    const g = new T.InstancedBufferGeometry();
+    g.setAttribute('position',new T.Float32BufferAttribute(puntos,3));
+    g.setAttribute('color',new T.Float32BufferAttribute(colores,3));
+    g.setIndex(indices);
+    const buffer = new T.InstancedInterleavedBuffer(new Float32Array(datos),9);
+    for (const [i,nombre] of ['raiz','forma','pigmento'].entries())
+      g.setAttribute(nombre,new T.InterleavedBufferAttribute(buffer,3,i*3));
+    g.instanceCount = datos.length/9;
+
+    const mat = new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide});
+    mat.onBeforeCompile = shader => {
+      shader.uniforms.relojPasto = tiempo;
+      shader.vertexShader = `
+        uniform float relojPasto;
+        attribute vec3 raiz, forma, pigmento;
+      ` + shader.vertexShader
+        .replace('#include <color_vertex>', '#include <color_vertex>\n vColor.rgb *= pigmento;')
+        .replace('#include <defaultnormal_vertex>', 'vec3 transformedNormal = normalMatrix * vec3(0.,1.,0.);')
+        .replace('#include <begin_vertex>', `
+          vec3 transformed = raiz + position * forma.yxy;
+          float onda = sin(raiz.x*.86 + raiz.z*.53 - relojPasto*1.46);
+          float brisa = .047*onda + .018*sin(raiz.z*2.1 - relojPasto*2.22);
+          transformed.x += forma.x * position.y * position.y * (.105 + forma.z*.39 + brisa);
+          transformed.z += forma.z * position.x * forma.y;
+        `);
+      shader.fragmentShader = shader.fragmentShader.replace('#include <normal_fragment_begin>',
+        '#include <normal_fragment_begin>\n normal *= faceDirection;');
+    };
+    const malla = new T.Mesh(g,mat);
+    malla.name = 'Pastizal ' + tipo;
+    malla.frustumCulled = false;
+    malla.receiveShadow = true;
+    escena.add(malla);
+  }
+}
