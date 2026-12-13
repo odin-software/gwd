@@ -30,3 +30,16 @@ A qué horas come el ganso; cuánto le dura la energía; si cambia cuándo se va
 ## Qué significa terminado
 
 En `main`, revisado, con las pruebas pasando y las huellas de los demos 1 y 2 iguales; las cuentas en dos o tres líneas; aviso a `master`.
+
+## Respuesta
+
+2026-12-13, `chief-of-staff` (un subagente, en la rama `worktree-agent-a890b3866b310ad52`; falta la revisión y el merge). `resguardarse` trae ahora `cuando`, una lista de condiciones con `sol_altura` o `lluvia` y `menos_de` o `mas_de`. Las palabras viejas y `noche_si_sol_bajo_de` ya no existen; los demos 2 y 3 se reescribieron y ninguna huella cambió por eso. El ganso: `[{"dato": "sol_altura", "menos_de": 0}, {"dato": "sol_altura", "mas_de": 50}]`, `comer` por debajo de 0.99 y el calor en 40 / 36, que m-0033 no había cambiado. Detalle en [[demo-03-simulacion|La simulación del Demo 3]] (sección del 2026-12-13) y en [[ganso-con-el-sol-alto|El ganso con el sol alto]].
+
+Las cuentas, cinco años:
+
+- **A qué hora come el ganso.** De 06 a 10 y de 15 a 19. Entre una y otra descansa en la orilla: de 10 a 15 en las lluvias, de 11 a 14 en la seca. Come en las dos puntas el 98-100 % de los días; antes, el 40-55 %.
+- **La energía.** De noche baja a 0.86-0.90 y en la mañana vuelve a 0.99. El mínimo, 0.40 en la seca, es el de antes, y ningún día quedó `agotado`.
+- **Irse y volver.** Igual: se van en la seca y vuelven con las lluvias. Se van 5.6 veces por año (antes 4.4); `ganso-1`, 0.6 (antes 0.2).
+- **El ualabí.** Come a las mismas horas y con la misma energía. Solo pide sitio de 10 a 25 % más en la seca, porque ahora los dos gansos están en las matas.
+
+Huella del Demo 3: de `0812308e…bbee` a `c0253d20…b6dc`, igual en arm64 y en amd64. Las de los demos 1 y 2 no cambian. `nacimiento` no tiene que cambiar: la memoria guardada sigue valiendo.

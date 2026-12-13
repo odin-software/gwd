@@ -27,10 +27,10 @@
    "pedir": {"energia_desde": 0.3, "dura_minutos": 10},
    "margen_para_cambiar": 0,
    "lista": [
-    {"tipo": "resguardarse", "sitio": "orilla", "cuando": [{"dato": "sol_altura", "menos_de": 0}], "hace": "se_resguarda"},
+    {"tipo": "resguardarse", "sitio": "orilla", "cuando": [{"dato": "sol_altura", "menos_de": 0}, {"dato": "sol_altura", "mas_de": 50}], "hace": "se_resguarda"},
     {"tipo": "no_pasarse_de_calor", "empieza_a": 40, "baja_hasta": 36, "hace": "descansa"},
     {"tipo": "ceder", "dura_minutos": 10, "no_vuelve_a_pedir_minutos": 60, "hace": "descansa"},
-    {"tipo": "comer", "energia_bajo_de": 0.7, "hasta": 1, "come": ["verde"], "minimo_kg": 0.2, "hace": "descansa"},
+    {"tipo": "comer", "energia_bajo_de": 0.99, "hasta": 1, "come": ["verde"], "minimo_kg": 0.2, "hace": "descansa"},
     {"tipo": "irse", "energia_bajo_de": 0.5, "visita_dias": [10, 20], "llega_a": "orilla"},
     {"tipo": "lo_demas", "hace": "descansa"}
    ],
