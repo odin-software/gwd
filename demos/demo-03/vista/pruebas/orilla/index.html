@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Fogg Dam · Estudio de la orilla</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#292e27;color:#fffbe7;font:14px system-ui}
+canvas{display:block;width:100%;height:100dvh}
+nav{position:fixed;bottom:max(18px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:#17251ee0;backdrop-filter:blur(14px);border:1px solid #fff3;box-shadow:0 5px 24px #15120830;padding:5px;white-space:nowrap;border-radius:28px}
+button{color:inherit;font:inherit;cursor:pointer;background:none;border:none;border-radius:22px;padding:11px 15px}
+button[aria-pressed=true]{background:#fff1cc;color:#222c23}
+button:hover{box-shadow:inset 0 0 0 1px #fff8}
+@media(max-width:480px){button{font-size:13px;padding:11px 10px}}
+#estado{position:fixed;top:46%;width:100%;text-align:center}
+</style>
+<div id="estado" role="status">Preparando la orilla…</div>
+<nav hidden aria-label="Cámara y movimiento">
+<button id="baja">1 · Mirador</button>
+<button id="alta">2 · Desde arriba</button>
+<button id="pausa">Pausa</button>
+</nav>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script>
+<script type="module">
+import('./orilla.js').catch(e=>{document.querySelector('#estado').textContent='No se pudo abrir la escena. '+e.message;console.error(e)})
+</script>
+</html>
