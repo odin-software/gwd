@@ -47,7 +47,7 @@ El nombre es provisional. La idea completa, en palabras de Kendry, está en [[vi
 - [[v-0006-el-cielo-de-noche-de-verdad|Encargo v-0006 — El cielo de noche, de verdad]] — de `visual` para `master`. Respondido: la luna entra al contrato; falta decidir los satélites.
 - [[m-0028-la-prueba-de-lagartos-en-una-caja|Encargo m-0028 — La prueba de lagartos en una caja, como terrario]] — de `master` para `visual`. Cerrado: Kendry proyectó el terrario en su caja el 2026-12-12; el clip está en `vault/recursos/visual/terrario/`.
 - [[m-0027-la-memoria-de-un-mundo-vivo|Encargo m-0027 — La memoria de un mundo vivo]] — de `master` para `arquitecto`. Cerrado: se guarda lo que no sale del instante, y el rato apagado se vive (A-0009).
-- [[m-0026-un-pastizal-con-epoca-seca|Encargo m-0026 — Un pastizal con época seca]] — de `master` para `chief-of-staff`. Contestado: [[la-sabana-de-darwin|La sabana de Darwin]] (Top End, ualabí ágil y ganso urraca). Cinco decisiones por tomar con Kendry.
+- [[m-0026-un-pastizal-con-epoca-seca|Encargo m-0026 — Un pastizal con época seca]] — de `master` para `chief-of-staff`. Cerrado: [[la-sabana-de-darwin|La sabana de Darwin]] (Top End, ualabí ágil y ganso urraca). Las decisiones, en D-0041, D-0043 y D-0044.
 - [[m-0025-la-noche-se-ve-y-la-pagina-dice-menos|Encargo m-0025 — La noche se ve, y la página dice menos]] — de `master` para `visual`. Abierto.
 - [[m-0024-un-servidor-demos-vivos|Encargo m-0024 — Un servidor de GWD, demos vivos]] — de `master` para `arquitecto`. Cerrado: un solo `gwd` sirve la landing y los demos vivos (A-0008).
 - [[m-0022-el-texto-de-gwd-systems-para-revisar|Encargo m-0022 — El texto nuevo de gwd.systems, en local para revisar]] — de `master` para `visual`. Retirado: la propuesta 1 no va (D-0034).
@@ -121,6 +121,7 @@ El nombre es provisional. La idea completa, en palabras de Kendry, está en [[vi
 - [[d-0041-el-top-end-sin-fuego-ni-inundacion|D-0041 — El Demo 3 es el Top End, sin fuego ni inundación]]
 - [[d-0042-la-prueba-de-lagartos-en-una-caja|D-0042 — El primer experimento físico: la prueba de lagartos en una caja, como terrario]]
 - [[d-0043-la-planta-tiene-dos-reservas|D-0043 — La planta tiene dos reservas, verde y seca]]
+- [[d-0044-el-rincon-es-el-borde-de-fogg-dam|D-0044 — El rincón del Demo 3 es el borde de Fogg Dam]]
 
 ## Preguntas abiertas
 
