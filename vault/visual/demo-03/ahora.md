@@ -96,3 +96,7 @@ Kendry aprobó [[2026-12-13-09-apoyo|el apoyo de las manos en descanso y el ritm
 ## El Mirador en vivo
 
 Kendry dio el visto bueno al seguimiento. [[2026-12-13-12-mirador-vivo|Paisaje conectado a la simulación]] pendiente de opinión. Recomiendo revisar las manchas de pasto con el Mirador abierto y después trabajar el ganso provisional.
+
+## El ganso en el demo vivo
+
+Kendry pidió continuar con el ganso. [[2026-12-13-13-ganso|Primer modelo integrado y secuencia para revisar]]. Pendiente de opinión sobre el paso, las alas y el descanso.

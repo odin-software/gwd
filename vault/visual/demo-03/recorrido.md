@@ -28,3 +28,5 @@ Las imágenes conservan cada comparación. Los enlaces a los estudios abren la v
 7. [[2026-12-13-11-seguir|Seguir a un animal en el Demo 3 vivo]].
 
 8. [[2026-12-13-12-mirador-vivo|El paisaje del Mirador en el demo vivo]].
+
+9. [[2026-12-13-13-ganso|El ganso urraca de cerca y en vuelo]].
