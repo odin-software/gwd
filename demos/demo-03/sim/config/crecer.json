@@ -2,9 +2,9 @@
  "mojado": "mojado",
  "plantas": {
   "sorgo": {
-   "tope_kg_m2": 0.3,
+   "tope_kg_m2": 0.43,
    "crece_si_mojado_de": 0.2,
-   "crece_g_m2_dia": 2,
+   "crece_g_m2_dia": 4,
    "seca_si_mojado_bajo_de": 0.05,
    "a_seco_dos_tercios_dias": 12,
    "seco_se_gasta_dos_tercios_dias": 366,
@@ -16,7 +16,7 @@
   "hymenachne": {
    "tope_kg_m2": 0.3,
    "crece_si_mojado_de": 0.2,
-   "crece_g_m2_dia": 10,
+   "crece_g_m2_dia": 3,
    "seca_si_mojado_bajo_de": 0,
    "a_seco_dos_tercios_dias": 0,
    "seco_se_gasta_dos_tercios_dias": 366,

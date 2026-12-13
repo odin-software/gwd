@@ -17,9 +17,9 @@ La sabana de Darwin, con memoria (encargos m-0032 y a-0014; A-0009). Qué hace y
 
 Los primeros 30 días de enero de 2026 (`go run ./cmd/huella -nace 2026-01-01 -dias 30`), igual en darwin/arm64 y darwin/amd64 (Rosetta) y apagando cada 13, 997 o 1000 pasos:
 
-`2fcd4cd6ba121aac920d94913b829db87f7f59bf0c1e764695be3f6140d58ce8`
+`a8f3a3ded2b12f6f845173e5bdc6c8022f47f31280e60cbd272c95f74fc98b66`
 
-Desde m-0036 (2026-12-13: el desempate de D-0049 y dos sombras más, `sombra-agua` y `sombra-oeste`); antes `c0253d20…b6dc` (m-0034). Los 120 días desde el 2026-06-01: `25bfb366…b898` (antes `7665b86b…894a`; en el primer commit de m-0036, `57bd2b78…1301`, antes de medir desde el sitio cedido), también igual en las dos máquinas.
+Desde m-0037 (2026-12-13: la hymenachne crece 3 g/m² al día en vez de 10, y el sorgo 4 en vez de 2, con tope de 0,43 kg/m² en vez de 0,3, para que la seca les pegue a los tres ualabíes); antes `2fcd4cd6…8ce8` (m-0036: el desempate de D-0049 y dos sombras más, `sombra-agua` y `sombra-oeste`) y `c0253d20…b6dc` (m-0034). Los 120 días desde el 2026-06-01: `7dc4751c…23be` (antes `25bfb366…b898` de m-0036; `7665b86b…894a`; en el primer commit de m-0036, `57bd2b78…1301`, antes de medir desde el sitio cedido), también igual en las dos máquinas.
 
 ## La memoria
 
