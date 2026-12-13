@@ -2,7 +2,7 @@
 tipo: decision
 numero: 41
 fecha: 2026-12-11
-estado: vigente; el lugar y la pareja, a falta de que Kendry lea la ficha y lo vea con `visual`
+estado: vigente; lugar aprobado por Kendry el 2026-12-12
 propuso: `chief-of-staff` (el lugar y la pareja); Claude (el recorte)
 aprobo: Kendry, en la sesión `master`
 ---
@@ -30,7 +30,7 @@ Kendry: "Ok, eso tiene sentido, por favor anotemos que estamos explícitamente n
 
 ## Lo que queda abierto
 
-- Kendry no ha leído la ficha del lugar.
+- ~~Kendry no ha leído la ficha del lugar.~~ El 2026-12-12, en la pestaña de `visual`: "Apruebo lo de la sabana de Darwin".
 - Si un ualabí que brinca y un ganso que despega son demasiado para la vista, lo ve Kendry con `visual`. En la nota hay otros tres candidatos; el ganso se puede cambiar sin tocar la forma.
 - El ualabí come de noche: la noche tiene que verse.
 - De las cinco decisiones de m-0026 siguen: una reserva o dos en la planta, y el rincón exacto. Qué parte del año entra ya lo contesta [[d-0034-un-demo-es-una-sola-cosa-y-esta-vivo|D-0034]]: corre vivo todo el año.

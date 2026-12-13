@@ -65,3 +65,7 @@ Kendry proyectó el terrario en su caja y mandó el clip: [[la-caja-real.mp4]] (
 ![[la-caja-real.jpg]]
 
 Se ven la arena con sus capas al canto y la piedra en el frente, y la arena arriba. Como se esperaba, el frente es casi todo negro: lo que hay adentro ocupa la franja de abajo. Si se retoma, lo primero es subir lo que hay adentro (una piedra alta, una mata seca). Hay además una franja de luz que se sale por debajo de la caja, que se corrige en el recorte de Ghost Arcade.
+
+## Cierre
+
+**`master`, 2026-12-12.** Cerrado. Quedó probado con el programa lo que solo se había leído: la capa de página de Three.js carga la prueba, con una copia de la página por capa. Si se retoma, lo primero es subir lo que hay adentro, como dice `visual`; y lo siguiente de `master`, que el terrario muestre un mundo vivo ([[d-0042-la-prueba-de-lagartos-en-una-caja|D-0042]]).

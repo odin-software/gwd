@@ -29,6 +29,10 @@ Kendry señaló que las noticias del sitio hablaban de algo en vivo. Leídos el 
 - **Cámaras, Kinect v1, y entrada por Spout** (Windows) y Syphon (Mac). Lo del NDI no coincide entre páginas.
 - **No hay** capa de página web por dirección ni navegador embebido.
 
+## Probado (2026-12-12)
+
+`visual` empacó la prueba de lagartos y Kendry la proyectó en su caja con el programa ([[m-0028-la-prueba-de-lagartos-en-una-caja|m-0028]]). La capa de página de Three.js funciona; el programa abre una copia de la página por cada capa.
+
 ## Sin verificar
 
 - Si la captura de ventana sirve para mapear una página nuestra corriendo en el navegador.

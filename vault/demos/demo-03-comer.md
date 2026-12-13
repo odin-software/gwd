@@ -7,7 +7,7 @@ estado: en definición
 
 # Demo 3 — Comer
 
-En definición con Kendry desde el 2026-12-11. El lugar es la sabana del Top End, junto a Darwin, con el ualabí ágil y el ganso urraca ([[la-sabana-de-darwin|La sabana de Darwin]]), a falta de que Kendry lea la ficha y lo vea con `visual`.
+En definición con Kendry desde el 2026-12-11. El lugar es la sabana del Top End, junto a Darwin, con el ualabí ágil y el ganso urraca ([[la-sabana-de-darwin|La sabana de Darwin]]). Kendry lo aprobó el 2026-12-12: "Apruebo lo de la sabana de Darwin".
 
 **Fuera a propósito:** el fuego y la inundación simulada ([[d-0041-el-top-end-sin-fuego-ni-inundacion|D-0041]]).
 
