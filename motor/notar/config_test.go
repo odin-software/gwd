@@ -15,7 +15,7 @@ func base() (Config, *lugar.Lugar) {
 		return Ente{Nombre: n, Tamano: 1, CuerpoDosTerciosMinutos: 5,
 			Hace: Hace{AlSol: "a", Resguardado: "b", Pide: "c", Fuera: "d"},
 			Lista: []Punto{
-				{Tipo: TipoResguardarse, Sitio: "hueco", DeNoche: true},
+				{Tipo: TipoResguardarse, Sitio: "hueco", Cuando: []Condicion{deNoche()}},
 				{Tipo: TipoNoAndarFrio, BajoDe: 30, SinSolSeQuedaEn: "hueco"},
 				{Tipo: TipoLoDemas, AGusto: [2]float64{30, 35}},
 			}}

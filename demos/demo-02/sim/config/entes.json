@@ -1,7 +1,6 @@
 {
  "paso_segundos": 10,
  "reinicio_hora": 3,
- "noche_si_sol_bajo_de": 0,
  "entes": [
   {
    "nombre": "chuckwalla",
@@ -12,7 +11,7 @@
    "pedir": {"desde": 31, "dura_minutos": 1},
    "margen_para_cambiar": 0,
    "lista": [
-    {"tipo": "resguardarse", "sitio": "grieta", "de_noche": true, "con_lluvia": true},
+    {"tipo": "resguardarse", "sitio": "grieta", "cuando": [{"dato": "sol_altura", "menos_de": 0}, {"dato": "lluvia", "mas_de": 0}]},
     {"tipo": "no_pasarse_de_calor", "empieza_a": 40, "baja_hasta": 36},
     {"tipo": "no_andar_frio", "bajo_de": 34, "sin_sol_se_queda_en": "grieta"},
     {"tipo": "ceder", "dura_minutos": 1, "no_vuelve_a_pedir_minutos": 10},
@@ -29,7 +28,7 @@
    "pedir": {"desde": 26, "dura_minutos": 1},
    "margen_para_cambiar": 0,
    "lista": [
-    {"tipo": "resguardarse", "sitio": "grieta", "de_noche": true, "con_lluvia": true},
+    {"tipo": "resguardarse", "sitio": "grieta", "cuando": [{"dato": "sol_altura", "menos_de": 0}, {"dato": "lluvia", "mas_de": 0}]},
     {"tipo": "no_pasarse_de_calor", "empieza_a": 36, "baja_hasta": 32},
     {"tipo": "no_andar_frio", "bajo_de": 29, "sin_sol_se_queda_en": "grieta"},
     {"tipo": "ceder", "dura_minutos": 1, "no_vuelve_a_pedir_minutos": 10},

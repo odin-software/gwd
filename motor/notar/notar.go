@@ -163,11 +163,9 @@ func Nuevo(cfg Config, l *lugar.Lugar, semilla uint64) (*Sistema, error) {
 			pp.duraPasos = pasos(p.DuraMinutos)
 			pp.noPedirPasos = pasos(p.NoVuelveAPedirMinutos)
 			pp.trasPasos = pasos(p.TrasAGustoMinutos)
-			if p.Tipo == TipoResguardarse && p.DeNoche {
-				en.resguardo = pp.sitio
-			}
 			if p.Tipo == TipoResguardarse && en.nace < 0 {
-				en.nace = pp.sitio
+				// En la manera repaso es el primer punto, el de noche (lo pide Validar).
+				en.nace, en.resguardo = pp.sitio, pp.sitio
 			}
 			en.puntos = append(en.puntos, pp)
 		}
@@ -213,21 +211,36 @@ func (s *Sistema) Deja() []string {
 
 // mundo es lo que los entes notan en un paso.
 type mundo struct {
-	noche, llueve bool
-	aire          float64
-	sol, calor    []float64
+	// Los datos del cielo que miran las condiciones de resguardarse.
+	solAltura, lluvia float64
+	aire              float64
+	sol, calor        []float64
 	// Demo 3: la energía de cada ente (NaN si en el mundo no hay energía) y, por reserva, cuánto
 	// le queda a cada cosa (-1 si no la tiene).
 	energia []float64
 	reserva [][]float64
 }
 
+// cumple dice si se cumple al menos una de las condiciones (Validar ya revisó cada una).
+func (w mundo) cumple(cs []Condicion) bool {
+	for _, c := range cs {
+		v := w.solAltura
+		if c.Dato == DatoLluvia {
+			v = w.lluvia
+		}
+		if (c.MenosDe != nil && v < *c.MenosDe) || (c.MasDe != nil && v > *c.MasDe) {
+			return true
+		}
+	}
+	return false
+}
+
 func (s *Sistema) notar(p *comun.Pizarra) mundo {
 	aire := p.ValorO("temperatura", 0)
 	m := mundo{
-		noche:  p.ValorO("sol_altura", -90) < s.cfg.NocheSiSolBajoDe,
-		llueve: p.ValorO("lluvia", 0) > 0,
-		aire:   aire,
+		solAltura: p.ValorO(DatoSolAltura, -90),
+		lluvia:    p.ValorO(DatoLluvia, 0),
+		aire:      aire,
 	}
 	for i := range s.cosas {
 		m.sol = append(m.sol, p.ValorO(s.claveS[i], 0))
@@ -471,7 +484,7 @@ func (s *Sistema) aplica(i, j int, p *punto, k int64, w mundo) bool {
 	st := &s.est[i]
 	switch p.Tipo {
 	case TipoResguardarse:
-		return (p.DeNoche && w.noche) || (p.ConLluvia && w.llueve) || (p.DeDia && !w.noche)
+		return w.cumple(p.Cuando)
 	case TipoComer:
 		return j < len(st.comiendo) && st.comiendo[j] && s.hayParaComer(i, p, w)
 	case TipoIrse:

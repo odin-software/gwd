@@ -10,7 +10,8 @@ import (
 // de cosa le importa a un ente. El orden, los números y la palabra que se ve en manda son del
 // ente (la configuración).
 const (
-	// Regla 3, punto 1: se resguarda en un sitio de noche o con lluvia.
+	// Regla 3, punto 1: se resguarda en un sitio cuando se cumple alguna de sus condiciones del
+	// cielo (de noche, con lluvia...; m-0034).
 	TipoResguardarse = "resguardarse"
 	// Regla 3, punto 2, con el margen de la regla 6.
 	TipoNoPasarseDeCalor = "no_pasarse_de_calor"
@@ -46,12 +47,11 @@ type Config struct {
 	// bastante corto para que un ente chico no se pase de calor entre un paso y otro.
 	PasoSegundos float64 `json:"paso_segundos"`
 	// Solo en la manera repaso. La hora del lugar (0 a 23) en que todos los entes están en su
-	// resguardo y se empieza el repaso del día. Tiene que caer de noche (el sol por debajo de noche_si_sol_bajo_de) en todos
-	// los días que corre el demo: lo revisa armar al cargar, con el sol del lugar.
-	ReinicioHora int `json:"reinicio_hora,omitempty"`
-	// Es de noche cuando el sol está por debajo de esta altura (grados).
-	NocheSiSolBajoDe float64 `json:"noche_si_sol_bajo_de"`
-	Entes            []Ente  `json:"entes"`
+	// resguardo y se empieza el repaso del día. Tiene que caer de noche (el sol por debajo de la
+	// condición de noche del primer punto de cada ente, ver Ente.NocheBajoDe) en todos los días
+	// que corre el demo: lo revisa armar al cargar, con el sol del lugar.
+	ReinicioHora int    `json:"reinicio_hora,omitempty"`
+	Entes        []Ente `json:"entes"`
 }
 
 // Ente son los números de un ente: lo que nota, lo que le importa y lo que puede hacer.
@@ -109,11 +109,11 @@ type Punto struct {
 	// sol (como en el Demo 2).
 	Hace string `json:"hace,omitempty"`
 
-	// resguardarse
-	Sitio     string `json:"sitio,omitempty"`
-	DeNoche   bool   `json:"de_noche,omitempty"`
-	ConLluvia bool   `json:"con_lluvia,omitempty"`
-	DeDia     bool   `json:"de_dia,omitempty"` // Demo 3: cuándo se resguarda es un dato de la clase
+	// resguardarse: va a sitio cuando se cumple al menos una de las condiciones de cuando
+	// (m-0034). De noche se escribe {"dato": "sol_altura", "menos_de": 0}; de día, "mas_de": 0;
+	// con lluvia, {"dato": "lluvia", "mas_de": 0}; con el sol alto, sol_altura "mas_de" una altura.
+	Sitio  string      `json:"sitio,omitempty"`
+	Cuando []Condicion `json:"cuando,omitempty"`
 
 	// comer: empieza con la energía por debajo de energia_bajo_de (parte del tope) y manda hasta
 	// llegar a hasta (1: lleno). Come de las reservas de come, en ese orden de preferencia; una
@@ -147,6 +147,50 @@ type Punto struct {
 	AGusto            [2]float64 `json:"a_gusto,omitempty"`
 	TrasAGustoMinutos float64    `json:"tras_a_gusto_minutos,omitempty"`
 	FueraMinutos      [2]float64 `json:"fuera_minutos,omitempty"`
+}
+
+// Los datos del cielo que puede mirar una condición (los lee notar de la pizarra).
+const (
+	DatoSolAltura = "sol_altura" // grados sobre el horizonte
+	DatoLluvia    = "lluvia"     // mm por hora
+)
+
+// Condicion es una condición sobre un dato del cielo: se cumple con el dato por debajo de
+// menos_de o por encima de mas_de (uno de los dos, sin igualdad). Es la forma de "cuándo" en
+// resguardarse (regla 3 del Demo 3, cambio del 2026-12-13); el margen es del ente.
+type Condicion struct {
+	Dato    string   `json:"dato"`
+	MenosDe *float64 `json:"menos_de,omitempty"`
+	MasDe   *float64 `json:"mas_de,omitempty"`
+}
+
+func (c Condicion) validar() error {
+	switch c.Dato {
+	case DatoSolAltura, DatoLluvia:
+	default:
+		return fmt.Errorf("el dato %q no existe (hay %s y %s)", c.Dato, DatoSolAltura, DatoLluvia)
+	}
+	if (c.MenosDe == nil) == (c.MasDe == nil) {
+		return fmt.Errorf("la condición sobre %s lleva menos_de o mas_de, uno de los dos", c.Dato)
+	}
+	return nil
+}
+
+// NocheBajoDe da la altura del sol por debajo de la cual le aplica al ente su primer punto, si
+// es resguardarse y tiene alguna condición de noche (sol_altura con menos_de; con varias, la más
+// alta). La manera repaso lo necesita: a la hora de reinicio el ente tiene que estar en su
+// resguardo.
+func (e Ente) NocheBajoDe() (float64, bool) {
+	if len(e.Lista) == 0 || e.Lista[0].Tipo != TipoResguardarse {
+		return 0, false
+	}
+	alto, hay := 0.0, false
+	for _, c := range e.Lista[0].Cuando {
+		if c.Dato == DatoSolAltura && c.MenosDe != nil && (!hay || *c.MenosDe > alto) {
+			alto, hay = *c.MenosDe, true
+		}
+	}
+	return alto, hay
 }
 
 // Palabra es lo que se ve en manda.
@@ -226,10 +270,21 @@ func (c *Config) Validar(l *lugar.Lugar) error {
 				return fmt.Errorf("notar: %s: el tipo %s va una sola vez en la lista", e.Nombre, p.Tipo)
 			}
 			tipos[p.Tipo] = true
+			if p.Tipo != TipoResguardarse && len(p.Cuando) > 0 {
+				return fmt.Errorf("notar: %s: cuando va solo en resguardarse", e.Nombre)
+			}
 			switch p.Tipo {
 			case TipoResguardarse:
 				if err := alcanza(p.Sitio); err != nil {
 					return err
+				}
+				if len(p.Cuando) == 0 {
+					return fmt.Errorf("notar: %s: resguardarse necesita al menos una condición en cuando", e.Nombre)
+				}
+				for _, c := range p.Cuando {
+					if err := c.validar(); err != nil {
+						return fmt.Errorf("notar: %s: resguardarse: %w", e.Nombre, err)
+					}
 				}
 			case TipoNoPasarseDeCalor:
 				if p.BajaHasta > p.EmpiezaA {
@@ -278,8 +333,8 @@ func (c *Config) Validar(l *lugar.Lugar) error {
 			// El repaso de cada día empieza con el ente en su resguardo de noche (ver Escribir). Para
 			// que eso sea lo que de verdad pasaba, de noche nada lo puede sacar de ahí: el punto de
 			// noche va primero en la lista, y en el resguardo caben todos los que lo tienen (abajo).
-			if len(e.Lista) == 0 || e.Lista[0].Tipo != TipoResguardarse || !e.Lista[0].DeNoche {
-				return fmt.Errorf("notar: %s: la lista empieza con un punto resguardarse con de_noche", e.Nombre)
+			if _, ok := e.NocheBajoDe(); !ok {
+				return fmt.Errorf("notar: %s: la lista empieza con un punto resguardarse con una condición de noche (sol_altura con menos_de)", e.Nombre)
 			}
 			if tipos[TipoIrse] {
 				return fmt.Errorf("notar: %s: irse (días fuera) no cabe en el repaso de un día: va con la manera seguir", e.Nombre)

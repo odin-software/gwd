@@ -39,7 +39,7 @@ func TestNoAndarFrioNoComparaCalores(t *testing.T) {
 	}
 	// De noche manda resguardarse, con su propia palabra (sin nombre en la configuración, el tipo).
 	empezar()
-	s.decidir(1, mundo{noche: true, sol: []float64{0, 1, 1}, calor: []float64{19, 30, 30}, aire: 20})
+	s.decidir(1, mundo{solAltura: -10, sol: []float64{0, 1, 1}, calor: []float64{19, 30, 30}, aire: 20})
 	if p := s.entes[0].puntos[s.est[0].Manda]; p.Tipo != TipoResguardarse || p.Palabra() != "resguardarse" || s.est[0].Donde != hueco {
 		t.Errorf("de noche: manda %s (%s) en %d", p.Tipo, p.Palabra(), s.est[0].Donde)
 	}

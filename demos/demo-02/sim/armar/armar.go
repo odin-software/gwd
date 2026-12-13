@@ -101,14 +101,18 @@ func CargarDe(fsys fs.FS, rutaDemo string) (*Mundo, error) {
 }
 
 // revisarReinicio comprueba que la hora de reinicio de los entes caiga de noche todos los días
-// del año, en un año normal y en uno bisiesto (el sol se repite casi igual cada año).
+// del año, en un año normal y en uno bisiesto (el sol se repite casi igual cada año): con el sol
+// por debajo de la condición de noche del primer punto de cada ente (m-0034).
 // Si no, el repaso del día empezaría con los entes en el resguardo cuando su lista los tendría
 // fuera, y el día saltaría a esa hora.
 func revisarReinicio(cn notar.Config, ct tiempo.Config, t *tiempo.Sistema) error {
-	for _, anio := range []int{2026, 2028} {
-		for d := time.Date(anio, 1, 1, cn.ReinicioHora, 0, 0, 0, t.Zona()); d.Year() == anio; d = d.AddDate(0, 0, 1) {
-			if alt, _ := tiempo.Sol(d.UnixMilli(), ct.Latitud, ct.Longitud); alt >= cn.NocheSiSolBajoDe {
-				return fmt.Errorf("reinicio_hora %d no cae de noche el %s (sol a %.1f grados)", cn.ReinicioHora, d.Format("01-02"), alt)
+	for _, e := range cn.Entes {
+		bajo, _ := e.NocheBajoDe() // notar.Validar ya pidió que la tenga
+		for _, anio := range []int{2026, 2028} {
+			for d := time.Date(anio, 1, 1, cn.ReinicioHora, 0, 0, 0, t.Zona()); d.Year() == anio; d = d.AddDate(0, 0, 1) {
+				if alt, _ := tiempo.Sol(d.UnixMilli(), ct.Latitud, ct.Longitud); alt >= bajo {
+					return fmt.Errorf("reinicio_hora %d no cae de noche para %s el %s (sol a %.1f grados)", cn.ReinicioHora, e.Nombre, d.Format("01-02"), alt)
+				}
 			}
 		}
 	}

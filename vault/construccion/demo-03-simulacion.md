@@ -1,7 +1,7 @@
 ---
 tipo: construccion
 sesion: chief-of-staff
-encargos: m-0032, a-0014, m-0033
+encargos: m-0032, a-0014, m-0033, m-0034
 ---
 
 # La simulación del Demo 3
@@ -19,7 +19,7 @@ Hecha el 2026-12-12 por un subagente de `chief-of-staff`, en la rama `worktree-a
 - `notar` con `seguir` trae lo nuevo del encargo:
   - renglones `comer` repetidos, con `energia_bajo_de`/`hasta`;
   - `irse` y volver, con visitas;
-  - `de_dia`/`de_noche`, para decir cuándo se resguarda cada clase;
+  - `de_dia`/`de_noche`, para decir cuándo se resguarda cada clase (desde m-0034, 2026-12-13, es `cuando`: una lista de condiciones del cielo);
   - pedir sitio por energía;
   - con más de dos entes, se le pide al más chico.
 - `taller.Reloj.Fijar`: en local, el reloj sigue desde donde quedó.
@@ -41,8 +41,8 @@ Guarda cada 10 minutos del mundo, al recibir SIGTERM o Ctrl-C, y al cambiar de h
 
 | Qué | Huella |
 |---|---|
-| Demo 3, 30 días desde el 2026-01-01 | `0812308e…bbee`: igual en arm64 y en amd64 (Rosetta), y apagando cada 13, 997 o 1000 pasos |
-| Demo 3, 120 días desde el 2026-06-01 | `175fd76d…0b8e`: igual de un tirón, apagando cada 37 pasos y en amd64 |
+| Demo 3, 30 días desde el 2026-01-01 | `c0253d20…b6dc` desde m-0034 (2026-12-13; antes `0812308e…bbee`): igual en arm64 y en amd64 (Rosetta), y apagando cada 13, 997 o 1000 pasos |
+| Demo 3, 120 días desde el 2026-06-01 | `7665b86b…894a` desde m-0034 (antes `175fd76d…0b8e`): igual en arm64 y en amd64 |
 | Demo 2, 2026 | `27dde199…207c` exacta, `bc3d36ba…2245` redondeada: igual que antes |
 | Demo 1, Santo Domingo | `95db1ad9…1740`: igual que antes |
 | Demo 1, Tucson | `8755d3cd…6a8b`: igual que antes |
@@ -96,3 +96,40 @@ Lo hizo un subagente de `chief-of-staff` para [[m-0033-el-area-al-lugar-y-el-gan
 - Bajar el margen de `no_pasarse_de_calor` del ganso sí lo saca de la mata con el sol alto, desde 38 / 36. Se va a la `sombra`, que es más fresca que la `orilla`. Pero en ningún número vuelve a comer al atardecer: la tarde de Darwin es más caliente que la mañana, en la sombra el cuerpo baja solo hasta el aire (32-34 °C), y a la puesta del sol el renglón de la noche lo manda a la orilla.
 - Con 34 / 33 o menos se queda en la sombra hasta casi la noche: `ganso-1` empieza a irse (de 0.2 veces por año a 2.8 con 34 / 33, y a 5 con 33 / 32), y con 33 / 32 la energía de los gansos baja hasta 0.18. `ganso-2` y las idas no cambian con los números razonables.
 - `config/entes.json` se queda en 40 / 36, y no se agregó forma. Para tener las dos puntas haría falta forma, y eso lo decide `master`: por ejemplo, un renglón que mande con el sol alto y no con el calor del cuerpo, o un hambre que dependa de la hora.
+
+## 2026-12-13 — Cuándo se resguarda: una condición del cielo (m-0034)
+
+Lo hizo un subagente de `chief-of-staff` para [[m-0034-cuando-se-resguarda-una-condicion-del-cielo|m-0034]], en la rama `worktree-agent-a890b3866b310ad52`: la forma en `59f5417` y los números del ganso en el commit siguiente. Falta la revisión y el merge. Las cuentas están en [[ganso-con-el-sol-alto|El ganso con el sol alto]].
+
+**La forma.** El renglón `resguardarse` ya no trae `de_dia`, `de_noche` ni `con_lluvia`, sino `cuando`: una lista de condiciones, cada una con un dato del cielo (`sol_altura` o `lluvia`) y `menos_de` o `mas_de`. Basta que se cumpla una. Se fue también `noche_si_sol_bajo_de`, porque el margen va ahora en cada condición. La configuración se revisa estricta: un dato que no existe, una condición sin `menos_de` ni `mas_de` (o con los dos), un `resguardarse` sin condiciones o un `cuando` en otro renglón no cargan, y las palabras viejas tampoco (no se aceptan, porque las configuraciones eran las únicas que las usaban). En la manera `repaso`, el primer renglón tiene que traer una condición de noche (`sol_altura` con `menos_de`), y `armar` del Demo 2 revisa que la hora de reinicio caiga por debajo de esa altura en cada ente.
+
+| Lo que decimos | Cómo queda escrito |
+|---|---|
+| de noche | `{"dato": "sol_altura", "menos_de": 0}` |
+| de día | `{"dato": "sol_altura", "mas_de": 0}` |
+| con lluvia | `{"dato": "lluvia", "mas_de": 0}` |
+| con el sol alto | `{"dato": "sol_altura", "mas_de": 50}` |
+
+Los demos 2 y 3 se reescribieron así (las pruebas del Demo 2, con `menos_de: -2`, que era su `noche_si_sol_bajo_de`), y con eso solo ninguna huella cambió.
+
+**El ganso.** Su renglón queda así:
+
+```json
+{"tipo": "resguardarse", "sitio": "orilla", "cuando": [{"dato": "sol_altura", "menos_de": 0}, {"dato": "sol_altura", "mas_de": 50}], "hace": "se_resguarda"}
+```
+
+Su `comer` empieza con la energía por debajo de 0.99 (antes 0.7): come siempre que no esté lleno. El margen de calor sigue en 40 / 36, donde estaba antes de m-0033, que no lo cambió.
+
+**Lo que salió** (cinco años, 2026-2030):
+
+- **A qué hora come el ganso.** En las lluvias come de 06 a 10, descansa en la orilla de 10 a 15 y vuelve a comer de 15 a 19. En la seca el sol pasa de 50° menos rato y el descanso va de 11 a 14. Come en las dos puntas el 100 % de los días en las lluvias y el 98 % en la seca; antes, el 40 % y el 55 %. Hacen falta las dos cosas: con solo el sol alto, uno de cada tres días no vuelve en la tarde, y con solo el margen de comer, la tarde se queda corta.
+- **La energía.** De noche baja de 0.98 a 0.90 (de 0.95 a 0.86 en la seca). En la mañana vuelve a 0.99, y en el descanso pierde de 0.01 a 0.03. El mínimo, 0.40 en la seca, es el de antes. Ningún día `agotado`.
+- **Irse y volver.** Igual que antes: se van en la seca y vuelven con las lluvias. Se van 5.6 veces por año, antes 4.4; `ganso-1` se va 0.6 veces, antes 0.2.
+- **El ualabí.** Come a las mismas horas y con la misma energía. Sus pedidos suben de 10 a 25 % en la seca, porque ahora los dos gansos están en las matas casi todo el día.
+- **Por qué 50° y 0.99.** Con 45° el ganso grande se va más y su energía baja a 0.32. Con 55° o 60°, el mediodía se vuelve a llenar de comer. Con 0.95 da casi lo mismo que con 0.99.
+
+**Huellas.** Demo 3, 30 días desde el 2026-01-01: de `0812308e…bbee` a `c0253d20…b6dc`, igual en arm64 y en amd64 y apagando cada 13, 997 o 1000 pasos (la prueba de `armar` ya tiene la nueva). 120 días desde el 2026-06-01: `7665b86b…894a`, igual en arm64 y en amd64. Demo 2: `27dde199…207c`, y Demo 1: `95db1ad9…1740`, sin cambios en arm64 y en amd64.
+
+**La memoria.** No hace falta cambiar `nacimiento`. Lo que guarda la memoria (dónde está cada ente, su calor, su energía, qué renglón `comer` tiene prendido, por la palabra del punto) sigue valiendo con los números nuevos. Un ganso que despierte con 0.8 de energía empieza a comer en el paso siguiente, y la condición del sol alto se mira en cada paso, no se guarda.
+
+**`cmd/ganso-calor`** cuenta además cuándo los manda resguardarse con el sol arriba, las horas que comen en todos los días y la energía media por hora.

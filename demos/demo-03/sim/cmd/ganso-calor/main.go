@@ -1,5 +1,7 @@
 // ganso-calor corre el Demo 3 varios años y cuenta, de los gansos, a qué hora comen, a qué hora
-// los manda el calor, dónde pasan el día, cuándo se van y su energía (m-0033).
+// los manda el calor, dónde pasan el día, cuándo se van y su energía (m-0033). Desde m-0034
+// cuenta también cuándo los manda resguardarse con el sol arriba (el sol alto), las horas que
+// comen en todos los días y la energía por hora.
 //
 //	go run ./cmd/ganso-calor -demo config/demo.json -nace 2025 -desde 2026 -hasta 2030
 package main
@@ -37,7 +39,8 @@ func main() {
 
 	// Por temporada (0: lluvias, dic-abr; 1: seca, may-nov) y hora: pasos presentes, comiendo,
 	// mandados por el calor, en la sombra o el resguardo, en la orilla.
-	var pres, come, calor, sombra, orilla [2][24]int
+	var pres, come, calor, sombra, orilla, solAlto [2][24]int
+	var enHora [2][24]float64 // energía sumada por hora, para el promedio
 	var enSum, enMin [12]float64
 	var enN [12]int
 	for i := range enMin {
@@ -56,6 +59,7 @@ func main() {
 	hoy := map[string]*dia{}
 	var dias, puntas, conCalor [2]int
 	var hMan, hMed, hTar [2]int // pasos comiendo en los días con calor
+	var tMan, tMed, tTar, tPuntas [2]int // lo mismo en todos los días en el rincón
 	diaDe := -1
 	temp := 0
 	cerrar := func() {
@@ -64,6 +68,12 @@ func main() {
 				continue
 			}
 			dias[temp]++
+			tMan[temp] += d.man
+			tMed[temp] += d.med
+			tTar[temp] += d.tar
+			if d.man > 0 && d.tar > 0 {
+				tPuntas[temp]++
+			}
 			if d.calor >= 6 {
 				conCalor[temp]++
 				hMan[temp] += d.man
@@ -116,6 +126,10 @@ func main() {
 			}
 			antes[e.Nombre] = true
 			pres[t][h]++
+			enHora[t][h] += en
+			if e.Manda == "resguardarse" && p.ValorO("sol_altura", -90) > 0 {
+				solAlto[t][h]++
+			}
 			if e.Hace == "come" && strings.HasPrefix(e.Donde, "mata") {
 				come[t][h]++
 				switch {
@@ -145,14 +159,14 @@ func main() {
 	anios := float64(*hasta - *desde + 1)
 	fmt.Printf("%s, %d-%d\n", *rutaDemo, *desde, *hasta)
 	for t, nom := range []string{"lluvias (dic-abr)", "seca (may-nov)"} {
-		fmt.Printf("\n%s: hora, %% de los pasos presentes: comiendo / mandados por el calor / en sombra o resguardo / en la orilla\n", nom)
+		fmt.Printf("\n%s: hora, %% de los pasos presentes: comiendo / mandados por el calor / en sombra o resguardo / en la orilla / resguardado con el sol arriba; energía media\n", nom)
 		for h := 0; h < 24; h++ {
 			n := float64(pres[t][h])
 			if n == 0 {
 				continue
 			}
-			fmt.Printf("%02d  %5.1f  %5.1f  %5.1f  %5.1f\n", h, 100*float64(come[t][h])/n, 100*float64(calor[t][h])/n,
-				100*float64(sombra[t][h])/n, 100*float64(orilla[t][h])/n)
+			fmt.Printf("%02d  %5.1f  %5.1f  %5.1f  %5.1f  %5.1f   %.2f\n", h, 100*float64(come[t][h])/n, 100*float64(calor[t][h])/n,
+				100*float64(sombra[t][h])/n, 100*float64(orilla[t][h])/n, 100*float64(solAlto[t][h])/n, enHora[t][h]/n)
 		}
 	}
 	for t, nom := range []string{"lluvias", "seca"} {
@@ -161,6 +175,9 @@ func main() {
 		n := float64(max(conCalor[t], 1)) * 6
 		fmt.Printf("  en esos días, horas comiendo: mañana (06-11) %.1f, mediodía (11-16) %.1f, tarde (16-20) %.1f\n",
 			float64(hMan[t])/n, float64(hMed[t])/n, float64(hTar[t])/n)
+		nt := float64(max(dias[t], 1)) * 6
+		fmt.Printf("  todos los días, horas comiendo: mañana (06-11) %.1f, mediodía (11-16) %.1f, tarde (16-20) %.1f; come en las dos puntas: %.0f %%\n",
+			float64(tMan[t])/nt, float64(tMed[t])/nt, float64(tTar[t])/nt, 100*float64(tPuntas[t])/float64(max(dias[t], 1)))
 	}
 	fmt.Printf("\nenergía de los gansos por mes (promedio/mínimo):")
 	for i := range enSum {
