@@ -1,7 +1,7 @@
 import * as T from 'three';
 
 // Medidas de trabajo en cm. El origen queda entre los pies.
-export function ualabi(){
+export function ualabi(comiendo=false){
   const animal=new T.Group();
   animal.scale.setScalar(.01);
   const piel=new T.MeshStandardMaterial({vertexColors:true,roughness:1});
@@ -63,12 +63,23 @@ export function ualabi(){
   const suave=(x,a,b)=>T.MathUtils.smoothstep(x,a,b);
   const lomo=(t,u)=>color('#b77c49').lerp(color('#68442f'),suave(u,.1,1))
     .lerp(color('#edd2a3'),1-suave(u,-.77,-.29));
-  forma([[-42,61,0,0,0],[-37,60,0,6.6,5.5],[-32,56,0,7.8,7],[-27,50,0,11,9.3],[-21,46,0,14,11],[-10,42,0,15,12],
-    [1,39,0,16,14],[11,35,0,14,13],[18,32,0,9,9],[21,30,0,0,0]],lomo);
+  // El lomo baja desde la grupa. Los pies y la cola conservan su apoyo.
+  const espalda=comiendo ? [
+    [-46,13,0,0,0],[-43,16,0,6.5,5.5],[-38,21,0,7.8,7],
+    [-32,25,0,11,9.3],[-25,29,0,14,11],[-14,34,0,15,12],
+    [-2,37,0,16,14],[10,35,0,14,13],[18,32,0,9,9],[21,30,0,0,0]
+  ] : [[-42,61,0,0,0],[-37,60,0,6.6,5.5],[-32,56,0,7.8,7],[-27,50,0,11,9.3],[-21,46,0,14,11],[-10,42,0,15,12],
+    [1,39,0,16,14],[11,35,0,14,13],[18,32,0,9,9],[21,30,0,0,0]];
+  forma(espalda,lomo);
   forma([[9,36,0,0,0],[15,32,0,8,8],[22,24,0,6,6],[30,11,0,4.6,4.5],
     [40,4,1,3.4,3.6],[55,3,3,2.8,3],[76,2.1,7,2,2.1],[91,1.3,9,1.2,1.3],[94,1,9,0,0]],
     (t,u)=>lomo(t,u).lerp(color('#d4aa77'),suave(t,.1,.48)*.63).lerp(color('#49372c'),suave(t,.75,.99)));
   const cabeza=new T.Group();animal.add(cabeza);
+  if(comiendo){
+    // Girar el cráneo completo alrededor de la nuca.
+    cabeza.rotation.z=.94;
+    cabeza.position.set(-45,15.9,0).sub(new T.Vector3(-39,60,0).applyQuaternion(cabeza.quaternion));
+  }
 
   forma([[-55,57,0,0,0],[-53,57,0,2.9,3.4],[-48,58.5,0,4,4.1],[-42,60,0,6.4,5.9],
     [-37,61,0,7,6.1],[-33,61,0,5,5],[-31,60,0,0,0]],
@@ -104,8 +115,12 @@ export function ualabi(){
         .lerp(color('#eac88e'),1-suave(Math.abs(p.y-32+p.x*.26),1,4.4))
         .lerp(color('#d0a36f'),1-suave(p.y,20,28))
         .lerp(color('#c39462'),1-suave(p.y,13,22)),animal,true);
-    forma([[-24,49,s*7,0,0],[-24,43,s*8,5,4],[-23,35,s*9,3.6,3.2],[-26,28,s*8,2.5,2.2],
-      [-28,24,s*7,1.5,1.55],[-27,21,s*6,1.45,1.5],[-25,20,s*6,0,0]],
+    const brazo=comiendo ? [
+      [-28,31,s*7,0,0],[-29,26,s*8,5,4],[-27,18,s*9,3.6,3.2],
+      [-31,10,s*9,2.5,2.2],[-34,3,s*9,1.5,1.55],[-36,1.24,s*9,1.3,1.5],[-39,.54,s*9,0,0]
+    ] : [[-24,49,s*7,0,0],[-24,43,s*8,5,4],[-23,35,s*9,3.6,3.2],[-26,28,s*8,2.5,2.2],
+      [-28,24,s*7,1.5,1.55],[-27,21,s*6,1.45,1.5],[-25,20,s*6,0,0]];
+    forma(brazo,
       t=>color('#a56b3e').lerp(color('#e2bd86'),suave(t,.21,.56)).lerp(color('#3c2921'),suave(t,.58,.81)));
   }
   return {animal,animar(t){
