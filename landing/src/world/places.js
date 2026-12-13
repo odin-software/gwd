@@ -250,8 +250,8 @@ void main() {
 const seaFragment = /* glsl */ `
 precision highp float;
 varying vec3 vW;
-uniform vec3 uDeep, uHorizon, uSun, uSunColor;
-uniform float uTime, uFog, uGlow;
+uniform vec3 uDeep, uHorizon, uSun, uSunColor, uMoon;
+uniform float uTime, uFog, uGlow, uMoonGlow;
 float hash(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
 float noise(vec2 p) {
   vec2 i = floor(p), f = fract(p);
@@ -274,6 +274,9 @@ void main() {
   float fog = 1.0 - exp(-dist * dist * uFog * uFog * 0.12);
   col = mix(col, uHorizon * 0.82, fog);
   col += uSunColor * spec * 7.0 * uGlow * (1.0 - 0.55 * fog);
+  // El camino de la luna en el agua, más ancho que el del sol y quebrado por las olas.
+  float specL = pow(max(dot(reflect(-V, N), uMoon), 0.0), 90.0);
+  col += vec3(0.85, 0.86, 0.9) * specL * 1.4 * uMoonGlow;
   gl_FragColor = vec4(col, 1.0);
   #include <tonemapping_fragment>
   #include <colorspace_fragment>
@@ -569,6 +572,7 @@ function buildAzotea(world) {
     uDeep: { value: new THREE.Color() }, uHorizon: { value: new THREE.Color() },
     uSun: { value: new THREE.Vector3() }, uSunColor: { value: new THREE.Color() },
     uTime: { value: 0 }, uFog: { value: world.cfg.fog }, uGlow: { value: 1 },
+    uMoon: { value: new THREE.Vector3(0, -1, 0) }, uMoonGlow: { value: 0 },
   };
   const sea = new THREE.Mesh(
     new THREE.PlaneGeometry(120000, 60000),
@@ -715,6 +719,8 @@ function buildAzotea(world) {
       seaU.uDeep.value.setRGB(0.008 * (0.1 + day), 0.16 * (0.1 + day), 0.3 * (0.1 + day));
       seaU.uHorizon.value.setRGB(...m.horizon);
       seaU.uSun.value.copy(world.sunDir);
+      seaU.uMoon.value.copy(world.moonDir);
+      seaU.uMoonGlow.value = s.lunaLuz * (1 - day) * s.sunVis;
       seaU.uSunColor.value.setRGB(...m.sunColor);
       seaU.uGlow.value = m.glow * s.sunVis;
       seaU.uTime.value = s.seconds;

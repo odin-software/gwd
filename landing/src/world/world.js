@@ -1,5 +1,6 @@
 import * as THREE from 'three';
-import { lerp, sunThroughClouds, gust } from './ruido.js';
+import { lerp, smooth, sunThroughClouds, gust } from './ruido.js';
+const smoothstep = (a, b, x) => smooth(a, b, x);
 import { skyModel, createSky } from './sky.js';
 
 // Un mundo: el mismo cielo, el mismo sol y el mismo clima para cualquier
@@ -45,6 +46,7 @@ export class World {
     this.scene.add(this.hemi);
 
     this.sunDir = new THREE.Vector3();
+    this.moonDir = new THREE.Vector3(0, -1, 0);
     this.state = {};
     this.exposure = 1;
     this.parts = cfg.build(this);
@@ -76,20 +78,33 @@ export class World {
       sunVis: sunThroughClouds(t, cfg.seed, d.nubes) * (1 - 0.9 * rain),
       from: d.viento_rumbo,
     };
-    return { sp: { el: d.sol_altura * R, az: d.sol_rumbo * R }, w, dato: d, ...ahora };
+    // La luna llega en el contrato v4 (m-0029). Sin ella (datos viejos), queda la luz fija de antes.
+    const mp = d.luna_altura == null ? null : { el: d.luna_altura * R, az: d.luna_rumbo * R, ilum: d.luna_iluminada };
+    return { sp: { el: d.sol_altura * R, az: d.sol_rumbo * R }, mp, w, dato: d, ...ahora };
   }
 
   update(seconds) {
     const { cfg } = this;
     const ahora = this.momento();
     if (!ahora) return false;
-    const { sp, w, dato, date, local } = ahora;
+    const { sp, mp, w, dato, date, local } = ahora;
     this.dir(sp.az, sp.el, this.sunDir);
+    // Cuánto alumbra la luna, de 0 a 1 (llena y alta). La media luna da como la décima parte de la
+    // llena (0,02 contra 0,2 lux), de ahí la potencia; baja, se apaga en el aire
+    // (el-cielo-de-noche-en-santo-domingo.md).
+    let lunaLuz = 0;
+    if (mp) {
+      this.dir(mp.az, mp.el, this.moonDir);
+      const sm = Math.sin(mp.el);
+      lunaLuz = Math.pow(mp.ilum, 3.3) * smoothstep(-0.01, 0.5, sm);
+    }
     const se = Math.sin(sp.el);
     const m = skyModel(se, cfg.haze + w.cover * 0.25, cfg.ciudad ?? 0);
     const u = this.sky.uniforms;
 
     u.uSun.value.copy(this.sunDir);
+    u.uMoon.value.copy(this.moonDir);
+    u.uMoonVis.value = mp ? (1 - m.day * 0.85) * (1 - 0.9 * w.rain) : 0;
     u.uZenith.value.setRGB(...m.zenith);
     u.uHorizon.value.setRGB(...m.horizon);
     u.uWarm.value.setRGB(...m.warm);
@@ -127,7 +142,16 @@ export class World {
     this.sun.target.position.set(...cfg.shadowCenter);
     this.sun.position.copy(this.sun.target.position).addScaledVector(this.sunDir, 40);
     this.sun.castShadow = direct > 0.02;
-    this.moon.intensity = 0.22 * (1 - m.day);
+    // De noche, la misma luz con sombras sirve de luna: llena y alta, le gana a la ciudad por 2 a 6.
+    const night = 1 - m.day;
+    const lunar = 0.55 * lunaLuz * night * w.sunVis;
+    if (mp && direct < 0.02 && lunar > 0.004) {
+      this.sun.intensity = lunar;
+      this.sun.color.setRGB(0.78, 0.8, 0.84);
+      this.sun.position.copy(this.sun.target.position).addScaledVector(this.moonDir, 40);
+      this.sun.castShadow = lunar > 0.05;
+    }
+    this.moon.intensity = mp ? 0 : 0.22 * night;
     this.hemi.color.setRGB(
       lerp(m.zenith[0], m.horizon[0], 0.6), lerp(m.zenith[1], m.horizon[1], 0.6), lerp(m.zenith[2], m.horizon[2], 0.6),
     );
@@ -135,7 +159,7 @@ export class World {
     this.exposure = lerp(1.7, 0.9, m.day);
 
     const lt = horaTexto(local);
-    this.state = { ...w, model: m, se, el: sp.el, az: sp.az, time: lt, direct, seconds, bright: m.day > 0.62, dato };
+    this.state = { ...w, model: m, lunaLuz, moonDir: this.moonDir, se, el: sp.el, az: sp.az, time: lt, direct, seconds, bright: m.day > 0.62, dato };
     this.parts?.update?.(this.state, this);
     return true;
   }

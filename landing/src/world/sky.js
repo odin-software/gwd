@@ -47,8 +47,8 @@ void main() {
 const fragment = /* glsl */ `
 precision highp float;
 varying vec3 vDir;
-uniform vec3 uSun, uZenith, uHorizon, uWarm, uSunColor, uCloudLit, uCloudShade;
-uniform float uTime, uCover, uSeed, uDay, uRain, uGlow, uWarmAmount, uCiudad;
+uniform vec3 uSun, uMoon, uZenith, uHorizon, uWarm, uSunColor, uCloudLit, uCloudShade;
+uniform float uTime, uCover, uSeed, uDay, uRain, uGlow, uWarmAmount, uCiudad, uMoonVis;
 uniform vec2 uDrift; // cuánto ha soplado el viento sobre las nubes, acumulado
 
 float hash(vec2 p) {
@@ -86,6 +86,29 @@ void main() {
   float tw = 0.75 + 0.25 * sin(uTime * 1.7 + st * 80.0);
   col += vec3(0.9, 0.95, 1.0) * step(mix(0.9975, 0.99985, uCiudad), st) * smoothstep(0.5, 0.1, length(fract(q) - 0.5)) * (1.0 - uDay) * (1.0 - smoothstep(0.0, 0.12, uDay)) * tw * smoothstep(0.02, 0.2, d.y);
 
+  // La luna: un disco de medio grado, alumbrado por donde le da el sol (la fase sale sola de las
+  // dos direcciones), con un halo ancho. Baja, amarillenta. Las nubes la tapan, más abajo.
+  if (uMoonVis > 0.0 && uMoon.y > -0.02) {
+    float R = 0.0048; // radio en radianes, ~0,27°
+    float c = dot(d, uMoon);
+    vec3 rgt = normalize(cross(uMoon, vec3(0.0, 1.0, 0.0)));
+    vec3 upv = cross(rgt, uMoon);
+    vec3 o = d - uMoon * c;
+    vec2 xy = vec2(dot(o, rgt), dot(o, upv)) / R;
+    float r2 = dot(xy, xy);
+    vec3 tinte = mix(vec3(1.0, 0.78, 0.5), vec3(0.95, 0.96, 1.0), smoothstep(0.02, 0.35, uMoon.y));
+    float fase = max(dot(uMoon, -uSun) * 0.5 + 0.5, 0.0); // 1 llena, 0 nueva
+    if (r2 < 1.0 && c > 0.0) {
+      vec3 n = xy.x * rgt + xy.y * upv - sqrt(1.0 - r2) * uMoon;
+      float lit = smoothstep(-0.04, 0.06, dot(n, uSun));
+      float manchas = 0.86 + 0.14 * noise(xy * 2.3 + 4.0);
+      float borde = smoothstep(1.0, 0.86, sqrt(r2));
+      col = mix(col, tinte * (0.015 + 3.2 * lit * manchas), borde * uMoonVis);
+    }
+    float halo = (pow(max(c, 0.0), 9000.0) * 0.5 + pow(max(c, 0.0), 600.0) * 0.08) * fase * fase;
+    col += tinte * halo * uMoonVis * smoothstep(-0.02, 0.05, uMoon.y);
+  }
+
   if (d.y > 0.0) {
     // Cirros altos, finos y estirados.
     vec2 q = d.xz / (d.y + 0.25) * vec2(0.45, 2.1) + uDrift * 0.35 + uSeed * 1.7;
@@ -122,6 +145,8 @@ void main() {
 export function createSky() {
   const uniforms = {
     uSun: { value: new THREE.Vector3(0, 1, 0) },
+    uMoon: { value: new THREE.Vector3(0, -1, 0) },
+    uMoonVis: { value: 0 },
     uZenith: { value: new THREE.Color() },
     uHorizon: { value: new THREE.Color() },
     uWarm: { value: new THREE.Color() },
