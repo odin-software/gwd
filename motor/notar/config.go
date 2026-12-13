@@ -20,17 +20,35 @@ const (
 	TipoCeder = "ceder"
 	// Regla 3, punto 5: estar donde está y, a gusto un rato, irse a comer.
 	TipoLoDemas = "lo_demas"
+	// Demo 3, regla 2 y regla 3: con la energía baja, ir a una mata que tenga lo que come y
+	// comer hasta llenarse. Puede estar más de una vez en la lista, con márgenes distintos
+	// (D-0040).
+	TipoComer = "comer"
+	// Demo 3, regla 4: con la energía baja y sin nada que le sirva comer en el lugar, irse.
+	// Fuera queda resumido (D-0008) y vuelve de visita cada tanto.
+	TipoIrse = "irse"
+)
+
+// Las maneras de notar y reaccionar (A-0001).
+const (
+	// La de siempre (Demo 2): el día se repasa desde un ancla de noche en que todos los entes
+	// están en su resguardo.
+	ManeraRepaso = "repaso"
+	// Sin ancla: cada ente sigue desde su memoria (A-0009, a-0014). Para mundos vivos.
+	ManeraSeguir = "seguir"
 )
 
 // Config son los números de notar y reaccionar.
 type Config struct {
+	// La manera: "repaso" (si falta) o "seguir".
+	Manera string `json:"manera,omitempty"`
 	// Cada cuántos segundos nota y decide un ente. Es del cálculo, no del ente: tiene que ser lo
 	// bastante corto para que un ente chico no se pase de calor entre un paso y otro.
 	PasoSegundos float64 `json:"paso_segundos"`
-	// La hora del lugar (0 a 23) en que todos los entes están en su resguardo y se empieza el
-	// repaso del día. Tiene que caer de noche (el sol por debajo de noche_si_sol_bajo_de) en todos
+	// Solo en la manera repaso. La hora del lugar (0 a 23) en que todos los entes están en su
+	// resguardo y se empieza el repaso del día. Tiene que caer de noche (el sol por debajo de noche_si_sol_bajo_de) en todos
 	// los días que corre el demo: lo revisa armar al cargar, con el sol del lugar.
-	ReinicioHora int `json:"reinicio_hora"`
+	ReinicioHora int `json:"reinicio_hora,omitempty"`
 	// Es de noche cuando el sol está por debajo de esta altura (grados).
 	NocheSiSolBajoDe float64 `json:"noche_si_sol_bajo_de"`
 	Entes            []Ente  `json:"entes"`
@@ -61,8 +79,11 @@ type Ente struct {
 
 // Pedir son los números de la regla 5 para el que pide.
 type Pedir struct {
-	// Solo puede pedir con el cuerpo a este calor o más.
-	Desde float64 `json:"desde"`
+	// Solo puede pedir con el cuerpo a este calor o más. Si falta, el calor no cuenta.
+	Desde *float64 `json:"desde,omitempty"`
+	// Solo puede pedir con la energía por encima de esta parte de su tope (Demo 3, regla 5). Si
+	// falta, o si en el mundo no hay energía, no cuenta.
+	EnergiaDesde float64 `json:"energia_desde,omitempty"`
 	// Cuánto dura el pedido antes de que el otro decida (minutos).
 	DuraMinutos float64 `json:"dura_minutos"`
 }
@@ -73,6 +94,10 @@ type Hace struct {
 	Resguardado string `json:"resguardado"` // en un sitio sin sol
 	Pide        string `json:"pide"`        // pidiendo un sitio
 	Fuera       string `json:"fuera"`       // fuera del lugar
+	// Demo 3: comiendo de una mata, y de vuelta de visita sin decidir si se queda. Hacen falta si
+	// la lista trae comer o irse.
+	Come   string `json:"come,omitempty"`
+	Visita string `json:"visita,omitempty"`
 }
 
 // Punto es un punto de la lista. Cada tipo usa sus números.
@@ -80,11 +105,27 @@ type Punto struct {
 	Tipo string `json:"tipo"`
 	// La palabra que se ve en manda; si falta, el tipo.
 	Nombre string `json:"nombre,omitempty"`
+	// La palabra de hace mientras manda este punto. Si falta, hace sale de si al sitio le da el
+	// sol (como en el Demo 2).
+	Hace string `json:"hace,omitempty"`
 
 	// resguardarse
 	Sitio     string `json:"sitio,omitempty"`
 	DeNoche   bool   `json:"de_noche,omitempty"`
 	ConLluvia bool   `json:"con_lluvia,omitempty"`
+	DeDia     bool   `json:"de_dia,omitempty"` // Demo 3: cuándo se resguarda es un dato de la clase
+
+	// comer: empieza con la energía por debajo de energia_bajo_de (parte del tope) y manda hasta
+	// llegar a hasta (1: lleno). Come de las reservas de come, en ese orden de preferencia; una
+	// mata le sirve si le quedan al menos minimo_kg de alguna.
+	// irse: manda con la energía por debajo de energia_bajo_de y sin ninguna mata que le sirva a
+	// sus puntos comer. Vuelve de visita a llega_a tras visita_dias, sorteado entre los dos.
+	EnergiaBajoDe float64    `json:"energia_bajo_de,omitempty"`
+	Hasta         float64    `json:"hasta,omitempty"`
+	Come          []string   `json:"come,omitempty"`
+	MinimoKg      float64    `json:"minimo_kg,omitempty"`
+	VisitaDias    [2]float64 `json:"visita_dias,omitempty"`
+	LlegaA        string     `json:"llega_a,omitempty"`
 
 	// no_pasarse_de_calor: empieza con el cuerpo a empieza_a y manda hasta bajar a baja_hasta.
 	EmpiezaA  float64 `json:"empieza_a,omitempty"`
@@ -118,8 +159,16 @@ func (p Punto) Palabra() string {
 
 // Validar revisa los números contra el lugar.
 func (c *Config) Validar(l *lugar.Lugar) error {
-	if c.PasoSegundos <= 0 || c.PasoSegundos > 60 {
-		return fmt.Errorf("notar: paso_segundos va de más de 0 a 60")
+	seguir := false
+	switch c.Manera {
+	case "", ManeraRepaso:
+	case ManeraSeguir:
+		seguir = true
+	default:
+		return fmt.Errorf("notar: manera %q no existe (hay repaso y seguir)", c.Manera)
+	}
+	if c.PasoSegundos <= 0 || (!seguir && c.PasoSegundos > 60) {
+		return fmt.Errorf("notar: paso_segundos va de más de 0 a 60 (en la manera seguir, sin tope)")
 	}
 	if c.ReinicioHora < 0 || c.ReinicioHora > 23 {
 		return fmt.Errorf("notar: reinicio_hora va de 0 a 23")
@@ -167,9 +216,13 @@ func (c *Config) Validar(l *lugar.Lugar) error {
 		if e.Hace.AlSol == "" || e.Hace.Resguardado == "" || e.Hace.Pide == "" || e.Hace.Fuera == "" {
 			return fmt.Errorf("notar: %s: faltan palabras de hace", e.Nombre)
 		}
+		if e.Pedir.EnergiaDesde < 0 || e.Pedir.EnergiaDesde > 1 {
+			return fmt.Errorf("notar: %s: energia_desde va de 0 a 1", e.Nombre)
+		}
 		tipos := map[string]bool{}
 		for _, p := range e.Lista {
-			if tipos[p.Tipo] {
+			// Comer puede ir más de una vez, con márgenes distintos (D-0040); lo demás, una.
+			if tipos[p.Tipo] && p.Tipo != TipoComer {
 				return fmt.Errorf("notar: %s: el tipo %s va una sola vez en la lista", e.Nombre, p.Tipo)
 			}
 			tipos[p.Tipo] = true
@@ -194,17 +247,45 @@ func (c *Config) Validar(l *lugar.Lugar) error {
 				if p.AGusto[0] > p.AGusto[1] || p.FueraMinutos[0] > p.FueraMinutos[1] || p.FueraMinutos[0] < 0 {
 					return fmt.Errorf("notar: %s: a_gusto y fuera_minutos van de menor a mayor", e.Nombre)
 				}
+			case TipoComer:
+				if p.EnergiaBajoDe <= 0 || p.EnergiaBajoDe > p.Hasta || p.Hasta > 1 || len(p.Come) == 0 || p.MinimoKg < 0 {
+					return fmt.Errorf("notar: %s: comer pide 0 < energia_bajo_de <= hasta <= 1, come y minimo_kg no negativo", e.Nombre)
+				}
+				if e.Hace.Come == "" {
+					return fmt.Errorf("notar: %s: con comer en la lista, hace necesita la palabra come", e.Nombre)
+				}
+			case TipoIrse:
+				if p.EnergiaBajoDe <= 0 || p.EnergiaBajoDe > 1 || p.VisitaDias[0] <= 0 || p.VisitaDias[0] > p.VisitaDias[1] {
+					return fmt.Errorf("notar: %s: irse pide energia_bajo_de de 0 a 1 y visita_dias de menor a mayor, mayores que 0", e.Nombre)
+				}
+				if err := alcanza(p.LlegaA); err != nil {
+					return err
+				}
+				if e.Hace.Visita == "" {
+					return fmt.Errorf("notar: %s: con irse en la lista, hace necesita la palabra visita", e.Nombre)
+				}
 			default:
 				return fmt.Errorf("notar: %s: tipo de punto desconocido %q", e.Nombre, p.Tipo)
 			}
 		}
-		// El repaso de cada día empieza con el ente en su resguardo de noche (ver Escribir). Para que
-		// eso sea lo que de verdad pasaba, de noche nada lo puede sacar de ahí: el punto de noche va
-		// primero en la lista, y en el resguardo caben todos los que lo tienen (abajo).
-		if len(e.Lista) == 0 || e.Lista[0].Tipo != TipoResguardarse || !e.Lista[0].DeNoche {
-			return fmt.Errorf("notar: %s: la lista empieza con un punto resguardarse con de_noche", e.Nombre)
+		if !tipos[TipoResguardarse] {
+			return fmt.Errorf("notar: %s: la lista necesita un punto resguardarse", e.Nombre)
 		}
-		resguardos[e.Lista[0].Sitio]++
+		if tipos[TipoIrse] && !tipos[TipoComer] {
+			return fmt.Errorf("notar: %s: irse mira lo que le sirve a sus puntos comer, y no tiene", e.Nombre)
+		}
+		if !seguir {
+			// El repaso de cada día empieza con el ente en su resguardo de noche (ver Escribir). Para
+			// que eso sea lo que de verdad pasaba, de noche nada lo puede sacar de ahí: el punto de
+			// noche va primero en la lista, y en el resguardo caben todos los que lo tienen (abajo).
+			if len(e.Lista) == 0 || e.Lista[0].Tipo != TipoResguardarse || !e.Lista[0].DeNoche {
+				return fmt.Errorf("notar: %s: la lista empieza con un punto resguardarse con de_noche", e.Nombre)
+			}
+			if tipos[TipoIrse] {
+				return fmt.Errorf("notar: %s: irse (días fuera) no cabe en el repaso de un día: va con la manera seguir", e.Nombre)
+			}
+			resguardos[e.Lista[0].Sitio]++
+		}
 		if !tipos[TipoLoDemas] {
 			return fmt.Errorf("notar: %s: la lista necesita un punto lo_demas, que aplica siempre", e.Nombre)
 		}
@@ -217,5 +298,13 @@ func (c *Config) Validar(l *lugar.Lugar) error {
 	return nil
 }
 
-// Resguardo da el nombre del sitio donde un ente pasa la noche (el del primer punto de su lista).
-func (e Ente) Resguardo() string { return e.Lista[0].Sitio }
+// Resguardo da el nombre del sitio de su primer punto resguardarse: donde pasa la noche en la
+// manera repaso (va primero) y donde nace en la manera seguir.
+func (e Ente) Resguardo() string {
+	for _, p := range e.Lista {
+		if p.Tipo == TipoResguardarse {
+			return p.Sitio
+		}
+	}
+	return ""
+}

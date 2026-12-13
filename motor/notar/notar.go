@@ -25,6 +25,10 @@ const (
 	HaceResguardado
 	HacePide
 	HaceFuera
+	HaceCome   // Demo 3: comiendo de una mata
+	HaceVisita // Demo 3: de vuelta de visita
+	// HacePunto + j: la palabra de hace del punto j de su lista.
+	HacePunto = 100
 )
 
 // Fuera es el valor de donde cuando el ente no está en ninguna cosa; Nadie, el de ante.
@@ -44,28 +48,38 @@ type Sistema struct {
 	claveS  []string
 	claveC  []string
 
+	// Demo 3: las reservas que miran los puntos comer, y su nombre en la pizarra por cosa.
+	reservas      []string
+	claveReservas [][]string
+
 	// Lo último que repasó, para seguir de ahí si el reloj avanza. No cambia el resultado: solo
 	// ahorra cuentas.
 	ancla  int64
 	paso   int64
 	valido bool
 	est    []Estado
+	ultimo mundo // lo que notaron en el último paso
 }
 
 // ente es la configuración de un ente, ya en índices.
 type ente struct {
 	Ente
+	conEnergia  bool // su lista trae comer o irse: lee energía y reservas, y deja lo que come
 	alcance     []int
 	resguardo   int // el sitio del punto resguardarse
 	puntos      []punto
 	fCuerpoPaso float64 // lo que queda del camino tras un paso
 	pedirPasos  int64
 	etiqueta    uint64
+
+	etiquetaVisita uint64
+	nace           int // el sitio donde nace en la manera seguir (su primer resguardo)
+	claveEnergia   string
 }
 
 type punto struct {
 	Punto
-	sitio, sinSol           int
+	sitio, sinSol, llegaA   int
 	duraPasos, noPedirPasos int64
 	trasPasos               int64
 }
@@ -88,6 +102,14 @@ type Estado struct {
 	cedioHast int64 // hasta qué paso manda ceder
 	cedioAnte int
 	noPedir   []int64 // por cosa, hasta qué paso no la vuelve a pedir
+
+	// Demo 3.
+	comiendo []bool // por punto comer: si está entre energia_bajo_de y hasta
+	resumido bool   // se fue con irse: fuera no mira su lista hasta volver (D-0008)
+	visita   bool   // volvió y todavía no decide si se queda
+	ComeEn   int    // la cosa de la que come en este paso, o -1
+	Anduvo   float64
+	Pidio    bool
 	// Maximo es el calor más alto que tuvo el cuerpo desde el reinicio del día. Lo usan la
 	// medida y las pruebas (que nunca pase de su máximo).
 	Maximo float64
@@ -106,7 +128,9 @@ func Nuevo(cfg Config, l *lugar.Lugar, semilla uint64) (*Sistema, error) {
 		s.claveC = append(s.claveC, nombres.DeCosa(c.Nombre, nombres.Calor))
 	}
 	for i, e := range cfg.Entes {
-		en := ente{Ente: e, etiqueta: azar.Etiqueta("notar: come: " + e.Nombre)}
+		en := ente{Ente: e, etiqueta: azar.Etiqueta("notar: come: " + e.Nombre),
+			etiquetaVisita: azar.Etiqueta("notar: visita: " + e.Nombre), nace: -1,
+			claveEnergia: nombres.DeEnte(e.Nombre, "energia")}
 		if len(e.Alcance) == 0 {
 			for j := range l.Cosas {
 				en.alcance = append(en.alcance, j)
@@ -118,9 +142,20 @@ func Nuevo(cfg Config, l *lugar.Lugar, semilla uint64) (*Sistema, error) {
 		en.fCuerpoPaso = tender.Factor(e.CuerpoDosTerciosMinutos, cfg.PasoSegundos/60)
 		en.pedirPasos = pasos(e.Pedir.DuraMinutos)
 		for _, p := range e.Lista {
-			pp := punto{Punto: p, sitio: -1, sinSol: -1}
+			pp := punto{Punto: p, sitio: -1, sinSol: -1, llegaA: -1}
 			if p.Sitio != "" {
 				pp.sitio = l.Indice(p.Sitio)
+			}
+			if p.LlegaA != "" {
+				pp.llegaA = l.Indice(p.LlegaA)
+			}
+			if p.Tipo == TipoComer || p.Tipo == TipoIrse {
+				en.conEnergia = true
+				for _, r := range p.Come {
+					if !contiene(s.reservas, r) {
+						s.reservas = append(s.reservas, r)
+					}
+				}
 			}
 			if p.SinSolSeQuedaEn != "" {
 				pp.sinSol = l.Indice(p.SinSolSeQuedaEn)
@@ -131,13 +166,32 @@ func Nuevo(cfg Config, l *lugar.Lugar, semilla uint64) (*Sistema, error) {
 			if p.Tipo == TipoResguardarse && p.DeNoche {
 				en.resguardo = pp.sitio
 			}
+			if p.Tipo == TipoResguardarse && en.nace < 0 {
+				en.nace = pp.sitio
+			}
 			en.puntos = append(en.puntos, pp)
 		}
 		s.entes = append(s.entes, en)
 		s.orden = append(s.orden, i)
 	}
 	sort.SliceStable(s.orden, func(a, b int) bool { return s.entes[s.orden[a]].Tamano > s.entes[s.orden[b]].Tamano })
+	for _, r := range s.reservas {
+		var cl []string
+		for _, c := range l.Cosas {
+			cl = append(cl, nombres.DeCosa(c.Nombre, r))
+		}
+		s.claveReservas = append(s.claveReservas, cl)
+	}
 	return s, nil
+}
+
+func contiene(l []string, x string) bool {
+	for _, y := range l {
+		if y == x {
+			return true
+		}
+	}
+	return false
 }
 
 func (s *Sistema) Nombre() string { return "notar y reaccionar" }
@@ -162,6 +216,10 @@ type mundo struct {
 	noche, llueve bool
 	aire          float64
 	sol, calor    []float64
+	// Demo 3: la energía de cada ente (NaN si en el mundo no hay energía) y, por reserva, cuánto
+	// le queda a cada cosa (-1 si no la tiene).
+	energia []float64
+	reserva [][]float64
 }
 
 func (s *Sistema) notar(p *comun.Pizarra) mundo {
@@ -174,6 +232,20 @@ func (s *Sistema) notar(p *comun.Pizarra) mundo {
 	for i := range s.cosas {
 		m.sol = append(m.sol, p.ValorO(s.claveS[i], 0))
 		m.calor = append(m.calor, p.ValorO(s.claveC[i], aire))
+	}
+	for _, e := range s.entes {
+		if !e.conEnergia {
+			m.energia = append(m.energia, math.NaN())
+			continue
+		}
+		m.energia = append(m.energia, p.ValorO(e.claveEnergia, math.NaN()))
+	}
+	for _, cl := range s.claveReservas {
+		var r []float64
+		for _, k := range cl {
+			r = append(r, p.ValorO(k, -1))
+		}
+		m.reserva = append(m.reserva, r)
 	}
 	return m
 }
@@ -240,13 +312,20 @@ func (s *Sistema) empezar(ancla int64, pasado comun.Pasado) {
 			cuerpo = tender.Hacia(cuerpo, w.calor[e.resguardo], e.fCuerpoPaso)
 			w = s.notar(pasado(ancla + (k+1)*s.pasoMs))
 		}
-		s.est[i] = Estado{Donde: e.resguardo, Calor: cuerpo, Ante: Nadie, pide: -1,
-			cedioAnte: Nadie, noPedir: make([]int64, len(s.cosas)), Maximo: cuerpo}
-		for k := range s.est[i].noPedir {
-			s.est[i].noPedir[k] = -1
-		}
+		s.est[i] = s.estadoInicial(i, e.resguardo, cuerpo)
 	}
 	s.decidir(0, s.notar(pasado(ancla)))
+}
+
+// estadoInicial es un ente recién puesto en un sitio, sin nada pendiente.
+func (s *Sistema) estadoInicial(i, donde int, cuerpo float64) Estado {
+	st := Estado{Donde: donde, Calor: cuerpo, Ante: Nadie, pide: -1, cedioAnte: Nadie,
+		noPedir: make([]int64, len(s.cosas)), Maximo: cuerpo, ComeEn: -1,
+		comiendo: make([]bool, len(s.entes[i].puntos))}
+	for k := range st.noPedir {
+		st.noPedir[k] = -1
+	}
+	return st
 }
 
 // avanzar lleva el cuerpo de cada ente al paso k (regla 2) y lo hace decidir.
@@ -274,7 +353,28 @@ func (s *Sistema) ocupan(cosa int) []int {
 	return r
 }
 
-func (s *Sistema) puedePedir(i int) bool { return s.est[i].Calor >= s.entes[i].Pedir.Desde }
+func (s *Sistema) puedePedir(i int) bool {
+	pd := s.entes[i].Pedir
+	if pd.Desde != nil && s.est[i].Calor < *pd.Desde {
+		return false
+	}
+	// Demo 3, regla 5: solo pide quien tiene energía por encima del margen.
+	if e := s.energiaDe(i); pd.EnergiaDesde > 0 && !math.IsNaN(e) && e <= pd.EnergiaDesde {
+		return false
+	}
+	return true
+}
+
+// energiaDe da la energía del ente en el último paso que notó, o NaN si no tiene.
+func (s *Sistema) energiaDe(i int) float64 { return s.ultimo.energiaDe(i) }
+
+// energiaDe da la energía del ente i, o NaN si en el mundo no hay energía.
+func (w mundo) energiaDe(i int) float64 {
+	if i >= len(w.energia) {
+		return math.NaN()
+	}
+	return w.energia[i]
+}
 
 // pierde dice quién cede entre el que pide (a) y el que está (o), regla 5: cede el que no
 // está en condición de pedir; si los dos lo están, el de menor tamaño. Con el mismo tamaño se
@@ -290,6 +390,12 @@ func (s *Sistema) pierde(a, o int) int {
 }
 
 func (s *Sistema) decidir(k int64, w mundo) {
+	s.ultimo = w
+	antes := make([]int, len(s.est))
+	for i := range s.est {
+		antes[i] = s.est[i].Donde
+		s.est[i].ComeEn, s.est[i].Pidio = -1, false
+	}
 	// Primero se resuelven los pedidos que ya duraron lo suyo (regla 5).
 	for _, a := range s.orden {
 		st := &s.est[a]
@@ -314,13 +420,24 @@ func (s *Sistema) decidir(k int64, w mundo) {
 	for _, i := range s.orden {
 		s.decidirUno(i, k, w)
 	}
-	for i := range s.entes {
+	for i, e := range s.entes {
 		st := &s.est[i]
+		if a, d := antes[i], st.Donde; a >= 0 && d >= 0 && a != d {
+			st.Anduvo = s.distancia(a, d)
+		} else {
+			st.Anduvo = 0
+		}
 		switch {
 		case st.pide >= 0:
 			st.Hace, st.Ante = HacePide, st.pideAnte
 		case st.Donde == Fuera:
 			st.Hace, st.Ante = HaceFuera, Nadie
+		case st.visita:
+			st.Hace, st.Ante = HaceVisita, Nadie
+		case st.ComeEn >= 0:
+			st.Hace, st.Ante = HaceCome, Nadie
+		case st.Manda >= 0 && e.puntos[st.Manda].Hace != "":
+			st.Hace, st.Ante = HacePunto+st.Manda, Nadie
 		case w.sol[st.Donde] > 0:
 			st.Hace, st.Ante = HaceAlSol, Nadie
 		default:
@@ -350,11 +467,16 @@ func (s *Sistema) ceder(perdedor, ganador, cosa int, k int64) {
 }
 
 // aplica dice si el punto manda ahora.
-func (s *Sistema) aplica(i int, p *punto, k int64, w mundo) bool {
+func (s *Sistema) aplica(i, j int, p *punto, k int64, w mundo) bool {
 	st := &s.est[i]
 	switch p.Tipo {
 	case TipoResguardarse:
-		return (p.DeNoche && w.noche) || (p.ConLluvia && w.llueve)
+		return (p.DeNoche && w.noche) || (p.ConLluvia && w.llueve) || (p.DeDia && !w.noche)
+	case TipoComer:
+		return j < len(st.comiendo) && st.comiendo[j] && s.hayParaComer(i, p, w)
+	case TipoIrse:
+		e := w.energiaDe(i)
+		return !math.IsNaN(e) && e < p.EnergiaBajoDe && !s.hayParaSusComer(i, w)
 	case TipoNoPasarseDeCalor:
 		return st.caliente
 	case TipoNoAndarFrio:
@@ -367,6 +489,47 @@ func (s *Sistema) aplica(i int, p *punto, k int64, w mundo) bool {
 
 func (s *Sistema) decidirUno(i int, k int64, w mundo) {
 	e, st := &s.entes[i], &s.est[i]
+	// Demo 3, regla 4: fuera del rincón queda resumido; no mira su lista hasta que le toca volver
+	// de visita.
+	if st.resumido {
+		if k < st.fueraHast {
+			s.irA(i, Fuera)
+			return
+		}
+		s.volverDeVisita(i, k)
+		return
+	}
+	if st.visita {
+		// Volvió y mira: si hay lo que come, se queda; si no, se vuelve a ir.
+		st.visita = false
+		if !s.hayParaSusComer(i, w) {
+			for j := range e.puntos {
+				if e.puntos[j].Tipo == TipoIrse {
+					st.Manda = j
+					s.irse(i, &e.puntos[j], k)
+					return
+				}
+			}
+		}
+	}
+	// Demo 3, regla 2: comer empieza con la energía bajo su margen y sigue hasta llenarse.
+	if en := w.energiaDe(i); !math.IsNaN(en) && len(st.comiendo) == len(e.puntos) {
+		for j, p := range e.puntos {
+			if p.Tipo != TipoComer {
+				continue
+			}
+			if !st.comiendo[j] && en < p.EnergiaBajoDe {
+				st.comiendo[j] = true
+			} else if st.comiendo[j] && en >= p.Hasta {
+				st.comiendo[j] = false
+			}
+		}
+		// D-0039: en cero queda agotado y solo va, despacio, a lo más cercano que se coma.
+		if en <= 0 {
+			s.agotado(i, w)
+			return
+		}
+	}
 	// Regla 6: no pasarse de calor empieza a un calor y deja de mandar a otro, más bajo.
 	for _, p := range e.puntos {
 		if p.Tipo == TipoNoPasarseDeCalor {
@@ -388,7 +551,7 @@ func (s *Sistema) decidirUno(i int, k int64, w mundo) {
 	// ceder: el que perdió un sitio escoge con su lista entre los demás ("Lo que está flojo").
 	manda, escoge := -1, -1
 	for j := range e.puntos {
-		if !s.aplica(i, &e.puntos[j], k, w) {
+		if !s.aplica(i, j, &e.puntos[j], k, w) {
 			continue
 		}
 		if manda < 0 {
@@ -409,6 +572,39 @@ func (s *Sistema) decidirUno(i int, k int64, w mundo) {
 	var lista []int
 	var vale func(c int) float64 // más es mejor
 	switch p.Tipo {
+	case TipoIrse:
+		s.irse(i, p, k)
+		return
+	case TipoComer:
+		// Las matas que le sirven, de la mejor reserva a la peor y, dentro, de la que más tiene a
+		// la que menos. Si donde está le sirve con la mejor reserva que hay, se queda.
+		vale = func(c int) float64 {
+			r, kg := s.sirve(p, c, w)
+			return float64(float64(r)*1e9) + kg
+		}
+		for _, c := range e.alcance {
+			if r, _ := s.sirve(p, c, w); r > 0 {
+				lista = append(lista, c)
+			}
+		}
+		sort.SliceStable(lista, func(a, b int) bool { return vale(lista[a]) > vale(lista[b]) })
+		if st.Donde != Fuera {
+			if r, _ := s.sirve(p, st.Donde, w); r > 0 {
+				if mejor, _ := s.sirve(p, lista[0], w); r == mejor {
+					s.irA(i, st.Donde)
+					st.ComeEn = st.Donde
+					return
+				}
+			}
+		}
+		vale = nil
+		defer func() {
+			if st.pide < 0 && st.Donde != Fuera {
+				if r, _ := s.sirve(p, st.Donde, w); r > 0 {
+					st.ComeEn = st.Donde
+				}
+			}
+		}()
 	case TipoResguardarse:
 		lista = []int{p.sitio}
 	case TipoNoPasarseDeCalor:
@@ -431,13 +627,16 @@ func (s *Sistema) decidirUno(i int, k int64, w mundo) {
 		case st.fueraHast > k:
 			s.irA(i, Fuera)
 			return
+		case st.Donde != Fuera && p.FueraMinutos[1] <= 0:
+			// Sin salidas a comer (Demo 3: lo demás es descansar donde está).
+			s.irA(i, st.Donde)
+			return
 		case st.Donde != Fuera && st.aGusto >= p.trasPasos:
-			// A gusto un rato: se va a comer (es lo que deja libre el sitio).
-			u := azar.U(s.semilla, e.etiqueta, uint64(s.ancla+k*s.pasoMs))
-			min := p.FueraMinutos[0] + float64(u*(p.FueraMinutos[1]-p.FueraMinutos[0]))
-			st.fueraHast = k + int64(math.Round(float64(min*60000)/float64(s.pasoMs)))
+			// A gusto un rato: se va a comer (es lo que deja libre el sitio). Es irse y volver
+			// (regla 4 del Demo 3) con otros números: minutos en vez de días, y sin quedar
+			// resumido (fuera sigue mirando su lista).
 			st.aGusto = 0
-			s.irA(i, Fuera)
+			s.salir(i, s.sortearFuera(e.etiqueta, k, p.FueraMinutos[0], p.FueraMinutos[1]))
 			return
 		case st.Donde != Fuera:
 			s.irA(i, st.Donde) // se queda donde está
@@ -472,21 +671,156 @@ func (s *Sistema) decidirUno(i int, k int64, w mundo) {
 		}
 		// Regla 5: lo pide, si puede pedir y no lo cedió hace poco.
 		if s.puedePedir(i) && k >= st.noPedir[c] {
+			// Regla 5 del Demo 3, punto 2: si caben varios y está lleno, le pide al más chico de los
+			// que están (a igual tamaño, al primero que estaba).
 			o := ocup[0]
-			for _, x := range ocup {
-				if s.pierde(i, x) == x {
+			for _, x := range ocup[1:] {
+				if s.entes[x].Tamano < s.entes[o].Tamano {
 					o = x
-					break
 				}
 			}
 			if st.pide != c || st.pideAnte != o {
 				st.pide, st.pideAnte, st.pideDesde = c, o, k
+				st.Pidio = true
 			}
 			return // espera donde está mientras pide
 		}
 	}
 	// Nada le sirve con sitio: se queda donde está.
 	s.irA(i, st.Donde)
+}
+
+// ---- Demo 3: comer, irse, agotado ----------------------------------------------------------
+
+// sirve dice si la cosa c le sirve al punto comer p: el puesto de la mejor reserva que tiene
+// (len(come) para la primera de la lista, 1 para la última; 0 si no le sirve) y cuánto le queda.
+func (s *Sistema) sirve(p *punto, c int, w mundo) (int, float64) {
+	for n, r := range p.Come {
+		ri := indiceDe(s.reservas, r)
+		if ri < 0 {
+			continue
+		}
+		if kg := w.reserva[ri][c]; kg > 0 && kg >= p.MinimoKg {
+			return len(p.Come) - n, kg
+		}
+	}
+	return 0, 0
+}
+
+func indiceDe(l []string, x string) int {
+	for i, y := range l {
+		if y == x {
+			return i
+		}
+	}
+	return -1
+}
+
+// hayParaComer dice si alguna cosa a su alcance le sirve al punto comer p.
+func (s *Sistema) hayParaComer(i int, p *punto, w mundo) bool {
+	for _, c := range s.entes[i].alcance {
+		if r, _ := s.sirve(p, c, w); r > 0 {
+			return true
+		}
+	}
+	return false
+}
+
+// hayParaSusComer dice si a alguno de sus puntos comer le sirve algo del lugar ("en el rincón
+// queda algo que le sirva comer", regla 4).
+func (s *Sistema) hayParaSusComer(i int, w mundo) bool {
+	e := &s.entes[i]
+	for j := range e.puntos {
+		if e.puntos[j].Tipo == TipoComer && s.hayParaComer(i, &e.puntos[j], w) {
+			return true
+		}
+	}
+	return false
+}
+
+// salir lo saca del lugar hasta el paso hasta. Es lo que comparten la salida a comer del Demo 2
+// (lo demás: irse un rato) y irse del Demo 3 (regla 4): fuera, en otra parte, hasta que le toca
+// volver.
+func (s *Sistema) salir(i int, hasta int64) {
+	s.est[i].fueraHast = hasta
+	s.irA(i, Fuera)
+}
+
+// sortearFuera da hasta qué paso sigue fuera: entre min y max minutos desde el paso k,
+// sorteado con la etiqueta y el instante del paso.
+func (s *Sistema) sortearFuera(etiqueta uint64, k int64, min, max float64) int64 {
+	u := azar.U(s.semilla, etiqueta, uint64(s.ancla+k*s.pasoMs))
+	m := min + float64(u*(max-min))
+	return k + int64(math.Round(float64(m*60000)/float64(s.pasoMs)))
+}
+
+// irse es la regla 4: se va del rincón, queda resumido y vuelve de visita tras unos días.
+func (s *Sistema) irse(i int, p *punto, k int64) {
+	st := &s.est[i]
+	st.resumido, st.visita = true, false
+	s.salir(i, s.sortearFuera(s.entes[i].etiquetaVisita, k, float64(p.VisitaDias[0]*1440), float64(p.VisitaDias[1]*1440)))
+}
+
+// volverDeVisita lo trae de vuelta a su sitio de llegada (o al primero de su alcance con lugar);
+// en el paso siguiente mira si se queda.
+func (s *Sistema) volverDeVisita(i int, k int64) {
+	e, st := &s.entes[i], &s.est[i]
+	llega := -1
+	for _, p := range e.puntos {
+		if p.Tipo == TipoIrse {
+			llega = p.llegaA
+		}
+	}
+	cand := append([]int{llega}, e.alcance...)
+	for _, c := range cand {
+		if c >= 0 && len(s.ocupan(c)) < s.cosas[c].Caben {
+			st.resumido, st.visita, st.fueraHast = false, true, 0
+			s.irA(i, c)
+			return
+		}
+	}
+	// No hay dónde: sigue fuera y vuelve a intentar en el paso siguiente.
+	s.irA(i, Fuera)
+}
+
+// agotado es D-0039: en cero solo va a lo más cercano que se coma, sin pedir, y come.
+func (s *Sistema) agotado(i int, w mundo) {
+	e, st := &s.entes[i], &s.est[i]
+	mejor, dist := -1, math.Inf(1)
+	for j := range e.puntos {
+		p := &e.puntos[j]
+		if p.Tipo != TipoComer {
+			continue
+		}
+		if st.Manda < 0 || e.puntos[st.Manda].Tipo != TipoComer {
+			st.Manda = j
+		}
+		for _, c := range e.alcance {
+			if r, _ := s.sirve(p, c, w); r == 0 || (c != st.Donde && len(s.ocupan(c)) >= s.cosas[c].Caben) {
+				continue
+			}
+			d := 0.0
+			if st.Donde >= 0 {
+				d = s.distancia(st.Donde, c)
+			}
+			if d < dist {
+				mejor, dist = c, d
+			}
+		}
+	}
+	if mejor < 0 {
+		s.irA(i, st.Donde)
+		return
+	}
+	s.irA(i, mejor)
+	st.ComeEn = mejor
+}
+
+// distancia es la distancia en metros entre dos cosas del lugar.
+func (s *Sistema) distancia(a, b int) float64 {
+	pa, pb := s.cosas[a].Posicion, s.cosas[b].Posicion
+	dx, dy, dz := pa[0]-pb[0], pa[1]-pb[1], pa[2]-pb[2]
+	return math.Sqrt(float64(float64(dx*dx)+float64(dy*dy)) + float64(dz*dz))
 }
 
 // irA lo deja en un sitio (o fuera), sin pedido pendiente.
@@ -526,6 +860,14 @@ func (s *Sistema) EnPalabras(p *comun.Pizarra) []EnteEnPalabras {
 			ep.Hace = e.Hace.Pide
 		case HaceFuera:
 			ep.Hace = e.Hace.Fuera
+		case HaceCome:
+			ep.Hace = e.Hace.Come
+		case HaceVisita:
+			ep.Hace = e.Hace.Visita
+		default:
+			if j := v(nombres.Hace) - HacePunto; j >= 0 && j < len(e.puntos) {
+				ep.Hace = e.puntos[j].Hace
+			}
 		}
 		if a := v(nombres.Ante); a >= 0 && a < len(s.entes) {
 			ep.Ante = s.entes[a].Nombre

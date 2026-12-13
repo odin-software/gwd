@@ -28,6 +28,10 @@ type Cosa struct {
 	Mira        float64    `json:"mira"`
 	Inclinacion float64    `json:"inclinacion"`
 	Tapa        []Tramo    `json:"tapa"`
+	// Desde el contrato del Demo 3: qué clase de cosa es ("mata", "sombra", "resguardo") y, de
+	// una mata, si está junto al agua (no baja de mojado). Los lugares de antes no los traen.
+	Clase       string `json:"clase,omitempty"`
+	JuntoAlAgua bool   `json:"junto_al_agua,omitempty"`
 }
 
 // Tramo es un pedazo del horizonte que tapa el sol por debajo de una altura.

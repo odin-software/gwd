@@ -26,7 +26,23 @@ type Config struct {
 	// Qué tan rápido seca, en "partes por hora" (1 es secarse del todo en una hora):
 	// base + sol * seno(altura del sol) * (1 - nubes) + viento * km/h + calor * grados sobre calor_desde.
 	Secado Secado `json:"secado"`
+
+	// La manera (A-0001): "repaso" (la de siempre, si falta) repasa las horas anteriores desde
+	// un ancla; "seguir" sigue desde su memoria (A-0009, a-0014), para cosas que secan en
+	// semanas, como el suelo de una mata del Demo 3.
+	Manera string `json:"manera,omitempty"`
+	// Lo mojado no baja de aquí (0 si falta). Una mata junto al agua tiene 1: no se seca nunca
+	// (regla 1 del Demo 3: es un número, no otra clase de planta).
+	NoBajaDe float64 `json:"no_baja_de,omitempty"`
+	// Solo con "seguir": qué tan mojada nace la cosa.
+	AlNacer float64 `json:"al_nacer,omitempty"`
 }
+
+// Las maneras de mojarse.
+const (
+	ManeraRepaso = "repaso"
+	ManeraSeguir = "seguir"
+)
 
 // Secado son los números de qué tan rápido seca una cosa.
 type Secado struct {
@@ -56,6 +72,14 @@ func (c Config) Validar() error {
 	if c.Secado.BasePorHora <= 0 {
 		return fmt.Errorf("mojarse: base_por_hora debe ser mayor que 0, o lo mojado nunca seca")
 	}
+	switch c.Manera {
+	case "", ManeraRepaso, ManeraSeguir:
+	default:
+		return fmt.Errorf("mojarse: manera %q no existe (hay repaso y seguir)", c.Manera)
+	}
+	if c.NoBajaDe < 0 || c.NoBajaDe > 1 || c.AlNacer < 0 || c.AlNacer > 1 {
+		return fmt.Errorf("mojarse: no_baja_de y al_nacer van de 0 a 1")
+	}
 	return nil
 }
 
@@ -81,7 +105,7 @@ func (c Config) Paso(m float64, e Entradas, dt float64) float64 {
 		minutos := cuentas.Tabla(c.Empaparse, e.Lluvia)
 		return math.Min(1, m+dt/minutos)
 	}
-	return math.Max(0, m-float64(c.Secado.porHora(e)*dt)/60)
+	return math.Max(c.NoBajaDe, m-float64(c.Secado.porHora(e)*dt)/60)
 }
 
 // SecadoPorHora dice qué parte se seca en una hora con esas entradas.
@@ -107,12 +131,26 @@ type Sistema struct {
 	valido        bool
 }
 
-// Nuevo arma el sistema para una cosa.
+// Nuevo arma el sistema para una cosa, con la manera de siempre (repaso).
 func Nuevo(cfg Config) (*Sistema, error) {
 	if err := cfg.Validar(); err != nil {
 		return nil, err
 	}
+	if cfg.Manera == ManeraSeguir {
+		return nil, fmt.Errorf("mojarse %s: la manera seguir se arma con Armar", cfg.Nombre)
+	}
 	return &Sistema{cfg: cfg}, nil
+}
+
+// Armar arma el sistema con la manera que diga la configuración.
+func Armar(cfg Config) (comun.Sistema, error) {
+	if cfg.Manera == ManeraSeguir {
+		if err := cfg.Validar(); err != nil {
+			return nil, err
+		}
+		return &QueSigue{cfg: cfg}, nil
+	}
+	return Nuevo(cfg)
 }
 
 func (s *Sistema) Nombre() string { return "mojarse: " + s.cfg.Nombre }
@@ -155,4 +193,35 @@ func floorDiv(a, b int64) int64 {
 		q--
 	}
 	return q
+}
+
+// ---- La manera "seguir" ----------------------------------------------------------------------
+
+// QueSigue es mojarse con memoria (A-0009): lo mojado de la cosa es memoria y sigue de un paso
+// al otro, sin ancla. Lee y deja lo mismo que la manera de siempre.
+type QueSigue struct{ cfg Config }
+
+func (s *QueSigue) Nombre() string     { return "mojarse: " + s.cfg.Nombre }
+func (s *QueSigue) Lee() []string      { return (&Sistema{}).Lee() }
+func (s *QueSigue) Deja() []string     { return []string{s.cfg.Dato} }
+func (s *QueSigue) Recuerda() []string { return []string{s.cfg.Dato} }
+
+// Escribir no hace nada: en un mundo vivo lo mojado lo deja Seguir.
+func (s *QueSigue) Escribir(*comun.Pizarra, comun.Pasado) {}
+
+// Nacer deja lo mojado con que nace la cosa.
+func (s *QueSigue) Nacer(p *comun.Pizarra) {
+	p.Valores[s.cfg.Dato] = math.Max(s.cfg.NoBajaDe, s.cfg.AlNacer)
+}
+
+// Seguir lleva lo mojado de desde a p.Instante, con pasos de paso_minutos, leyendo el cielo de
+// cada paso en el pasado.
+func (s *QueSigue) Seguir(p *comun.Pizarra, desde int64, pasado comun.Pasado) {
+	m := p.ValorO(s.cfg.Dato, s.cfg.NoBajaDe)
+	pasoMs := int64(math.Round(s.cfg.PasoMinutos * 60000))
+	for t := desde; t < p.Instante; t += pasoMs {
+		dt := min(pasoMs, p.Instante-t)
+		m = s.cfg.Paso(m, s.cfg.Leer(pasado(t)), float64(dt)/60000)
+	}
+	p.Valores[s.cfg.Dato] = m
 }
