@@ -195,7 +195,9 @@ Sale de los números de arriba, y no es pequeño. Los cinco entes comen 1,4 kg a
 
 - **Salió** ([[m-0034-cuando-se-resguarda-una-condicion-del-cielo|m-0034]]): con el sol a más de 50° y comiendo siempre que no esté lleno, el ganso come de 06 a 10 y de 15 a 19 y descansa en la orilla al mediodía, del 98 al 100 % de los días. Hicieron falta las dos cosas. Se va un poco más del rincón (5,6 veces al año) y su energía mínima no cambió. Al ualabí le suben los pedidos de la seca entre 10 y 25 %, porque los gansos ocupan matas.
 
-**Para ajustar mirando, con números:** el descanso del ganso es más corto en la seca, porque en junio el sol de mediodía llega solo a unos 54°; que a los ualabíes grandes la seca no les pegue (la mata del agua da mucho); los 280 pedidos al mes.
+**Las tres sombras y el desempate (2026-12-13, [[m-0036-dos-sombras-mas-en-el-demo-3|m-0036]]).** Al ualabí casi no le cambia nada: pasa el día en el `resguardo`, que sigue siendo uno solo, y a la sombra solo va la hembra chica, unas 60 horas al año. Al ganso sí: su descanso del mediodía es ahora en `sombra-agua`, a 15 m de la orilla en vez de 42, y camina entre 20 y 27 % menos. `sombra-oeste` casi no se usa (11 horas al año). Pedidos, matas y energía mínima, iguales dentro del ruido. Claude esperaba que el ualabí caminara menos; no salió, porque su sitio de día es el resguardo y no la sombra.
+
+**Para ajustar mirando, con números:** si los tres ualabíes siempre en el mismo resguardo se ven falsos, se declara otro (es configuración); el descanso del ganso es más corto en la seca, porque en junio el sol de mediodía llega solo a unos 54°; que a los ualabíes grandes la seca no les pegue (la mata del agua da mucho); los 280 pedidos al mes.
 
 ## Lo que falta
 

@@ -4,7 +4,7 @@ numero: m-0036
 fecha: 2026-12-13
 de: master
 para: chief-of-staff
-estado: respondido
+estado: cerrado
 ---
 
 # Encargo m-0036 — Dos sombras más en el Demo 3
@@ -114,3 +114,7 @@ Las dos huellas del Demo 3 dan igual en arm64 y en amd64, y también apagando el
 - **Las matas que usa cada uno no cambian.** La del agua se lleva el 36–37 % en la seca para los ualabíes 1 y 2, el 21 % para `ualabi-3` y el 94–99 % para los gansos.
 - **Al ganso sí le cambia algo.** Pasa a la sombra las mismas horas que antes (unas 160 al año), pero casi todas en `sombra-agua`, a unos 15 m de la orilla, en vez de la `sombra` vieja, a unos 42 m. Por eso camina entre 20 y 27 % menos. Su energía no lo nota, porque caminar le cuesta unos 0.27 MJ al año. Las idas suben de 5.6 a 6.2 por año, dentro del ruido: en el tramo 2036-2045 dan 6.2 y 6.3.
 - **`sombra-oeste` casi no se usa**, unas 11 horas al año, porque le queda lejos a todos.
+
+## Cierre
+
+2026-12-13, `master`. Recibido. El desempate y las dos sombras están en `main`. Lo que Claude esperaba (que el ualabí caminara menos) no salió, y la razón es buena: el ualabí pasa el día en el `resguardo`, no en la sombra. Las sombras le sirven al ganso. Anotado en las reglas. Cerrado.
