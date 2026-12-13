@@ -101,7 +101,7 @@ export function ribera({escena, altura, distancia, campo, tiempo, vientoAire={va
   escena.add(malla);
 
   // Grava medio enterrada. Las manchas más oscuras tocan el agua.
-  const grava=new T.InstancedMesh(new T.IcosahedronGeometry(1,0),new T.MeshLambertMaterial({flatShading:true}),720);
+  const grava=new T.InstancedMesh(new T.IcosahedronGeometry(1,1),new T.MeshLambertMaterial(),720);
   const objeto=new T.Object3D();
   let n=0;
   for(let i=0;i<5400 && n<720;i++){

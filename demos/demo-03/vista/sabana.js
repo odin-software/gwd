@@ -64,8 +64,9 @@ export function sabana({escena, altura, distancia, campo, tiempo, viento={value:
   }
   for (const [tipo, datos] of grupos.entries()) {
     if (!datos.length) continue;
-    const puntos = [], colores = [], indices = [];
-    function vertice(x,y,z,c) {
+    const puntos = [], colores = [], indices = [], nervios=[];
+    function vertice(x,y,z,c,lado=0) {
+      nervios.push(lado);
       puntos.push(x,y,z);
       colores.push(c.r,c.g,c.b);
     }
@@ -73,10 +74,10 @@ export function sabana({escena, altura, distancia, campo, tiempo, viento={value:
     function hoja(x,y,z,w,tono,punta) {
       const k = puntos.length/3;
       const base = new T.Color(.31,.25,.22);
-      vertice(-w,0,0,base);
-      vertice(w,0,0,base);
-      vertice(x*.32-w*.67,y*.62,z*.32,tono);
-      vertice(x*.32+w*.67,y*.62,z*.32,tono);
+      vertice(-w,0,0,base,-1);
+      vertice(w,0,0,base,1);
+      vertice(x*.32-w*.67,y*.62,z*.32,tono,-1);
+      vertice(x*.32+w*.67,y*.62,z*.32,tono,1);
       vertice(x,y,z,punta);
       indices.push(k,k+1,k+2,k+2,k+1,k+3,k+2,k+3,k+4);
     }
@@ -99,27 +100,35 @@ export function sabana({escena, altura, distancia, campo, tiempo, viento={value:
         indices.push(k,k+1,k+2,k+1,k+2,k+3);
       }
     }
-    const g = new T.InstancedBufferGeometry();
-    g.setAttribute('position',new T.Float32BufferAttribute(puntos,3));
-    g.setAttribute('color',new T.Float32BufferAttribute(colores,3));
-    g.setIndex(indices);
-    const buffer = new T.InstancedInterleavedBuffer(new Float32Array(datos),9);
-    for (const [i,nombre] of ['raiz','forma','pigmento'].entries())
-      g.setAttribute(nombre,new T.InterleavedBufferAttribute(buffer,3,i*3));
-    g.instanceCount = datos.length/9;
-
+    // Compartir las hojas entre sectores. Acotar por las raíces reales,
+    // porque la posición de cada planta se calcula en el sombreador.
+    const posicion=new T.Float32BufferAttribute(puntos,3);
+    const tono=new T.Float32BufferAttribute(colores,3);
+    const borde=new T.Float32BufferAttribute(nervios,1);
+    const indice=new T.Uint16BufferAttribute(indices,1);
+    const sectores=new Map(), punto=new T.Vector3();
+    for(let i=0;i<datos.length;i+=9){
+      punto.fromArray(datos,i);
+      const id=Math.floor(punto.x/14)+32*Math.floor(punto.z/14);
+      if(!sectores.has(id))sectores.set(id,{filas:[],caja:new T.Box3()});
+      const sector=sectores.get(id);
+      sector.caja.expandByPoint(punto);
+      for(let j=0;j<9;j++)sector.filas.push(datos[i+j]);
+    }
     const mat = new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide});
     mat.onBeforeCompile = shader => {
       shader.uniforms.relojPasto = tiempo;
       shader.uniforms.viento = viento;
       shader.uniforms.amplitudPasto = amplitudPasto;
       shader.vertexShader = `
+        attribute float borde; varying float lado;
         uniform vec2 viento; uniform float relojPasto, amplitudPasto;
         attribute vec3 raiz, forma, pigmento;
       ` + shader.vertexShader
         .replace('#include <color_vertex>', '#include <color_vertex>\n vColor.rgb *= pigmento;')
         .replace('#include <defaultnormal_vertex>', 'vec3 transformedNormal = normalMatrix * vec3(0.,1.,0.);')
         .replace('#include <begin_vertex>', `
+          lado=borde;
           vec3 transformed = raiz + position * forma.yxy;
           float onda = sin(raiz.x*.86 + raiz.z*.53 - relojPasto*1.46);
           float brisa = .047*onda + .018*sin(raiz.z*2.1 - relojPasto*2.22);
@@ -127,14 +136,33 @@ export function sabana({escena, altura, distancia, campo, tiempo, viento={value:
           transformed.xz += viento * forma.x * position.y * position.y * amplitudPasto * (.043 + brisa);
           transformed.z += forma.z * position.x * forma.y;
         `);
-      shader.fragmentShader = shader.fragmentShader.replace('#include <normal_fragment_begin>',
+      shader.fragmentShader = 'varying float lado;\n'+shader.fragmentShader.replace(
+        '#include <color_fragment>',`
+          #include <color_fragment>
+          // La nervadura se funde con la hoja al alejarse.
+          float trazo=1.-smoothstep(.055,.28,fwidth(lado));
+          float vena=1.-smoothstep(.008,.105,abs(lado));
+          diffuseColor.rgb*=1.+trazo*(.13*lado+.19*vena-.055);
+        `).replace('#include <normal_fragment_begin>',
         '#include <normal_fragment_begin>\n normal *= faceDirection;');
     };
-    reservas?.conectar(g,mat,true);
-    const malla = new T.Mesh(g,mat);
-    malla.name = 'Pastizal ' + tipo;
-    malla.frustumCulled = false;
-    malla.receiveShadow = true;
-    escena.add(malla);
+    for(const {filas,caja} of sectores.values()){
+      const g=new T.InstancedBufferGeometry();
+      g.setAttribute('position',posicion);
+      g.setAttribute('color',tono);
+      g.setAttribute('borde',borde);
+      g.setIndex(indice);
+      const buffer=new T.InstancedInterleavedBuffer(new Float32Array(filas),9);
+      for(const [i,nombre] of ['raiz','forma','pigmento'].entries())
+        g.setAttribute(nombre,new T.InterleavedBufferAttribute(buffer,3,i*3));
+      g.instanceCount=filas.length/9;
+      g.boundingSphere=caja.getBoundingSphere(new T.Sphere());
+      g.boundingSphere.radius+=3.5;
+      reservas?.conectar(g,mat,true);
+      const malla=new T.Mesh(g,mat);
+      malla.name='Pastizal '+tipo;
+      malla.receiveShadow=true;
+      escena.add(malla);
+    }
   }
 }

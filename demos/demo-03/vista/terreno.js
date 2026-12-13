@@ -90,13 +90,17 @@ export function charca(escena,tiempo){
       }
       void main(){
         vec2 u=p.xz;
-        float ola=ruido(u*vec2(2.,26.)+vec2(t*.31,t*.75))-.5;
+        // Romper las bandas largas del reflejo con ondas de distinta escala.
+        float giro=ruido(u*3.7+vec2(.12*t,.19*t))-.5;
+        float ola=ruido(u*vec2(4.7,26.)+vec2(t*.31,t*.75+giro*1.5))-.5;
+        float filo=ruido(u*vec2(15.,87.)+vec2(-.48*t,1.4*t)+giro*2.)-.5;
         float m=ruido(u*vec2(.7,8.)+vec2(-t*.19,t*.43))-.5;
         vec3 imagen=texture2D(mapa,vec2(uvPantalla.x,1.-uvPantalla.y)+vec2(.0016,.009)*(ola+m)).rgb;
         float sol=exp(-pow(abs(p.x-reflejo)*.41,2.));
         vec3 color=mix(vec3(.037,.135,.159),vec3(.58,.46,.28),sol*.76+.10+m*.19);
         color=mix(color,imagen,.18+.35*sol);
-        color+=vec3(1.,.79,.39)*(smoothstep(.28,.5,ola+m*.53)*(.11+sol*.95));
+        color*=1.+.13*ola+.055*filo;
+        color+=vec3(1.,.84,.54)*smoothstep(.26,.59,ola+m*.38+filo*.57)*(.09+sol*.7);
         if(lluvia>0.){
           vec2 celda=u*4.1;
           float fase=t*1.84+rand(floor(celda));

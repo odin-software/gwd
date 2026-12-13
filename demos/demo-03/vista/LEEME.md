@@ -13,7 +13,7 @@ El rincón del borde de Fogg Dam (encuadre aprobado en `vault/visual/demo-03/enc
 
 ## Seguir un animal en el taller
 
-Elige un nombre en **Seguir animal** o toca al animal en la escena. Gira y acerca con el ratón o con dos dedos. **Despejar** aparta visualmente el pasto delante del animal sin cambiar sus reservas ni sus sombras. **Datos** muestra el panel. **Volver** o Escape recuperan la cámara anterior. Si el animal sale del lugar, la cámara vuelve sola.
+Elige un nombre en el selector del Mirador o toca al animal en la escena. Gira y acerca con el ratón o con dos dedos. **Despejar** aparta visualmente el pasto delante del animal sin cambiar sus reservas ni sus sombras. **Datos** muestra el panel. **Volver** o Escape recuperan la cámara anterior. Si el animal sale del lugar, la cámara vuelve sola.
 
 Para abrir directamente un seguimiento local, usa por ejemplo `?seguir=ualabi-1`. La selección y el encuadre son propios de cada navegador. La cámara sigue las posiciones que la vista interpola entre sitios. El contrato no aporta la trayectoria exacta. El modelo `ualabi.js` se comparte con los estudios de paisaje y de movimiento.
 
@@ -26,3 +26,9 @@ El taller con `?estudio=alba` ofrece escenas de ejemplo en el navegador. Se pued
 - `luz.js` interpreta altura y rumbo del sol y la luna, fase lunar y nubosidad. La exposición de noche se eligió para poder observar a los animales.
 - `clima.js` dibuja la lluvia local y tiñe el terreno de cada mata con sus reservas y humedad. La precipitación mueve el reflejo sin cambiar la extensión de la charca. La dirección del viento se suaviza al llegar a copas, tallos y lluvia.
 - El seguimiento muestra la energía y marca el agotamiento según los datos del ente. Los tonos de los tres ualabíes se mantienen por nombre. El paso cansado, el gesto y la despedida del ganso son elecciones de la vista.
+
+## Ver el conjunto
+
+En el taller, **Grupo** encuadra una vez a los animales presentes. Se abre con `?seguir=grupo` o `?estudio=dia&seguir=grupo`. El encuadre cambia en vertical y al cambiar la escena de estudio. No persigue a cada animal. Desde Grupo, toca uno para seguirlo y usa **Volver** para recuperar la vista de grupo. Otro toque en **Volver** restaura el Mirador.
+
+El altavoz del taller habilita una prueba de viento y lluvia con Web Audio, apagada al entrar. Sintetiza ambas capas según el viento y la lluvia que comunica el mundo. No reproduce voces de animales.

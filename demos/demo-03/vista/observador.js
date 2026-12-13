@@ -18,6 +18,7 @@ export function observador(camara, controles, entes, pasto) {
   const canvas = controles.domElement;
   const foco = new THREE.Vector3(), anterior = new THREE.Vector3();
   const opciones = new Map();
+  let desdeGrupo=false;
   let elegido = null, origen = null, inicio = null;
   $('observador').hidden = false;
   const solicitado = new URLSearchParams(location.search).get('seguir');
@@ -30,32 +31,80 @@ export function observador(camara, controles, entes, pasto) {
   datos(!$('caja').hidden);
   botonDatos.onclick = () => datos($('caja').hidden);
 
+  // Encuadrar juntos los puestos visibles una vez. No arrastrar la cámara
+  // cada vez que un animal se mueve, ni cambiar la escala de los modelos.
+  function encuadrar(){
+    const limites=new THREE.Box3();
+    for(const v of entes.values()){
+      if(v.meta&&v.malla.visible)limites.expandByPoint(v.malla.position);
+    }
+    if(limites.isEmpty())return cambiar('');
+    const tam=limites.getSize(new THREE.Vector3());
+    const aspecto=camara.right/camara.top;
+    const lateral=aspecto<.85&&tam.x>tam.z;
+    const ancho=lateral?tam.z:tam.x;
+    const fondo=lateral?tam.x:tam.z;
+    const vertical=aspecto<.85;
+    const seno=vertical ? .81 : .52;
+    const arriba=Math.min(.39,($('prueba').hidden?72:122)/innerHeight);
+    const alto=Math.max(7,(ancho+3.5)/aspecto,(fondo*seno+tam.y+3)/(1-arriba));
+    const margen=alto*arriba/(2*seno);
+    limites.getCenter(controles.target);
+    // Reservar aire para los controles en el borde superior.
+    if(lateral)controles.target.x+=margen;
+    else controles.target.z-=margen;
+    controles.minZoom=.25;
+    camara.position.set(lateral?-1:0,0,lateral?0:1).multiplyScalar(Math.sqrt(1-seno*seno));
+    camara.position.y=seno;
+    camara.position.multiplyScalar(Math.max(75,alto)).add(controles.target);
+    camara.zoom=2*camara.top/(alto*1.09);
+    camara.updateProjectionMatrix();
+    controles.update();
+  }
   function cambiar(nombre) {
     const v = entes.get(nombre);
     pendiente = null;
-    if (!v?.malla.visible || !v.meta) {
+    const grupo=nombre==='grupo';
+    if (!grupo&&(!v?.malla.visible || !v.meta)) {
       if (origen) {
         camara.position.copy(origen.ojo);
         camara.zoom=origen.zoom;
         controles.target.copy(origen.centro);
         controles.enablePan = origen.pan;
+        controles.minZoom=origen.minZoom;
         controles.minDistance = origen.min;
         controles.maxDistance = origen.max;
         controles.maxPolarAngle = origen.polar;
         datos(origen.datos);
       }
       origen = elegido = null;
+      desdeGrupo=false;
       selector.value = '';
       pasto.despejar(null);
     } else {
       if (!origen) {
-        origen = {zoom:camara.zoom, ojo: camara.position.clone(), centro: controles.target.clone(), datos: !$('caja').hidden,
+        origen = {minZoom:controles.minZoom,zoom:camara.zoom, ojo: camara.position.clone(), centro: controles.target.clone(), datos: !$('caja').hidden,
           pan: controles.enablePan, min: controles.minDistance, max: controles.maxDistance, polar: controles.maxPolarAngle};
         datos(false);
+      }
+      if(grupo){
+        elegido=null;
+        desdeGrupo=true;
+        pasto.despejar(null);
+        selector.value=nombre;
+        controles.enablePan=true;
+        controles.maxDistance=origen.max;
+        controles.minDistance=origen.min;
+        controles.maxPolarAngle=origen.polar;
+        despejar.hidden=true;
+        volver.hidden=false;
+        indicar();
+        return encuadrar();
       }
       elegido = v;
       selector.value = nombre;
       controles.enablePan = false;
+      controles.minZoom=origen.minZoom;
       controles.minDistance = 1.25;
       controles.maxDistance = 18;
       controles.maxPolarAngle = Math.PI * .48;
@@ -108,16 +157,25 @@ export function observador(camara, controles, entes, pasto) {
       if(op.text!==titulo)op.text=titulo;
     }
     indicar();
+    if (pendiente==='grupo')cambiar('grupo');
     if (pendiente && entes.get(pendiente)?.meta && entes.get(pendiente)?.malla.visible) cambiar(pendiente);
     actualizar();
   }
+  function reajustar(){
+    if(selector.value==='grupo')encuadrar();
+  }
+  $('ensayo').addEventListener('change',()=>requestAnimationFrame(reajustar));
+  window.addEventListener('resize',()=>requestAnimationFrame(()=>{
+    if(elegido)cambiar(selector.value);
+    else reajustar();
+  }));
   selector.onchange = () => cambiar(selector.value);
-  volver.onclick = () => cambiar('');
+  volver.onclick = () => cambiar(desdeGrupo&&elegido?'grupo':'');
   despejar.onclick = () => {
     despejar.setAttribute('aria-pressed', despejar.getAttribute('aria-pressed') !== 'true');
     actualizar();
   };
-  window.addEventListener('keydown', e => { if (e.key === 'Escape' && elegido) cambiar(''); });
+  window.addEventListener('keydown', e => { if (e.key === 'Escape' && origen) volver.click(); });
   // Dar un margen de toque a las siluetas pequeñas sin confundir el giro con un clic.
   canvas.addEventListener('pointerdown', e => {
     inicio = e.isPrimary && e.button === 0 ? {x:e.clientX, y:e.clientY} : null;

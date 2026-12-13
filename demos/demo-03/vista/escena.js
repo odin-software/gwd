@@ -17,12 +17,15 @@ function cobertura(zona) {
   const indices = new Map(zona.matas.map((c,i)=>[c.nombre,i+1]));
   const valores = Array.from({length:indices.size+1},()=>new THREE.Vector2(1,0));
   const foco = new THREE.Vector4();
+  const conectados=new WeakSet();
   function conectar(g,mat,instancias) {
     const raices = g.attributes.raiz;
     const codigos = new Float32Array(raices.count);
     for (let i=0;i<raices.count;i++) codigos[i]=zona.id(raices.getX(i),raices.getZ(i));
     const Atributo = instancias ? THREE.InstancedBufferAttribute : THREE.BufferAttribute;
     g.setAttribute('zona',new Atributo(codigos,1));
+    if(conectados.has(mat))return;
+    conectados.add(mat);
     const original=mat.onBeforeCompile;
     mat.customProgramCacheKey=()=>instancias?'sabana-viva':'ribera-viva';
     mat.onBeforeCompile=sh=>{

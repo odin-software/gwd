@@ -1,6 +1,7 @@
 // La vista del Demo 3: el rincón de Fogg Dam con la simulación viva (estado y flujo, servidos por
 // gwd en /demos/demo-3/). El pasto sale de `verde` y `seco` de cada mata; los entes se ponen en la
 // cosa donde están (`donde`).
+import { ambiente } from './ambiente.js';
 import { iluminar } from './luz.js';
 
 import { observador } from './observador.js';
@@ -54,6 +55,7 @@ let luz;
 // Los entes: uno por nombre; caminan al sitio de su cosa.
 const entes = new Map();
 if (ensayo || P.get('panel') === '0') $('caja').hidden = true;
+const escuchar=local?ambiente($('sonido')):null;
 const seguimiento = local ? observador(camara, controles, entes, pasto) : null;
 function desvanecer(v,opacidad){
   v.malla.traverse(o=>{
@@ -128,6 +130,7 @@ function seguir(m) {
   if (!m.datos) return;
   ultimo = m.datos;
   for (const c of ultimo.cosas) if (c.verde !== undefined) pasto.poner(c.nombre, c.verde, c.seco);
+  escuchar?.(ultimo);
   pintarSuelo(ultimo.cosas);
   luz=iluminar(hemi,sol,escena,ultimo);
   ponerEntes(ultimo);
