@@ -11,4 +11,4 @@ Por el camino apareció un tropiezo: three.js guardaba un solo programa para las
 ![[ventanas-a-tamano-real.jpg]]
 *Arriba, antes; abajo, después (16:00).*
 
-**Estado:** por ver con Kendry.
+**Estado:** aprobado (Kendry, 2026-12-12: "si, aprobados").

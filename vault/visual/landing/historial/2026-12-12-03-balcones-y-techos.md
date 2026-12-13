@@ -13,4 +13,4 @@
 ![[balcones-y-techos.jpg]]
 *Arriba, con las ventanas a tamaño real; abajo, con balcones y techos (16:00).*
 
-**Estado:** por ver con Kendry.
+**Estado:** aprobado (Kendry, 2026-12-12: "si, aprobados").

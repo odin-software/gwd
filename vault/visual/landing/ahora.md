@@ -8,9 +8,11 @@ Encargo [[m-0025-la-noche-se-ve-y-la-pagina-dice-menos|m-0025]], de [[d-0034-un-
 - La palma, el repello y el mojado, la ropa, el tinaco y las matas (historial del 11 y el 12).
 - **El crepúsculo y la noche se quedan como están** (Kendry, 2026-12-12: "con lo del crepusculo, yo creo que eso esta bien"). El plan de abajo queda guardado por si se retoma.
 
-## Ahora: los edificios
+- **Los edificios**: ventanas a tamaño real, balcones corridos y techos de torre (Kendry, 2026-12-12: "si, aprobados"). El color de las fachadas quedó como estaba.
 
-Kendry, 2026-12-12: lo último de la landing antes de pasar al Demo 3 es "que los edificios se pulan un poquito".
+## Ahora: el mar
+
+Kendry, 2026-12-12: "tal vez le podemos dar un toquesito al mar". Es lo último de la landing antes del Demo 3.
 
 ## Guardado: el atardecer y la noche
 
