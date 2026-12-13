@@ -202,10 +202,14 @@ func (s *Servidor) cerrarYa() {
 
 // ---- La memoria ---------------------------------------------------------------------------
 
-// Archivo es lo que se guarda: la memoria del mundo y, para local, cómo estaba el reloj.
+// Archivo es lo que se guarda: el nacimiento con el que nació el mundo, su memoria y, para
+// local, cómo estaba el reloj.
 type Archivo struct {
-	Reloj   *RelojGuardado `json:"reloj,omitempty"`
-	Memoria mundo.Memoria  `json:"memoria"`
+	// Nacimiento es el de la configuración cuando el mundo nació (a-0015). Una memoria de antes de
+	// a-0015 no lo trae: se toma como si tuviera el de la configuración.
+	Nacimiento string         `json:"nacimiento,omitempty"`
+	Reloj      *RelojGuardado `json:"reloj,omitempty"`
+	Memoria    mundo.Memoria  `json:"memoria"`
 }
 
 // RelojGuardado es el reloj del taller como quedó.
@@ -216,7 +220,7 @@ type RelojGuardado struct {
 }
 
 func (s *Servidor) memoria() ([]byte, error) {
-	a := Archivo{Memoria: s.vivo.Memoria()}
+	a := Archivo{Nacimiento: s.mundo.Demo.Nacimiento, Memoria: s.vivo.Memoria()}
 	if s.local {
 		inst, ritmo, pausado := s.reloj.Estado()
 		a.Reloj = &RelojGuardado{Instante: inst, Ritmo: ritmo, Pausado: pausado}
@@ -248,6 +252,10 @@ func LeerArchivo(b []byte) (Archivo, error) {
 // Arrancar arma el mundo vivo desde un archivo de memoria (b), o lo hace nacer si b es nil. En
 // local, el reloj sigue desde donde quedó; en público, el reloj es la hora real. Da avisos de lo
 // que quedó sin usar. Si la memoria no se puede leer, da error y no toca nada.
+//
+// Si la memoria nació con otro nacimiento que el de la configuración, el mundo renace en el
+// instante del reloj, como con la orden renacer, y lo dice en los avisos (a-0015): es una orden
+// escrita en la configuración, no una memoria dañada. Aun así, la memoria tiene que leerse bien.
 func Arrancar(m *armar.Mundo, b []byte, r *taller.Reloj, local bool) (*mundo.Vivo, []string, error) {
 	v, err := m.Vivo()
 	if err != nil {
@@ -261,14 +269,19 @@ func Arrancar(m *armar.Mundo, b []byte, r *taller.Reloj, local bool) (*mundo.Viv
 	if err != nil {
 		return nil, nil, fmt.Errorf("memoria dañada: %w", err)
 	}
-	avisos, err := v.Recordar(a.Memoria)
-	if err != nil {
-		return nil, nil, fmt.Errorf("memoria dañada: %w", err)
-	}
 	if local && a.Reloj != nil {
 		if err := r.Fijar(a.Reloj.Instante, a.Reloj.Ritmo, a.Reloj.Pausado); err != nil {
 			return nil, nil, fmt.Errorf("memoria dañada: %w", err)
 		}
+	}
+	if a.Nacimiento != "" && a.Nacimiento != m.Demo.Nacimiento {
+		v.Nacer(r.Instante())
+		return v, []string{fmt.Sprintf("renace: la configuración dice nacimiento %q y la memoria nació con %q",
+			m.Demo.Nacimiento, a.Nacimiento)}, nil
+	}
+	avisos, err := v.Recordar(a.Memoria)
+	if err != nil {
+		return nil, nil, fmt.Errorf("memoria dañada: %w", err)
 	}
 	return v, avisos, nil
 }

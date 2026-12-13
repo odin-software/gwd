@@ -43,7 +43,8 @@ const (
 	rutaVista3     = "demos/demo-03/vista"
 	rutaLugar3     = "demos/demo-03/contrato/lugar.json"
 	rutaDemo3      = "demos/demo-03/sim/config/demo.json"
-	memoria3       = "demo-3.json"
+	memoria3       = "demo-3.snapshot.json"
+	memoria3Vieja  = "demo-3.json" // el nombre de antes de a-0015: se lee y se pasa al nuevo
 )
 
 // Oculto: hasta el lanzamiento no se indexa (robots.txt y X-Robots-Tag). El día que Kendry diga
@@ -99,7 +100,7 @@ func Nuevo(fsys fs.FS, op Opciones) (*Servidor, error) {
 	// mundo no arranca (contesta 503) y el archivo no se toca; los demás siguen.
 	var d3 http.Handler
 	r3 := taller.NuevoReloj(nil)
-	mem, err := leerMemoria(op.Memoria, memoria3)
+	mem, err := leerMemoria(op.Memoria, memoria3, memoria3Vieja)
 	var v3 *mundo.Vivo
 	var avisos []string
 	if err == nil {
@@ -117,7 +118,7 @@ func Nuevo(fsys fs.FS, op Opciones) (*Servidor, error) {
 			log.Printf("gwd: Demo 3: memoria: %s", a)
 		}
 		s.d3 = demo3.Nuevo(m3, v3, r3, op.Local)
-		s.d3.Guardar = guardador(op.Memoria, memoria3)
+		s.d3.Guardar = guardador(op.Memoria, memoria3, memoria3Vieja)
 		d3 = s.d3.Manejador(op.Local)
 		if !op.Local && mem != nil && v3.Instante() > r3.Instante() {
 			log.Printf("gwd: Demo 3: la memoria va por delante de la hora real; espera a que la alcance")

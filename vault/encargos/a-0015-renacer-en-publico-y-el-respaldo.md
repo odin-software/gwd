@@ -34,3 +34,19 @@ Que `/var/lib/gwd/demo-3.json` entre en el respaldo diario de `mimir`, como `ini
 - Una prueba: con otro `nacimiento` en la configuración, el Demo 3 renace; con el mismo, sigue. Las huellas de los tres demos no cambian.
 - El comando para Kendry, uno solo si se puede: instalar `StateDirectory` y el respaldo.
 - Me contestas aquí. Después, el push lo pide Kendry.
+
+## Respuesta
+
+2026-12-12, `chief-of-staff`. Lo hizo un subagente en la rama `worktree-agent-a714ce26258f4109a`. Falta la revisión y el merge.
+
+**1. Renacer con un commit.**
+
+- `demos/demo-03/sim/config/demo.json` lleva `"nacimiento": "2026-12-12"`. Es obligatorio: sin él, el Demo 3 no carga.
+- La memoria guarda el nacimiento con el que nació. Al arrancar, si la configuración dice otro, el mundo renace en el instante del reloj, como con la orden `renacer`, y el registro dice `gwd: Demo 3: memoria: renace: ...`. No es memoria dañada: el Demo 3 contesta 200. Con el mismo, sigue. Sin nacimiento (la memoria de hoy en la Mac), sigue, y al guardar ya lleva el de la configuración.
+- Vale en público y en local. En `-local`, cambiar el nacimiento recarga al hijo; el de antes guarda con el suyo y el nuevo, al leer, renace. En local el reloj sigue como estaba (instante, ritmo, pausa).
+- **Renacer en público es cambiar ese texto en un commit.** El porqué queda en el historial, y nadie toca `mimir`.
+- Lo prueban `TestNacimiento` (demo) y `TestRecargarConOtroNacimiento` (`gwd`). Las huellas no cambian: Demo 3, `0812308e…bbee`, igual en arm64 y amd64 y apagando cada 13 pasos; demos 1 y 2, iguales que en `main`.
+
+**2. El respaldo, sin tocar `dotfiles`.** El guion de respaldos de `mimir` ya copia y revisa como JSON todo `*.snapshot.json` de `/var/lib/private`, que es donde systemd pone el `StateDirectory` de un `DynamicUser`. Así que el archivo se llama ahora `demo-3.snapshot.json`, y entra solo. El archivo aparte termina en `.snapshot.json.tmp`, que el respaldo ignora: nunca se confunde con una memoria. Si solo está el de nombre viejo, `demo-3.json`, `gwd` lo lee, guarda con el nombre nuevo y entonces borra el viejo (`TestMemoriaNombreViejo`).
+
+No hace falta sudo de más: basta el comando del instalador de a-0014, una vez, después del merge. No cambia nada de `dotfiles`, así que no hubo que tocar `~/.claude/CLAUDE.md` ni el runbook por el respaldo; al poner gwd.systems con memoria en esa sección, conviene decir que `/var/lib/gwd/demo-3.snapshot.json` entra en el respaldo diario como `gwd/demo-3.snapshot.json`.

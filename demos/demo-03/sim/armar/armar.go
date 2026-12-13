@@ -26,9 +26,13 @@ import (
 
 // Demo es el archivo de arriba (config/demo.json): dónde están los demás.
 type Demo struct {
-	Nota  string `json:"nota,omitempty"`
-	Mundo string `json:"mundo"`
-	Lugar string `json:"lugar"`
+	Nota string `json:"nota,omitempty"`
+	// Nacimiento es un texto corto que no cambia mientras el mundo vive (a-0015). La memoria
+	// guarda el nacimiento con el que nació; si al arrancar el de aquí es otro, el mundo renace.
+	// Renacer en público es cambiarlo en un commit.
+	Nacimiento string `json:"nacimiento"`
+	Mundo      string `json:"mundo"`
+	Lugar      string `json:"lugar"`
 	// Cada cuántos minutos da un paso el mundo vivo (y decide cada ente).
 	PasoMinutos float64 `json:"paso_minutos"`
 	Calor       string  `json:"calor"`
@@ -88,6 +92,9 @@ func CargarDe(fsys fs.FS, rutaDemo string) (*Mundo, error) {
 	var d Demo
 	if err := mundo.LeerJSONDe(fsys, rutaDemo, &d); err != nil {
 		return nil, err
+	}
+	if d.Nacimiento == "" || len(d.Nacimiento) > 64 {
+		return nil, fmt.Errorf("%s: nacimiento es un texto corto, de 1 a 64 letras", rutaDemo)
 	}
 	if d.PasoMinutos <= 0 || d.PasoMinutos > 60 {
 		return nil, fmt.Errorf("%s: paso_minutos va de más de 0 a 60", rutaDemo)
