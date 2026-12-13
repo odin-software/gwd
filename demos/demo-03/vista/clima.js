@@ -2,9 +2,10 @@ import * as T from 'three';
 
 // Colorear cada vértice desde su tono original. El barro conserva la
 // humedad de su propia mata cuando deja de llover.
-export function humedad(piso,zona){
+export function cubiertaDelSuelo(piso,zona){
   const {position,color}=piso.geometry.attributes;
   const original=color.array.slice();
+  const tierra=new T.Color('#b6875d');
   const grupos=new Map(zona.matas.map(c=>[c.nombre,{vertices:[],ultimo:-1}]));
   for(let i=0;i<position.count;i++){
     const id=zona.id(position.getX(i),position.getZ(i));
@@ -13,10 +14,17 @@ export function humedad(piso,zona){
   return cosas=>{
     for(const c of cosas){
       const grupo=grupos.get(c.nombre);
-      if(!grupo||grupo.ultimo===c.mojado)continue;
+      if(!grupo||(grupo.ultimo===c.mojado && grupo.total===c.verde+c.seco))continue;
       const agua=grupo.ultimo=c.mojado;
+      grupo.total=c.verde+c.seco;
+      const claro=.84*(1-T.MathUtils.smoothstep(grupo.total,0,.56));
       for(const i of grupo.vertices){
-        color.setXYZ(i,original[i*3]*(1-.42*agua),original[i*3+1]*(1-.32*agua),original[i*3+2]*(1-.23*agua));
+        const r=original[i*3],g=original[i*3+1],b=original[i*3+2];
+        const grano=.54+.85*r+g;
+        color.setXYZ(i,
+          T.MathUtils.lerp(r,tierra.r*grano,claro)*(1-.42*agua),
+          T.MathUtils.lerp(g,tierra.g*grano,claro)*(1-.32*agua),
+          T.MathUtils.lerp(b,tierra.b*grano,claro)*(1-.23*agua));
       }
       color.needsUpdate=true;
     }

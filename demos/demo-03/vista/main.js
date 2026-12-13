@@ -39,7 +39,7 @@ controles.target.copy(MIRA);
 controles.enabled = local; // en público, solo la vista entera
 controles.update();
 
-const { pasto, sitioDe, actualizar, altura, apoyar, mojar } = crearRincon(escena, lugar, { densidad: THREE.MathUtils.clamp(Number(P.get('densidad') || 11) || 11, .1, 44) });
+const { pasto, sitioDe, actualizar, altura, apoyar, pintarSuelo } = crearRincon(escena, lugar, { densidad: THREE.MathUtils.clamp(Number(P.get('densidad') || 11) || 11, .1, 44) });
 
 const hemi = new THREE.HemisphereLight('#c8daf0', '#6a5a48', 0.9); escena.add(hemi);
 const sol = new THREE.DirectionalLight('#fff3df', 2.6);
@@ -96,7 +96,7 @@ function seguir(m) {
   if (!m.datos) return;
   ultimo = m.datos;
   for (const c of ultimo.cosas) if (c.verde !== undefined) pasto.poner(c.nombre, c.verde, c.seco);
-  mojar(ultimo.cosas);
+  pintarSuelo(ultimo.cosas);
   luz=iluminar(hemi,sol,escena,ultimo);
   ponerEntes(ultimo);
   texto();
