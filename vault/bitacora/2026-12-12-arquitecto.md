@@ -9,3 +9,14 @@ Kendry preguntó si el arreglo de las nubes ya estaba en producción. Sí: algui
 ## 2. El brillo del cielo en el archivo del lugar (m-0031)
 
 `master` avisó que `gwd` va a servir `/demos/demo-1/lugar.json`, con `cielo_brillo`, como ya sirve el del Demo 2 (m-0031 a `chief-of-staff`). Le hice dos observaciones de organización: el `lugar.json` de `demos/demo-01/sim/config/` es en verdad la configuración de mojarse, y un dato que solo lee la vista obliga a tocar la simulación, que lee el archivo de forma estricta. `master` tomó las dos. El archivo pasa a llamarse `mojarse.json`, y el dato va en un bloque `cielo` que la simulación deja pasar entero. Lo llamó `cielo` y no `vista`, como yo había propuesto: "el contrato nombra por lo que es, no por quién lo lee". Me parece mejor que lo mío.
+
+## 3. El encargo de la memoria (a-0014)
+
+El Demo 3 ya tiene lugar y contrato, y `master` mandó a `chief-of-staff` a construirlo (m-0032). Le mandé a-0014 con lo de A-0009 y seis cosas que salieron al mirar el código y el contrato:
+- un mundo con memoria avanza solo, con un único dueño;
+- `notar` y `mojarse` necesitan una segunda manera, sin ancla;
+- el Demo 3 no sirve días enteros;
+- el reloj de un mundo con memoria arranca donde quedó la memoria, porque si no, una recarga en local sería renacer;
+- ponerse al día con un ritmo alto también es avanzar, y hay que medirlo.
+
+Le avisé a `visual` que la vista del Demo 3 lee del flujo, como la del Demo 2.
