@@ -199,6 +199,15 @@ Sale de los números de arriba, y no es pequeño. Los cinco entes comen 1,4 kg a
 
 **Para ajustar mirando, con números:** si los tres ualabíes siempre en el mismo resguardo se ven falsos, se declara otro (es configuración); el descanso del ganso es más corto en la seca, porque en junio el sol de mediodía llega solo a unos 54°; que a los ualabíes grandes la seca no les pegue (la mata del agua da mucho); los 280 pedidos al mes.
 
+### Contra la realidad (2026-12-13)
+
+Kendry: "En la sim, estamos viendo un comportamiento que se equivale a la realidad?". Claude comparó con [[la-sabana-de-darwin|La sabana de Darwin]].
+
+- **Coincide:** el ualabí come de noche y pasa el día resguardado; el ganso come al amanecer y al atardecer (conseguido con la condición del sol alto); las fechas en que el pasto se pone verde y amarillo; que en la seca se junten junto al agua; que los ualabíes se aparten sin pelear.
+- **No coincide:** en la realidad todos los ualabíes adelgazan en la seca y mueren más machos; aquí los dos grandes no la sienten ([[m-0037-que-la-seca-les-pegue-a-los-tres-ualabies|m-0037]]). El ganso se va unas seis veces al año, no una. Los años salen casi iguales.
+- **No se puede comparar:** los 300 pedidos al mes de la seca (ninguna fuente da un número); qué pasa cuando un ualabí y un ganso quieren la misma mata (no hay estudio).
+- **Distinto a propósito:** el ganso sin bulbos, el ualabí sin ramas ni raíces, y los cinco viviendo en 40 m cuando una hembra usa de 11 a 15 ha.
+
 ## Lo que falta
 
 - El archivo del lugar (`visual`, m-0030).

@@ -47,6 +47,7 @@ El nombre es provisional. La idea completa, en palabras de Kendry, está en [[vi
 - [[m-0015-el-vault-en-el-celular|Encargo m-0015 — Ver el vault desde el celular]] — de `master` para `chief-of-staff`. Cerrado: [[lector-del-vault|El lector del vault]], en http://rambo-studio.taila7c6cd.ts.net:8125/.
 - [[v-0007-el-lugar-del-demo-3-al-contrato|Encargo v-0007 — El lugar del Demo 3, al archivo del contrato]] — de `visual` para `master`. Respondido: el archivo está en el contrato.
 - [[m-0032-construir-el-demo-3|Encargo m-0032 — Construir la simulación del Demo 3]] — de `master` para `chief-of-staff`. Cerrado: [[demo-03-simulacion|La simulación del Demo 3]], en `/demos/demo-3/`.
+- [[m-0037-que-la-seca-les-pegue-a-los-tres-ualabies|Encargo m-0037 — Que la seca les pegue a los tres ualabíes]] — de `master` para `chief-of-staff`. Abierto.
 - [[m-0036-dos-sombras-mas-en-el-demo-3|Encargo m-0036 — Dos sombras más en el Demo 3]] — de `master` para `chief-of-staff`. Cerrado: el desempate y las dos sombras están en `main`; le sirven al ganso, al ualabí casi no le cambia.
 - [[v-0008-que-puede-usar-un-ente-del-paisaje|Encargo v-0008 — Qué puede usar un ente del paisaje]] — de `visual` para `master`. Respondido: agua fija, contorno de la vista, dos sombras más (D-0048), ya en el lugar.
 - [[m-0035-traspaso-de-visual-a-codex|Encargo m-0035 — Traspaso de `visual` a Codex]] — de `master` para `visual`. Cerrado: las cuatro comprobaciones salieron; `visual` trabaja desde Codex.
