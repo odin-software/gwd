@@ -64,3 +64,7 @@ Kendry aprobó el estudio independiente. [[2026-12-13-01-orilla|Comparación y p
 ## El paisaje completo, prueba 1
 
 Kendry dio el sí a extender el Mirador 1 al lugar entero. [[2026-12-13-02-paisaje|Capturas y prueba en movimiento]]. Pendiente de su opinión sobre la composición antes de trabajar los árboles. Las posiciones vienen del contrato. El pasto y la luz siguen de prueba. No cambia la vista viva.
+
+## Superficies de las matas
+
+[[2026-12-13-03-superficies|Primera propuesta]] en el marcador del paisaje. Pendiente de opinión. Consulta [[v-0008-que-puede-usar-un-ente-del-paisaje|v-0008]] a `master` sobre qué basta resolver visualmente.
