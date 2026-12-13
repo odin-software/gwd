@@ -153,7 +153,31 @@ Lo que estos números dan, en cuenta gruesa: con verde, una hembra saca 4,1 MJ a
 
 Sale de los números de arriba, y no es pequeño. Los cinco entes comen 1,4 kg al día. La sabana da 2 g por m² al día en las lluvias. Para que en las lluvias sobre, hacen falta unos **1 200 a 1 500 m² de pasto**: un rincón de unos 40 m de lado. En un rincón de 6 m, como el del Demo 2, pelarían todo en días aun lloviendo. Decidido: unos 40 m ([[d-0046-el-rincon-del-demo-3-mide-40-metros|D-0046]]).
 
+## Cómo salió al construirlo
+
+`chief-of-staff` lo construyó el 2026-12-12 ([[m-0032-construir-el-demo-3|m-0032]]) y contó diez años corridos: [[demo-03-simulacion|La simulación del Demo 3]].
+
+**Lo que salió como se esperaba:**
+
+- Las matas se ponen amarillas entre el 23 de abril y el 19 de mayo y verdes otra vez entre el 1 de noviembre y el 20 de diciembre, en fechas distintas cada año.
+- El ualabí come de 19 a 06.
+- En las lluvias sobra pasto: hay de 78 a 135 kg de verde y se comen unos 25 al mes.
+- Ningún día `agotado` en diez años.
+
+**Lo que Claude esperaba y las reglas no dan:**
+
+- **El ganso no come en las dos puntas del día:** come parejo de 7 a 18. Claude había dicho que el calor lo sacaría al mediodía; en Darwin el calor nunca llega a su margen.
+- **En la seca es cuando más se pide sitio**, unas 280 veces al mes, y en las lluvias casi nunca. Claude había dicho lo contrario. Pasa porque en la seca solo la mata del agua tiene verde y todos van a ella, y los grandes tienen energía de sobra para pedir.
+
+**Lo que nadie esperaba:**
+
+- **A los grandes la seca no les pega.** Los dos ualabíes grandes se quedan con la mata del agua y siguen entre 0,80 y 0,86 de energía todo el año. El más chico pierde los pedidos y baja a 0,36–0,39, con un mínimo de 0,17.
+- **El ganso grande casi nunca se va** (una vez en diez años), por lo mismo: le gana la mata del agua al otro, que se va a fines de junio y vuelve entre noviembre y diciembre.
+
+Por decidir con Kendry: si los pedidos de la seca se aceptan como salieron; el ganso al mediodía; dónde va el área de cada mancha.
+
 ## Lo que falta
 
 - El archivo del lugar (`visual`, m-0030).
-- Construirlo (`chief-of-staff`).
+- La vista (`visual`).
+- Ajustar los números mirando.
