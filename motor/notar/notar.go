@@ -58,6 +58,9 @@ type Sistema struct {
 	paso   int64
 	valido bool
 	est    []Estado
+	// antes es dónde estaba cada ente al empezar el paso: de ahí se mide la cercanía del que
+	// perdió un sitio en este paso y quedó sin dónde (D-0049).
+	antes  []int
 	ultimo mundo // lo que notaron en el último paso
 }
 
@@ -405,6 +408,7 @@ func (s *Sistema) pierde(a, o int) int {
 func (s *Sistema) decidir(k int64, w mundo) {
 	s.ultimo = w
 	antes := make([]int, len(s.est))
+	s.antes = antes
 	for i := range s.est {
 		antes[i] = s.est[i].Donde
 		s.est[i].ComeEn, s.est[i].Pidio = -1, false
@@ -601,7 +605,7 @@ func (s *Sistema) decidirUno(i int, k int64, w mundo) {
 				lista = append(lista, c)
 			}
 		}
-		s.ordenar(lista, vale, st.Donde)
+		s.ordenar(lista, vale, st.Donde, s.desde(i))
 		if st.Donde != Fuera {
 			if r, _ := s.sirve(p, st.Donde, w); r > 0 {
 				if mejor, _ := s.sirve(p, lista[0], w); r == mejor {
@@ -663,7 +667,7 @@ func (s *Sistema) decidirUno(i int, k int64, w mundo) {
 		lista = append(lista, e.alcance...)
 	}
 	if vale != nil {
-		s.ordenar(lista, vale, st.Donde)
+		s.ordenar(lista, vale, st.Donde, s.desde(i))
 		iguales = vale
 		// Regla 6 para el sitio: si donde está le sirve casi como el mejor, se queda.
 		if st.Donde != Fuera && e.MargenParaCambiar > 0 {
@@ -710,22 +714,36 @@ func (s *Sistema) decidirUno(i int, k int64, w mundo) {
 	s.irA(i, st.Donde)
 }
 
+// desde da de dónde se mide la cercanía del ente i: donde está o, si acaba de perder su sitio
+// en este paso (quedó fuera al ceder), el sitio que perdió. Fuera de verdad no tiene dónde: Fuera.
+func (s *Sistema) desde(i int) int {
+	if d := s.est[i].Donde; d != Fuera || i >= len(s.antes) {
+		return d
+	}
+	return s.antes[i]
+}
+
 // ordenar pone la lista del sitio que más vale al que menos (regla 4). Entre los que valen lo
-// mismo gana el más cercano a donde está el ente, y donde ya está queda primero porque está a 0 m
-// (D-0049). Fuera no tiene dónde estar: entre iguales queda el orden en que vienen, el del lugar.
-func (s *Sistema) ordenar(lista []int, vale func(c int) float64, donde int) {
+// mismo gana el más cercano a desde, y donde ya está (donde) queda primero aunque otro esté a la
+// misma distancia, para no mudarse sin razón (D-0049). Si desde es Fuera no hay cercanía: entre
+// iguales queda el orden en que vienen, el del lugar.
+func (s *Sistema) ordenar(lista []int, vale func(c int) float64, donde, desde int) {
 	cerca := func(c int) float64 {
-		if donde == Fuera {
+		if desde == Fuera {
 			return 0
 		}
-		return s.distancia(donde, c)
+		return s.distancia(desde, c)
 	}
 	sort.SliceStable(lista, func(a, b int) bool {
-		va, vb := vale(lista[a]), vale(lista[b])
+		ca, cb := lista[a], lista[b]
+		va, vb := vale(ca), vale(cb)
 		if va != vb {
 			return va > vb
 		}
-		return cerca(lista[a]) < cerca(lista[b])
+		if da, db := cerca(ca), cerca(cb); da != db {
+			return da < db
+		}
+		return ca == donde && cb != donde
 	})
 }
 
@@ -851,8 +869,8 @@ func (s *Sistema) agotado(i int, w mundo) {
 				continue
 			}
 			d := 0.0
-			if st.Donde >= 0 {
-				d = s.distancia(st.Donde, c)
+			if desde := s.desde(i); desde >= 0 {
+				d = s.distancia(desde, c)
 			}
 			if d < dist {
 				mejor, dist = c, d

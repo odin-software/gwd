@@ -19,7 +19,7 @@ Los primeros 30 días de enero de 2026 (`go run ./cmd/huella -nace 2026-01-01 -d
 
 `2fcd4cd6ba121aac920d94913b829db87f7f59bf0c1e764695be3f6140d58ce8`
 
-Desde m-0036 (2026-12-13: el desempate de D-0049 y dos sombras más, `sombra-agua` y `sombra-oeste`); antes `c0253d20…b6dc` (m-0034). Los 120 días desde el 2026-06-01: `57bd2b78…1301` (antes `7665b86b…894a`), también igual en las dos máquinas.
+Desde m-0036 (2026-12-13: el desempate de D-0049 y dos sombras más, `sombra-agua` y `sombra-oeste`); antes `c0253d20…b6dc` (m-0034). Los 120 días desde el 2026-06-01: `25bfb366…b898` (antes `7665b86b…894a`; en el primer commit de m-0036, `57bd2b78…1301`, antes de medir desde el sitio cedido), también igual en las dos máquinas.
 
 ## La memoria
 
