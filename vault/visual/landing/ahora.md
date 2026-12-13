@@ -16,7 +16,7 @@ Encargo [[m-0025-la-noche-se-ve-y-la-pagina-dice-menos|m-0025]], de [[d-0034-un-
 
 La landing queda cerrada por ahora; se pasa al Demo 3 (Kendry, 2026-12-12).
 
-**Queda abierto:** el cielo de noche de verdad (luna, estrellas y satélites), pedido a `master` con el encargo [[v-0006-el-cielo-de-noche-de-verdad|v-0006]]. `master` lo contestó el mismo día: la luna entra en la versión 4 de los contratos de los demos 1 y 2 (`luna_altura`, `luna_rumbo` y `luna_iluminada`), y `chief-of-staff` la construye junto con la investigación ([[m-0029-la-luna-y-el-cielo-de-noche|m-0029]]). Los satélites se deciden con Kendry cuando llegue la investigación. Las estrellas las calcula la vista. Mientras tanto, `visual` junta referencias de cielos de noche en la ciudad.
+**El cielo de noche de verdad**, publicado el 2026-12-12: la luna con su fase y su luz, las estrellas y los planetas reales (solo los que se ven desde el lugar), satélites verosímiles, la noche gris casi neutra (historial 05 a 08; D-0045).
 
 ## Guardado: el atardecer y la noche
 
