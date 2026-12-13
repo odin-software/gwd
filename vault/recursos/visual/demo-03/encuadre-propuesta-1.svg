@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="620" viewBox="0 0 760 620" font-family="Helvetica, Arial, sans-serif" font-size="13">
+  <rect width="760" height="620" fill="#f4f1ea"/>
+  <text x="20" y="28" font-size="16" font-weight="bold">Demo 3 — encuadre, propuesta 1 (visto desde arriba; 1 cuadro = 2 m)</text>
+  <g stroke="#e2ddd2">
+    <path d="M80 60 V560 M120 60 V560 M160 60 V560 M200 60 V560 M240 60 V560 M280 60 V560 M320 60 V560 M360 60 V560 M400 60 V560 M440 60 V560 M480 60 V560 M520 60 V560 M560 60 V560 M600 60 V560 M640 60 V560 M680 60 V560"/>
+    <path d="M80 60 H680 M80 100 H680 M80 140 H680 M80 180 H680 M80 220 H680 M80 260 H680 M80 300 H680 M80 340 H680 M80 380 H680 M80 420 H680 M80 460 H680 M80 500 H680 M80 540 H680"/>
+  </g>
+  <!-- bosque al fondo -->
+  <rect x="80" y="60" width="600" height="34" fill="#2f4a33"/>
+  <text x="300" y="82" fill="#fff">bosque al fondo (lejos, solo una raya oscura)</text>
+  <!-- llanura y agua -->
+  <ellipse cx="420" cy="170" rx="150" ry="52" fill="#8fd14f" opacity="0.9"/>
+  <ellipse cx="420" cy="170" rx="104" ry="30" fill="#7e9bb0"/>
+  <text x="378" y="174" fill="#fff">agua fija</text>
+  <text x="560" y="128">anillo verde (hymenachne):</text>
+  <text x="560" y="144">no se seca, es poco</text>
+  <!-- pasto seco -->
+  <g fill="#d9b25a" stroke="#a5843a">
+    <circle cx="330" cy="250" r="16"/><circle cx="520" cy="245" r="16"/><circle cx="300" cy="330" r="16"/>
+    <circle cx="440" cy="320" r="16"/><circle cx="350" cy="420" r="16"/><circle cx="455" cy="430" r="16"/>
+  </g>
+  <line x1="545" y1="250" x2="584" y2="300" stroke="#a5843a"/>
+  <text x="586" y="300">matas de sorgo: verdes</text>
+  <text x="586" y="316">en las lluvias, secas en pie</text>
+  <text x="586" y="332">en la seca; a 4, 8 y 12 m</text>
+  <text x="586" y="348">del agua</text>
+  <!-- sombra -->
+  <circle cx="225" cy="215" r="36" fill="#3d5a3f" opacity="0.85"/>
+  <circle cx="210" cy="200" r="5" fill="#ece7dc"/><circle cx="240" cy="228" r="5" fill="#ece7dc"/>
+  <line x1="200" y1="245" x2="160" y2="290" stroke="#3d5a3f"/>
+  <text x="90" y="306">eucaliptos y sombra</text>
+  <text x="90" y="322">del mediodía, apartada</text>
+  <text x="90" y="338">de la comida</text>
+  <!-- cámara -->
+  <polygon points="380,560 110,100 650,100" fill="#000" opacity="0.05"/>
+  <line x1="380" y1="560" x2="110" y2="100" stroke="#555" stroke-dasharray="4 4"/>
+  <line x1="380" y1="560" x2="650" y2="100" stroke="#555" stroke-dasharray="4 4"/>
+  <rect x="368" y="552" width="24" height="16" fill="#222"/>
+  <text x="400" y="566">cámara: a 2,5 m de alto, mirando al sur</text>
+  <text x="400" y="582">(como desde el muro de la represa, r1 y r3)</text>
+  <text x="20" y="606" fill="#555">El rincón mide unos 24 × 18 m. El sol sale a la izquierda (este), pasa por detrás (norte) y se pone a la derecha (oeste).</text>
+</svg>

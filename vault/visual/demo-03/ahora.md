@@ -6,13 +6,16 @@ Encargo [[m-0030-como-se-ve-el-demo-3|m-0030]], de `master`: cómo se ve el Demo
 
 Nada todavía.
 
-## Ahora: referencias
+## Referencias escogidas
 
-14 fotos nuevas en [[visual/demo-03/referencias|referencias]] (r1 a r14), que se suman a las seis de [[la-sabana-de-darwin|La sabana de Darwin]]. Falta que Kendry diga qué le gusta de cada una.
+Kendry, 2026-12-12: "r6 r10, r1, r3, r12" ([[visual/demo-03/referencias|referencias]]).
+- **r1 y r3:** el lugar. Es el mismo encuadre de Fogg Dam en enero y en octubre: el anillo verde alrededor del agua, que se encoge en la seca.
+- **r6:** el ualabí agachado comiendo, pardo sobre pardo.
+- **r10:** el ganso de cerca, en el barro: blanco y negro, con su pico y su cabeza de bulto.
+- **r12:** la luz del amanecer en la llanura, dorada, que es la hora del ganso.
 
-Recomendación de Claude: tomar como base la pareja r1 y r3, que es el mismo encuadre de Fogg Dam en enero y en octubre. Ahí se ve el dato central del demo, el anillo verde alrededor del agua que se encoge en la seca. Para los animales: r6 (el ualabí agachado comiendo, pardo sobre pardo) y r9 (los gansos, que se leen como puntos blanco y negro a cualquier distancia).
+## Ahora: el encuadre
 
 ## Lo que sigue
 
-1. **El encuadre**: qué tan ancho es el rincón, desde dónde mira la cámara y dónde va cada cosa (el agua, las matas cerca y lejos del agua, la sombra). Va primero, porque la simulación lo espera.
-2. **La dirección visual**: cómo se notan lo verde y lo seco de cada mata, una mata comida, cada ente y su energía, y la noche.
+1. **La dirección visual**: cómo se notan lo verde y lo seco de cada mata, una mata comida, cada ente y su energía, y la noche.
