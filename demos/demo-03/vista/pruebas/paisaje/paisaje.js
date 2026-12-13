@@ -126,11 +126,80 @@ const agua=new T.Mesh(new T.PlaneGeometry(16,12),new T.ShaderMaterial({
 agua.rotation.x=-PI/2;
 escena.add(agua);
 
+// Guía de la vista. Una celda representa 0,01 m² en planta. El contrato
+// sigue teniendo una sola reserva por mancha y no recibe esta cuadrícula.
+function superficies(){
+  const paso=.1, n=640, origenX=-32, origenZ=-50;
+  const ids=new Uint8Array(n*n);
+  const matas=lugar.cosas.filter(c=>c.clase==='mata');
+  const faltan=matas.map(c=>Math.round(c.area/(paso*paso)));
+  // Se compite por la misma superficie una sola vez. La mata de agua
+  // tiene preferencia en la franja de tierra pegada a la orilla.
+  const opciones=[];
+  matas.forEach((c,i)=>{
+    const [este,norte]=c.posicion;
+    const radio=Math.ceil(Math.sqrt(c.area)*1.08/paso);
+    const ix=Math.round((-este-origenX)/paso), iz=Math.round((norte-origenZ)/paso);
+    for(let j=max(0,iz-radio);j<min(n,iz+radio);j++){
+      const z=origenZ+(j+.5)*paso;
+      for(let k=max(0,ix-radio);k<min(n,ix+radio);k++){
+        const x=origenX+(k+.5)*paso, d=distancia(x,z);
+        if(d<.06)continue;
+        const coste=c.junto_al_agua
+          ? d-.2*campo(x*.84+4,z*.84-3)-12
+          : hypot(x+este+1.12*campo(z*.48,x*.39),z-norte+.84*campo(x*.55,z*.25))
+            -3.25*pradera(x,z)+.28*campo(x*.6,z*.6);
+        opciones.push({coste,i,celda:j*n+k});
+      }
+    }
+  });
+  opciones.sort((a,b)=>a.coste-b.coste);
+  for(const {i,celda} of opciones){
+    if(faltan[i] && !ids[celda]){
+      ids[celda]=i+1;
+      faltan[i]--;
+    }
+  }
+  if(faltan.some(Boolean))throw Error('No hay superficie suficiente para las matas');
+  // La propia zona de contacto entre dos manchas queda dibujada.
+  const pixeles=new Uint8Array(n*n*4);
+  for(let k=0;k<ids.length;k++){
+    const id=ids[k];
+    if(!id)continue;
+    const filo=ids[k-1]!==id||ids[k+1]!==id||ids[k-n]!==id||ids[k+n]!==id;
+    const agua=matas[id-1].junto_al_agua;
+    const color=filo?[255,248,204,249]:agua?[77,245,208,127]:
+      id%2?[255,207,97,80]:[218,244,135,82];
+    pixeles.set(color,k*4);
+  }
+  const textura=new T.DataTexture(pixeles,n,n);
+  textura.colorSpace=T.SRGBColorSpace;
+  textura.magFilter=T.LinearFilter;
+  textura.minFilter=T.LinearMipmapLinearFilter;
+  textura.generateMipmaps=true;
+  textura.needsUpdate=true;
+  const g=new T.PlaneGeometry(n*paso,n*paso,240,240);
+  g.rotateX(-PI/2);
+  g.translate(origenX+n*paso/2,0,origenZ+n*paso/2);
+  const pos=g.attributes.position;
+  for(let k=0;k<pos.count;k++){
+    pos.setY(k,altura(pos.getX(k),pos.getZ(k))+.03);
+    g.attributes.uv.setY(k,1-g.attributes.uv.getY(k));
+  }
+  const capa=new T.Mesh(g,new T.MeshBasicMaterial({
+    map:textura,transparent:true,depthTest:false,depthWrite:false,fog:false
+  }));
+  capa.renderOrder=10;
+  return capa;
+}
+let capa;
+
 const puntos=lugar.cosas.map(c=>{
   const [este,norte]=c.posicion;
   const etiqueta=document.createElement('span');
   etiqueta.textContent=c.junto_al_agua?'Pasto de agua':c.nombre.replace('mata-','');
   etiqueta.className='sitio';
+  if(c.area)etiqueta.title=c.nombre+' · '+c.area+' m²';
   $('#sitios').append(etiqueta);
   return {etiqueta,p:V(-este,altura(-este,norte)+.2,norte)};
 });
@@ -152,11 +221,13 @@ function encuadrar(){
     ojo.position.set(x,75*sin(ang)*(ojo===cam?1:-1),75*cos(ang)+z);
     ojo.lookAt(x,0,z);ojo.updateProjectionMatrix();
   }
+  if(capa)capa.visible=false;
   agua.visible=false;
   render.clippingPlanes=clip;
   render.setRenderTarget(reflejo);render.render(escena,espejo);
   render.setRenderTarget(null);agua.visible=true;
   render.clippingPlanes=[];
+  if(capa)capa.visible=!$('#sitios').hidden;
   render.render(escena,cam);
   marcar();
 }
@@ -196,6 +267,9 @@ canvas.onpointermove=e=>{
 canvas.onlostpointercapture=()=>{inicio=null};
 $('#mapa').onclick=()=>{
   const oculto=$('#sitios').hidden;
+  if(!capa){capa=superficies();escena.add(capa)}
+  capa.visible=oculto;
+  render.render(escena,cam);
   $('#sitios').hidden=!oculto;
   $('#mapa').setAttribute('aria-pressed',oculto);
 };
