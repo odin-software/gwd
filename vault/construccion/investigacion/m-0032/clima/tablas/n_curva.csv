@@ -1,0 +1,289 @@
+epoca,animo,h,nubes_bajas,nubes_total,horas
+lluvias,Cargado,0,0.1472,0.3934,558
+lluvias,Cargado,1,0.1541,0.3321,563
+lluvias,Cargado,2,0.1810,0.3594,603
+lluvias,Cargado,3,0.1893,0.3574,601
+lluvias,Cargado,4,0.1849,0.3387,641
+lluvias,Cargado,5,0.1723,0.3221,633
+lluvias,Cargado,6,0.1853,0.4251,656
+lluvias,Cargado,7,0.2126,0.5396,642
+lluvias,Cargado,8,0.2117,0.5463,653
+lluvias,Cargado,9,0.2375,0.5494,570
+lluvias,Cargado,10,0.2904,0.5566,563
+lluvias,Cargado,11,0.3122,0.5714,490
+lluvias,Cargado,12,0.3130,0.5601,434
+lluvias,Cargado,13,0.2878,0.5513,362
+lluvias,Cargado,14,0.2776,0.5527,325
+lluvias,Cargado,15,0.2453,0.5558,279
+lluvias,Cargado,16,0.2394,0.5703,248
+lluvias,Cargado,17,0.2204,0.5990,220
+lluvias,Cargado,18,0.2116,0.6549,235
+lluvias,Cargado,19,0.2113,0.6536,241
+lluvias,Cargado,20,0.1929,0.5628,264
+lluvias,Cargado,21,0.1748,0.5106,310
+lluvias,Cargado,22,0.1604,0.4585,392
+lluvias,Cargado,23,0.1593,0.4208,427
+lluvias,De temporal,0,0.2281,0.5106,107
+lluvias,De temporal,1,0.2441,0.3925,101
+lluvias,De temporal,2,0.2197,0.3989,92
+lluvias,De temporal,3,0.1946,0.3864,100
+lluvias,De temporal,4,0.1981,0.3727,103
+lluvias,De temporal,5,0.1955,0.3888,105
+lluvias,De temporal,6,0.2147,0.5364,105
+lluvias,De temporal,7,0.2402,0.5734,98
+lluvias,De temporal,8,0.2447,0.5664,99
+lluvias,De temporal,9,0.2375,0.5931,82
+lluvias,De temporal,10,0.2725,0.5774,85
+lluvias,De temporal,11,0.2948,0.5799,69
+lluvias,De temporal,12,0.2734,0.6033,60
+lluvias,De temporal,13,0.2698,0.5933,55
+lluvias,De temporal,14,0.2250,0.5673,54
+lluvias,De temporal,15,0.2546,0.6085,60
+lluvias,De temporal,16,0.1998,0.6305,58
+lluvias,De temporal,17,0.1993,0.6274,55
+lluvias,De temporal,18,0.1880,0.6198,47
+lluvias,De temporal,19,0.2542,0.6376,50
+lluvias,De temporal,20,0.2271,0.5528,51
+lluvias,De temporal,21,0.1914,0.5464,54
+lluvias,De temporal,22,0.1879,0.5029,67
+lluvias,De temporal,23,0.1792,0.4501,65
+lluvias,Tranquilo,0,0.1560,0.3721,507
+lluvias,Tranquilo,1,0.1608,0.3372,459
+lluvias,Tranquilo,2,0.1663,0.3489,509
+lluvias,Tranquilo,3,0.1744,0.3377,466
+lluvias,Tranquilo,4,0.1817,0.3302,515
+lluvias,Tranquilo,5,0.1854,0.3350,476
+lluvias,Tranquilo,6,0.1852,0.4172,528
+lluvias,Tranquilo,7,0.1912,0.5094,482
+lluvias,Tranquilo,8,0.2059,0.5165,542
+lluvias,Tranquilo,9,0.2340,0.5296,495
+lluvias,Tranquilo,10,0.2596,0.5397,576
+lluvias,Tranquilo,11,0.2663,0.5415,542
+lluvias,Tranquilo,12,0.2667,0.5524,616
+lluvias,Tranquilo,13,0.2496,0.5406,569
+lluvias,Tranquilo,14,0.2364,0.5326,643
+lluvias,Tranquilo,15,0.2076,0.5183,596
+lluvias,Tranquilo,16,0.1992,0.5249,671
+lluvias,Tranquilo,17,0.1924,0.5301,632
+lluvias,Tranquilo,18,0.1865,0.5508,682
+lluvias,Tranquilo,19,0.1790,0.5482,625
+lluvias,Tranquilo,20,0.1552,0.4538,659
+lluvias,Tranquilo,21,0.1459,0.4073,618
+lluvias,Tranquilo,22,0.1408,0.3677,700
+lluvias,Tranquilo,23,0.1492,0.3630,566
+retirada,Cargado,0,0.1181,0.2256,97
+retirada,Cargado,1,0.1348,0.2284,98
+retirada,Cargado,2,0.2116,0.2951,107
+retirada,Cargado,3,0.1970,0.2749,101
+retirada,Cargado,4,0.1722,0.2549,105
+retirada,Cargado,5,0.1428,0.2307,103
+retirada,Cargado,6,0.1574,0.2660,107
+retirada,Cargado,7,0.1956,0.3586,105
+retirada,Cargado,8,0.1761,0.3552,106
+retirada,Cargado,9,0.1972,0.3728,101
+retirada,Cargado,10,0.2360,0.4128,100
+retirada,Cargado,11,0.2944,0.4540,81
+retirada,Cargado,12,0.3253,0.5249,76
+retirada,Cargado,13,0.3421,0.5534,60
+retirada,Cargado,14,0.3192,0.4915,50
+retirada,Cargado,15,0.2841,0.4746,39
+retirada,Cargado,16,0.2735,0.5315,38
+retirada,Cargado,17,0.2389,0.5003,38
+retirada,Cargado,18,0.2040,0.5055,35
+retirada,Cargado,19,0.2059,0.4163,38
+retirada,Cargado,20,0.1070,0.3096,41
+retirada,Cargado,21,0.0965,0.2763,50
+retirada,Cargado,22,0.1103,0.2540,63
+retirada,Cargado,23,0.1108,0.2857,65
+retirada,De temporal,0,0.1836,0.3876,15
+retirada,De temporal,1,0.1720,0.3047,16
+retirada,De temporal,2,0.1564,0.2947,14
+retirada,De temporal,3,0.2680,0.3483,14
+retirada,De temporal,4,0.2680,0.3661,14
+retirada,De temporal,5,0.3037,0.4063,14
+retirada,De temporal,6,0.2413,0.5134,14
+retirada,De temporal,7,0.2856,0.5861,16
+retirada,De temporal,8,0.2320,0.5112,17
+retirada,De temporal,9,0.2465,0.4729,16
+retirada,De temporal,10,0.3032,0.5146,13
+retirada,De temporal,11,0.3640,0.5229,11
+retirada,De temporal,12,0.3752,0.5470,8
+retirada,De temporal,13,0.3336,0.5209,9
+retirada,De temporal,14,0.3066,0.5064,10
+retirada,De temporal,15,0.2503,0.3440,6
+retirada,De temporal,16,0.2503,0.3857,6
+retirada,De temporal,17,0.3233,0.5940,6
+retirada,De temporal,18,0.3337,0.6147,6
+retirada,De temporal,19,0.1128,0.3376,5
+retirada,De temporal,20,0.3128,0.4752,5
+retirada,De temporal,21,0.2376,0.3500,5
+retirada,De temporal,22,0.1980,0.2917,6
+retirada,De temporal,23,0.1697,0.2500,7
+retirada,Tranquilo,0,0.0654,0.0993,337
+retirada,Tranquilo,1,0.0945,0.1293,313
+retirada,Tranquilo,2,0.1021,0.1391,335
+retirada,Tranquilo,3,0.1137,0.1456,317
+retirada,Tranquilo,4,0.1055,0.1468,340
+retirada,Tranquilo,5,0.1174,0.1618,322
+retirada,Tranquilo,6,0.0897,0.1405,354
+retirada,Tranquilo,7,0.1389,0.2708,331
+retirada,Tranquilo,8,0.1478,0.2881,361
+retirada,Tranquilo,9,0.1387,0.2761,336
+retirada,Tranquilo,10,0.1583,0.2939,375
+retirada,Tranquilo,11,0.1602,0.3034,350
+retirada,Tranquilo,12,0.1697,0.3219,389
+retirada,Tranquilo,13,0.1505,0.2892,365
+retirada,Tranquilo,14,0.1511,0.2811,394
+retirada,Tranquilo,15,0.1373,0.2578,367
+retirada,Tranquilo,16,0.1190,0.2566,399
+retirada,Tranquilo,17,0.1225,0.2475,372
+retirada,Tranquilo,18,0.1105,0.2484,395
+retirada,Tranquilo,19,0.0920,0.2052,373
+retirada,Tranquilo,20,0.0678,0.1360,389
+retirada,Tranquilo,21,0.0485,0.0976,360
+retirada,Tranquilo,22,0.0456,0.0986,380
+retirada,Tranquilo,23,0.0462,0.0920,352
+seca,Cargado,0,0.1329,0.2210,73
+seca,Cargado,1,0.2045,0.2688,67
+seca,Cargado,2,0.2484,0.3099,68
+seca,Cargado,3,0.2409,0.2884,67
+seca,Cargado,4,0.2381,0.2791,67
+seca,Cargado,5,0.1811,0.2408,67
+seca,Cargado,6,0.2301,0.2877,65
+seca,Cargado,7,0.2298,0.4006,64
+seca,Cargado,8,0.2504,0.4339,65
+seca,Cargado,9,0.2663,0.4096,51
+seca,Cargado,10,0.2988,0.4178,53
+seca,Cargado,11,0.3306,0.4365,46
+seca,Cargado,12,0.3801,0.4800,40
+seca,Cargado,13,0.3723,0.4784,40
+seca,Cargado,14,0.3546,0.4570,39
+seca,Cargado,15,0.3146,0.4378,37
+seca,Cargado,16,0.2348,0.3858,36
+seca,Cargado,17,0.2125,0.4113,33
+seca,Cargado,18,0.1952,0.3513,34
+seca,Cargado,19,0.1687,0.3352,36
+seca,Cargado,20,0.0849,0.1622,42
+seca,Cargado,21,0.0901,0.1788,50
+seca,Cargado,22,0.1004,0.1887,58
+seca,Cargado,23,0.1996,0.2819,63
+seca,De temporal,0,0.1446,0.1992,16
+seca,De temporal,1,0.1751,0.2125,15
+seca,De temporal,2,0.1525,0.1720,16
+seca,De temporal,3,0.3501,0.4251,15
+seca,De temporal,4,0.3886,0.4689,14
+seca,De temporal,5,0.2345,0.2605,12
+seca,De temporal,6,0.4809,0.4809,13
+seca,De temporal,7,0.5002,0.5242,13
+seca,De temporal,8,0.5939,0.6161,14
+seca,De temporal,9,0.6348,0.6588,13
+seca,De temporal,10,0.6011,0.6491,13
+seca,De temporal,11,0.5194,0.6058,13
+seca,De temporal,12,0.4569,0.5434,13
+seca,De temporal,13,0.4913,0.5537,14
+seca,De temporal,14,0.5120,0.5822,16
+seca,De temporal,15,0.4456,0.4964,16
+seca,De temporal,16,0.3059,0.3857,18
+seca,De temporal,17,0.3096,0.4443,19
+seca,De temporal,18,0.2191,0.3474,18
+seca,De temporal,19,0.1960,0.2335,15
+seca,De temporal,20,0.1172,0.1524,16
+seca,De temporal,21,0.1619,0.2133,17
+seca,De temporal,22,0.1729,0.2574,17
+seca,De temporal,23,0.1804,0.2759,17
+seca,Tranquilo,0,0.0563,0.0697,2795
+seca,Tranquilo,1,0.0854,0.1000,2692
+seca,Tranquilo,2,0.0901,0.1026,2785
+seca,Tranquilo,3,0.1050,0.1198,2685
+seca,Tranquilo,4,0.0979,0.1116,2779
+seca,Tranquilo,5,0.0941,0.1091,2686
+seca,Tranquilo,6,0.0760,0.0937,2779
+seca,Tranquilo,7,0.0888,0.1411,2664
+seca,Tranquilo,8,0.0819,0.1231,2776
+seca,Tranquilo,9,0.0893,0.1228,2575
+seca,Tranquilo,10,0.1063,0.1441,2792
+seca,Tranquilo,11,0.1160,0.1597,2665
+seca,Tranquilo,12,0.1128,0.1577,2816
+seca,Tranquilo,13,0.0977,0.1327,2698
+seca,Tranquilo,14,0.0792,0.1110,2829
+seca,Tranquilo,15,0.0631,0.0970,2719
+seca,Tranquilo,16,0.0563,0.0909,2836
+seca,Tranquilo,17,0.0474,0.0784,2745
+seca,Tranquilo,18,0.0346,0.0603,2830
+seca,Tranquilo,19,0.0211,0.0380,2729
+seca,Tranquilo,20,0.0125,0.0206,2823
+seca,Tranquilo,21,0.0179,0.0261,2735
+seca,Tranquilo,22,0.0241,0.0340,2821
+seca,Tranquilo,23,0.0397,0.0514,2693
+subida,Cargado,0,0.1638,0.2895,299
+subida,Cargado,1,0.1731,0.2510,283
+subida,Cargado,2,0.1586,0.2406,300
+subida,Cargado,3,0.1602,0.2429,291
+subida,Cargado,4,0.1778,0.2669,309
+subida,Cargado,5,0.1663,0.2504,297
+subida,Cargado,6,0.1812,0.3528,309
+subida,Cargado,7,0.2072,0.4132,305
+subida,Cargado,8,0.2211,0.4120,315
+subida,Cargado,9,0.2531,0.4139,251
+subida,Cargado,10,0.3059,0.4469,241
+subida,Cargado,11,0.3116,0.4355,188
+subida,Cargado,12,0.3115,0.4552,169
+subida,Cargado,13,0.2622,0.4023,139
+subida,Cargado,14,0.2351,0.3898,134
+subida,Cargado,15,0.2138,0.4066,116
+subida,Cargado,16,0.1922,0.4124,118
+subida,Cargado,17,0.1721,0.4161,107
+subida,Cargado,18,0.1653,0.4345,119
+subida,Cargado,19,0.1199,0.3638,127
+subida,Cargado,20,0.1052,0.2752,162
+subida,Cargado,21,0.1184,0.2922,190
+subida,Cargado,22,0.1503,0.3023,242
+subida,Cargado,23,0.1610,0.2932,257
+subida,De temporal,0,0.2017,0.3960,27
+subida,De temporal,1,0.1699,0.2479,28
+subida,De temporal,2,0.2126,0.2451,25
+subida,De temporal,3,0.1565,0.2416,22
+subida,De temporal,4,0.1222,0.1876,21
+subida,De temporal,5,0.1877,0.2813,18
+subida,De temporal,6,0.1511,0.3494,17
+subida,De temporal,7,0.3040,0.5270,14
+subida,De temporal,8,0.2421,0.4669,15
+subida,De temporal,9,0.2168,0.4474,13
+subida,De temporal,10,0.2335,0.4378,11
+subida,De temporal,11,0.2193,0.5002,8
+subida,De temporal,12,0.2782,0.4724,9
+subida,De temporal,13,0.2018,0.4169,9
+subida,De temporal,14,0.1253,0.2711,9
+subida,De temporal,15,0.1949,0.4100,9
+subida,De temporal,16,0.1765,0.4264,11
+subida,De temporal,17,0.1722,0.4012,12
+subida,De temporal,18,0.1012,0.3798,13
+subida,De temporal,19,0.1060,0.3222,13
+subida,De temporal,20,0.0684,0.2216,11
+subida,De temporal,21,0.0836,0.2709,9
+subida,De temporal,22,0.0855,0.2898,11
+subida,De temporal,23,0.0855,0.3069,11
+subida,Tranquilo,0,0.1776,0.2478,586
+subida,Tranquilo,1,0.1828,0.2309,552
+subida,Tranquilo,2,0.1799,0.2354,583
+subida,Tranquilo,3,0.1686,0.2224,549
+subida,Tranquilo,4,0.1604,0.2107,582
+subida,Tranquilo,5,0.1335,0.1845,553
+subida,Tranquilo,6,0.1748,0.2656,587
+subida,Tranquilo,7,0.1804,0.3039,573
+subida,Tranquilo,8,0.1967,0.3088,605
+subida,Tranquilo,9,0.2512,0.3435,566
+subida,Tranquilo,10,0.2684,0.3525,628
+subida,Tranquilo,11,0.2624,0.3348,594
+subida,Tranquilo,12,0.2326,0.3129,645
+subida,Tranquilo,13,0.1865,0.2753,617
+subida,Tranquilo,14,0.1605,0.2558,673
+subida,Tranquilo,15,0.1365,0.2382,634
+subida,Tranquilo,16,0.1190,0.2193,687
+subida,Tranquilo,17,0.0997,0.2122,653
+subida,Tranquilo,18,0.0805,0.1922,691
+subida,Tranquilo,19,0.0694,0.1655,636
+subida,Tranquilo,20,0.0583,0.1300,664
+subida,Tranquilo,21,0.0875,0.1620,646
+subida,Tranquilo,22,0.1339,0.2084,692
+subida,Tranquilo,23,0.1725,0.2457,595

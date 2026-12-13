@@ -1,0 +1,39 @@
+== motor
+ok  	gwd/motor/calor	0.093s
+ok  	gwd/motor/clima	0.188s
+ok  	gwd/motor/crecer	0.015s
+ok  	gwd/motor/cuentas	0.039s
+ok  	gwd/motor/energia	0.010s
+ok  	gwd/motor/lugar	0.012s
+ok  	gwd/motor/mojarse	0.013s
+ok  	gwd/motor/notar	0.009s
+ok  	gwd/motor/taller	0.010s
+ok  	gwd/motor/tender	0.008s
+ok  	gwd/motor/tiempo	0.188s
+== demos/demo-01/sim
+ok  	gwd/demo-01/sim/armar	2.080s
+ok  	gwd/demo-01/sim/pruebas/clima	3.193s
+ok  	gwd/demo-01/sim/pruebas/mojarse	0.016s
+ok  	gwd/demo-01/sim/servidor	0.032s
+== demos/demo-02/sim
+ok  	gwd/demo-02/sim/armar	84.126s
+ok  	gwd/demo-02/sim/medida	25.201s
+ok  	gwd/demo-02/sim/pruebas/clima	3.337s
+ok  	gwd/demo-02/sim/servidor	1.434s
+== demos/demo-03/sim
+ok  	gwd/demo-03/sim/armar	49.552s
+ok  	gwd/demo-03/sim/servidor	2.701s
+== servidor
+ok  	gwd/servidor	1.111s
+== huellas demo 1
+huella exacta:     95db1ad968a71023c8303c5dba03e206eb13fd13fe1e7ff318c98d4fa6361740
+huella redondeada: 4bf458e3091731bd9a95e319540ec03726c3b16737e44cd234f9b63ae9f87fa8
+huella exacta:     8755d3cd93000c53bb04ab750d41511ce1bb7faefeddb5d1454bb37325e86a8b
+huella redondeada: b8fae585322da502a8398695d8fab8ece79aca7557d5d8865cca91ad62cca17a
+huella exacta:     ef3ffd77a1cf04f9a85f17ea0b482ed43629f5f8f783df5eaac603581bb2fd19
+huella redondeada: adf149f06453ee627dc53cc463e6970a6005966d5cd58bd730c8c49938f769f6
+== huella demo 2
+huella exacta:     27dde19956aea5ef12e886c4132bb707774101d1b494e00323cc1e8db743207c
+huella redondeada: bc3d36ba5c4bca0f22873fa8cdddeb6ab228b83d39a2142ffd164a60c2f72245
+== demo 3 amd64
+huella exacta: 0812308e4e5690c35d0e92fc0e01ebd651761546d0404ea9c585a41c38e6bbee
