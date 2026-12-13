@@ -59,4 +59,4 @@ Kendry confirmó que le gusta mucho el acabado artístico de C2. Para juzgarlo e
 
 ## La orilla al amanecer, prueba 1
 
-Kendry aprobó el estudio independiente. [[2026-12-13-01-orilla|Comparación y prueba en movimiento]]. `visual` recomienda el mirador a 31° para trabajar el acabado. Pendiente de que Kendry opine del aspecto y el ángulo.
+Kendry aprobó el estudio independiente. [[2026-12-13-01-orilla|Comparación y prueba en movimiento]]. `visual` recomienda el mirador a 31° para trabajar el acabado. Kendry prefiere el Mirador 1 y le gusta mucho el acabado. La referencia es [[orilla-1-mirador.png|la captura a 31°]]. Antes de extender el detalle, `visual` propone probar el encuadre a escala del lugar completo y comprobar cómo se ven las posiciones de los cinco animales.
