@@ -175,8 +175,9 @@ function contactTexture() {
   return new THREE.CanvasTexture(c);
 }
 
-// Fachadas: ventanas de día y, de noche, algunas encendidas.
-function facade(seed, cols, rows) {
+// Fachadas: ventanas de día y, de noche, algunas encendidas. La textura se repite a tamaño real:
+// cada piso mide 3 m y cada paño `bay` m, así una torre ancha no tiene ventanas gigantes.
+function facade(seed, cols, rows, bay) {
   const r = rng(seed);
   const mk = () => { const c = document.createElement('canvas'); c.width = c.height = 512; return c; };
   const day = mk(), night = mk();
@@ -208,8 +209,28 @@ function facade(seed, cols, rows) {
     if (rows > 3 && r() < 0.2) { a.fillStyle = 'rgba(70,74,78,0.22)'; a.fillRect(px - cw * 0.08, py + h * 0.6, w + cw * 0.16, h * 0.55); }
     if (r() < 0.3) { b.fillStyle = r() < 0.75 ? '#ffd9a0' : '#cfe4ff'; b.globalAlpha = 0.5 + r() * 0.5; b.fillRect(px, py, w, h); }
   }
-  const tex = (c) => { const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
-  return new THREE.MeshLambertMaterial({ map: tex(day), emissiveMap: tex(night), emissive: 0xffffff, emissiveIntensity: 0 });
+  const tex = (c) => {
+    const t = new THREE.CanvasTexture(c);
+    t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; t.wrapS = t.wrapT = THREE.RepeatWrapping;
+    return t;
+  };
+  const mat = new THREE.MeshLambertMaterial({ map: tex(day), emissiveMap: tex(night), emissive: 0xffffff, emissiveIntensity: 0 });
+  // El tamaño de cada caja sale de su matriz de instancia; las caras ±x miden el fondo.
+  mat.onBeforeCompile = (sh) => {
+    sh.vertexShader = sh.vertexShader.replace('#include <uv_vertex>', `
+      vec3 escF = vec3(length(instanceMatrix[0].xyz), length(instanceMatrix[1].xyz), length(instanceMatrix[2].xyz));
+      float anchoF = abs(normal.x) > 0.5 ? escF.z : escF.x;
+      vec2 uvF = uv * vec2(max(1.0, floor(anchoF / ${bay.toFixed(2)} + 0.5)) / ${cols.toFixed(1)},
+                           max(1.0, floor(escF.y / 3.0 + 0.3)) / ${rows.toFixed(1)});
+      #undef MAP_UV
+      #define MAP_UV uvF
+      #undef EMISSIVEMAP_UV
+      #define EMISSIVEMAP_UV uvF
+      #include <uv_vertex>`);
+  };
+  // Sin esto, three.js reusa el programa de la primera fachada para las tres (la función es la misma).
+  mat.customProgramCacheKey = () => `fachada-${cols}-${rows}-${bay}`;
+  return mat;
 }
 
 const seaVertex = /* glsl */ `
@@ -552,9 +573,9 @@ function buildAzotea(world) {
   const N = 2800;
   const roofMat = new THREE.MeshLambertMaterial({ color: 0x9f9c93 });
   const kinds = [
-    { mat: facade(51, 3, 2), mesh: null, n: 0 }, // casas
-    { mat: facade(52, 5, 6), mesh: null, n: 0 }, // edificios
-    { mat: facade(53, 8, 18), mesh: null, n: 0 }, // torres
+    { mat: facade(51, 3, 2, 3.8), mesh: null, n: 0 }, // casas
+    { mat: facade(52, 5, 6, 3.6), mesh: null, n: 0 }, // edificios
+    { mat: facade(53, 8, 18, 3.2), mesh: null, n: 0 }, // torres
   ];
   for (const kd of kinds) {
     // Las caras de arriba y abajo son techo; las otras cuatro, fachada.
