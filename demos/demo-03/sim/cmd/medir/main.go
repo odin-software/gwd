@@ -190,6 +190,101 @@ func main() {
 	fila("verde que hay", func(a *medida.Anio, i int) float64 { return a.SabanaVerdeKg[i] }, "%.0f")
 	fila("verde comido", func(a *medida.Anio, i int) float64 { return a.SabanaComeKg[i] }, "%.1f")
 	fila("seco comido", func(a *medida.Anio, i int) float64 { return a.SabanaComeSeco[i] }, "%.1f")
+
+	// 8. Desde m-0036: caminar, pedidos por ente, dónde y de qué come cada uno.
+	fmt.Print("\n## 8. Lo que camina cada ente\n\nKilómetros por mes (promedio de los años) y, al final, por año: kilómetros y MJ que le cuesta caminarlos (y en partes de su tope):\n\n")
+	caminar, topes := m.Energia.CaminarMJKm(), m.Energia.Topes()
+	fmt.Printf("| ente | %s | km/año | MJ/año | topes/año |\n|---|%s\n", strings.Join(meses, " | "), strings.Repeat("---|", 15))
+	for _, e := range entes {
+		var b strings.Builder
+		fmt.Fprintf(&b, "| %s |", e)
+		tot := 0.0
+		for i := 0; i < 12; i++ {
+			s := 0.0
+			for _, a := range as {
+				s += a.AnduvoMes[e][i] / 1000
+			}
+			tot += s / n
+			fmt.Fprintf(&b, " %.2f |", s/n)
+		}
+		fmt.Fprintf(&b, " %.1f | %.2f | %.3f |", tot, tot*caminar[e], tot*caminar[e]/topes[e])
+		fmt.Println(b.String())
+	}
+	fmt.Print("\nPedidos de sitio de cada ente por mes (promedio de los años):\n\n")
+	cabeza("ente")
+	for _, e := range entes {
+		fila(e, func(a *medida.Anio, i int) float64 { return float64(a.PidioMes[e][i]) }, "%.1f")
+	}
+
+	fmt.Print("\n## 9. Dónde pasa el tiempo cada ente\n\nHoras por año en cada cosa (promedio de los años); las matas juntas, y fuera:\n\n")
+	horas := float64(m.PasoMs) / 3600000
+	cosasOrden := []string{}
+	for _, c := range m.Lugar.Cosas {
+		if c.Clase != "mata" {
+			cosasOrden = append(cosasOrden, c.Nombre)
+		}
+	}
+	cosasOrden = append(cosasOrden, "matas", "fuera")
+	fmt.Printf("| cosa | %s | todos |\n|---|%s\n", strings.Join(entes, " | "), strings.Repeat("---|", len(entes)+1))
+	for _, c := range cosasOrden {
+		var b strings.Builder
+		fmt.Fprintf(&b, "| %s |", c)
+		todos := 0.0
+		for _, e := range entes {
+			k := 0
+			for _, a := range as {
+				for i := 0; i < 12; i++ {
+					for d, x := range a.DondeMes[i][e] {
+						if d == c || (c == "matas" && strings.HasPrefix(d, "mata")) {
+							k += x
+						}
+					}
+				}
+			}
+			h := float64(k) * horas / n
+			todos += h
+			fmt.Fprintf(&b, " %.0f |", h)
+		}
+		fmt.Fprintf(&b, " %.0f |", todos)
+		fmt.Println(b.String())
+	}
+
+	fmt.Print("\n## 10. De qué mata come cada ente\n\nParte de los pasos comiendo en cada mata, en las lluvias (enero a abril) y en la seca (julio a septiembre); solo las de 1 % o más:\n\n")
+	temporadas := []struct {
+		nombre string
+		meses  []int
+	}{{"lluvias", []int{0, 1, 2, 3}}, {"seca", []int{6, 7, 8}}}
+	for _, e := range entes {
+		for _, t := range temporadas {
+			cuenta := map[string]int{}
+			total := 0
+			for _, a := range as {
+				for _, i := range t.meses {
+					for c, x := range a.ComeEnMes[i][e] {
+						cuenta[c] += x
+						total += x
+					}
+				}
+			}
+			var cs []string
+			for c := range cuenta {
+				cs = append(cs, c)
+			}
+			sort.Slice(cs, func(i, j int) bool {
+				if cuenta[cs[i]] != cuenta[cs[j]] {
+					return cuenta[cs[i]] > cuenta[cs[j]]
+				}
+				return cs[i] < cs[j]
+			})
+			var partes []string
+			for _, c := range cs {
+				if pc := 100 * float64(cuenta[c]) / float64(max(1, total)); pc >= 1 {
+					partes = append(partes, fmt.Sprintf("%s %.0f %%", c, pc))
+				}
+			}
+			fmt.Printf("- **%s, %s:** %s\n", e, t.nombre, strings.Join(partes, ", "))
+		}
+	}
 }
 
 func vacio(s string) string {

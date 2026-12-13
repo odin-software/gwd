@@ -218,6 +218,44 @@
       ]
     },
     {
+      "nombre": "sombra-agua",
+      "clase": "sombra",
+      "caben": 3,
+      "posicion": [
+        14.8,
+        1.8,
+        0
+      ],
+      "mira": 0,
+      "inclinacion": 0,
+      "tapa": [
+        {
+          "desde": 0,
+          "hasta": 360,
+          "altura": 90
+        }
+      ]
+    },
+    {
+      "nombre": "sombra-oeste",
+      "clase": "sombra",
+      "caben": 3,
+      "posicion": [
+        -25.61,
+        -34.90,
+        0
+      ],
+      "mira": 0,
+      "inclinacion": 0,
+      "tapa": [
+        {
+          "desde": 0,
+          "hasta": 360,
+          "altura": 90
+        }
+      ]
+    },
+    {
       "nombre": "resguardo",
       "clase": "resguardo",
       "caben": 5,
