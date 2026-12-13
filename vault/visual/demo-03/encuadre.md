@@ -1,5 +1,20 @@
 # Demo 3: el encuadre
 
+## Propuesta 3: el agua cerca, 12 manchas
+
+Kendry, 2026-12-12, sobre la propuesta 2. Por qué tan pocas matas: "si, tiene sentido" a 12 manchas de unos 95 m²; "1. ok" a voltear el rincón, con el agua cerca; "2. si, definitivamente" a poder seguir a un ente en el taller.
+
+![[encuadre-propuesta-3.png]]
+
+- **El agua**, a 14 m de la cámara, con su anillo verde (`mata-del-agua`, la única `junto_al_agua`). En la seca todos terminan ahí, y es lo que más grande se ve.
+- **12 manchas de sorgo de unos 95 m²**, en tres filas que se abren hacia el fondo, a 0 a 27 m del agua. Se tocan: juntas son un solo pastizal, y el plano solo marca cómo se reparte. Las numeradas de 1 a 12 son `mata-01` a `mata-12`.
+- **La sombra** (unos eucaliptos), al fondo a la izquierda, y **el resguardo**, el borde del bosque, al fondo a la derecha, lejos de la comida.
+- **La cámara**, a 8 m de alto y 14 m al norte del agua, mirando al sur, con unos 65° de ancho.
+- Las posiciones están en `demos/demo-03/vista/herramientas/lugar-propuesta.json`, con el formato del contrato. El origen es el centro del agua; `x` va al este e `y` al norte, en metros. Caben 3 en cada mancha y 5 en el agua, en la sombra y en el resguardo.
+
+**Por decidir:** si Kendry aprueba este encuadre, se le pasa la lista a `master` para el `lugar.json` del contrato.
+
+
 ## Propuesta 2: el rincón de unos 40 m
 
 `master`, 2026-12-12: el rincón mide unos 40 m, no 24 ([[d-0046-el-rincon-del-demo-3-mide-40-metros|D-0046]]). Cinco entes necesitan de 1 200 a 1 500 m² de pasto, y una "mata" es una mancha de pasto, no una planta.
