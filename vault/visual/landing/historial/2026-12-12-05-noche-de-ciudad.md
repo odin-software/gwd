@@ -18,4 +18,4 @@ Un tropiezo: con colores muy saturados, el cielo entero salía café anaranjado.
 
 Falta la luna de verdad, que viene en el contrato v4 con [[m-0029-la-luna-y-el-cielo-de-noche|m-0029]], y las estrellas reales, que esperan la investigación.
 
-**Estado:** por ver con Kendry.
+**Estado:** aprobado y publicado (Kendry, 2026-12-12: "Si, manda eso a prod y seguimos").

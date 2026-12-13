@@ -13,4 +13,4 @@ Para probarla se buscaron, en los datos del Demo 1, las noches con la luna dentr
 ![[la-luna-de-verdad.jpg]]
 *Izquierda: luna llena, 20 de mayo de 2027 a las 4:00. Derecha: creciente del 29 %, 14 de diciembre de 2026 a las 21:12.*
 
-**Estado:** por ver con Kendry.
+**Estado:** aprobado y publicado (Kendry, 2026-12-12: "Si, manda eso a prod y seguimos").

@@ -9,4 +9,4 @@
 ![[noche-menos-calida.jpg]]
 *29 de enero de 2027, 2:00. Izquierda, antes; derecha, ahora.*
 
-**Estado:** por ver con Kendry.
+**Estado:** aprobado y publicado (Kendry, 2026-12-12: "Si, manda eso a prod y seguimos").
