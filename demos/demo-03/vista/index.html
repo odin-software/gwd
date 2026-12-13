@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo 3 · Fogg Dam</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #0b0e14; overflow: hidden; }
+  #lienzo { display: block; width: 100vw; height: 100vh; }
+  #caja { position: fixed; left: 12px; bottom: 12px; padding: 8px 10px; border-radius: 8px; background: rgba(16, 20, 28, 0.62); }
+  #controles { display: flex; gap: 6px; margin-bottom: 6px; font: 12px system-ui, sans-serif; color: #eef1f5; align-items: center; }
+  #controles button, #controles select, #controles input { font: inherit; }
+  #taller { margin: 0; color: #eef1f5; font: 11px/1.45 ui-monospace, Menlo, monospace; white-space: pre; }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+<link rel="icon" href="data:,">
+</head>
+<body>
+<canvas id="lienzo"></canvas>
+<div id="caja">
+  <div id="controles" hidden>
+    <button id="pausa" type="button">pausa</button>
+    <select id="ritmo">
+      <option value="1">tiempo real</option>
+      <option value="60">×60</option>
+      <option value="600">×600</option>
+      <option value="3600">×3600</option>
+    </select>
+    <input id="fecha" type="date"> <input id="hora" type="time" value="07:00">
+    <button id="ir" type="button">ir</button>
+  </div>
+  <pre id="taller"></pre>
+</div>
+<script type="module" src="./main.js"></script>
+</body>
+</html>

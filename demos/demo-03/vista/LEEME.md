@@ -1,0 +1,10 @@
+# La vista del Demo 3
+
+El rincón del borde de Fogg Dam (encuadre aprobado en `vault/visual/demo-03/encuadre.md`). Three.js por CDN, como la del Demo 2.
+
+- **Abrirla:** la sirve `gwd` en `/demos/demo-3/` junto con su simulación. Con `gwd -local`: http://127.0.0.1:8120/demos/demo-3/ o, por Tailscale, http://100.97.89.53:8120/demos/demo-3/. En local trae el taller (pausa, ritmo, ir a una fecha: órdenes que mueven el reloj para todos) y la cámara libre; en público, solo la vista entera y el texto.
+- `pasto.js`: el pasto de cada mata, con `verde` y `seco` del contrato (ficha en `vault/visual/demo-03/elementos/pasto.md`).
+- `escena.js`: el rincón armado desde `lugar.json`: el suelo, el agua, las matas, y por ahora provisionales los árboles, el bosque y los animales.
+- `main.js`: la cámara, la luz (de `sol_*` y `luna_*`), los entes en la cosa donde están (`donde`) y el texto.
+- `pruebas/pasto/`: la prueba del pasto sola, con épocas de ejemplo y controles por mata. No la sirve `gwd`: se abre con cualquier servidor estático desde la raíz del repositorio.
+- Parámetros: `?panel=0` (sin texto), `?matas=0` (sin la línea de verde/seco), `?densidad=N` (matitas por m², 11 por defecto).
