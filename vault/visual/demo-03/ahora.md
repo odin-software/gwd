@@ -19,7 +19,7 @@ Kendry, 2026-12-12: "r6 r10, r1, r3, r12" ([[visual/demo-03/referencias|referenc
 
 Primer elemento. Referencias juntadas: [[visual/demo-03/referencias-pasto|referencias del pasto]] (p1–p14). Kendry, 2026-12-12: "Si, me gustan esas que dijiste": **p1** (el verde con su cresta rojiza), **p3** (el seco en pie), **p7** (lo comido se lee por la altura y la tierra), **p8** (el verde oscuro junto al agua) y **p11** (de lejos, manchas suaves).
 
-Prueba 1 hecha: [[visual/demo-03/elementos/pasto|el pasto]], página `demos/demo-03/vista/pruebas/pasto/`. Por decidir: si el sorgo va a su altura real (tapa a los animales).
+Prueba 1 hecha: [[visual/demo-03/elementos/pasto|el pasto]], página `demos/demo-03/vista/pruebas/pasto/`. El sorgo va a su altura real y tapa a los animales en el pasto entero (Kendry: "si, dejalo real"). Falta que Kendry apruebe la prueba.
 
 Después: cómo se notan lo verde y lo seco de cada mancha, una mancha comida, cada ente y su energía, y la noche.
 

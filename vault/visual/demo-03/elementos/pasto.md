@@ -32,6 +32,10 @@ Página: `demos/demo-03/vista/pruebas/pasto/`, con `pasto.js`. El encuadre es el
 |---|---|---|
 | ![[prueba-1-comida-10.jpg]] | ![[prueba-1-mosaico-10.jpg]] | ![[prueba-1-comida-7.2.jpg]] |
 
-## Por decidir
+## Decidido
+
+- **El sorgo va a su altura real.** Kendry, 2026-12-12: "si, dejalo real".
+
+## Antes por decidir
 
 1. **¿El sorgo a su altura real?** Con 1,8 m tapa al ualabí (0,7 m) y al ganso: en el pasto entero no se ven, y solo aparecen donde ya se comió. Es lo que pasa en Fogg Dam. Recomendación: dejarlo real, porque comen donde el pasto está corto y ahí sí se ven. Además, lo que el demo cuenta (comer abre el pasto) queda a la vista.
