@@ -131,3 +131,4 @@ De [[el-cielo-de-noche-en-santo-domingo|El cielo de noche en Santo Domingo]].
 - **Que la cúpula de luz de Darwin se vea desde Fogg Dam.**
 - La hora de Darwin: nueve horas y media delante de la hora universal, sin cambio en el año. Dicho de memoria en el contrato del Demo 3.
 - Que calcular el calor del cuerpo como el de una cosa sirva para un animal de sangre caliente (contrato del Demo 3).
+- Que Astra 6.3, en Codex, sea mejor que Opus para el trabajo visual. Lo trae Kendry ("entiendo"); la prueba de D-0047 es la verificación.

@@ -19,7 +19,7 @@ A las cuatro se les llama **agentes permanentes**. Las reglas propias de cada un
 
 Toda sesión con la que Kendry tiene que hablar es una pestaña. Los agentes hijos son para trabajo que no necesita hablar con él.
 
-**Modelo:** `master` corre en Fable. Todas las demás sesiones, pestañas y subagentes, corren en Opus; `chief-of-staff`, con esfuerzo medio. El modelo por defecto de Kendry para sesiones nuevas es Fable, así que una pestaña se abre con `rex window new <nombre> -c <carpeta> -- claude --model opus` (más `--effort medium` para `chief-of-staff`), y a un subagente se le pide Opus al lanzarlo ([[d-0016-las-sesiones-viven-en-rex|D-0016]]).
+**Modelo:** `master` corre en Fable. Todas las demás sesiones, pestañas y subagentes, corren en Opus; `chief-of-staff`, con esfuerzo medio. El modelo por defecto de Kendry para sesiones nuevas es Fable, así que una pestaña se abre con `rex window new <nombre> -c <carpeta> -- claude --model opus` (más `--effort medium` para `chief-of-staff`), y a un subagente se le pide Opus al lanzarlo ([[d-0016-las-sesiones-viven-en-rex|D-0016]]). La excepción es `visual`: desde el 2026-12-13 corre en Codex con Astra 6.3, a prueba, y se abre con `rex window new visual -c <carpeta> -- codex`. Codex no lee este archivo sino `AGENTS.md`, que lo manda a leer este ([[d-0047-visual-corre-en-codex-a-prueba|D-0047]]).
 
 ## Cómo cooperan las sesiones
 
