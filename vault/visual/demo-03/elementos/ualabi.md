@@ -17,3 +17,7 @@ Se revisó el talón al 160 % y las tres cámaras en Chrome a 390 × 844. Brillo
 ## Segunda prueba
 
 [[2026-12-13-06-pata|El pliegue bajo el muslo]] corregido en ambas patas. Kendry señaló solo esa unión. Se conserva la mandíbula.
+
+## Tercera prueba
+
+Kendry aceptó la corrección del muslo. [[2026-12-13-07-comer|Postura de comer]] pendiente de opinión.

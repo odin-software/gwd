@@ -1,0 +1,20 @@
+# Demo 3 · Historial visual
+
+[[visual/demo-03/ahora|Estado actual]] · [[2026-12-13-visual|Bitácora del 13 de diciembre]] · [[visual/demo-03/direcciones-de-arte|Direcciones de arte]]
+
+Las imágenes conservan cada comparación. Los enlaces a los estudios abren la versión local más reciente. Para reconstruir una versión anterior, las notas indican el cambio de código en Git cuando se registró.
+
+## Del lugar al bosque
+
+1. [[visual/demo-03/referencias|Fogg Dam y sus animales]] y [[visual/demo-03/encuadre|el encuadre]].
+2. [[visual/demo-03/elementos/pasto|Pruebas del pasto]] y [[revision-del-lugar|revisión del lugar]].
+3. [[2026-12-13-01-orilla|La orilla al amanecer]] y [[2026-12-13-02-paisaje|el paisaje desde el Mirador]].
+4. [[2026-12-13-03-superficies|Cuánto terreno representa una mata]].
+5. [[2026-12-13-04-eucalipto|El primer eucalipto]] y [[2026-12-13-05-bosque|el bosque y el resguardo]].
+6. [Brisa en Árbol](http://rambo-studio.taila7c6cd.ts.net:8135/?vista=arbol). Apartados 22 y 23 de la bitácora. El pasto se detuvo en `e89417a` y volvió con movimiento suave en `3e0ae90`.
+
+## El ualabí ágil
+
+1. [[referencias-animales|Fotos elegidas]] y [[visual/demo-03/elementos/ualabi|primer modelo]].
+2. [[2026-12-13-06-pata|Corrección de la unión de la pata]].
+3. [[2026-12-13-07-comer|Postura de comer]] y [estudio interactivo](http://rambo-studio.taila7c6cd.ts.net:8137/?comer).

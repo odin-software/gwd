@@ -78,3 +78,5 @@ Kendry aprobó [[referencias-arboles|las referencias]] y la dirección del [[202
 [[visual/demo-03/elementos/ualabi|Primer modelo en 3D]] basado en a1, pendiente de opinión. Recomiendo revisar la silueta antes de pasar a la postura de comer.
 
 A Kendry le gusta el modelo salvo la unión de la pata. [[2026-12-13-06-pata|Corrección ampliada]] pendiente de su revisión.
+
+Kendry aceptó la corrección. [[2026-12-13-07-comer|Postura de comer]] pendiente de opinión. [[visual/demo-03/recorrido|Historial visual del Demo 3]].
