@@ -34,3 +34,5 @@ Las imágenes conservan cada comparación. Los enlaces a los estudios abren la v
 10. [[2026-12-13-14-pasto-de-cerca|El pasto bajo el pico y el hocico]].
 
 11. [[2026-12-13-15-contacto|El apoyo de los animales en el suelo]].
+
+12. [[2026-12-13-16-luz-clima-y-vida|Luz, clima, reservas y expresión de los animales]].

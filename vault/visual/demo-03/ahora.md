@@ -108,3 +108,7 @@ Kendry pidió continuar con el ganso. [[2026-12-13-13-ganso|Primer modelo integr
 ## Sombras de contacto
 
 [[2026-12-13-15-contacto|Comparación bajo los árboles y en la orilla]]. Kendry aprobó las sombras de contacto. Se mantiene el efecto corto y suave bajo el vientre.
+
+## Mirador completo · revisión pendiente
+
+Kendry pidió avanzar en orden y revisar el conjunto al final. [[2026-12-13-16-luz-clima-y-vida|Las cuatro etapas y sus pruebas]] están en el demo. Visual propone revisar ahora composición, materiales, movimiento y rendimiento, y decidir si entra sonido.
