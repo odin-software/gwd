@@ -5,6 +5,16 @@ export function observador(camara, controles, entes, pasto) {
   const $ = id => document.getElementById(id);
   const selector = $('animal'), volver = $('volver'), despejar = $('despejar');
   const botonDatos = $('datos');
+  const reserva=$('reserva');
+  function indicar(){
+    reserva.hidden=!elegido||!$('caja').hidden;
+    if(reserva.hidden)return;
+    const e=elegido.estado;
+    const porcentaje=Math.round(100*e.energia);
+    const valor=e.energia>0&&porcentaje===0?'<1':porcentaje;
+    reserva.textContent=(e.agotado?'Agotado · ':'')+'Energía '+valor+' %';
+    reserva.classList.toggle('agotado',e.agotado);
+  }
   const canvas = controles.domElement;
   const foco = new THREE.Vector3(), anterior = new THREE.Vector3();
   const opciones = new Map();
@@ -15,6 +25,7 @@ export function observador(camara, controles, entes, pasto) {
   function datos(mostrar) {
     $('caja').hidden = !mostrar;
     botonDatos.setAttribute('aria-pressed', mostrar);
+    indicar();
   }
   datos(!$('caja').hidden);
   botonDatos.onclick = () => datos($('caja').hidden);
@@ -22,7 +33,7 @@ export function observador(camara, controles, entes, pasto) {
   function cambiar(nombre) {
     const v = entes.get(nombre);
     pendiente = null;
-    if (!v?.malla.visible) {
+    if (!v?.malla.visible || !v.meta) {
       if (origen) {
         camara.position.copy(origen.ojo);
         camara.zoom=origen.zoom;
@@ -58,6 +69,7 @@ export function observador(camara, controles, entes, pasto) {
       if (v.ave) camara.position.set(-.32, .46, .83);
       camara.position.applyQuaternion(v.malla.quaternion).multiplyScalar(distancia).add(controles.target);
     }
+    indicar();
     volver.hidden = despejar.hidden = !elegido;
     camara.updateProjectionMatrix();
     controles.update();
@@ -65,7 +77,7 @@ export function observador(camara, controles, entes, pasto) {
   }
   function actualizar() {
     if (!elegido) return;
-    if (!elegido.malla.visible) return cambiar('');
+    if (!elegido.malla.visible||!elegido.meta) return cambiar('');
     foco.subVectors(elegido.malla.position, anterior);
     if (elegido.ave) {
       // Seguir el ascenso sin transmitir la oscilación de cada aletazo.
@@ -90,9 +102,13 @@ export function observador(camara, controles, entes, pasto) {
         selector.add(op);
         opciones.set(nombre, op);
       }
-      opciones.get(nombre).disabled = !v.malla.visible;
+      const op=opciones.get(nombre);
+      op.disabled=!v.meta||!v.malla.visible;
+      const titulo=nombre.replace('ualabi-', 'Ualabí ').replace('ganso-', 'Ganso ')+(op.disabled?' · fuera':'');
+      if(op.text!==titulo)op.text=titulo;
     }
-    if (pendiente && entes.get(pendiente)?.malla.visible) cambiar(pendiente);
+    indicar();
+    if (pendiente && entes.get(pendiente)?.meta && entes.get(pendiente)?.malla.visible) cambiar(pendiente);
     actualizar();
   }
   selector.onchange = () => cambiar(selector.value);
@@ -112,7 +128,7 @@ export function observador(camara, controles, entes, pasto) {
     inicio = null;
     let cerca = 24, nombre;
     for (const [id, v] of entes) {
-      if (!v.malla.visible) continue;
+      if (!v.malla.visible||!v.meta) continue;
       foco.copy(v.malla.position);
       foco.y += v.altura;
       foco.project(camara);

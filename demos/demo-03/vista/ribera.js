@@ -2,7 +2,7 @@ import * as T from 'three';
 
 // Franja de vegetación de la prueba artística. Las dos entradas quedan
 // abiertas también cuando se mira el anillo desde el lado bajo del mirador.
-export function ribera({escena, altura, distancia, campo, tiempo, reservas}) {
+export function ribera({escena, altura, distancia, campo, tiempo, vientoAire={value:new T.Vector2(1,0)}, reservas}) {
   let semilla = 7311;
   const azar = () => (semilla = semilla * 16807 % 2147483647) / 2147483647;
   const entre = (a,b) => a + (b-a)*azar();
@@ -85,9 +85,9 @@ export function ribera({escena, altura, distancia, campo, tiempo, reservas}) {
   g.setIndex(indices);
   const mat=new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide});
   mat.onBeforeCompile=sh=>{
-    sh.uniforms.t=tiempo;
-    sh.vertexShader='uniform float t; attribute float brisa;\n'+sh.vertexShader
-      .replace('#include <begin_vertex>', 'vec3 transformed=position; transformed.x+=brisa*(sin(position.x*1.6+position.z-t*1.5)+0.35*sin(position.z*3.1-t*2.4));')
+    sh.uniforms.t=tiempo;sh.uniforms.aire=vientoAire;
+    sh.vertexShader='uniform vec2 aire; uniform float t; attribute float brisa;\n'+sh.vertexShader
+      .replace('#include <begin_vertex>', 'vec3 transformed=position; transformed.xz+=aire*brisa*(.52+sin(position.x*1.6+position.z-t*1.5)+0.35*sin(position.z*3.1-t*2.4));')
       .replace('#include <defaultnormal_vertex>', '#include <defaultnormal_vertex>\n transformedNormal=normalMatrix*vec3(0.,1.,0.);');
     sh.fragmentShader=sh.fragmentShader.replace('#include <normal_fragment_begin>', '#include <normal_fragment_begin>\n normal*=faceDirection;');
   };

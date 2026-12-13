@@ -182,7 +182,7 @@ export function ganso(){
   let abiertas=false;
   const giro=V(0,0,1);
   const apoyos=patas.map(()=>new T.Vector3());
-  function animar(t,{comer=0,andar=0,volar=0,descansar=0,pedir=0,agua=0}={}){
+  function animar(t,{comer=0,andar=0,volar=0,descansar=0,pedir=0,agua=0,cansancio=0}={}){
     const fase=2*PI*t*2.82;
     const paso=t/.84,respira=.24*sin(t*2.26);
     const picar=1-suave(cos(t*3.6),-.25,.92);
@@ -199,7 +199,7 @@ export function ganso(){
     const mirar=sin(1.6*t)*.14*(1-baja-vuelo)+.22*pedir;
     const centro=cabeza.position;
     centro.set(-27-11*baja-23*vuelo+3*reposo-4*pedir+andar*1.9*sin(4*PI*paso),
-      y+29-47.0*baja-21*vuelo-10*reposo+3*pedir+andar*cos(4*PI*paso),0);
+      y+29-cansancio*9*(1-baja)*(1-reposo)-47.0*baja-21*vuelo-10*reposo+3*pedir+andar*cos(4*PI*paso),0);
     cabeza.rotation.set(0,mirar,.04+.98*baja-.17*vuelo+.18*reposo-.18*pedir);
     inferior.rotation.z=.022+.12*pedir*(.5+.5*cos(t*12))+.13*baja*(.5+.5*sin(15*t));
     const pliegue=1-vuelo;

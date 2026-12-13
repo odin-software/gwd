@@ -1,7 +1,7 @@
 import * as T from 'three';
 
 // Medidas de trabajo en cm. El origen queda entre los pies.
-function postura(comiendo){
+function postura(comiendo,tonos){
   const animal=new T.Group();
   animal.scale.setScalar(.01);
   const piel=new T.MeshStandardMaterial({vertexColors:true,roughness:1});
@@ -62,7 +62,7 @@ function postura(comiendo){
     return m;
   }
   const suave=(x,a,b)=>T.MathUtils.smoothstep(x,a,b);
-  const lomo=(t,u)=>color('#b77c49').lerp(color('#68442f'),suave(u,.1,1))
+  const lomo=(t,u)=>color(tonos[0]).lerp(color(tonos[1]),suave(u,.1,1))
     .lerp(color('#edd2a3'),1-suave(u,-.77,-.29));
   // El lomo baja desde la grupa. Los pies y la cola conservan su apoyo.
   const espalda=comiendo ? [
@@ -92,7 +92,7 @@ function postura(comiendo){
 
   const cara=forma([[-55,57,0,0,0],[-53,57,0,2.9,3.4],[-48,58.5,0,4,4.1],[-42,60,0,6.4,5.9],
     [-37,61,0,7,6.1],[-33,61,0,5,5],[-31,60,0,0,0]],
-    (t,u)=>color('#ab794b').lerp(color('#503a2c'),suave(u,.26,.76))
+    (t,u)=>color(tonos[2]).lerp(color('#503a2c'),suave(u,.26,.76))
       .lerp(color('#f6deb0'),1-suave(u,-.48,-.21)).lerp(color('#fce5b5'),(1-suave(Math.abs(u+.07),.02,.25))*suave(t,.12,.4)*(1-suave(t,.51,.76))).lerp(color('#47342b'),1-suave(t,.06,.36)),cabeza);
   function ovalo(x,y,z,a,b,c,tinte){
     const m=new T.Mesh(new T.SphereGeometry(1,24,16),new T.MeshStandardMaterial({color:tinte,roughness:.4}));
@@ -163,8 +163,11 @@ function paso(fase,apoyo,largo){
 }
 // Unidades del modelo en centímetros y tiempo en segundos.
 const zancada=22,periodo=1.08;
-export function ualabi(){
-  const base=postura(false),baja=postura(true);
+// La identidad permanece al cambiar de sitio o de postura.
+export function ualabi(nombre){
+  const tonos=nombre==='ualabi-2'?['#926549','#463632','#896048']:
+    nombre==='ualabi-3'?['#cc995d','#886447','#c49263']:['#b77c49','#68442f','#ab794b'];
+  const base=postura(false,tonos),baja=postura(true,tonos);
   const {animal,cabeza,orejas,ojos,labios}=base;
   const nuca=new T.Vector3(-39,60,0),centro=new T.Vector3();
   const parpados=ojos.map(o=>o.scale.y);
@@ -235,7 +238,7 @@ export function ualabi(){
   });
   const pivote=new T.Vector3();
   function animar(t,pesos){
-    const {comer,andar,saltar,descansar,pedir}=pesos;
+    const {comer,andar,saltar,descansar,pedir,cansancio=0}=pesos;
     reposo=descansar;camina=andar;salta=saltar;
     const lento=t/periodo%1,rapido=t/.64%1;
     const atras=paso(lento,.62,zancada),delante=paso((lento+.5)%1,.62,zancada);
@@ -249,7 +252,7 @@ export function ualabi(){
     masca=bocado*(.5+.5*cos(14*t));
     respira=.35*sin(2.65*t)*(1-salta);
     morro=6*bocado+camina*(6+1.3*delante.alza-1.6*atras.alza)+pedir*2;
-    cabeceo=-salta*7+respira*.5;
+    cabeceo=-salta*7+respira*.5-cansancio*(1-comer-reposo)*(8-5*camina);
     ejeX=-salta*5-pedir*4-comer*.7*sin(3*t);
     colaX=camina*delante.x;
     puntaCola=delante.alza*2.6;
@@ -268,8 +271,8 @@ export function ualabi(){
       o.scale.y=parpados[i]*(1-.94*cerrar);
       if(i%3===2)o.visible=cerrar<.42;
     });
-    orejas[0].rotation.z=.28-.32*salta-.47*reposo+.15*pedir;
-    orejas[1].rotation.z=-.27+.14*Math.pow(Math.max(0,cos(1.25*t)),30)-.38*salta-.48*reposo;
+    orejas[0].rotation.z=.28-.36*cansancio-.32*salta-.47*reposo+.15*pedir;
+    orejas[1].rotation.z=-.27-.36*cansancio+.14*Math.pow(Math.max(0,cos(1.25*t)),30)-.38*salta-.48*reposo;
     return {centro,altura,bocado,velocidad:(camina*zancada/periodo+salta*78/.64)/100};
   }
   return {animal,animar,apoyos};

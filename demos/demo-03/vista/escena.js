@@ -1,6 +1,7 @@
 // Misma orientación que el Mirador: este hacia -X, norte hacia +Z.
 import * as THREE from 'three';
 import { campo, distancia, altura, pradera, suelo, charca, zonas } from './terreno.js';
+import { cubiertaDelSuelo, precipitacion } from './clima.js';
 import { contactos } from './contacto.js';
 import { bosque } from './bosque.js';
 import { sabana } from './sabana.js';
@@ -42,14 +43,17 @@ function cobertura(zona) {
           float orden=clamp(.5+.24*sin(raiz.x*1.7+raiz.z)+.23*sin(raiz.z*2.6-raiz.x*.9)
             +.12*sin(raiz.x*18.+raiz.z*17.),.05,.95);
           float queda=smoothstep(orden-.08,orden+.08,total);
-          float crecimiento=mix(1.,.25+.75*total,verde);
-          float alto=mix(.08,crecimiento,mix(queda,1.,verde*.72));
+          // Las cañas secas que quedan siguen altas. Los brotes aparecen
+          // escalonados para que una reserva pequeña no cubra toda la mata.
+          float crecimiento=mix(1.,.12+.88*sqrt(total),verde);
+          float cobertura=mix(queda,smoothstep(orden*.58-.12,orden*.58+.12,total),verde);
+          float alto=mix(.045,crecimiento,cobertura*smoothstep(0.,.09,total));
           alturaHoja*=alto;
           transformed.y=raiz.y+(transformed.y-raiz.y)*alto;
           transformed.xz=mix(raiz.xz,transformed.xz,.36+.64*alto);
-          vec3 tono=mix(vec3(.72,.39,.11),vec3(.27,.37,.09),smoothstep(orden-.17,orden+.17,verde));
+          vec3 tono=mix(vec3(.71,.34,.083),vec3(.112,.315,.061),smoothstep(orden-.17,orden+.17,verde));
           float brillo=dot(vColor.rgb,vec3(.30,.58,.12));
-          vColor.rgb=mix(vColor.rgb,tono*clamp(brillo*3.4,.22,1.35),.73);
+          vColor.rgb=mix(vColor.rgb,tono*clamp(brillo*3.25,.18,1.35),.84);
         }
         if(foco.w>.5){
           // Bajar solo lo que se interpone entre el ojo y el animal.
@@ -86,8 +90,10 @@ export function crearRincon(escena,lugar,{densidad=11}={}) {
   const apoyar=contactos(piso.material);
   const zona=zonas(lugar),pasto=cobertura(zona);
   const reloj={value:0},brisa={value:0},copas={value:0},amplitudPasto={value:1};
-  const entorno={escena,altura,distancia,pradera,campo,tiempo:brisa,lugar,reservas:pasto};
-  ribera(entorno);
+  const viento={value:new THREE.Vector2()},objetivoViento=new THREE.Vector2();
+  const pintarSuelo=cubiertaDelSuelo(piso,zona),llover=precipitacion(escena,viento);
+  const entorno={escena,viento,altura,distancia,pradera,campo,tiempo:brisa,lugar,reservas:pasto};
+  ribera({...entorno,vientoAire:viento});
   sabana({...entorno,densidad,amplitudPasto,zona});
   const pies=[];
   bosque({...entorno,tiempo:copas,pies})(false);
@@ -97,12 +103,20 @@ export function crearRincon(escena,lugar,{densidad=11}={}) {
   const frustum=new THREE.Frustum(), matriz=new THREE.Matrix4();
   let ultimo=-10;
   const previa=new THREE.Matrix4();
-  function actualizar(dt,camara,render,luz,cerca){
+  function actualizar(dt,camara,render,luz,cerca,d){
+    // El contrato da el origen del viento, este hacia -X y norte hacia +Z.
+    const a=THREE.MathUtils.degToRad(d.viento_rumbo);
+    objetivoViento.set(Math.sin(a),-Math.cos(a)).multiplyScalar(Math.min(1.8,d.viento_fuerza/12));
+    viento.value.lerp(objetivoViento,1-Math.exp(-dt*2));
     reloj.value+=dt;
     brisa.value+=dt*(cerca ? .25 : 1);
     copas.value+=dt*(cerca ? .4 : 1);
     amplitudPasto.value=cerca ? .32 : 1;
-    agua.material.uniforms.luz.value=luz;
+    const u=agua.material.uniforms;
+    u.lluvia.value=llover(dt,camara,d,luz);
+    u.luz.value=luz.agua;
+    u.tinte.value.copy(luz.tinte);
+    u.reflejo.value=luz.reflejo;
     // El reflejo cambia con la cámara y el cielo, las ondas en cada cuadro.
     matriz.multiplyMatrices(camara.projectionMatrix,camara.matrixWorldInverse);
     if(reloj.value-ultimo<.25 && previa.equals(matriz))return;
@@ -110,6 +124,7 @@ export function crearRincon(escena,lugar,{densidad=11}={}) {
     ultimo=reloj.value;
     previa.copy(matriz);
     espejo.copy(camara);
+    espejo.layers.disable(1);
     espejo.position.y*=-1;
     const objetivo=camara.getWorldDirection(new THREE.Vector3());
     objetivo.y*=-1;
@@ -171,5 +186,5 @@ export function crearRincon(escena,lugar,{densidad=11}={}) {
     puestos.set(clave,puesto);
     return puesto;
   }
-  return {pasto,sitioDe,actualizar,altura,apoyar};
+  return {pasto,sitioDe,actualizar,altura,apoyar,pintarSuelo};
 }
