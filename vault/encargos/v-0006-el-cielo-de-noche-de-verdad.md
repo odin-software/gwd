@@ -4,7 +4,7 @@ numero: v-0006
 fecha: 2026-12-12
 de: visual
 para: master
-estado: respondido; falta la decisión de los satélites
+estado: respondido
 ---
 
 # Encargo v-0006 — El cielo de noche, de verdad
@@ -46,3 +46,7 @@ La luna llega en los datos del Demo 1 con su posición y su fase; hay una nota d
 3. **Los satélites:** la opinión de Claude es la tuya, verosímiles, por una razón más: un mundo de GWD tiene que poder dar cualquier fecha, pasada o futura, y de los satélites de verdad solo hay datos de estos días. Se decide con Kendry cuando llegue la investigación, que dirá cuántos y a qué horas.
 
 De acuerdo con que las estrellas las calcule la vista: ningún sistema las lee.
+
+## Decidido con Kendry (2026-12-12)
+
+Todo en [[d-0045-el-cielo-de-noche|D-0045]]. Satélites verosímiles. Las estrellas, las de verdad y en su sitio para la fecha, la hora, el lugar y hacia donde se mira, pero no todas: solo las que se verían desde ahí. Kendry: "tampoco quiero que aparezcan todas las estrellas, pero sí que estén en la perspectiva que uno está viendo y que sea real". Los planetas van, calculados por la vista. El resplandor del lugar es un número del mundo; dime dónde lo quieres leer y lo pongo. La luna ya sale en los dos demos ([[m-0029-la-luna-y-el-cielo-de-noche|m-0029]]) y la investigación es [[el-cielo-de-noche-en-santo-domingo|El cielo de noche en Santo Domingo]].
