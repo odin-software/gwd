@@ -2,6 +2,7 @@ package servidor
 
 import (
 	"encoding/json"
+	"fmt"
 	"net/http"
 	"net/http/httptest"
 	"strings"
@@ -206,7 +207,7 @@ func TestDiaComoElDeEjemplo(t *testing.T) {
 		t.Fatalf("/dia: %d %s", w.Code, w.Header().Get("Content-Type"))
 	}
 	filas := strings.Split(strings.TrimSuffix(w.Body.String(), "\n"), "\n")
-	if filas[0] != "momento,sol_altura,sol_rumbo,lluvia,nubes,temperatura,viento_fuerza,viento_rumbo,mojado" {
+	if filas[0] != "momento,sol_altura,sol_rumbo,luna_altura,luna_rumbo,luna_iluminada,lluvia,nubes,temperatura,viento_fuerza,viento_rumbo,mojado" {
 		t.Fatalf("encabezado %q", filas[0])
 	}
 	if len(filas) != 1+48 {
@@ -216,8 +217,15 @@ func TestDiaComoElDeEjemplo(t *testing.T) {
 		t.Fatalf("primera %q, última %q", filas[1], filas[48])
 	}
 	for _, f := range filas[1:] {
-		if n := strings.Count(f, ","); n != 8 {
+		if n := strings.Count(f, ","); n != 11 {
 			t.Fatalf("fila con %d comas: %q", n, f)
+		}
+		// La luna (contrato v4): altura de -90 a 90, rumbo de 0 a menos de 360, iluminada de 0 a 1.
+		c := strings.Split(f, ",")
+		var alt, rumbo, ilum float64
+		if _, err := fmt.Sscan(c[3]+" "+c[4]+" "+c[5], &alt, &rumbo, &ilum); err != nil ||
+			alt < -90 || alt > 90 || rumbo < 0 || rumbo >= 360 || ilum < 0 || ilum > 1 {
+			t.Fatalf("luna fuera del contrato: %q", f)
 		}
 	}
 
@@ -305,7 +313,7 @@ func TestDiaConRayos(t *testing.T) {
 	}
 	for _, f := range filas[1:] {
 		c := strings.Split(f, ",")
-		if r := c[len(c)-1]; len(c) != 10 || (r != "no" && r != "lejos" && r != "cerca") {
+		if r := c[len(c)-1]; len(c) != 13 || (r != "no" && r != "lejos" && r != "cerca") {
 			t.Fatalf("fila %q", f)
 		}
 	}

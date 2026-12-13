@@ -51,7 +51,7 @@ func TestEstadoTraeElContrato(t *testing.T) {
 	if err := json.Unmarshal(w.Body.Bytes(), &crudo); err != nil {
 		t.Fatal(err)
 	}
-	for _, k := range []string{"momento", "sol_altura", "sol_rumbo", "lluvia", "nubes", "temperatura", "viento_fuerza", "viento_rumbo", "rayos", "lluvia_cerca", "cosas", "entes"} {
+	for _, k := range []string{"momento", "sol_altura", "sol_rumbo", "luna_altura", "luna_rumbo", "luna_iluminada", "lluvia", "nubes", "temperatura", "viento_fuerza", "viento_rumbo", "rayos", "lluvia_cerca", "cosas", "entes"} {
 		if _, ok := crudo["datos"][k]; !ok {
 			t.Errorf("falta %s", k)
 		}
@@ -139,7 +139,7 @@ func TestSinOrden(t *testing.T) {
 func TestDiasEnCSV(t *testing.T) {
 	_, h := armarServidor(t)
 	casos := map[string]string{
-		"/dia?fecha=2026-07-20&paso=60":       "momento,sol_altura,sol_rumbo,lluvia,nubes,temperatura,viento_fuerza,viento_rumbo,rayos",
+		"/dia?fecha=2026-07-20&paso=60":       "momento,sol_altura,sol_rumbo,luna_altura,luna_rumbo,luna_iluminada,lluvia,nubes,temperatura,viento_fuerza,viento_rumbo,rayos",
 		"/dia-cerca?fecha=2026-07-20&paso=60": "momento,rumbo,distancia,fuerza",
 		"/dia-cosas?fecha=2026-07-20&paso=60": "momento,nombre,sol,calor,caben,entes",
 		"/dia-entes?fecha=2026-07-20&paso=60": "momento,nombre,donde,hace,ante,calor,manda",

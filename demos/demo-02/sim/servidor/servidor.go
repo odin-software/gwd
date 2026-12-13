@@ -63,20 +63,23 @@ func (s *Servidor) Manejador(conOrden bool) http.Handler {
 
 // ---- Lo que viaja -----------------------------------------------------------------------
 
-// Datos son los valores del contrato del Demo 2 (versión 2) en un momento.
+// Datos son los valores del contrato del Demo 2 (versión 4) en un momento.
 type Datos struct {
-	Momento      string    `json:"momento"`
-	SolAltura    float64   `json:"sol_altura"`
-	SolRumbo     float64   `json:"sol_rumbo"`
-	Lluvia       float64   `json:"lluvia"`
-	Nubes        float64   `json:"nubes"`
-	Temperatura  float64   `json:"temperatura"`
-	VientoFuerza float64   `json:"viento_fuerza"`
-	VientoRumbo  float64   `json:"viento_rumbo"`
-	Rayos        string    `json:"rayos"`
-	LluviaCerca  []Cercano `json:"lluvia_cerca"`
-	Cosas        []Cosa    `json:"cosas"`
-	Entes        []Ente    `json:"entes"`
+	Momento       string    `json:"momento"`
+	SolAltura     float64   `json:"sol_altura"`
+	SolRumbo      float64   `json:"sol_rumbo"`
+	LunaAltura    float64   `json:"luna_altura"`
+	LunaRumbo     float64   `json:"luna_rumbo"`
+	LunaIluminada float64   `json:"luna_iluminada"`
+	Lluvia        float64   `json:"lluvia"`
+	Nubes         float64   `json:"nubes"`
+	Temperatura   float64   `json:"temperatura"`
+	VientoFuerza  float64   `json:"viento_fuerza"`
+	VientoRumbo   float64   `json:"viento_rumbo"`
+	Rayos         string    `json:"rayos"`
+	LluviaCerca   []Cercano `json:"lluvia_cerca"`
+	Cosas         []Cosa    `json:"cosas"`
+	Entes         []Ente    `json:"entes"`
 }
 
 type Cercano struct {
@@ -125,22 +128,34 @@ func redondear(x float64, dec int) float64 {
 	return math.Round(float64(x*f)) / f
 }
 
+// rumboContrato deja un rumbo ya redondeado de 0 a menos de 360: 359.996 se redondea a 360, que
+// es el norte.
+func rumboContrato(r float64) float64 {
+	if r >= 360 {
+		return 0
+	}
+	return r
+}
+
 // DatosDe saca los datos del contrato de una pizarra del mundo, ya redondeados.
 func DatosDe(m *armar.Mundo, p *comun.Pizarra) Datos {
 	v := p.Valores
 	d := Datos{
-		Momento:      p.Momento.Format("2006-01-02T15:04"),
-		SolAltura:    redondear(v["sol_altura"], 2),
-		SolRumbo:     redondear(v["sol_rumbo"], 2),
-		Lluvia:       redondear(v["lluvia"], 2),
-		Nubes:        redondear(v["nubes"], 3),
-		Temperatura:  redondear(v["temperatura"], 2),
-		VientoFuerza: redondear(v["viento_fuerza"], 2),
-		VientoRumbo:  redondear(v["viento_rumbo"], 1),
-		Rayos:        clima.NombreRayos(int(p.ValorO(nombres.Rayos, clima.RayosNo))),
-		LluviaCerca:  []Cercano{},
-		Cosas:        []Cosa{},
-		Entes:        []Ente{},
+		Momento:       p.Momento.Format("2006-01-02T15:04"),
+		SolAltura:     redondear(v["sol_altura"], 2),
+		SolRumbo:      redondear(v["sol_rumbo"], 2),
+		LunaAltura:    redondear(v["luna_altura"], 2),
+		LunaRumbo:     rumboContrato(redondear(v["luna_rumbo"], 2)),
+		LunaIluminada: redondear(v["luna_iluminada"], 3),
+		Lluvia:        redondear(v["lluvia"], 2),
+		Nubes:         redondear(v["nubes"], 3),
+		Temperatura:   redondear(v["temperatura"], 2),
+		VientoFuerza:  redondear(v["viento_fuerza"], 2),
+		VientoRumbo:   redondear(v["viento_rumbo"], 1),
+		Rayos:         clima.NombreRayos(int(p.ValorO(nombres.Rayos, clima.RayosNo))),
+		LluviaCerca:   []Cercano{},
+		Cosas:         []Cosa{},
+		Entes:         []Ente{},
 	}
 	for _, e := range p.Listas["lluvia_cerca"] {
 		c := Cercano{Rumbo: redondear(e["rumbo"], 1), Distancia: redondear(e["distancia"], 2), Fuerza: redondear(e["fuerza"], 2)}
@@ -318,8 +333,8 @@ type Serie struct {
 
 // Series son las rutas de un día entero, en este orden: dia, dia-cerca, dia-cosas, dia-entes.
 var Series = []Serie{
-	{"dia", "momento,sol_altura,sol_rumbo,lluvia,nubes,temperatura,viento_fuerza,viento_rumbo,rayos\n", func(b *strings.Builder, d Datos) {
-		fmt.Fprintf(b, "%s,%g,%g,%g,%g,%g,%g,%g,%s\n", d.Momento, d.SolAltura, d.SolRumbo, d.Lluvia,
+	{"dia", "momento,sol_altura,sol_rumbo,luna_altura,luna_rumbo,luna_iluminada,lluvia,nubes,temperatura,viento_fuerza,viento_rumbo,rayos\n", func(b *strings.Builder, d Datos) {
+		fmt.Fprintf(b, "%s,%g,%g,%g,%g,%g,%g,%g,%g,%g,%g,%s\n", d.Momento, d.SolAltura, d.SolRumbo, d.LunaAltura, d.LunaRumbo, d.LunaIluminada, d.Lluvia,
 			d.Nubes, d.Temperatura, d.VientoFuerza, d.VientoRumbo, d.Rayos)
 	}},
 	{"dia-cerca", "momento,rumbo,distancia,fuerza\n", func(b *strings.Builder, d Datos) {

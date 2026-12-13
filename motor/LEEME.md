@@ -12,7 +12,7 @@ Dos partes en la misma carpeta:
 | Paquete | Qué es |
 |---|---|
 | `comun` | La pizarra: cada sistema deja y lee datos por nombre; ningún sistema importa a otro. |
-| `tiempo` | El momento y el sol (fórmulas de NOAA). |
+| `tiempo` | El momento, el sol (fórmulas de NOAA) y la luna (Meeus, comprobada contra JPL Horizons en `luna_test.go`). |
 | `clima` | Las reglas del clima. `clima/medida` lo corre muchos años y cuenta lo que contaron los informes; `clima/corte_por_hora.py` saca la curva del corte del aguacero por hora para los guiones que arman la configuración de cada lugar. |
 | `mojarse` | Mojarse, para una cosa. |
 | `calor` | El calor de las cosas. |

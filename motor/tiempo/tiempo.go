@@ -1,5 +1,7 @@
-// Package tiempo es el sistema de tiempo: lleva la fecha y la hora del lugar y sabe dónde está
-// el sol. No lee nada de la pizarra; deja momento, sol_altura y sol_rumbo.
+// Package tiempo es el sistema de tiempo: lleva la fecha y la hora del lugar y sabe dónde están
+// el sol y la luna. No lee nada de la pizarra; deja momento, sol_altura, sol_rumbo,
+// luna_altura, luna_rumbo y luna_iluminada. Todo sale de la fecha, la hora y el lugar; nada se
+// guarda (A-0009).
 package tiempo
 
 import (
@@ -47,7 +49,9 @@ func Nuevo(cfg Config) (*Sistema, error) {
 
 func (s *Sistema) Nombre() string { return "tiempo" }
 func (s *Sistema) Lee() []string  { return nil }
-func (s *Sistema) Deja() []string { return []string{"momento", "sol_altura", "sol_rumbo"} }
+func (s *Sistema) Deja() []string {
+	return []string{"momento", "sol_altura", "sol_rumbo", "luna_altura", "luna_rumbo", "luna_iluminada"}
+}
 
 // Zona es la hora del lugar.
 func (s *Sistema) Zona() *time.Location { return s.zona }
@@ -57,6 +61,10 @@ func (s *Sistema) Escribir(p *comun.Pizarra, _ comun.Pasado) {
 	alt, rumbo := Sol(p.Instante, s.cfg.Latitud, s.cfg.Longitud)
 	p.Valores["sol_altura"] = alt
 	p.Valores["sol_rumbo"] = rumbo
+	lAlt, lRumbo, lIlum := Luna(p.Instante, s.cfg.Latitud, s.cfg.Longitud)
+	p.Valores["luna_altura"] = lAlt
+	p.Valores["luna_rumbo"] = lRumbo
+	p.Valores["luna_iluminada"] = lIlum
 }
 
 const rad = math.Pi / 180
