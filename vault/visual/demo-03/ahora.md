@@ -92,3 +92,7 @@ Kendry aprobó [[2026-12-13-09-apoyo|el apoyo de las manos en descanso y el ritm
 ## Seguimiento en el taller
 
 [[2026-12-13-11-seguir|Cámara de seguimiento]] disponible en el demo vivo local con el modelo compartido del ualabí. Pendiente de opinión. El paisaje del estudio y el ganso aún no se han integrado con el acabado nuevo.
+
+## El Mirador en vivo
+
+Kendry dio el visto bueno al seguimiento. [[2026-12-13-12-mirador-vivo|Paisaje conectado a la simulación]] pendiente de opinión. Recomiendo revisar las manchas de pasto con el Mirador abierto y después trabajar el ganso provisional.
