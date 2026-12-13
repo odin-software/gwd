@@ -25,7 +25,7 @@ export function bosque({escena, altura, distancia, campo, tiempo}) {
     const frente=V(0,0,1);
     for(let i=0;i<eje.length;i++) {
       const dir=eje[Math.min(i+1,eje.length-1)].clone().sub(eje[Math.max(0,i-1)]).normalize();
-      const u=dir.clone().cross(frente).normalize();
+      const u=frente.clone().cross(dir).normalize();
       frente.crossVectors(dir,u).normalize();
       const base=ramas.p.length/3;
       for(let j=0;j<caras;j++) {
@@ -54,14 +54,14 @@ export function bosque({escena, altura, distancia, campo, tiempo}) {
       copas.i.push(punto(copas,superficie(x,y,z),c));
     }
     // Toques lanceolados de distinto tamaño en la silueta de cada grupo.
-    const n=[4,18,66][nivel];
+    const n=[5,72,205][nivel];
     for(let j=0;j<n;j++) {
       const h=r(-.94,1),a=r(0,PI*2),d=sqrt(1-h*h);
       const v=superficie(d*cos(a),h,d*sin(a)).add(polar(a,.045*s,0));
-      const w=s*r(.08,.21), t=r(-1.1,.6);
+      const w=s*r(.053,.145), t=r(-1.1,.6);
       const largo=V(w*cos(t),w*sin(t),w*r(-.65,.65));
       const corto=V(-w*.4*sin(t),w*.4*cos(t),-w*.35);
-      const c=tono.clone().multiplyScalar((1.08+.54*h)*r(.72,1.44));
+      const c=tono.clone().multiplyScalar((1.27+.7*h)*r(.72,1.44));
       const k=punto(hojas,v.clone().sub(largo),c);
       punto(hojas,v.clone().add(corto),c);
       punto(hojas,v.clone().add(largo),c);
@@ -109,8 +109,8 @@ export function bosque({escena, altura, distancia, campo, tiempo}) {
     }
   }
 
-  arbol(-10,1,1.24,2);
-  arbol(11,-4,1.47,2);
+  arbol(-14.8,1.8,1.04,2);
+  arbol(16.6,-2,1.16,2);
   for(const [x,z] of [[-16,-42],[16,-48]]) {
     for(let i=0;i<5;i++)arbol(x+cos(i*2.4)*r(2,5),z-2+sin(i*2.4)*2,r(1.25,2.12),1);
   }
@@ -126,15 +126,33 @@ export function bosque({escena, altura, distancia, campo, tiempo}) {
     }
   }
 
+  // Sotobosque bajo y discontinuo. Un claro junto a cada resguardo.
+  for(let i=0;i<500;i++){
+    const x=r(-46,46),z=r(-68,-5);
+    if(z>-39 && abs(x)<20 && r()>.075)continue;
+    if(Math.hypot(x+16,z+42)<3 || Math.hypot(x-16,z+48)<3)continue;
+    const tam=r(.28,.98),tono=C('#475634').lerp(C('#97a344'),r(.08,.85));
+    for(let j=0;j<5;j++){
+      const xx=x+cos(j*2.4)*tam*r(.25,1.22),zz=z+sin(j*2.4)*tam*r(.25,1.22);
+      const s=tam*r(.48,.92);
+      penacho(V(xx,altura(xx,zz)+s*.37,zz),s,tono,0);
+    }
+  }
+
   for(const l of [ramas,copas,hojas]) {
     const geo=new T.BufferGeometry();
     geo.setAttribute('position',new T.Float32BufferAttribute(l.p,3));
     geo.setAttribute('color',new T.Float32BufferAttribute(l.c,3));
     geo.setIndex(l.i);
     geo.computeVertexNormals();
+    if(l===hojas){
+      const n=geo.attributes.normal;
+      for(let i=0;i<n.count;i++)n.setXYZ(i,0,1,0);
+    }
     const mat=new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide});
     if(l===hojas)mat.onBeforeCompile=shader=>{
       shader.uniforms.reloj=tiempo;
+      shader.fragmentShader=shader.fragmentShader.replace('#include <normal_fragment_begin>', '#include <normal_fragment_begin>\n normal*=faceDirection;');
       shader.vertexShader='uniform float reloj;\n'+shader.vertexShader.replace('#include <begin_vertex>',
         'vec3 transformed=position; transformed.x+=.027*sin(position.x*1.5+position.z-reloj*1.5);');
     };

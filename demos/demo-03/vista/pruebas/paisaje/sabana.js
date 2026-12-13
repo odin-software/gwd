@@ -13,7 +13,7 @@ export function sabana({escena, altura, distancia, campo, tiempo, pradera}) {
 
   // Los últimos metros, donde empieza el bosque, se deshacen en claros.
   // Fuera del encuadre principal hay menos matas, pero de mayor diámetro.
-  for (let i = 0; i < 89000; i++) {
+  for (let i = 0; i < 113000; i++) {
     const x = azar() * 110 - 55, z = azar() * 79 - 55;
     const lejos = suave(Math.max(Math.abs(x), -z - 10, z + 19), 28, 45);
     if (azar() < lejos * .76) continue;
@@ -36,6 +36,15 @@ export function sabana({escena, altura, distancia, campo, tiempo, pradera}) {
     grupos[tipo].push(x,altura(x,z)-.026,z,h,ancho,azar()-.5,color.r,color.g,color.b);
   }
 
+  // Bajo los árboles cambian la altura y el tono del tapiz.
+  for(let j=0;j<28000;j++){
+    const x=azar()*82-41,z=-37-azar()*29;
+    const f=campo(x*.44,z*.48);
+    if(azar()>.47+.34*f)continue;
+    const h=(.14+.32*azar())*(1+.61*f);
+    color.copy(oliva).lerp(miel,.38+.41*f).multiplyScalar(.69+.3*azar());
+    grupos[j%2].push(x,altura(x,z)-.03,z,h,.45+azar()*.21,azar()-.5,color.r,color.g,color.b);
+  }
   for (const [tipo, datos] of grupos.entries()) {
     if (!datos.length) continue;
     const puntos = [], colores = [], indices = [];
@@ -54,11 +63,11 @@ export function sabana({escena, altura, distancia, campo, tiempo, pradera}) {
       vertice(x,y,z,punta);
       indices.push(k,k+1,k+2,k+2,k+1,k+3,k+2,k+3,k+4);
     }
-    for (let j=0;j<5;j++) {
+    for (let j=0;j<6;j++) {
       const a = j*2.4 + tipo*.87, l = .24 + azar()*.41;
       const c = new T.Color(1,.99,.96).multiplyScalar(.74+.35*azar());
-      hoja(l*Math.cos(a),1.12-.57*l+.17*azar(),l*Math.sin(a),.054+.037*azar(),
-        c,c.clone().multiplyScalar(1.48));
+      hoja(l*Math.cos(a),1.12-.57*l+.17*azar(),l*Math.sin(a),.033+.029*azar(),
+        c,c.clone().multiplyScalar(1.24));
     }
     if (tipo===2) {
       for (const lado of [-1,1]) {
@@ -69,7 +78,7 @@ export function sabana({escena, altura, distancia, campo, tiempo, pradera}) {
         vertice(x*.52,y*.84,.04,c);
         vertice(x-.039,y,.05,c);
         vertice(x+.039,y,.05,c);
-        vertice(x+.06,y+.18,.08,new T.Color(1.48,1.13,.87));
+        vertice(x+.06,y+.18,.08,new T.Color(1.24,1.13,.87));
         indices.push(k,k+1,k+2,k+1,k+2,k+3);
       }
     }
