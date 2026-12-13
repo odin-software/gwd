@@ -15,6 +15,7 @@ const P = new URLSearchParams(location.search);
 const base = new URL('.', location.href).href.replace(/\/$/, '');
 const local = window.GWD_LOCAL === true;
 
+const ensayo=local && P.has("estudio");
 const lugar = await (await fetch(`${base}/lugar.json`)).json();
 
 const render = new THREE.WebGLRenderer({ canvas: $('lienzo'), antialias: true });
@@ -52,7 +53,7 @@ let luz;
 
 // Los entes: uno por nombre; caminan al sitio de su cosa.
 const entes = new Map();
-if (P.get('panel') === '0') $('caja').hidden = true;
+if (ensayo || P.get('panel') === '0') $('caja').hidden = true;
 const seguimiento = local ? observador(camara, controles, entes, pasto) : null;
 function desvanecer(v,opacidad){
   v.malla.traverse(o=>{
@@ -134,8 +135,8 @@ function seguir(m) {
 }
 function texto() {
   const d = ultimo;
-  const [f, h] = d.momento.split('T');
-  const lineas = [`${f} ${h} · Darwin · ${d.temperatura.toFixed(0)} °C${d.lluvia > 0 ? ` · llueve ${d.lluvia.toFixed(1)} mm/h` : ''}${reloj?.pausado ? ' · en pausa' : reloj?.ritmo > 1 ? ` · ×${reloj.ritmo}` : ''}`];
+  const [f, h] = (d.momento??'T').split('T');
+  const lineas = ensayo?['Prueba visual · datos de ejemplo']:[`${f} ${h} · Darwin · ${d.temperatura.toFixed(0)} °C${d.lluvia > 0 ? ` · llueve ${d.lluvia.toFixed(1)} mm/h` : ''}${reloj?.pausado ? ' · en pausa' : reloj?.ritmo > 1 ? ` · ×${reloj.ritmo}` : ''}`];
   for (const e of d.entes) lineas.push(`${e.nombre.padEnd(9)} ${e.donde.padEnd(13)} ${(NOMBRE_HACE[e.hace] ?? e.hace).padEnd(12)} energía ${e.energia.toFixed(2)}${e.agotado?' · AGOTADO':''}${e.ante ? ` · ante ${e.ante}` : ''}`);
   if (P.get('matas') !== '0') {
     const ms = d.cosas.filter((c) => c.verde !== undefined).map((c) => `${c.nombre.replace('mata-', '')} ${c.verde.toFixed(2)}/${c.seco.toFixed(2)}`);
@@ -154,16 +155,21 @@ function tam() {
 }
 addEventListener('resize', tam); tam();
 
-seguir(await (await fetch(`${base}/estado`)).json());
-new EventSource(`${base}/flujo?cada=250`).onmessage = (e) => seguir(JSON.parse(e.data));
+if(ensayo){
+  const {estudio}=await import('./estudio.js');
+  estudio(lugar,P.get('estudio'),seguir);
+}else{
+  seguir(await (await fetch(`${base}/estado`)).json());
+  new EventSource(`${base}/flujo?cada=250`).onmessage = (e) => seguir(JSON.parse(e.data));
+}
 
 // En local, el taller: pausa, ritmo e ir a una fecha (órdenes que mueven el reloj para todos).
 async function orden(cuerpo) {
-  if (!local) return;
+  if (!local || ensayo) return;
   const r = await fetch(`${base}/orden`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(cuerpo) });
   if (r.ok) seguir(await r.json()); else console.warn('La simulación no aceptó la orden', cuerpo, await r.text());
 }
-if (local) {
+if (local && !ensayo) {
   $('controles').hidden = false;
   $('pausa').onclick = () => orden({ orden: reloj?.pausado ? 'seguir' : 'pausar' });
   $('ritmo').onchange = (e) => orden({ orden: 'ritmo', valor: Number(e.target.value) });

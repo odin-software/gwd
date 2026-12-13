@@ -18,3 +18,11 @@ Elige un nombre en **Seguir animal** o toca al animal en la escena. Gira y acerc
 Para abrir directamente un seguimiento local, usa por ejemplo `?seguir=ualabi-1`. La selección y el encuadre son propios de cada navegador. La cámara sigue las posiciones que la vista interpola entre sitios. El contrato no aporta la trayectoria exacta. El modelo `ualabi.js` se comparte con los estudios de paisaje y de movimiento.
 
 El modelo de `ganso.js` se puede ver en `pruebas/ganso/` y seguir en el taller con `?seguir=ganso-1`. La vista lo hace andar entre puestos cercanos y volar si el recorrido supera seis metros. La distancia y el vuelo son decisiones de dibujo. Al salir del lugar termina el seguimiento y el ave se desvanece en vuelo. Si vuelve, aterriza en el puesto recibido. El estudio ensaya además la inmersión del pico. El demo usa el gesto de comer en tierra porque el contrato no distingue la inmersión.
+
+## Luz, clima y estudio local
+
+El taller con `?estudio=alba` ofrece escenas de ejemplo en el navegador. Se puede combinar con `&seguir=ualabi-1`. El selector cambia las entradas de la vista sin conectar al flujo ni habilitar órdenes al reloj. Para ver partir y volver a los gansos, pasa de Mediodía a Salida y después a Regreso. La URL sin `estudio` sigue la partida.
+
+- `luz.js` interpreta altura y rumbo del sol y la luna, fase lunar y nubosidad. La exposición de noche se eligió para poder observar a los animales.
+- `clima.js` dibuja la lluvia local y tiñe el terreno de cada mata con sus reservas y humedad. La precipitación mueve el reflejo sin cambiar la extensión de la charca. La dirección del viento se suaviza al llegar a copas, tallos y lluvia.
+- El seguimiento muestra la energía y marca el agotamiento según los datos del ente. Los tonos de los tres ualabíes se mantienen por nombre. El paso cansado, el gesto y la despedida del ganso son elecciones de la vista.
