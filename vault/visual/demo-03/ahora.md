@@ -71,4 +71,4 @@ Kendry dio el sí a extender el Mirador 1 al lugar entero. [[2026-12-13-02-paisa
 
 ## Los árboles
 
-Kendry aprobó [[referencias-arboles|las referencias]] y la dirección del [[2026-12-13-04-eucalipto|eucalipto de la ribera]]. Kendry dio el visto bueno a [[2026-12-13-05-bosque|el bosque y el resguardo]] con un ajuste de movimiento. En [Árbol](http://rambo-studio.taila7c6cd.ts.net:8135/?vista=arbol) el pasto queda quieto y las hojas van al 40 % de su velocidad habitual. Pendiente de probar con Kendry. La prueba ya lee las dos sombras de m-0036 del contrato v2. El paisaje sigue separado de la simulación.
+Kendry aprobó [[referencias-arboles|las referencias]] y la dirección del [[2026-12-13-04-eucalipto|eucalipto de la ribera]]. Kendry dio el visto bueno a [[2026-12-13-05-bosque|el bosque y el resguardo]] con un ajuste de movimiento. En [Árbol](http://rambo-studio.taila7c6cd.ts.net:8135/?vista=arbol) el pasto se mece al 25 % de la velocidad y con el 32 % del recorrido habitual. La copa sigue al 40 % de su velocidad. Pendiente de probar con Kendry. La prueba ya lee las dos sombras de m-0036 del contrato v2. El paisaje sigue separado de la simulación.
