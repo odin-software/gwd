@@ -1,12 +1,12 @@
 ---
 tipo: arquitectura
 sesion: arquitecto
-fecha: 2026-12-11
+fecha: 2026-12-12
 ---
 
 # Cómo está organizado todo hoy
 
-Foto al día con `main` en `8aba043`, publicada en gwd.systems (run 48907768157, 2026-12-11), después de [[a-0008-un-servidor-de-gwd|A-0008]] (un servidor de GWD, por D-0034). Se reescribe cada vez que cambia la organización. Las fotos de antes están en la historia de git de esta nota.
+Foto al día con `main` en `bd47799` (2026-12-12), después de [[a-0008-un-servidor-de-gwd|A-0008]] (un servidor de GWD, por D-0034) y de [[a-0009-la-memoria-de-un-mundo|A-0009]] (la memoria de un mundo). El Demo 3 y su memoria están en `main`, todavía sin publicar: salen con el próximo push, después de que Kendry corra el instalador en `mimir`. Se reescribe cada vez que cambia la organización. Las fotos de antes están en la historia de git de esta nota.
 
 ## En una frase
 
@@ -35,6 +35,7 @@ gwd/
 | `/` | La landing. Su portada mira al Santo Domingo y al Tucson que están corriendo (`landing/src/world/vivo.js`). |
 | `/demos/demo-1/` | El Demo 1 vivo: su vista y sus datos (`estado`, `flujo`, `dia`, `dia-cerca`). |
 | `/demos/demo-2/` | El Demo 2 vivo, todo el año: lo mismo, más `dia-cosas`, `dia-entes` y `lugar.json`. |
+| `/demos/demo-3/` | El Demo 3 vivo, con memoria: `estado`, `flujo` y `lugar.json`. No sirve días enteros. |
 | `/motor/vista/` | Lo común de las vistas. |
 | `POST /demos/demo-N/orden` | Solo con `-local`. Sin él, 404. |
 
@@ -42,6 +43,7 @@ Nada más: ni el vault, ni `.md`, ni la raíz del repositorio.
 
 - **En la Mac:** `go -C servidor run ./cmd/gwd -local`, desde la raíz. Escucha en http://127.0.0.1:8120/ y en Tailscale. Al guardar, recompila si cambió Go o una configuración, corre `pnpm build` si cambió la landing, y recarga las páginas abiertas. Los controles de las vistas aparecen solo con `-local` (`window.GWD_LOCAL`).
 - **En `mimir`:** el mismo programa sin `-local`, como servicio `gwd` en `127.0.0.1:8098`, detrás de nginx con límite por IP. Lleva dentro lo que sirve (`servidor/juntar.sh`, que además comprueba que no salga nada del vault). Se publica con un push a `main`.
+- **La memoria (A-0009):** solo la tienen los mundos que traen un sistema con memoria; hoy, el Demo 3. Una goroutine es la única dueña del mundo y lo hace avanzar paso a paso; `estado` y `flujo` leen la última foto. La memoria se guarda cada 10 minutos del mundo y al apagarse, en `.gwd/demo-3.snapshot.json` en la Mac (git la ignora) y en `/var/lib/gwd/demo-3.snapshot.json` en `mimir`, que entra sola al respaldo diario. Al arrancar, el mundo se pone al día con el clima que hubo: tarda unos 13 s por año en la Mac Studio. Si la memoria está dañada, solo cae el Demo 3. Para renacer se cambia `nacimiento` en `demos/demo-03/sim/config/demo.json` con un commit, o se usa la orden `renacer` con `-local`.
 - **Medido:** en la Mac, unos 20 MB con los dos demos y 20 flujos abiertos; en `mimir`, al primer deploy, 6 MB de cgroup y 12 MB de RSS (`MemoryMax=64M`).
 
 ## Las reglas que la sostienen
@@ -49,7 +51,8 @@ Nada más: ni el vault, ni `.md`, ni la raíz del repositorio.
 - **Un sistema vive en `motor/` desde que nace**, y un demo solo compone ([[a-0002-el-motor-aparte-de-los-demos|A-0002]]). Ningún demo usa a otro; `gwd` los junta.
 - **Un demo es una sola cosa**, la misma en local y en público, y está vivo ([[d-0034-un-demo-es-una-sola-cosa-y-esta-vivo|D-0034]]).
 - **Lo que mide un sistema va con el sistema**; lo que lo compara con un lugar de verdad, con su demo ([[a-0003-lo-que-no-cupo-limpio-en-la-mudanza|A-0003]]).
-- **Las variantes de una regla**, cuando lleguen, se escogen con `"manera"` en la configuración ([[a-0001-como-se-enchufa-una-variante|A-0001]]).
+- **Las variantes de una regla** se escogen con `"manera"` en la configuración ([[a-0001-como-se-enchufa-una-variante|A-0001]]). Las primeras son `repaso` y `seguir`, en `notar` y en `mojarse`.
+- **Se recalcula lo que sale del instante y se guarda solo lo que no sale de ahí**, por nombre ([[a-0009-la-memoria-de-un-mundo|A-0009]]). Apagar y ponerse al día da lo mismo, bit por bit, que no apagar.
 - **Nada del vault sale nunca** ([[a-0006-que-se-despliega-y-donde|A-0006]], punto 6).
 
 ## Lo que queda flojo
@@ -57,4 +60,5 @@ Nada más: ni el vault, ni `.md`, ni la raíz del repositorio.
 - **El Demo 2 pide días caros:** `gwd` los atiende de a uno por demo. Pendiente que la simulación lo aguante sola (`chief-of-staff`).
 - **Three.js en dos versiones:** 0.187 por npm en la landing y 0.170 por CDN en las vistas.
 - **Pendientes de A-0003:** el comentario de `motor/lugar` y unas pruebas de forma del Demo 1 que usan Santo Domingo.
+- **Falta medir el Demo 3 en `mimir`:** la RAM con los tres demos y cuánto tarda en ponerse al día allá.
 - **Un mundo todavía no es solo su configuración** ([[d-0031-gwd-es-primero-para-kendry|D-0031]]): la composición de cada demo es código.

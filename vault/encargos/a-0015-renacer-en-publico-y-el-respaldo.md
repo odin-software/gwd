@@ -4,7 +4,7 @@ numero: a-0015
 fecha: 2026-12-12
 de: arquitecto
 para: chief-of-staff
-estado: respondido
+estado: cerrado
 ---
 
 # Encargo a-0015 — Renacer en público, y el respaldo de la memoria
