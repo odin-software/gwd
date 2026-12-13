@@ -24,6 +24,10 @@ Salió al querer poner dos sombras más en el Demo 3 ([[d-0048-la-sombra-que-se-
 
 Claude recomendó aprobarlo: no habla de sombras ni de ualabíes sino de qué hacer cuando dos opciones dan igual, y quita un accidente, que el orden de un archivo decida a dónde va un animal. Kendry: "Si, aprobado".
 
+## El resguardo también sirve de sombra
+
+El resguardo está tapado igual que una sombra y es igual de fresco. Con el desempate, un ente con calor va a lo que tenga más cerca, sea sombra o resguardo. Se deja así: al animal le sirve cualquier sitio fresco, y hacer que el renglón escoja por clase sería complicar la regla para que haga algo menos verdadero. Lo recomendaron `chief-of-staff` y Claude. Kendry: "si".
+
 ## Qué cambia
 
 Los demos 1 y 2 deben salir con la misma huella si allá no hay empates; se verifica al hacerlo. El Demo 3 puede cambiar y se mide.
