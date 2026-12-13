@@ -80,7 +80,7 @@ func Tailscale() (ip, nombre string) {
 // Vigilar es gwd -local: compila y arranca al hijo con los oyentes ya abiertos, y lo cambia o le
 // pide recargar cuando cambia algo en raiz. hosts van a la guardia del hijo. No vuelve hasta que
 // le llega Ctrl-C.
-func Vigilar(raiz string, oyentes []net.Listener, hosts []string) error {
+func Vigilar(raiz string, oyentes []net.Listener, hosts []string, memoria string) error {
 	var archivos []*os.File
 	for _, ln := range oyentes {
 		f, err := ln.(*net.TCPListener).File()
@@ -90,7 +90,7 @@ func Vigilar(raiz string, oyentes []net.Listener, hosts []string) error {
 		archivos = append(archivos, f)
 	}
 	bin := filepath.Join(raiz, "servidor", ".bin", "gwd")
-	v := &vigia{raiz: raiz, bin: bin, archivos: archivos, hosts: hosts}
+	v := &vigia{raiz: raiz, bin: bin, archivos: archivos, hosts: hosts, memoria: memoria}
 
 	if !esArchivo(filepath.Join(raiz, rutaLanding, "index.html")) {
 		v.landing()
@@ -154,6 +154,7 @@ type vigia struct {
 	raiz, bin string
 	archivos  []*os.File
 	hosts     []string
+	memoria   string
 	actual    *hijo
 }
 
@@ -179,6 +180,9 @@ func (v *vigia) arrancar() *hijo {
 	args := []string{"-hijo", fmt.Sprint(len(v.archivos)), "-repo", v.raiz}
 	if len(v.hosts) > 0 {
 		args = append(args, "-host", strings.Join(v.hosts, ","))
+	}
+	if v.memoria != "" {
+		args = append(args, "-memoria", v.memoria)
 	}
 	c := exec.Command(v.bin, args...)
 	c.ExtraFiles = v.archivos
@@ -338,7 +342,7 @@ func foto(raiz string) map[string]string {
 		f[filepath.ToSlash(rel)] = fmt.Sprint(fi.ModTime().UnixNano(), fi.Size())
 	}
 	// Árboles enteros (Go, configuraciones, la landing).
-	for _, d := range []string{"motor", "servidor", "demos/demo-01/sim", "demos/demo-02/sim", "landing/src", "landing/public"} {
+	for _, d := range []string{"motor", "servidor", "demos/demo-01/sim", "demos/demo-02/sim", "demos/demo-03/sim", "landing/src", "landing/public"} {
 		_ = filepath.WalkDir(filepath.Join(raiz, d), func(p string, e fs.DirEntry, err error) error {
 			if err != nil {
 				return nil
@@ -359,7 +363,7 @@ func foto(raiz string) map[string]string {
 		})
 	}
 	// Solo el primer nivel: las vistas, motor/vista, el lugar de cada demo y la página de la landing.
-	for _, d := range []string{"demos/demo-01/vista", "demos/demo-02/vista", "motor/vista", "demos/demo-01/contrato", "demos/demo-02/contrato", "landing"} {
+	for _, d := range []string{"demos/demo-01/vista", "demos/demo-02/vista", "demos/demo-03/vista", "motor/vista", "demos/demo-01/contrato", "demos/demo-02/contrato", "demos/demo-03/contrato", "landing"} {
 		es, _ := os.ReadDir(filepath.Join(raiz, d))
 		for _, e := range es {
 			if e.IsDir() {
@@ -398,7 +402,7 @@ func clase(rel string) string {
 			return "landing"
 		}
 		return ""
-	case strings.HasPrefix(rel, "demos/demo-01/vista/"), strings.HasPrefix(rel, "demos/demo-02/vista/"), strings.HasPrefix(rel, "motor/vista/"):
+	case strings.HasPrefix(rel, "demos/demo-01/vista/"), strings.HasPrefix(rel, "demos/demo-02/vista/"), strings.HasPrefix(rel, "demos/demo-03/vista/"), strings.HasPrefix(rel, "motor/vista/"):
 		return "vista"
 	case strings.HasSuffix(rel, ".go"), strings.HasSuffix(rel, "/go.mod"), strings.HasSuffix(rel, ".json"):
 		return "go"
@@ -437,7 +441,7 @@ func Oyentes(n int) ([]net.Listener, error) {
 }
 
 // EscucharAlDeAfuera lee la entrada: "recarga" recarga las páginas; cuando se cierra (el de
-// afuera terminó o cambia de hijo), el hijo sale.
+// afuera terminó o cambia de hijo), el hijo guarda la memoria de los mundos vivos y sale.
 func (s *Servidor) EscucharAlDeAfuera(r io.Reader) {
 	sc := bufio.NewScanner(r)
 	for sc.Scan() {
@@ -445,5 +449,6 @@ func (s *Servidor) EscucharAlDeAfuera(r io.Reader) {
 			s.Recargar()
 		}
 	}
+	s.Cerrar()
 	os.Exit(0)
 }

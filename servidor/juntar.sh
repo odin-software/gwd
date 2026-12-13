@@ -27,14 +27,14 @@ shopt -s nullglob
 copiar landing/dist/index.html landing/dist/assets/*.*
 [ -f landing/dist/robots.txt ] && copiar landing/dist/robots.txt
 # Las vistas: index.html, .js y .css del primer nivel, sin pruebas.
-for n in 01 02; do
+for n in 01 02 03; do
     for f in "demos/demo-$n/vista/"*.html "demos/demo-$n/vista/"*.js "demos/demo-$n/vista/"*.css; do
         case "${f##*/}" in prueba-*) ;; *) copiar "$f" ;; esac
     done
     # La configuración de cada simulación (sin la de pruebas).
     copiar "demos/demo-$n/sim/config/"*.json
 done
-copiar motor/vista/*.js demos/demo-01/contrato/lugar.json demos/demo-02/contrato/lugar.json
+copiar motor/vista/*.js demos/demo-01/contrato/lugar.json demos/demo-02/contrato/lugar.json demos/demo-03/contrato/lugar.json
 
 # ---- Nada del vault sale ---------------------------------------------------------------------
 MALOS="$(mktemp)"; trap 'rm -f "$MALOS"' EXIT
@@ -46,10 +46,10 @@ while IFS= read -r -d '' p; do
     case "$p" in *[Vv][Aa][Uu][Ll][Tt]*) malo "$p" "nombra vault" ;; esac
     if [ -L "$p" ] || [ ! -f "$p" ]; then malo "$p" "no es un archivo normal"; continue; fi
     [[ "$p" =~ ^landing/dist/(index\.html|robots\.txt|assets/[A-Za-z0-9][A-Za-z0-9._-]*\.(js|css|woff2?|svg|png|jpe?g|webp|avif|ico))$ ]] ||
-    [[ "$p" =~ ^demos/demo-0[12]/vista/[a-z0-9][a-z0-9-]*\.(html|js|css)$ && "${p##*/}" != prueba-* ]] ||
-    [[ "$p" =~ ^demos/demo-0[12]/sim/config/[a-z0-9][a-z0-9-]*\.json$ ]] ||
+    [[ "$p" =~ ^demos/demo-0[123]/vista/[a-z0-9][a-z0-9-]*\.(html|js|css)$ && "${p##*/}" != prueba-* ]] ||
+    [[ "$p" =~ ^demos/demo-0[123]/sim/config/[a-z0-9][a-z0-9-]*\.json$ ]] ||
     [[ "$p" =~ ^motor/vista/[a-z0-9][a-z0-9-]*\.js$ ]] ||
-    [[ "$p" =~ ^demos/demo-0[12]/contrato/lugar\.json$ ]] ||
+    [[ "$p" =~ ^demos/demo-0[123]/contrato/lugar\.json$ ]] ||
         malo "$p" "no está en la lista de lo que sale"
 done < <(find . -mindepth 1 ! -type d -print0)
 # Nada del contenido puede nombrar el vault (rutas, enlaces, textos copiados de notas).

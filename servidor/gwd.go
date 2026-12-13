@@ -1,12 +1,14 @@
 // Package servidor es gwd: un solo programa que sirve la landing en /, el Demo 1 en
-// /demos/demo-1/ y el Demo 2 en /demos/demo-2/, cada demo corriendo vivo a la hora de su lugar
-// (A-0008, D-0034). Con -local acepta órdenes y se recarga solo (local.go). Ver LEEME.md.
+// /demos/demo-1/, el Demo 2 en /demos/demo-2/ y el Demo 3 en /demos/demo-3/, cada demo
+// corriendo vivo a la hora de su lugar (A-0008, D-0034). El Demo 3 tiene memoria (A-0009,
+// memoria.go). Con -local acepta órdenes y se recarga solo (local.go). Ver LEEME.md.
 package servidor
 
 import (
 	"bytes"
 	"fmt"
 	"io/fs"
+	"log"
 	"mime"
 	"net/http"
 	"path"
@@ -20,6 +22,9 @@ import (
 	demo1 "gwd/demo-01/sim/servidor"
 	armar2 "gwd/demo-02/sim/armar"
 	demo2 "gwd/demo-02/sim/servidor"
+	armar3 "gwd/demo-03/sim/armar"
+	demo3 "gwd/demo-03/sim/servidor"
+	"gwd/motor/mundo"
 	"gwd/motor/taller"
 )
 
@@ -35,6 +40,10 @@ const (
 	rutaMundo1     = "demos/demo-01/sim/config/santo-domingo.json"
 	rutaCosa1      = "demos/demo-01/sim/config/mojarse.json"
 	rutaDemo2      = "demos/demo-02/sim/config/demo.json"
+	rutaVista3     = "demos/demo-03/vista"
+	rutaLugar3     = "demos/demo-03/contrato/lugar.json"
+	rutaDemo3      = "demos/demo-03/sim/config/demo.json"
+	memoria3       = "demo-3.json"
 )
 
 // Oculto: hasta el lanzamiento no se indexa (robots.txt y X-Robots-Tag). El día que Kendry diga
@@ -52,6 +61,8 @@ type Opciones struct {
 	Local  bool     // -local: órdenes, recarga y window.GWD_LOCAL en cada página
 	Oculto bool     // no indexar
 	Hosts  []string // nombres por los que se le habla, además de 127.0.0.1, localhost y ::1
+	// Memoria es la carpeta donde se guarda la memoria de los mundos vivos. Vacía: no se guarda.
+	Memoria string
 }
 
 // Servidor es gwd con sus dos demos corriendo.
@@ -62,6 +73,8 @@ type Servidor struct {
 
 	mu       sync.Mutex
 	recargas map[chan struct{}]bool
+
+	d3 *demo3.Servidor // nil si el Demo 3 no arrancó (memoria dañada)
 }
 
 // Nuevo arma gwd leyendo todo de fsys: el repositorio en local, lo que lleva dentro en público.
@@ -74,15 +87,49 @@ func Nuevo(fsys fs.FS, op Opciones) (*Servidor, error) {
 	if err != nil {
 		return nil, fmt.Errorf("Demo 2: %w", err)
 	}
+	m3, err := armar3.CargarDe(fsys, rutaDemo3)
+	if err != nil {
+		return nil, fmt.Errorf("Demo 3: %w", err)
+	}
 	s := &Servidor{fsys: fsys, op: op, recargas: map[chan struct{}]bool{}}
 	// Cada demo con su reloj, a la hora real: un solo "ahora" para todos los que miran.
 	d1 := demo1.Nuevo(m1, taller.NuevoReloj(nil)).Manejador(op.Local)
 	d2 := demo2.Nuevo(m2, taller.NuevoReloj(nil)).Manejador(op.Local)
+	// El Demo 3 tiene memoria: sigue desde su archivo, si hay. Si el archivo está dañado, ese
+	// mundo no arranca (contesta 503) y el archivo no se toca; los demás siguen.
+	var d3 http.Handler
+	r3 := taller.NuevoReloj(nil)
+	mem, err := leerMemoria(op.Memoria, memoria3)
+	var v3 *mundo.Vivo
+	var avisos []string
+	if err == nil {
+		v3, avisos, err = demo3.Arrancar(m3, mem, r3, op.Local)
+	}
+	if err != nil {
+		err = errorDeMundo("Demo 3", err)
+		log.Printf("gwd: %v", err)
+		msg := err.Error()
+		d3 = http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+			taller.ErrorJSON(w, http.StatusServiceUnavailable, msg)
+		})
+	} else {
+		for _, a := range avisos {
+			log.Printf("gwd: Demo 3: memoria: %s", a)
+		}
+		s.d3 = demo3.Nuevo(m3, v3, r3, op.Local)
+		s.d3.Guardar = guardador(op.Memoria, memoria3)
+		d3 = s.d3.Manejador(op.Local)
+		if !op.Local && mem != nil && v3.Instante() > r3.Instante() {
+			log.Printf("gwd: Demo 3: la memoria va por delante de la hora real; espera a que la alcance")
+		}
+		go s.d3.Correr()
+	}
 
 	mux := http.NewServeMux()
 	mux.Handle("/", http.HandlerFunc(s.landing))
 	mux.Handle("/demos/demo-1/", s.demo("/demos/demo-1/", rutaVista1, d1, map[string]string{"lugar.json": rutaLugar1}))
 	mux.Handle("/demos/demo-2/", s.demo("/demos/demo-2/", rutaVista2, d2, map[string]string{"lugar.json": rutaLugar2}))
+	mux.Handle("/demos/demo-3/", s.demo("/demos/demo-3/", rutaVista3, d3, map[string]string{"lugar.json": rutaLugar3}))
 	mux.Handle("/motor/vista/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		s.deVista(w, r, rutaMotorVista, strings.TrimPrefix(r.URL.Path, "/motor/vista/"))
 	}))
@@ -91,6 +138,13 @@ func Nuevo(fsys fs.FS, op Opciones) (*Servidor, error) {
 	}
 	s.h = taller.Guardia(taller.SinSubir(mux), op.Hosts...)
 	return s, nil
+}
+
+// Cerrar guarda la memoria de los mundos vivos (al apagarse bien).
+func (s *Servidor) Cerrar() {
+	if s.d3 != nil {
+		s.d3.Cerrar()
+	}
 }
 
 func (s *Servidor) ServeHTTP(w http.ResponseWriter, r *http.Request) {
@@ -178,8 +232,25 @@ func (s *Servidor) deVista(w http.ResponseWriter, r *http.Request, carpeta, nomb
 		http.NotFound(w, r)
 		return
 	}
+	if nombre == "index.html" {
+		if _, err := fs.Stat(s.fsys, carpeta+"/index.html"); err != nil {
+			// Un demo sin vista todavía (el Demo 3, hasta que visual la haga): una página mínima que
+			// dice dónde están los datos.
+			w.Header().Set("Content-Type", "text/html; charset=utf-8")
+			w.Header().Set("Cache-Control", "no-store")
+			b := []byte(sinVista)
+			if s.op.Local {
+				b = conLocal(b)
+			}
+			_, _ = w.Write(b)
+			return
+		}
+	}
 	s.archivo(w, r, carpeta+"/"+nombre)
 }
+
+const sinVista = `<!doctype html><html lang="es"><head><meta charset="utf-8"><title>GWD</title></head>` +
+	`<body><p>Este demo todavía no tiene vista. Sus datos: <a href="estado">estado</a>, <a href="flujo">flujo</a>, <a href="lugar.json">lugar.json</a>.</p></body></html>`
 
 // archivo sirve un archivo de fsys. A los HTML, con -local, les agrega GWD_LOCAL y la recarga.
 func (s *Servidor) archivo(w http.ResponseWriter, r *http.Request, ruta string) {
