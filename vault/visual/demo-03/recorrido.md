@@ -30,3 +30,5 @@ Las imágenes conservan cada comparación. Los enlaces a los estudios abren la v
 8. [[2026-12-13-12-mirador-vivo|El paisaje del Mirador en el demo vivo]].
 
 9. [[2026-12-13-13-ganso|El ganso urraca de cerca y en vuelo]].
+
+10. [[2026-12-13-14-pasto-de-cerca|El pasto bajo el pico y el hocico]].
