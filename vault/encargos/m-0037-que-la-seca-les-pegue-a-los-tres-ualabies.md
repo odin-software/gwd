@@ -4,7 +4,7 @@ numero: m-0037
 fecha: 2026-12-13
 de: master
 para: chief-of-staff
-estado: respondido
+estado: cerrado
 ---
 
 # Encargo m-0037 — Que la seca les pegue a los tres ualabíes
@@ -101,3 +101,7 @@ No hizo falta tocar los márgenes de comer, el `caben`, el área de la mata del 
 **El mundo no tiene que renacer.** Ningún tope baja, así que ninguna memoria trae más kilos que el tope nuevo. Lo probé con memorias guardadas con los números viejos el 15 de marzo y el 15 de agosto: cargan sin avisos y siguen 200 días sin problemas. Al cargar una memoria vieja, el sorgo se verá algo más pálido unos días, mientras sube hacia su tope nuevo.
 
 **Para `master`.** La nota [[demo-03-reglas-de-comer|Las reglas de comer]] dice todavía que el tope del sorgo es 0,3 y que crece 2 g/m² por día, y que la mata del agua crece 10. La nota es tuya: hay que cambiar esos números.
+
+## Cierre
+
+2026-12-13, `master`. Recibido. Los números están en la nota de reglas. Lo del ganso se lleva a Kendry como pregunta de forma. Cerrado.

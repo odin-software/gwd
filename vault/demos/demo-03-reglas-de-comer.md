@@ -145,7 +145,7 @@ Cinco: tres ualabíes y dos gansos. El tamaño es el peso.
 | Llega con | | | 80 % | De Claude |
 | Cada cuánto decide | 10 min | 10 min | 10 min | De Claude |
 
-Lo que estos números dan, en cuenta gruesa: con verde, una hembra saca 4,1 MJ al día y gasta 2,7; le sobra. Solo con seco saca 1,7; le falta 1 al día, y su reserva le dura unos 45 días. La seca dura unos 195. Lo que la salva es la mata del agua, que no alcanza para todos.
+Lo que estos números dan, en cuenta gruesa: con verde, una hembra saca 4,1 MJ al día y gasta 2,7; le sobra. Solo con seco saca 1,7; le falta 1 al día, y su reserva le dura unos 45 días. La seca dura unos 195. Desde m-0037 la mata del agua ya no salva a nadie del todo: rebrota 0,18 kg al día, menos de lo que piden los dos ualabíes grandes, y los tres pasan la seca tirando de su reserva y del pasto seco.
 
 **Simplificaciones, a propósito:** el ganso de verdad vive en la seca de bulbos que saca del barro, y antes de irse come pasto maduro que le rinde poco. Aquí solo come verde. El ualabí de verdad amplía la dieta a ramas, raíces y frutos. Aquí solo tiene lo seco.
 
@@ -154,8 +154,8 @@ Lo que estos números dan, en cuenta gruesa: con verde, una hembra saca 4,1 MJ a
 | | Mata de sabana | Mata del agua | De dónde |
 |---|---|---|---|
 | Planta | Sorgo anual | Hymenachne | Medido |
-| Tope de verde | 0,3 kg por m² | 0,3 kg por m² | Medido |
-| Crece, con agua | 2 g por m² al día | 10 g por m² al día | Cuenta sobre lo medido |
+| Tope de verde | 0,43 kg por m² | 0,3 kg por m² | Medido; el del sorgo es el máximo de la fuente (m-0037) |
+| Crece, con agua | 4 g por m² al día con la mata vacía; unos 2,2 de promedio en la temporada | 3 g por m² al día | El sorgo, cuenta sobre lo medido; la mata del agua, provisional, entre dos medidas (m-0037) |
 | Lo verde pasa a seco | En 5 semanas sin agua | No se seca | Medido |
 | Lo seco se gasta | 0,3 % al día | | De Claude |
 | `mojado` se seca | En unas 3 semanas | No baja | De Claude |
@@ -164,7 +164,7 @@ Lo que estos números dan, en cuenta gruesa: con verde, una hembra saca 4,1 MJ a
 
 ### El tamaño del rincón
 
-Sale de los números de arriba, y no es pequeño. Los cinco entes comen 1,4 kg al día. La sabana da 2 g por m² al día en las lluvias. Para que en las lluvias sobre, hacen falta unos **1 200 a 1 500 m² de pasto**: un rincón de unos 40 m de lado. En un rincón de 6 m, como el del Demo 2, pelarían todo en días aun lloviendo. Decidido: unos 40 m ([[d-0046-el-rincon-del-demo-3-mide-40-metros|D-0046]]).
+Sale de los números de arriba, y no es pequeño. Los cinco entes comen 1,4 kg al día. La sabana da unos 2 g por m² al día en las lluvias. Para que en las lluvias sobre, hacen falta unos **1 200 a 1 500 m² de pasto**: un rincón de unos 40 m de lado. En un rincón de 6 m, como el del Demo 2, pelarían todo en días aun lloviendo. Decidido: unos 40 m ([[d-0046-el-rincon-del-demo-3-mide-40-metros|D-0046]]).
 
 ## Cómo salió al construirlo
 
@@ -204,7 +204,8 @@ Sale de los números de arriba, y no es pequeño. Los cinco entes comen 1,4 kg a
 Kendry: "En la sim, estamos viendo un comportamiento que se equivale a la realidad?". Claude comparó con [[la-sabana-de-darwin|La sabana de Darwin]].
 
 - **Coincide:** el ualabí come de noche y pasa el día resguardado; el ganso come al amanecer y al atardecer (conseguido con la condición del sol alto); las fechas en que el pasto se pone verde y amarillo; que en la seca se junten junto al agua; que los ualabíes se aparten sin pelear.
-- **No coincide:** en la realidad todos los ualabíes adelgazan en la seca y mueren más machos; aquí los dos grandes no la sienten ([[m-0037-que-la-seca-les-pegue-a-los-tres-ualabies|m-0037]]). El ganso se va unas seis veces al año, no una. Los años salen casi iguales.
+- **Arreglado con números** ([[m-0037-que-la-seca-les-pegue-a-los-tres-ualabies|m-0037]]): los tres ualabíes bajan en la seca hasta 0,30–0,40 en agosto y septiembre y se recuperan en noviembre y diciembre; el macho la pasa peor que la hembra mediana; nadie se agota en veinte años. Hubo que bajar la mata del agua (de 10 a 3 g) y subir el sorgo a lo que mide la fuente (tope 0,43; crece 4): solo con lo primero se agotaban los tres, porque el pasto seco estaba por debajo de lo real. Los pedidos de la seca bajan de unos 300 al mes a unos 200, y los ualabíes caminan la mitad.
+- **No coincide:** el ganso se va a mediados de junio y vuelve de visita toda la seca (unas ocho idas al año); el de verdad se va una vez, al final. Con números empeoró: solo come verde y la mata del agua ya no le da. Pide forma. Los años salen casi iguales.
 - **No se puede comparar:** los 300 pedidos al mes de la seca (ninguna fuente da un número); qué pasa cuando un ualabí y un ganso quieren la misma mata (no hay estudio).
 - **Distinto a propósito:** el ganso sin bulbos, el ualabí sin ramas ni raíces, y los cinco viviendo en 40 m cuando una hembra usa de 11 a 15 ha.
 
