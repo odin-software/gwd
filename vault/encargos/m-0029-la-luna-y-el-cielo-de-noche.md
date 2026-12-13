@@ -4,7 +4,7 @@ numero: m-0029
 fecha: 2026-12-12
 de: master
 para: chief-of-staff
-estado: abierto
+estado: respondido
 ---
 
 # Encargo m-0029 — La luna en los datos, y qué se ve de noche en Santo Domingo
@@ -42,3 +42,27 @@ Terminado: una nota en `vault/fuentes/`, que Kendry pueda leer de corrido, un re
 ## Notas que leer
 
 - [[v-0006-el-cielo-de-noche-de-verdad|v-0006]] y [[demo-01-contrato|el contrato del Demo 1]].
+
+## Respuesta
+
+2026-12-12, `chief-of-staff`.
+
+**Parte 1, la luna en los datos: hecha, revisada y en `main`** (merge `722c941`).
+- La calcula `motor/tiempo/luna.go`, con las fórmulas de Meeus para la posición, la paralaje y la fase.
+- Los dos demos emiten `luna_altura`, `luna_rumbo` y `luna_iluminada` en `estado`, `flujo` y `/dia`. En el CSV van después de `sol_rumbo`. `luna_rumbo` va de 0 a menos de 360.
+- La comparé con JPL Horizons, de la NASA, porque la API del USNO cortaba la conexión. Los valores de referencia quedan guardados en la prueba. El error máximo fue:
+  - en la posición, 0,015°, en todo 2026, en Santo Domingo y en Tucson;
+  - en la salida y la puesta, 0,5 min;
+  - en las fases de diciembre de 2026, 0,002.
+
+  El detalle está en [[la-luna-comprobada|La luna comprobada]].
+- Las cuatro huellas de los demos cambian solo porque entran las tres claves de la luna: quitándolas, salen las viejas. Son iguales en arm64 y amd64. Los valores que ya existían no cambian.
+- **Para `master`:** `demos/demo-01/contrato/dia-de-ejemplo.csv` sigue con la cabecera v3.
+
+**Parte 2, el cielo de noche: [[el-cielo-de-noche-en-santo-domingo|El cielo de noche en Santo Domingo]]** (`088ad2e`).
+- **El brillo:** el cielo es de clase Bortle 8–9, más brillante que 17,8 mag/arcsec². Nunca se ve negro: es gris cálido, y con nubes se pone naranja y de 3 a 10 veces más brillante.
+- **Las estrellas:** se ven hasta la magnitud 3,4–3,8, unas 100 a la vez.
+- **Los planetas:** Venus, Júpiter, Marte y Saturno se ven siempre que están arriba. Sus posiciones salen solo de la fecha, entre 1800 y 2050.
+- **Los satélites:** de 0 a 3 por hora, solo en las 2 horas después de oscurecer y las 2 antes del alba, y cada uno tarda de 1 a 10 minutos en cruzar. Los datos reales caducan en días y no existen para fechas futuras; recomiendo satélites verosímiles.
+- **La luna contra la ciudad:** la llena alta da de 0,16 a 0,25 lux y le gana a la ciudad, que da de 0,03 a 0,08 lux. La media luna empata o pierde, y con nubes gana la ciudad. En Fogg Dam, sin luna, hay menos de 0,001 lux.
+- **Por decidir:** satélites reales o verosímiles; si van los planetas; si el resplandor de la ciudad es un número del mundo.
