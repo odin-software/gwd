@@ -99,4 +99,4 @@ Kendry dio el visto bueno al seguimiento. [[2026-12-13-12-mirador-vivo|Paisaje c
 
 ## El ganso en el demo vivo
 
-Kendry pidió continuar con el ganso. [[2026-12-13-13-ganso|Primer modelo integrado y secuencia para revisar]]. Pendiente de opinión sobre el paso, las alas y el descanso.
+Kendry pidió continuar con el ganso. [[2026-12-13-13-ganso|Primer modelo integrado y secuencia para revisar]]. Kendry aprobó el ganso. Recomiendo revisar ahora cómo se distinguen las manchas de pasto al seguir a los animales en el Mirador.
