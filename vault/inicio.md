@@ -27,9 +27,9 @@ El nombre es provisional. La idea completa, en palabras de Kendry, está en [[vi
 - [[demo-02-contrato|Demo 2 — El contrato]] — versión 5.
 - [[demo-02-reglas-del-calor-de-las-cosas|Demo 2 — Las reglas del calor de las cosas]] — forma aprobada; números provisionales hasta verlos correr.
 - [[demo-02-reglas-de-notar-y-reaccionar|Demo 2 — Las reglas de notar y reaccionar]] — forma aprobada; números provisionales hasta verlos correr.
-- [[demo-03-comer|Demo 3 — Comer]] — en definición: forma aprobada; lugar aprobado, el Top End de Australia, sin fuego ni inundación (D-0041).
+- [[demo-03-comer|Demo 3 — Comer]] — la simulación corre en `/demos/demo-3/`; falta la vista y ajustar números mirando.
 - [[demo-03-reglas-de-comer|Demo 3 — Las reglas de comer]] — se aprueban una por una; aprobadas la 1, crecer y secarse; la 2, gastar y comer; las cinco aprobadas; números provisionales puestos.
-- [[demo-03-contrato|Demo 3 — El contrato]] — versión 1, aprobada por Kendry.
+- [[demo-03-contrato|Demo 3 — El contrato]] — versión 2.
 
 ## Encargos
 
@@ -46,7 +46,8 @@ El nombre es provisional. La idea completa, en palabras de Kendry, está en [[vi
 - [[m-0013-como-se-ve-el-demo-2|Encargo m-0013 — Cómo se ve el Demo 2, y el archivo del lugar]] — de `master` para `visual`. Abierto.
 - [[m-0015-el-vault-en-el-celular|Encargo m-0015 — Ver el vault desde el celular]] — de `master` para `chief-of-staff`. Cerrado: [[lector-del-vault|El lector del vault]], en http://rambo-studio.taila7c6cd.ts.net:8125/.
 - [[v-0007-el-lugar-del-demo-3-al-contrato|Encargo v-0007 — El lugar del Demo 3, al archivo del contrato]] — de `visual` para `master`. Respondido: el archivo está en el contrato.
-- [[m-0032-construir-el-demo-3|Encargo m-0032 — Construir la simulación del Demo 3]] — de `master` para `chief-of-staff`. Contestado: [[demo-03-simulacion|La simulación del Demo 3]], en `/demos/demo-3/`. Quedan tres decisiones de forma.
+- [[m-0032-construir-el-demo-3|Encargo m-0032 — Construir la simulación del Demo 3]] — de `master` para `chief-of-staff`. Cerrado: [[demo-03-simulacion|La simulación del Demo 3]], en `/demos/demo-3/`.
+- [[m-0033-el-area-al-lugar-y-el-ganso-al-mediodia|Encargo m-0033 — El área al archivo del lugar, y el ganso al mediodía]] — de `master` para `chief-of-staff`. Abierto.
 - [[m-0031-el-brillo-del-cielo-en-el-archivo-del-lugar|Encargo m-0031 — El brillo del cielo, en el archivo del lugar]] — de `master` para `chief-of-staff`. Cerrado: `cielo.brillo` llega en el archivo del lugar de los dos demos.
 - [[m-0030-como-se-ve-el-demo-3|Encargo m-0030 — Cómo se ve el Demo 3, y dónde está cada cosa]] — de `master` para `visual`. Abierto.
 - [[m-0029-la-luna-y-el-cielo-de-noche|Encargo m-0029 — La luna en los datos, y qué se ve de noche en Santo Domingo]] — de `master` para `chief-of-staff`. Cerrado: la luna sale en los dos demos; la nota es [[el-cielo-de-noche-en-santo-domingo|El cielo de noche en Santo Domingo]].

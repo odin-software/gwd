@@ -174,7 +174,13 @@ Sale de los números de arriba, y no es pequeño. Los cinco entes comen 1,4 kg a
 - **A los grandes la seca no les pega.** Los dos ualabíes grandes se quedan con la mata del agua y siguen entre 0,80 y 0,86 de energía todo el año. El más chico pierde los pedidos y baja a 0,36–0,39, con un mínimo de 0,17.
 - **El ganso grande casi nunca se va** (una vez en diez años), por lo mismo: le gana la mata del agua al otro, que se va a fines de junio y vuelve entre noviembre y diciembre.
 
-Por decidir con Kendry: si los pedidos de la seca se aceptan como salieron; el ganso al mediodía; dónde va el área de cada mancha.
+**Decidido el mismo día:**
+
+- **Los pedidos de la seca se aceptan como salieron**, sin regla nueva. Kendry: "Sí, lo aceptamos como salió." Se equivocó la expectativa de Claude, no las reglas: cuando lo único verde está junto al agua, es creíble que ahí se junten todos. Si al verlo resulta demasiado, se baja con números.
+- **El ganso al mediodía** se prueba primero con un número, su margen de calor ([[d-0030-numero-curva-o-variante|D-0030]]). Encargo [[m-0033-el-area-al-lugar-y-el-ganso-al-mediodia|m-0033]].
+- **El área de cada mancha pasa al archivo del lugar** (contrato, versión 2).
+
+**Para ajustar mirando, con números:** que a los ualabíes grandes la seca no les pegue (la mata del agua da mucho); los 280 pedidos al mes.
 
 ## Lo que falta
 

@@ -1,7 +1,7 @@
 ---
 tipo: contrato
 demo: 3
-version: 1
+version: 2
 fecha: 2026-12-12
 duena: master
 estado: aprobado por Kendry el 2026-12-12
@@ -65,7 +65,8 @@ Igual que en el [[demo-02-contrato|contrato del Demo 2]], versión 5, con los mi
 
 - el bloque `cielo` con `brillo`: 21,85 en Fogg Dam;
 - de cada cosa, `clase`: `mata`, `sombra` o `resguardo`;
-- de cada mata, `junto_al_agua`: sí o no. Una mata junto al agua no baja de `mojado`.
+- de cada mata, `junto_al_agua`: sí o no. Una mata junto al agua no baja de `mojado`;
+- de cada mata, desde la versión 2, `area`: cuánto suelo cubre, en metros cuadrados. Es del lugar: lo dibuja la vista y de ahí saca la simulación el tope de pasto, con los kilos por metro de la planta, que son de la configuración.
 
 Lo llenó `visual` con Kendry el 2026-12-12 (encargos [[m-0030-como-se-ve-el-demo-3|m-0030]] y [[v-0007-el-lugar-del-demo-3-al-contrato|v-0007]]): `mata-del-agua` en el origen, doce manchas de sorgo de unos 95 m² (`mata-01` a `mata-12`) a 10, 20 y 30 m del agua, una `sombra` y un `resguardo` en el borde del bosque. `master` agregó `orilla`, el resguardo del ganso junto al agua, y dejó en 2 los que caben en la mata del agua.
 
@@ -85,4 +86,5 @@ Lo mismo que en el Demo 2 (`pausar`, `seguir`, `ritmo`, `ir_a`), más `renacer`,
 
 ## Historia
 
+- **Versión 2, 12 de diciembre de 2026.** `area` de cada mata en el archivo del lugar. Antes estaba en la configuración de crecer; lo hizo notar `chief-of-staff` al construir.
 - **Versión 1, 12 de diciembre de 2026.** La primera, propuesta por Claude y aprobada por Kendry.

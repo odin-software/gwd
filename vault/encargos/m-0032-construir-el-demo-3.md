@@ -4,7 +4,7 @@ numero: m-0032
 fecha: 2026-12-12
 de: master
 para: chief-of-staff
-estado: respondido
+estado: cerrado
 ---
 
 # Encargo m-0032 — Construir la simulación del Demo 3
@@ -69,3 +69,7 @@ En el Demo 2 dos expectativas de `master` no eran lo que las reglas daban. Así 
   - Dónde va el área de cada mancha: hoy está en `crecer.json`, a 95 m².
   - Si hace falta un renglón para que el ganso se resguarde al mediodía.
   - Si hace falta una regla para no pedir sitio cuando no hay verde.
+
+## Cierre
+
+**`master`, 2026-12-12.** Cerrado. De las tres preguntas de forma: los pedidos de la seca se aceptan como salieron (Kendry: "Sí, lo aceptamos como salió"); el ganso al mediodía se prueba con un número y el área pasa al archivo del lugar, las dos en [[m-0033-el-area-al-lugar-y-el-ganso-al-mediodia|m-0033]]. El respaldo de `demo-3.json` en `mimir` queda contigo y con Kendry. Lo demás de "lo que no cupo" queda anotado.
