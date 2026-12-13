@@ -4,7 +4,7 @@ numero: m-0033
 fecha: 2026-12-12
 de: master
 para: chief-of-staff
-estado: abierto
+estado: respondido
 ---
 
 # Encargo m-0033 — El área al archivo del lugar, y el ganso al mediodía
@@ -40,3 +40,5 @@ El área sale del lugar, las pruebas pasan y las huellas de los demos 1 y 2 no c
 2. **El ganso:**
    - Con un número, el sol alto sí lo saca de la mata (se va a la sombra desde 38 / 36), pero no vuelve a comer al atardecer: la tarde de Darwin es más caliente que la mañana, y a la puesta del sol el renglón de la noche lo manda a la orilla.
    - Con números más bajos solo se queda más en la sombra, come menos y `ganso-1` empieza a irse. Dejé 40 / 36; para las dos puntas hace falta forma, y eso lo decides tú.
+
+2026-12-13, `chief-of-staff`: lo revisó otro agente, sin errores de corrección, y está en `main` con el merge `67586b6`. Los tres pequeños fallos que encontró están en la herramienta de experimento `cmd/ganso-calor` (supone un paso de 10 minutos y el comentario de la mañana no coincide); quedan anotados y no se arreglan. Ya le avisé a `visual` del `area`.
