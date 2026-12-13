@@ -1,0 +1,29 @@
+k = 0.25.  Iluminancia horizontal de la luna en el suelo, en mililux (sin nubes):
+fraccion  angulo_fase  alt  5  alt 15  alt 30  alt 45  alt 60  alt 90
+1.0            0         2.5    33.5    98.9   160.0   208.0   248.9
+0.9           37         1.0    13.8    40.6    65.7    85.4   102.2
+0.75          60         0.6     7.6    22.4    36.2    47.1    56.4
+0.5           90         0.2     3.0     9.0    14.6    18.9    22.6
+0.25         120         0.1     0.9     2.6     4.2     5.5     6.5
+0.1          143         0.0     0.2     0.7     1.1     1.4     1.7
+
+Brillo del cielo en el cenit solo por la luna (mag/arcsec2), y sumado a un fondo:
+F=1.0  alt=15  luna sola 19.24   con fondo natural 22.0 -> 19.16   con Fogg Dam 21.85 -> 19.15   con Santo Domingo 17.3 -> 17.13
+F=1.0  alt=45  luna sola 18.08   con fondo natural 22.0 -> 18.05   con Fogg Dam 21.85 -> 18.04   con Santo Domingo 17.3 -> 16.87
+F=1.0  alt=75  luna sola 17.09   con fondo natural 22.0 -> 17.08   con Fogg Dam 21.85 -> 17.08   con Santo Domingo 17.3 -> 16.44
+F=0.5  alt=15  luna sola 21.84   con fondo natural 22.0 -> 21.17   con Fogg Dam 21.85 -> 21.09   con Santo Domingo 17.3 -> 17.28
+F=0.5  alt=45  luna sola 20.68   con fondo natural 22.0 -> 20.40   con Fogg Dam 21.85 -> 20.36   con Santo Domingo 17.3 -> 17.25
+F=0.5  alt=75  luna sola 19.69   con fondo natural 22.0 -> 19.57   con Fogg Dam 21.85 -> 19.55   con Santo Domingo 17.3 -> 17.19
+F=0.25 alt=15  luna sola 23.19   con fondo natural 22.0 -> 21.69   con Fogg Dam 21.85 -> 21.57   con Santo Domingo 17.3 -> 17.30
+F=0.25 alt=45  luna sola 22.03   con fondo natural 22.0 -> 21.26   con Fogg Dam 21.85 -> 21.18   con Santo Domingo 17.3 -> 17.29
+F=0.25 alt=75  luna sola 21.04   con fondo natural 22.0 -> 20.67   con Fogg Dam 21.85 -> 20.62   con Santo Domingo 17.3 -> 17.27
+
+Cheque: luna llena en el cenit, k=0.172 -> 0.267 lux (Kyba y otros 2017 estiman ~0.32 lux para la superluna de 2016 en el cenit)
+
+Iluminancia horizontal del resplandor, suponiendo el cielo parejo con el brillo del cenit (E = pi L; se queda corto porque el horizonte brilla mas):
+  natural sin luna                     22.00 mag/arcsec2 ->   0.17 mcd/m2 ->    0.5 mililux
+  Fogg Dam (zona 2a)                   21.85 mag/arcsec2 ->   0.20 mcd/m2 ->    0.6 mililux
+  Darwin centro (zona 6a)              19.20 mag/arcsec2 ->   2.26 mcd/m2 ->    7.1 mililux
+  Santo Domingo, borde de la zona 7b   17.80 mag/arcsec2 ->   8.19 mcd/m2 ->   25.7 mililux
+  Santo Domingo, supuesto              17.30 mag/arcsec2 ->  12.98 mcd/m2 ->   40.8 mililux
+  Santo Domingo, si fuera 16.5         16.50 mag/arcsec2 ->  27.13 mcd/m2 ->   85.2 mililux

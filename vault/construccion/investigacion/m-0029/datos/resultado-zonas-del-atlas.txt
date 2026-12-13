@@ -1,0 +1,22 @@
+Zona del atlas de Lorenz 2025 (NorthAmerica2025.png y Australia2025.png, 1/120 de grado por pixel),
+leida en el pixel del lugar y en el cuadro de 5 x 5 pixeles (unos 4,5 km de lado) alrededor.
+Colores de la escala (colorbar.png): 7b = srgb(242,242,242), 7a = (160,160,160), 6b = (251,153,138),
+6a = (251,90,73), 5b = (253,150,80), 5a = (191,100,30), 4b = (184,166,37), 3b = (31,161,42),
+3a = (15,87,20), 2b = (33,84,216), 2a = (20,47,114), 1b = (66,66,66).
+Fecha de la lectura: 2026-12-12. Script: muestra.sh (magick, pixel = (lon - lon_izq)*120, (lat_arriba - lat)*120).
+
+lugar                          lat       lon       pixel    5x5 alrededor
+Zona Colonial                  18.4735  -69.8840   7b       17 en 7b, 8 en 7a
+Gazcue                         18.4650  -69.9000   7b       14 en 7b, 11 en 7a
+Piantini / Naco                18.4700  -69.9330   7b       25 en 7b
+Los Rios / Arroyo Hondo        18.4900  -69.9700   7b       19 en 7b, 6 en 7a
+Santo Domingo Este             18.4900  -69.8500   7b       19 en 7b, 6 en 7a
+Aeropuerto Las Americas        18.4300  -69.6700   6b       14 en 6b, 11 en 6a
+Santiago (centro)              19.4500  -70.6970   7a       24 en 7a
+Cordillera Central (aprox.)    18.8000  -70.9500   3b
+Tucson (centro)                32.2200  -110.9700  7a
+Gates Pass (Tucson Mountains)  32.2500  -111.1700  4b       15 en 4b, 10 en 5a
+Darwin (centro)               -12.4634  130.8456   6a       10 en 6a, 14 en 5b, 1 en 5a
+Aeropuerto de Darwin          -12.4147  130.8770   6a
+Fogg Dam                      -12.5700  131.3000   2a       15 en 2a, 10 en 1b
+Jabiru (Kakadu, aprox.)       -12.6700  132.8300   3a

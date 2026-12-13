@@ -112,3 +112,20 @@ De [[la-sabana-de-darwin|La sabana de Darwin]]. Lo de la sangre fría que estaba
 - **Si los ualabíes se juntan en el aeropuerto de Darwin en la seca** (el plan de fauna del aeropuerto).
 - **El gasto del ualabí ágil medido en él** (en el campo, con calor húmedo y al saltar), y no en canguros del árido.
 - **Cuánto gasta el ganso urraca** quieto, andando y con calor, y cuánto aprovecha del pasto y de los bulbos.
+
+## Lo que dejó sin verificar el m-0029 (el cielo de noche en Santo Domingo), 2026-12-12
+
+De [[el-cielo-de-noche-en-santo-domingo|El cielo de noche en Santo Domingo]].
+
+- **Cuánto brilla de verdad el cielo de Santo Domingo:** el atlas solo dice "más brillante que 17,80 mag/arcsec²"; Claude usó 17,3, con 16,5 como peor caso. Pide una medición con un *Sky Quality Meter* en una azotea, de noche clara y sin luna.
+- **Qué parte de las lámparas de la ciudad es LED, y de qué color**, y si el cielo se oscurece después de la medianoche o con los apagones.
+- **El color del cielo de ciudad visto a ojo**, más allá de "gris claro o naranja" de la escala de Bortle.
+- **La extinción del aire en la costa del Caribe** (Claude usó 0,25 magnitudes por masa de aire).
+- **Que se vean unas 100 estrellas** desde una azotea de Santo Domingo: contarlas a ojo una noche clara.
+- **El brillo de Sirio (−1,46) y lo más que se aleja Mercurio del sol (unos 28°)**: de memoria.
+- **Cuántos de los 155 satélites más brillantes de CelesTrak llegan a magnitud 3,5**, con las magnitudes estándar de McCants; y cuántos Starlink se ven a ojo por hora desde un sitio oscuro.
+- **El brillo de Tiangong**, y las cifras de la Estación Espacial (de −0,9 a −3,9 y de 2 a 4 minutos), que salen de divulgación.
+- **El brillo de los Starlink V2 Mini en órbita (7,06)**, leído en prensa y no en el trabajo de Mallama.
+- **Que CelesTrak bloquee las descargas repetidas desde el 26 de marzo de 2026**, leído en una guía de terceros.
+- **Que la noche natural sin luna dé unos 0,8 mililux** con las estrellas, y que una calle con faroles dé de 10 a 20 lux.
+- **Que la cúpula de luz de Darwin se vea desde Fogg Dam.**

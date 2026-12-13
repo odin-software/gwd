@@ -1,0 +1,113 @@
+=== active.txt 18.47 -69.90 2026-12-12 -4 30 x
+# satelites de orbita baja en la lista: 14994
+# 19:00 sol  -13.0  iluminados sobre 30: 51  (en total sobre el horizonte e iluminados: 410)
+# 20:00 sol  -26.5  iluminados sobre 30: 17  (en total sobre el horizonte e iluminados: 207)
+# 21:00 sol  -40.1  iluminados sobre 30: 1  (en total sobre el horizonte e iluminados: 48)
+# 22:00 sol  -53.9  iluminados sobre 30: 0  (en total sobre el horizonte e iluminados: 6)
+# 23:00 sol  -67.7  iluminados sobre 30: 0  (en total sobre el horizonte e iluminados: 0)
+# 00:00 sol  -80.9  iluminados sobre 30: 0  (en total sobre el horizonte e iluminados: 0)
+# 01:00 sol  -82.3  iluminados sobre 30: 0  (en total sobre el horizonte e iluminados: 0)
+# 02:00 sol  -69.3  iluminados sobre 30: 0  (en total sobre el horizonte e iluminados: 1)
+# 03:00 sol  -55.6  iluminados sobre 30: 0  (en total sobre el horizonte e iluminados: 10)
+# 04:00 sol  -41.8  iluminados sobre 30: 0  (en total sobre el horizonte e iluminados: 28)
+# 05:00 sol  -28.1  iluminados sobre 30: 6  (en total sobre el horizonte e iluminados: 180)
+# 06:00 sol  -14.6  iluminados sobre 30: 47  (en total sobre el horizonte e iluminados: 345)
+# 07:00 sol   -1.4  iluminados sobre 30: 0  (en total sobre el horizonte e iluminados: 515)
+pases por hora local (empiezan en esa hora): {18: 537, 19: 764, 20: 97, 21: 3, 3: 3, 4: 74, 5: 611, 6: 607}
+pases: 2696  duracion visible mediana 3.0 min, p10 1.0, p90 6.5
+=== active.txt 18.47 -69.90 2026-12-12 -4 30 STARLINK
+# satelites de orbita baja en la lista: 10552
+# 19:00 sol  -13.0  iluminados sobre 30: 26  (en total sobre el horizonte e iluminados: 256)
+# 20:00 sol  -26.5  iluminados sobre 30: 4  (en total sobre el horizonte e iluminados: 125)
+# 21:00 sol  -40.1  iluminados sobre 30: 0  (en total sobre el horizonte e iluminados: 5)
+# 22:00 sol  -53.9  iluminados sobre 30: 0  (en total sobre el horizonte e iluminados: 0)
+# 23:00 sol  -67.7  iluminados sobre 30: 0  (en total sobre el horizonte e iluminados: 0)
+# 00:00 sol  -80.9  iluminados sobre 30: 0  (en total sobre el horizonte e iluminados: 0)
+# 01:00 sol  -82.3  iluminados sobre 30: 0  (en total sobre el horizonte e iluminados: 0)
+# 02:00 sol  -69.3  iluminados sobre 30: 0  (en total sobre el horizonte e iluminados: 0)
+# 03:00 sol  -55.6  iluminados sobre 30: 0  (en total sobre el horizonte e iluminados: 0)
+# 04:00 sol  -41.8  iluminados sobre 30: 0  (en total sobre el horizonte e iluminados: 2)
+# 05:00 sol  -28.1  iluminados sobre 30: 0  (en total sobre el horizonte e iluminados: 99)
+# 06:00 sol  -14.6  iluminados sobre 30: 26  (en total sobre el horizonte e iluminados: 221)
+# 07:00 sol   -1.4  iluminados sobre 30: 0  (en total sobre el horizonte e iluminados: 362)
+pases por hora local (empiezan en esa hora): {18: 337, 19: 520, 20: 9, 5: 391, 6: 406}
+pases: 1663  duracion visible mediana 2.5 min, p10 1.0, p90 3.5
+=== visual.txt 18.47 -69.90 2026-12-12 -4 10 x
+# satelites de orbita baja en la lista: 155
+# 19:00 sol  -13.0  iluminados sobre 10: 0  (en total sobre el horizonte e iluminados: 0)
+# 20:00 sol  -26.5  iluminados sobre 10: 1  (en total sobre el horizonte e iluminados: 2)
+# 21:00 sol  -40.1  iluminados sobre 10: 0  (en total sobre el horizonte e iluminados: 1)
+# 22:00 sol  -53.9  iluminados sobre 10: 0  (en total sobre el horizonte e iluminados: 0)
+# 23:00 sol  -67.7  iluminados sobre 10: 0  (en total sobre el horizonte e iluminados: 0)
+# 00:00 sol  -80.9  iluminados sobre 10: 0  (en total sobre el horizonte e iluminados: 0)
+# 01:00 sol  -82.3  iluminados sobre 10: 0  (en total sobre el horizonte e iluminados: 0)
+# 02:00 sol  -69.3  iluminados sobre 10: 1  (en total sobre el horizonte e iluminados: 1)
+# 03:00 sol  -55.6  iluminados sobre 10: 0  (en total sobre el horizonte e iluminados: 0)
+# 04:00 sol  -41.8  iluminados sobre 10: 0  (en total sobre el horizonte e iluminados: 0)
+# 05:00 sol  -28.1  iluminados sobre 10: 0  (en total sobre el horizonte e iluminados: 3)
+# 06:00 sol  -14.6  iluminados sobre 10: 5  (en total sobre el horizonte e iluminados: 6)
+# 07:00 sol   -1.4  iluminados sobre 10: 0  (en total sobre el horizonte e iluminados: 4)
+pases por hora local (empiezan en esa hora): {18: 10, 19: 29, 20: 6, 21: 3, 1: 2, 2: 1, 3: 2, 4: 15, 5: 17, 6: 20}
+pases: 105  duracion visible mediana 5.0 min, p10 1.5, p90 10.0
+=== active.txt -18.47 -69.90 2026-12-12 -4 30 x
+# satelites de orbita baja en la lista: 14994
+# 20:00 sol  -11.4  iluminados sobre 30: 52  (en total sobre el horizonte e iluminados: 459)
+# 21:00 sol  -23.3  iluminados sobre 30: 25  (en total sobre el horizonte e iluminados: 290)
+# 22:00 sol  -34.0  iluminados sobre 30: 7  (en total sobre el horizonte e iluminados: 142)
+# 23:00 sol  -42.5  iluminados sobre 30: 0  (en total sobre el horizonte e iluminados: 40)
+# 00:00 sol  -47.6  iluminados sobre 30: 0  (en total sobre el horizonte e iluminados: 29)
+# 01:00 sol  -47.9  iluminados sobre 30: 0  (en total sobre el horizonte e iluminados: 31)
+# 02:00 sol  -43.3  iluminados sobre 30: 0  (en total sobre el horizonte e iluminados: 36)
+# 03:00 sol  -35.2  iluminados sobre 30: 4  (en total sobre el horizonte e iluminados: 99)
+# 04:00 sol  -24.7  iluminados sobre 30: 19  (en total sobre el horizonte e iluminados: 235)
+# 05:00 sol  -12.8  iluminados sobre 30: 39  (en total sobre el horizonte e iluminados: 376)
+# 06:00 sol   -0.2  iluminados sobre 30: 0  (en total sobre el horizonte e iluminados: 485)
+pases por hora local (empiezan en esa hora): {19: 459, 20: 932, 21: 275, 22: 102, 23: 18, 0: 3, 1: 25, 2: 72, 3: 171, 4: 677, 5: 424}
+pases: 3158  duracion visible mediana 2.5 min, p10 1.0, p90 5.5
+=== visual.txt -18.47 -69.90 2026-12-12 -4 10 x
+# satelites de orbita baja en la lista: 155
+# 20:00 sol  -11.4  iluminados sobre 10: 6  (en total sobre el horizonte e iluminados: 9)
+# 21:00 sol  -23.3  iluminados sobre 10: 1  (en total sobre el horizonte e iluminados: 3)
+# 22:00 sol  -34.0  iluminados sobre 10: 0  (en total sobre el horizonte e iluminados: 0)
+# 23:00 sol  -42.5  iluminados sobre 10: 0  (en total sobre el horizonte e iluminados: 0)
+# 00:00 sol  -47.6  iluminados sobre 10: 0  (en total sobre el horizonte e iluminados: 0)
+# 01:00 sol  -47.9  iluminados sobre 10: 0  (en total sobre el horizonte e iluminados: 0)
+# 02:00 sol  -43.3  iluminados sobre 10: 0  (en total sobre el horizonte e iluminados: 0)
+# 03:00 sol  -35.2  iluminados sobre 10: 1  (en total sobre el horizonte e iluminados: 3)
+# 04:00 sol  -24.7  iluminados sobre 10: 1  (en total sobre el horizonte e iluminados: 4)
+# 05:00 sol  -12.8  iluminados sobre 10: 2  (en total sobre el horizonte e iluminados: 3)
+# 06:00 sol   -0.2  iluminados sobre 10: 0  (en total sobre el horizonte e iluminados: 9)
+pases por hora local (empiezan en esa hora): {19: 17, 20: 16, 21: 13, 22: 8, 23: 3, 0: 1, 1: 7, 2: 6, 3: 22, 4: 20, 5: 13}
+pases: 126  duracion visible mediana 5.0 min, p10 1.0, p90 10.5
+=== active.txt -12.57 131.30 2026-12-13 9.5 30 x
+# satelites de orbita baja en la lista: 14994
+# 20:00 sol  -13.0  iluminados sobre 30: 52  (en total sobre el horizonte e iluminados: 432)
+# 21:00 sol  -25.6  iluminados sobre 30: 13  (en total sobre el horizonte e iluminados: 237)
+# 22:00 sol  -37.2  iluminados sobre 30: 5  (en total sobre el horizonte e iluminados: 93)
+# 23:00 sol  -46.8  iluminados sobre 30: 0  (en total sobre el horizonte e iluminados: 31)
+# 00:00 sol  -53.0  iluminados sobre 30: 0  (en total sobre el horizonte e iluminados: 18)
+# 01:00 sol  -53.9  iluminados sobre 30: 0  (en total sobre el horizonte e iluminados: 14)
+# 02:00 sol  -49.1  iluminados sobre 30: 0  (en total sobre el horizonte e iluminados: 18)
+# 03:00 sol  -40.3  iluminados sobre 30: 1  (en total sobre el horizonte e iluminados: 41)
+# 04:00 sol  -29.2  iluminados sobre 30: 7  (en total sobre el horizonte e iluminados: 147)
+# 05:00 sol  -16.9  iluminados sobre 30: 36  (en total sobre el horizonte e iluminados: 330)
+# 06:00 sol   -3.8  iluminados sobre 30: 0  (en total sobre el horizonte e iluminados: 422)
+pases por hora local (empiezan en esa hora): {19: 535, 20: 784, 21: 124, 22: 52, 23: 4, 1: 2, 2: 26, 3: 92, 4: 493, 5: 607}
+pases: 2719  duracion visible mediana 2.5 min, p10 1.0, p90 6.0
+=== active.txt 12.57 131.30 2026-12-13 9.5 30 x
+# satelites de orbita baja en la lista: 14994
+# 19:00 sol   -9.7  iluminados sobre 30: 42  (en total sobre el horizonte e iluminados: 426)
+# 20:00 sol  -23.4  iluminados sobre 30: 32  (en total sobre el horizonte e iluminados: 254)
+# 21:00 sol  -37.1  iluminados sobre 30: 2  (en total sobre el horizonte e iluminados: 77)
+# 22:00 sol  -50.9  iluminados sobre 30: 0  (en total sobre el horizonte e iluminados: 15)
+# 23:00 sol  -64.2  iluminados sobre 30: 0  (en total sobre el horizonte e iluminados: 0)
+# 00:00 sol  -75.9  iluminados sobre 30: 0  (en total sobre el horizonte e iluminados: 0)
+# 01:00 sol  -78.3  iluminados sobre 30: 0  (en total sobre el horizonte e iluminados: 0)
+# 02:00 sol  -68.1  iluminados sobre 30: 0  (en total sobre el horizonte e iluminados: 0)
+# 03:00 sol  -54.9  iluminados sobre 30: 0  (en total sobre el horizonte e iluminados: 9)
+# 04:00 sol  -41.3  iluminados sobre 30: 2  (en total sobre el horizonte e iluminados: 37)
+# 05:00 sol  -27.5  iluminados sobre 30: 12  (en total sobre el horizonte e iluminados: 181)
+# 06:00 sol  -13.8  iluminados sobre 30: 49  (en total sobre el horizonte e iluminados: 339)
+# 07:00 sol   -0.2  iluminados sobre 30: 0  (en total sobre el horizonte e iluminados: 488)
+pases por hora local (empiezan en esa hora): {18: 278, 19: 824, 20: 173, 21: 6, 3: 7, 4: 75, 5: 613, 6: 487}
+pases: 2463  duracion visible mediana 3.0 min, p10 1.0, p90 6.5
