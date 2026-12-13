@@ -122,7 +122,7 @@ func Nuevo(fsys fs.FS, op Opciones) (*Servidor, error) {
 		if !op.Local && mem != nil && v3.Instante() > r3.Instante() {
 			log.Printf("gwd: Demo 3: la memoria va por delante de la hora real; espera a que la alcance")
 		}
-		go s.d3.Correr()
+		s.d3.Empezar()
 	}
 
 	mux := http.NewServeMux()
@@ -138,6 +138,21 @@ func Nuevo(fsys fs.FS, op Opciones) (*Servidor, error) {
 	}
 	s.h = taller.Guardia(taller.SinSubir(mux), op.Hosts...)
 	return s, nil
+}
+
+// Congelar guarda la memoria de los mundos vivos y los deja de avanzar: en -local, antes de que
+// arranque el hijo nuevo, que la lee.
+func (s *Servidor) Congelar() {
+	if s.d3 != nil {
+		s.d3.Congelar()
+	}
+}
+
+// Descongelar los vuelve a avanzar (el hijo nuevo no arrancó).
+func (s *Servidor) Descongelar() {
+	if s.d3 != nil {
+		s.d3.Descongelar()
+	}
 }
 
 // Cerrar guarda la memoria de los mundos vivos (al apagarse bien).

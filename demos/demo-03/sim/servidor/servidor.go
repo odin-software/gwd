@@ -12,12 +12,15 @@ import (
 	"encoding/json"
 	"fmt"
 	"io"
+	"log"
 	"math"
 	"mime"
 	"net/http"
+	"runtime/debug"
 	"strconv"
 	"strings"
 	"sync"
+	"sync/atomic"
 	"time"
 
 	"gwd/demo-03/sim/armar"
@@ -44,10 +47,14 @@ type Servidor struct {
 	reloj *taller.Reloj
 	local bool
 
-	// Guardar, si no es nil, recibe la memoria para escribirla (lo pone gwd). Lo llama el dueño.
+	// Guardar, si no es nil, recibe la memoria para escribirla (lo pone gwd). Se llama siempre con
+	// el candado mu puesto: los guardados van en fila y el último es siempre el más nuevo.
 	Guardar func(b []byte)
 
-	mu        sync.Mutex // lo que tocan el dueño y las órdenes: vivo
+	mu        sync.Mutex // lo que tocan el dueño y las órdenes: vivo, guardado, congelado
+	congelado bool       // en -local, mientras el hijo nuevo arranca: no avanza ni guarda más
+	corriendo atomic.Bool
+	caido     atomic.Pointer[string] // el dueño entró en pánico: el Demo 3 contesta 503
 	foto      sync.RWMutex
 	ultima    Respuesta
 	guardado  int64 // instante del último guardado
@@ -69,9 +76,23 @@ func Nuevo(m *armar.Mundo, v *mundo.Vivo, r *taller.Reloj, local bool) *Servidor
 	return s
 }
 
-// Correr es el dueño: avanza el mundo con el reloj hasta que se le pide parar.
-func (s *Servidor) Correr() {
+// Empezar pone a correr al dueño.
+func (s *Servidor) Empezar() {
+	s.corriendo.Store(true)
+	go s.correr()
+}
+
+// correr es el dueño: avanza el mundo con el reloj hasta que se le pide parar. Si entra en
+// pánico, el Demo 3 queda caído (503) y no guarda más, pero gwd y los otros demos siguen.
+func (s *Servidor) correr() {
 	defer close(s.parado)
+	defer func() {
+		if r := recover(); r != nil {
+			msg := fmt.Sprintf("el Demo 3 se cayó y no guarda más su memoria: %v", r)
+			log.Printf("gwd: %s\n%s", msg, debug.Stack())
+			s.caido.Store(&msg)
+		}
+	}()
 	t := time.NewTicker(200 * time.Millisecond)
 	defer t.Stop()
 	for {
@@ -96,25 +117,7 @@ func (s *Servidor) Correr() {
 // vuelta lleva el mundo hacia el instante del reloj, a lo más PasosPorVuelta pasos. Da si quedó
 // atrasado.
 func (s *Servidor) vuelta() bool {
-	s.mu.Lock()
-	// El reloj se lee con el candado puesto: una orden que lo mueve (ir_a, renacer) lo mueve con
-	// el candado puesto también, así que el dueño nunca avanza hacia un instante viejo.
-	inst := s.reloj.Instante()
-	n := 0
-	for n < PasosPorVuelta && s.vivo.Instante()+s.vivo.PasoMs() <= inst {
-		s.vivo.Paso()
-		n++
-	}
-	atrasado := s.vivo.Instante()+s.vivo.PasoMs() <= inst
-	var mem []byte
-	if s.Guardar != nil && s.vivo.Instante()-s.guardado >= GuardarCada.Milliseconds() {
-		mem, _ = s.memoria()
-		s.guardado = s.vivo.Instante()
-	}
-	s.mu.Unlock()
-	if mem != nil {
-		s.Guardar(mem)
-	}
+	atrasado, n := s.avanzar()
 	s.tomarFoto()
 	if n > 0 {
 		s.avisar()
@@ -122,23 +125,79 @@ func (s *Servidor) vuelta() bool {
 	return atrasado
 }
 
-// Cerrar para al dueño y guarda la memoria (al apagarse bien).
+func (s *Servidor) avanzar() (atrasado bool, n int) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	if s.congelado {
+		return false, 0
+	}
+	// El reloj se lee con el candado puesto: una orden que lo mueve (ir_a, renacer) lo mueve con
+	// el candado puesto también, así que el dueño nunca avanza hacia un instante viejo.
+	inst := s.reloj.Instante()
+	for n < PasosPorVuelta && s.vivo.Instante()+s.vivo.PasoMs() <= inst {
+		s.vivo.Paso()
+		n++
+	}
+	if s.vivo.Instante()-s.guardado >= GuardarCada.Milliseconds() {
+		s.guardarYa()
+	}
+	return s.vivo.Instante()+s.vivo.PasoMs() <= inst, n
+}
+
+// guardarYa guarda la memoria como está. Con el candado mu puesto.
+func (s *Servidor) guardarYa() {
+	if s.congelado || s.caido.Load() != nil {
+		return // congelado, ya guardó; caído, lo que tiene puede estar a medias
+	}
+	s.guardado = s.vivo.Instante()
+	if s.Guardar == nil {
+		return
+	}
+	if mem, err := s.memoria(); err == nil {
+		s.Guardar(mem)
+	} else {
+		log.Printf("gwd: no pude armar la memoria del Demo 3: %v", err)
+	}
+}
+
+// Congelar guarda la memoria y deja de avanzar y de guardar: en gwd -local, el hijo de antes lo
+// hace antes de que arranque el nuevo, que lee esa memoria. Sigue contestando con la última foto.
+func (s *Servidor) Congelar() {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	if !s.congelado {
+		s.guardarYa()
+		s.congelado = true
+	}
+}
+
+// Descongelar vuelve a avanzar (el hijo nuevo no arrancó).
+func (s *Servidor) Descongelar() {
+	s.mu.Lock()
+	s.congelado = false
+	s.mu.Unlock()
+	s.despertar()
+}
+
+func (s *Servidor) despertar() {
+	select {
+	case s.despierta <- struct{}{}:
+	default:
+	}
+}
+
+// Cerrar para al dueño y guarda la memoria (al apagarse bien). Espera a que el dueño termine su
+// vuelta, por larga que sea: guardar a mitad de una vuelta guardaría otra cosa.
 func (s *Servidor) Cerrar() { s.cerrar.Do(s.cerrarYa) }
 
 func (s *Servidor) cerrarYa() {
 	close(s.parar)
-	select {
-	case <-s.parado:
-	case <-time.After(2 * time.Second): // si el dueño nunca corrió
+	if s.corriendo.Load() {
+		<-s.parado
 	}
-	if s.Guardar != nil {
-		s.mu.Lock()
-		mem, err := s.memoria()
-		s.mu.Unlock()
-		if err == nil {
-			s.Guardar(mem)
-		}
-	}
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	s.guardarYa()
 }
 
 // ---- La memoria ---------------------------------------------------------------------------
@@ -365,10 +424,11 @@ func DatosDe(m *armar.Mundo, p *comun.Pizarra) Datos {
 // sistemas con memoria como quedó en el último paso.
 func (s *Servidor) tomarFoto() {
 	inst, ritmo, pausado := s.reloj.Estado()
-	s.mu.Lock()
-	p := s.vivo.En(inst)
-	atrasado := s.vivo.Instante()+2*s.vivo.PasoMs() <= inst
-	s.mu.Unlock()
+	p, atrasado := func() (*comun.Pizarra, bool) {
+		s.mu.Lock()
+		defer s.mu.Unlock()
+		return s.vivo.En(inst), s.vivo.Instante()+2*s.vivo.PasoMs() <= inst
+	}()
 	r := Respuesta{
 		Datos: DatosDe(s.mundo, p),
 		Reloj: RelojJSON{Pausado: pausado, Ritmo: ritmo, InstanteMs: inst, PoniendoseAlDia: atrasado,
@@ -398,7 +458,13 @@ func (s *Servidor) Manejador(conOrden bool) http.Handler {
 		mux.HandleFunc("POST /orden", s.orden)
 		mux.HandleFunc("OPTIONS /orden", func(w http.ResponseWriter, r *http.Request) { w.WriteHeader(http.StatusNoContent) })
 	}
-	return mux
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if msg := s.caido.Load(); msg != nil {
+			taller.ErrorJSON(w, http.StatusServiceUnavailable, *msg)
+			return
+		}
+		mux.ServeHTTP(w, r)
+	})
 }
 
 func (s *Servidor) flujo(w http.ResponseWriter, r *http.Request) {
@@ -480,6 +546,13 @@ func (s *Servidor) orden(w http.ResponseWriter, r *http.Request) {
 		taller.ErrorJSON(w, http.StatusBadRequest, "después de la orden no va nada más")
 		return
 	}
+	s.mu.Lock()
+	congelado := s.congelado
+	s.mu.Unlock()
+	if congelado {
+		taller.ErrorJSON(w, http.StatusServiceUnavailable, "gwd está cambiando de servidor; prueba en un momento")
+		return
+	}
 	switch o.Orden {
 	case "pausar":
 		s.reloj.Pausar()
@@ -498,22 +571,14 @@ func (s *Servidor) orden(w http.ResponseWriter, r *http.Request) {
 		}
 		s.IrA(t.UnixMilli())
 	case "renacer":
-		s.mu.Lock()
-		mem := s.renacer(s.reloj.Instante())
-		s.mu.Unlock()
-		if mem != nil {
-			s.Guardar(mem)
-		}
+		s.Renacer(-1)
 	default:
 		taller.ErrorJSON(w, http.StatusBadRequest, "órdenes que hay: pausar, seguir, ritmo, ir_a, renacer")
 		return
 	}
 	s.tomarFoto()
 	s.avisar()
-	select {
-	case s.despierta <- struct{}{}:
-	default:
-	}
+	s.despertar()
 	taller.EscribirJSON(w, http.StatusOK, s.respuesta())
 }
 
@@ -521,38 +586,30 @@ func (s *Servidor) orden(w http.ResponseWriter, r *http.Request) {
 // hay de dónde sacar lo que pasó, así que es renacer en ese instante (A-0009, punto 5).
 func (s *Servidor) IrA(instante int64) {
 	s.mu.Lock()
+	defer s.mu.Unlock()
 	if instante >= s.vivo.Instante() {
 		s.reloj.IrA(instante)
-		s.mu.Unlock()
 		return
 	}
-	mem := s.renacer(instante)
-	s.mu.Unlock()
-	if mem != nil {
-		s.Guardar(mem)
-	}
+	s.renacer(instante)
 }
 
-// Renacer hace nacer el mundo de nuevo en un instante, como dice su configuración.
+// Renacer hace nacer el mundo de nuevo en un instante (o, si es negativo, en el del reloj), como
+// dice su configuración.
 func (s *Servidor) Renacer(instante int64) {
 	s.mu.Lock()
-	mem := s.renacer(instante)
-	s.mu.Unlock()
-	if mem != nil {
-		s.Guardar(mem)
+	defer s.mu.Unlock()
+	if instante < 0 {
+		instante = s.reloj.Instante()
 	}
+	s.renacer(instante)
 }
 
-// renacer, con el candado puesto: nace el mundo, mueve el reloj y da la memoria para guardar.
-func (s *Servidor) renacer(instante int64) []byte {
+// renacer, con el candado puesto: nace el mundo, mueve el reloj y guarda.
+func (s *Servidor) renacer(instante int64) {
 	s.vivo.Nacer(instante)
 	s.reloj.IrA(instante)
-	s.guardado = s.vivo.Instante()
-	if s.Guardar == nil {
-		return nil
-	}
-	mem, _ := s.memoria()
-	return mem
+	s.guardarYa()
 }
 
 func (s *Servidor) leerMomento(texto string) (time.Time, error) {

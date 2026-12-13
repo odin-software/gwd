@@ -133,7 +133,7 @@ func TestMemoriaDanadaNoArranca(t *testing.T) {
 // llevar al instante de antes.
 func TestIrAtrasConElDuenoCorriendo(t *testing.T) {
 	s, _ := armado(t, nil, time.Now)
-	go s.Correr()
+	s.Empezar()
 	defer s.Cerrar()
 	orden(t, s, `{"orden":"ritmo","valor":100000}`)
 	orden(t, s, `{"orden":"ir_a","momento":"2026-03-01T00:00"}`)
@@ -148,5 +148,63 @@ func TestIrAtrasConElDuenoCorriendo(t *testing.T) {
 		}
 		orden(t, s, `{"orden":"ir_a","momento":"2026-02-20T00:00"}`)
 		time.Sleep(5 * time.Millisecond)
+	}
+}
+
+// Si el dueño entra en pánico, el Demo 3 contesta 503 y no guarda más; nada más se cae.
+func TestPanicoDelDueno(t *testing.T) {
+	s, _ := armado(t, nil, fijo(time.Date(2026, 1, 10, 3, 0, 0, 0, time.UTC)))
+	guardados := 0
+	s.Guardar = func([]byte) { guardados++ }
+	s.mu.Lock()
+	s.vivo = nil // el próximo paso entra en pánico
+	s.mu.Unlock()
+	s.Empezar()
+	<-s.parado
+	w := httptest.NewRecorder()
+	s.Manejador(true).ServeHTTP(w, httptest.NewRequest("GET", "/estado", nil))
+	if w.Code != http.StatusServiceUnavailable {
+		t.Fatalf("después del pánico, estado da %d", w.Code)
+	}
+	s.Cerrar()
+	if guardados != 0 {
+		t.Fatalf("guardó %d veces después del pánico", guardados)
+	}
+}
+
+// Congelar guarda una vez y deja de avanzar y de guardar, también al cerrar; las órdenes esperan.
+func TestCongelar(t *testing.T) {
+	s, r := armado(t, nil, fijo(time.Date(2026, 1, 10, 3, 0, 0, 0, time.UTC)))
+	guardados := 0
+	s.Guardar = func([]byte) { guardados++ }
+	s.Congelar()
+	if guardados != 1 {
+		t.Fatalf("congelar guardó %d veces", guardados)
+	}
+	antes := s.vivo.Instante()
+	r.IrA(antes + 30*86400000)
+	s.vuelta()
+	if s.vivo.Instante() != antes {
+		t.Fatal("congelado, avanzó")
+	}
+	q := httptest.NewRequest("POST", "/orden", bytes.NewBufferString(`{"orden":"renacer"}`))
+	q.Header.Set("Content-Type", "application/json")
+	w := httptest.NewRecorder()
+	s.Manejador(true).ServeHTTP(w, q)
+	if w.Code != http.StatusServiceUnavailable {
+		t.Fatalf("congelado, una orden da %d", w.Code)
+	}
+	s.Cerrar()
+	if guardados != 1 {
+		t.Fatalf("congelado, cerrar guardó")
+	}
+	// Descongelar (el nuevo no arrancó) vuelve a avanzar.
+	s2, r2 := armado(t, nil, fijo(time.Date(2026, 1, 10, 3, 0, 0, 0, time.UTC)))
+	s2.Congelar()
+	s2.Descongelar()
+	r2.IrA(s2.vivo.Instante() + 86400000)
+	s2.vuelta()
+	if s2.vivo.Instante() == antes {
+		t.Fatal("descongelado, no avanzó")
 	}
 }

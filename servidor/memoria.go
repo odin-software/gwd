@@ -51,7 +51,16 @@ func escribirMemoria(dir, nombre string, b []byte) error {
 	if err := f.Close(); err != nil {
 		return err
 	}
-	return os.Rename(tmp, filepath.Join(dir, nombre))
+	if err := os.Rename(tmp, filepath.Join(dir, nombre)); err != nil {
+		return err
+	}
+	// Que el cambio de nombre también quede en el disco.
+	d, err := os.Open(dir)
+	if err != nil {
+		return err
+	}
+	defer d.Close()
+	return d.Sync()
 }
 
 // guardador da la función que guarda la memoria de un mundo y anota en el registro si falla.

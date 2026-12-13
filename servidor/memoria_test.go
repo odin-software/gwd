@@ -69,3 +69,34 @@ func TestGuardaYSigue(t *testing.T) {
 		t.Fatal("memoria vacía")
 	}
 }
+
+// Recargar en -local: el hijo de antes guarda y congela antes de que el nuevo lea, aunque el reloj
+// esté en pausa; al cerrarse, el de antes no pisa lo que guardó el nuevo.
+func TestRecargarNoVuelveAtras(t *testing.T) {
+	dir := t.TempDir()
+	viejo, err := Nuevo(repo(), Opciones{Local: true, Oculto: true, Memoria: dir})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if w := pedir(viejo, "POST", "/demos/demo-3/orden", nil); w.Code != 200 { // pausar
+		t.Fatalf("pausar da %d", w.Code)
+	}
+	viejo.d3.Renacer(1800000000000) // otro instante que el de nacer
+	viejo.Congelar()
+	nuevo, err := Nuevo(repo(), Opciones{Local: true, Oculto: true, Memoria: dir})
+	if err != nil {
+		t.Fatal(err)
+	}
+	m1, _ := viejo.d3.Memoria()
+	m2, _ := nuevo.d3.Memoria()
+	if !bytes.Equal(m1, m2) {
+		t.Fatal("el nuevo no siguió desde la memoria del de antes")
+	}
+	nuevo.d3.Renacer(1800000600000)
+	despues, _ := os.ReadFile(filepath.Join(dir, memoria3))
+	viejo.Cerrar()
+	if ahora, _ := os.ReadFile(filepath.Join(dir, memoria3)); !bytes.Equal(ahora, despues) {
+		t.Fatal("el de antes, al cerrarse, pisó la memoria del nuevo")
+	}
+	nuevo.Cerrar()
+}

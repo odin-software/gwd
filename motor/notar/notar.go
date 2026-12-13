@@ -672,7 +672,7 @@ func (s *Sistema) decidirUno(i int, k int64, w mundo) {
 		// Regla 5: lo pide, si puede pedir y no lo cedió hace poco.
 		if s.puedePedir(i) && k >= st.noPedir[c] {
 			// Regla 5 del Demo 3, punto 2: si caben varios y está lleno, le pide al más chico de los
-			// que están (a igual tamaño, al primero que estaba).
+			// que están (a igual tamaño, al de número más bajo en la configuración).
 			o := ocup[0]
 			for _, x := range ocup[1:] {
 				if s.entes[x].Tamano < s.entes[o].Tamano {

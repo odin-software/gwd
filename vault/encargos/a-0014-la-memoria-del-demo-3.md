@@ -68,6 +68,9 @@ Lo hizo un subagente en la rama `worktree-agent-af1c763e8bbd37eb1`. Falta que ot
 - **Cuándo guarda.** Cada 10 minutos del mundo, al recibir SIGTERM o Ctrl-C, y cuando `-local` cambia de hijo.
 - **Rutas.** El Demo 3 sirve `estado`, `flujo` y, con `-local`, `orden`: `pausar`, `seguir`, `ritmo`, `ir_a` y `renacer`. No sirve `/dia`.
 - **El reloj.** En local guarda su instante, su ritmo y su pausa, y al recargar sigue desde ahí. En público es la hora real.
+- **Recargar en `-local`.** Antes de arrancar al hijo nuevo, el vigía le pide al de antes que guarde y congele su memoria, y espera a que conteste. El de antes sigue atendiendo hasta que el nuevo está listo; si el nuevo no arranca, vuelve a avanzar. Lo agregué después de la revisión.
+- **Si el dueño se cae.** Si entra en pánico, el Demo 3 contesta 503 y no guarda más. Los demos 1 y 2 y la landing siguen.
+- **Los guardados van en fila.** Se guarda siempre con el candado del mundo puesto, así que el último en guardar es siempre el más nuevo. Después del cambio de nombre se hace `fsync` de la carpeta.
 - **Ponerse al día.** Mientras el mundo va detrás del reloj, `estado` dice `"poniendose_al_dia": true` y contesta con lo último que tiene.
 
 **Lo que pedía "terminado":**
