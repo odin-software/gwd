@@ -112,3 +112,7 @@ Kendry pidió continuar con el ganso. [[2026-12-13-13-ganso|Primer modelo integr
 ## Mirador completo · revisión pendiente
 
 Kendry pidió avanzar en orden y revisar el conjunto al final. [[2026-12-13-16-luz-clima-y-vida|Las cuatro etapas y sus pruebas]] están en el demo. Visual propone revisar ahora composición, materiales, movimiento y rendimiento, y decidir si entra sonido.
+
+## Revisión del conjunto
+
+[[2026-12-13-17-conjunto|Quinta etapa]] integrada. Visual recomienda conservar la vista de grupo como opción del taller y abrir en silencio. [[visual/demo-03/direccion|Síntesis de dirección visual]] pendiente de revisión con Kendry.

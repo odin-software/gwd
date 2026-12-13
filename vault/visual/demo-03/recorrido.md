@@ -36,3 +36,5 @@ Las imágenes conservan cada comparación. Los enlaces a los estudios abren la v
 11. [[2026-12-13-15-contacto|El apoyo de los animales en el suelo]].
 
 12. [[2026-12-13-16-luz-clima-y-vida|Luz, clima, reservas y expresión de los animales]].
+
+13. [[2026-12-13-17-conjunto|Encuadre de grupo, materiales, sonido y rendimiento]].
