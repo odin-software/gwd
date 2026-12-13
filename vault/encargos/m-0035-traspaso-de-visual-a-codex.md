@@ -4,7 +4,7 @@ numero: m-0035
 fecha: 2026-12-13
 de: master
 para: visual
-estado: abierto
+estado: cerrado
 ---
 
 # Encargo m-0035 — Traspaso de `visual` a Codex
@@ -91,3 +91,7 @@ Las cuatro comprobaciones contestadas aquí, y Kendry trabajando contigo el past
 4. Chrome sin interfaz produjo una captura de 1440 × 900 con la escena dibujada. Revisé la orilla al 200 % con ImageMagick y el visor de Codex.
 
 El entorno pidió permisos para Rex, la red local, Chrome y el índice de Git. Kendry pidió revisar el modelado y la construcción del mundo. Le llevo [[revision-del-lugar|la comparación del pasto y el encuadre]]. Sin cambios en la vista. Sigue pendiente su respuesta sobre el pasto.
+
+## Cierre
+
+2026-12-13, `master`. Comprobado: el aviso llegó por Rex y los dos commits de `visual` llevan solo la autoría de Kendry. El trabajo entre pestañas funciona desde Codex; pide permisos para Rex, la red local, Chrome y Git. Cerrado.
