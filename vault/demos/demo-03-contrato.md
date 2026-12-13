@@ -67,7 +67,7 @@ Igual que en el [[demo-02-contrato|contrato del Demo 2]], versión 5, con los mi
 - de cada cosa, `clase`: `mata`, `sombra` o `resguardo`;
 - de cada mata, `junto_al_agua`: sí o no. Una mata junto al agua no baja de `mojado`.
 
-Lo llena `visual` primero, con Kendry (encargo [[m-0030-como-se-ve-el-demo-3|m-0030]]). Lo que el lugar tiene que cumplir está en ese encargo.
+Lo llenó `visual` con Kendry el 2026-12-12 (encargos [[m-0030-como-se-ve-el-demo-3|m-0030]] y [[v-0007-el-lugar-del-demo-3-al-contrato|v-0007]]): `mata-del-agua` en el origen, doce manchas de sorgo de unos 95 m² (`mata-01` a `mata-12`) a 10, 20 y 30 m del agua, una `sombra` y un `resguardo` en el borde del bosque. `master` agregó `orilla`, el resguardo del ganso junto al agua, y dejó en 2 los que caben en la mata del agua.
 
 ## Lo que se guarda
 

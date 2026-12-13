@@ -1,0 +1,240 @@
+{
+  "cielo": {
+    "brillo": 21.85
+  },
+  "cosas": [
+    {
+      "nombre": "mata-del-agua",
+      "clase": "mata",
+      "junto_al_agua": true,
+      "caben": 2,
+      "posicion": [
+        0,
+        0,
+        0
+      ],
+      "mira": 0,
+      "inclinacion": 0,
+      "tapa": []
+    },
+    {
+      "nombre": "mata-01",
+      "clase": "mata",
+      "junto_al_agua": false,
+      "caben": 3,
+      "posicion": [
+        -10,
+        -10,
+        0
+      ],
+      "mira": 0,
+      "inclinacion": 0,
+      "tapa": []
+    },
+    {
+      "nombre": "mata-02",
+      "clase": "mata",
+      "junto_al_agua": false,
+      "caben": 3,
+      "posicion": [
+        0,
+        -10,
+        0
+      ],
+      "mira": 0,
+      "inclinacion": 0,
+      "tapa": []
+    },
+    {
+      "nombre": "mata-03",
+      "clase": "mata",
+      "junto_al_agua": false,
+      "caben": 3,
+      "posicion": [
+        10,
+        -10,
+        0
+      ],
+      "mira": 0,
+      "inclinacion": 0,
+      "tapa": []
+    },
+    {
+      "nombre": "mata-04",
+      "clase": "mata",
+      "junto_al_agua": false,
+      "caben": 3,
+      "posicion": [
+        -15,
+        -20,
+        0
+      ],
+      "mira": 0,
+      "inclinacion": 0,
+      "tapa": []
+    },
+    {
+      "nombre": "mata-05",
+      "clase": "mata",
+      "junto_al_agua": false,
+      "caben": 3,
+      "posicion": [
+        -5,
+        -20,
+        0
+      ],
+      "mira": 0,
+      "inclinacion": 0,
+      "tapa": []
+    },
+    {
+      "nombre": "mata-06",
+      "clase": "mata",
+      "junto_al_agua": false,
+      "caben": 3,
+      "posicion": [
+        5,
+        -20,
+        0
+      ],
+      "mira": 0,
+      "inclinacion": 0,
+      "tapa": []
+    },
+    {
+      "nombre": "mata-07",
+      "clase": "mata",
+      "junto_al_agua": false,
+      "caben": 3,
+      "posicion": [
+        15,
+        -20,
+        0
+      ],
+      "mira": 0,
+      "inclinacion": 0,
+      "tapa": []
+    },
+    {
+      "nombre": "mata-08",
+      "clase": "mata",
+      "junto_al_agua": false,
+      "caben": 3,
+      "posicion": [
+        -20,
+        -30,
+        0
+      ],
+      "mira": 0,
+      "inclinacion": 0,
+      "tapa": []
+    },
+    {
+      "nombre": "mata-09",
+      "clase": "mata",
+      "junto_al_agua": false,
+      "caben": 3,
+      "posicion": [
+        -10,
+        -30,
+        0
+      ],
+      "mira": 0,
+      "inclinacion": 0,
+      "tapa": []
+    },
+    {
+      "nombre": "mata-10",
+      "clase": "mata",
+      "junto_al_agua": false,
+      "caben": 3,
+      "posicion": [
+        0,
+        -30,
+        0
+      ],
+      "mira": 0,
+      "inclinacion": 0,
+      "tapa": []
+    },
+    {
+      "nombre": "mata-11",
+      "clase": "mata",
+      "junto_al_agua": false,
+      "caben": 3,
+      "posicion": [
+        10,
+        -30,
+        0
+      ],
+      "mira": 0,
+      "inclinacion": 0,
+      "tapa": []
+    },
+    {
+      "nombre": "mata-12",
+      "clase": "mata",
+      "junto_al_agua": false,
+      "caben": 3,
+      "posicion": [
+        20,
+        -30,
+        0
+      ],
+      "mira": 0,
+      "inclinacion": 0,
+      "tapa": []
+    },
+    {
+      "nombre": "sombra",
+      "clase": "sombra",
+      "caben": 5,
+      "posicion": [
+        16,
+        -42,
+        0
+      ],
+      "mira": 0,
+      "inclinacion": 0,
+      "tapa": [
+        {
+          "desde": 0,
+          "hasta": 360,
+          "altura": 90
+        }
+      ]
+    },
+    {
+      "nombre": "resguardo",
+      "clase": "resguardo",
+      "caben": 5,
+      "posicion": [
+        -16,
+        -48,
+        0
+      ],
+      "mira": 0,
+      "inclinacion": 0,
+      "tapa": [
+        {
+          "desde": 0,
+          "hasta": 360,
+          "altura": 90
+        }
+      ]
+    },
+    {
+      "nombre": "orilla",
+      "clase": "resguardo",
+      "caben": 5,
+      "posicion": [
+        0,
+        6,
+        0
+      ],
+      "mira": 0,
+      "inclinacion": 0,
+      "tapa": []
+    }
+  ]
+}

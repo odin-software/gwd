@@ -146,7 +146,8 @@ Lo que estos números dan, en cuenta gruesa: con verde, una hembra saca 4,1 MJ a
 | Lo verde pasa a seco | En 5 semanas sin agua | No se seca | Medido |
 | Lo seco se gasta | 0,3 % al día | | De Claude |
 | `mojado` se seca | En unas 3 semanas | No baja | De Claude |
-| Caben comiendo | 2 | 2 | De Claude |
+| Caben comiendo | 3 | 2 | De `visual` y de Claude |
+| Tamaño | 95 m², doce manchas | 60 m², una | Del lugar (`visual`) |
 
 ### El tamaño del rincón
 

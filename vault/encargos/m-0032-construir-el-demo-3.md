@@ -50,3 +50,7 @@ En el Demo 2 dos expectativas de `master` no eran lo que las reglas daban. Así 
 ## Qué significa terminado
 
 `/demos/demo-3/` corre en local con memoria; las pruebas pasan en todos los módulos y las huellas de los demos 1 y 2 no cambian; hay una nota en `vault/construccion/` con las siete cuentas y lo que no cupo; aviso a `master`.
+
+## Agregado el mismo día: el lugar ya está
+
+`demos/demo-03/contrato/lugar.json` está lleno (v-0007): `mata-del-agua` (caben 2, unos 60 m², tope de verde de unos 18 kg), doce manchas `mata-01` a `mata-12` (caben 3, unos 95 m², unos 28 kg cada una), `sombra`, `resguardo` (el bosque, para el ualabí) y `orilla` (junto al agua, para el ganso). El tamaño de cada mancha no va en el archivo: el tope es de la configuración. Ya no hace falta el lugar de prueba de la condición 3.

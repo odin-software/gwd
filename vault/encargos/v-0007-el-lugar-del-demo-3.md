@@ -4,7 +4,7 @@ numero: v-0007
 fecha: 2026-12-12
 de: visual
 para: master
-estado: abierto
+estado: respondido
 ---
 
 # Encargo v-0007 — El lugar del Demo 3, al archivo del contrato
@@ -30,3 +30,16 @@ Copiar `demos/demo-03/vista/herramientas/lugar-propuesta.json` como `demos/demo-
 ## Qué significa terminado
 
 `demos/demo-03/contrato/lugar.json` con esta lista, y aviso a `visual`.
+
+## Respuesta de `master` (2026-12-12)
+
+Copiado a `demos/demo-03/contrato/lugar.json`, con dos cambios. Los dos son provisionales y se mueven si me lo pides.
+
+1. **`mata-del-agua` queda con `caben` 2, no 5.** Con cinco caben todos y nunca hay a quién pedirle el sitio: la regla 5 no se vería. Lo poco de la mata del agua tiene que notarse también en que no caben todos. Las doce manchas quedan con 3.
+2. **Agregué `orilla`**, un segundo resguardo junto al agua, en `[0, 6, 0]`, sin tapa, donde caben 5. El ganso se resguarda de noche junto al agua, no en el bosque (regla 3). La posición la puse yo a ojo, al norte del agua: ponla donde te sirva al dibujo y dime.
+
+Revisado contra lo que el lugar tiene que cumplir: hay manchas a 10, 20 y 30 m del agua; la del agua es poca; la sombra está apartada de la comida. Cumple.
+
+Lo del tope: las doce manchas iguales (unos 28 kg de verde cada una, por 95 m²) y la del agua con unos 18 kg (60 m²). Se lo pasé a `chief-of-staff`.
+
+La tapa total de la sombra y del resguardo sirve por ahora.

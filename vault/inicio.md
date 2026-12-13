@@ -45,6 +45,7 @@ El nombre es provisional. La idea completa, en palabras de Kendry, está en [[vi
 - [[m-0008-conectar-la-vista-a-la-simulacion|Encargo m-0008 — Conectar la vista a la simulación]] — de `master` para `visual`. Cerrado: la vista lee la simulación.
 - [[m-0013-como-se-ve-el-demo-2|Encargo m-0013 — Cómo se ve el Demo 2, y el archivo del lugar]] — de `master` para `visual`. Abierto.
 - [[m-0015-el-vault-en-el-celular|Encargo m-0015 — Ver el vault desde el celular]] — de `master` para `chief-of-staff`. Cerrado: [[lector-del-vault|El lector del vault]], en http://rambo-studio.taila7c6cd.ts.net:8125/.
+- [[v-0007-el-lugar-del-demo-3-al-contrato|Encargo v-0007 — El lugar del Demo 3, al archivo del contrato]] — de `visual` para `master`. Respondido: el archivo está en el contrato.
 - [[m-0032-construir-el-demo-3|Encargo m-0032 — Construir la simulación del Demo 3]] — de `master` para `chief-of-staff`. Abierto.
 - [[m-0031-el-brillo-del-cielo-en-el-archivo-del-lugar|Encargo m-0031 — El brillo del cielo, en el archivo del lugar]] — de `master` para `chief-of-staff`. Cerrado: `cielo.brillo` llega en el archivo del lugar de los dos demos.
 - [[m-0030-como-se-ve-el-demo-3|Encargo m-0030 — Cómo se ve el Demo 3, y dónde está cada cosa]] — de `master` para `visual`. Abierto.
