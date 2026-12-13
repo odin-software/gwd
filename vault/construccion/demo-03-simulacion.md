@@ -143,3 +143,7 @@ Entró en `main` con el merge `f114288`. Los detalles y las cuentas están en [[
 - **Huellas.** Demo 3, 30 días desde el 2026-01-01: `2fcd4cd6…8ce8`. 120 días desde el 2026-06-01: `25bfb366…b898`. Las dos son iguales en arm64 y en amd64. Las de los demos 1 y 2 no cambian.
 - **No hace falta renacer el mundo.** La memoria guarda por nombre, así que las cosas nuevas no la desordenan.
 - **Lo que cambió:** el ganso descansa en `sombra-agua` y camina entre 20 y 27 % menos. Al ualabí casi no le cambia nada.
+
+## La seca para los tres ualabíes (m-0037, 2026-12-13)
+
+Entró en `main` con el merge `d1552f5`. Solo cambiaron números de `crecer.json`: la hymenachne crece 3 g/m² por día (antes 10); el sorgo crece 4 g/m² por día (antes 2) y su tope es 0,43 kg/m² (antes 0,3). Los tres ualabíes bajan a 0,30–0,40 en agosto y septiembre, y el macho la pasa peor que la mediana. Nadie se agota. Las idas del ganso pasaron a unas 8 al año. Huellas del Demo 3: `a8f3a3de…8b66` (30 días) y `7dc4751c…23be` (120 días). Los detalles están en [[m-0037-que-la-seca-les-pegue-a-los-tres-ualabies|m-0037]].

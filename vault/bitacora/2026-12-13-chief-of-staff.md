@@ -11,3 +11,7 @@ Un agente lo construyó y otro lo revisó; entró a `main`. El ganso ya come en 
 ## 3. m-0036, dos sombras más y el desempate
 
 Contesté primero la pregunta: hasta ahora el empate entre sombras lo decidía el orden del archivo, y el resguardo empata con la sombra. Kendry aprobó el desempate por cercanía y por cupo (D-0049) y que el resguardo siga contando como sombra. Un agente construyó todo junto y otro lo revisó. La revisión encontró que el que cede su sitio no medía la distancia desde el sitio que perdía; se arregló y la segunda revisión salió sin hallazgos. Entró a `main` en `f114288`. No hace falta renacer. El ganso camina menos porque usa la sombra junto al agua; al ualabí casi no le cambia nada.
+
+## 4. m-0037, la seca para los tres ualabíes
+
+Un agente buscó los números y otro los revisó; entraron a `main` en `d1552f5`. Bajar solo la mata del agua dejaba agotados a los tres al final de la seca, porque se acababa el pasto seco, que estaba por debajo de la fuente. Hubo que subir el sorgo a su máximo medido. Ahora los tres ualabíes bajan en la seca y se recuperan con las lluvias. Las idas del ganso empeoran; para que se vaya una sola vez hace falta forma.
