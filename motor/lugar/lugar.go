@@ -4,6 +4,7 @@
 package lugar
 
 import (
+	"encoding/json"
 	"fmt"
 	"io/fs"
 
@@ -12,7 +13,11 @@ import (
 
 // Lugar son las cosas del lugar, en el orden del archivo.
 type Lugar struct {
-	Cosas []Cosa `json:"cosas"`
+	// Cielo es lo que el contrato dice del cielo del lugar (hoy, su brillo de noche). La
+	// simulación lo deja pasar entero sin revisarlo, para que un dato nuevo del cielo no obligue
+	// a tocarla (m-0031).
+	Cielo json.RawMessage `json:"cielo,omitempty"`
+	Cosas []Cosa          `json:"cosas"`
 }
 
 // Cosa es un sitio donde un ente puede estar.

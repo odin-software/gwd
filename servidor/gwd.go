@@ -30,9 +30,10 @@ const (
 	rutaMotorVista = "motor/vista"
 	rutaVista1     = "demos/demo-01/vista"
 	rutaVista2     = "demos/demo-02/vista"
+	rutaLugar1     = "demos/demo-01/contrato/lugar.json"
 	rutaLugar2     = "demos/demo-02/contrato/lugar.json"
 	rutaMundo1     = "demos/demo-01/sim/config/santo-domingo.json"
-	rutaCosa1      = "demos/demo-01/sim/config/lugar.json"
+	rutaCosa1      = "demos/demo-01/sim/config/mojarse.json"
 	rutaDemo2      = "demos/demo-02/sim/config/demo.json"
 )
 
@@ -80,7 +81,7 @@ func Nuevo(fsys fs.FS, op Opciones) (*Servidor, error) {
 
 	mux := http.NewServeMux()
 	mux.Handle("/", http.HandlerFunc(s.landing))
-	mux.Handle("/demos/demo-1/", s.demo("/demos/demo-1/", rutaVista1, d1, nil))
+	mux.Handle("/demos/demo-1/", s.demo("/demos/demo-1/", rutaVista1, d1, map[string]string{"lugar.json": rutaLugar1}))
 	mux.Handle("/demos/demo-2/", s.demo("/demos/demo-2/", rutaVista2, d2, map[string]string{"lugar.json": rutaLugar2}))
 	mux.Handle("/motor/vista/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		s.deVista(w, r, rutaMotorVista, strings.TrimPrefix(r.URL.Path, "/motor/vista/"))

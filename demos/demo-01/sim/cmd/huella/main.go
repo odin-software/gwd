@@ -23,7 +23,7 @@ import (
 
 func main() {
 	rutaMundo := flag.String("mundo", "config/santo-domingo.json", "configuración del mundo")
-	rutaCosa := flag.String("cosa", "config/lugar.json", "configuración de la cosa que se moja")
+	rutaCosa := flag.String("cosa", "config/mojarse.json", "configuración de la cosa que se moja")
 	anio := flag.Int("anio", 2026, "año")
 	paso := flag.Int("paso", 10, "minutos entre muestras")
 	volcar := flag.Bool("volcar", false, "escribir cada valor exacto (para buscar dónde difieren dos máquinas)")
