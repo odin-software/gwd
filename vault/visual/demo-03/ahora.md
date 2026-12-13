@@ -36,3 +36,7 @@ Propuesta 2, con el rincón de unos 40 m de D-0046, en [[visual/demo-03/encuadre
 ## Revisión con Codex, 2026-12-13
 
 La prueba 3 sigue sin aprobar. En [[revision-del-lugar|la revisión del lugar]], `visual` propone probar formas distintas de pasto con la misma luz. Al integrar los animales, comprobar primero que se vean los puestos de la mata del agua. Hoy se salen por abajo en la vista viva.
+
+## La perspectiva en discusión, 2026-12-13
+
+Kendry abrió la posibilidad de probar 2D desde arriba o 2.5D. Antes de pulir el pasto, `visual` propone comparar [[desde-donde-ver-comer|desde dónde se entiende mejor quién come]]. Se mantiene el encuadre aprobado hasta decidirlo con Kendry.
