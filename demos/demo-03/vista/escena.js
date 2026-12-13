@@ -1,106 +1,163 @@
-// El rincón del Demo 3 armado desde lugar.json: el suelo, el agua, el pasto de cada mata y, por
-// ahora provisionales, los árboles de la sombra, el borde del bosque y el ganso de escala.
-// Ejes: contrato x al este, y al norte; escena x al este, z al sur (norte -Z), arriba +Y.
-
+// Misma orientación que el Mirador: este hacia -X, norte hacia +Z.
 import * as THREE from 'three';
-import { crearPasto, TIPO } from './pasto.js';
+import { campo, distancia, altura, pradera, suelo, charca, zonas } from './terreno.js';
+import { bosque } from './bosque.js';
+import { sabana } from './sabana.js';
+import { ribera } from './ribera.js';
 
-export const aEscena = ([x, y]) => [x, -y];
-export const OJO = new THREE.Vector3(0, 8, -14);     // encuadre aprobado: 8 m de alto, 14 m al norte del agua
-export const MIRA = new THREE.Vector3(0, 0, 16);     // 15° hacia abajo: queda una franja de cielo
-const AGUA = { rx: 4.5, rz: 3.2 }, ANILLO = { rx: 6.4, rz: 5.0 };
+const angulo = 31 * Math.PI/180;
+export const MIRA = new THREE.Vector3(0,0,-26);
+export const OJO = new THREE.Vector3(0,75*Math.sin(angulo),75*Math.cos(angulo)).add(MIRA);
 
-function texturaSuelo() {
-  const N = 512, c = document.createElement('canvas'); c.width = c.height = N;
-  const x = c.getContext('2d'), img = x.createImageData(N, N);
-  let s = 11; const az = () => { s = (s * 16807) % 2147483647; return s / 2147483647; };
-  const base = [124, 104, 94]; // la tierra de las calvas de p7
-  for (let i = 0; i < N * N; i++) {
-    const k = 0.82 + az() * 0.3;
-    img.data[i * 4] = base[0] * k; img.data[i * 4 + 1] = base[1] * k; img.data[i * 4 + 2] = base[2] * k; img.data[i * 4 + 3] = 255;
+// Una reserva por mancha. El índice cero conserva el tapiz ambiental.
+// La raíz decide la pertenencia de toda la planta, también en la orilla.
+function cobertura(zona) {
+  const indices = new Map(zona.matas.map((c,i)=>[c.nombre,i+1]));
+  const valores = Array.from({length:indices.size+1},()=>new THREE.Vector2(1,0));
+  const foco = new THREE.Vector4();
+  function conectar(g,mat,instancias) {
+    const raices = g.attributes.raiz;
+    const codigos = new Float32Array(raices.count);
+    for (let i=0;i<raices.count;i++) codigos[i]=zona.id(raices.getX(i),raices.getZ(i));
+    const Atributo = instancias ? THREE.InstancedBufferAttribute : THREE.BufferAttribute;
+    g.setAttribute('zona',new Atributo(codigos,1));
+    const original=mat.onBeforeCompile;
+    mat.customProgramCacheKey=()=>instancias?'sabana-viva':'ribera-viva';
+    mat.onBeforeCompile=sh=>{
+      original(sh);
+      sh.uniforms.reservas={value:valores};
+      sh.uniforms.foco={value:foco};
+      sh.vertexShader=`
+        uniform vec2 reservas[${valores.length}];
+        uniform vec4 foco;
+        attribute float zona;
+        ${instancias?'':'attribute vec3 raiz;'}
+      `+sh.vertexShader.replace('#include <project_vertex>',`
+        if(zona>.5){
+          vec2 r=reservas[int(zona)];
+          float total=clamp(r.x+r.y,0.,1.);
+          float verde=r.x/max(.001,r.x+r.y);
+          float orden=clamp(.5+.24*sin(raiz.x*1.7+raiz.z)+.23*sin(raiz.z*2.6-raiz.x*.9)
+            +.12*sin(raiz.x*18.+raiz.z*17.),.05,.95);
+          float queda=smoothstep(orden-.08,orden+.08,total);
+          float crecimiento=mix(1.,.25+.75*total,verde);
+          float alto=mix(.08,crecimiento,mix(queda,1.,verde*.72));
+          transformed.y=raiz.y+(transformed.y-raiz.y)*alto;
+          transformed.xz=mix(raiz.xz,transformed.xz,.36+.64*alto);
+          vec3 tono=mix(vec3(.72,.39,.11),vec3(.27,.37,.09),smoothstep(orden-.17,orden+.17,verde));
+          float brillo=dot(vColor.rgb,vec3(.30,.58,.12));
+          vColor.rgb=mix(vColor.rgb,tono*clamp(brillo*3.4,.22,1.35),.73);
+        }
+        if(foco.w>.5){
+          vec3 eje=normalize(cameraPosition-foco.xyz);
+          vec3 delta=raiz-foco.xyz;
+          float radio=length(delta-eje*max(0.,dot(eje,delta)));
+          transformed=mix(raiz,transformed,smoothstep(.51,1.03,radio));
+        }
+        #include <project_vertex>
+      `);
+    };
   }
-  x.putImageData(img, 0, 0);
-  for (let i = 0; i < 260; i++) {
-    x.fillStyle = az() < 0.5 ? 'rgba(70,55,45,0.35)' : 'rgba(170,140,95,0.35)';
-    x.beginPath(); x.ellipse(az() * N, az() * N, 2 + az() * 9, 1 + az() * 4, az() * 3, 0, 7); x.fill();
-  }
-  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(30, 30);
-  t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
-  return t;
+  return {
+    conectar,
+    poner(nombre,verde,seco) {
+      const i=indices.get(nombre);
+      if(i)valores[i].set(verde,seco);
+    },
+    despejar(p) { if(p)foco.set(p.x,p.y,p.z,1);else foco.w=0; }
+  };
 }
 
-export function crearRincon(escena, lugar, { densidad = 11 } = {}) {
-  const suelo = new THREE.Mesh(new THREE.PlaneGeometry(600, 600), new THREE.MeshLambertMaterial({ map: texturaSuelo() }));
-  suelo.rotation.x = -Math.PI / 2; suelo.receiveShadow = true; escena.add(suelo);
+export function crearRincon(escena,lugar,{densidad=11}={}) {
+  suelo(escena);
+  const zona=zonas(lugar),pasto=cobertura(zona);
+  const reloj={value:0},brisa={value:0},copas={value:0},amplitudPasto={value:1};
+  const entorno={escena,altura,distancia,pradera,campo,tiempo:brisa,lugar,reservas:pasto};
+  ribera(entorno);
+  sabana({...entorno,densidad,amplitudPasto});
+  const pies=[];
+  bosque({...entorno,tiempo:copas,pies})(false);
+  const {agua,reflejo}=charca(escena,reloj);
+  const espejo=new THREE.OrthographicCamera();
+  const corte=[new THREE.Plane(new THREE.Vector3(0,1,0),0)];
+  const frustum=new THREE.Frustum(), matriz=new THREE.Matrix4();
+  let ultimo=-10;
+  const previa=new THREE.Matrix4();
+  function actualizar(dt,camara,render,luz,cerca){
+    reloj.value+=dt;
+    brisa.value+=dt*(cerca ? .25 : 1);
+    copas.value+=dt*(cerca ? .4 : 1);
+    amplitudPasto.value=cerca ? .32 : 1;
+    agua.material.uniforms.luz.value=luz;
+    // El reflejo cambia con la cámara y el cielo, las ondas en cada cuadro.
+    matriz.multiplyMatrices(camara.projectionMatrix,camara.matrixWorldInverse);
+    if(reloj.value-ultimo<.25 && previa.equals(matriz))return;
+    if(!frustum.setFromProjectionMatrix(matriz).intersectsObject(agua))return;
+    ultimo=reloj.value;
+    previa.copy(matriz);
+    espejo.copy(camara);
+    espejo.position.y*=-1;
+    const objetivo=camara.getWorldDirection(new THREE.Vector3());
+    objetivo.y*=-1;
+    espejo.lookAt(objetivo.add(espejo.position));
+    agua.visible=false;
+    render.clippingPlanes=corte;
+    render.setRenderTarget(reflejo);
+    render.render(escena,espejo);
+    render.setRenderTarget(null);
+    render.clippingPlanes=[];
+    agua.visible=true;
+  }
 
-  const agua = new THREE.Mesh(new THREE.CircleGeometry(1, 64), new THREE.MeshStandardMaterial({ color: '#3a4a52', roughness: 0.08 }));
-  agua.rotation.x = -Math.PI / 2; agua.scale.set(AGUA.rx, AGUA.rz, 1); agua.position.y = 0.02; escena.add(agua);
-  const barro = new THREE.Mesh(new THREE.CircleGeometry(1, 64), new THREE.MeshLambertMaterial({ color: '#5a4c44' }));
-  barro.rotation.x = -Math.PI / 2; barro.scale.set(AGUA.rx + 0.5, AGUA.rz + 0.45, 1); barro.position.y = 0.01; barro.receiveShadow = true; escena.add(barro);
-
-  // Las matas, con su forma. Las manchas de sorgo se tocan: un solo pastizal.
-  const matas = [];
-  const sitios = {}; // dónde se pone un ente en cada cosa: centro y radio
-  for (const c of lugar.cosas) {
-    const [cx, cz] = aEscena(c.posicion);
-    if (c.clase !== 'mata') continue;
-    if (c.junto_al_agua) {
-      matas.push({ nombre: c.nombre, tipo: TIPO.hymenachne, densidad: 3.5, forma: (x, z) => {
-        const dentro = Math.hypot((x - cx) / AGUA.rx, (z - cz) / AGUA.rz);
-        return dentro < 1.08 ? Infinity : Math.hypot((x - cx) / ANILLO.rx, (z - cz) / ANILLO.rz) * 0.9;
-      } });
-      sitios[c.nombre] = { x: cx, z: cz, anillo: true };
+  const sitios=new Map(lugar.cosas.map(c=>[c.nombre,c]));
+  // Elegir puestos una vez por reparto. Dejar libres el tronco y la línea
+  // de visión inicial sin quitar árboles ni mover el sitio del contrato.
+  const puestos=new Map();
+  function sitioDe(nombre,n,total) {
+    const clave=nombre+'/'+n+'/'+total;
+    if(puestos.has(clave))return puestos.get(clave);
+    const c=sitios.get(nombre);
+    if(!c)return null;
+    const [este,norte]=c.posicion;
+    let x=-este,z=norte;
+    if(c.clase==='mata'){
+      const id=zona.matas.indexOf(c)+1;
+      const a=c.junto_al_agua?Math.PI/2+(n-(total-1)/2)*.57:n*2.4+.7;
+      const radio=c.junto_al_agua?4.9:1.9*Math.sqrt(n/total);
+      // Buscar el puesto más próximo dentro del contorno aprobado.
+      let mejor=Infinity;
+      for(let i=0;i<90;i++){
+        const r=radio+.14*(i%11-5),b=a+.08*(Math.floor(i/11)-4);
+        const u=-este+r*Math.cos(b)*(c.junto_al_agua?1.35:1),v=norte+r*Math.sin(b);
+        if(zona.id(u,v)!==id)continue;
+        const coste=Math.abs(r-radio)+Math.abs(b-a);
+        if(coste<mejor){x=u;z=v;mejor=coste}
+      }
     } else {
-      const fase = cx * 0.7 + cz * 1.3;
-      matas.push({ nombre: c.nombre, tipo: TIPO.sorgo, forma: (x, z) => {
-        const a = Math.atan2(z - cz, x - cx);
-        const r = 6.3 * (1 + 0.08 * Math.sin(3 * a + fase) + 0.05 * Math.sin(5 * a + fase * 2));
-        return Math.hypot(x - cx, z - cz) / r;
-      } });
-      sitios[c.nombre] = { x: cx, z: cz, r: 3.5 };
+      const radio=c.nombre==='resguardo'?2.3:1.35;
+      let mejor=Infinity;
+      for(let i=0;i<64;i++){
+        const a=.7+n*2.4+i*2.4, r=radio*(.45+.55*((i*13)%64)/63);
+        const u=-este+r*Math.cos(a),v=norte+r*Math.sin(a);
+        let coste=Math.abs(r-radio*.8);
+        for(const pie of pies){
+          const dx=pie.x-u,dz=pie.z-v;
+          if(Math.abs(dx)>4||Math.abs(dz)>4)continue;
+          const paso=THREE.MathUtils.clamp(dz,0,2.7);
+          coste+=12*Math.max(0,.87+.16*pie.s-Math.hypot(dx-paso*.23,dz-paso));
+        }
+        for(let k=0;k<n;k++){
+          const otro=sitioDe(nombre,k,total);
+          coste+=10*Math.max(0,1.6-Math.hypot(otro.x-u,otro.z-v));
+        }
+        if(coste<mejor){x=u;z=v;mejor=coste}
+      }
     }
+    const puesto=new THREE.Vector3(x,altura(x,z),z);
+    puestos.set(clave,puesto);
+    return puesto;
   }
-  const enAgua = (x, z) => Math.hypot(x / AGUA.rx, z / AGUA.rz) < 1.08;
-  matas.push({ nombre: 'fondo', tipo: TIPO.fondo, forma: (x, z) => (enAgua(x, z) ? Infinity : 0.97) });
-
-  const aceptar = (x, z) => Math.min(1, Math.max(0.3, 1.5 - Math.hypot(x - OJO.x, z - OJO.z) / 50));
-  const pasto = crearPasto({ matas, ojo: OJO, densidad, aceptar, region: { x0: -55, x1: 55, z0: -9, z1: 105 } });
-  escena.add(pasto.malla);
-
-  // Provisional: eucaliptos de la sombra y del resguardo, el bosque al fondo.
-  const tronco = new THREE.MeshLambertMaterial({ color: '#c9c3b6' }), copa = new THREE.MeshLambertMaterial({ color: '#4d5a3a' });
-  function eucalipto(x, z, h) {
-    const g = new THREE.Group();
-    const t = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.2, h * 0.7, 8), tronco); t.position.y = h * 0.35; g.add(t);
-    for (let i = 0; i < 4; i++) {
-      const c = new THREE.Mesh(new THREE.IcosahedronGeometry(h * 0.16, 1), copa);
-      c.position.set(Math.sin(i * 2.1) * h * 0.12, h * (0.7 + 0.08 * i), Math.cos(i * 2.1) * h * 0.12); c.scale.y = 0.6; g.add(c);
-    }
-    g.traverse((o) => { o.castShadow = true; o.receiveShadow = true; });
-    g.position.set(x, 0, z); escena.add(g);
-  }
-  for (const c of lugar.cosas) {
-    const [x, z] = aEscena(c.posicion);
-    if (c.clase === 'sombra') { eucalipto(x - 2, z, 14); eucalipto(x + 3, z + 2, 12); eucalipto(x, z - 3, 10); sitios[c.nombre] = { x, z: z - 1, r: 3 }; }
-    else if (c.clase === 'resguardo' && c.nombre === 'orilla') sitios[c.nombre] = { x, z, r: 1.2 };
-    else if (c.clase === 'resguardo') { for (let i = -3; i <= 3; i++) eucalipto(x + i * 4, z + 2 + (i % 2) * 1.5, 11 + (i % 3)); sitios[c.nombre] = { x, z: z - 2, r: 4 }; }
-  }
-  const bosque = new THREE.Mesh(new THREE.BoxGeometry(600, 12, 20), new THREE.MeshLambertMaterial({ color: '#56624a', emissive: '#2a3326' }));
-  bosque.position.set(0, 6, 112); escena.add(bosque);
-
-  // Dónde va el ente número n de los que están en una cosa.
-  function sitioDe(nombre, n, total) {
-    const s = sitios[nombre];
-    if (!s) return null;
-    if (s.anillo) { // en el anillo verde, alrededor del agua, del lado de la cámara primero
-      const a = -Math.PI / 2 + (n - (total - 1) / 2) * 0.55;
-      return new THREE.Vector3(s.x + Math.cos(a) * 5.5, 0, s.z + Math.sin(a) * 4.2);
-    }
-    const a = n * 2.4 + 0.7, r = s.r * Math.sqrt((n + 0.5) / Math.max(total, 1));
-    return new THREE.Vector3(s.x + Math.cos(a) * r, 0, s.z + Math.sin(a) * r);
-  }
-
-  return { pasto, sitioDe };
+  return {pasto,sitioDe,actualizar,altura};
 }
 
 // Modelo provisional del ganso.

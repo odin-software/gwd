@@ -2,7 +2,7 @@ import * as T from 'three';
 
 // El borde del bosque se abre en ensenadas. Las dos copas de la orilla
 // conservan las ramas finas y la corteza incluso en la cámara cercana.
-export function bosque({escena, altura, distancia, campo, tiempo, lugar}) {
+export function bosque({escena, altura, distancia, campo, tiempo, lugar, pies=[]}) {
   let semilla = 30517;
   function r(a=0,b=1) {
     semilla = semilla*16807%2147483647;
@@ -70,7 +70,7 @@ export function bosque({escena, altura, distancia, campo, tiempo, lugar}) {
     }
   }
 
-  const pies=[];
+
   function arbol(x,z,s,nivel) {
     if(distancia(x,z)<.6)return;
     pies.push({x,z,s,nivel});

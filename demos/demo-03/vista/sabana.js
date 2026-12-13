@@ -2,7 +2,7 @@ import * as T from 'three';
 
 // Una mata por instancia. Los tres abanicos comparten la brisa con los tallos
 // vecinos, pero difieren en la inclinación, el tamaño y la edad de las hojas.
-export function sabana({escena, altura, distancia, campo, tiempo, amplitudPasto, pradera}) {
+export function sabana({escena, altura, distancia, campo, tiempo, amplitudPasto, pradera, reservas, densidad=11}) {
   let semilla = 1739;
   const azar = () => (semilla = semilla * 16807 % 2147483647) / 2147483647;
   const suave = T.MathUtils.smoothstep;
@@ -13,7 +13,7 @@ export function sabana({escena, altura, distancia, campo, tiempo, amplitudPasto,
 
   // Los últimos metros, donde empieza el bosque, se deshacen en claros.
   // Fuera del encuadre principal hay menos matas, pero de mayor diámetro.
-  for (let i = 0; i < 113000; i++) {
+  for (let i = 0; i < 113000*densidad/11; i++) {
     const x = azar() * 110 - 55, z = azar() * 79 - 55;
     const lejos = suave(Math.max(Math.abs(x), -z - 10, z + 19), 28, 45);
     if (azar() < lejos * .76) continue;
@@ -111,6 +111,7 @@ export function sabana({escena, altura, distancia, campo, tiempo, amplitudPasto,
       shader.fragmentShader = shader.fragmentShader.replace('#include <normal_fragment_begin>',
         '#include <normal_fragment_begin>\n normal *= faceDirection;');
     };
+    reservas?.conectar(g,mat,true);
     const malla = new T.Mesh(g,mat);
     malla.name = 'Pastizal ' + tipo;
     malla.frustumCulled = false;

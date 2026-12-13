@@ -2,7 +2,7 @@ import * as T from 'three';
 
 // Franja de vegetación de la prueba artística. Las dos entradas quedan
 // abiertas también cuando se mira el anillo desde el lado bajo del mirador.
-export function ribera({escena, altura, distancia, campo, tiempo}) {
+export function ribera({escena, altura, distancia, campo, tiempo, reservas}) {
   let semilla = 7311;
   const azar = () => (semilla = semilla * 16807 % 2147483647) / 2147483647;
   const entre = (a,b) => a + (b-a)*azar();
@@ -11,7 +11,10 @@ export function ribera({escena, altura, distancia, campo, tiempo}) {
   const color = hex => new T.Color(hex);
   const raiz = color('#324329'), crema = color('#ffe5a0'), oliva = color('#aab849');
   const p=[], tonos=[], viento=[], indices=[];
+  const raices=[];
+  let raizActual;
   function punto(x,y,z,c,v=0) {
+    if(reservas)raices.push(...raizActual);
     p.push(x,y,z);
     tonos.push(c.r,c.g,c.b);
     viento.push(v);
@@ -69,6 +72,7 @@ export function ribera({escena, altura, distancia, campo, tiempo}) {
     const h=junco ? entre(.54,1.01) : (.15+.55*manchas)*entre(.64,1.17)*(.47+.53*paso);
     const c=color('#407346').lerp(oliva,.13+.67*manchas)
       .lerp(color('#cb9b4b'),junco?.47:seco).multiplyScalar(entre(.79,1.02));
+    raizActual=[x,y,z];
     abanico(x,y,z,h,c,junco);
     if(azar()<(junco?.36:.08)) espiga(x,y,z,h*entre(1.05,1.5),c,false);
     if(!junco && campo(x*1.8+6,z*1.8)>.52 && azar()<.22)
@@ -87,6 +91,10 @@ export function ribera({escena, altura, distancia, campo, tiempo}) {
       .replace('#include <defaultnormal_vertex>', '#include <defaultnormal_vertex>\n transformedNormal=normalMatrix*vec3(0.,1.,0.);');
     sh.fragmentShader=sh.fragmentShader.replace('#include <normal_fragment_begin>', '#include <normal_fragment_begin>\n normal*=faceDirection;');
   };
+  if(reservas){
+    g.setAttribute('raiz',new T.Float32BufferAttribute(raices,3));
+    reservas.conectar(g,mat,false);
+  }
   const malla=new T.Mesh(g,mat);
   malla.receiveShadow=true;
   escena.add(malla);

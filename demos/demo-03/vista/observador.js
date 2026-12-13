@@ -25,6 +25,7 @@ export function observador(camara, controles, entes, pasto) {
     if (!v?.malla.visible) {
       if (origen) {
         camara.position.copy(origen.ojo);
+        camara.zoom=origen.zoom;
         controles.target.copy(origen.centro);
         controles.enablePan = origen.pan;
         controles.minDistance = origen.min;
@@ -37,7 +38,7 @@ export function observador(camara, controles, entes, pasto) {
       pasto.despejar(null);
     } else {
       if (!origen) {
-        origen = {ojo: camara.position.clone(), centro: controles.target.clone(), datos: !$('caja').hidden,
+        origen = {zoom:camara.zoom, ojo: camara.position.clone(), centro: controles.target.clone(), datos: !$('caja').hidden,
           pan: controles.enablePan, min: controles.minDistance, max: controles.maxDistance, polar: controles.maxPolarAngle};
         datos(false);
       }
@@ -50,12 +51,15 @@ export function observador(camara, controles, entes, pasto) {
       anterior.copy(v.malla.position);
       controles.target.copy(anterior);
       controles.target.y += v.altura;
-      const distancia = Math.max(2.65, 2.85 / camara.aspect) * Math.max(.86, v.malla.scale.x);
-      camara.position.set(.19, .52, -.83);
+      const aspecto=camara.right/camara.top;
+      camara.zoom = 2*camara.top/(Math.max(2.25,2.85/aspecto)*Math.max(.86,v.malla.scale.x));
+      const distancia = Math.max(3.2,2*camara.top/camara.zoom);
+      camara.position.set(.19, .52, .83);
       if (!v.modelo) camara.position.set(.83, .52, .19);
       camara.position.applyQuaternion(v.malla.quaternion).multiplyScalar(distancia).add(controles.target);
     }
     volver.hidden = despejar.hidden = !elegido;
+    camara.updateProjectionMatrix();
     controles.update();
     actualizar();
   }
@@ -66,6 +70,12 @@ export function observador(camara, controles, entes, pasto) {
     camara.position.add(foco);
     controles.target.add(foco);
     anterior.copy(elegido.malla.position);
+    // Con proyección ortográfica, alejar el ojo mantiene el tamaño y evita
+    // que el plano cercano corte el suelo en las pantallas verticales.
+    const eje=foco.subVectors(camara.position,controles.target);
+    const margen=camara.top/camara.zoom;
+    const minimo=Math.min(18,Math.max(3.2,margen/Math.max(.12,eje.y/eje.length())));
+    camara.position.copy(controles.target).add(eje.setLength(minimo));
     pasto.despejar(despejar.getAttribute('aria-pressed') === 'true' ? controles.target : null);
   }
   function listar() {

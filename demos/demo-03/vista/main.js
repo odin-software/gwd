@@ -26,24 +26,29 @@ const escena = new THREE.Scene();
 escena.background = new THREE.Color('#b9cde0');
 escena.fog = new THREE.Fog(escena.background.clone(), 60, 260);
 
-const camara = new THREE.PerspectiveCamera(40, 1, 0.1, 800);
+const camara = new THREE.OrthographicCamera(-1,1,1,-1,.1,240);
 camara.position.copy(OJO);
 const controles = new OrbitControls(camara, render.domElement);
+controles.minZoom=.9;
+controles.maxZoom=70;
+controles.maxPolarAngle=Math.PI*.48;
 controles.target.copy(MIRA);
 controles.enabled = local; // en público, solo la vista entera
 controles.update();
 
-const { pasto, sitioDe } = crearRincon(escena, lugar, { densidad: Number(P.get('densidad') || 11) });
+const { pasto, sitioDe, actualizar, altura } = crearRincon(escena, lugar, { densidad: THREE.MathUtils.clamp(Number(P.get('densidad') || 11) || 11, .1, 44) });
 
 const hemi = new THREE.HemisphereLight('#c8daf0', '#6a5a48', 0.9); escena.add(hemi);
 const sol = new THREE.DirectionalLight('#fff3df', 2.6);
-sol.castShadow = true; sol.shadow.mapSize.set(4096, 4096);
+sol.castShadow = true; sol.shadow.mapSize.setScalar(innerWidth < 700 ? 2048 : 4096);
 Object.assign(sol.shadow.camera, { left: -45, right: 45, top: 45, bottom: -45, near: 1, far: 300 });
 sol.shadow.bias = -0.0004; sol.shadow.normalBias = 0.02;
-escena.add(sol, sol.target); sol.target.position.set(0, 0, 25);
+escena.add(sol, sol.target); sol.target.position.set(0, 0, -25);
 
-const rumbo = (az, el) => new THREE.Vector3(Math.sin(az) * Math.cos(el), Math.sin(el), -Math.cos(az) * Math.cos(el));
+const rumbo = (az, el) => new THREE.Vector3(-Math.sin(az) * Math.cos(el), Math.sin(el), Math.cos(az) * Math.cos(el));
 const R = Math.PI / 180;
+const CIELO_NOCHE = new THREE.Color('#859bd1'), CIELO_DIA = new THREE.Color('#dceaff');
+const TIERRA_NOCHE = new THREE.Color('#464463'), TIERRA_DIA = new THREE.Color('#bf8b77');
 const DIA = new THREE.Color('#b9cde0'), ALBA = new THREE.Color('#e8c9a6'), NOCHE = new THREE.Color('#0b1018');
 
 // La luz sale de sol_altura y sol_rumbo (y de la luna de noche). Provisional hasta trabajar el cielo.
@@ -60,7 +65,9 @@ function luz(d) {
     sol.intensity = 0.35 * Math.pow(d.luna_iluminada ?? 0, 1.5) * Math.min(1, Math.sin(d.luna_altura * R) * 4);
   } else sol.intensity = 0;
   const dia = Math.min(1, Math.max(0, (d.sol_altura + 6) / 12));
-  hemi.intensity = 0.04 + 0.86 * dia * (1 - 0.3 * (d.nubes ?? 0));
+  hemi.color.copy(CIELO_NOCHE).lerp(CIELO_DIA,dia);
+  hemi.groundColor.copy(TIERRA_NOCHE).lerp(TIERRA_DIA,dia);
+  hemi.intensity = 0.055 + 1.35 * dia * (1 - 0.3 * (d.nubes ?? 0));
   const cielo = NOCHE.clone().lerp(DIA.clone().lerp(ALBA, (1 - Math.min(1, alto / 0.5)) * 0.6), dia);
   escena.background.copy(cielo); escena.fog.color.copy(cielo);
 }
@@ -128,7 +135,14 @@ function texto() {
   $('taller').textContent = lineas.join('\n');
 }
 
-function tam() { render.setSize(innerWidth, innerHeight, false); camara.aspect = innerWidth / innerHeight; camara.updateProjectionMatrix(); }
+function tam() {
+  render.setSize(innerWidth,innerHeight,false);
+  const aspecto=innerWidth/innerHeight;
+  const h=Math.min(97/aspecto,Math.max(42,Math.min(46,54/aspecto)));
+  camara.left=-h*aspecto/2;camara.right=-camara.left;
+  camara.top=h/2;camara.bottom=-h/2;
+  camara.updateProjectionMatrix();
+}
 addEventListener('resize', tam); tam();
 
 seguir(await (await fetch(`${base}/estado`)).json());
@@ -160,7 +174,12 @@ render.setAnimationLoop((ahora) => {
       v.malla.position.addScaledVector(falta.normalize(), paso);
       v.malla.rotation.y = v.modelo ? Math.atan2(falta.z,-falta.x) : Math.atan2(falta.x,falta.z);
     }
+    const {x,z}=v.malla.position;
+    v.malla.position.y=altura(x,z);
     if (v.modelo) {
+      const normal=new THREE.Vector3(altura(x-.4,z)-altura(x+.4,z),.8,altura(x,z-.4)-altura(x,z+.4)).normalize();
+      normal.applyAxisAngle(new THREE.Vector3(0,1,0),-v.malla.rotation.y);
+      v.modelo.animal.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),normal);
       const accion = paso > 0 ? v.marcha : v.accion;
       if (v.iniciado && reloj?.pausado && falta.length() > 0) continue;
       const mezcla = v.iniciado ? 1 - Math.exp(-dt*6) : 1;
@@ -171,12 +190,14 @@ render.setAnimationLoop((ahora) => {
     }
   }
   seguimiento?.actualizar();
-  // Compensar la poca luz en el visor local sin cambiar el cielo ni el reloj.
+  // Adaptación más fuerte al observar un animal que al mirar todo el lugar.
   const iluminacion = hemi.intensity + .35 * sol.intensity;
-  render.toneMappingExposure = seguimiento?.activo()
-    ? THREE.MathUtils.clamp(1.85 / iluminacion, 1.2, 46)
-    : 1.2;
-  pasto.actualizar((ahora - t0) / 1000, camara.position);
+  const cerca = seguimiento?.activo();
+  render.toneMappingExposure = cerca
+    ? THREE.MathUtils.clamp(2.5 / iluminacion, 1.45, 46)
+    : THREE.MathUtils.clamp(1.9 / iluminacion, 1.18, 25);
+  camara.updateMatrixWorld();
+  actualizar(dt,camara,render,Math.min(1,iluminacion*.38)*Math.min(1,iluminacion+.08),cerca);
   render.render(escena, camara);
 });
 window.vista = { escena, pasto, datos: () => ultimo };
