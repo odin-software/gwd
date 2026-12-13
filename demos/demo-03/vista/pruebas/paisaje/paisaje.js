@@ -91,8 +91,9 @@ const uv=[];for(const z of zs)for(const x of xs)uv.push(x/5,z/5);
 geo.setAttribute('uv',new T.Float32BufferAttribute(uv,2));
 const piso=new T.Mesh(geo,new T.MeshLambertMaterial({vertexColors:true,map:mapa}));
 piso.receiveShadow=true;escena.add(piso);
+const amplitudPasto={value:1};
 const entorno={escena,altura,distancia,pradera,campo,tiempo:tiempoPasto,lugar};
-ribera(entorno);sabana(entorno);
+ribera(entorno);sabana({...entorno,amplitudPasto});
 const mostrarBosque=bosque({...entorno,tiempo:tiempoCopas});
 // Reflejo de la misma orilla, visto desde debajo del plano del agua.
 const reflejo=new T.WebGLRenderTarget(1024,768);
@@ -243,6 +244,7 @@ function elegir(nombre){
     bosque:[-14,-47,min(40/aspect,max(18,min(20,30/aspect)))]
   };
   vista=Object.hasOwn(vistas,nombre)?nombre:'general';
+  amplitudPasto.value=vista==='arbol' ? .32 : 1;
   [x,z,h]=vistas[vista]; w=h*aspect;
   for(const b of botones)b.setAttribute('aria-pressed',b.dataset.vista===vista);
   encuadrar();
@@ -303,9 +305,8 @@ render.setAnimationLoop(ahora=>{
   const dt=min(.1,(ahora-antes)/1000);
   antes=ahora;
   tiempo.value+=dt;
-  // En primer plano el suelo queda quieto. Al salir, cada movimiento
-  // continúa desde su última fase para evitar saltos.
-  if(vista!=='arbol')tiempoPasto.value+=dt;
+  // En primer plano el pasto se mece más despacio que la copa.
+  tiempoPasto.value+=dt*(vista==='arbol' ? .25 : 1);
   tiempoCopas.value+=dt*(vista==='arbol' ? .4 : 1);
   render.render(escena,cam);
 });

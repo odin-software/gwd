@@ -2,7 +2,7 @@ import * as T from 'three';
 
 // Una mata por instancia. Los tres abanicos comparten la brisa con los tallos
 // vecinos, pero difieren en la inclinación, el tamaño y la edad de las hojas.
-export function sabana({escena, altura, distancia, campo, tiempo, pradera}) {
+export function sabana({escena, altura, distancia, campo, tiempo, amplitudPasto, pradera}) {
   let semilla = 1739;
   const azar = () => (semilla = semilla * 16807 % 2147483647) / 2147483647;
   const suave = T.MathUtils.smoothstep;
@@ -94,8 +94,9 @@ export function sabana({escena, altura, distancia, campo, tiempo, pradera}) {
     const mat = new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide});
     mat.onBeforeCompile = shader => {
       shader.uniforms.relojPasto = tiempo;
+      shader.uniforms.amplitudPasto = amplitudPasto;
       shader.vertexShader = `
-        uniform float relojPasto;
+        uniform float relojPasto, amplitudPasto;
         attribute vec3 raiz, forma, pigmento;
       ` + shader.vertexShader
         .replace('#include <color_vertex>', '#include <color_vertex>\n vColor.rgb *= pigmento;')
@@ -104,7 +105,7 @@ export function sabana({escena, altura, distancia, campo, tiempo, pradera}) {
           vec3 transformed = raiz + position * forma.yxy;
           float onda = sin(raiz.x*.86 + raiz.z*.53 - relojPasto*1.46);
           float brisa = .047*onda + .018*sin(raiz.z*2.1 - relojPasto*2.22);
-          transformed.x += forma.x * position.y * position.y * (.105 + forma.z*.39 + brisa);
+          transformed.x += forma.x * position.y * position.y * (.105 + forma.z*.39 + amplitudPasto * brisa);
           transformed.z += forma.z * position.x * forma.y;
         `);
       shader.fragmentShader = shader.fragmentShader.replace('#include <normal_fragment_begin>',
