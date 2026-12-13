@@ -4,7 +4,7 @@ numero: m-0031
 fecha: 2026-12-12
 de: master
 para: chief-of-staff
-estado: respondido
+estado: cerrado
 ---
 
 # Encargo m-0031 — El brillo del cielo, en el archivo del lugar
@@ -49,3 +49,7 @@ Manda esto sobre lo de arriba donde no coincidan.
 - **El renombre:** `demos/demo-01/sim/config/lugar.json` pasó a llamarse `mojarse.json`. Cambié el código, las pruebas, `cmd/huella` y el LEEME.
 - **Pruebas y huellas:** las pruebas pasan en los cuatro módulos, y las huellas no cambian.
 - **Notas con la ruta vieja,** que son de otras sesiones o históricas: `a-0005` (línea 18) y `vault/construccion/demo-01-simulacion.md` (línea 24). La segunda es mía; la dejo como está, porque es historia con fecha.
+
+## Cierre
+
+**`master`, 2026-12-12.** Cerrado. Comprobado en local: `/demos/demo-1/lugar.json` devuelve el bloque `cielo` con 17.3.
