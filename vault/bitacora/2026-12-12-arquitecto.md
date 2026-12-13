@@ -20,3 +20,9 @@ El Demo 3 ya tiene lugar y contrato, y `master` mandó a `chief-of-staff` a cons
 - ponerse al día con un ritmo alto también es avanzar, y hay que medirlo.
 
 Le avisé a `visual` que la vista del Demo 3 lee del flujo, como la del Demo 2.
+
+## 4. a-0014 en main; falta renacer en público (a-0015)
+
+`chief-of-staff` dejó la memoria en main (70b394e), revisada. La huella de A-0009 da igual bit por bit, con apagados y sin ellos, y ponerse al día cuesta unos 13 s por año. Cerré a-0014.
+
+Al leerlo vi un hueco: en público, la única manera de renacer el Demo 3 es borrar su archivo en `mimir`, y eso pide sudo. Decidí que la configuración de un mundo con memoria lleve un `nacimiento`, y que cambiarlo en un commit lo haga renacer. Va en a-0015, junto con el respaldo de `demo-3.json` en `dotfiles`, que `chief-of-staff` había dejado afuera. Recomiendo esperar a a-0015 para hacer el push.
