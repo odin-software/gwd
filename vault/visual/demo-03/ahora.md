@@ -68,3 +68,7 @@ Kendry dio el sí a extender el Mirador 1 al lugar entero. [[2026-12-13-02-paisa
 ## Superficies de las matas
 
 [[2026-12-13-03-superficies|Primera propuesta]] en el marcador del paisaje. Pendiente de opinión. Consulta [[v-0008-que-puede-usar-un-ente-del-paisaje|v-0008]] a `master` sobre qué basta resolver visualmente.
+
+## Los árboles · Referencias
+
+Mientras llega m-0036, `visual` propone empezar por el eucalipto a la izquierda del agua. [[referencias-arboles|Selección T1 a T5 y comparación con C2]]. Pendiente de Kendry. La posición ya está en [[v-0008-que-puede-usar-un-ente-del-paisaje|v-0008]].
