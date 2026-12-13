@@ -18,3 +18,5 @@ Las imágenes conservan cada comparación. Los enlaces a los estudios abren la v
 1. [[referencias-animales|Fotos elegidas]] y [[visual/demo-03/elementos/ualabi|primer modelo]].
 2. [[2026-12-13-06-pata|Corrección de la unión de la pata]].
 3. [[2026-12-13-07-comer|Postura de comer]] y [estudio interactivo](http://rambo-studio.taila7c6cd.ts.net:8137/?comer).
+
+4. [[2026-12-13-08-movimiento|El bocado, el paso, el pedido, el salto y el descanso]] · [[ualabi-4-ciclo.mp4|Clip guardado]].

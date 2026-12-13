@@ -80,3 +80,5 @@ Kendry aprobó [[referencias-arboles|las referencias]] y la dirección del [[202
 A Kendry le gusta el modelo salvo la unión de la pata. [[2026-12-13-06-pata|Corrección ampliada]] pendiente de su revisión.
 
 Kendry aceptó la corrección. [[2026-12-13-07-comer|Postura de comer]] pendiente de opinión. [[visual/demo-03/recorrido|Historial visual del Demo 3]].
+
+Kendry aceptó la postura de comer. [[2026-12-13-08-movimiento|Movimientos del ualabí]] en el estudio independiente. Falta comprobarlos a escala en el paisaje y conectarlos a los datos de la simulación.
