@@ -5,8 +5,14 @@ Encargo [[m-0025-la-noche-se-ve-y-la-pagina-dice-menos|m-0025]], de [[d-0034-un-
 ## Aprobado
 
 - La escena y el ángulo de la portada son los de Kendry (D-0033).
+- La palma, el repello y el mojado, la ropa, el tinaco y las matas (historial del 11 y el 12).
+- **El crepúsculo y la noche se quedan como están** (Kendry, 2026-12-12: "con lo del crepusculo, yo creo que eso esta bien"). El plan de abajo queda guardado por si se retoma.
 
-## Ahora: el atardecer y la noche
+## Ahora: los edificios
+
+Kendry, 2026-12-12: lo último de la landing antes de pasar al Demo 3 es "que los edificios se pulan un poquito".
+
+## Guardado: el atardecer y la noche
 
 **Qué pasa hoy** (medido el 2026-12-11 en Santo Domingo; el sol se pone a las 18:00). Brillo medio de la azotea, de 0 a 100:
 
@@ -41,5 +47,4 @@ La cámara mira al suroeste, justo hacia donde se pone el sol, así que ese resp
 
 ## Por decidir
 
-1. **Referencias del crepúsculo y la noche en una azotea de Santo Domingo.** Recomendación: junto 6 a 8 fotos (la hora azul sobre la ciudad, el cielo anaranjado de la ciudad de noche, una azotea con luz de ventanas) y Kendry dice qué le gusta de cada una. Después, el crepúsculo.
-2. **El título.** Recomendación: "Mundos para mirar." chico, abajo a la izquierda junto a la ficha, de modo que el cielo y la azotea queden limpios. Otra opción: grande al entrar y se desvanece a los pocos segundos.
+1. **El título.** Recomendación: "Mundos para mirar." chico, abajo a la izquierda junto a la ficha, de modo que el cielo y la azotea queden limpios. Otra opción: grande al entrar y se desvanece a los pocos segundos.

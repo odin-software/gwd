@@ -4,7 +4,7 @@ numero: m-0028
 fecha: 2026-12-12
 de: master
 para: visual
-estado: abierto
+estado: terminado
 ---
 
 # Encargo m-0028 — La prueba de lagartos en una caja, como terrario
@@ -57,3 +57,11 @@ Hecho y en pausa; el encargo sigue abierto hasta tener el clip de la caja real.
 - Aire negro, sin letreros; los controles viven en el panel de Ghost Arcade.
 
 Falta: el clip con el proyector, y decidir si se sube lo que hay adentro (de frente y de lado la caja es casi toda negra).
+
+## Terminado (2026-12-12)
+
+Kendry proyectó el terrario en su caja y mandó el clip: [[la-caja-real.mp4]] (32 s, reducido a 1080p; el original de 4K se quedó en su computadora).
+
+![[la-caja-real.jpg]]
+
+Se ven la arena con sus capas al canto y la piedra en el frente, y la arena arriba. Como se esperaba, el frente es casi todo negro: lo que hay adentro ocupa la franja de abajo. Si se retoma, lo primero es subir lo que hay adentro (una piedra alta, una mata seca). Hay además una franja de luz que se sale por debajo de la caja, que se corrige en el recorte de Ghost Arcade.

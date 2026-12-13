@@ -58,4 +58,8 @@ Sale de un punto de vista: desde otro sitio la caja se ve torcida. Con la tapa a
 
 ## En pausa
 
-Kendry, 2026-12-12: "volvemos a la programación inicial". El terrario queda como va: tres páginas (`terrario.html`, `terrario-chuckwalla.html`, `terrario-chuckwalla-cerca.html`), todas con la cara de arriba honda. Falta, para dar por terminado [[m-0028-la-prueba-de-lagartos-en-una-caja|m-0028]], la captura o el clip de la caja real con el proyector. Siguen por decidir los dos puntos de arriba.
+Kendry, 2026-12-12: "volvemos a la programación inicial". El terrario queda como va: tres páginas (`terrario.html`, `terrario-chuckwalla.html`, `terrario-chuckwalla-cerca.html`), todas con la cara de arriba honda. Kendry mandó el clip de la caja real ([[la-caja-real.mp4]]) y con eso [[m-0028-la-prueba-de-lagartos-en-una-caja|m-0028]] queda terminado.
+
+![[la-caja-real.jpg]]
+
+Siguen por decidir los dos puntos de arriba.
