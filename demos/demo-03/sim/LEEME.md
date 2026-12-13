@@ -4,7 +4,7 @@ La sabana de Darwin, con memoria (encargos m-0032 y a-0014; A-0009). Qué hace y
 
 | Carpeta | Qué es |
 |---|---|
-| `config/` | `demo.json` junta todo: el mundo (`darwin.json`, el clima), el lugar (`../../contrato/lugar.json`, de `master`/`visual`), `calor.json`, `mojarse.json` (una por mata, manera `seguir`), `crecer.json` (las plantas y el área de cada mancha) y `entes.json` (las clases, su lista y su energía; los entes). |
+| `config/` | `demo.json` junta todo: el mundo (`darwin.json`, el clima), el lugar (`../../contrato/lugar.json`, de `master`/`visual`), `calor.json`, `mojarse.json` (una por mata, manera `seguir`), `crecer.json` (las plantas y de qué planta es cada mata; el área de cada mancha la trae el lugar desde m-0033) y `entes.json` (las clases, su lista y su energía; los entes). |
 | `armar/` | Arma el mundo vivo desde la configuración: tiempo, clima, calor, mojarse por mata, crecer, notar (`seguir`) y energía. |
 | `servidor/` | Lo que `gwd` monta en `/demos/demo-3/`: `estado`, `flujo` y, con `-local`, `orden` (`pausar`, `seguir`, `ritmo`, `ir_a`, `renacer`). Un solo dueño avanza el mundo; no hay `/dia`. |
 | `huella/`, `cmd/huella` | La huella: SHA-256 de todos los valores de cada paso, bit por bit. `-apagar N` guarda la memoria y sigue con un mundo nuevo cada N pasos: tiene que dar lo mismo. |
