@@ -1,0 +1,10 @@
+{
+ "nombre": "cada mata",
+ "dato": "mojado",
+ "manera": "seguir",
+ "repaso_horas": 1,
+ "paso_minutos": 10,
+ "empaparse": [[0.1, 30000], [1, 3000], [10, 300], [50, 60]],
+ "secado": {"base_por_hora": 0.00198, "sol": 0, "viento_por_kmh": 0, "calor_por_grado": 0, "calor_desde": 0},
+ "al_nacer": 0.8
+}

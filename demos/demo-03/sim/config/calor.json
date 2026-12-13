@@ -1,0 +1,43 @@
+{
+ "repaso_horas": 144,
+ "paso_minutos": 1,
+ "sol": {
+  "lleno_desde_altura": 30,
+  "cubierto_deja": 0.25
+ },
+ "materiales": {
+  "pasto": {
+   "suma_sol_lleno": 12,
+   "dos_tercios_horas": 1,
+   "dos_tercios_con_lluvia_minutos": 15
+  },
+  "suelo-a-la-sombra": {
+   "suma_sol_lleno": 0,
+   "dos_tercios_horas": 2,
+   "dos_tercios_con_lluvia_minutos": 30
+  },
+  "orilla": {
+   "suma_sol_lleno": 8,
+   "dos_tercios_horas": 2,
+   "dos_tercios_con_lluvia_minutos": 20
+  }
+ },
+ "cosas": {
+  "mata-del-agua": "pasto",
+  "mata-01": "pasto",
+  "mata-02": "pasto",
+  "mata-03": "pasto",
+  "mata-04": "pasto",
+  "mata-05": "pasto",
+  "mata-06": "pasto",
+  "mata-07": "pasto",
+  "mata-08": "pasto",
+  "mata-09": "pasto",
+  "mata-10": "pasto",
+  "mata-11": "pasto",
+  "mata-12": "pasto",
+  "sombra": "suelo-a-la-sombra",
+  "resguardo": "suelo-a-la-sombra",
+  "orilla": "orilla"
+ }
+}

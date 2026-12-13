@@ -1,0 +1,25 @@
+# La simulación del Demo 3
+
+La sabana de Darwin, con memoria (encargos m-0032 y a-0014; A-0009). Qué hace y lo que se midió: `vault/construccion/demo-03-simulacion.md`.
+
+| Carpeta | Qué es |
+|---|---|
+| `config/` | `demo.json` junta todo: el mundo (`darwin.json`, el clima), el lugar (`../../contrato/lugar.json`, de `master`/`visual`), `calor.json`, `mojarse.json` (una por mata, manera `seguir`), `crecer.json` (las plantas y el área de cada mancha) y `entes.json` (las clases, su lista y su energía; los entes). |
+| `armar/` | Arma el mundo vivo desde la configuración: tiempo, clima, calor, mojarse por mata, crecer, notar (`seguir`) y energía. |
+| `servidor/` | Lo que `gwd` monta en `/demos/demo-3/`: `estado`, `flujo` y, con `-local`, `orden` (`pausar`, `seguir`, `ritmo`, `ir_a`, `renacer`). Un solo dueño avanza el mundo; no hay `/dia`. |
+| `huella/`, `cmd/huella` | La huella: SHA-256 de todos los valores de cada paso, bit por bit. `-apagar N` guarda la memoria y sigue con un mundo nuevo cada N pasos: tiene que dar lo mismo. |
+| `medida/`, `cmd/medir` | Las siete cuentas de m-0032, varios años: `go run ./cmd/medir -nace 2025 -desde 2026 -hasta 2035`. |
+| `cmd/dia` | Un día, una línea por mata y por ente; `-traza` da cada paso. |
+| `cmd/medir-clima` | El clima de Darwin contra lo medido (m-0032, `clima-de-darwin.md`). |
+
+## La huella
+
+Los primeros 30 días de enero de 2026 (`go run ./cmd/huella -nace 2026-01-01 -dias 30`), igual en darwin/arm64 y darwin/amd64 (Rosetta) y apagando cada 13, 997 o 1000 pasos:
+
+`0812308e4e5690c35d0e92fc0e01ebd651761546d0404ea9c585a41c38e6bbee`
+
+## La memoria
+
+`gwd` la guarda en `demo-3.json`: en la Mac, en `.gwd/` en la raíz del repositorio (git lo ignora; `juntar.sh` no lo copia); en `mimir`, en `/var/lib/gwd/` (`StateDirectory=gwd`). Cada 10 minutos del mundo y al apagarse bien. Si el archivo está dañado, el Demo 3 contesta 503 y el archivo no se toca: para empezar de nuevo, se borra a mano.
+
+Ponerse al día cuesta unos 13 s por año del mundo (medido en la Mac Studio, 2026-12-12).

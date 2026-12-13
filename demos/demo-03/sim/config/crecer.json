@@ -1,0 +1,83 @@
+{
+ "mojado": "mojado",
+ "plantas": {
+  "sorgo": {
+   "tope_kg_m2": 0.3,
+   "crece_si_mojado_de": 0.2,
+   "crece_g_m2_dia": 2,
+   "seca_si_mojado_bajo_de": 0.05,
+   "a_seco_dos_tercios_dias": 12,
+   "seco_se_gasta_dos_tercios_dias": 366,
+   "al_nacer": {
+    "verde": 0.5,
+    "seco": 0.1
+   }
+  },
+  "hymenachne": {
+   "tope_kg_m2": 0.3,
+   "crece_si_mojado_de": 0.2,
+   "crece_g_m2_dia": 10,
+   "seca_si_mojado_bajo_de": 0,
+   "a_seco_dos_tercios_dias": 0,
+   "seco_se_gasta_dos_tercios_dias": 366,
+   "al_nacer": {
+    "verde": 0.8,
+    "seco": 0
+   }
+  }
+ },
+ "matas": {
+  "mata-del-agua": {
+   "planta": "hymenachne",
+   "area_m2": 60
+  },
+  "mata-01": {
+   "planta": "sorgo",
+   "area_m2": 95
+  },
+  "mata-02": {
+   "planta": "sorgo",
+   "area_m2": 95
+  },
+  "mata-03": {
+   "planta": "sorgo",
+   "area_m2": 95
+  },
+  "mata-04": {
+   "planta": "sorgo",
+   "area_m2": 95
+  },
+  "mata-05": {
+   "planta": "sorgo",
+   "area_m2": 95
+  },
+  "mata-06": {
+   "planta": "sorgo",
+   "area_m2": 95
+  },
+  "mata-07": {
+   "planta": "sorgo",
+   "area_m2": 95
+  },
+  "mata-08": {
+   "planta": "sorgo",
+   "area_m2": 95
+  },
+  "mata-09": {
+   "planta": "sorgo",
+   "area_m2": 95
+  },
+  "mata-10": {
+   "planta": "sorgo",
+   "area_m2": 95
+  },
+  "mata-11": {
+   "planta": "sorgo",
+   "area_m2": 95
+  },
+  "mata-12": {
+   "planta": "sorgo",
+   "area_m2": 95
+  }
+ }
+}
