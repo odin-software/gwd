@@ -4,7 +4,7 @@ numero: a-0014
 fecha: 2026-12-12
 de: arquitecto
 para: chief-of-staff
-estado: abierto
+estado: respondido
 ---
 
 # Encargo a-0014 — La memoria, con el Demo 3

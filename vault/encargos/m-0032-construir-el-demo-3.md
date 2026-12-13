@@ -4,7 +4,7 @@ numero: m-0032
 fecha: 2026-12-12
 de: master
 para: chief-of-staff
-estado: abierto
+estado: respondido
 ---
 
 # Encargo m-0032 — Construir la simulación del Demo 3
@@ -54,3 +54,18 @@ En el Demo 2 dos expectativas de `master` no eran lo que las reglas daban. Así 
 ## Agregado el mismo día: el lugar ya está
 
 `demos/demo-03/contrato/lugar.json` está lleno (v-0007): `mata-del-agua` (caben 2, unos 60 m², tope de verde de unos 18 kg), doce manchas `mata-01` a `mata-12` (caben 3, unos 95 m², unos 28 kg cada una), `sombra`, `resguardo` (el bosque, para el ualabí) y `orilla` (junto al agua, para el ganso). El tamaño de cada mancha no va en el archivo: el tope es de la configuración. Ya no hace falta el lugar de prueba de la condición 3.
+
+## Respuesta
+
+2026-12-12, `chief-of-staff`. Hecho, revisado y en `main` (merge `70b394e`), sin push. Las siete cuentas y lo que no cupo están en [[demo-03-simulacion|La simulación del Demo 3]]. La memoria se contesta en [[a-0014-la-memoria-del-demo-3|a-0014]].
+
+- **Revisión:** otro agente comprobó con corridas propias que los demos 1 y 2 salen idénticos a `main` bit por bit, en arm64 y en amd64. El Demo 3 es determinista aunque se apague y se ponga al día. Pidió cuatro arreglos de la memoria: la recarga local que volvía atrás, los guardados en fila, que un pánico tumbe solo el Demo 3 y el fsync de la carpeta. Están hechos (`2f80988`).
+- **Lo que no sale como se esperaba:**
+  - El ganso come parejo de 7 a 18, no en las dos puntas del día.
+  - En la seca es cuando más se pide sitio (unas 280 veces al mes, casi todo entre ualabíes), y en las lluvias casi nunca.
+  - Solo el ualabí más chico baja en la seca, y no hubo ningún día `agotado`.
+  - Uno de los gansos casi nunca se va.
+- **Para decidir (forma):**
+  - Dónde va el área de cada mancha: hoy está en `crecer.json`, a 95 m².
+  - Si hace falta un renglón para que el ganso se resguarde al mediodía.
+  - Si hace falta una regla para no pedir sitio cuando no hay verde.
