@@ -32,6 +32,7 @@ La cadena: llueve, la planta crece, el ente se la come, queda menos, el ente va 
 ## Condiciones
 
 - La energía es un sistema que puede faltar: el Demo 2 tiene que seguir corriendo igual sin él ([[d-0038-el-gasto-tiene-dos-partes|D-0038]]).
+- El rincón mide unos 40 m de lado ([[d-0046-el-rincon-del-demo-3-mide-40-metros|D-0046]]).
 - Son 4 o 5 entes. Lectura de Claude: dos clases, varios de cada una, todos comiendo plantas.
 - Otro lugar: el Top End, en el borde entre el bosque y la llanura de Fogg Dam ([[d-0044-el-rincon-es-el-borde-de-fogg-dam|D-0044]]). El agua es parte del lugar, fija; junto a ella hay una planta que no se seca.
 - Tiene memoria: se guarda lo que no sale del instante, cada sistema dice qué de lo suyo es memoria, y el rato que el servidor está apagado el mundo lo vive ([[a-0009-la-memoria-de-un-mundo|A-0009]]).

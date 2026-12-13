@@ -46,6 +46,15 @@ El contrato del Demo 3 todavía no está escrito: `master` va ahora con las regl
 - Hay sombra para el mediodía, apartada de la comida.
 - Cabe ver a cinco entes a la vez sin que se tapen.
 
+## Agregado el mismo día: el rincón mide unos 40 m
+
+Decidido con Kendry ([[d-0046-el-rincon-del-demo-3-mide-40-metros|D-0046]]). Cinco entes comen 1,4 kg de pasto al día y la sabana da unos 2 g por m² al día: hacen falta entre 1 200 y 1 500 m² de pasto. No es un rincón de 6 m como el del Demo 2.
+
+- De prueba, la simulación va a usar seis matas de sabana de unos 200 m² cada una y una mata del agua de unos 60 m². Tú decides cuántas son y dónde van, mientras el total de pasto ande por ahí.
+- Una "mata" es entonces una mancha de pasto, no una planta.
+- Cómo se leen cinco animales en 40 m (qué tan lejos la cámara, si se puede acercar) es tuyo con Kendry.
+- El contrato ya está aprobado: [[demo-03-contrato|Demo 3 — El contrato]], con el formato del archivo del lugar.
+
 ## Notas que leer
 
 - [[la-sabana-de-darwin|La sabana de Darwin]]: el lugar, con fotos en `vault/recursos/m-0026/`, las plantas y cómo se porta cada animal.

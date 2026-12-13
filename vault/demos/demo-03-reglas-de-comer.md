@@ -150,10 +150,9 @@ Lo que estos números dan, en cuenta gruesa: con verde, una hembra saca 4,1 MJ a
 
 ### El tamaño del rincón
 
-Sale de los números de arriba, y no es pequeño. Los cinco entes comen 1,4 kg al día. La sabana da 2 g por m² al día en las lluvias. Para que en las lluvias sobre, hacen falta unos **1 200 a 1 500 m² de pasto**: un rincón de unos 40 m de lado. En un rincón de 6 m, como el del Demo 2, pelarían todo en días aun lloviendo. Por decidir con Kendry y con `visual`.
+Sale de los números de arriba, y no es pequeño. Los cinco entes comen 1,4 kg al día. La sabana da 2 g por m² al día en las lluvias. Para que en las lluvias sobre, hacen falta unos **1 200 a 1 500 m² de pasto**: un rincón de unos 40 m de lado. En un rincón de 6 m, como el del Demo 2, pelarían todo en días aun lloviendo. Decidido: unos 40 m ([[d-0046-el-rincon-del-demo-3-mide-40-metros|D-0046]]).
 
 ## Lo que falta
 
-- El tamaño del rincón.
 - El archivo del lugar (`visual`, m-0030).
 - Construirlo (`chief-of-staff`).
