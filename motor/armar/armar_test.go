@@ -209,11 +209,31 @@ func TestCadaSistemaRevisaLoSuyo(t *testing.T) {
 			t.Error("no hay mojarse para prado-bajo, de clase barro")
 		}
 	}
+	{
+		// Una cosa que solo se come con poca agua (D-0052) arma si alguien deja su mojado.
+		fsys := fsDe(t)
+		cambiar(t, fsys, "lugar.json", `{"nombre": "prado-bajo", "clase": "mata",`, `{"nombre": "prado-bajo", "clase": "mata", "se_come_con_mojado_bajo_de": 0.5,`)
+		if _, err := armar.CargarDe(fsys, "demo.json"); err != nil {
+			t.Fatalf("una mata que se come con poca agua, con su mojarse: %v", err)
+		}
+	}
 	casos := []struct {
 		nombre string
 		cambio func(fstest.MapFS)
 		dice   string
 	}{
+		{"una cosa que se come con poca agua, sin quien deje su mojado", func(f fstest.MapFS) {
+			cambiar(t, f, "lugar.json", `{"nombre": "seto", "clase": "sombra",`, `{"nombre": "seto", "clase": "sombra", "se_come_con_mojado_bajo_de": 0.5,`)
+		}, "necesita cosa:seto:mojado, y ningún sistema que corre antes lo deja"},
+		{"su mojado lo deja un sistema que corre después", func(f fstest.MapFS) {
+			cambiar(t, f, "lugar.json", `{"nombre": "prado-bajo", "clase": "mata",`, `{"nombre": "prado-bajo", "clase": "mata", "se_come_con_mojado_bajo_de": 0.5,`)
+			cambiar(t, f, "demo.json", `{"sistema": "mojarse", "config": "mojarse.json", "manera": "seguir", "por_cada": "mata"},`, ``)
+			cambiar(t, f, "demo.json", `{"sistema": "energia", "config": "entes.json"}`, `{"sistema": "energia", "config": "entes.json"},
+  {"sistema": "mojarse", "config": "mojarse.json", "manera": "seguir", "por_cada": "mata"}`)
+		}, "necesita cosa:prado-bajo:mojado"},
+		{"se_come_con_mojado_bajo_de fuera de rango", func(f fstest.MapFS) {
+			cambiar(t, f, "lugar.json", `{"nombre": "prado-bajo", "clase": "mata",`, `{"nombre": "prado-bajo", "clase": "mata", "se_come_con_mojado_bajo_de": 0,`)
+		}, "se_come_con_mojado_bajo_de va de más de 0 a 1"},
 		{"una mata de crecer que no es del lugar", func(f fstest.MapFS) {
 			cambiar(t, f, "crecer.json", `"prado-bajo": {"planta": "trebol"}`, `"seto": {"planta": "trebol"}`)
 		}, "no es una mata del lugar"},

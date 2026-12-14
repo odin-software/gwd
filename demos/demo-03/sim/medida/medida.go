@@ -55,6 +55,12 @@ type Anio struct {
 	OtraComeKg  map[string]*[12]float64
 	OtraAcaba   map[string]string
 	OtraVuelve  map[string]string
+	// Desde m-0045: su mojado por mes (promedio) y, si solo se come con poca agua (D-0052), el
+	// primer día desde marzo en que su mojado baja del umbral (se puede comer) y el primero,
+	// después, en que vuelve a llegar a él (se inunda). Medido a medianoche.
+	OtraMojadoMes map[string]*[12]float64
+	OtraSeCome    map[string]string
+	OtraSeInunda  map[string]string
 
 	pasosMes [12]int
 	diasMes  [12]int
@@ -108,10 +114,12 @@ func Correr(m *armar.Mundo, nace, desde, hasta int) ([]*Anio, error) {
 	// Lo que crece sin ser mata: las cosas con tope de crecer que no son de clase "mata".
 	var otras []string
 	otraIdx := map[int]string{}
+	umbral := map[string]*float64{}
 	for i, c := range m.Lugar.Cosas {
 		if c.Clase != "mata" && cr.Tope(c.Nombre) > 0 {
 			otras = append(otras, c.Nombre)
 			otraIdx[i] = c.Nombre
+			umbral[c.Nombre] = c.SeComeConMojadoBajoDe
 		}
 	}
 	topeSabana := 0.0
@@ -127,9 +135,10 @@ func Correr(m *armar.Mundo, nace, desde, hasta int) ([]*Anio, error) {
 			EnergiaMinMes: map[string]*[12]float64{}, DiasAgotado: map[string]int{},
 			AnduvoMes: map[string]*[12]float64{}, PidioMes: map[string]*[12]int{},
 			OtraVerdeKg: map[string]*[12]float64{}, OtraComeKg: map[string]*[12]float64{},
-			OtraAcaba: map[string]string{}, OtraVuelve: map[string]string{}}
+			OtraAcaba: map[string]string{}, OtraVuelve: map[string]string{},
+			OtraMojadoMes: map[string]*[12]float64{}, OtraSeCome: map[string]string{}, OtraSeInunda: map[string]string{}}
 		for _, o := range otras {
-			r.OtraVerdeKg[o], r.OtraComeKg[o] = &[12]float64{}, &[12]float64{}
+			r.OtraVerdeKg[o], r.OtraComeKg[o], r.OtraMojadoMes[o] = &[12]float64{}, &[12]float64{}, &[12]float64{}
 		}
 		for i := range r.Pedidos {
 			r.Pedidos[i], r.Cede[i], r.AguaComio[i] = map[string]int{}, map[string]int{}, map[string]float64{}
@@ -195,10 +204,20 @@ func Correr(m *armar.Mundo, nace, desde, hasta int) ([]*Anio, error) {
 					case r.OtraAcaba[o] != "" && r.OtraVuelve[o] == "" && kg >= 0.2:
 						r.OtraVuelve[o] = mo.Format("01-02")
 					}
+					if u := umbral[o]; u != nil {
+						mj := p.ValorO(nombres.DeCosa(o, nombres.Mojado), 1)
+						switch {
+						case mo.Month() >= 3 && r.OtraSeCome[o] == "" && mj < *u:
+							r.OtraSeCome[o] = mo.Format("01-02")
+						case r.OtraSeCome[o] != "" && r.OtraSeInunda[o] == "" && mj >= *u:
+							r.OtraSeInunda[o] = mo.Format("01-02")
+						}
+					}
 				}
 			}
 			for _, o := range otras {
 				r.OtraVerdeKg[o][mes] += p.ValorO(nombres.DeCosa(o, crecer.Verde), 0)
+				r.OtraMojadoMes[o][mes] += p.ValorO(nombres.DeCosa(o, nombres.Mojado), 0)
 			}
 			var vd, sc, mj float64
 			for _, n := range sabana {
@@ -292,6 +311,7 @@ func Correr(m *armar.Mundo, nace, desde, hasta int) ([]*Anio, error) {
 			r.SabanaVerdeKg[i] /= k
 			for _, o := range otras {
 				r.OtraVerdeKg[o][i] /= k
+				r.OtraMojadoMes[o][i] /= k
 			}
 			for _, e := range entes {
 				r.EnergiaMes[e][i] /= k

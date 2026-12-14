@@ -307,10 +307,27 @@ func main() {
 		cabeza("")
 		fila("verde que hay", func(a *medida.Anio, i int) float64 { return a.OtraVerdeKg[o][i] }, "%.1f")
 		fila("comido", func(a *medida.Anio, i int) float64 { return a.OtraComeKg[o][i] }, "%.1f")
-		fmt.Print("\nCada año: el primer día desde mayo en que lo verde baja de 0,2 kg (se acaba) y el primero, después, en que vuelve a pasar.\n\n")
-		fmt.Println("| Año | Se acaba | Vuelve |\n|---|---|---|")
+		fila("mojado", func(a *medida.Anio, i int) float64 { return a.OtraMojadoMes[o][i] }, "%.2f")
+		// Dónde comen los gansos: la parte de sus pasos comiendo que cae en esta cosa.
+		fila("gansos: % comiendo aquí", func(a *medida.Anio, i int) float64 {
+			aqui, todo := 0, 0
+			for e, cs := range a.ComeEnMes[i] {
+				if !strings.HasPrefix(e, "ganso") {
+					continue
+				}
+				for c, k := range cs {
+					todo += k
+					if c == o {
+						aqui += k
+					}
+				}
+			}
+			return 100 * float64(aqui) / float64(max(1, todo))
+		}, "%.0f")
+		fmt.Print("\nCada año: el primer día desde mayo en que lo verde baja de 0,2 kg (se acaba) y el primero, después, en que vuelve a pasar; y, si solo se come con poca agua (D-0052), el primer día desde marzo en que su mojado baja del umbral (se puede comer) y el primero, después, en que vuelve a llegar a él (se inunda).\n\n")
+		fmt.Println("| Año | Se acaba | Vuelve | Se puede comer | Se inunda |\n|---|---|---|---|---|")
 		for _, a := range as {
-			fmt.Printf("| %d | %s | %s |\n", a.Anio, vacio(a.OtraAcaba[o]), vacio(a.OtraVuelve[o]))
+			fmt.Printf("| %d | %s | %s | %s | %s |\n", a.Anio, vacio(a.OtraAcaba[o]), vacio(a.OtraVuelve[o]), vacio(a.OtraSeCome[o]), vacio(a.OtraSeInunda[o]))
 		}
 	}
 }

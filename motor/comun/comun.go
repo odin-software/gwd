@@ -55,6 +55,13 @@ type Sistema interface {
 	Escribir(p *Pizarra, pasado Pasado)
 }
 
+// Necesita lo tiene el sistema que no puede seguir sin ciertos datos de la pizarra: no tienen un
+// valor de reemplazo que tenga sentido. Al armar el mundo, cada uno tiene que dejarlo un sistema
+// que corre antes que él (lo revisa motor/armar). Es opcional: los demás siguen con lo que haya.
+type Necesita interface {
+	Necesita() []string
+}
+
 // ---- Lo que un sistema le explica al contrato (A-0012, punto 3) -----------------------------
 //
 // El servidor del motor (motor/servir) arma los datos del contrato de un demo con su archivo de
