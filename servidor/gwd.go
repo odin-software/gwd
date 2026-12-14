@@ -72,6 +72,8 @@ type Servidor struct {
 
 	mu       sync.Mutex
 	recargas map[chan struct{}]bool
+	arranque int64 // hora de arranque, para la vuelta de la recarga
+	vueltas  int   // cuántas veces pidió recargar
 
 	d3 *demo3.Servidor // nil si el Demo 3 no arrancó (memoria dañada)
 }
@@ -95,7 +97,7 @@ func Nuevo(fsys fs.FS, op Opciones) (*Servidor, error) {
 	if err := demo3.Revisar(m3); err != nil {
 		return nil, fmt.Errorf("Demo 3: %w", err)
 	}
-	s := &Servidor{fsys: fsys, op: op, recargas: map[chan struct{}]bool{}}
+	s := &Servidor{fsys: fsys, op: op, recargas: map[chan struct{}]bool{}, arranque: time.Now().UnixNano()}
 	// Cada demo con su reloj, a la hora real: un solo "ahora" para todos los que miran.
 	s1, err := demo1.Nuevo(m1.Mundo, taller.NuevoReloj(nil))
 	if err != nil {
@@ -381,7 +383,7 @@ func (s *Servidor) deVista(w http.ResponseWriter, r *http.Request, carpeta, nomb
 			w.Header().Set("Cache-Control", "no-store")
 			b := []byte(sinVista)
 			if s.op.Local {
-				b = conLocal(b)
+				b = s.conLocal(b)
 			}
 			_, _ = w.Write(b)
 			return
@@ -448,7 +450,7 @@ func (s *Servidor) contenido(w http.ResponseWriter, r *http.Request, ruta string
 		w.Header().Set("Cache-Control", "no-cache")
 	}
 	if path.Ext(ruta) == ".html" && s.op.Local {
-		b = conLocal(b)
+		b = s.conLocal(b)
 	}
 	http.ServeContent(w, r, path.Base(ruta), time.Time{}, bytes.NewReader(b))
 }
@@ -456,29 +458,64 @@ func (s *Servidor) contenido(w http.ResponseWriter, r *http.Request, ruta string
 // ---- -local: GWD_LOCAL y la recarga --------------------------------------------------------
 
 // Lo que se le agrega a cada HTML con -local (acordado con visual): GWD_LOCAL al principio del
-// head, antes de cualquier otro script, y la recarga al final del body. La recarga escucha
-// /__gwd/recarga: recarga la página cuando gwd lo dice, y también cuando gwd vuelve después de
-// reiniciarse (se cayó la conexión y volvió a abrir).
-const (
-	scriptLocal   = `<script>window.GWD_LOCAL=true</script>`
-	scriptRecarga = `<script>(()=>{let a=false;const e=new EventSource('/__gwd/recarga');e.onopen=()=>{if(a)location.reload();a=true};e.onmessage=()=>location.reload()})()</script>`
-)
+// head, antes de cualquier otro script, y la recarga al final del body.
+//
+// La recarga escucha /__gwd/recarga (V-0011). Al abrir, gwd le manda su vuelta (evento "gwd"): un
+// nombre que cambia cuando gwd se reinicia o cuando pide recargar. La página trae escrita la
+// vuelta con la que se sirvió; si al abrir o reabrir llega otra, algo cambió mientras tanto y
+// recarga. Si llega un mensaje sin nombre ("recarga"), recarga. Así cambiar de pestaña no recarga,
+// pero lo que cambió con la página oculta sí se ve al volver.
+//
+// Solo tiene la conexión abierta mientras se ve: la cierra al ocultarse (visibilitychange) y al
+// dejarse (pagehide), y la reabre al mostrarse y en pageshow (también al volver del historial),
+// nunca dos a la vez. Una página en un marco de otra página del sitio servida con -local
+// (window.top.GWD_LOCAL) no abre la suya: basta la de fuera, que recarga la página entera, marcos
+// incluidos.
+const scriptLocal = `<script>window.GWD_LOCAL=true</script>`
+
+const plantillaRecarga = `<script>(()=>{` +
+	`if(window.top!==window){try{if(window.top.GWD_LOCAL===true)return}catch(_){}}` +
+	`const v=%q;let e=null;` +
+	`const abrir=()=>{if(e||document.visibilityState==='hidden')return;` +
+	`const f=e=new EventSource('/__gwd/recarga');` +
+	`f.addEventListener('gwd',m=>{if(f===e&&m.data!==v)location.reload()});` +
+	`f.onmessage=()=>{if(f===e)location.reload()}};` +
+	`const cerrar=()=>{if(e){e.close();e=null}};` +
+	`document.addEventListener('visibilitychange',()=>{document.visibilityState==='hidden'?cerrar():abrir()});` +
+	`addEventListener('pagehide',cerrar);addEventListener('pageshow',abrir);abrir()` +
+	`})()</script>`
+
+// scriptRecarga es la recarga para una página servida en la vuelta v.
+func scriptRecarga(v string) string { return fmt.Sprintf(plantillaRecarga, v) }
+
+// vuelta nombra este gwd y cuántas veces pidió recargar: cambia si gwd se reinicia (otro hijo,
+// otra hora de arranque) o si una vista cambió.
+func (s *Servidor) vuelta() string {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	return fmt.Sprintf("%x.%d", s.arranque, s.vueltas)
+}
 
 var cabeza = regexp.MustCompile(`(?i)<head(\s[^>]*)?>`)
 
-func conLocal(b []byte) []byte {
-	s := string(b)
-	if loc := cabeza.FindStringIndex(s); loc != nil {
-		s = s[:loc[1]] + scriptLocal + s[loc[1]:]
+func (s *Servidor) conLocal(b []byte) []byte {
+	return conLocal(b, s.vuelta())
+}
+
+func conLocal(b []byte, v string) []byte {
+	h := string(b)
+	recarga := scriptRecarga(v)
+	if loc := cabeza.FindStringIndex(h); loc != nil {
+		h = h[:loc[1]] + scriptLocal + h[loc[1]:]
 	} else {
-		s = scriptLocal + s
+		h = scriptLocal + h
 	}
-	if i := strings.LastIndex(strings.ToLower(s), "</body>"); i >= 0 {
-		s = s[:i] + scriptRecarga + s[i:]
+	if i := strings.LastIndex(strings.ToLower(h), "</body>"); i >= 0 {
+		h = h[:i] + recarga + h[i:]
 	} else {
-		s += scriptRecarga
+		h += recarga
 	}
-	return []byte(s)
+	return []byte(h)
 }
 
 // recarga es /__gwd/recarga (solo con -local): un flujo que avisa cuando hay que recargar.
@@ -499,8 +536,9 @@ func (s *Servidor) recarga(w http.ResponseWriter, r *http.Request) {
 	}()
 	w.Header().Set("Content-Type", "text/event-stream")
 	w.Header().Set("Cache-Control", "no-store")
-	// Si gwd se reinicia, el navegador vuelve a intentar a los 300 ms.
-	_, _ = fmt.Fprint(w, "retry: 300\n\n")
+	// Si gwd se reinicia, el navegador vuelve a intentar a los 300 ms. Luego, la vuelta: la página
+	// recarga si no es la suya.
+	_, _ = fmt.Fprintf(w, "retry: 300\n\nevent: gwd\ndata: %s\n\n", s.vuelta())
 	fl.Flush()
 	select {
 	case <-r.Context().Done():
@@ -514,6 +552,7 @@ func (s *Servidor) recarga(w http.ResponseWriter, r *http.Request) {
 func (s *Servidor) Recargar() {
 	s.mu.Lock()
 	defer s.mu.Unlock()
+	s.vueltas++
 	for c := range s.recargas {
 		select {
 		case c <- struct{}{}:

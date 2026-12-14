@@ -2,6 +2,7 @@ package servidor
 
 import (
 	"bufio"
+	"fmt"
 	"io/fs"
 	"net/http"
 	"net/http/httptest"
@@ -294,11 +295,11 @@ func TestLocal(t *testing.T) {
 	for _, ruta := range []string{"/", "/demos/demo-1/", "/demos/demo-2/"} {
 		b := pedir(s, "GET", ruta, nil).Body.String()
 		i, j := strings.Index(b, scriptLocal), strings.Index(b, "<script")
-		if i < 0 || i != j || !strings.Contains(b, scriptRecarga+"</body>") {
+		if i < 0 || i != j || !strings.Contains(b, scriptRecarga(s.vuelta())+"</body>") {
 			t.Errorf("%s: falta lo de local en su sitio: %.300s", ruta, b)
 		}
 	}
-	if !strings.HasPrefix(string(conLocal([]byte("<p>sin head"))), scriptLocal) {
+	if !strings.HasPrefix(string(s.conLocal([]byte("<p>sin head"))), scriptLocal) {
 		t.Error("sin <head>, GWD_LOCAL va al principio")
 	}
 
@@ -314,16 +315,13 @@ func TestLocal(t *testing.T) {
 	if l, _ := lec.ReadString('\n'); !strings.HasPrefix(l, "retry:") {
 		t.Fatalf("primero va retry: %q", l)
 	}
+	// Al abrir, la vuelta con la que se sirvieron las páginas.
+	antes := s.vuelta()
+	if ev := leerEvento(t, lec); ev != "event: gwd\ndata: "+antes+"\n" {
+		t.Fatalf("al abrir va la vuelta %q: %q", antes, ev)
+	}
 	listo := make(chan string, 1)
-	go func() {
-		for {
-			l, err := lec.ReadString('\n')
-			if err != nil || strings.HasPrefix(l, "data:") {
-				listo <- l
-				return
-			}
-		}
-	}()
+	go func() { listo <- leerEvento(t, lec) }()
 	time.Sleep(50 * time.Millisecond)
 	s.Recargar()
 	select {
@@ -333,6 +331,68 @@ func TestLocal(t *testing.T) {
 		}
 	case <-time.After(3 * time.Second):
 		t.Fatal("no llegó la recarga")
+	}
+	// Después de recargar, la vuelta es otra: una página que estaba oculta recarga al volver, y
+	// una que se sirve ahora la trae escrita.
+	if s.vuelta() == antes {
+		t.Error("la vuelta no cambió al recargar")
+	}
+	if b := pedir(s, "GET", "/demos/demo-1/", nil).Body.String(); !strings.Contains(b, fmt.Sprintf("const v=%q", s.vuelta())) {
+		t.Errorf("la página no trae la vuelta nueva: %.300s", b)
+	}
+	// Otro gwd (un hijo nuevo) tiene otra vuelta aunque no haya recargado.
+	otro, err := Nuevo(repo(), Opciones{Local: true})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if otro.vuelta() == antes {
+		t.Error("dos gwd con la misma vuelta")
+	}
+}
+
+// El script de la recarga, como texto: la página que se sirve lo trae, en público no, y trae lo
+// que hace falta para soltar la conexión al ocultarse y no abrirla en un marco del sitio.
+func TestScriptRecarga(t *testing.T) {
+	sc := scriptRecarga("abc.1")
+	for _, debe := range []string{
+		`const v="abc.1"`,
+		"window.top!==window", "window.top.GWD_LOCAL===true",
+		"document.visibilityState==='hidden'",
+		"'visibilitychange'", "'pagehide',cerrar", "'pageshow',abrir",
+		"if(e||", "e.close()", "addEventListener('gwd'", "m.data!==v",
+	} {
+		if !strings.Contains(sc, debe) {
+			t.Errorf("al script le falta %q: %s", debe, sc)
+		}
+	}
+	if strings.Contains(sc, "onopen") {
+		t.Error("abrir no debe recargar por sí solo (onopen)")
+	}
+	pub := nuevo(t, false)
+	if b := pedir(pub, "GET", "/demos/demo-1/", nil).Body.String(); strings.Contains(b, "__gwd/recarga") {
+		t.Error("en público la página trae la recarga")
+	}
+	if w := pedir(pub, "GET", "/__gwd/recarga", nil); w.Code != 404 {
+		t.Errorf("en público /__gwd/recarga: %d", w.Code)
+	}
+}
+
+// leerEvento lee un evento SSE entero (hasta la línea vacía), sin la línea vacía.
+func leerEvento(t *testing.T, lec *bufio.Reader) string {
+	t.Helper()
+	var ev strings.Builder
+	for {
+		l, err := lec.ReadString('\n')
+		if err != nil {
+			return ev.String()
+		}
+		if l == "\n" {
+			if ev.Len() > 0 {
+				return ev.String()
+			}
+			continue
+		}
+		ev.WriteString(l)
 	}
 }
 
