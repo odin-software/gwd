@@ -27,7 +27,7 @@ try {
   assert.equal(rutas.length,3);
   for (const [i,ruta] of rutas.entries()) {
     console.log(ruta);
-    await abrir(ruta);
+    await abrir(ruta.replace('santo-domingo','%73anto-domingo'));
     await page.waitForSelector('#carga[hidden]',{timeout:45000});
     const datos = await page.evaluate(()=>{
       const ventana=document.querySelector('iframe').contentWindow;

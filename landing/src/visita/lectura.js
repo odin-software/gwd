@@ -3,7 +3,7 @@ import {diagrama} from './diagramas.js';
 import {nombres,nombre,num,objetos,contar} from './sistemas.js';
 const $=id=>document.getElementById(id);
 const url=new URL(location.href), params=url.searchParams;
-const ruta=location.pathname;
+const ruta=decodeURIComponent(location.pathname);
 const actual=lugares.find(l=>l.ruta===ruta);
 const {n:m,base,nombre:lugar,pais,sistemas:lista,fichas,recorrido}=await cargar(actual).catch(error=>{
   $('carga').textContent='No se pudo abrir el mundo. Recarga para reintentar.';
