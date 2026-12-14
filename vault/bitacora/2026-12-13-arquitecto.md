@@ -55,3 +55,7 @@ Kendry pidió lanzar. `chief-of-staff` dejó `Oculto = false` (99daaec), hizo el
 - la página no trae una meta `robots`;
 - `robots.txt` da 404, y eso deja indexar todo;
 - `www` sigue dando 301.
+
+## 10. El sitemap (a-0021)
+
+Kendry: "dale el sitemap". Lo encargué a `chief-of-staff` en a-0021. `gwd` sirve `/sitemap.xml`, armado desde `var lugares`, para que un mundo nuevo entre solo, y un `robots.txt` que lo señala. Solo van las páginas que se leen: la entrada, Mundos y los tres lugares. No lleva fechas inventadas.
