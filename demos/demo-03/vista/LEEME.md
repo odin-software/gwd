@@ -1,6 +1,6 @@
 # La vista del Demo 3
 
-El rincón del borde de Fogg Dam (encuadre aprobado en `vault/visual/demo-03/encuadre.md`). Three.js por CDN, como la del Demo 2.
+El rincón del borde de Fogg Dam (encuadre aprobado en `vault/visual/demo-03/encuadre.md`). El mismo servidor entrega Three.js desde `/motor/vista/three/`.
 
 - **Abrirla:** la sirve `gwd` en `/demos/demo-3/` junto con su simulación. Con `gwd -local`: http://127.0.0.1:8120/demos/demo-3/ o, por Tailscale, http://100.97.89.53:8120/demos/demo-3/. En local trae el taller (pausa, ritmo, ir a una fecha: órdenes que mueven el reloj para todos) y la cámara libre; en público, solo la vista entera y el texto.
 - `terreno.js` comparte el relieve, la charca y los contornos de las matas con el estudio del Mirador. La vista convierte este en −X y norte en +Z.

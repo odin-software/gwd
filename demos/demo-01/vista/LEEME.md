@@ -4,7 +4,7 @@ La vista del Demo 1: la azotea de Santo Domingo mirando al noroeste, en Three.js
 
 ## Abrirla
 
-La sirve `gwd`, el servidor de GWD, en `/demos/demo-1/`, junto con su simulación (D-0034, A-0008). Se levanta con `gwd -local` desde la raíz (el comando está en `servidor/LEEME.md`) y se abre http://127.0.0.1:8120/demos/demo-1/ o, por Tailscale, http://100.97.89.53:8120/demos/demo-1/. Al guardar un archivo, el navegador recarga solo. Three.js se carga de jsDelivr, así que hace falta internet.
+La sirve `gwd`, el servidor de GWD, en `/demos/demo-1/`, junto con su simulación (D-0034, A-0008). Se levanta con `gwd -local` desde la raíz (el comando está en `servidor/LEEME.md`) y se abre http://127.0.0.1:8120/demos/demo-1/ o, por Tailscale, http://100.97.89.53:8120/demos/demo-1/. Al guardar un archivo, el navegador recarga solo. El mismo servidor entrega Three.js desde `/motor/vista/three/`.
 
 Hay una sola fuente: el Demo 1 que corre. La vista pide sus días enteros (`dia`, `dia-cerca`) y escucha su reloj (`flujo`), con rutas relativas a la página.
 
