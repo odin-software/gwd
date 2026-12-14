@@ -28,6 +28,9 @@ type Demo struct {
 	Mundo string `json:"mundo"`
 	// Lugar es el archivo del lugar, del contrato. Un mundo sin cosas no lo trae.
 	Lugar string `json:"lugar,omitempty"`
+	// Contrato es el archivo del contrato (A-0012, punto 3): qué nombre de la pizarra va a cada
+	// campo de los datos que lee la vista. Lo lee el servidor del motor (motor/servir).
+	Contrato string `json:"contrato,omitempty"`
 	// PasoMinutos, en un mundo vivo (A-0009), es cada cuántos minutos da un paso (y decide cada
 	// ente). Un mundo que se calcula desde el instante no lo trae.
 	PasoMinutos float64 `json:"paso_minutos,omitempty"`
@@ -57,6 +60,9 @@ type Mundo struct {
 	Lugar *lugar.Lugar // nil si el mundo no trae lugar
 	// PasoMs es el paso del mundo vivo, en milisegundos (0 si no es vivo).
 	PasoMs int64
+	// RutaContrato es la ruta del archivo del contrato, ya desde la carpeta del demo ("" si no
+	// trae).
+	RutaContrato string
 }
 
 // Cargar arma el mundo desde su archivo, en el disco.
@@ -153,7 +159,11 @@ func Armar(fsys fs.FS, dir string, d Demo) (*Mundo, error) {
 	m := mundo.Nuevo(cm.Nombre, sistemas...)
 	m.Tiempo, _ = Uno[*tiempo.Sistema](sistemas)
 	m.Clima, _ = Uno[*clima.Clima](sistemas)
-	return &Mundo{Mundo: m, Demo: d, Lugar: l, PasoMs: int64(d.PasoMinutos * 60000)}, nil
+	am := &Mundo{Mundo: m, Demo: d, Lugar: l, PasoMs: int64(d.PasoMinutos * 60000)}
+	if d.Contrato != "" {
+		am.RutaContrato = ruta(d.Contrato)
+	}
+	return am, nil
 }
 
 // Uno da el primer sistema de la lista que es un T.

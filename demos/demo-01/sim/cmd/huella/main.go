@@ -17,14 +17,15 @@ import (
 	"sort"
 	"time"
 
-	"gwd/demo-01/sim/servidor"
 	"gwd/motor/armar"
+	"gwd/motor/servir"
 )
 
 func main() {
 	rutaDemo := flag.String("demo", "config/demo.json", "configuración del demo")
 	rutaMundo := flag.String("mundo", "", "otro mundo, en vez del demo: tiempo, clima y mojarse con -cosa")
 	rutaCosa := flag.String("cosa", "config/mojarse.json", "con -mundo, la configuración de la cosa que se moja")
+	rutaContrato := flag.String("contrato", "../contrato/datos.json", "con -mundo, el contrato con que se sacan los datos redondeados")
 	anio := flag.Int("anio", 2026, "año")
 	paso := flag.Int("paso", 10, "minutos entre muestras")
 	volcar := flag.Bool("volcar", false, "escribir cada valor exacto (para buscar dónde difieren dos máquinas)")
@@ -32,9 +33,13 @@ func main() {
 
 	m, err := armar.Cargar(*rutaDemo)
 	if *rutaMundo != "" {
-		m, err = armar.Armar(nil, ".", armar.Demo{Mundo: *rutaMundo, Sistemas: []armar.Pieza{
+		m, err = armar.Armar(nil, ".", armar.Demo{Mundo: *rutaMundo, Contrato: *rutaContrato, Sistemas: []armar.Pieza{
 			{Sistema: "tiempo"}, {Sistema: "clima"}, {Sistema: "mojarse", Config: *rutaCosa}}})
 	}
+	if err != nil {
+		log.Fatal(err)
+	}
+	contrato, err := servir.CargarContrato(nil, m)
 	if err != nil {
 		log.Fatal(err)
 	}
@@ -65,7 +70,7 @@ func main() {
 			escribir(e["distancia"])
 			escribir(e["fuerza"])
 		}
-		j, _ := json.Marshal(servidor.DatosDe(p))
+		j, _ := json.Marshal(contrato.Datos(p))
 		redondeada.Write(j)
 		n++
 	}

@@ -13,8 +13,35 @@ import (
 	"gwd/motor/clima"
 	"gwd/motor/comun"
 	"gwd/motor/mundo"
+	"gwd/motor/servir"
 	"gwd/motor/tiempo"
 )
+
+// contrato pone el contrato del Demo 1 (contrato/datos.json) en un mundo.
+func contrato(t *testing.T, m *mundo.Mundo) *servir.Lectura {
+	t.Helper()
+	b, err := mundo.LeerDe(nil, "../../contrato/datos.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	c, err := servir.LeerContrato(b)
+	if err != nil {
+		t.Fatal(err)
+	}
+	l, err := c.Para(&armar.Mundo{Mundo: m})
+	if err != nil {
+		t.Fatal(err)
+	}
+	return l
+}
+
+// respuesta es lo que dan /estado y /orden, con lo que miran estas pruebas.
+type respuesta struct {
+	Datos struct {
+		Momento string `json:"momento"`
+	} `json:"datos"`
+	Reloj servir.RelojJSON `json:"reloj"`
+}
 
 // inventado arma el mundo inventado con un charco, los mundos de prueba del motor.
 func inventado(t *testing.T) *mundo.Mundo {
@@ -41,7 +68,7 @@ func nuevoBanco(t *testing.T) *banco {
 	m := inventado(t)
 	b := &banco{t: t, ahora: time.Date(2026, 8, 15, 18, 0, 0, 0, time.UTC)}
 	r := NuevoReloj(func() time.Time { return b.ahora })
-	srv, err := Nuevo(m, r)
+	srv, err := Nuevo(m, contrato(t, m), r)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -65,13 +92,13 @@ func (b *banco) pedir(metodo, ruta, cuerpo string, arreglar func(*http.Request))
 	return w
 }
 
-func (b *banco) orden(cuerpo string) Respuesta {
+func (b *banco) orden(cuerpo string) respuesta {
 	b.t.Helper()
 	w := b.pedir("POST", "/orden", cuerpo, nil)
 	if w.Code != http.StatusOK {
 		b.t.Fatalf("orden %s: %d %s", cuerpo, w.Code, w.Body)
 	}
-	var r Respuesta
+	var r respuesta
 	if err := json.Unmarshal(w.Body.Bytes(), &r); err != nil {
 		b.t.Fatal(err)
 	}
@@ -136,7 +163,7 @@ func TestOrdenesMalas(t *testing.T) {
 		}
 	}
 	// Ninguna orden mala movió el reloj.
-	var r Respuesta
+	var r respuesta
 	_ = json.Unmarshal(b.pedir("GET", "/estado", "", nil).Body.Bytes(), &r)
 	if r.Reloj != antes {
 		t.Errorf("una orden mala cambió el reloj: %+v → %+v", antes, r.Reloj)
@@ -153,7 +180,7 @@ func TestOrdenesMalas(t *testing.T) {
 // Sin conOrden (gwd sin -local) /orden no existe: 404, no 403.
 func TestSinOrden(t *testing.T) {
 	m := inventado(t)
-	srv, err := Nuevo(m, NuevoReloj(time.Now))
+	srv, err := Nuevo(m, contrato(t, m), NuevoReloj(time.Now))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -259,25 +286,26 @@ func TestLluviaCercaRedondeadaSigueEnElContrato(t *testing.T) {
 		{"rumbo": 10, "distancia": 3, "fuerza": 0.0049},     // fuerza 0.00 → fuera
 		{"rumbo": 123.44, "distancia": 29.996, "fuerza": 1}, // se queda
 	}
-	d := DatosDe(p)
-	if len(d.LluviaCerca) != 2 {
-		t.Fatalf("quedaron %d: %+v", len(d.LluviaCerca), d.LluviaCerca)
+	lc := contrato(t, inventado(t)).Datos(p).Lista("lluvia_cerca")
+	if len(lc) != 2 {
+		t.Fatalf("quedaron %d: %+v", len(lc), lc)
 	}
-	if d.LluviaCerca[0].Rumbo != 0 || d.LluviaCerca[1] != (Cercano{Rumbo: 123.4, Distancia: 30, Fuerza: 1}) {
-		t.Fatalf("%+v", d.LluviaCerca)
+	if lc[0].Numero("rumbo") != 0 || lc[1].Numero("rumbo") != 123.4 || lc[1].Numero("distancia") != 30 || lc[1].Numero("fuerza") != 1 {
+		t.Fatalf("%+v", lc)
 	}
 }
 
 // rayos (contrato del Demo 2) va en el JSON solo si el mundo lo deja, con su nombre.
 func TestRayosSoloSiElMundoLosTrae(t *testing.T) {
 	p := comun.Nueva(0)
-	j, _ := json.Marshal(DatosDe(p))
+	l := contrato(t, inventado(t))
+	j, _ := json.Marshal(l.Datos(p))
 	if strings.Contains(string(j), "rayos") {
 		t.Fatalf("sin rayos en la pizarra, el JSON los trae: %s", j)
 	}
 	for v, nombre := range map[float64]string{0: "no", 1: "lejos", 2: "cerca"} {
 		p.Valores["rayos"] = v
-		j, _ := json.Marshal(DatosDe(p))
+		j, _ := json.Marshal(l.Datos(p))
 		if !strings.Contains(string(j), `"rayos":"`+nombre+`"`) {
 			t.Fatalf("rayos %v: %s", v, j)
 		}
@@ -309,7 +337,7 @@ func TestDiaConRayos(t *testing.T) {
 	}
 	m := mundo.Nuevo(cfg.Nombre, ti, c)
 	m.Tiempo, m.Clima = ti, c
-	srv, err := Nuevo(m, NuevoReloj(time.Now))
+	srv, err := Nuevo(m, contrato(t, m), NuevoReloj(time.Now))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -329,9 +357,22 @@ func TestDiaConRayos(t *testing.T) {
 	}
 }
 
-// Un mundo sin tiempo no arma servidor: da error, no un nil más tarde.
+// Un mundo sin tiempo no arma servidor: da error, no un nil más tarde. Tampoco se le pone el
+// contrato, que lee el momento.
 func TestSinTiempo(t *testing.T) {
-	if _, err := Nuevo(mundo.Nuevo("sin tiempo"), NuevoReloj(time.Now)); err == nil {
+	sin := mundo.Nuevo("sin tiempo")
+	if _, err := Nuevo(sin, contrato(t, inventado(t)), NuevoReloj(time.Now)); err == nil {
 		t.Error("sin tiempo, Nuevo no dio error")
+	}
+	b, err := mundo.LeerDe(nil, "../../contrato/datos.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	c, err := servir.LeerContrato(b)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := c.Para(&armar.Mundo{Mundo: sin}); err == nil {
+		t.Error("sin tiempo, el contrato no dio error")
 	}
 }

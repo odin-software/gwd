@@ -914,40 +914,106 @@ type EnteEnPalabras struct {
 // cosa tiene donde "fuera", como dice el contrato.
 func (s *Sistema) EnPalabras(p *comun.Pizarra) []EnteEnPalabras {
 	var r []EnteEnPalabras
-	for _, e := range s.entes {
+	for i, e := range s.entes {
 		v := func(k string) int { return int(p.ValorO(nombres.DeEnte(e.Nombre, k), -1)) }
-		ep := EnteEnPalabras{Nombre: e.Nombre, Donde: "fuera", Calor: p.ValorO(nombres.DeEnte(e.Nombre, nombres.Calor), 0)}
-		if d := v(nombres.Donde); d >= 0 && d < len(s.cosas) {
-			ep.Donde = s.cosas[d].Nombre
-		}
-		switch v(nombres.Hace) {
-		case HaceAlSol:
-			ep.Hace = e.Hace.AlSol
-		case HaceResguardado:
-			ep.Hace = e.Hace.Resguardado
-		case HacePide:
-			ep.Hace = e.Hace.Pide
-		case HaceFuera:
-			ep.Hace = e.Hace.Fuera
-		case HaceCome:
-			ep.Hace = e.Hace.Come
-		case HaceVisita:
-			ep.Hace = e.Hace.Visita
-		default:
-			if j := v(nombres.Hace) - HacePunto; j >= 0 && j < len(e.puntos) {
-				ep.Hace = e.puntos[j].Hace
-			}
-		}
-		if a := v(nombres.Ante); a >= 0 && a < len(s.entes) {
-			ep.Ante = s.entes[a].Nombre
-		}
-		if m := v(nombres.Manda); m >= 0 && m < len(e.puntos) {
-			ep.Manda = e.puntos[m].Palabra()
-		}
-		r = append(r, ep)
+		r = append(r, EnteEnPalabras{Nombre: e.Nombre, Calor: p.ValorO(nombres.DeEnte(e.Nombre, nombres.Calor), 0),
+			Donde: s.palabra(i, nombres.Donde, v(nombres.Donde)), Hace: s.palabra(i, nombres.Hace, v(nombres.Hace)),
+			Ante: s.palabra(i, nombres.Ante, v(nombres.Ante)), Manda: s.palabra(i, nombres.Manda, v(nombres.Manda))})
 	}
 	return r
 }
+
+// palabra traduce el valor v del dato k (donde, hace, ante o manda) del ente i. Un ente que no
+// está en ninguna cosa tiene donde "fuera"; lo que no se entiende queda vacío.
+func (s *Sistema) palabra(i int, k string, v int) string {
+	e := &s.entes[i]
+	switch k {
+	case nombres.Donde:
+		if v >= 0 && v < len(s.cosas) {
+			return s.cosas[v].Nombre
+		}
+		return "fuera"
+	case nombres.Hace:
+		switch v {
+		case HaceAlSol:
+			return e.Hace.AlSol
+		case HaceResguardado:
+			return e.Hace.Resguardado
+		case HacePide:
+			return e.Hace.Pide
+		case HaceFuera:
+			return e.Hace.Fuera
+		case HaceCome:
+			return e.Hace.Come
+		case HaceVisita:
+			return e.Hace.Visita
+		}
+		if j := v - HacePunto; j >= 0 && j < len(e.puntos) {
+			return e.puntos[j].Hace
+		}
+	case nombres.Ante:
+		if v >= 0 && v < len(s.entes) {
+			return s.entes[v].Nombre
+		}
+	case nombres.Manda:
+		if v >= 0 && v < len(e.puntos) {
+			return e.puntos[v].Palabra()
+		}
+	}
+	return ""
+}
+
+// deEnte parte un nombre de la pizarra de un dato de ente: da el índice del ente y el dato, o -1.
+func (s *Sistema) deEnte(nombre string) (int, string) {
+	for i, e := range s.entes {
+		pre := nombres.DeEnte(e.Nombre, "")
+		if len(nombre) > len(pre) && nombre[:len(pre)] == pre {
+			return i, nombre[len(pre):]
+		}
+	}
+	return -1, ""
+}
+
+// Palabra dice en palabras lo que notar deja como número de cada ente: donde, hace, ante y manda
+// (comun.Palabras). v es el valor de la pizarra; si no está, el contrato pasa -1, como
+// EnPalabras.
+func (s *Sistema) Palabra(nombre string, v float64) (string, bool) {
+	i, k := s.deEnte(nombre)
+	switch k {
+	case nombres.Donde, nombres.Hace, nombres.Ante, nombres.Manda:
+	default:
+		return "", false
+	}
+	if i < 0 {
+		return "", false
+	}
+	return s.palabra(i, k, int(v)), true
+}
+
+// Fijo da la clase y el tamaño de cada ente, de su configuración (comun.Fijos).
+func (s *Sistema) Fijo(nombre string) (any, bool) {
+	i, k := s.deEnte(nombre)
+	if i < 0 || (k != "clase" && k != "tamano") {
+		return nil, false
+	}
+	// El último de la configuración con ese nombre, como se leía antes (los nombres no se
+	// repiten).
+	var r any
+	for _, e := range s.cfg.Entes {
+		if e.Nombre != s.entes[i].Nombre {
+			continue
+		}
+		if k == "clase" {
+			r = e.Clase
+		} else {
+			r = e.Tamano
+		}
+	}
+	return r, r != nil
+}
+
+// Entes da los nombres de los entes, en el orden de la configuración (comun.ConEntes).
+func (s *Sistema) Entes() []string { return s.Nombres() }
 
 // Nombres da los nombres de los entes, en el orden de la configuración.
 func (s *Sistema) Nombres() []string {

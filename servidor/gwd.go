@@ -20,10 +20,9 @@ import (
 	"time"
 
 	demo1 "gwd/demo-01/sim/servidor"
-	demo2 "gwd/demo-02/sim/servidor"
-	demo3 "gwd/demo-03/sim/servidor"
 	"gwd/motor/armar"
 	"gwd/motor/mundo"
+	"gwd/motor/servir"
 	"gwd/motor/taller"
 )
 
@@ -75,38 +74,50 @@ type Servidor struct {
 	arranque int64 // hora de arranque, para la vuelta de la recarga
 	vueltas  int   // cuántas veces pidió recargar
 
-	d3 *demo3.Servidor // nil si el Demo 3 no arrancó (memoria dañada)
+	d3 *servir.Servidor[servir.Datos] // nil si el Demo 3 no arrancó (memoria dañada)
+}
+
+// cargarDemo arma el mundo de un demo desde su demo.json y pone en él su contrato. El mundo
+// lleva el sistema de tiempo: es la hora del lugar con la que se leen las órdenes.
+func cargarDemo(fsys fs.FS, ruta, nombre string) (*armar.Mundo, *servir.Lectura, error) {
+	m, err := armar.CargarDe(fsys, ruta)
+	if err != nil {
+		return nil, nil, fmt.Errorf("%s: %w", nombre, err)
+	}
+	if m.Tiempo == nil {
+		return nil, nil, fmt.Errorf("%s: el mundo %s no lleva el sistema de tiempo", nombre, m.Nombre)
+	}
+	l, err := servir.CargarContrato(fsys, m)
+	if err != nil {
+		return nil, nil, fmt.Errorf("%s: %w", nombre, err)
+	}
+	return m, l, nil
 }
 
 // Nuevo arma gwd leyendo todo de fsys: el repositorio en local, lo que lleva dentro en público.
 func Nuevo(fsys fs.FS, op Opciones) (*Servidor, error) {
-	m1, err := armar.CargarDe(fsys, rutaDemo1)
+	// Cada mundo con su contrato (A-0012, punto 3). Un error de configuración para gwd al
+	// arrancar, también en el Demo 3; solo la memoria dañada deja al Demo 3 caído (503) y a los
+	// demás corriendo.
+	m1, l1, err := cargarDemo(fsys, rutaDemo1, "Demo 1")
 	if err != nil {
-		return nil, fmt.Errorf("Demo 1: %w", err)
+		return nil, err
 	}
-	m2, err := armar.CargarDe(fsys, rutaDemo2)
+	m2, l2, err := cargarDemo(fsys, rutaDemo2, "Demo 2")
 	if err != nil {
-		return nil, fmt.Errorf("Demo 2: %w", err)
+		return nil, err
 	}
-	m3, err := armar.CargarDe(fsys, rutaDemo3)
+	m3, l3, err := cargarDemo(fsys, rutaDemo3, "Demo 3")
 	if err != nil {
-		return nil, fmt.Errorf("Demo 3: %w", err)
-	}
-	// Un error de configuración para gwd al arrancar, como en los Demos 1 y 2; solo la memoria
-	// dañada deja al Demo 3 caído (503) y a los demás corriendo.
-	if err := demo3.Revisar(m3); err != nil {
-		return nil, fmt.Errorf("Demo 3: %w", err)
+		return nil, err
 	}
 	s := &Servidor{fsys: fsys, op: op, recargas: map[chan struct{}]bool{}, arranque: time.Now().UnixNano()}
 	// Cada demo con su reloj, a la hora real: un solo "ahora" para todos los que miran.
-	s1, err := demo1.Nuevo(m1.Mundo, taller.NuevoReloj(nil))
+	s1, err := demo1.Nuevo(m1.Mundo, l1, taller.NuevoReloj(nil))
 	if err != nil {
 		return nil, fmt.Errorf("Demo 1: %w", err)
 	}
-	s2, err := demo2.Nuevo(m2, taller.NuevoReloj(nil))
-	if err != nil {
-		return nil, fmt.Errorf("Demo 2: %w", err)
-	}
+	s2 := servir.Nuevo(m2.En, m2.Tiempo.Zona(), taller.NuevoReloj(nil), l2.Datos)
 	d1, d2 := s1.Manejador(op.Local), s2.Manejador(op.Local)
 	// El Demo 3 tiene memoria: sigue desde su archivo, si hay. Si el archivo está dañado, ese
 	// mundo no arranca (contesta 503) y el archivo no se toca; los demás siguen.
@@ -116,7 +127,10 @@ func Nuevo(fsys fs.FS, op Opciones) (*Servidor, error) {
 	var v3 *mundo.Vivo
 	var avisos []string
 	if err == nil {
-		v3, avisos, err = demo3.Arrancar(m3, mem, r3, op.Local)
+		v3, err = m3.Vivo()
+	}
+	if err == nil {
+		avisos, err = servir.Arrancar(v3, m3.Demo.Nacimiento, mem, r3, op.Local)
 	}
 	if err != nil {
 		err = errorDeMundo("Demo 3", err)
@@ -129,10 +143,8 @@ func Nuevo(fsys fs.FS, op Opciones) (*Servidor, error) {
 		for _, a := range avisos {
 			log.Printf("gwd: Demo 3: memoria: %s", a)
 		}
-		// Arrancar ya revisó el mundo: Nuevo no puede fallar aquí.
-		if s.d3, err = demo3.Nuevo(m3, v3, r3, op.Local); err != nil {
-			return nil, fmt.Errorf("Demo 3: %w", err)
-		}
+		s.d3 = servir.ConMemoria(v3, m3.Tiempo.Zona(), r3, l3.Datos,
+			servir.Opciones{Nombre: "el Demo 3", Nacimiento: m3.Demo.Nacimiento, Local: op.Local})
 		s.d3.Guardar = guardador(op.Memoria, memoria3, memoria3Vieja)
 		d3 = s.d3.Manejador(op.Local)
 		if !op.Local && mem != nil && v3.Instante() > r3.Instante() {

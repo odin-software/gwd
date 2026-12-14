@@ -1,7 +1,8 @@
 // Package servir deja ver un mundo por HTTP, el mismo trato para todos los demos (A-0011,
 // encargo a-0018): los datos del contrato en /estado, un flujo que los empuja en /flujo y, solo
-// en local, las órdenes del taller en /orden. No conoce a ningún demo: cada uno le da cómo pasa
-// la pizarra a los datos de su contrato (su DatosDe) y, si tiene, sus rutas propias (Ruta).
+// en local, las órdenes del taller en /orden. No conoce a ningún demo: los datos de cada uno los
+// arma con el archivo de su contrato (contrato.go; A-0012, punto 3) y, si tiene, le agrega sus
+// rutas propias (Ruta).
 //
 // Un mundo sin memoria sale del instante: cada pedido lo calcula a la hora del reloj (Nuevo). Un
 // mundo con memoria lo lleva un solo dueño que lo avanza y deja una foto; los pedidos leen la
@@ -85,7 +86,8 @@ type ruta struct {
 }
 
 // Nuevo arma el servidor de un mundo sin memoria: en da la pizarra de un instante, zona es la del
-// lugar (para leer los momentos de ir_a) y datosDe pasa la pizarra a los datos del contrato.
+// lugar (para leer los momentos de ir_a) y datosDe pasa la pizarra a los datos del contrato (en
+// un demo, Lectura.Datos).
 func Nuevo[D any](en func(instante int64) *comun.Pizarra, zona *time.Location, r *taller.Reloj, datosDe func(*comun.Pizarra) D) *Servidor[D] {
 	return &Servidor[D]{datosDe: datosDe, zona: zona, reloj: r, en: en, avisos: map[chan struct{}]bool{}}
 }

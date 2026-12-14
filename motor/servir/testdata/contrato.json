@@ -1,0 +1,31 @@
+{
+ "nota": "Un contrato de prueba, de ningún demo: lleva cada tipo de campo.",
+ "campos": [
+  {"campo": "momento", "tipo": "momento"},
+  {"campo": "temp", "de": "temp", "decimales": 1},
+  {"campo": "crudo", "de": "crudo"},
+  {"campo": "rumbo", "de": "rumbo", "decimales": 1, "rumbo": true},
+  {"campo": "falta", "de": "no_esta", "decimales": 2},
+  {"campo": "luz", "tipo": "palabra", "de": "luz", "si_falta": 1},
+  {"campo": "luz_omitida", "tipo": "palabra", "de": "luz", "omitir_si_vacio": true},
+  {"campo": "hay", "tipo": "si_no", "de": "temp"},
+  {"campo": "gotas", "tipo": "lista", "de": "gotas", "solo_si_positivos": ["fuerza"], "campos": [
+   {"campo": "rumbo", "de": "rumbo", "decimales": 0, "rumbo": true},
+   {"campo": "fuerza", "de": "fuerza", "decimales": 2}
+  ]},
+  {"campo": "cosas", "tipo": "cosas", "campos": [
+   {"campo": "nombre", "tipo": "nombre"},
+   {"campo": "caben", "tipo": "fijo", "de": "caben"},
+   {"campo": "clase", "tipo": "fijo", "de": "clase"},
+   {"campo": "quien", "tipo": "entes_aqui", "de": "donde"},
+   {"campo": "agua", "de": "agua", "entre": "tope", "de_0_a_1": true, "decimales": 3, "solo_si_fijo": "tope"}
+  ]},
+  {"campo": "entes", "tipo": "entes", "campos": [
+   {"campo": "nombre", "tipo": "nombre"},
+   {"campo": "tipo", "tipo": "fijo", "de": "tipo"},
+   {"campo": "peso", "tipo": "fijo", "de": "peso", "decimales": 2},
+   {"campo": "donde", "tipo": "palabra", "de": "donde", "si_falta": -1},
+   {"campo": "cansado", "tipo": "si_no", "de": "cansado"}
+  ]}
+ ]
+}

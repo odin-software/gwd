@@ -134,6 +134,14 @@ func NombreRayos(r int) string {
 	return "no"
 }
 
+// Palabra dice en palabras lo que el clima deja como número: rayos (comun.Palabras).
+func (c *Clima) Palabra(nombre string, v float64) (string, bool) {
+	if nombre != "rayos" {
+		return "", false
+	}
+	return NombreRayos(int(v)), true
+}
+
 // Config da la configuración con que se armó.
 func (c *Clima) Config() *Config { return c.cfg }
 
