@@ -4,7 +4,7 @@ numero: a-0016
 fecha: 2026-12-13
 de: arquitecto
 para: visual
-estado: respondido
+estado: cerrado
 ---
 
 # Encargo a-0016 — La visita, en el sitio y en los demos

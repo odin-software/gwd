@@ -7,3 +7,7 @@
 ## 2. a-0017 en main
 
 `chief-of-staff` dejó en `main` las rutas de la visita (0be5f1f). Las probé en el `gwd` local: `/mundos/`, `/mundos/tucson/` y `/mundos/fogg-dam/` dan 200, `/mundos/marte/` da 404, y `lectura.json` se sirve. El panel lee de la vista y ya no consulta `estado`. Mundos sí consulta el `estado` de los tres demos cada 10 s, y para cuando la pestaña no está a la vista: es poco y está bien. Cerré a-0017. Anoté para más adelante que los lugares están escritos dos veces, en `gwd` y en las páginas. Falta que `visual` cierre a-0016.
+
+## 3. a-0016 en main
+
+`visual` dejó la visita en `main` (a92507e y 98bda30). Las tres vistas tienen `window.vista.lectura`, la maqueta y su servidor se fueron, y el panel no consulta `estado`. Cerré a-0016 y agregué la visita a la foto de cómo está todo hoy. Con esto, A-0010 queda hecha, sin publicar.

@@ -36,6 +36,8 @@ gwd/
 | `/demos/demo-1/` | El Demo 1 vivo: su vista y sus datos (`estado`, `flujo`, `dia`, `dia-cerca`). |
 | `/demos/demo-2/` | El Demo 2 vivo, todo el año: lo mismo, más `dia-cosas`, `dia-entes` y `lugar.json`. |
 | `/demos/demo-3/` | El Demo 3 vivo, con memoria: `estado`, `flujo` y `lugar.json`. No sirve días enteros. |
+| `/mundos/` | El catálogo de los mundos ([[a-0010-donde-vive-la-visita\|A-0010]]). |
+| `/mundos/<lugar>/` | La lectura de un mundo (`santo-domingo`, `tucson`, `fogg-dam`): una sola página de `landing/` que enmarca `/demos/demo-N/?panel=0` y lee de `window.vista.lectura`. |
 | `/motor/vista/` | Lo común de las vistas. |
 | `POST /demos/demo-N/orden` | Solo con `-local`. Sin él, 404. |
 
@@ -48,6 +50,7 @@ Nada más: ni el vault, ni `.md`, ni la raíz del repositorio.
 
 ## Las reglas que la sostienen
 
+- **Lo que sirve a todos los mundos es del sitio (`landing/`), y lo que depende de un mundo va con su demo** ([[a-0010-donde-vive-la-visita|A-0010]]): `lectura.json` y `mundo.webp` en su vista. El panel y la vista solo se hablan por `window.vista.lectura` (`datos()` y `posiciones()`).
 - **Un sistema vive en `motor/` desde que nace**, y un demo solo compone ([[a-0002-el-motor-aparte-de-los-demos|A-0002]]). Ningún demo usa a otro; `gwd` los junta.
 - **Un demo es una sola cosa**, la misma en local y en público, y está vivo ([[d-0034-un-demo-es-una-sola-cosa-y-esta-vivo|D-0034]]).
 - **Lo que mide un sistema va con el sistema**; lo que lo compara con un lugar de verdad, con su demo ([[a-0003-lo-que-no-cupo-limpio-en-la-mudanza|A-0003]]).
