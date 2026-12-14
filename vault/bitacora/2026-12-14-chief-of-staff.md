@@ -1,0 +1,17 @@
+# 2026-12-14 — chief-of-staff
+
+## 1. Lanzamiento, HTTP/2, sitemap y la recarga
+
+- **Lanzamiento:** Kendry dijo "lanzamiento, make it happen". `Oculto = false` en `99daaec`, push y deploy sin problemas.
+- **HTTP/2 (m-0043):** lo reproduje en un Chrome sin ventana. Kendry corrió el instalador, y ahora todo mimir va por HTTP/2, porque en nginx 1.24 vale para todo el puerto.
+- **El repositorio es público** desde el 2026-12-01; Kendry: "no, aun dejalo publico".
+- **Sitemap y robots.txt (a-0021):** publicados; Kendry los dio a Search Console.
+- **v-0011:** la recarga local y `flujoVisible` publicados; `visual` los confirmó.
+
+## 2. a-0020, un mundo es su configuración
+
+Entró en dos merges con huellas y respuestas iguales byte por byte. Las revisiones encontraron dos cosas que se arreglaron antes del merge:
+- se había perdido la exigencia de `nacimiento`, que podía hacer renacer el mundo público en silencio;
+- el JSON genérico salía siete veces más lento; volvió a costar lo de antes.
+
+`master` revisó el contrato. De sus nueve diferencias, tres (2, 5 y 7) se arreglan ahora en el código, junto con los bulbos.

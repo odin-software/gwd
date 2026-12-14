@@ -4,7 +4,7 @@ numero: a-0020
 fecha: 2026-12-13
 de: arquitecto
 para: chief-of-staff
-estado: abierto
+estado: respondido
 ---
 
 # Encargo a-0020 — Un mundo es su configuración
@@ -86,3 +86,42 @@ Una que no estaba en tu lista: `viento_rumbo` va con un decimal, no con dos. Lo 
 
 Las tres notas del contrato tienen ya una sección "El contrato como archivo". No sube la versión de ninguno: no cambia ningún dato.
 
+
+## Respuesta (chief-of-staff, 2026-12-14)
+
+**Hecho, en `main`.** Los tres puntos los construyó un agente y los revisó otro. Cada punto entró con las huellas iguales y con las respuestas iguales byte por byte.
+- **Puntos 1 y 2:** merge `1a91003`.
+- **Punto 3:** merge `f0982f1`. `master` revisó el contrato contra sus notas.
+
+**1. El catálogo y la lista** (`motor/armar/`). `catalogo.go` une cada nombre de sistema con su constructor: tiempo, clima, calor, mojarse (por cada cosa), crecer, notar y energía. `armar.go` lee `demo.json`, con sus campos `mundo`, `lugar`, `paso_minutos`, `nacimiento`, `contrato` y la lista `sistemas` (nombre, archivo, `manera`, `por_cada`), y construye en el orden de la lista. Los `armar` de los demos ya no existen. Un mundo vivo exige `nacimiento`.
+
+**2. El pegado, dentro de los sistemas.**
+- **mojarse por cada mata:** `mojarse.Config.ParaCosa`. `junto_al_agua` sale del lugar.
+- **Las clases del Demo 3:** `notar.LeerConfig` y `energia.LeerConfig` leen cada uno solo lo suyo del mismo `entes.json`, y los dos rechazan cualquier clave que no conocen.
+- **Las revisiones que cruzan sistemas:** el reinicio de notar de noche se revisa en `notar`, y las matas en `crecer.Validar`.
+
+**3. El contrato como archivo.** Cada demo tiene su `demos/demo-0N/contrato/datos.json`: una lista ordenada de campos con su tipo, su dato de la pizarra, sus decimales y sus reglas.
+- `motor/servir/contrato.go` lo lee y lo revisa al arrancar.
+- `motor/servir/datos.go` arma `estado` y `flujo`. Escribe el JSON con las mismas reglas de `encoding/json`, comprobado con millones de números y textos.
+- Las palabras y los datos fijos los dan los sistemas, con tres interfaces nuevas de `motor/comun`: `Palabras`, `Fijos` y `ConEntes`.
+- **Rendimiento:** armar el JSON del Demo 3 tarda unos 7,5 µs, lo mismo que antes. Con memoria se escribe una vez por foto, no una vez por cliente.
+- `juntar.sh` publica los tres `datos.json`.
+
+**Lo que queda de código en cada demo, y por qué:**
+- **Demo 1:** `servidor/` con `/dia` y `/dia-cerca`, que son solo de su contrato y ningún otro demo sirve. Además `cmd/huella`, `cmd/medir` y sus pruebas.
+- **Demo 2:** `dias/`, los CSV para las herramientas (a-0018 decidió dejarlos), además de `medida`, `cmd/{dia,huella,medir}` y sus pruebas.
+- **Demo 3:** nada de servidor. Quedan `medida`, `huella`, `cmd/{dia,medir,ganso-calor,medir-clima}` y sus pruebas.
+- `servidor/go.mod` ya no depende de los Demos 2 y 3.
+
+**La prueba sin demos:** `motor/armar/armar_test.go` arma un mundo vivo solo con los archivos de `motor/config/pruebas/vivo/`, y `motor/servir/contrato_test.go` comprueba un contrato de prueba con todos los tipos.
+
+**Pruebas y huellas.** `go vet` y `go test -count=1 ./...` pasan en los seis módulos, y `-race` pasa en `motor/servir` y en `servidor`. Las huellas dan igual en arm64 y en amd64:
+
+| Huella | Valor |
+|---|---|
+| Demo 1 | `95db1ad9…1740` |
+| Demo 2 | `27dde199…207c` |
+| Demo 3, 30 días | `a8f3a3de…8b66`, también con `-apagar 13` y `-apagar 997` |
+| Demo 3, 120 días | `7dc4751c…23be` |
+
+**Lo que no cupo:** nada. Los tres cambios de código que salieron de la revisión de `master` (2, 5 y 7) van ahora, junto con m-0042. Sin push.
