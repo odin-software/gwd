@@ -169,3 +169,15 @@ h2{font-size:clamp(27px,2.35vw,36px)}
 #capitulos button[aria-current=step]{color:var(--tinta);border-color:var(--acento);font-weight:620}
 #capitulos button:hover{color:var(--acento)}
 @container(max-width:307px){#capitulos button{font-size:10px}}
+.rutaMundo{display:flex;align-items:center;gap:16px}
+#todos{display:flex;align-items:center;min-height:40px;color:var(--sutil);font-size:14px}
+#todos:before{content:"";height:16px;border-left:1px solid var(--linea);margin-right:16px}
+#todos:hover{color:var(--acento)}
+nav a[aria-current]{cursor:default}
+@media(max-width:760px){
+.rutaMundo{gap:9px}#todos{font-size:13px}#todos:before{margin-right:9px}
+.esquina{gap:6px}
+}
+@media(max-height:510px) and (orientation:landscape) and (max-width:650px){
+#estado{display:none}
+}

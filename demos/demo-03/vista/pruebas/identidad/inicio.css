@@ -1,0 +1,20 @@
+.nav__mark{gap:7px;font-weight:665;font-size:25px;letter-spacing:-.065em}
+.nav__mark img{width:33px;height:33px}
+[data-theme=night] .nav__mark img{filter:invert(1)}
+.nav__links .entrada,.entrada{display:inline-flex;align-items:center;justify-content:center;background:var(--fg);color:var(--bg);border-radius:30px;font-size:14px;min-height:40px;padding:0 18px;opacity:1;letter-spacing:-.02em}
+.nav__links{align-items:center}
+.entrada:hover{opacity:.82}
+.demos>.entrada{margin-top:24px}
+#menu{display:none}
+#secciones{display:flex;align-items:center;gap:inherit}
+#secciones a{display:inline-flex}
+@media(max-width:850px){
+  #menu{display:block;background:none;color:inherit;border:0;font:inherit;min-height:44px;cursor:pointer;padding:0}
+  #secciones{display:none;position:absolute;top:100%;left:0;right:0;background:var(--bg);color:var(--fg);padding:8px var(--pad) 20px;box-shadow:0 14px 20px #0001}
+  #menu[aria-expanded=true]+#secciones{display:grid;gap:2px}
+  #secciones a{border-bottom:1px solid var(--line)}
+  .nav:has([aria-expanded=true]){background:var(--bg)}
+  .nav__mark{font-size:21px}.nav__mark img{width:28px;height:28px}
+}
+@media(max-width:380px){.nav__links{gap:10px;font-size:13px}.nav__links .entrada{font-size:12px;padding:0 10px}}
+#nav .nav__links>.entrada{display:inline-flex}

@@ -32,5 +32,5 @@ header{min-height:60px}header .mono{display:none}
 #mundos{grid-template-columns:1fr}
 #filtros button,.enlaces a{padding:0 11px;font-size:13px}
 #filtros{gap:5px;margin-bottom:20px}
-.pie{display:block}.pie span{display:block;margin-bottom:5px}
+.pie{display:block}.pie span,.pie a{display:block;margin-bottom:8px}
 }

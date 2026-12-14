@@ -10,7 +10,7 @@ base=Path(__file__).resolve().parent
 raiz=base.parents[4]
 landing=Path(os.getenv('GWD_LANDING',raiz/'landing'))
 modulos=Path(os.getenv('GWD_THREE',base/'three'))
-estudio={'mundos.html','mundos.js','mundos.css','mundo-1.jpg','mundo-2.jpg','mundo-3.jpg','index.html','estilo.css','lectura.js','diagramas.js','marca.html','marca.js','sistemas.js','marcas.css','a.svg','b.svg','c.svg'}
+estudio={'inicio.js','inicio.css','mundos.html','mundos.js','mundos.css','mundo-1.jpg','mundo-2.jpg','mundo-3.jpg','index.html','estilo.css','lectura.js','diagramas.js','marca.html','marca.js','sistemas.js','marcas.css','a.svg','b.svg','c.svg'}
 three={'three.module.js','controls/OrbitControls.js','utils/BufferGeometryUtils.js','geometries/ConvexGeometry.js','math/ConvexHull.js'}
 
 class Vista(BaseHTTPRequestHandler):
@@ -41,9 +41,27 @@ class Vista(BaseHTTPRequestHandler):
             else:self.enviar(r.read(),r.getheader('Content-Type'))
         finally:conexion.close()
 
+    def inicio(self):
+        # Adaptación de navegación exclusiva del estudio. No escribe en landing.
+        html=(landing/'dist/index.html').read_text()
+        html=re.sub(r'<link rel="icon" [^>]+>', '<link rel="icon" href="/c.svg">',html)
+        html=html.replace('</head>', '<link rel="stylesheet" href="/inicio.css"></head>')
+        html=html.replace('aria-label="GWD, volver arriba">GWD', 'aria-label="GWD, volver arriba"><img alt="" src="/c.svg">GWD')
+        html=html.replace('<nav class="nav__links" aria-label="Secciones">','<nav class="nav__links" aria-label="Secciones"><button id="menu" aria-expanded="false" aria-controls="secciones">Menú</button><div id="secciones">')
+        html=html.replace('</nav>','</div></nav>',1)
+        html=html.replace('</body>','<script src="/inicio.js"></script></body>')
+        html=html.replace('</nav>', '<a class="entrada" href="/mundos.html">Explorar mundos ↗</a></nav>',1)
+        for n in [1,2,3]:
+            html=html.replace(f'href="/demos/demo-{n}/"',f'href="/?m={n}"')
+        html=html.replace('<div class="demos">','<div class="demos"><a class="entrada" href="/mundos.html">Ver todos los mundos ↗</a>',1)
+        self.enviar(html.encode(),'text/html; charset=utf-8')
+
     def do_GET(self):
         ruta=urlsplit(self.path).path
         try:
+            if ruta=='/inicio.html':return self.inicio()
+            if re.fullmatch(r'/assets/[a-zA-Z0-9_-]+[.](css|js|woff2)',ruta):
+                return self.archivo(landing/'dist'/ruta[1:])
             if ruta=='/':ruta='/index.html'
             if ruta[1:] in estudio:return self.archivo(base/ruta[1:])
             if ruta.startswith('/lib/') and ruta[5:] in three:return self.archivo(modulos/ruta[5:])

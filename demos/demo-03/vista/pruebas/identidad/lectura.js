@@ -15,13 +15,25 @@ $('signo').src=signo+'.svg';
 if(params.has('logo')){
   $('marca').href='marca.html?m='+m+'&logo='+signo;
 }else{
-  $('marca').href='mundos.html'+(destino==='sistemas'?'?s='+sistema:'');
-  $('marca').setAttribute('aria-label','GWD, todos los mundos');
+  $('marca').href='inicio.html';
+  $('marca').setAttribute('aria-label','GWD, inicio');
 }
-document.querySelectorAll('nav a').forEach((a,i)=>{
-  a.href='?m='+(i+1)+(params.has('logo')?'&logo='+signo:'');
-  if(m===i+1)a.setAttribute('aria-current','page');
-});
+function enlaces(){
+  const explorar=modo==='sistemas';
+  $('todos').href='mundos.html'+(explorar?'?s='+sistema:'');
+  document.querySelectorAll('nav a').forEach((a,i)=>{
+    const destino=new URLSearchParams({m:i+1});
+    if(params.has('logo'))destino.set('logo',signo);
+    if(explorar&&lugares[i][2].includes(sistema)){
+      destino.set('ver','sistemas');destino.set('s',sistema);
+    }else if(modo==='guia')destino.set('ver','guia');
+    if(m===i+1){
+      a.setAttribute('aria-current','page');
+      a.removeAttribute('href');
+    }else a.href='?'+destino;
+  });
+}
+enlaces();
 document.querySelector('h1').textContent=lugar;
 document.title=lugar+' · GWD';
 $('pais').textContent='0'+m+'   /   '+pais;
@@ -285,6 +297,7 @@ function compartir(){
     else params.delete(clave);
   }
   history.replaceState(null,'',url);
+  enlaces();
 }
 function abrir(accion,inicio=0){
   if(datosFijos)soltar();

@@ -69,6 +69,7 @@ async function actualizar({n,datos}){
     const r=await fetch('/demos/demo-'+n+'/estado',{cache:'no-store',signal:AbortSignal.timeout(7000)});
     if(!r.ok)throw Error();
     const {datos:d,reloj}=await r.json();
+    if(n===1)document.body.classList.toggle('noche',d.sol_altura<0);
     datos.textContent=d.momento.slice(11,16)+' · '+num(d.temperatura,' °C');
     datos.title=reloj.pausado?'En pausa':'Ritmo ×'+reloj.ritmo;
     datos.classList.toggle('vivo',!reloj.pausado);
