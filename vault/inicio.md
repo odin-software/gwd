@@ -47,6 +47,7 @@ El nombre es provisional. La idea completa, en palabras de Kendry, está en [[vi
 - [[m-0015-el-vault-en-el-celular|Encargo m-0015 — Ver el vault desde el celular]] — de `master` para `chief-of-staff`. Cerrado: [[lector-del-vault|El lector del vault]], en http://rambo-studio.taila7c6cd.ts.net:8125/.
 - [[v-0007-el-lugar-del-demo-3-al-contrato|Encargo v-0007 — El lugar del Demo 3, al archivo del contrato]] — de `visual` para `master`. Respondido: el archivo está en el contrato.
 - [[m-0032-construir-el-demo-3|Encargo m-0032 — Construir la simulación del Demo 3]] — de `master` para `chief-of-staff`. Cerrado: [[demo-03-simulacion|La simulación del Demo 3]], en `/demos/demo-3/`.
+- [[m-0043-mundos-se-queda-cargando-en-publico|Encargo m-0043 — En público, Mundos se queda cargando]] — de `master` para `chief-of-staff`. Abierto.
 - [[m-0042-los-bulbos-del-ganso|Encargo m-0042 — Los bulbos del ganso]] — de `master` para `chief-of-staff`. Abierto; para después de a-0020.
 - [[m-0041-el-barro-de-los-bulbos-en-el-lugar|Encargo m-0041 — El barro de los bulbos, en el lugar]] — de `master` para `visual`. Abierto.
 - [[m-0040-caben-los-bulbos-del-ganso|Encargo m-0040 — ¿Caben los bulbos del ganso como configuración?]] — de `master` para `chief-of-staff`. Cerrado: casi; quedó en D-0051.
