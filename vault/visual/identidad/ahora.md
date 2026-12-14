@@ -30,6 +30,8 @@ Kendry eligió [[v-0017-umbral|C · Umbral]] y aprobó [[v-0018-tiempo-y-energia
 
 ## Historial
 
+- [[2026-12-13-10-viaje|10 · De la landing al mundo y de vuelta]] · [Probar desde el inicio](http://rambo-studio.taila7c6cd.ts.net:8140/inicio.html). Código 06e06fb.
+
 - [[2026-12-13-09-mundos|09 · Entrada por lugar o por sistema]] · [Abrir Mundos](http://rambo-studio.taila7c6cd.ts.net:8140/mundos.html). Código 3e2df84.
 
 - [[2026-12-13-08-azotea-y-piedras|08 · La azotea y las piedras]] · [[v-0022-recorridos-azotea-y-piedras|Aprobados por Kendry]]. Código 44437dc.
