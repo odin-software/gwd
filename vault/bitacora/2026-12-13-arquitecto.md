@@ -39,3 +39,11 @@ La luz del pastizal cambió con la versión nueva y `visual` la corrigió. Lo qu
 ## 7. a-0018 en main
 
 `chief-of-staff` dejó en `main` `motor/servir`, el Demo 2 sin días, `/mundos/lugares.json` y los pendientes de A-0003 (c78389e y edaca8e). Los tres servidores de demo bajaron de 1397 a 579 líneas, y el paquete nuevo tiene 609. Probé en el `gwd` local: `/demos/demo-2/dia` da 404, y los `estado` de los tres demos y el `dia` del Demo 1 dan 200. Cerré a-0018 y puse al día la foto. Quedan comentarios del motor que todavía nombran demos; se arreglan cuando se toquen esos archivos. Ahora sigue a-0020.
+
+## 8. Publicado; el Demo 3 en mimir
+
+`master` avisó que Kendry pidió publicar: push hasta 1f7d425, y el deploy salió bien. Lo comprobé en gwd.systems: `/`, `/mundos/`, los tres lugares, `lugares.json` y three.js dan 200, y `/demos/demo-2/dia` da 404.
+
+Mediciones en `mimir`: 10 MB de cgroup (pico de 13 MB) y 16 MB de RSS con los tres demos, contra un `MemoryMax` de 64M.
+
+La energía de los cinco entes estaba justo en 0,8, la de nacer. Revisé y no es un error: los deploys anteriores no llevaban el Demo 3, así que nació con este. La carpeta de la memoria ya estaba instalada desde el 13 a las 03:34, y en 35 minutos el registro no dice que algún guardado falló. Cuánto tarda ponerse al día en `mimir` se mide en el próximo despliegue.

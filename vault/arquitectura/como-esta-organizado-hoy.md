@@ -6,7 +6,7 @@ fecha: 2026-12-12
 
 # Cómo está organizado todo hoy
 
-Foto al día con `main` en `bd47799` (2026-12-12), después de [[a-0008-un-servidor-de-gwd|A-0008]] (un servidor de GWD, por D-0034) y de [[a-0009-la-memoria-de-un-mundo|A-0009]] (la memoria de un mundo). El Demo 3 y su memoria están en `main`, todavía sin publicar: salen con el próximo push, después de que Kendry corra el instalador en `mimir`. Se reescribe cada vez que cambia la organización. Las fotos de antes están en la historia de git de esta nota.
+Foto al día con `main` en `1f7d425`, publicada en gwd.systems el 2026-12-14 (03:03 UTC), después de [[a-0008-un-servidor-de-gwd|A-0008]] (un servidor de GWD, por D-0034), [[a-0009-la-memoria-de-un-mundo|A-0009]] (la memoria de un mundo), [[a-0010-donde-vive-la-visita|A-0010]] (la visita) y [[a-0011-lo-flojo-de-diciembre|A-0011]]. El Demo 3 nació en público con ese despliegue, el primero que lo lleva. Se reescribe cada vez que cambia la organización. Las fotos de antes están en la historia de git de esta nota.
 
 ## En una frase
 
@@ -46,7 +46,8 @@ Nada más: ni el vault, ni `.md`, ni la raíz del repositorio.
 - **En la Mac:** `go -C servidor run ./cmd/gwd -local`, desde la raíz. Escucha en http://127.0.0.1:8120/ y en Tailscale. Al guardar, recompila si cambió Go o una configuración, corre `pnpm build` si cambió la landing, y recarga las páginas abiertas. Los controles de las vistas aparecen solo con `-local` (`window.GWD_LOCAL`).
 - **En `mimir`:** el mismo programa sin `-local`, como servicio `gwd` en `127.0.0.1:8098`, detrás de nginx con límite por IP. Lleva dentro lo que sirve (`servidor/juntar.sh`, que además comprueba que no salga nada del vault). Se publica con un push a `main`.
 - **La memoria (A-0009):** solo la tienen los mundos que traen un sistema con memoria; hoy, el Demo 3. Una goroutine es la única dueña del mundo y lo hace avanzar paso a paso; `estado` y `flujo` leen la última foto. La memoria se guarda cada 10 minutos del mundo y al apagarse, en `.gwd/demo-3.snapshot.json` en la Mac (git la ignora) y en `/var/lib/gwd/demo-3.snapshot.json` en `mimir`, que entra sola al respaldo diario. Al arrancar, el mundo se pone al día con el clima que hubo: tarda unos 13 s por año en la Mac Studio. Si la memoria está dañada, solo cae el Demo 3. Para renacer se cambia `nacimiento` en `demos/demo-03/sim/config/demo.json` con un commit, o se usa la orden `renacer` con `-local`.
-- **Medido:** en la Mac, unos 20 MB con los dos demos y 20 flujos abiertos; en `mimir`, al primer deploy, 6 MB de cgroup y 12 MB de RSS (`MemoryMax=64M`).
+- **Medido en `mimir` con los tres demos** (2026-12-14, recién desplegado): 10 MB de cgroup (pico de 13 MB) y 16 MB de RSS, con `MemoryMax=64M`. El día anterior, con dos demos, `gwd` gastó 2,5 minutos de CPU en 24 horas.
+- **Medido antes:** en la Mac, unos 20 MB con los dos demos y 20 flujos abiertos; en `mimir`, al primer deploy, 6 MB de cgroup y 12 MB de RSS (`MemoryMax=64M`).
 
 ## Las reglas que la sostienen
 
@@ -62,5 +63,5 @@ Nada más: ni el vault, ni `.md`, ni la raíz del repositorio.
 ## Lo que queda flojo
 
 - **Comentarios del motor que todavía nombran demos:** en `clima.go`, `tiempo.go`, `mojarse.go`, `nombres.go` y `calor.go`. Se arreglan cuando se toquen esos archivos.
-- **Falta medir el Demo 3 en `mimir`:** la RAM con los tres demos y cuánto tarda en ponerse al día allá.
+- **Falta medir cuánto tarda el Demo 3 en ponerse al día en `mimir`:** nació en el último despliegue y todavía no ha tenido que hacerlo. Se mide en el próximo.
 - **Un mundo todavía no es solo su configuración** ([[d-0031-gwd-es-primero-para-kendry|D-0031]]): cada demo conserva su `armar` y su `DatosDe`. Está en curso con [[a-0012-un-mundo-es-su-configuracion|A-0012]] (a-0020).
