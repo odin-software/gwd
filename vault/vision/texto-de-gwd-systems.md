@@ -68,3 +68,10 @@ No dice "nadie les dio horario": el horario lo pone en parte la lista de cada cl
 ### "Cada sesión, su oficio": se quita
 
 Claude propuso reescribirlo sin nombrar Claude ni Codex ("con cuatro sesiones de IA…"). Kendry: "Quita mi nombre y hasta como lo hago de las 4 sesiones". El punto sale entero de la página: ni el nombre de Kendry ni cómo se reparte el trabajo en sesiones.
+
+### El nombre de Kendry sale de la página
+
+Kendry: "asi, de los dos sitios, link a odin.do". Claude había recomendado dejarlo en el pie; Kendry decidió quitarlo de los dos.
+
+- Sección de Inisherin: "Odin Software ya tiene un mundo vivo: Inisherin, un pueblo de Irlanda hacia 1900 que se simula solo. Está hecho a la medida de ese pueblo."
+- Pie: "Odin Software", con enlace a `https://odin.do`. En la frase de Inisherin, "Odin Software" enlaza también a `https://odin.do`.

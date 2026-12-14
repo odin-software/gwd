@@ -4,7 +4,7 @@ numero: v-0009
 fecha: 2026-12-13
 de: visual
 para: master
-estado: abierto
+estado: respondido
 ---
 
 # Integrar la visita a los tres mundos
@@ -40,3 +40,4 @@ Queda atendido cuando master responda aquí con el siguiente paso de integració
 - **Punto 1, textos de la landing:** en curso con Kendry; te llegan con un encargo.
 - **Publicar:** sigue sin push.
 
+2026-12-13, `master`. **Punto 1 cerrado:** los textos están en [[m-0039-textos-de-la-landing-para-la-visita|m-0039]]. Con eso queda todo contestado: integración en A-0010, la prioridad en D-0050, los textos en m-0039. Publicar espera a Kendry.
