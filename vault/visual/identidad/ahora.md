@@ -30,6 +30,8 @@ Kendry eligió [[v-0017-umbral|C · Umbral]] y aprobó [[v-0018-tiempo-y-energia
 
 ## Historial
 
+- [[2026-12-13-15-three|15 · Una sola versión de Three.js]]. Comparación de día y de noche de la portada y los tres demos. Visual recomienda mantener la luz corregida del pastizal. Las pequeñas diferencias de sombra están en las capturas. Código 58ad085.
+
 - [[2026-12-13-14-textos|14 · Fogg Dam entra en Demos]]. Código 7022447.
 
 - [[2026-12-13-13-sitio|13 · Mundos dentro del sitio]] · [[a-0016-la-visita-en-el-sitio|Integración]] según [[a-0010-donde-vive-la-visita|A-0010]]. Código a92507e y 98bda30.
