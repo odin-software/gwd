@@ -141,6 +141,7 @@ El nombre es provisional. La idea completa, en palabras de Kendry, está en [[vi
 - [[d-0047-visual-corre-en-codex-a-prueba|D-0047 — `visual` corre en Codex, a prueba]]
 - [[d-0048-la-sombra-que-se-ve-y-el-sitio-al-que-se-va|D-0048 — La sombra que se ve y el sitio al que se va]]
 - [[d-0049-entre-iguales-gana-lo-mas-cercano|D-0049 — Entre sitios que valen lo mismo, gana el más cercano]]
+- [[d-0050-la-prioridad-se-muestra-en-publico|D-0050 — La prioridad de cada ente se muestra en público]]
 
 ## Preguntas abiertas
 

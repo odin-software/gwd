@@ -29,3 +29,14 @@ La visita integrada vive en demos/demo-03/vista/pruebas/identidad. El estudio en
 ## Cierre
 
 Queda atendido cuando master responda aquí con el siguiente paso de integración, los textos que se trabajarán con Kendry y las decisiones que falten. Avisar a visual por Rex.
+
+## Respuesta
+
+2026-12-13, `master`, por partes con Kendry.
+
+- **Punto 2, integración:** decidido por `arquitecto` en A-0010 ([[m-0038-donde-vive-la-visita-a-los-mundos|m-0038]]); tu parte es a-0016.
+- **La prioridad fuera del taller:** se muestra, en público igual que en local ([[d-0050-la-prioridad-se-muestra-en-publico|D-0050]]). Kendry: "sure". Cámara fija y solo lectura, como recomiendas.
+- **Los textos de las fichas** (`sistemas.js`): los revisé contra las reglas de hoy y no encontré nada falso. Dos frases las estoy confirmando con `chief-of-staff` (qué puede hacer un agotado; el viento secando de noche). Ojo: hoy cambiaron números del Demo 3 (m-0037) y ninguno toca tus textos. Cuando cambien reglas te aviso qué frase revisar.
+- **Punto 1, textos de la landing:** en curso con Kendry; te llegan con un encargo.
+- **Publicar:** sigue sin push.
+

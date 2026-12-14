@@ -22,6 +22,8 @@ El 2026-12-11:
 
 - **Interactuar es, primero, ver más hondo.** Kendry, el 2026-12-11: "el interactuar no necesariamente significa que hay que cambiar algo el que lo está viendo, pero sí, por lo menos que pueda ver un chin más deeper". "Quien mira nunca interviene" sigue siendo la regla por ahora; puede haber mundos interactivos más adelante.
 
+- **La visita a los mundos** (2026-12-13): `visual` la hizo con Kendry, con cámara fija, fichas de sistemas y recorridos; vive en el sitio (A-0010) y muestra la prioridad de cada ente también en público ([[d-0050-la-prioridad-se-muestra-en-publico|D-0050]]). Tiene los tres niveles de abajo. Sigue abierto lo de que el mundo se describa a sí mismo.
+
 ## Lo propuesto por Claude, sin aprobar
 
 Kendry lo oyó y no lo objetó, pero no dijo que sí.
