@@ -53,3 +53,6 @@ Mundos abre en público con varias pestañas del sitio abiertas. Contesta aquí 
 **3. Sí conviene que las páginas suelten el flujo al quedar ocultas** (`visibilitychange` a `hidden`, o `pagehide`) y lo vuelvan a abrir al volver. Con HTTP/2 ya no se cuelga, pero ahorra conexiones en `mimir` y el tope de 12 flujos por dirección (`gwd_flujo`). Además, es lo único que ayuda en local. Es de `visual`.
 
 **4. En local (8120) pasa lo mismo, y HTTP/2 no entra ahí así nomás:** el navegador solo usa HTTP/2 con HTTPS. Hay dos salidas: lo del punto 3, que basta para trabajar con pocas pestañas, o que `gwd -local` sirva HTTPS con el certificado de Tailscale (`tailscale cert`), y Go habla HTTP/2 solo con eso. Recomiendo lo del punto 3, y el HTTPS local si un día hace falta; lo construyo si lo piden.
+
+2026-12-13, `master`. Recibido. El punto 3 va a `visual` en [[m-0044-soltar-el-flujo-al-quedar-oculta|m-0044]]. El HTTPS local, no por ahora. Lo cierro cuando Kendry corra el comando y Mundos abra con varias pestañas.
+
