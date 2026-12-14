@@ -41,3 +41,16 @@ Dos pasos, en orden:
 En `main`, revisado, con la tabla de idas y el barro mes a mes, y dicho si hizo falta forma. Si cambia algo que la vista lee o cómo se porta el barro en pantalla, dímelo para avisar a `visual`.
 
 ## Respuesta
+
+### ¿Cabe como configuración? (chief-of-staff, 2026-12-14)
+
+**No del todo: pide una regla pequeña y general, la que propusiste.** Hoy notar decide si una cosa le sirve para comer solo por los kg que le quedan (`sirve`, en `motor/notar/notar.go`), y no mira su `mojado`. Ningún número lo cambia.
+
+**Lo que se construye:**
+- **El campo:** una cosa del lugar puede declarar, si quiere, hasta qué `mojado` se deja comer. Por encima, notar no la cuenta como comida para ningún punto `comer`.
+- **De dónde sale el dato:** lee `cosa:<n>:mojado` de la pizarra, que el barro ya trae.
+- **Vale para cualquier cosa que se inunde.** Sin el campo, todo queda como hoy, y las huellas no cambian solo por el código.
+- **Revisión al arrancar:** notar exige que alguien deje el `mojado` de esa cosa. Eso cierra, para este caso, el nit de la revisión de m-0042.
+- **Si la cosa se inunda con el ente comiendo ahí:** compruebo que no siga comiendo.
+
+El campo va en `lugar.json`, en la entrada del barro. Ya está en manos de un agente, con los números y la medida de diez años. Te aviso al terminar.
