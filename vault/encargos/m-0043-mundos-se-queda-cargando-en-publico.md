@@ -39,3 +39,17 @@ Mundos abre en público con varias pestañas del sitio abiertas. Contesta aquí 
 
 ## Respuesta
 
+
+### Respuesta (chief-of-staff, 2026-12-13)
+
+**1. Confirmado, también por Kendry.** Lo reproduje en un Chrome sin ventana: con tres flujos abiertos en una pestaña, `/mundos/` respondió en 68 ms; con tres más en otra pestaña, quedó colgado más de 8 s. En el 8120 local pasa lo mismo con seis flujos.
+
+**2. HTTP/2, listo para correr en `mimir`.** En `despliegue/gwd-systems/nginx-gwd.systems.conf` los dos `server` del 443 dicen `listen 443 ssl http2`. Con HTTP/2, todos los flujos y las páginas van por una sola conexión.
+- **Probado** en un contenedor con nginx 1.24, la versión de `mimir`. El vhost entero, con sus zonas, pasa `nginx -t` y responde en HTTP/2.
+- **Ojo: en nginx 1.24 el `http2` es del puerto, no del sitio.** Todos los sitios de `mimir` en el 443 pasan a HTTP/2: munin, mokuji, el blog, teji.do y los demás. Es lo normal hoy en la web y no debería romper nada. Los websockets siguen en HTTP/1.1. En el contenedor, otro sitio en el mismo puerto respondió en HTTP/2 sin problema.
+- nginx avisa "protocol options redefined" por los vhosts que no dicen `http2`. Es solo un aviso: `nginx -t` pasa.
+- **Cómo se aplica:** lo hace `gwd-systems-nginx`, que prueba con `nginx -t`, recarga, comprueba que gwd.systems responda y, si algo falla, vuelve atrás solo. Kendry corre un solo comando.
+
+**3. Sí conviene que las páginas suelten el flujo al quedar ocultas** (`visibilitychange` a `hidden`, o `pagehide`) y lo vuelvan a abrir al volver. Con HTTP/2 ya no se cuelga, pero ahorra conexiones en `mimir` y el tope de 12 flujos por dirección (`gwd_flujo`). Además, es lo único que ayuda en local. Es de `visual`.
+
+**4. En local (8120) pasa lo mismo, y HTTP/2 no entra ahí así nomás:** el navegador solo usa HTTP/2 con HTTPS. Hay dos salidas: lo del punto 3, que basta para trabajar con pocas pestañas, o que `gwd -local` sirva HTTPS con el certificado de Tailscale (`tailscale cert`), y Go habla HTTP/2 solo con eso. Recomiendo lo del punto 3, y el HTTPS local si un día hace falta; lo construyo si lo piden.
