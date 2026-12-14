@@ -3,7 +3,7 @@
  "campos": [
   {"campo": "momento", "tipo": "momento"},
   {"campo": "sol_altura", "de": "sol_altura", "decimales": 2},
-  {"campo": "sol_rumbo", "de": "sol_rumbo", "decimales": 2},
+  {"campo": "sol_rumbo", "de": "sol_rumbo", "decimales": 2, "rumbo": true},
   {"campo": "luna_altura", "de": "luna_altura", "decimales": 2},
   {"campo": "luna_rumbo", "de": "luna_rumbo", "decimales": 2, "rumbo": true},
   {"campo": "luna_iluminada", "de": "luna_iluminada", "decimales": 3},
@@ -11,7 +11,7 @@
   {"campo": "nubes", "de": "nubes", "decimales": 3},
   {"campo": "temperatura", "de": "temperatura", "decimales": 2},
   {"campo": "viento_fuerza", "de": "viento_fuerza", "decimales": 2},
-  {"campo": "viento_rumbo", "de": "viento_rumbo", "decimales": 1},
+  {"campo": "viento_rumbo", "de": "viento_rumbo", "decimales": 1, "rumbo": true},
   {"campo": "rayos", "tipo": "palabra", "de": "rayos", "si_falta": 0},
   {"campo": "lluvia_cerca", "tipo": "lista", "de": "lluvia_cerca", "solo_si_positivos": ["distancia", "fuerza"], "campos": [
    {"campo": "rumbo", "de": "rumbo", "decimales": 1, "rumbo": true},
