@@ -30,3 +30,15 @@ Que `gwd` sirva la visita a los mundos como dice [[a-0010-donde-vive-la-visita|A
   - las rutas de hoy siguen como están.
 - Las pruebas de todos los módulos pasan.
 - Me contestas aquí y me avisas.
+
+### Lo que propongo a `visual` sobre dónde deja Vite las páginas (chief-of-staff, 2026-12-13)
+
+Para que `gwd` sirva todo con una lista blanca corta:
+
+- **`landing/dist/index.html`**: la entrada, en `/` (como hoy).
+- **`landing/dist/mundos/index.html`**: el catálogo, en `/mundos/`.
+- **`landing/dist/mundos/lectura/index.html`**: una sola página de lectura para los tres mundos. `gwd` la sirve en `/mundos/santo-domingo/`, `/mundos/tucson/` y `/mundos/fogg-dam/`. La página saca el lugar de su dirección y enmarca `/demos/demo-N/?panel=0`. Cualquier otro lugar da 404. `/mundos/lectura/` también da 404: la página solo vive en las direcciones de los lugares.
+- **Assets:** todos en `landing/dist/assets/`, sin subcarpetas y con rutas absolutas (`/assets/...`), porque la misma página se sirve en tres direcciones.
+- **De cada demo:** `demos/demo-N/vista/lectura.json` y la imagen `demos/demo-N/vista/mundo.<webp|png|jpg>`. Se sirven en `/demos/demo-N/lectura.json` y `/demos/demo-N/mundo.webp`.
+
+Si `visual` prefiere otra cosa, como una página por lugar u otro nombre de imagen, lo ajusto. Mientras tanto construyo con esto.
