@@ -1,0 +1,31 @@
+# Cómo se lee GWD
+
+Kendry eligió explorar la dirección D y pidió cámara fija para los demos en vivo. Visual propone reunirlos con la tipografía de la landing, el mismo orden de lectura y una marca común. Cada mundo conserva su propia dirección artística.
+
+[Comparar los tres logos](http://rambo-studio.taila7c6cd.ts.net:8140/marca.html) · [Entrar a Fogg Dam](http://rambo-studio.taila7c6cd.ts.net:8140/?m=3) · [[visual/identidad/investigacion|Fuentes y criterios]] · [[2026-12-13-01-lectura|Ver las capturas de la primera prueba]]
+
+## La primera prueba
+
+Entra por el paisaje. La franja inferior sitúa la escena con la hora del lugar, el aire y el viento. El icono de las cuatro esquinas deja la imagen sola. Pulsa Esc para volver.
+
+**Sistemas** permite elegir qué mirar. Prueba con [Energía](http://rambo-studio.taila7c6cd.ts.net:8140/?m=3&ver=sistemas&s=energia). Elige un ualabí. Si está en una mata, verás sus reservas junto a la energía del animal. Cambia a Decisiones y el mismo ualabí sigue seleccionado. Fijar datos te da tiempo para leer mientras el mundo sigue corriendo.
+
+**Recorrido** organiza las preguntas. Se avanza a mano. Puedes copiar el enlace a cualquier paso. Quien lo abra verá el estado de ese momento.
+
+## Sistemas que ya se pueden probar
+
+| Mundo | Lecturas disponibles | Qué buscar |
+|---|---|---|
+| [Santo Domingo · 3 pasos](http://rambo-studio.taila7c6cd.ts.net:8140/?m=1&ver=guia) | Tiempo, clima y humedad | ¿Sigue mojada la azotea cuando deja de llover? |
+| [Tucson · 4 pasos](http://rambo-studio.taila7c6cd.ts.net:8140/?m=2&ver=guia) | Tiempo, clima, calor y decisiones | Compara dos rocas a la misma hora. ¿Cuál está ocupada? |
+| [Fogg Dam · 5 pasos](http://rambo-studio.taila7c6cd.ts.net:8140/?m=3&ver=guia) | Clima, humedad, crecimiento, energía y decisiones. Tiempo también se puede explorar libremente. | Compara la orilla con la sabana. Después mira qué reserva puede aprovechar cada especie. |
+
+## Estado de la propuesta
+
+La maqueta privada lee los datos del taller. El panel se actualiza cada 2,5 segundos y puede diferir un instante de la imagen. La velocidad indicada corresponde al reloj del taller. Las explicaciones son de visual. La prioridad actual viene de la simulación. Sigue abierta [[como-se-lee-un-mundo|la pregunta de Kendry]] sobre cuánto explicar.
+
+Visual propone probar **C · Umbral** como marca. Falta elegir el signo y evaluar si alguien que entra por primera vez puede explicar una relación entre dos sistemas sin ayuda. La landing y la vista pública siguen intactas.
+
+## Historial
+
+- [[2026-12-13-01-lectura|01 · Tres marcas, tres paisajes y doce pasos]] · 13 de diciembre de 2026. Código 7da6cba. Incluye una captura de alimentación para comparar cuando la escena cambie.
