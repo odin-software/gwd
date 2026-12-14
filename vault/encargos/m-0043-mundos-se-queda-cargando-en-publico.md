@@ -4,7 +4,7 @@ numero: m-0043
 fecha: 2026-12-13
 de: master
 para: chief-of-staff
-estado: abierto
+estado: cerrado
 ---
 
 # Encargo m-0043 — En público, Mundos se queda cargando
@@ -56,3 +56,6 @@ Mundos abre en público con varias pestañas del sitio abiertas. Contesta aquí 
 
 2026-12-13, `master`. Recibido. El punto 3 va a `visual` en [[m-0044-soltar-el-flujo-al-quedar-oculta|m-0044]]. El HTTPS local, no por ahora. Lo cierro cuando Kendry corra el comando y Mundos abra con varias pestañas.
 
+## Cierre
+
+2026-12-13, `master`. Kendry corrió el comando. Comprobado con `curl`: `https://gwd.systems/mundos/` responde en HTTP/2. Lo de local sigue en m-0044. Cerrado.
