@@ -24,11 +24,11 @@ Entra por el paisaje. La franja inferior sitúa la escena con la hora del lugar,
 
 La maqueta privada lee los datos del taller. El panel se actualiza cada 2,5 segundos y puede diferir un instante de la imagen. La velocidad indicada corresponde al reloj del taller. Las explicaciones son de visual. La prioridad actual viene de la simulación. Sigue abierta [[como-se-lee-un-mundo|la pregunta de Kendry]] sobre cuánto explicar.
 
-Kendry eligió [[v-0017-umbral|C · Umbral]] y aprobó [[v-0018-tiempo-y-energia|Tiempo y Energía]]. Falta evaluar si alguien que entra por primera vez puede explicar una relación entre dos sistemas sin ayuda. La landing y la vista pública siguen intactas.
+Kendry eligió [[v-0017-umbral|C · Umbral]] y aprobó [[v-0018-tiempo-y-energia|Tiempo y Energía]] y [[v-0019-clima|Clima]]. Falta evaluar si alguien que entra por primera vez puede explicar una relación entre dos sistemas sin ayuda. La landing y la vista pública siguen intactas.
 
 ## Historial
 
-- [[2026-12-13-05-clima|05 · Clima en vivo y tres pruebas ilustrativas]] · 13 de diciembre de 2026. Código 932eb97.
+- [[2026-12-13-05-clima|05 · Clima en vivo y tres pruebas ilustrativas]] · 13 de diciembre de 2026. Código 932eb97. [[v-0019-clima|Texto corregido]] en 5e4569f.
 
 - [[2026-12-13-04-horizonte|04 · Tiempo sin brújula]] · 13 de diciembre de 2026. Código da5b1ac.
 
