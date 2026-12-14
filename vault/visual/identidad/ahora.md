@@ -28,6 +28,8 @@ Kendry eligió [[v-0017-umbral|C · Umbral]] y aprobó [[v-0018-tiempo-y-energia
 
 ## Historial
 
+- [[2026-12-13-05-clima|05 · Clima en vivo y tres pruebas ilustrativas]] · 13 de diciembre de 2026. Código 932eb97.
+
 - [[2026-12-13-04-horizonte|04 · Tiempo sin brújula]] · 13 de diciembre de 2026. Código da5b1ac.
 
 - [[2026-12-13-03-cielo-y-energia|03 · El cielo y la energía]] · 13 de diciembre de 2026. Código d9256fc.
