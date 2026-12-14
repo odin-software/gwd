@@ -22,6 +22,10 @@ Kendry, recién publicado `1f7d425`: "en prod como que se queda pending cuando l
 
 En HTTP/1.1 el navegador abre como mucho seis conexiones por sitio, **sumando todas las pestañas**. Cada `flujo` ocupa una para siempre. La portada abre dos; cada mundo abierto, una más. Con unas pocas pestañas de gwd.systems abiertas se llenan las seis, y lo siguiente que se pida, como el documento de Mundos, espera sin fin. Es el límite conocido de EventSource sin HTTP/2. Encaja también con la demora al abrir Mundos que `visual` anotó en local sin encontrarle causa (bitácora de `visual` del 13; la maqueta iba por HTTP/1.1).
 
+## Confirmado por Kendry
+
+2026-12-13: "efectivamente era algo asi, porque cerre las otras pestañas que tenia y funciono". El punto 1 de abajo ya no hace falta; quedan el 2, el 3 y el 4.
+
 ## Qué se pide
 
 1. **Confirmar o descartar** la hipótesis: reproducirlo en un navegador con varias pestañas del sitio.
