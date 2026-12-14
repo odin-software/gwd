@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GWD · Mundos para mirar</title><link rel="icon" href="c.svg"><link rel="stylesheet" href="estilo.css"></head>
+<body>
+<header>
+<a class="marca" id="marca" href="marca.html" aria-label="GWD, explorar las marcas"><img id="signo" alt="" src="c.svg">GWD</a>
+<nav aria-label="Lugares"><a href="?m=1">Santo Domingo</a><a href="?m=2">Tucson</a><a href="?m=3">Fogg Dam</a></nav>
+<div class="esquina"><span class="mono" id="estado">Conectando</span><button id="limpio" aria-label="Solo paisaje" title="Solo paisaje · Esc para volver"><svg viewBox="0 0 24 24"><path d="M3 9V3H9M15 3H21V9M3 15V21H9M15 21H21V15"/></svg></button></div>
+</header>
+<main>
+<section id="cuadro" aria-label="Vista fija">
+<iframe title="Escena en vivo" tabindex="-1" inert></iframe><span id="carga">Abriendo el mundo…</span>
+<div id="puntos"></div>
+<button id="volver" hidden>← Volver</button>
+</section>
+<aside hidden>
+<div class="barra"><span id="tipo" class="mono"></span><button id="cerrar" title="Cerrar" aria-label="Cerrar">×</button></div>
+<div id="hoja">
+<div id="eleccion"><label for="sistema" class="mono">Sistema</label><select id="sistema"></select></div>
+<div id="pasos"></div><h2 id="titulo"></h2>
+<p id="texto"></p>
+<div id="objetos"><select id="objeto" aria-label="Qué observar"></select></div>
+<div id="ficha"></div>
+<div id="nota"></div>
+</div>
+<div class="piePanel">
+<button id="previo">← Atrás</button><button id="sigue">Siguiente →</button>
+</div>
+</aside>
+</main>
+<footer>
+<div class="lugar"><div id="pais" class="mono"></div><h1></h1></div>
+<div id="datos"></div>
+<div id="acciones">
+<button id="explora"><svg viewBox="0 0 24 24"><path d="M3 6.5 12 2l9 4.5-9 4.6zM3 12l9 4.6 9-4.6M3 17.5l9 4.5 9-4.5"/></svg>Sistemas</button>
+<button id="guia">Recorrido <span>↗</span></button>
+</div>
+</footer>
+<script type="module" src="lectura.js"></script></body></html>
