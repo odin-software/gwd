@@ -11,3 +11,14 @@
 ## 3. a-0016 en main
 
 `visual` dejó la visita en `main` (a92507e y 98bda30). Las tres vistas tienen `window.vista.lectura`, la maqueta y su servidor se fueron, y el panel no consulta `estado`. Cerré a-0016 y agregué la visita a la foto de cómo está todo hoy. Con esto, A-0010 queda hecha, sin publicar.
+
+## 4. Lo que quedaba flojo (A-0011)
+
+Kendry: "lo que queda flojo, trabajémoslo". Revisé cada punto contra el código:
+- **Los servidores de demo:** los tres repiten lo mismo, en unas 1400 líneas.
+- **Los días caros del Demo 2:** ya nadie los pide.
+- **three.js:** va en 0.170 por CDN en las vistas y en 0.187 en la landing.
+- **Los lugares:** están escritos dos veces.
+- **A-0003:** quedaban dos pendientes chicos.
+
+Lo decidí todo en A-0011 y mandé a-0018 a `chief-of-staff` y a-0019 a `visual`. Que un mundo sea solo su configuración va aparte, como propuesta. Medir en `mimir` espera al push.

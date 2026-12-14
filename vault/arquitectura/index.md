@@ -35,10 +35,11 @@ Las de esta sesión van en `decisiones/`, numeradas `a-NNNN`.
 - [[a-0008-un-servidor-de-gwd|A-0008 — Un servidor de GWD]] — 2026-12-11, aprobada por Kendry (D-0034). Un solo `gwd` sirve la landing y los demos vivos; `-local` para meterles la mano y recarga al guardar; el mismo en `mimir`. Reemplaza A-0005, A-0007 y los puntos 1 a 3 de A-0006. Encargos [[a-0011-el-servidor-gwd|a-0011]] (`chief-of-staff`) y [[a-0012-las-vistas-y-la-landing-en-gwd|a-0012]] (`visual`).
 - [[a-0009-la-memoria-de-un-mundo|A-0009 — La memoria de un mundo]] — 2026-12-12, aprobada por Kendry (m-0027). Se recalcula lo que sale del instante y se guarda lo demás, por nombre; el rato apagado se vive; un número nuevo no borra la memoria; los demos 1 y 2 no cambian.
 - [[a-0010-donde-vive-la-visita|A-0010 — Dónde vive la visita a los mundos]] — 2026-12-13, aprobada por Kendry (m-0038). Lo común en `landing/` y lo de cada mundo con su demo; la lectura en `/mundos/<lugar>/`, que enmarca la vista; el panel lee de la vista, sin consultar. Encargos [[a-0016-la-visita-en-el-sitio|a-0016]] (`visual`) y [[a-0017-las-rutas-de-la-visita|a-0017]] (`chief-of-staff`).
+- [[a-0011-lo-flojo-de-diciembre|A-0011 — Lo que quedaba flojo]] — 2026-12-13, de `arquitecto`. Un servidor de demo en el motor; el Demo 2 sin días enteros; una sola three.js servida por `gwd`; los lugares escritos una vez; se cierran los pendientes de A-0003. Encargos [[a-0018-un-servidor-de-demo-en-el-motor|a-0018]] y [[a-0019-una-sola-three-js|a-0019]].
 
 ## Para mirar más adelante
 
-- **Los lugares están escritos dos veces:** en `var lugares` de `servidor/gwd.go` y en las páginas de la visita. Un mundo nuevo obliga a tocar los dos. Si molesta, `gwd` puede servir la lista y las páginas leerla. Salió de a-0017 (2026-12-13).
+- **Los lugares están escritos dos veces:** se arregla con A-0011 (a-0018 y a-0019).
 - **Lo que no cupo del invierno de Tucson** ([[m-0021-el-ano-entero-de-tucson|m-0021]], 2026-12-11) es forma y lo deciden `master` y Kendry. Toca la arquitectura en dos casos: un desvío del día por época sería una curva (escalón 2 de D-0030), un cambio chico en `motor/clima` que vale para todos los mundos; la nieve sería la primera variante de verdad, y con ella se construye el mecanismo de [[a-0001-como-se-enchufa-una-variante|A-0001]].
 
 
