@@ -47,6 +47,7 @@ El nombre es provisional. La idea completa, en palabras de Kendry, está en [[vi
 - [[m-0015-el-vault-en-el-celular|Encargo m-0015 — Ver el vault desde el celular]] — de `master` para `chief-of-staff`. Cerrado: [[lector-del-vault|El lector del vault]], en http://rambo-studio.taila7c6cd.ts.net:8125/.
 - [[v-0007-el-lugar-del-demo-3-al-contrato|Encargo v-0007 — El lugar del Demo 3, al archivo del contrato]] — de `visual` para `master`. Respondido: el archivo está en el contrato.
 - [[m-0032-construir-el-demo-3|Encargo m-0032 — Construir la simulación del Demo 3]] — de `master` para `chief-of-staff`. Cerrado: [[demo-03-simulacion|La simulación del Demo 3]], en `/demos/demo-3/`.
+- [[m-0045-el-barro-se-come-cuando-baja-el-agua|Encargo m-0045 — El barro se come cuando baja el agua]] — de `master` para `chief-of-staff`. Abierto.
 - [[m-0044-soltar-el-flujo-al-quedar-oculta|Encargo m-0044 — Que cada página suelte su flujo cuando no se mira]] — de `master` para `visual`. Cerrado: en `main`, sin push.
 - [[m-0043-mundos-se-queda-cargando-en-publico|Encargo m-0043 — En público, Mundos se queda cargando]] — de `master` para `chief-of-staff`. Cerrado: gwd.systems va por HTTP/2.
 - [[m-0042-los-bulbos-del-ganso|Encargo m-0042 — Los bulbos del ganso]] — de `master` para `chief-of-staff`. Cerrado: en `main`, contrato del Demo 3 en versión 3; el ganso pasa de 9,4 idas al año a 1,3.
@@ -149,6 +150,7 @@ El nombre es provisional. La idea completa, en palabras de Kendry, está en [[vi
 - [[d-0049-entre-iguales-gana-lo-mas-cercano|D-0049 — Entre sitios que valen lo mismo, gana el más cercano]]
 - [[d-0050-la-prioridad-se-muestra-en-publico|D-0050 — La prioridad de cada ente se muestra en público]]
 - [[d-0051-los-bulbos-del-ganso|D-0051 — El ganso tiene su comida de seca: los bulbos del barro]]
+- [[d-0052-el-barro-se-come-cuando-baja-el-agua|D-0052 — El barro se come cuando baja el agua]]
 
 ## Preguntas abiertas
 

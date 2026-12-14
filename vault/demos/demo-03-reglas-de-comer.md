@@ -149,7 +149,7 @@ Lo que estos números dan, en cuenta gruesa: con verde, una hembra saca 4,1 MJ a
 
 **Cambio del 14 de diciembre de 2026: los bulbos** ([[d-0051-los-bulbos-del-ganso|D-0051]], encargo [[m-0042-los-bulbos-del-ganso|m-0042]]). Hay un barro de 60 m² junto al agua, con hasta 45 kg de bulbos (0,75 kg por m²; crece 30 g por m² al día mientras esté mojado, número sin fuente). Solo el ganso los come. Medido en diez años: el ganso pasa de 9,4 idas al año a 1,3, y de 141 días fuera a unos 20. El barro se acaba entre fines de septiembre y principios de noviembre, y entonces se va; vuelve con las primeras lluvias. Los ualabíes quedan casi igual, algo mejor en junio y julio.
 
-**Queda abierto:** el ganso come del barro todo el año y ya no toca el pasto, ni en las lluvias. El de verdad come pasto y semillas mientras llueve y pasa a los bulbos en la seca.
+**Queda abierto:** el ganso come del barro todo el año y ya no toca el pasto, ni en las lluvias. El de verdad come pasto y semillas mientras llueve y pasa a los bulbos en la seca. Decidido el arreglo en [[d-0052-el-barro-se-come-cuando-baja-el-agua|D-0052]]: el barro solo se come cuando baja el agua; lo construye m-0045.
 
 **Simplificaciones, a propósito:** el ganso de verdad vive en la seca de bulbos que saca del barro, y antes de irse come pasto maduro que le rinde poco. Aquí, desde el 14 de diciembre, tiene los bulbos, pero los come todo el año. El ualabí de verdad amplía la dieta a ramas, raíces y frutos. Aquí solo tiene lo seco.
 

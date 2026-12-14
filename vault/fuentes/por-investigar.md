@@ -133,3 +133,4 @@ De [[el-cielo-de-noche-en-santo-domingo|El cielo de noche en Santo Domingo]].
 - Que calcular el calor del cuerpo como el de una cosa sirva para un animal de sangre caliente (contrato del Demo 3).
 - Que Astra 6.3, en Codex, sea mejor que Opus para el trabajo visual. Lo trae Kendry ("entiendo"); la prueba de D-0047 es la verificación.
 - Cuántos bulbos de juncia (*Eleocharis dulcis*) hay por m² en el barro de la llanura, y cuánta energía dan. El barro del Demo 3 usa de 0,58 a 0,75 kg por m², sacado de lo que necesitan dos gansos, no de una medida (D-0051).
+- Que el ganso solo alcance los bulbos cuando la llanura se seca, y no mientras está inundada. De memoria de Claude; sostiene D-0052.
