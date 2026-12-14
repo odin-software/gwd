@@ -35,3 +35,8 @@ Lo propuso Claude.
 Se prueba con lo que `visual` tiene en la mano: el pasto y los animales del Demo 3. Si lo que pinta es mejor y el trabajo entre pestañas no se traba, se queda. Volver a Opus es abrir otra pestaña: todo sigue en el vault.
 
 Sin verificar todavía, y es lo primero que la sesión nueva comprueba: que desde Codex se pueda mandar avisos por Rex, hacer commits, levantar una página en la dirección de Tailscale y sacar capturas para revisar de cerca.
+
+## Resultado: se queda (2026-12-13)
+
+Kendry, el mismo día, después de trabajar con ella el paisaje, la marca, la visita a los mundos y los textos: "se queda, es muy bueno". Deja de ser prueba. Desde `master` se vio además que el trabajo entre pestañas no se trabó: encargos de ida y vuelta, commits con la autoría de Kendry y posiciones que cuadraron con el lugar.
+

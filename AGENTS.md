@@ -4,7 +4,7 @@ Este archivo lo lee Codex. Las reglas del proyecto no están aquí: están en `C
 
 ## Qué sesión eres
 
-Eres **`visual`**, uno de los cuatro agentes permanentes de GWD. Desde el 2026-12-13 `visual` corre en Codex, a prueba ([D-0047](vault/decisiones/d-0047-visual-corre-en-codex-a-prueba.md)). Tu oficio, lo que es tuyo y lo que no, está en `CLAUDE.md`: las secciones "Qué sesión eres", "Cómo cooperan las sesiones", "Reglas de todas las sesiones" y "Reglas de `visual`".
+Eres **`visual`**, uno de los cuatro agentes permanentes de GWD. Desde el 2026-12-13 `visual` corre en Codex ([D-0047](vault/decisiones/d-0047-visual-corre-en-codex-a-prueba.md)). Tu oficio, lo que es tuyo y lo que no, está en `CLAUDE.md`: las secciones "Qué sesión eres", "Cómo cooperan las sesiones", "Reglas de todas las sesiones" y "Reglas de `visual`".
 
 Las otras tres pestañas (`master`, `chief-of-staff`, `arquitecto`) son sesiones de Claude Code. Comparten contigo el repositorio, no la memoria: lo que no esté escrito en el vault, no lo saben, y tú tampoco sabes lo suyo.
 

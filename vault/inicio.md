@@ -142,7 +142,7 @@ El nombre es provisional. La idea completa, en palabras de Kendry, está en [[vi
 - [[d-0044-el-rincon-es-el-borde-de-fogg-dam|D-0044 — El rincón del Demo 3 es el borde de Fogg Dam]]
 - [[d-0045-el-cielo-de-noche|D-0045 — El cielo de noche: lo real se calcula, los satélites son verosímiles]]
 - [[d-0046-el-rincon-del-demo-3-mide-40-metros|D-0046 — El rincón del Demo 3 mide unos 40 m]]
-- [[d-0047-visual-corre-en-codex-a-prueba|D-0047 — `visual` corre en Codex, a prueba]]
+- [[d-0047-visual-corre-en-codex-a-prueba|D-0047 — `visual` corre en Codex (era a prueba; se queda)]]
 - [[d-0048-la-sombra-que-se-ve-y-el-sitio-al-que-se-va|D-0048 — La sombra que se ve y el sitio al que se va]]
 - [[d-0049-entre-iguales-gana-lo-mas-cercano|D-0049 — Entre sitios que valen lo mismo, gana el más cercano]]
 - [[d-0050-la-prioridad-se-muestra-en-publico|D-0050 — La prioridad de cada ente se muestra en público]]
