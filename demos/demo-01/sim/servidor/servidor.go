@@ -1,24 +1,22 @@
-// Package servidor deja ver el mundo del Demo 1 por HTTP: los datos del contrato, un flujo que
-// los empuja, las órdenes del taller (solo en local) y un día entero en el mismo formato del día
-// de ejemplo. gwd (servidor/ en la raíz) lo monta en /demos/demo-1/ y pone la guardia y los
-// archivos de la vista. Ver LEEME.md.
+// Package servidor deja ver el mundo del Demo 1 por HTTP con el servidor del motor
+// (motor/servir): los datos del contrato, un flujo que los empuja, las órdenes del taller (solo
+// en local) y, propio de este demo, un día entero en el mismo formato del día de ejemplo. gwd
+// (servidor/ en la raíz) lo monta en /demos/demo-1/ y pone la guardia y los archivos de la vista.
+// Ver LEEME.md.
 package servidor
 
 import (
-	"encoding/json"
 	"fmt"
-	"io"
 	"math"
-	"mime"
 	"net/http"
 	"strconv"
 	"strings"
-	"sync"
 	"time"
 
 	"gwd/motor/clima"
 	"gwd/motor/comun"
 	"gwd/motor/mundo"
+	"gwd/motor/servir"
 	"gwd/motor/taller"
 )
 
@@ -28,34 +26,22 @@ type Reloj = taller.Reloj
 // NuevoReloj arranca a la hora real, a ritmo 1.
 func NuevoReloj(ahora func() time.Time) *Reloj { return taller.NuevoReloj(ahora) }
 
-// Servidor atiende la vista.
+// Servidor atiende la vista: el del motor, con los datos de este contrato y los días enteros.
 type Servidor struct {
+	*servir.Servidor[Datos]
 	mundo *mundo.Mundo
-	reloj *Reloj
-
-	mu     sync.Mutex
-	avisos map[chan struct{}]bool
 }
 
 // Nuevo arma el servidor.
 func Nuevo(m *mundo.Mundo, r *Reloj) *Servidor {
-	return &Servidor{mundo: m, reloj: r, avisos: map[chan struct{}]bool{}}
+	s := &Servidor{Servidor: servir.Nuevo(m.En, m.Tiempo.Zona(), r, DatosDe), mundo: m}
+	s.Ruta("GET /dia", s.dia)
+	s.Ruta("GET /dia-cerca", s.diaCerca)
+	return s
 }
 
-// Manejador da las rutas de los datos. POST /orden existe solo con conOrden (gwd -local); sin
-// él, esa ruta da 404.
-func (s *Servidor) Manejador(conOrden bool) http.Handler {
-	mux := http.NewServeMux()
-	mux.HandleFunc("GET /estado", s.estado)
-	mux.HandleFunc("GET /flujo", s.flujo)
-	if conOrden {
-		mux.HandleFunc("POST /orden", s.orden)
-		mux.HandleFunc("OPTIONS /orden", func(w http.ResponseWriter, r *http.Request) { w.WriteHeader(http.StatusNoContent) })
-	}
-	mux.HandleFunc("GET /dia", s.dia)
-	mux.HandleFunc("GET /dia-cerca", s.diaCerca)
-	return mux
-}
+// Respuesta es lo que dan /estado, /flujo y /orden.
+type Respuesta = servir.Respuesta[Datos]
 
 // ---- Lo que viaja -----------------------------------------------------------------------
 
@@ -83,20 +69,6 @@ type Cercano struct {
 	Rumbo     float64 `json:"rumbo"`
 	Distancia float64 `json:"distancia"`
 	Fuerza    float64 `json:"fuerza"`
-}
-
-// RelojJSON dice cómo está el reloj del taller.
-type RelojJSON struct {
-	Pausado       bool    `json:"pausado"`
-	Ritmo         float64 `json:"ritmo"`
-	MomentoExacto string  `json:"momento_exacto"`
-	InstanteMs    int64   `json:"instante_ms"`
-}
-
-// Respuesta es lo que dan /estado, /flujo y /orden.
-type Respuesta struct {
-	Datos Datos     `json:"datos"`
-	Reloj RelojJSON `json:"reloj"`
 }
 
 var potencias = [...]float64{1, 10, 100, 1000, 10000}
@@ -149,142 +121,6 @@ func DatosDe(p *comun.Pizarra) Datos {
 		d.LluviaCerca = append(d.LluviaCerca, c)
 	}
 	return d
-}
-
-func (s *Servidor) respuesta() Respuesta {
-	inst, ritmo, pausado := s.reloj.Estado()
-	p := s.mundo.En(inst)
-	return Respuesta{
-		Datos: DatosDe(p),
-		Reloj: RelojJSON{
-			Pausado: pausado, Ritmo: ritmo, InstanteMs: inst,
-			MomentoExacto: p.Momento.Format("2006-01-02T15:04:05.000"),
-		},
-	}
-}
-
-// ---- Rutas -------------------------------------------------------------------------------
-
-func (s *Servidor) estado(w http.ResponseWriter, r *http.Request) {
-	taller.EscribirJSON(w, http.StatusOK, s.respuesta())
-}
-
-// flujo empuja la respuesta cada tanto (Server-Sent Events), y enseguida después de cada orden.
-func (s *Servidor) flujo(w http.ResponseWriter, r *http.Request) {
-	fl, ok := w.(http.Flusher)
-	if !ok {
-		taller.ErrorJSON(w, http.StatusInternalServerError, "este servidor no puede empujar")
-		return
-	}
-	cada := 1000
-	if c := r.URL.Query().Get("cada"); c != "" {
-		n, err := strconv.Atoi(c)
-		if err != nil || n < 100 || n > 60000 {
-			taller.ErrorJSON(w, http.StatusBadRequest, "cada va en milisegundos, de 100 a 60000")
-			return
-		}
-		cada = n
-	}
-	w.Header().Set("Content-Type", "text/event-stream")
-	w.Header().Set("Cache-Control", "no-store")
-	w.Header().Set("Connection", "keep-alive")
-
-	aviso := make(chan struct{}, 1)
-	s.mu.Lock()
-	s.avisos[aviso] = true
-	s.mu.Unlock()
-	defer func() {
-		s.mu.Lock()
-		delete(s.avisos, aviso)
-		s.mu.Unlock()
-	}()
-
-	t := time.NewTicker(time.Duration(cada) * time.Millisecond)
-	defer t.Stop()
-	for {
-		b, _ := json.Marshal(s.respuesta())
-		if _, err := fmt.Fprintf(w, "data: %s\n\n", b); err != nil {
-			return
-		}
-		fl.Flush()
-		select {
-		case <-r.Context().Done():
-			return
-		case <-t.C:
-		case <-aviso:
-		}
-	}
-}
-
-func (s *Servidor) avisar() {
-	s.mu.Lock()
-	defer s.mu.Unlock()
-	for c := range s.avisos {
-		select {
-		case c <- struct{}{}:
-		default:
-		}
-	}
-}
-
-// Orden es lo que manda la vista a /orden.
-type Orden struct {
-	Orden   string  `json:"orden"`
-	Valor   float64 `json:"valor,omitempty"`
-	Momento string  `json:"momento,omitempty"`
-}
-
-func (s *Servidor) orden(w http.ResponseWriter, r *http.Request) {
-	// Solo JSON: un formulario de otra página no puede mandar este tipo sin pedir permiso antes.
-	if tipo, _, err := mime.ParseMediaType(r.Header.Get("Content-Type")); err != nil || tipo != "application/json" {
-		taller.ErrorJSON(w, http.StatusUnsupportedMediaType, "la orden va en JSON, con Content-Type: application/json")
-		return
-	}
-	var o Orden
-	d := json.NewDecoder(http.MaxBytesReader(w, r.Body, 4096))
-	d.DisallowUnknownFields()
-	if err := d.Decode(&o); err != nil {
-		taller.ErrorJSON(w, http.StatusBadRequest, "la orden no se entiende: "+err.Error())
-		return
-	}
-	if _, err := d.Token(); err != io.EOF {
-		taller.ErrorJSON(w, http.StatusBadRequest, "después de la orden no va nada más")
-		return
-	}
-	switch o.Orden {
-	case "pausar":
-		s.reloj.Pausar()
-	case "seguir":
-		s.reloj.Seguir()
-	case "ritmo":
-		if err := s.reloj.Ritmo(o.Valor); err != nil {
-			taller.ErrorJSON(w, http.StatusBadRequest, err.Error())
-			return
-		}
-	case "ir_a":
-		t, err := s.leerMomento(o.Momento)
-		if err != nil {
-			taller.ErrorJSON(w, http.StatusBadRequest, err.Error())
-			return
-		}
-		s.reloj.IrA(t.UnixMilli())
-	default:
-		taller.ErrorJSON(w, http.StatusBadRequest, "órdenes que hay: pausar, seguir, ritmo, ir_a")
-		return
-	}
-	s.avisar()
-	taller.EscribirJSON(w, http.StatusOK, s.respuesta())
-}
-
-// leerMomento lee una fecha y hora del lugar: "2026-08-15T15:40", con segundos o sin hora.
-func (s *Servidor) leerMomento(texto string) (time.Time, error) {
-	zona := s.mundo.Tiempo.Zona()
-	for _, f := range []string{"2006-01-02T15:04", "2006-01-02T15:04:05", "2006-01-02"} {
-		if t, err := time.ParseInLocation(f, strings.TrimSpace(texto), zona); err == nil {
-			return t, nil
-		}
-	}
-	return time.Time{}, fmt.Errorf("momento debe ser como 2026-08-15T15:40")
 }
 
 // diaPedido lee ?fecha=AAAA-MM-DD&paso=minutos.

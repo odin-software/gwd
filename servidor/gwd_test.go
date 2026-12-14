@@ -99,8 +99,7 @@ func TestRutas(t *testing.T) {
 	h := nuevo(t, false)
 	bien := []string{"/", "/assets/index-ab1.js", "/robots.txt", "/demos/demo-1/", "/demos/demo-2/", "/demos/demo-1/main.js",
 		"/demos/demo-1/lugar.json", "/demos/demo-2/lugar.json", "/demos/demo-3/", "/demos/demo-3/lugar.json", "/demos/demo-3/estado", "/motor/vista/cielo.js", "/demos/demo-1/estado", "/demos/demo-2/estado",
-		"/demos/demo-1/dia?fecha=2026-08-15", "/demos/demo-1/dia-cerca?fecha=2026-08-15",
-		"/demos/demo-2/dia-cosas?fecha=2026-01-15", "/demos/demo-2/dia-entes?fecha=2026-01-15"}
+		"/demos/demo-1/dia?fecha=2026-08-15", "/demos/demo-1/dia-cerca?fecha=2026-08-15", "/mundos/lugares.json"}
 	for _, ruta := range bien {
 		if w := pedir(h, "GET", ruta, nil); w.Code != 200 {
 			t.Errorf("%s: %d", ruta, w.Code)
@@ -110,7 +109,11 @@ func TestRutas(t *testing.T) {
 		"/demos/demo-1/servir.sh", "/demos/demo-2/prueba-lagartos.html", "/demos/demo-2/herramientas/lugar.py",
 		"/demos/demo-2/pruebas/cielo/x.png", "/demos/demo-1/contrato/dia-de-ejemplo.csv",
 		"/motor/vista/servir.py", "/motor/go.mod", "/demos/demo-01/sim/config/mojarse.json", "/servidor/go.mod",
-		"/motor/vista/%2e%2e/%2e%2e/CLAUDE.md", "/demos/demo-1/..%2f..%2fCLAUDE.md", "/__gwd/recarga"}
+		"/motor/vista/%2e%2e/%2e%2e/CLAUDE.md", "/demos/demo-1/..%2f..%2fCLAUDE.md", "/__gwd/recarga",
+		// El Demo 2 ya no sirve días enteros (a-0018), tampoco con un paso que en público no vale.
+		"/demos/demo-2/dia?fecha=2026-01-15", "/demos/demo-2/dia-cerca?fecha=2026-01-15",
+		"/demos/demo-2/dia-cosas?fecha=2026-01-15", "/demos/demo-2/dia-entes?fecha=2026-01-15",
+		"/demos/demo-2/dia-entes?fecha=2026-01-15&paso=4", "/demos/demo-3/dia?fecha=2026-01-15&paso=1"}
 	for _, ruta := range mal {
 		if w := pedir(h, "GET", ruta, nil); w.Code != http.StatusNotFound {
 			t.Errorf("%s: %d (esperaba 404)", ruta, w.Code)
@@ -179,6 +182,20 @@ func TestVisita(t *testing.T) {
 	if b := pedir(nuevo(t, true), "GET", "/mundos/tucson/", nil).Body.String(); !strings.Contains(b, scriptLocal) {
 		t.Errorf("lectura en local sin GWD_LOCAL: %s", b)
 	}
+	// La lista de lugares (A-0011, punto 4), como las otras rutas de /mundos/.
+	w := pedir(h, "GET", "/mundos/lugares.json", nil)
+	if w.Code != 200 || w.Body.String() != `[{"lugar":"santo-domingo","demo":1},{"lugar":"tucson","demo":2},{"lugar":"fogg-dam","demo":3}]` {
+		t.Errorf("lugares.json: %d %s", w.Code, w.Body)
+	}
+	if w.Header().Get("Content-Type") != "application/json" || w.Header().Get("Cache-Control") != "no-cache" || w.Header().Get("X-Robots-Tag") == "" {
+		t.Errorf("lugares.json: cabeceras %v", w.Header())
+	}
+	if w := pedir(h, "POST", "/mundos/lugares.json", nil); w.Code != http.StatusMethodNotAllowed {
+		t.Errorf("POST lugares.json: %d", w.Code)
+	}
+	if w := pedir(nuevo(t, true), "GET", "/mundos/lugares.json", nil); w.Header().Get("Cache-Control") != "no-store" {
+		t.Errorf("lugares.json en local: %v", w.Header())
+	}
 	// Cada lugar enmarca un demo que existe.
 	for _, l := range lugares {
 		if w := pedir(h, "GET", "/demos/"+l.Demo+"/lugar.json", nil); w.Code != 200 {
@@ -199,7 +216,7 @@ func TestPublicoNoTieneOrden(t *testing.T) {
 	}
 	// Un día cada minuto es caro: en público el paso más fino es PasoMinimo; en local, 1.
 	for ruta, codigo := range map[string]int{"/demos/demo-1/dia?fecha=2026-08-15&paso=1": 400,
-		"/demos/demo-2/dia-entes?fecha=2026-08-15&paso=4": 400, "/demos/demo-2/dia-entes?fecha=2026-08-15&paso=5": 200,
+		"/demos/demo-1/dia-cerca?fecha=2026-08-15&paso=4": 400, "/demos/demo-1/dia-cerca?fecha=2026-08-15&paso=5": 200,
 		"/demos/demo-1/dia-cerca?fecha=2026-08-15": 200} {
 		if w := pedir(h, "GET", ruta, nil); w.Code != codigo {
 			t.Errorf("%s: %d, esperaba %d", ruta, w.Code, codigo)

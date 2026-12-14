@@ -26,15 +26,16 @@ Con `-local`, a cada HTML se le agrega `<script>window.GWD_LOCAL=true</script>` 
 |---|---|
 | `/` | `landing/dist/index.html`, y `/assets/…` |
 | `/demos/demo-1/` | `demos/demo-01/vista/` (`index.html`, `.js`, `.css`) y los datos: `estado`, `flujo`, `dia`, `dia-cerca`; `lugar.json` es `demos/demo-01/contrato/lugar.json` |
-| `/demos/demo-2/` | `demos/demo-02/vista/` y los datos: los mismos más `dia-cosas`, `dia-entes`; `lugar.json` es `demos/demo-02/contrato/lugar.json` |
+| `/demos/demo-2/` | `demos/demo-02/vista/` y los datos: `estado`, `flujo` (sin días enteros desde a-0018); `lugar.json` es `demos/demo-02/contrato/lugar.json` |
 | `/demos/demo-3/` | `demos/demo-03/vista/` y sus datos; `lugar.json` es `demos/demo-03/contrato/lugar.json` |
 | `/demos/demo-N/lectura.json`, `/demos/demo-N/mundo.{webp,png,jpg}` | De `demos/demo-0N/vista/`, para la visita. Si no están, 404. |
 | `/mundos/` | La visita (A-0010): `landing/dist/mundos/index.html`, el catálogo |
 | `/mundos/<lugar>/` | `landing/dist/mundos/lectura/index.html`, la misma página para `santo-domingo` (Demo 1), `tucson` (Demo 2) y `fogg-dam` (Demo 3); los lugares están en `lugares`, en `gwd.go`. Otro lugar, `/mundos/lectura/` o cualquier subcarpeta: 404. `/mundos` y `/mundos/<lugar>` sin barra van con 301 a su ruta con barra. |
+| `/mundos/lugares.json` | La lista de `lugares` (A-0011, punto 4): `[{"lugar":"santo-domingo","demo":1},…]`, en ese orden, con la caché de las otras rutas de `/mundos/` |
 | `/motor/vista/` | `motor/vista/*.js` |
 | `POST /demos/demo-N/orden` | Solo con `-local`. Sin él, 404. |
 
-Un día entero (`dia`, `dia-cerca`…) sale de a uno por demo, y sin `-local` el `paso` más fino es 5 minutos (`PasoMinimo`): cuesta CPU de verdad. En mimir, nginx además limita por IP (`despliegue/gwd-systems/nginx-gwd-systems-zonas.conf`).
+Las rutas de los datos (`estado`, `flujo`, `orden`) son del servidor de demo del motor (`motor/servir`); cada demo le da solo sus datos y sus rutas propias. Un día entero (`dia`, `dia-cerca`, solo el Demo 1) sale de a uno, y sin `-local` el `paso` más fino es 5 minutos (`PasoMinimo`): cuesta CPU de verdad. En mimir, nginx además limita por IP (`despliegue/gwd-systems/nginx-gwd-systems-zonas.conf`).
 
 Nada más: ni la raíz del repositorio, ni el vault, ni `.md`, `herramientas/`, `pruebas/`, `prueba-*` o `servir.*`. La guardia de Host y Origin es la de `motor/taller`.
 

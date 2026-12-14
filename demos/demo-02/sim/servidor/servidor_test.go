@@ -11,7 +11,14 @@ import (
 	"gwd/demo-02/sim/armar"
 )
 
-func armarServidor(t *testing.T) (*Servidor, http.Handler) {
+// banco es el servidor con su mundo y su reloj a mano.
+type banco struct {
+	*Servidor
+	mundo *armar.Mundo
+	reloj *Reloj
+}
+
+func armarServidor(t *testing.T) (*banco, http.Handler) {
 	t.Helper()
 	m, err := armar.Cargar("../config/demo.json")
 	if err != nil {
@@ -20,7 +27,7 @@ func armarServidor(t *testing.T) (*Servidor, http.Handler) {
 	fijo := time.Date(2026, 6, 15, 7, 0, 0, 0, m.Tiempo.Zona())
 	r := NuevoReloj(func() time.Time { return fijo })
 	r.IrA(fijo.UnixMilli())
-	s := Nuevo(m, r)
+	s := &banco{Nuevo(m, r), m, r}
 	return s, s.Manejador(true)
 }
 
@@ -136,37 +143,53 @@ func TestSinOrden(t *testing.T) {
 	}
 }
 
+// gwd ya no sirve días enteros del Demo 2 (a-0018): las rutas dan 404. Los CSV siguen, para las
+// herramientas de la simulación.
 func TestDiasEnCSV(t *testing.T) {
-	_, h := armarServidor(t)
-	casos := map[string]string{
-		"/dia?fecha=2026-07-20&paso=60":       "momento,sol_altura,sol_rumbo,luna_altura,luna_rumbo,luna_iluminada,lluvia,nubes,temperatura,viento_fuerza,viento_rumbo,rayos",
-		"/dia-cerca?fecha=2026-07-20&paso=60": "momento,rumbo,distancia,fuerza",
-		"/dia-cosas?fecha=2026-07-20&paso=60": "momento,nombre,sol,calor,caben,entes",
-		"/dia-entes?fecha=2026-07-20&paso=60": "momento,nombre,donde,hace,ante,calor,manda",
-	}
-	for ruta, cabeza := range casos {
-		w := pedir(h, "GET", ruta, "", nil)
-		if w.Code != 200 || !strings.HasPrefix(w.Body.String(), cabeza+"\n") {
-			t.Errorf("%s: %d %.80s", ruta, w.Code, w.Body)
+	s, h := armarServidor(t)
+	for _, ruta := range []string{"/dia?fecha=2026-07-20&paso=60", "/dia-cerca?fecha=2026-07-20&paso=60",
+		"/dia-cosas?fecha=2026-07-20&paso=60", "/dia-entes?fecha=2026-07-20&paso=60"} {
+		if w := pedir(h, "GET", ruta, "", nil); w.Code != http.StatusNotFound {
+			t.Errorf("%s: %d (esperaba 404)", ruta, w.Code)
 		}
 	}
-	if n := strings.Count(pedir(h, "GET", "/dia-entes?fecha=2026-07-20&paso=60", "", nil).Body.String(), "\n"); n != 1+24*2 {
+	serie := map[string]Serie{}
+	for _, se := range Series {
+		serie[se.Nombre] = se
+	}
+	dia := func(nombre, fecha string) string {
+		t.Helper()
+		inicio, err := time.ParseInLocation("2006-01-02", fecha, s.mundo.Tiempo.Zona())
+		if err != nil {
+			t.Fatal(err)
+		}
+		return serie[nombre].CSV(s.mundo, inicio, 60)
+	}
+	casos := map[string]string{
+		"dia":       "momento,sol_altura,sol_rumbo,luna_altura,luna_rumbo,luna_iluminada,lluvia,nubes,temperatura,viento_fuerza,viento_rumbo,rayos",
+		"dia-cerca": "momento,rumbo,distancia,fuerza",
+		"dia-cosas": "momento,nombre,sol,calor,caben,entes",
+		"dia-entes": "momento,nombre,donde,hace,ante,calor,manda",
+	}
+	for nombre, cabeza := range casos {
+		if b := dia(nombre, "2026-07-20"); !strings.HasPrefix(b, cabeza+"\n") {
+			t.Errorf("%s: %.80s", nombre, b)
+		}
+	}
+	if n := strings.Count(dia("dia-entes", "2026-07-20"), "\n"); n != 1+24*2 {
 		t.Errorf("dia-entes: %d líneas", n)
 	}
 	// Todo sale todo el año, también en enero: nunca solo la cabeza (D-0034).
-	if w := pedir(h, "GET", "/dia?fecha=2026-01-20&paso=60", "", nil); w.Code != 200 || strings.Count(w.Body.String(), "\n") != 1+24 {
-		t.Errorf("dia en enero: %d %.80s", w.Code, w.Body)
+	if n := strings.Count(dia("dia", "2026-01-20"), "\n"); n != 1+24 {
+		t.Errorf("dia en enero: %d líneas", n)
 	}
-	if w := pedir(h, "GET", "/dia-cerca?fecha=2026-01-20&paso=60", "", nil); w.Code != 200 || !strings.HasPrefix(w.Body.String(), casos["/dia-cerca?fecha=2026-07-20&paso=60"]+"\n") {
-		t.Errorf("dia-cerca en enero: %d %.80s", w.Code, w.Body)
+	if b := dia("dia-cerca", "2026-01-20"); !strings.HasPrefix(b, casos["dia-cerca"]+"\n") {
+		t.Errorf("dia-cerca en enero: %.80s", b)
 	}
-	if n := strings.Count(pedir(h, "GET", "/dia-cosas?fecha=2026-01-20&paso=60", "", nil).Body.String(), "\n"); n != 1+24*4 {
+	if n := strings.Count(dia("dia-cosas", "2026-01-20"), "\n"); n != 1+24*4 {
 		t.Errorf("dia-cosas en enero: %d líneas", n)
 	}
-	if n := strings.Count(pedir(h, "GET", "/dia-entes?fecha=2026-01-20&paso=60", "", nil).Body.String(), "\n"); n != 1+24*2 {
+	if n := strings.Count(dia("dia-entes", "2026-01-20"), "\n"); n != 1+24*2 {
 		t.Errorf("dia-entes en enero: %d líneas", n)
-	}
-	if w := pedir(h, "GET", "/dia?fecha=2026-07-20&paso=0", "", nil); w.Code != 400 {
-		t.Errorf("paso 0: %d", w.Code)
 	}
 }
