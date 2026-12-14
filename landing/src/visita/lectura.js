@@ -1,13 +1,16 @@
-import {lugares,cargar} from './lugares.js';
+import {listar,cargar,numero} from './lugares.js';
 import {diagrama} from './diagramas.js';
 import {nombres,nombre,num,objetos,contar} from './sistemas.js';
 const $=id=>document.getElementById(id);
 const url=new URL(location.href), params=url.searchParams;
 const ruta=decodeURIComponent(location.pathname);
-const actual=lugares.find(l=>l.ruta===ruta);
+const lugares=await listar().catch(()=>[]);
+const actual=lugares.find(l=>decodeURIComponent(l.ruta)===ruta);
 const {n:m,base,nombre:lugar,pais,sistemas:lista,fichas,recorrido}=await cargar(actual).catch(error=>{
   $('carga').textContent='No se pudo abrir el mundo. Recarga para reintentar.';
   $('estado').textContent='Sin conexión';
+  $('acciones').hidden=true;
+  $('limpio').hidden=true;
   throw error;
 });
 const marco=document.querySelector('iframe'),panel=document.querySelector('aside');
@@ -38,7 +41,7 @@ function enlaces(){
     if(explorar&&otros[i]?.sistemas.includes(sistema)){
       destino.set('ver','sistemas');destino.set('s',sistema);
     }else if(modo==='guia')destino.set('ver','guia');
-    if(m===i+1){
+    if(lugares[i]===actual){
       a.setAttribute('aria-current','page');
       a.removeAttribute('href');
     }else a.href=lugares[i].ruta+(destino.size?'?'+destino:'');
@@ -47,7 +50,7 @@ function enlaces(){
 enlaces();
 document.querySelector('h1').textContent=lugar;
 document.title=lugar+' · GWD';
-$('pais').textContent='0'+m+'   /   '+pais;
+$('pais').textContent=numero(m)+'   /   '+pais;
 marco.src=base+'?panel=0';
 const iconos={
   tiempo:'M12 3a9 9 0 1 0 .01 0M12 6v6l4 2',
@@ -89,11 +92,13 @@ const elemento=(tag,clase,texto)=>{
 // En el recorrido recordamos identidades, nunca suponemos que un animal
 // comió de la última mata que miró el visitante.
 const hilo={sitio:params.get('sitio'),mata:params.get('mata'),animal:params.get('animal')};
-const claves=m===3?['mata','animal']:m===2?['sitio','animal']:[];
+const conMatas=lista.includes('pasto');
+const conSitios=lista.includes('calor');
+const claves=conMatas?['mata','animal']:conSitios?['sitio','animal']:[];
 const seleccion={calor:'sitio',agua:'mata',pasto:'mata',decision:'animal',energia:'animal'};
 function protagonistas(datos){
-  if(m===1)return {};
-  if(m===2){
+  if(!claves.length)return {};
+  if(conSitios){
     let animal=datos.entes.find(o=>o.nombre===hilo.animal);
     const sitio=datos.cosas.find(o=>o.nombre===hilo.sitio)||
       datos.cosas.find(o=>o.nombre===animal?.donde)||datos.cosas[0];
@@ -191,7 +196,7 @@ function pintar(){
   let subtitulo=guiar?nombres[sistema]:'Cómo funciona';
   if(pareja){
     [titulo,texto,subtitulo,nota]=capitulo(d,pareja,texto);
-    if(m===3&&paso===0)filas=filas.filter(([clave])=>clave.startsWith('Lluvia'));
+    if(conMatas&&sistema==='clima')filas=filas.filter(([clave])=>clave.startsWith('Lluvia'));
   }
   if($('titulo').textContent!==titulo)$('titulo').textContent=titulo;
   $('texto').textContent=texto;
@@ -225,8 +230,8 @@ function situar(){
     const p=proyeccion[o.nombre]??proyeccion[o.donde];
     if(!p||p[0]<.01||p[0]>.99||p[1]<.01||p[1]>.99)continue;
     const id=o.nombre;
-    // En Tucson dos animales pueden ocupar la misma grieta.
-    if(m===2&&o.donde&&id!==elegido&&sitios.some(x=>x.nombre===elegido&&x.donde===o.donde))continue;
+    // Dos animales pueden ocupar la misma grieta.
+    if(conSitios&&o.donde&&id!==elegido&&sitios.some(x=>x.nombre===elegido&&x.donde===o.donde))continue;
     vivos.add(id);
     let boton=$('p-'+id);
     if(!boton){

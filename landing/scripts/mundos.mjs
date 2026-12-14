@@ -13,10 +13,18 @@ try {
   page.on('pageerror', e => { console.error(e.message); errores.push(e.message); });
   page.on('requestfailed', r => console.warn(r.url(),r.failure()?.errorText));
   page.on('request', r => {
+    if (/^https?:/.test(r.url()) && new URL(r.url()).origin !== new URL(url).origin) errores.push(r.url());
     if (r.frame() === page.mainFrame() && /^\/mundos\/[^/]+\/$/.test(new URL(page.url()).pathname) && r.url().endsWith('/estado')) errores.push(r.url());
   });
   const abrir = ruta => page.goto(new URL(ruta,url).href,{waitUntil:'domcontentloaded'});
   await page.setViewport({width:1440,height:900});
+  const lista = await (await fetch(new URL('/mundos/lugares.json',url))).json();
+  await abrir('/');
+  await page.waitForFunction(()=>[...document.querySelectorAll('[data-demo]')].every(a=>a.pathname !== '/mundos/'));
+  for (const {lugar,demo} of lista) {
+    const enlace=await page.$('[data-demo="'+demo+'"]');
+    if(enlace)assert.equal(await enlace.evaluate(a=>a.pathname),'/mundos/'+lugar+'/');
+  }
   await abrir('/mundos/');
   await page.waitForSelector('#mundos article:nth-child(3)');
   await page.waitForFunction(()=>[...document.images].every(i=>i.naturalWidth));
@@ -24,11 +32,13 @@ try {
   assert.equal(await page.$$eval('article:not([hidden])',a=>a.length),2);
   await page.click('[value="todos"]');
   const rutas = await page.$$eval('.ruta',a=>a.map(l=>l.href));
-  assert.equal(rutas.length,3);
+  assert.deepEqual(rutas.map(r=>new URL(r).pathname),lista.map(l=>'/mundos/'+l.lugar+'/'));
   for (const [i,ruta] of rutas.entries()) {
     console.log(ruta);
+    const {demo}=lista[i];
     await abrir(ruta.replace('santo-domingo','%73anto-domingo'));
     await page.waitForSelector('#carga[hidden]',{timeout:45000});
+    assert.equal(await page.$eval('iframe',e=>e.getAttribute('src')),'/demos/demo-'+demo+'/?panel=0');
     const datos = await page.evaluate(()=>{
       const ventana=document.querySelector('iframe').contentWindow;
       const api=ventana.vista.lectura;
@@ -40,8 +50,8 @@ try {
     console.log(datos.momento, Object.keys(datos.puntos).length, "puntos");
     assert.deepEqual(datos.controles,[]);
     assert(datos.momento && Number.isFinite(datos.luna));
-    assert.equal(Object.keys(datos.puntos).length===0,i===0);
-    if(i===1&&datos.puntos.chuckwalla&&datos.puntos.espinoso){
+    assert.equal(Object.keys(datos.puntos).length===0,demo===1);
+    if(demo===2&&datos.puntos.chuckwalla&&datos.puntos.espinoso){
       assert.notDeepEqual(datos.puntos.chuckwalla,datos.puntos.espinoso);
     }
     const comprobar=async()=>{
@@ -50,7 +60,7 @@ try {
       assert(await page.evaluate(()=>document.body.scrollWidth<=innerWidth));
     };
     const pasos=await page.$$('#capitulos button');
-    assert.equal(pasos.length,[3,4,5][i]);
+    assert.equal(pasos.length,[3,4,5][demo-1]);
     for(const paso of pasos){
       await comprobar();
       await page.click('#sigue');

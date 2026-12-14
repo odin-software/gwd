@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "node scripts/three.mjs && vite build",
     "preview": "vite preview",
     "shots": "node scripts/shots.mjs shots"
   },
