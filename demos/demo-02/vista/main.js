@@ -169,7 +169,10 @@ const aPlano = (a) => {
 
 // El panel del taller: lo que no se pinta (V-0006), como texto.
 const panel = document.getElementById('taller');
-if (parametros.get('panel') === '0') document.getElementById('caja').remove();
+if (parametros.get('panel') === '0') {
+  document.getElementById('caja').remove();
+  avisoVision?.remove();
+}
 // Los controles (las órdenes a la simulación, que ve todo el que mira; la cámara libre y los
 // rayos forzados) solo existen con `gwd -local`. En público, el panel es solo el texto.
 const $ = (id) => document.getElementById(id);
@@ -288,6 +291,7 @@ function pintar(d, dt, segundosSimulados) {
   lagartos.actualizar(d, dt);
   escribirPanel(d);
   vision.pintar(partes.escena, camara, dia01, dt);
+  pintado = { ...d, fecha: fuente.fecha(), reloj: { ritmo: reloj.ritmo, pausado: reloj.pausado } };
   escribirAvisoVision(dia01);
 }
 
@@ -371,7 +375,31 @@ function alturaDePiedra(x, z) {
   const g = rayoDeMedir.intersectObjects(partes.rocas, false)[0];
   return g ? +g.point.y.toFixed(3) : null;
 }
-window.vista = { rayos, THREE, alturaDePiedra, reloj, partes, camara, lagartos, horasDeSol, local: fuente.local, fecha: () => fuente.fecha(), listo: true, cuadros: 0, ocupada: () => fuente.ocupada() };
+// La visita lee una copia del último cuadro terminado.
+let pintado;
+function datosPintados() {
+  if (!pintado) return null;
+  const { minuto, fecha } = pintado;
+  const dos = valor => String(Math.floor(valor)).padStart(2, '0');
+  const momento = fecha + 'T' + dos(minuto / 60) + ':' + dos(minuto % 60);
+  return structuredClone({ ...pintado, momento });
+}
+
+function posiciones() {
+  const puntos = {};
+  function proyectar(nombre, punto) {
+    const { x, y, z } = punto.clone().project(camara);
+    if (Math.abs(z) <= 1) puntos[nombre] = [(1 + x) / 2, (1 - y) / 2];
+  }
+  for (const [id, cosa] of Object.entries(partes.cosas)) proyectar(id, cosa.punto);
+  for (const [id, { l }] of Object.entries(lagartos.lagartos)) {
+    if (l.objeto.visible) proyectar(id, l.cabeza);
+  }
+  return puntos;
+}
+const lectura = Object.freeze({ datos: datosPintados, posiciones });
+
+window.vista = { lectura, rayos, THREE, alturaDePiedra, reloj, partes, camara, lagartos, horasDeSol, local: fuente.local, fecha: () => fuente.fecha(), listo: true, cuadros: 0, ocupada: () => fuente.ocupada() };
 requestAnimationFrame(cuadro);
 window.vista.quienTapa = (nombre, fechaPrueba, hora) => {
   const s = solEn(diaDelAno(fechaPrueba), hora * 60);

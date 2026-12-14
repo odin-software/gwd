@@ -15,6 +15,7 @@ const $ = (id) => document.getElementById(id);
 const P = new URLSearchParams(location.search);
 const base = new URL('.', location.href).href.replace(/\/$/, '');
 const local = window.GWD_LOCAL === true;
+const taller = local && P.get('panel') !== '0';
 
 const ensayo=local && P.has("estudio");
 const lugar = await (await fetch(`${base}/lugar.json`)).json();
@@ -38,7 +39,7 @@ controles.minZoom=.9;
 controles.maxZoom=70;
 controles.maxPolarAngle=Math.PI*.48;
 controles.target.copy(MIRA);
-controles.enabled = local; // en público, solo la vista entera
+controles.enabled = taller; // en público, solo la vista entera
 controles.update();
 
 const { pasto, sitioDe, actualizar, altura, apoyar, pintarSuelo } = crearRincon(escena, lugar, { densidad: THREE.MathUtils.clamp(Number(P.get('densidad') || 11) || 11, .1, 44) });
@@ -55,8 +56,8 @@ let luz;
 // Los entes: uno por nombre; caminan al sitio de su cosa.
 const entes = new Map();
 if (ensayo || P.get('panel') === '0') $('caja').hidden = true;
-const escuchar=local?ambiente($('sonido')):null;
-const seguimiento = local ? observador(camara, controles, entes, pasto) : null;
+const escuchar=taller?ambiente($('sonido')):null;
+const seguimiento = taller ? observador(camara, controles, entes, pasto) : null;
 function desvanecer(v,opacidad){
   v.malla.traverse(o=>{
     if(!o.isMesh)return;
@@ -172,7 +173,7 @@ async function orden(cuerpo) {
   const r = await fetch(`${base}/orden`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(cuerpo) });
   if (r.ok) seguir(await r.json()); else console.warn('La simulación no aceptó la orden', cuerpo, await r.text());
 }
-if (local && !ensayo) {
+if (taller && !ensayo) {
   $('controles').hidden = false;
   $('pausa').onclick = () => orden({ orden: reloj?.pausado ? 'seguir' : 'pausar' });
   $('ritmo').onchange = (e) => orden({ orden: 'ritmo', valor: Number(e.target.value) });
@@ -239,5 +240,33 @@ render.setAnimationLoop((ahora) => {
   camara.updateMatrixWorld();
   actualizar(dt,camara,render,luz,cerca,ultimo);
   render.render(escena, camara);
+  pintado = ultimo && { ...ultimo, reloj };
 });
-window.vista = { escena, pasto, datos: () => ultimo };
+// La visita lee una copia del último cuadro terminado.
+let pintado;
+function datosPintados() {
+  if (!pintado) return null;
+  return structuredClone(pintado);
+}
+
+function posiciones() {
+  const puntos = {};
+  function proyectar(nombre, punto) {
+    const { x, y, z } = punto.clone().project(camara);
+    if (Math.abs(z) <= 1) puntos[nombre] = [(1 + x) / 2, (1 - y) / 2];
+  }
+  for (const c of lugar.cosas) {
+    const [e, z] = c.posicion;
+    proyectar(c.nombre, c.junto_al_agua ? sitioDe(c.nombre, 0, 1) : new THREE.Vector3(-e, altura(-e, z), z));
+  }
+  for (const [id, v] of entes) {
+    if (!v.meta || !v.malla.visible) continue;
+    const p = v.malla.position.clone();
+    p.y += v.altura + (v.alza || 0) * v.malla.scale.x * .01;
+    proyectar(id, p);
+  }
+  return puntos;
+}
+const lectura = Object.freeze({ datos: datosPintados, posiciones });
+
+window.vista = { lectura, escena, pasto, datos: () => ultimo };

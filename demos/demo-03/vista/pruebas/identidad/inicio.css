@@ -1,5 +1,0 @@
-.nav__links .entrada,.entrada{display:inline-flex;align-items:center;justify-content:center;background:var(--fg);color:var(--bg);border-radius:30px;font-size:14px;min-height:40px;padding:0 18px;opacity:1;letter-spacing:-.02em}
-.nav__links{align-items:center}
-.entrada:hover{opacity:.82}
-.demos>.entrada{margin-top:24px}
-@media(max-width:380px){.nav__links{gap:10px;font-size:13px}.nav__links .entrada{font-size:12px;padding:0 10px}}

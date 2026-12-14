@@ -15,7 +15,7 @@ article{display:flex;flex-direction:column;border-top:1px solid var(--linea)}
 .foto img{width:100%;height:100%;object-fit:cover;display:block}
 .nombre{flex-wrap:wrap;gap:4px;padding:17px 0 8px}
 h2{font-size:clamp(26px,2.3vw,42px);margin:0}
-.datos{font:12px Mono;letter-spacing:-.045em;white-space:nowrap}
+.datos{font:12px "Geist Mono Variable";letter-spacing:-.045em;white-space:nowrap}
 .vivo:before{content:"";display:inline-block;width:6px;height:6px;background:var(--acento);border-radius:50%;margin-right:6px;vertical-align:2px}
 article p{color:var(--sutil);font-size:clamp(16px,1.2vw,20px);line-height:1.35;letter-spacing:-.02em;text-wrap:pretty;max-width:36ch;margin-bottom:22px}
 .enlaces{margin-top:auto;justify-content:start;gap:7px;flex-wrap:wrap}

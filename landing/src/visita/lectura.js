@@ -1,36 +1,47 @@
+import {lugares,cargar} from './lugares.js';
 import {diagrama} from './diagramas.js';
-import {lugares,nombres,nombre,num,objetos,contar} from './sistemas.js';
+import {nombres,nombre,num,objetos,contar} from './sistemas.js';
 const $=id=>document.getElementById(id);
 const url=new URL(location.href), params=url.searchParams;
-const m=[1,2,3].includes(+params.get('m'))?+params.get('m'):3;
-const [lugar,pais,lista]=lugares[m-1];
-const signo=['a','b','c'].includes(params.get('logo'))?params.get('logo'):'c';
-document.querySelector('link[rel=icon]').href=signo+'.svg';
-const base='/demos/demo-'+m+'/';
+const ruta=location.pathname;
+const actual=lugares.find(l=>l.ruta===ruta);
+const {n:m,base,nombre:lugar,pais,sistemas:lista,fichas,recorrido}=await cargar(actual).catch(error=>{
+  $('carga').textContent='No se pudo abrir el mundo. Recarga para reintentar.';
+  $('estado').textContent='Sin conexión';
+  throw error;
+});
 const marco=document.querySelector('iframe'),panel=document.querySelector('aside');
 let d,modo='',paso=0,elegido='',lectura=0,datosFijos=false;
 let sistema=lista.includes(params.get('s'))?params.get('s'):lista.at(-2);
 const destino=params.get('ver');
-$('signo').src=signo+'.svg';
-if(params.has('logo')){
-  $('marca').href='marca.html?m='+m+'&logo='+signo;
-}else{
-  $('marca').href='inicio.html';
-  $('marca').setAttribute('aria-label','GWD, inicio');
+const nav=document.querySelector('nav');
+const otros=[];
+for(const [i,l] of lugares.entries()){
+  const a=document.createElement('a');
+  a.dataset.indice=i;
+  nav.append(a);
+  // Una ficha lenta de otro lugar no debe retrasar la escena.
+  const ficha=l===actual?Promise.resolve({sistemas:lista,nombre:lugar}):cargar(l);
+  ficha.then(otro=>{
+    otros[i]=otro;
+    a.textContent=otro.nombre;
+    enlaces();
+  }).catch(()=>a.remove());
 }
 function enlaces(){
   const explorar=modo==='sistemas';
-  $('todos').href='mundos.html'+(explorar?'?s='+sistema:'');
-  document.querySelectorAll('nav a').forEach((a,i)=>{
-    const destino=new URLSearchParams({m:i+1});
-    if(params.has('logo'))destino.set('logo',signo);
-    if(explorar&&lugares[i][2].includes(sistema)){
+  $('todos').href='/mundos/'+(explorar?'?s='+sistema:'');
+  nav.querySelectorAll('a').forEach(a=>{
+    const i=Number(a.dataset.indice);
+    if(!otros[i])return;
+    const destino=new URLSearchParams();
+    if(explorar&&otros[i]?.sistemas.includes(sistema)){
       destino.set('ver','sistemas');destino.set('s',sistema);
     }else if(modo==='guia')destino.set('ver','guia');
     if(m===i+1){
       a.setAttribute('aria-current','page');
       a.removeAttribute('href');
-    }else a.href='?'+destino;
+    }else a.href=lugares[i].ruta+(destino.size?'?'+destino:'');
   });
 }
 enlaces();
@@ -71,57 +82,12 @@ function transicion(){
       {duration:220,easing:'cubic-bezier(.22,.7,.3,1)'});
   }
 }
-const guia=m===3?lista.slice(1):lista;
+const guia=recorrido.map(p=>p.sistema);
 const elemento=(tag,clase,texto)=>{
   const el=document.createElement(tag);el.className=clase;if(texto!=null)el.textContent=texto;return el;
 };
 // En el recorrido recordamos identidades, nunca suponemos que un animal
 // comió de la última mata que miró el visitante.
-function azotea(d,s,texto){
-  const dia=d.sol_altura>0,llueve=d.lluvia>0;
-  switch(s){
-    case 'tiempo':return ['Después de la lluvia',
-      dia?'El sol está sobre Santo Domingo. Si deja de llover, ¿qué tan pronto se secará la azotea?':
-        'Ya es de noche en Santo Domingo. ¿Puede secarse la azotea mientras el sol está bajo el horizonte?',
-      'Mira hacia arriba','Con el sol alto y el cielo despejado, el agua se evapora más rápido. Ahora fíjate en las nubes y el viento.'];
-    case 'clima':return ['¿Cae agua aquí?',texto,
-      'Del cielo a la azotea',llueve?'La lluvia moja las superficies expuestas. La intensidad que ves indica cuánto cae por hora. ¿Cuánta humedad hay ya en la azotea?':
-        'Ahora no cae agua sobre la azotea. El viento ayuda a secarla, incluso de noche. ¿Quedará algo de humedad?'];
-    case 'agua':return ['Lo que queda en el muro',
-      d.mojado===0?(llueve?'Llueve, pero la lectura de la azotea aún marca cero.':'Ahora la azotea está seca. Eso por sí solo no dice cuándo llovió por última vez.'):
-        llueve?'Está lloviendo y la azotea está mojada. La gota muestra cuánta humedad conserva.':
-          'Ahora no llueve y la azotea sigue mojada. El agua que cayó antes todavía deja huella.',
-      'Dos ritmos distintos','La lluvia puede parar de golpe. La azotea se seca poco a poco, más despacio de noche. El viento acelera ese proceso.'];
-  }
-}
-
-function desierto(d,s,{sitio,animal},texto){
-  const dia=d.sol_altura>0;
-  const juntos=animal.donde===sitio.nombre;
-  const lugarActual=d.cosas.find(c=>c.nombre===animal.donde);
-  switch(s){
-    case 'tiempo':return ['El calor de las piedras',
-      dia?'El sol está sobre Tucson. ¿Reciben todas las piedras el mismo calor?':'El sol ya está bajo el horizonte en Tucson. ¿Seguirá alguna roca más caliente que el aire?',
-      'Sigue el calor','La roca tarda en calentarse y también en enfriarse. Empecemos por medir el aire que la rodea.'];
-    case 'clima':return ['El aire de Tucson',
-      'El aire está a '+num(d.temperatura,' °C')+'. '+texto,
-      'Antes de tocar la roca',dia?'Las nubes pueden reducir el sol que llega a la roca. Busca ahora un sitio que esté más caliente que el aire.':
-        'De noche las piedras pierden calor. En la siguiente comparación, la línea vertical marca la temperatura del aire exterior.'];
-    case 'calor':return ['Un lugar para quedarse',texto,
-      'Elige un sitio',sitio.entes.length?'Ahora hay alguien aquí. Sigue a uno de los lagartos para ver qué le importa en este momento.':
-        'Ahora este sitio está libre. Veamos dónde está un lagarto y qué prioridad guía su acción.'];
-    case 'decision':return ['¿Por qué está ahí?',texto,
-      'Del lugar al cuerpo',
-      (juntos?'El lagarto está en el sitio que elegiste. ':'El lagarto ocupa otro sitio. ')+
-      (lugarActual?'Allí hay '+num(lugarActual.calor,' °C')+' y su cuerpo está a '+num(animal.calor,' °C')+'. ':'')+
-      (animal.manda==='resguardarse'?'Ahora busca resguardo, aunque haya piedras más calientes.':'La temperatura es una de las señales que puede notar.')];
-  }
-}
-const destinos={
-  1:['Ver el clima','Mirar la azotea'],
-  2:['Medir el aire','Comparar sitios','Seguir al lagarto'],
-  3:['Ver la mata','Ver el pasto','Ver al animal','Ver la decisión']
-};
 const hilo={sitio:params.get('sitio'),mata:params.get('mata'),animal:params.get('animal')};
 const claves=m===3?['mata','animal']:m===2?['sitio','animal']:[];
 const seleccion={calor:'sitio',agua:'mata',pasto:'mata',decision:'animal',energia:'animal'};
@@ -153,44 +119,32 @@ function protagonistas(datos){
   hilo.animal=animal.nombre;
   return {mata,animal};
 }
-function capitulo(datos,s,{mata,animal},texto){
-  const planta=nombre(mata.nombre).toLowerCase();
-  const quien=nombre(animal.nombre);
-  const aqui=animal.donde===mata.nombre;
-  const fuera=animal.donde==='fuera';
-  const ribera=mata.nombre==='mata-del-agua';
-  const llueve=datos.lluvia>0;
-  const donde=nombre(animal.donde).toLowerCase();
-  const alimento=animal.clase==='ganso'?mata.verde>0:mata.verde>0||mata.seco>0;
-  const reserva=animal.clase==='ganso'?'pasto verde':'pasto verde o seco';
-  const balance=alimento?'En la '+planta+' hay pasto que este animal puede comer. ':
-    'En la '+planta+' no queda alimento para este animal. ';
-  switch(s){
-    case 'clima':return ['Del agua al alimento',
-      llueve?'Ahora llueve en Fogg Dam. ¿Cómo llega el agua que cae sobre la sabana a influir en lo que come un animal?':
-        (datos.lluvia_cerca?.length?'Llueve cerca, pero aquí no.':'Ahora no llueve en Fogg Dam.')+' ¿De dónde saca agua el pasto cuando deja de llover?',
-      'Mira el suelo','La lluvia dura un rato. La humedad puede quedarse mucho más tiempo. Vamos a observar una mata.'];
-    case 'agua':return ['El agua que queda',
-      ribera?'Esta mata tiene una ventaja. Está junto a la charca y conserva acceso al agua incluso en la estación seca.':
-        mata.mojado===0?'Esta mata está seca. Prueba con la mata de la orilla, que tiene la charca al lado.':
-        llueve?'La lluvia aporta agua al suelo. La gota muestra cuánta tiene disponible esta mata ahora.':
-        'Aunque ahora no llueve, esta mata aún tiene agua disponible. La gota muestra cuánta queda.',
-      'Elige una mata','Puedes tocar otro punto del paisaje. En el siguiente paso verás cuánto pasto hay en la mata elegida.'];
-    case 'pasto':return ['Dos reservas en una mata',
-      texto+' Con agua puede crecer pasto verde. Al secarse, parte de ese pasto pasa a la reserva seca.',
-      '¿Quién puede comer aquí?',mata.verde===0&&mata.seco===0?'Ahora no queda alimento en esta mata. Veamos qué hace un animal cuando necesita energía.':
-        'El ganso solo aprovecha el verde. El ualabí también puede comer pasto seco, aunque le aporta menos energía.'];
-    case 'energia':return ['Del pasto al animal',
-      fuera?quien+' está fuera del lugar. Elige otro animal para ver qué hace ahora.':
-        aqui?quien+' está en la '+planta+'. '+(animal.hace==='come'?'Está comiendo. La flecha indica que recibe energía de la planta.':'Está junto al pasto, pero ahora no está comiendo.'):
-        quien+' está en otro sitio. '+(animal.hace==='come'?'Ahora come en la '+donde+'. Las reservas que ves son de esa otra mata.':'Ahora no está comiendo. Mantenerse y moverse también consume energía.'),
-      'Sigue a un animal','Elige a quién observar. En el próximo paso veremos qué prioridad guía su acción ahora mismo.'];
-    case 'decision':return ['¿Por qué actúa así?',
-      texto,
-      'Del agua a la decisión',fuera?'Cuando el animal regrese, podrás consultar su acción y su prioridad.':
-        animal.hace==='come'?'El agua permite que crezca el pasto. '+quien+' puede aprovechar '+reserva+'. Ahora come en la '+donde+'.':
-        balance+(animal.manda==='resguardarse'?'Para '+quien+' ahora es más importante resguardarse.':quien+' no está comiendo en este momento.')];
+// En cada variante de la guía se toma la primera condición que se cumple.
+function capitulo(d,{mata,sitio,animal},texto){
+  const c=recorrido[paso];
+  const llueve=d.lluvia>0, seca=(mata??d).mojado===0;
+  const actual=d.cosas?.find(o=>o.nombre===animal?.donde);
+  const aqui=mata&&animal.donde===mata.nombre, come=animal?.hace==='come';
+  const ganso=animal?.clase==='ganso';
+  const condiciones={
+    dia:d.sol_altura>0,llueve,seca,secaConLluvia:seca&&llueve,cerca:d.lluvia_cerca?.length,
+    ocupado:sitio?.entes.length,juntos:sitio&&sitio===actual,enSitio:!!actual,
+    orilla:mata?.nombre==='mata-del-agua',sinPasto:mata?.verde===0&&mata.seco===0,
+    aqui,come,comeAqui:aqui&&come,fuera:animal?.donde==='fuera',
+    alimento:mata?.verde>0||(!ganso&&mata?.seco>0),resguardo:animal?.manda==='resguardarse',
+    otro:true
+  };
+  const valores={
+    texto,aire:num(d.temperatura,' °C'),calor:num(actual?.calor,' °C'),cuerpo:num(animal?.calor,' °C'),
+    planta:nombre(mata?.nombre).toLowerCase(),quien:nombre(animal?.nombre),
+    donde:nombre(animal?.donde).toLowerCase(),reserva:ganso?'pasto verde':'pasto verde o seco'
+  };
+  function narrar(parte){
+    if(Array.isArray(parte))return parte.map(narrar).join('');
+    if(typeof parte==='string')return parte.replace(/{(\w+)}/g,(_,k)=>valores[k]);
+    return narrar(parte[Object.keys(parte).find(k=>condiciones[k])]);
   }
+  return [c.titulo,narrar(c.texto),c.subtitulo,narrar(c.nota)];
 }
 const saltos=$('capitulos');
 for(const [i,id] of guia.entries()){
@@ -232,10 +186,11 @@ function pintar(){
     selector.replaceChildren(...opciones.map(o=>new Option(nombre(o.nombre),o.nombre)));
   }
   selector.value=elegido;
-  let [titulo,texto,filas,nota]=contar(d,sistema,actual);
+  let titulo=fichas[sistema].titulo;
+  let [texto,filas,nota]=contar(d,sistema,actual);
   let subtitulo=guiar?nombres[sistema]:'Cómo funciona';
   if(pareja){
-    [titulo,texto,subtitulo,nota]=m===1?azotea(d,sistema,texto):m===2?desierto(d,sistema,pareja,texto):capitulo(d,sistema,pareja,texto);
+    [titulo,texto,subtitulo,nota]=capitulo(d,pareja,texto);
     if(m===3&&paso===0)filas=filas.filter(([clave])=>clave.startsWith('Lluvia'));
   }
   if($('titulo').textContent!==titulo)$('titulo').textContent=titulo;
@@ -249,7 +204,7 @@ function pintar(){
   $('ficha').replaceChildren(...partes);
   $('nota').replaceChildren(elemento('strong','',subtitulo),document.createTextNode(nota));
   $('previo').textContent=guiar?(paso?'← Atrás':'Ver sistemas'):(datosFijos?'Actualizar datos':'Fijar datos');
-  $('sigue').textContent=!guiar?'Recorrido ↗':paso===guia.length-1?'Volver al paisaje ✓':destinos[m][paso]+' →';
+  $('sigue').textContent=!guiar?'Recorrido ↗':paso===guia.length-1?'Volver al paisaje ✓':recorrido[paso].siguiente+' →';
   transicion();
   situar();
 }
@@ -263,12 +218,12 @@ function escoger(id){
 }
 function situar(){
   if(!modo||!d||datosFijos)return;
-  const proyeccion=marco.contentWindow.posiciones?.()||{};
+  const proyeccion=marco.contentWindow.vista?.lectura?.posiciones()||{};
   const sitios=objetos(d,sistema);
   const vivos=new Set();
   for(const o of sitios){
     const p=proyeccion[o.nombre]??proyeccion[o.donde];
-    if(!p||p[0]<1||p[0]>99||p[1]<1||p[1]>99||Math.abs(p[2])>1)continue;
+    if(!p||p[0]<.01||p[0]>.99||p[1]<.01||p[1]>.99)continue;
     const id=o.nombre;
     // En Tucson dos animales pueden ocupar la misma grieta.
     if(m===2&&o.donde&&id!==elegido&&sitios.some(x=>x.nombre===elegido&&x.donde===o.donde))continue;
@@ -280,9 +235,9 @@ function situar(){
       boton.append(elemento('span','',nombre(id)));
       boton.onclick=()=>escoger(id);$('puntos').append(boton);
     }
-    boton.style.left=p[0]+'%';boton.style.top=p[1]+'%';
-    boton.classList.toggle('abajo',p[1]*marco.clientHeight<6200);
-    const x=p[0]*marco.clientWidth/100;
+    boton.style.left=100*p[0]+'%';boton.style.top=100*p[1]+'%';
+    boton.classList.toggle('abajo',p[1]*marco.clientHeight<62);
+    const x=p[0]*marco.clientWidth;
     boton.style.setProperty('--dx',(Math.min(marco.clientWidth-85,Math.max(85,x))-x)+'px');
     boton.classList.toggle('activo',id===elegido);
     boton.setAttribute('aria-pressed',String(id===elegido));
@@ -316,6 +271,7 @@ $('cerrar').onclick=()=>abrir('');
 $('objeto').onchange=e=>escoger(e.target.value);
 function soltar(){datosFijos=false;lectura=0;leer()}
 $('previo').onclick=()=>{
+  if(!d)return;
   if(modo==='sistemas'){
     if(datosFijos)soltar();
     else{datosFijos=true;estado('Datos fijos');$('puntos').replaceChildren()}
@@ -335,27 +291,27 @@ function solo(activo){
 $('limpio').onclick=()=>solo(true);
 $('volver').onclick=()=>solo(false);
 addEventListener('keydown',e=>{if(e.key==='Escape')solo(false)});
-let leyendo=false;
-async function leer(){
-  if(datosFijos||leyendo)return;
-  leyendo=true;
-  try{
-    const r=await fetch(base+'estado',{cache:'no-store',signal:AbortSignal.timeout(7000)});
-    if(!r.ok)throw Error();
-    const nuevo=await r.json();
-    if(datosFijos)return;
-    d=nuevo.datos;lectura=Date.now();
-    estado(nuevo.reloj.pausado?'En pausa':nuevo.reloj.ritmo>1?'En vivo ×'+nuevo.reloj.ritmo:'En vivo',!nuevo.reloj.pausado);
-    pintar();
-  }catch{if(!datosFijos)estado('Sin conexión')}
-  finally{leyendo=false}
+const inicio=performance.now();
+function leer(){
+  if(datosFijos||document.hidden)return;
+  const api=marco.contentWindow.vista?.lectura;
+  const ahora=performance.now();
+  if(api&&d&&lectura&&ahora-lectura<500)return situar();
+  const nuevo=api?.datos();
+  if(!nuevo){
+    if(ahora-inicio>15000){
+      estado('Sin conexión');
+      $('carga').textContent='La escena no está disponible. Recarga para reintentar.';
+    }
+    return;
+  }
+  $('carga').hidden=true;
+  d=nuevo;
+  lectura=ahora;
+  const {pausado,ritmo}=d.reloj;
+  estado(pausado?'En pausa':ritmo>1?'En vivo ×'+ritmo:'En vivo',!pausado);
+  pintar();
 }
 if(['guia','sistemas'].includes(destino))abrir(destino,Math.max(0,guia.indexOf(params.get('s'))));
-leer();setInterval(leer,2500);
-const inicio=Date.now();
-setInterval(()=>{
-  const listo=marco.contentWindow.vista;
-  $('carga').hidden=!!listo;
-  if(!listo&&Date.now()-inicio>15000)$('carga').textContent='La escena no está disponible. Recarga para reintentar.';
-  if(modo&&!datosFijos&&lectura&&Date.now()-lectura<10000)situar();
-},140);
+leer();
+setInterval(leer,140);

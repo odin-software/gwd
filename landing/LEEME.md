@@ -6,7 +6,15 @@ A gwd.systems sale solo lo construido, `dist/`, y nunca el repositorio. Todavía
 
 ## Levantarla
 
-La sirve `gwd`, el servidor de GWD, junto con los dos demos ([A-0008](../vault/arquitectura/decisiones/a-0008-un-servidor-de-gwd.md), D-0034): `/` es esta página (`dist/`), y `/demos/demo-1/` y `/demos/demo-2/` son los mundos que corren. Con `gwd -local` (el comando, en el LEEME de `servidor/`), al guardar un archivo de aquí `gwd` corre `vite build` y el navegador recarga solo.
+La sirve `gwd` junto con los tres demos. Con `gwd -local` (ver el LEEME de `servidor/`), al guardar un archivo de aquí `gwd` corre `vite build` y el navegador recarga solo.
+
+## Mundos
+
+Vite construye la entrada, el catálogo en `/mundos/` y una página común en `dist/mundos/lectura/index.html`. El servidor entrega esa página en `/mundos/santo-domingo/`, `/mundos/tucson/` y `/mundos/fogg-dam/`. Para probar las rutas hace falta `gwd`.
+
+Cada vista aporta `mundo.webp`, `lectura.json` y `window.vista.lectura`. En el JSON, las fichas dan las preguntas del catálogo y los títulos. En el recorrido, el texto y la nota admiten variantes por orden de preferencia con `otro` al final, campos entre llaves y listas de fragmentos que se leen juntos. Las condiciones y los valores están en `src/visita/lectura.js`. Los cálculos y diagramas compartidos están en `sistemas.js` y `diagramas.js`.
+
+El catálogo consulta la hora y temperatura de cada mundo cada diez segundos mientras está visible. Al abrir un lugar, el panel lee la escena enmarcada con `?panel=0`. La función `datos()` copia el último cuadro pintado con su reloj. La función `posiciones()` devuelve pares [x, y] por nombre, en fracciones desde la esquina superior izquierda. Se omiten del paisaje los marcadores que caen fuera del encuadre. Fijar datos congela la lectura y oculta los marcadores mientras la escena sigue avanzando.
 
 ## El cielo
 
@@ -20,7 +28,7 @@ Es el de los mundos que corren (`src/world/vivo.js`): Santo Domingo, el del Demo
 
 ```sh
 pnpm install
-pnpm build      # deja la página en dist/
+pnpm build      # deja las tres páginas en dist/
 ```
 
 ## Capturas
@@ -32,3 +40,5 @@ pnpm build      # deja la página en dist/
 Con el servidor local levantado, ejecutar `node scripts/visita.mjs`. También admite una URL como argumento y la variable CHROME para otra ruta de Chrome. Comprueba navegación con teclado, movimiento reducido, carga de la segunda escena al acercarse, cinco anchos y una página sin WebGL. No envía órdenes al mundo.
 
 Durante la carga se muestran Umbral y el título sobre un fondo liso. Las lecturas aparecen con el primer cuadro. Pausar vista detiene solo la lectura de esta pestaña.
+
+Con el mismo servidor, ejecutar `node scripts/mundos.mjs` para comprobar el filtro del catálogo, los doce pasos, las fichas, la lectura de la escena sin controles y el modo de solo paisaje. Acepta la misma URL y tampoco envía órdenes.

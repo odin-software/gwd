@@ -1,0 +1,78 @@
+{
+  "nombre": "Tucson",
+  "pais": "Arizona, EE. UU.",
+  "pregunta": "¿Por qué un lagarto deja libre una roca caliente?",
+  "fichas": {
+    "tiempo": {
+      "titulo": "¿Qué hay en el cielo?",
+      "pregunta": "¿Ya se puso el sol en el desierto?"
+    },
+    "clima": {
+      "titulo": "¿Qué tiempo hace?",
+      "pregunta": "¿Cuánto viento sopla entre las rocas?"
+    },
+    "calor": {
+      "titulo": "¿Dónde hace más calor?",
+      "pregunta": "¿Qué roca está más caliente que el aire?"
+    },
+    "decision": {
+      "titulo": "¿Qué guía al animal?",
+      "pregunta": "¿Qué guía al lagarto al elegir un sitio?"
+    }
+  },
+  "recorrido": [
+    {
+      "sistema": "tiempo",
+      "titulo": "El calor de las piedras",
+      "texto": {
+        "dia": "El sol está sobre Tucson. ¿Reciben todas las piedras el mismo calor?",
+        "otro": "El sol ya está bajo el horizonte en Tucson. ¿Seguirá alguna roca más caliente que el aire?"
+      },
+      "subtitulo": "Sigue el calor",
+      "nota": "La roca tarda en calentarse y también en enfriarse. Empecemos por medir el aire que la rodea.",
+      "siguiente": "Medir el aire"
+    },
+    {
+      "sistema": "clima",
+      "titulo": "El aire de Tucson",
+      "texto": "El aire está a {aire}. {texto}",
+      "subtitulo": "Antes de tocar la roca",
+      "nota": {
+        "dia": "Las nubes pueden reducir el sol que llega a la roca. Busca ahora un sitio que esté más caliente que el aire.",
+        "otro": "De noche las piedras pierden calor. En la siguiente comparación, la línea vertical marca la temperatura del aire exterior."
+      },
+      "siguiente": "Comparar sitios"
+    },
+    {
+      "sistema": "calor",
+      "titulo": "Un lugar para quedarse",
+      "texto": "{texto}",
+      "subtitulo": "Elige un sitio",
+      "nota": {
+        "ocupado": "Ahora hay alguien aquí. Sigue a uno de los lagartos para ver qué le importa en este momento.",
+        "otro": "Ahora este sitio está libre. Veamos dónde está un lagarto y qué prioridad guía su acción."
+      },
+      "siguiente": "Seguir al lagarto"
+    },
+    {
+      "sistema": "decision",
+      "titulo": "¿Por qué está ahí?",
+      "texto": "{texto}",
+      "subtitulo": "Del lugar al cuerpo",
+      "nota": [
+        {
+          "juntos": "El lagarto está en el sitio que elegiste. ",
+          "otro": "El lagarto ocupa otro sitio. "
+        },
+        {
+          "enSitio": "Allí hay {calor} y su cuerpo está a {cuerpo}. ",
+          "otro": ""
+        },
+        {
+          "resguardo": "Ahora busca resguardo, aunque haya piedras más calientes.",
+          "otro": "La temperatura es una de las señales que puede notar."
+        }
+      ]
+    }
+  ]
+}

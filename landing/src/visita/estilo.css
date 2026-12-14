@@ -1,17 +1,15 @@
-@font-face{font-family:Geist;src:url(/geist.woff2);font-weight:100 900}
-@font-face{font-family:Mono;src:url(/geist-mono.woff2);font-weight:100 900}
 :root{--fondo:#f0f0ec;--tinta:#101214;--sutil:#575c5c;--linea:#10121433;--acento:#346b45;--m:clamp(18px,3.5vw,70px);color-scheme:light}
 .noche{--fondo:#101214;--tinta:#f0efe7;--sutil:#b4b6b5;--linea:#ffffff40;--acento:#abcc93;color-scheme:dark}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-body{margin:0;background:var(--fondo);color:var(--tinta);font:15px Geist,sans-serif}
+body{margin:0;background:var(--fondo);color:var(--tinta);font:15px "Geist Variable",sans-serif}
 body:not(.galeria){display:grid;grid-template-rows:auto 1fr auto;height:100vh;height:100dvh;overflow:hidden}
 a,button,select{color:inherit;font:inherit;background:transparent;text-decoration:none;border:0;cursor:pointer;transition:background .2s,color .2s}
 button{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:0;min-height:40px}
 button:hover,a:hover{color:var(--acento)}
 :focus-visible{outline:3px solid #e59433;outline-offset:2px}
 svg{width:19px;height:19px;stroke:currentColor;stroke-width:1.6;fill:none;stroke-linejoin:round}
-.mono,dt,#estado{font:500 11px Mono,monospace;letter-spacing:.075em;text-transform:uppercase;color:var(--sutil)}
+.mono,dt,#estado{font:500 11px "Geist Mono Variable",monospace;letter-spacing:.075em;text-transform:uppercase;color:var(--sutil)}
 header,footer,.esquina,.marca,nav,#acciones,#datos,.barra,.piePanel{display:flex;align-items:center}
 header,footer{justify-content:space-between;padding:0 var(--m)}
 header{min-height:clamp(61px,8.2vh,86px);position:relative}
@@ -28,7 +26,7 @@ nav [aria-current]{color:var(--tinta);border-color:currentColor}
 main{display:flex;min-height:0;position:relative}
 #cuadro{position:relative;flex:1;overflow:hidden;background:#1b2021;isolation:isolate}
 iframe,#puntos{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none}
-#carga{position:absolute;inset:0;display:grid;place-items:center;background:#1b2021;color:#eee;font:13px Mono}
+#carga{position:absolute;inset:0;display:grid;place-items:center;background:#1b2021;color:#eee;font:13px "Geist Mono Variable"}
 #volver{position:absolute;top:18px;left:18px;opacity:0;color:white;background:#101214b8;padding:0 18px;border-radius:30px}
 #volver:focus,#volver:hover,#cuadro:hover #volver{opacity:1}
 body.solo main{position:fixed;inset:0;z-index:5}
@@ -37,7 +35,7 @@ body.solo header,body.solo footer{visibility:hidden}
 .marcador:before{content:"";display:block;width:11px;height:11px;border-radius:50%;background:#fffef4;box-shadow:0 0 0 2px #101214cd,0 0 0 8px #10121438}
 .marcador:hover:before,.marcador.activo:before{background:#ffda82;box-shadow:0 0 0 2px #101214,0 0 0 8px #ffda8250}
 .marcador.activo,.marcador:hover,.marcador:focus{z-index:1}
-.marcador span{display:none;position:absolute;white-space:nowrap;bottom:39px;border-radius:3px;color:white;background:#101214ed;padding:6px 10px;font:12px Mono}
+.marcador span{display:none;position:absolute;white-space:nowrap;bottom:39px;border-radius:3px;color:white;background:#101214ed;padding:6px 10px;font:12px "Geist Mono Variable"}
 .marcador.activo span,.marcador:hover span,.marcador:focus span{display:block}
 .marcador span:after{content:"";position:absolute;left:50%;top:100%;height:12px;border-left:1px solid #101214}
 footer{padding-block:clamp(17px,3.4vh,44px);gap:22px}
@@ -45,7 +43,7 @@ h1,h2,p,dl,dd{margin:0}
 h1,h2{font-weight:480;letter-spacing:-.055em;line-height:1.06}
 h1{font-size:clamp(32px,3.4vw,64px);margin-top:6px}
 #datos{gap:clamp(20px,3vw,56px)}
-dd{font:420 clamp(15px,1.4vw,24px) Mono;margin-top:7px;letter-spacing:-.055em}
+dd{font:420 clamp(15px,1.4vw,24px) "Geist Mono Variable";margin-top:7px;letter-spacing:-.055em}
 #acciones{gap:9px}
 #acciones button,.accion{padding:0 20px;border-radius:35px;border:1px solid var(--linea);min-height:48px;font-size:15px;font-weight:500}
 #acciones button:hover,.accion:hover{border-color:var(--tinta)}
@@ -71,7 +69,7 @@ select{max-width:100%;color:var(--tinta);background:var(--fondo);width:100%;min-
 #objetos{margin-top:16px;border-bottom:1px solid var(--linea)}
 #ficha{margin:19px 0}
 .fila{display:flex;justify-content:space-between;align-items:center;gap:9px;border-top:1px solid var(--linea);padding:9px 0;font-size:14px}
-.fila b{font:500 13px Mono;letter-spacing:-.04em;text-align:right}
+.fila b{font:500 13px "Geist Mono Variable";letter-spacing:-.04em;text-align:right}
 .medida{height:4px;margin:-3px 0 12px;background:var(--linea)}
 .medida i{height:100%;display:block;background:var(--acento)}
 #nota{font-size:14px}
@@ -122,13 +120,13 @@ h2{font-size:clamp(27px,2.35vw,36px)}
 /* Instrumentos de la ficha */
 #diagrama{--sol:#ae5a0c;--luna:#46699b;margin:14px 0}
 .noche #diagrama{--sol:#ffbe60;--luna:#a6c6ff}
-#diagrama>svg{display:block;width:100%;height:auto;stroke:none;fill:var(--sutil);font:500 12px Geist;text-anchor:middle}
+#diagrama>svg{display:block;width:100%;height:auto;stroke:none;fill:var(--sutil);font:500 12px "Geist Variable";text-anchor:middle}
 .intercambio{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:8px;align-items:center;margin:20px 0;font-size:13px}
 .origen strong{display:block;font-weight:550;line-height:1.2}
 .origen small,.enlace,.destino small{color:var(--sutil);font-size:12px}
 .origen small{display:block;margin-top:6px}
 .reserva{display:flex;flex-wrap:wrap;justify-content:space-between;margin-top:7px;font-size:12px}
-.reserva b,.destino b{font:500 12px Mono;letter-spacing:-.05em}
+.reserva b,.destino b{font:500 12px "Geist Mono Variable";letter-spacing:-.05em}
 .reserva i{width:100%;height:4px;margin-top:4px;background:linear-gradient(to right,var(--color) var(--nivel),var(--linea) var(--nivel))}
 .verde{--color:var(--acento)}.seco{--color:var(--sol)}
 .enlace{text-align:center;padding-bottom:14px}
@@ -148,9 +146,9 @@ h2{font-size:clamp(27px,2.35vw,36px)}
   background:linear-gradient(#172337,#32475a)
 }
 
-#diagrama .lamina{font:520 13px Geist;fill:var(--tinta);background:color-mix(in srgb,var(--sutil) 6%,transparent);border-radius:8px}
+#diagrama .lamina{font:520 13px "Geist Variable";fill:var(--tinta);background:color-mix(in srgb,var(--sutil) 6%,transparent);border-radius:8px}
 .termometro{display:grid;grid-template-columns:36% 1fr 70px;align-items:center;gap:8px;font-size:13px;min-height:32px;padding:4px 6px;color:var(--sutil)}
-.termometro b{font:500 12px Mono;text-align:right;letter-spacing:-.04em}
+.termometro b{font:500 12px "Geist Mono Variable";text-align:right;letter-spacing:-.04em}
 .termometro.elegido{background:color-mix(in srgb,var(--sutil) 10%,transparent);border-radius:6px;font-weight:600;color:var(--tinta)}
 .escala{height:1px;background:var(--linea);position:relative}
 .escala:before,.escala:after{content:"";position:absolute;top:50%;transform:translate(-50%,-50%)}

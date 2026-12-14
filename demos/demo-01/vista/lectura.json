@@ -1,0 +1,55 @@
+{
+  "nombre": "Santo Domingo",
+  "pais": "República Dominicana",
+  "pregunta": "¿Qué queda en la azotea cuando deja de llover?",
+  "fichas": {
+    "tiempo": {
+      "titulo": "¿Qué hay en el cielo?",
+      "pregunta": "¿Está el sol sobre la azotea?"
+    },
+    "clima": {
+      "titulo": "¿Qué tiempo hace?",
+      "pregunta": "¿Llueve aquí o en los alrededores?"
+    },
+    "agua": {
+      "titulo": "¿Sigue mojada la azotea?",
+      "pregunta": "¿Sigue mojada la azotea?"
+    }
+  },
+  "recorrido": [
+    {
+      "sistema": "tiempo",
+      "titulo": "Después de la lluvia",
+      "texto": {
+        "dia": "El sol está sobre Santo Domingo. Si deja de llover, ¿qué tan pronto se secará la azotea?",
+        "otro": "Ya es de noche en Santo Domingo. ¿Puede secarse la azotea mientras el sol está bajo el horizonte?"
+      },
+      "subtitulo": "Mira hacia arriba",
+      "nota": "Con el sol alto y el cielo despejado, el agua se evapora más rápido. Ahora fíjate en las nubes y el viento.",
+      "siguiente": "Ver el clima"
+    },
+    {
+      "sistema": "clima",
+      "titulo": "¿Cae agua aquí?",
+      "texto": "{texto}",
+      "subtitulo": "Del cielo a la azotea",
+      "nota": {
+        "llueve": "La lluvia moja las superficies expuestas. La intensidad que ves indica cuánto cae por hora. ¿Cuánta humedad hay ya en la azotea?",
+        "otro": "Ahora no cae agua sobre la azotea. El viento ayuda a secarla, incluso de noche. ¿Quedará algo de humedad?"
+      },
+      "siguiente": "Mirar la azotea"
+    },
+    {
+      "sistema": "agua",
+      "titulo": "Lo que queda en el muro",
+      "texto": {
+        "secaConLluvia": "Llueve, pero la lectura de la azotea aún marca cero.",
+        "seca": "Ahora la azotea está seca. Eso por sí solo no dice cuándo llovió por última vez.",
+        "llueve": "Está lloviendo y la azotea está mojada. La gota muestra cuánta humedad conserva.",
+        "otro": "Ahora no llueve y la azotea sigue mojada. El agua que cayó antes todavía deja huella."
+      },
+      "subtitulo": "Dos ritmos distintos",
+      "nota": "La lluvia puede parar de golpe. La azotea se seca poco a poco, más despacio de noche. El viento acelera ese proceso."
+    }
+  ]
+}

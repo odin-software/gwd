@@ -1,32 +1,21 @@
-import {lugares,nombres,num} from './sistemas.js';
+import {lugares,cargar} from './lugares.js';
+import {nombres,num} from './sistemas.js';
 
 const $=id=>document.getElementById(id);
-const relatos=[
-  ['Después de la lluvia','¿Qué queda en la azotea cuando deja de llover?'],
-  ['El calor de las piedras','¿Por qué un lagarto deja libre una roca caliente?'],
-  ['Del agua al alimento','¿Cómo pasa la energía del pasto a un animal?']
-];
-const preguntas={
-  tiempo:['¿Está el sol sobre la azotea?','¿Ya se puso el sol en el desierto?','¿Dónde está la luna sobre la sabana?'],
-  clima:['¿Llueve aquí o en los alrededores?','¿Cuánto viento sopla entre las rocas?','¿Cuánta lluvia cae sobre la sabana?'],
-  agua:['¿Sigue mojada la azotea?',null,'¿Tiene más agua la mata de la orilla?'],
-  calor:[null,'¿Qué roca está más caliente que el aire?'],
-  pasto:[null,null,'¿Cuánto pasto verde y seco queda?'],
-  energia:[null,null,'¿Qué puede comer el ualabí que el ganso deja?'],
-  decision:[null,'¿Qué guía al lagarto al elegir un sitio?','¿Qué hace el ganso cuando necesita resguardo?']
-};
-const fichas=lugares.map(([nombre,pais,sistemas],i)=>{
-  const n=i+1;
+$('resumen').textContent='Cargando mundos…';
+const resultados=await Promise.allSettled(lugares.map(cargar));
+const disponibles=resultados.filter(r=>r.status==='fulfilled').map(r=>r.value);
+const fichas=disponibles.map(({nombre,pais,sistemas,n,ruta,base,pregunta,recorrido,fichas})=>{
   const tarjeta=document.createElement('article');
   tarjeta.innerHTML=`
     <div class="region mono">0${n} &nbsp; / &nbsp; ${pais}</div>
-    <a class="foto" href="./?m=${n}" aria-label="Abrir el paisaje de ${nombre}"><img src="mundo-${n}.jpg" alt=""></a>
+    <a class="foto" href="${ruta}" aria-label="Abrir el paisaje de ${nombre}"><img src="${base}mundo.webp" alt=""></a>
     <div class="nombre"><h2>${nombre}</h2><span class="datos">Consultando…</span></div>
-    <p>${relatos[i][1]}</p>
-    <div class="enlaces"><a class="entrar" href="./?m=${n}">Ver paisaje</a>
-    <a class="ruta" href="./?m=${n}&ver=guia" aria-label="Recorrer ${nombre}. ${relatos[i][0]}">Recorrido ↗</a></div>`;
+    <p>${pregunta}</p>
+    <div class="enlaces"><a class="entrar" href="${ruta}">Ver paisaje</a>
+    <a class="ruta" href="${ruta}?ver=guia" aria-label="Recorrer ${nombre}. ${recorrido[0].titulo}">Recorrido ↗</a></div>`;
   $('mundos').append(tarjeta);
-  return {n,nombre,tarjeta,sistemas,datos:tarjeta.querySelector('.datos')};
+  return {ruta,pregunta,preguntas:fichas,n,nombre,tarjeta,sistemas,datos:tarjeta.querySelector('.datos')};
 });
 
 const etiquetas={todos:'Todos',...nombres};
@@ -35,12 +24,12 @@ function elegir(id){
   const todos=filtro==='todos';
   let cuenta=0;
   for(const boton of $('filtros').children)boton.setAttribute('aria-pressed',String(boton.value===filtro));
-  for(const {n,nombre,tarjeta,sistemas} of fichas){
+  for(const {ruta,pregunta,preguntas,nombre,tarjeta,sistemas} of fichas){
     tarjeta.hidden=!todos&&!sistemas.includes(filtro);
     if(tarjeta.hidden)continue;
     cuenta++;
-    tarjeta.querySelector('p').textContent=preguntas[filtro]?.[n-1]??relatos[n-1][1];
-    const url='./?m='+n+(todos?'':'&ver=sistemas&s='+filtro);
+    tarjeta.querySelector('p').textContent=preguntas[filtro]?.pregunta??pregunta;
+    const url=ruta+(todos?'':'?ver=sistemas&s='+filtro);
     const texto=todos?'Ver paisaje':'Ver '+nombres[filtro].toLowerCase();
     for(const enlace of tarjeta.querySelectorAll('.foto,.entrar')){
       enlace.href=url;
@@ -49,6 +38,7 @@ function elegir(id){
     tarjeta.querySelector('.entrar').textContent=texto;
   }
   $('resumen').textContent=cuenta===1?'1 mundo con este sistema':cuenta+' mundos';
+  if(disponibles.length<lugares.length)$('resumen').textContent+=' · Carga incompleta. Recarga para reintentar.';
 }
 for(const [clave,etiqueta] of Object.entries(etiquetas)){
   const boton=document.createElement('button');

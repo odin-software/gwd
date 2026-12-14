@@ -1,7 +1,7 @@
-// Lee un día de la simulación (CSV, el de `/dia`) y da los ocho datos en cualquier minuto del día,
+// Lee un día de la simulación (CSV, el de `/dia`) y da los datos en cualquier minuto del día,
 // interpolados; también la lluvia de cerca (`/dia-cerca`).
 
-const CAMPOS = ['sol_altura', 'sol_rumbo', 'lluvia', 'nubes', 'temperatura', 'viento_fuerza', 'viento_rumbo', 'mojado'];
+const CAMPOS = ['sol_altura', 'sol_rumbo', 'luna_altura', 'luna_rumbo', 'luna_iluminada', 'lluvia', 'nubes', 'temperatura', 'viento_fuerza', 'viento_rumbo', 'mojado'];
 
 export async function cargarDia(url) {
   return leerDia(await (await fetch(url)).text());
@@ -42,7 +42,7 @@ export function datosEn(dia, minuto) {
   const t = ((m - a.minuto + 1440) % 1440) / tramo;
   const d = { minuto: m, fecha: dia.fecha };
   for (const c of CAMPOS) {
-    d[c] = (c === 'sol_rumbo' || c === 'viento_rumbo')
+    d[c] = (c === 'sol_rumbo' || c === 'luna_rumbo' || c === 'viento_rumbo')
       ? mezclarAngulo(a[c], b[c], t)
       : a[c] + (b[c] - a[c]) * t;
   }

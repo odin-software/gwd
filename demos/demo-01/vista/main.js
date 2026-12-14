@@ -122,6 +122,7 @@ if (fuente.local) {
   }
 }
 const taller = crearTaller(reloj, fuente, { mostrar: parametros.get('panel') !== '0' });
+if (parametros.get('panel') === '0') document.getElementById('taller').hidden = true;
 if (parametros.get('panel') === '1') taller.aparecer();
 
 const colorMontana = new THREE.Color('#566884');
@@ -137,7 +138,8 @@ function pintar(d, segundos, dt, segundosSimulados) {
 
   // Las cortinas: la lluvia de aquí y los aguaceros que se ven y no caen aquí.
   const fuerzaSol = THREE.MathUtils.smoothstep(d.sol_altura, -3, 6);
-  cortina.actualizar(d.lluvia, fuente.lluviaCerca(d.minuto), colores, fuerzaSol, dia01);
+  const cerca = fuente.lluviaCerca(d.minuto);
+  cortina.actualizar(d.lluvia, cerca, colores, fuerzaSol, dia01);
   if (cortina.haciaSolMontana) cortina.haciaSolMontana.value.copy(haciaSol);
   // Un aguacero apaga la luz: casi de noche en el pico. 0 sin lluvia; 0.3 con 2.8 mm/h; casi 1 con 28.
   const oscuro = 1 - Math.exp(-d.lluvia / 8);
@@ -186,6 +188,7 @@ function pintar(d, segundos, dt, segundosSimulados) {
   partes.ropa.actualizar(dViento, dt);
   lluvia.actualizar(dt, d, camara);
   render.render(partes.escena, camara);
+  pintado = { ...d, cerca, reloj: { ritmo: reloj.ritmo, pausado: reloj.pausado } };
 }
 
 let antes = performance.now();
@@ -202,4 +205,18 @@ function cuadro(ahora) {
   requestAnimationFrame(cuadro);
 }
 requestAnimationFrame(cuadro);
-window.vista = { reloj, partes, camara, fuente: fuente.tipo, fecha: () => fuente.fecha(), ocupada: () => fuente.ocupada(), listo: true, cuadros: 0 };
+// La visita lee una copia del último cuadro terminado.
+let pintado;
+function datosPintados() {
+  if (!pintado) return null;
+  const { minuto, fecha } = pintado;
+  const dos = valor => String(Math.floor(valor)).padStart(2, '0');
+  const momento = fecha + 'T' + dos(minuto / 60) + ':' + dos(minuto % 60);
+  const { cerca, ...datos } = pintado;
+  const lluvia_cerca = cerca.map(({x, z, fuerza}) => ({ distancia: Math.hypot(x, z), fuerza }));
+  return structuredClone({ ...datos, momento, lluvia_cerca });
+}
+function posiciones() { return {}; }
+const lectura = Object.freeze({ datos: datosPintados, posiciones });
+
+window.vista = { lectura, reloj, partes, camara, fuente: fuente.tipo, fecha: () => fuente.fecha(), ocupada: () => fuente.ocupada(), listo: true, cuadros: 0 };
