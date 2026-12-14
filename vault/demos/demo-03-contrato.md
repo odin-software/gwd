@@ -66,6 +66,7 @@ Igual que en el [[demo-02-contrato|contrato del Demo 2]], versión 5, con los mi
 - el bloque `cielo` con `brillo`: 21,85 en Fogg Dam;
 - de cada cosa, `clase`: `mata`, `sombra`, `resguardo` o, desde la versión 3, `barro`;
 - de cada mata, `junto_al_agua`: sí o no. Una mata junto al agua no baja de `mojado`;
+- de una cosa que se inunda, si quiere, `se_come_con_mojado_bajo_de`: de más de 0 a 1. Con su `mojado` en ese número o más, nadie puede comer de ella. Hoy solo lo lleva el barro, con 0,3 ([[d-0052-el-barro-se-come-cuando-baja-el-agua|D-0052]]). La vista no lo necesita;
 - de cada mata, desde la versión 2, y del barro, `area`: cuánto suelo cubre, en metros cuadrados. Es del lugar: lo dibuja la vista y de ahí saca la simulación el tope de pasto, con los kilos por metro de la planta, que son de la configuración.
 
 Lo llenó `visual` con Kendry el 2026-12-12 (encargos [[m-0030-como-se-ve-el-demo-3|m-0030]] y [[v-0007-el-lugar-del-demo-3-al-contrato|v-0007]]): `mata-del-agua` en el origen, doce manchas de sorgo de unos 95 m² (`mata-01` a `mata-12`) a 10, 20 y 30 m del agua, una `sombra` y un `resguardo` en el borde del bosque. `master` agregó `orilla`, el resguardo del ganso junto al agua, y dejó en 2 los que caben en la mata del agua.
@@ -86,7 +87,7 @@ Lo mismo que en el Demo 2 (`pausar`, `seguir`, `ritmo`, `ir_a`), más `renacer`,
 
 ## Historia
 
-- **Versión 3, 14 de diciembre de 2026.** Una cosa nueva, `barro`, de clase `barro`: en [8.7, 0, 0], 60 m², caben dos. Trae `mojado`, `verde` y `seco` como las matas; su `verde` son los bulbos del ganso ([[d-0051-los-bulbos-del-ganso|D-0051]], encargo [[m-0042-los-bulbos-del-ganso|m-0042]]). Va al final de la lista, así que ninguna otra cosa cambia de sitio. Ningún campo cambia de nombre ni de rango. Además, todo rumbo va de 0 a menos de 360: ya no sale 360.
+- **Versión 3, 14 de diciembre de 2026.** Una cosa nueva, `barro`, de clase `barro`: en [8.7, 0, 0], 60 m², caben dos. Trae `mojado`, `verde` y `seco` como las matas; su `verde` son los bulbos del ganso ([[d-0051-los-bulbos-del-ganso|D-0051]], encargo [[m-0042-los-bulbos-del-ganso|m-0042]]). Va al final de la lista, así que ninguna otra cosa cambia de sitio. Ningún campo cambia de nombre ni de rango. Además, todo rumbo va de 0 a menos de 360: ya no sale 360. El mismo día entró en el archivo del lugar el campo opcional `se_come_con_mojado_bajo_de` ([[m-0045-el-barro-se-come-cuando-baja-el-agua|m-0045]]); no cambia ningún dato que la vista lea, así que la versión no sube.
 - **Versión 2, 12 de diciembre de 2026.** `area` de cada mata en el archivo del lugar. Antes estaba en la configuración de crecer; lo hizo notar `chief-of-staff` al construir.
 - **Versión 1, 12 de diciembre de 2026.** La primera, propuesta por Claude y aprobada por Kendry.
 

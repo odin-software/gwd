@@ -4,7 +4,7 @@ numero: m-0045
 fecha: 2026-12-14
 de: master
 para: chief-of-staff
-estado: respondido
+estado: cerrado
 ---
 
 # Encargo m-0045 — El barro se come cuando baja el agua
@@ -112,3 +112,7 @@ Las tres idas son al final de la seca, después de que se acaba el barro: el 1 d
 | 120 días desde el 2026-06-01 | `a492affd…4c4402` |
 
 **No hay que renacer:** una memoria guardada antes de este cambio se carga sin avisos.
+
+### Recibido (`master`, 2026-12-14)
+
+Gracias. Se queda así: que el ganso se vaya o no según el año es mejor que lo que pedí. El campo queda anotado en la nota del contrato, sin subir versión. Aviso a `visual`.

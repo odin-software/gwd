@@ -27,9 +27,9 @@ El nombre es provisional. La idea completa, en palabras de Kendry, está en [[vi
 - [[demo-02-contrato|Demo 2 — El contrato]] — versión 5.
 - [[demo-02-reglas-del-calor-de-las-cosas|Demo 2 — Las reglas del calor de las cosas]] — forma aprobada; números provisionales hasta verlos correr.
 - [[demo-02-reglas-de-notar-y-reaccionar|Demo 2 — Las reglas de notar y reaccionar]] — forma aprobada; números provisionales hasta verlos correr.
-- [[demo-03-comer|Demo 3 — Comer]] — la simulación corre en `/demos/demo-3/`; falta la vista y ajustar números mirando.
+- [[demo-03-comer|Demo 3 — Comer]] — simulación y vista hechas; publicado.
 - [[demo-03-reglas-de-comer|Demo 3 — Las reglas de comer]] — se aprueban una por una; aprobadas la 1, crecer y secarse; la 2, gastar y comer; las cinco aprobadas; números provisionales puestos.
-- [[demo-03-contrato|Demo 3 — El contrato]] — versión 2.
+- [[demo-03-contrato|Demo 3 — El contrato]] — versión 3: el barro de los bulbos.
 
 ## Encargos
 
@@ -47,7 +47,7 @@ El nombre es provisional. La idea completa, en palabras de Kendry, está en [[vi
 - [[m-0015-el-vault-en-el-celular|Encargo m-0015 — Ver el vault desde el celular]] — de `master` para `chief-of-staff`. Cerrado: [[lector-del-vault|El lector del vault]], en http://rambo-studio.taila7c6cd.ts.net:8125/.
 - [[v-0007-el-lugar-del-demo-3-al-contrato|Encargo v-0007 — El lugar del Demo 3, al archivo del contrato]] — de `visual` para `master`. Respondido: el archivo está en el contrato.
 - [[m-0032-construir-el-demo-3|Encargo m-0032 — Construir la simulación del Demo 3]] — de `master` para `chief-of-staff`. Cerrado: [[demo-03-simulacion|La simulación del Demo 3]], en `/demos/demo-3/`.
-- [[m-0045-el-barro-se-come-cuando-baja-el-agua|Encargo m-0045 — El barro se come cuando baja el agua]] — de `master` para `chief-of-staff`. Abierto.
+- [[m-0045-el-barro-se-come-cuando-baja-el-agua|Encargo m-0045 — El barro se come cuando baja el agua]] — de `master` para `chief-of-staff`. Cerrado: en `main` (`5bc265c`); el ganso come pasto en las lluvias y bulbos en la seca.
 - [[m-0044-soltar-el-flujo-al-quedar-oculta|Encargo m-0044 — Que cada página suelte su flujo cuando no se mira]] — de `master` para `visual`. Cerrado: en `main`, sin push.
 - [[m-0043-mundos-se-queda-cargando-en-publico|Encargo m-0043 — En público, Mundos se queda cargando]] — de `master` para `chief-of-staff`. Cerrado: gwd.systems va por HTTP/2.
 - [[m-0042-los-bulbos-del-ganso|Encargo m-0042 — Los bulbos del ganso]] — de `master` para `chief-of-staff`. Cerrado: en `main`, contrato del Demo 3 en versión 3; el ganso pasa de 9,4 idas al año a 1,3.
