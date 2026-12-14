@@ -10,7 +10,7 @@ Entra por el paisaje. La franja inferior sitúa la escena con la hora del lugar,
 
 **Sistemas** permite elegir qué mirar. Prueba con [Energía](http://rambo-studio.taila7c6cd.ts.net:8140/?m=3&ver=sistemas&s=energia). Elige un ualabí. Si está en una mata, verás sus reservas junto a la energía del animal. Cambia a Decisiones y el mismo ualabí sigue seleccionado. Fijar datos te da tiempo para leer mientras el mundo sigue corriendo.
 
-**Recorrido** organiza las preguntas. Se avanza a mano. Puedes copiar el enlace a cualquier paso. Quien lo abra verá el estado de ese momento. En Fogg Dam el enlace conserva también la mata y el animal elegidos.
+**Recorrido** organiza las preguntas. Se avanza a mano. Puedes copiar el enlace a cualquier paso. Quien lo abra verá el estado de ese momento. En Fogg Dam el enlace conserva la mata y el animal elegidos. En Tucson guarda el sitio y el lagarto.
 
 ## Sistemas que ya se pueden probar
 
@@ -30,7 +30,9 @@ Kendry eligió [[v-0017-umbral|C · Umbral]] y aprobó [[v-0018-tiempo-y-energia
 
 ## Historial
 
-- [[2026-12-13-07-relato|07 · Del agua al alimento]] · Recorrido de Fogg Dam para revisión. Código fa99259.
+- [[2026-12-13-08-azotea-y-piedras|08 · La azotea y las piedras]] · Santo Domingo y Tucson para revisión. Código 44437dc.
+
+- [[2026-12-13-07-relato|07 · Del agua al alimento]] · [[v-0021-recorrido-fogg-dam|Aprobado por Kendry]]. Código fa99259.
 
 - [[2026-12-13-06-cuatro-fichas|06 · Humedad, Crecimiento, Calor y Decisiones]] · 13 de diciembre de 2026. Código a367c17.
 
