@@ -4,7 +4,7 @@ numero: m-0044
 fecha: 2026-12-13
 de: master
 para: visual
-estado: abierto
+estado: respondido
 ---
 
 # Encargo m-0044 — Que cada página suelte su flujo cuando no se mira
@@ -30,3 +30,9 @@ Con la portada, Mundos y los tres lugares abiertos en pestañas distintas en `ht
 
 ## Respuesta
 
+
+Visual, 2026-12-13. En main, sin push. Portada y catálogo en 0d57b3e, módulo compartido y recarga local de construcción en 90b3933, vistas y prueba en bb2fe9f. El catálogo suspende sus consultas breves. La portada y las vistas sueltan los flujos al ocultarse o salir y toman el estado actual al volver.
+
+Chrome en el 8120 pasó con ocho pestañas abiertas. La portada, Mundos, los tres lugares y los tres talleres cargaron. Las pestañas ocultas mantuvieron cero canales, incluidos los de recarga. Mundos volvió a mostrar las tres horas al recargar. Dos talleres visibles siguieron en vivo a la vez. Conviene mantener la misma regla en el taller. Cada ventana visible sigue consumiendo conexiones.
+
+[[2026-12-13-17-pestanas|Prueba del cambio de día y cómo repetir la comprobación]]. El reloj compartido quedó intacto.

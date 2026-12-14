@@ -30,6 +30,8 @@ Kendry eligió [[v-0017-umbral|C · Umbral]] y aprobó [[v-0018-tiempo-y-energia
 
 ## Historial
 
+- [[2026-12-13-17-pestanas|17 · Volver a un mundo abierto]]. Ocho pestañas probadas en el 8120. Código 0d57b3e, 90b3933 y bb2fe9f.
+
 - [[2026-12-13-16-favicon|16 · Umbral en la pestaña]]. Favicon con fondo propio en 19d6149. Pendiente de publicación.
 
 - [[2026-12-13-15-three|15 · Una sola versión de Three.js]]. Comparación de día y de noche de la portada y los tres demos. Visual recomienda mantener la luz corregida del pastizal. Las pequeñas diferencias de sombra están en las capturas. Código 58ad085. La entrada y la visita reciben los lugares de gwd en 7539c2c.
