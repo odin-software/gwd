@@ -1,0 +1,10 @@
+{
+ "nombre": "el barro",
+ "dato": "mojado",
+ "manera": "seguir",
+ "repaso_horas": 1,
+ "paso_minutos": 10,
+ "empaparse": [[0.1, 60000], [1, 6000], [10, 600], [50, 120]],
+ "secado": {"base_por_hora": 0.001, "sol": 0, "viento_por_kmh": 0, "calor_por_grado": 0, "calor_desde": 0},
+ "al_nacer": 0.8
+}

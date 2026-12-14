@@ -4,8 +4,8 @@ La sabana de Darwin, con memoria (encargos m-0032 y a-0014; A-0009). Qué hace y
 
 | Carpeta | Qué es |
 |---|---|
-| `config/` | `demo.json` junta todo y dice qué sistemas lleva, en orden (la lista `sistemas`, A-0012; lo arma `motor/armar`): el mundo (`darwin.json`, el clima), el lugar (`../../contrato/lugar.json`, de `master`/`visual`), `calor.json`, `mojarse.json` (una por mata y otra por el barro, manera `seguir`), `crecer.json` (las plantas y de qué planta es cada mata, y el barro con su `juncia` desde m-0042; el área de cada mancha la trae el lugar desde m-0033) y `entes.json` (las clases, su lista y su energía; los entes). |
-| `pruebas/mundo/` | El mundo vivo armado desde `config/demo.json`: la huella de enero, apagar da lo mismo, la memoria por nombre y dañada, y un año sin pasarse de cupo ni de energía. |
+| `config/` | `demo.json` junta todo y dice qué sistemas lleva, en orden (la lista `sistemas`, A-0012; lo arma `motor/armar`): el mundo (`darwin.json`, el clima), el lugar (`../../contrato/lugar.json`, de `master`/`visual`), `calor.json`, `mojarse.json` (una por mata, manera `seguir`), `mojarse-barro.json` (el barro, que se empapa y se seca más despacio, desde m-0045), `crecer.json` (las plantas y de qué planta es cada mata, y el barro con su `juncia` desde m-0042; el área de cada mancha la trae el lugar desde m-0033) y `entes.json` (las clases, su lista y su energía; los entes). |
+| `pruebas/mundo/` | El mundo vivo armado desde `config/demo.json`: la huella de enero, apagar da lo mismo, la memoria por nombre y dañada, y un año sin pasarse de cupo ni de energía y sin que nadie coma del barro inundado (D-0052). |
 | `pruebas/contrato/` | El contrato del Demo 3 (`contrato/datos.json`) puesto en su mundo vivo. Lo que `gwd` monta en `/demos/demo-3/` (`estado`, `flujo` y, con `-local`, `orden`: `pausar`, `seguir`, `ritmo`, `ir_a`, `renacer`) es del motor (`motor/servir`), con ese archivo: desde a-0020 el Demo 3 no tiene código de servidor. Un solo dueño avanza el mundo; no hay `/dia`. |
 | `huella/`, `cmd/huella` | La huella: SHA-256 de todos los valores de cada paso, bit por bit. `-apagar N` guarda la memoria y sigue con un mundo nuevo cada N pasos: tiene que dar lo mismo. |
 | `medida/`, `cmd/medir` | Las siete cuentas de m-0032 y, desde m-0036, lo que camina y pide cada ente, dónde pasa el tiempo y de qué mata come, y desde m-0042 el barro (cuánto hay, cuánto se come y cuándo se acaba); varios años: `go run ./cmd/medir -nace 2025 -desde 2026 -hasta 2035`. |
@@ -15,11 +15,13 @@ La sabana de Darwin, con memoria (encargos m-0032 y a-0014; A-0009). Qué hace y
 
 ## La huella
 
-Los primeros 30 días de enero de 2026 (`go run ./cmd/huella -nace 2026-01-01 -dias 30`), igual en darwin/arm64 y darwin/amd64 (Rosetta) y apagando cada 13, 997 o 1000 pasos:
+Los primeros 30 días de enero de 2026 (`go run ./cmd/huella -nace 2026-01-01 -dias 30`), igual en darwin/arm64 y darwin/amd64 (Rosetta) y apagando cada 13 o 997 pasos:
 
-`d0e5b37241869494e88dd5bb7667cc6e77e508f283c65be4ebefde78b1ea7b52`
+`e3f0b71cee6685f9ce49e3df9f89adf6b714871cd30567bb95517b5e68b4e710`
 
-Desde m-0042 (2026-12-14: el barro de los bulbos, una cosa de clase `barro` con su planta `juncia`, que solo el ganso nota); antes `a8f3a3de…8b66`. Los 120 días desde el 2026-06-01: `1ec37569…02c0` (antes `7dc4751c…23be`), también igual en las dos máquinas y apagando cada 13 y 997 pasos.
+Desde m-0045 (2026-12-14: el barro solo se come con su mojado bajo 0,3, D-0052, y se empapa y se seca más despacio que el suelo de una mata); antes `d0e5b372…7b52`. Los 120 días desde el 2026-06-01: `a492affd…4402` (antes `1ec37569…02c0`), también igual en las dos máquinas y apagando cada 13 y 997 pasos. El código de m-0045 solo, sin el número en el lugar, deja las dos huellas de antes.
+
+`d0e5b372…7b52` fue desde m-0042 (2026-12-14: el barro de los bulbos, una cosa de clase `barro` con su planta `juncia`, que solo el ganso nota); antes `a8f3a3de…8b66`. Los 120 días desde el 2026-06-01: `1ec37569…02c0` (antes `7dc4751c…23be`), también igual en las dos máquinas y apagando cada 13 y 997 pasos.
 
 `a8f3a3de…8b66` fue desde m-0037 (2026-12-13: la hymenachne crece 3 g/m² al día en vez de 10, y el sorgo 4 en vez de 2, con tope de 0,43 kg/m² en vez de 0,3, para que la seca les pegue a los tres ualabíes); antes `2fcd4cd6…8ce8` (m-0036: el desempate de D-0049 y dos sombras más, `sombra-agua` y `sombra-oeste`) y `c0253d20…b6dc` (m-0034). Sus 120 días desde el 2026-06-01: `7dc4751c…23be` (antes `25bfb366…b898` de m-0036; `7665b86b…894a`; en el primer commit de m-0036, `57bd2b78…1301`, antes de medir desde el sitio cedido), también igual en las dos máquinas.
 
