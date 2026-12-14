@@ -8,7 +8,7 @@ Dirección al cierre de la etapa visual, 14 de diciembre de 2026. Encargo [[m-00
 - **Las reservas se leen en el lugar.** Cada raíz pertenece a una mancha. El verde, el seco y la cantidad cambian el tono y la altura. La tierra asoma donde se ha comido. El agua tiene un borde fijo por [[d-0048-la-sombra-que-se-ve-y-el-sitio-al-que-se-va|D-0048]].
 - **Cada acción tiene una postura.** Las proporciones y el movimiento distinguen a las especies. De cerca se mantiene la brisa suave y se despejan las hojas que tapan el gesto. Kendry aprobó el [[2026-12-13-11-seguir|seguimiento]], el [[2026-12-13-13-ganso|ganso]] y las [[2026-12-13-15-contacto|sombras de contacto]].
 - **La imagen interpreta el trayecto.** La simulación indica lugares y acciones. Las interpolaciones, los pasos y los vuelos entre puestos se resuelven en la vista.
-- **Los bulbos del barro.** Desde el contrato v3, la humedad oscurece la tierra y la reserva determina la cantidad de brotes visibles. [[2026-12-14-19-bulbos|Tres estados y su lectura en la visita]].
+- **Los bulbos del barro.** Desde el contrato v3, la humedad oscurece la tierra y la reserva determina la cantidad de brotes visibles. [[2026-12-14-19-bulbos|Tres estados de la reserva]]. Desde D-0052, la visita también muestra [[2026-12-14-20-acceso|si el ganso alcanza los bulbos]]. La flecha de energía sigue al animal cuando come.
 
 ## Luz y conjunto
 
