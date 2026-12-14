@@ -2,6 +2,7 @@
  "clases": {
   "ualabi": {
    "cuerpo_dos_tercios_minutos": 30,
+   "alcance": ["mata-del-agua", "mata-01", "mata-02", "mata-03", "mata-04", "mata-05", "mata-06", "mata-07", "mata-08", "mata-09", "mata-10", "mata-11", "mata-12", "sombra", "sombra-agua", "sombra-oeste", "resguardo", "orilla"],
    "no_pasa_nunca_de": 45,
    "pedir": {"energia_desde": 0.3, "dura_minutos": 10},
    "margen_para_cambiar": 0,

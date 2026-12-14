@@ -1,5 +1,5 @@
 {
- "nota": "Las rutas van desde esta carpeta. El clima es el del motor con los números de Darwin; el lugar, el del contrato (v-0007). Un mojarse por cada mata; notar y la energía leen cada uno su parte de entes.json (A-0012).",
+ "nota": "Las rutas van desde esta carpeta. El clima es el del motor con los números de Darwin; el lugar, el del contrato (v-0007). Un mojarse por cada mata y otro por el barro (m-0042); notar y la energía leen cada uno su parte de entes.json (A-0012).",
  "nacimiento": "2026-12-12",
  "mundo": "darwin.json",
  "lugar": "../../contrato/lugar.json",
@@ -10,6 +10,7 @@
   {"sistema": "clima"},
   {"sistema": "calor", "config": "calor.json"},
   {"sistema": "mojarse", "config": "mojarse.json", "manera": "seguir", "por_cada": "mata"},
+  {"sistema": "mojarse", "config": "mojarse.json", "manera": "seguir", "por_cada": "barro"},
   {"sistema": "crecer", "config": "crecer.json"},
   {"sistema": "notar", "config": "entes.json", "manera": "seguir"},
   {"sistema": "energia", "config": "entes.json"}

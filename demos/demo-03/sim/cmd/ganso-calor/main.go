@@ -10,7 +10,6 @@ import (
 	"flag"
 	"fmt"
 	"log"
-	"strings"
 	"time"
 
 	"gwd/motor/armar"
@@ -136,7 +135,7 @@ func main() {
 			if e.Manda == "resguardarse" && p.ValorO("sol_altura", -90) > 0 {
 				solAlto[t][h]++
 			}
-			if e.Hace == "come" && strings.HasPrefix(e.Donde, "mata") {
+			if e.Hace == "come" { // en una mata o en el barro (m-0042); fuera no llega aquí
 				come[t][h]++
 				switch {
 				case h >= 6 && h < 11:

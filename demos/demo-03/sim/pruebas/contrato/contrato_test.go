@@ -12,6 +12,7 @@ import (
 	"time"
 
 	"gwd/motor/armar"
+	"gwd/motor/crecer"
 	"gwd/motor/mundo"
 	"gwd/motor/servir"
 	"gwd/motor/taller"
@@ -74,13 +75,30 @@ func TestEstadoTraeElContrato(t *testing.T) {
 	if len(r.Datos.Cosas) != len(m.Lugar.Cosas) {
 		t.Fatalf("%d cosas", len(r.Datos.Cosas))
 	}
+	// mojado, verde y seco salen en lo que crecer hace crecer (tiene tope), no por la clase: las
+	// matas y, desde la versión 3 (m-0042), el barro de los bulbos.
+	cr, err := armar.Sistema[*crecer.Sistema](m)
+	if err != nil {
+		t.Fatal(err)
+	}
+	crece := 0
 	for i, c := range r.Datos.Cosas {
-		for _, k := range []string{"mojado", "verde", "seco"} {
-			_, hay := c[k]
-			if (m.Lugar.Cosas[i].Clase == "mata") != hay {
-				t.Errorf("%v: %s solo en las matas", c["nombre"], k)
+		k := m.Lugar.Cosas[i]
+		tiene := cr.Tope(k.Nombre) > 0
+		if tiene {
+			crece++
+		}
+		if (k.Clase == "mata" || k.Clase == "barro") != tiene {
+			t.Errorf("%s: de clase %s, crecer no la hace crecer", k.Nombre, k.Clase)
+		}
+		for _, d := range []string{"mojado", "verde", "seco"} {
+			if _, hay := c[d]; hay != tiene {
+				t.Errorf("%v: %s solo en lo que crece", c["nombre"], d)
 			}
 		}
+	}
+	if crece != 14 {
+		t.Errorf("crecen %d cosas: trece matas y el barro", crece)
 	}
 	if len(r.Datos.Entes) != 5 {
 		t.Fatalf("%d entes", len(r.Datos.Entes))

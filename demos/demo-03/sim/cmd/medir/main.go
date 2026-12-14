@@ -295,6 +295,24 @@ func main() {
 			fmt.Printf("- **%s, %s:** %s\n", e, t.nombre, strings.Join(partes, ", "))
 		}
 	}
+
+	// 11. Desde m-0042: lo que crece y no es mata (el barro de los bulbos).
+	var otras []string
+	for o := range as[0].OtraVerdeKg {
+		otras = append(otras, o)
+	}
+	sort.Strings(otras)
+	for _, o := range otras {
+		fmt.Printf("\n## 11. %s\n\nKilos de verde que hay (promedio del mes) y kilos que se comen en el mes:\n\n", o)
+		cabeza("")
+		fila("verde que hay", func(a *medida.Anio, i int) float64 { return a.OtraVerdeKg[o][i] }, "%.1f")
+		fila("comido", func(a *medida.Anio, i int) float64 { return a.OtraComeKg[o][i] }, "%.1f")
+		fmt.Print("\nCada año: el primer día desde mayo en que lo verde baja de 0,2 kg (se acaba) y el primero, después, en que vuelve a pasar.\n\n")
+		fmt.Println("| Año | Se acaba | Vuelve |\n|---|---|---|")
+		for _, a := range as {
+			fmt.Printf("| %d | %s | %s |\n", a.Anio, vacio(a.OtraAcaba[o]), vacio(a.OtraVuelve[o]))
+		}
+	}
 }
 
 func vacio(s string) string {

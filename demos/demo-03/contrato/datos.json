@@ -1,9 +1,9 @@
 {
- "nota": "Los datos que deja la simulación y lee la vista, campo por campo y en este orden (contrato del Demo 3, versión 2; A-0012). Lo lee el servidor del motor. Es de master: la nota del contrato manda.",
+ "nota": "Los datos que deja la simulación y lee la vista, campo por campo y en este orden (contrato del Demo 3, versión 3: la clase barro, m-0042; A-0012). mojado, verde y seco salen en lo que crecer hace crecer (solo_si_fijo tope): las matas y el barro. Lo lee el servidor del motor. Es de master: la nota del contrato manda.",
  "campos": [
   {"campo": "momento", "tipo": "momento"},
   {"campo": "sol_altura", "de": "sol_altura", "decimales": 2},
-  {"campo": "sol_rumbo", "de": "sol_rumbo", "decimales": 2},
+  {"campo": "sol_rumbo", "de": "sol_rumbo", "decimales": 2, "rumbo": true},
   {"campo": "luna_altura", "de": "luna_altura", "decimales": 2},
   {"campo": "luna_rumbo", "de": "luna_rumbo", "decimales": 2, "rumbo": true},
   {"campo": "luna_iluminada", "de": "luna_iluminada", "decimales": 3},
@@ -11,7 +11,7 @@
   {"campo": "nubes", "de": "nubes", "decimales": 3},
   {"campo": "temperatura", "de": "temperatura", "decimales": 2},
   {"campo": "viento_fuerza", "de": "viento_fuerza", "decimales": 2},
-  {"campo": "viento_rumbo", "de": "viento_rumbo", "decimales": 1},
+  {"campo": "viento_rumbo", "de": "viento_rumbo", "decimales": 1, "rumbo": true},
   {"campo": "rayos", "tipo": "palabra", "de": "rayos", "si_falta": 0},
   {"campo": "lluvia_cerca", "tipo": "lista", "de": "lluvia_cerca", "solo_si_positivos": ["distancia", "fuerza"], "campos": [
    {"campo": "rumbo", "de": "rumbo", "decimales": 1, "rumbo": true},
@@ -36,7 +36,7 @@
    {"campo": "hace", "tipo": "palabra", "de": "hace", "si_falta": -1},
    {"campo": "ante", "tipo": "palabra", "de": "ante", "si_falta": -1},
    {"campo": "calor", "de": "calor", "decimales": 2},
-   {"campo": "energia", "de": "energia", "decimales": 3},
+   {"campo": "energia", "de": "energia", "de_0_a_1": true, "decimales": 3},
    {"campo": "agotado", "tipo": "si_no", "de": "agotado"},
    {"campo": "manda", "tipo": "palabra", "de": "manda", "si_falta": -1}
   ]}
