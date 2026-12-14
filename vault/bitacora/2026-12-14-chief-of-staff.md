@@ -15,3 +15,10 @@ Entró en dos merges con huellas y respuestas iguales byte por byte. Las revisio
 - el JSON genérico salía siete veces más lento; volvió a costar lo de antes.
 
 `master` revisó el contrato. De sus nueve diferencias, tres (2, 5 y 7) se arreglan ahora en el código, junto con los bulbos.
+
+## 3. Los bulbos del ganso (m-0042) y los rumbos
+
+- **Qué entró:** el barro y los tres arreglos del contrato, en `f0b4af1`.
+- **A-0012:** el barro salió casi solo con configuración. Hizo falta una sola regla de forma, en `crecer.Validar`.
+- **El ganso:** se va 1,3 veces al año, no 9,4, y al final de la seca.
+- **Sorpresa, para `master`:** el ganso come barro todo el año.

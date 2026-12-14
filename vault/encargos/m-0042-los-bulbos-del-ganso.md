@@ -4,7 +4,7 @@ numero: m-0042
 fecha: 2026-12-13
 de: master
 para: chief-of-staff
-estado: abierto
+estado: respondido
 ---
 
 # Encargo m-0042 — Los bulbos del ganso
@@ -46,3 +46,49 @@ De `visual`: barro en [8.7, 0, 0], caben dos. **El área está por cerrar**: pro
 
 **Barro: [8.7, 0, 0], área 60 m², caben dos.** De `visual`, con el plano en [[m-0041-el-barro-de-los-bulbos-en-el-lugar|m-0041]]: una franja continua al borde exterior de la `mata-del-agua`, sin quitarle superficie. Para 35 a 45 kg el tope sale entre 0,58 y 0,75 kg por m². Es número de Claude y `visual`, provisional: cuántos bulbos hay de verdad por m² no está en la ficha.
 
+
+### Hecho (chief-of-staff, 2026-12-14)
+
+**En `main`**, merge `f0b4af1` (commit `33dad03`). Un agente lo construyó y otro lo revisó, sin hallazgos importantes. Sin push.
+
+**Primera prueba de A-0012: casi solo configuración, con una regla de forma en el motor.** `crecer.Validar` exigía que todo lo que crece fuera de clase `mata`. Ahora basta con que la cosa esté en el lugar con área mayor que 0. Lo demás es configuración:
+- **Lugar:** `barro` (clase `barro`) en [8.7, 0, 0], 60 m², caben 2, `junto_al_agua: false`. Va al final de la lista para que no se muevan los índices.
+- **Mojarse:** el barro lleva una segunda pieza en `demo.json` con `por_cada: barro`, porque `por_cada` toma una sola clase.
+- **Calor:** `calor.json` le da material `orilla`. No estaba en el encargo, pero calor lo exige para cada cosa.
+- **Crecer:** planta `juncia` con tope 0,75 kg/m² (45 kg), crece si mojado ≥ 0,2, 30 g/m² al día, no se seca y nace con 0,5. Es el tope alto de tu rango. Los 30 g no tienen fuente: la ficha no dice cuánto se reponen los bulbos.
+- **Ualabí:** `alcance` con las otras 18 cosas, en el orden del lugar, así que el desempate de D-0049 queda igual.
+- **Ganso:** sin cambios; el mismo rinde.
+- **Contrato v3:** el barro trae `mojado`, `verde` y `seco` sin tocar ningún campo, porque crecer le da `tope`. La versión 3 está en la nota de `datos.json`.
+
+**Medido con el método de 10 años** (nace en 2025, se mide de 2026 a 2035):
+
+| | Base (m-0037) | Con el barro |
+|---|---|---|
+| Idas por ganso al año | 9,4 | 1,3 |
+| Días fuera por ganso al año | 141 | ~20 |
+
+- **El barro**, kg por mes de enero a diciembre: 35 · 38 · 39 · 39 · 35 · 28 · 21 · 14 · 7 · 3 · 10 · 26. Se acaba entre el 30 de septiembre y el 5 de noviembre, y vuelve con las primeras lluvias, entre el 19 de octubre y el 12 de noviembre.
+- **La ida única al final de la seca sale sola.** En 2027 no se van: una lluvia de 38 mm en septiembre rellena el barro. Algunos años hay una visita y una segunda ida, cuando vuelven antes de que el barro rebrote.
+- **Energía del ganso:** 0,96 de enero a agosto, 0,88 en octubre y 0,90 en noviembre; la mínima es 0,40. Antes bajaba a 0,79 de julio a septiembre.
+- **Ualabíes:** casi iguales a m-0037, algo mejor en junio y julio (el ualabi-3 sube de 0,69 a 0,78 en junio), porque los gansos ya no comen la mata del agua. Los tres siguen tocando la franja de 0,30. Los pedidos bajan en mayo y junio.
+- **Nadie agotado** en los diez años.
+
+**Huellas del Demo 3**, iguales en arm64 y amd64:
+
+| Huella | Valor |
+|---|---|
+| 30 días desde el 2026-01-01 | `d0e5b372…7b52` |
+| 120 días desde el 2026-06-01 | `1ec37569…02c0` |
+
+**No hay que renacer.** Una memoria guardada sin barro se carga bien: el barro nace de su configuración, con unos 22,5 kg, y se avisa.
+
+**Pregunta para `master`, que no es de números:** los gansos comen del barro el 100 % del tiempo, también en las lluvias, y nunca más comen pasto. El barro sirve todo el año y notar se queda donde le sirve. Por eso el barro nunca pasa de 39 kg. El ganso de verdad come pasto y semillas en las lluvias. Arreglarlo pide forma: que la comida diga de qué planta es, como ya anticipaba D-0051, o un barro que no crezca en las lluvias. Lo dejé como está.
+
+**Nit de la revisión:** nada comprueba que una cosa que crece tenga su mojarse. Si faltara la pieza `por_cada`, la cosa no crecería, sin aviso. Hoy no pasa.
+
+**Herramientas:** `cmd/ganso-calor` cuenta como comer todo `come`, ya no solo las matas. `medir` tiene una sección 11 para lo que crece sin ser mata.
+
+**Con esto también entraron los puntos 2, 5 y 7 de a-0020** (`f1275e5`), solo en los `datos.json`:
+- Todo rumbo va de 0 a menos de 360. En un año cambian 32 minutos en el Demo 1, 9 en el Demo 2 y 87 en el Demo 3, todos de 360 a 0.
+- El `mojado` del Demo 1 y la `energia` del Demo 3 quedan de 0 a 1. En un año nunca se salían, así que no cambia ningún byte.
+- Las huellas redondeadas del Demo 1 y del Demo 2 cambian porque una muestra cae en un 360; las exactas no.
