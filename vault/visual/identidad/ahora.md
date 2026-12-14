@@ -30,6 +30,8 @@ Kendry eligió [[v-0017-umbral|C · Umbral]] y aprobó [[v-0018-tiempo-y-energia
 
 ## Historial
 
+- [[2026-12-13-16-favicon|16 · Umbral en la pestaña]]. Favicon con fondo propio en 19d6149. Pendiente de publicación.
+
 - [[2026-12-13-15-three|15 · Una sola versión de Three.js]]. Comparación de día y de noche de la portada y los tres demos. Visual recomienda mantener la luz corregida del pastizal. Las pequeñas diferencias de sombra están en las capturas. Código 58ad085. La entrada y la visita reciben los lugares de gwd en 7539c2c.
 
 - [[2026-12-13-14-textos|14 · Fogg Dam entra en Demos]]. Código 7022447.
