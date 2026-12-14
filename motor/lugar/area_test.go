@@ -5,9 +5,8 @@ import (
 	"testing/fstest"
 )
 
-// El área de una mata es del lugar desde la versión 2 del contrato del Demo 3 (m-0033). Una mata
-// la lleva mayor que 0; una cosa que no es mata puede no traerla, como todas las de los lugares
-// de antes; ninguna la trae negativa.
+// El área de una mata es del lugar (m-0033). Una mata la lleva mayor que 0; una cosa que no es
+// mata puede no traerla, como todas las de un lugar sin matas; ninguna la trae negativa.
 func TestArea(t *testing.T) {
 	fsys := fstest.MapFS{
 		"antes.json":    {Data: []byte(`{"cosas":[{"nombre":"a","caben":1,"mira":0,"inclinacion":0}]}`)},

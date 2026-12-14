@@ -1,6 +1,6 @@
-// Package lugar lee el archivo del lugar que trae el contrato de un demo (un JSON con la lista
-// de cosas): qué cosas hay, dónde están, hacia dónde miran, qué les tapa el sol y cuántos entes
-// caben en cada una. El archivo es del contrato; la simulación solo lo lee.
+// Package lugar lee el archivo del lugar de un mundo (un JSON con la lista de cosas): qué cosas
+// hay, dónde están, hacia dónde miran, qué les tapa el sol y cuántos entes caben en cada una. El
+// archivo lo trae el contrato del mundo; la simulación solo lo lee.
 package lugar
 
 import (
@@ -28,13 +28,13 @@ type Cosa struct {
 	Mira        float64    `json:"mira"`
 	Inclinacion float64    `json:"inclinacion"`
 	Tapa        []Tramo    `json:"tapa"`
-	// Desde el contrato del Demo 3: qué clase de cosa es ("mata", "sombra", "resguardo") y, de
-	// una mata, si está junto al agua (no baja de mojado). Los lugares de antes no los traen.
+	// Qué clase de cosa es ("mata", "sombra", "resguardo") y, de una mata, si está junto al agua
+	// (no baja de mojado). Son opcionales: un lugar que no los necesita no los trae.
 	Clase       string `json:"clase,omitempty"`
 	JuntoAlAgua bool   `json:"junto_al_agua,omitempty"`
-	// Desde la versión 2 del contrato del Demo 3: cuánto suelo cubre una mata, en metros
-	// cuadrados (m-0033). Es del lugar; crecer saca de ahí el tope de pasto. Una mata lo lleva
-	// mayor que 0; las demás cosas, y los lugares de antes, no lo traen.
+	// Cuánto suelo cubre una mata, en metros cuadrados (m-0033). Es del lugar; crecer saca de ahí
+	// el tope de pasto. Una mata lo lleva mayor que 0; las demás cosas, y los lugares sin matas,
+	// no lo traen.
 	Area float64 `json:"area,omitempty"`
 }
 
