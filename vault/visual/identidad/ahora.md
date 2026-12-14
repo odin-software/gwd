@@ -1,6 +1,6 @@
 # Cómo se lee GWD
 
-Kendry eligió explorar la dirección D y pidió cámara fija para los demos en vivo. Visual propone reunirlos con la tipografía de la landing, el mismo orden de lectura y una marca común. Cada mundo conserva su propia dirección artística.
+Etapa cerrada por ahora el 14 de diciembre de 2026 junto con [[visual/demo-03/ahora|Fogg Dam]]. La marca Umbral, la tipografía, la navegación y las fichas unen la entrada y los tres lugares. La cámara permanece fija en la visita en vivo. Cada mundo conserva su propia dirección artística.
 
 [Entrar al sitio](http://rambo-studio.taila7c6cd.ts.net:8120/) · [Mundos](http://rambo-studio.taila7c6cd.ts.net:8120/mundos/) · [Entrar a Fogg Dam](http://rambo-studio.taila7c6cd.ts.net:8120/mundos/fogg-dam/) · [[visual/identidad/investigacion|Fuentes y criterios]] · [[2026-12-13-01-lectura|Ver las capturas de la primera prueba]]
 
@@ -10,7 +10,7 @@ Entra por el paisaje. La franja inferior sitúa la escena con la hora del lugar,
 
 **Sistemas** permite elegir qué mirar. Prueba con [Energía](http://rambo-studio.taila7c6cd.ts.net:8120/mundos/fogg-dam/?ver=sistemas&s=energia). Elige un ualabí. Si está en una mata, verás sus reservas junto a la energía del animal. Cambia a Decisiones y el mismo ualabí sigue seleccionado. Fijar datos te da tiempo para leer mientras el mundo sigue corriendo.
 
-**Recorrido** organiza las preguntas. Se avanza a mano. Puedes copiar el enlace a cualquier paso. Quien lo abra verá el estado de ese momento. En Fogg Dam el enlace conserva la mata y el animal elegidos. En Tucson guarda el sitio y el lagarto.
+**Recorrido** organiza las preguntas. Se avanza a mano. Puedes copiar el enlace a cualquier paso. Quien lo abra verá el estado de ese momento. En Fogg Dam el enlace conserva la mata o el barro y el animal elegidos. En Tucson guarda el sitio y el lagarto.
 
 ## Sistemas que ya se pueden probar
 
@@ -26,7 +26,7 @@ Las siete fichas ilustradas están aprobadas. [[2026-12-13-06-cuatro-fichas|Ver 
 
 El 13 de diciembre de 2026 se publicaron [la entrada](https://gwd.systems/), [Mundos](https://gwd.systems/mundos/) y las tres lecturas en `1f7d425`. Los enlaces de prueba de esta nota siguen apuntando al servidor local. Cada ficha lee el último cuadro pintado por la vista. El catálogo toma la hora y la temperatura cada diez segundos. Las explicaciones son de visual. La prioridad actual viene de la simulación. Sigue abierta [[como-se-lee-un-mundo|la pregunta de Kendry]] sobre cuánto explicar. [[m-0039-textos-de-la-landing-para-la-visita|Textos aprobados de la entrada]] y [[d-0050-la-prioridad-se-muestra-en-publico|prioridad visible en público]].
 
-Kendry eligió [[v-0017-umbral|C · Umbral]] y aprobó [[v-0018-tiempo-y-energia|Tiempo y Energía]], [[v-0019-clima|Clima]] y [[v-0020-cuatro-fichas|Humedad, Crecimiento, Calor y Decisiones]]. También aprobó los tres recorridos y [[v-0023-mundos|Mundos]], la entrada común por lugar o por sistema. Falta evaluar si alguien que entra por primera vez puede explicar una relación entre dos sistemas sin ayuda.
+Kendry eligió [[v-0017-umbral|C · Umbral]] y aprobó [[v-0018-tiempo-y-energia|Tiempo y Energía]], [[v-0019-clima|Clima]] y [[v-0020-cuatro-fichas|Humedad, Crecimiento, Calor y Decisiones]]. También aprobó los tres recorridos y [[v-0023-mundos|Mundos]], la entrada común por lugar o por sistema. Para una próxima revisión, visual propone comprobar si alguien que entra por primera vez puede explicar una relación entre dos sistemas sin ayuda.
 
 ## Historial
 

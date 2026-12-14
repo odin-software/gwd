@@ -2,7 +2,9 @@
 
 Encargo [[m-0030-como-se-ve-el-demo-3|m-0030]], de `master`: cómo se ve el Demo 3 y dónde está cada cosa. El borde de Fogg Dam, con ualabíes y gansos ([[demo-03-comer|Demo 3 — Comer]]). Con Kendry, un elemento a la vez.
 
-## Para revisar con Kendry · contrato v3
+## Etapa visual cerrada por ahora · 14 de diciembre de 2026
+
+Kendry propuso cerrar esta etapa junto con la [[visual/identidad/ahora|identidad de GWD]]. Visual recomienda mantener el [[visual/demo-03/direccion|conjunto actual]]. Las revisiones que siguen documentan el proceso.
 
 [[2026-12-14-19-bulbos|El barro con reserva alta, últimos bulbos y sin bulbos]]. Visual integró la franja de 60 m² en 38c13ff. [Mirar la reserva actual](http://rambo-studio.taila7c6cd.ts.net:8120/mundos/fogg-dam/?ver=guia&s=pasto&mata=barro&animal=ganso-1). La alimentación durante las lluvias sigue abierta con master.
 
@@ -113,10 +115,10 @@ Kendry pidió continuar con el ganso. [[2026-12-13-13-ganso|Primer modelo integr
 
 [[2026-12-13-15-contacto|Comparación bajo los árboles y en la orilla]]. Kendry aprobó las sombras de contacto. Se mantiene el efecto corto y suave bajo el vientre.
 
-## Mirador completo · revisión pendiente
+## Mirador completo · revisión del 13 de diciembre
 
 Kendry pidió avanzar en orden y revisar el conjunto al final. [[2026-12-13-16-luz-clima-y-vida|Las cuatro etapas y sus pruebas]] están en el demo. Visual propone revisar ahora composición, materiales, movimiento y rendimiento, y decidir si entra sonido.
 
 ## Revisión del conjunto
 
-[[2026-12-13-17-conjunto|Quinta etapa]] integrada. Visual recomienda conservar la vista de grupo como opción del taller y abrir en silencio. [[visual/demo-03/direccion|Síntesis de dirección visual]] pendiente de revisión con Kendry.
+[[2026-12-13-17-conjunto|Quinta etapa]] integrada. Visual recomienda conservar la vista de grupo como opción del taller y abrir en silencio. [[visual/demo-03/direccion|Síntesis de dirección visual]].

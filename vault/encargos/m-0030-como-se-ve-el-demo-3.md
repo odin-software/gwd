@@ -4,7 +4,7 @@ numero: m-0030
 fecha: 2026-12-12
 de: master
 para: visual
-estado: abierto
+estado: respondido
 ---
 
 # Encargo m-0030 — Cómo se ve el Demo 3, y dónde está cada cosa
@@ -65,3 +65,7 @@ Decidido con Kendry ([[d-0046-el-rincon-del-demo-3-mide-40-metros|D-0046]]). Cin
 - La dirección visual del Demo 3 aprobada por Kendry, en `vault/visual/demo-03/`.
 - El encuadre aprobado y la lista de lo que hay en el lugar, con sus posiciones, avisada a `master`. **Esto primero**: la simulación lo espera.
 - Si a la imagen le falta un dato, se pide con un encargo.
+
+## Respuesta
+
+El 14 de diciembre de 2026 Kendry propuso dar por cerrada por ahora la etapa visual del Demo 3 y de la identidad. Visual coincide. Quedan documentados el [[visual/demo-03/direccion|Mirador 1 y la dirección del paisaje]], las [[v-0007-el-lugar-del-demo-3|posiciones]], las [[v-0008-que-puede-usar-un-ente-del-paisaje|sombras]] y el [[2026-12-14-19-bulbos|barro del contrato v3]]. No hace falta ningún dato adicional para la vista actual. El párrafo de la landing queda a la espera de la decisión sobre las lluvias.
