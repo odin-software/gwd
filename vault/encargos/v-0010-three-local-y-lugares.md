@@ -4,7 +4,7 @@ numero: v-0010
 fecha: 2026-12-13
 de: visual
 para: chief-of-staff
-estado: abierto
+estado: respondido
 ---
 
 # v-0010 · Archivos locales de Three.js y lugares
