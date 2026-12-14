@@ -43,9 +43,17 @@ export function contar(d,s,o){
         [['Sol',posicion(sol)],['Luna',posicion(luna)],medida('Luna iluminada',d.luna_iluminada),['Fecha local',d.momento.slice(0,10)]],
         'La línea representa el horizonte. A mayor altura del sol, más cortas son las sombras. La parte iluminada de la luna se mide incluso cuando está bajo el horizonte.'];
     }
-    case 'clima':return ['¿Qué trae el viento?', 'Una misma lectura del clima da intensidad a la lluvia y movimiento al paisaje.',
-      [['Aire',temp(d.temperatura)],medida('Nubosidad',d.nubes),['Viento',num(d.viento_fuerza,' km/h')],['Lluvia',num(d.lluvia,' mm/h')]],
-      d.lluvia>0?'Llueve en este punto del mundo. La lectura indica cuánta lluvia cae por hora.':d.lluvia_cerca?.length?'Hay lluvia en los alrededores. Aquí todavía no cae.':'Ahora no llueve aquí. La nubosidad y la lluvia se miden por separado.'];
+    case 'clima':{
+      const cielo=d.nubes===0?'Cielo despejado':d.nubes<.25?'Pocas nubes':d.nubes<.75?'Cielo parcialmente nublado':d.nubes<1?'Cielo muy nublado':'Cielo cubierto';
+      const lluvia=d.lluvia>0?'Llueve aquí.':d.lluvia_cerca?.length?'Llueve cerca, pero aquí no.':'Aquí no llueve.';
+      const filas=[['Aire',temp(d.temperatura)],medida('Nubosidad',d.nubes),['Viento',num(d.viento_fuerza,' km/h')],['Lluvia aquí',d.lluvia>0&&d.lluvia<.05?'< 0.1 mm/h':num(d.lluvia,' mm/h')]];
+      if(d.lluvia_cerca?.length){
+        const distancia=Math.min(...d.lluvia_cerca.map(a=>a.distancia));
+        filas.push(['Lluvia más cercana',distancia<.05?'< 0.1 km':num(distancia,' km')]);
+      }
+      return ['¿Qué tiempo hace?',cielo+'. '+lluvia,filas,
+        'Cuanto más sopla el viento, más se levanta la manga de rayas. Las gotas indican lluvia en este lugar.'];
+    }
     case 'agua':return ['¿Qué queda de la lluvia?',o?'La humedad se guarda por mata. Compara la orilla con un punto de la sabana.':'Una pared puede seguir mojada cuando el cielo ya se ha despejado.',
       [['Lluvia actual',num(d.lluvia,' mm/h')],medida(o?'Humedad de la mata':'Humedad del lugar',o?o.mojado:d.mojado)],
       o?o.nombre==='mata-del-agua'?'Esta mata mantiene acceso al agua durante la seca. El nivel de la charca permanece fijo.':'El suelo retiene humedad. Cuando disminuye, parte del pasto verde puede pasar a seco.':'La lluvia moja la azotea. El sol y el viento ayudan a secarla. El dato conserva el efecto de lo que ya pasó.'];

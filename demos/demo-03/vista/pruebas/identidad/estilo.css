@@ -141,3 +141,12 @@ h2{font-size:clamp(27px,2.35vw,36px)}
 .destino svg{width:100%;height:auto;max-width:96px;stroke-width:5}
 .destino b{transform:translateY(-7px)}
 .destino small{transform:translateY(8px);font-size:11px}
+
+#diagrama .atmosfera{
+  --nube:#fdfbf6;--loma:#849f94;--suelo:#526e58;--poste:#253338;--manga:#bd5026;--gota:#34637b;
+  background:linear-gradient(#b7cfd7,#ebe5d3);border-radius:7px
+}
+.noche #diagrama .atmosfera{
+  --nube:#606e83;--loma:#405469;--suelo:#18282d;--poste:#e4dfce;--manga:#e07b41;--gota:#a1cce4;
+  background:linear-gradient(#172337,#32475a)
+}
