@@ -11,7 +11,7 @@ const lienzo = document.getElementById('lienzo');
 const render = new THREE.WebGLRenderer({ canvas: lienzo, antialias: true });
 render.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 render.shadowMap.enabled = true;
-render.shadowMap.type = THREE.PCFSoftShadowMap;
+render.shadowMap.type = THREE.PCFShadowMap;
 
 const escena = new THREE.Scene();
 escena.background = new THREE.Color('#9cb6d6');

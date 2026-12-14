@@ -5,7 +5,7 @@
 <title>GWD — terrario, siguiendo al chuckwalla</title>
 <style>html, body { margin: 0; height: 100%; background: #000; overflow: hidden; } canvas { display: block; }</style>
 <script type="importmap">
-{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.184.0/build/three.module.js" } }
+{ "imports": { "three": "/motor/vista/three/three.module.js" } }
 </script>
 </head>
 <body>
@@ -772,7 +772,7 @@ const ARENA = 0.1; // el sustrato: se ve de canto contra el vidrio
 const render = new THREE.WebGLRenderer({ antialias: true });
 render.setClearColor(0x000000, 1);
 render.shadowMap.enabled = true;
-render.shadowMap.type = THREE.PCFSoftShadowMap;
+render.shadowMap.type = THREE.PCFShadowMap;
 render.autoClear = false;
 document.body.appendChild(render.domElement);
 const escena = new THREE.Scene();

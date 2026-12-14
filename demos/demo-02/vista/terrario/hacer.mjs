@@ -1,7 +1,7 @@
 // Arma el terrario en un solo archivo, como lo pide Ghost Arcade (sin red, sin import map, hasta
 // 512 KB): pega lagarto.js y terrario.js en un módulo que solo importa 'three'.
 //   node hacer.mjs   →  terrario.html (para Ghost Arcade) y terrario-prueba.html (para el navegador:
-//                        el mismo, con Three.js r184 de jsdelivr); terrario-chuckwalla.html y su
+//                        el mismo, con Three.js de gwd); terrario-chuckwalla.html y su
 //                        -prueba, iguales pero siguiendo al chuckwalla (2.2 veces),
 //                        y terrario-chuckwalla-cerca.html y su -prueba (3.2 veces)
 
@@ -62,16 +62,16 @@ if ((cerca.match(/3\.2/g) || []).length !== 2) throw new Error('no se pudo armar
 writeFileSync(join(aqui, 'terrario-chuckwalla-cerca.html'), cerca);
 writeFileSync(join(aqui, 'terrario-chuckwalla-cerca-prueba.html'), cerca.replace('</style>\n', `</style>
 <script type="importmap">
-{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.184.0/build/three.module.js" } }
+{ "imports": { "three": "/motor/vista/three/three.module.js" } }
 </script>
 `));
 writeFileSync(join(aqui, 'terrario-chuckwalla-prueba.html'), chuck.replace('</style>\n', `</style>
 <script type="importmap">
-{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.184.0/build/three.module.js" } }
+{ "imports": { "three": "/motor/vista/three/three.module.js" } }
 </script>
 `));
 writeFileSync(join(aqui, 'terrario-prueba.html'), pagina(`<script type="importmap">
-{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.184.0/build/three.module.js" } }
+{ "imports": { "three": "/motor/vista/three/three.module.js" } }
 </script>
 `));
 const kb = Buffer.byteLength(final) / 1024;

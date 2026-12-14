@@ -103,6 +103,9 @@ export function sabana({escena, altura, distancia, campo, tiempo, viento={value:
     // Compartir las hojas entre sectores. Acotar por las raíces reales,
     // porque la posición de cada planta se calcula en el sombreador.
     const posicion=new T.Float32BufferAttribute(puntos,3);
+    // Cada hoja recibe la luz del prado. Sin normales, Three calcula una por triángulo.
+    const arriba=new T.Int8BufferAttribute(new Int8Array(puntos.length),3,true);
+    for(let i=0;i<arriba.count;i++)arriba.setY(i,1);
     const tono=new T.Float32BufferAttribute(colores,3);
     const borde=new T.Float32BufferAttribute(nervios,1);
     const indice=new T.Uint16BufferAttribute(indices,1);
@@ -126,7 +129,6 @@ export function sabana({escena, altura, distancia, campo, tiempo, viento={value:
         attribute vec3 raiz, forma, pigmento;
       ` + shader.vertexShader
         .replace('#include <color_vertex>', '#include <color_vertex>\n vColor.rgb *= pigmento;')
-        .replace('#include <defaultnormal_vertex>', 'vec3 transformedNormal = normalMatrix * vec3(0.,1.,0.);')
         .replace('#include <begin_vertex>', `
           lado=borde;
           vec3 transformed = raiz + position * forma.yxy;
@@ -149,6 +151,7 @@ export function sabana({escena, altura, distancia, campo, tiempo, viento={value:
     for(const {filas,caja} of sectores.values()){
       const g=new T.InstancedBufferGeometry();
       g.setAttribute('position',posicion);
+      g.setAttribute('normal',arriba);
       g.setAttribute('color',tono);
       g.setAttribute('borde',borde);
       g.setIndex(indice);

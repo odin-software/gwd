@@ -14,7 +14,7 @@ const escena=new T.Scene(),cam=new T.OrthographicCamera(),espejo=new T.Orthograp
 const render=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
 document.body.prepend(render.domElement);
 render.shadowMap.enabled=true;
-render.shadowMap.type=T.PCFSoftShadowMap;
+render.shadowMap.type=T.PCFShadowMap;
 render.shadowMap.autoUpdate=false;
 render.shadowMap.needsUpdate=true;
 escena.background=C('#ffe1b3');

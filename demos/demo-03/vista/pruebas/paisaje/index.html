@@ -46,7 +46,7 @@ svg{display:block;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap
 <button id="mapa" title="Marcar los sitios del lugar" aria-label="Marcar los sitios del lugar" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></svg></button>
 <button id="pausa" title="Pausa" aria-label="Pausa"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3"/></svg></button>
 </nav>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script>
+<script type="importmap">{"imports":{"three":"/motor/vista/three/three.module.js"}}</script>
 <script type="module">
 import('./paisaje.js').catch(e=>{document.querySelector('#estado').textContent='No se pudo abrir el paisaje. '+e.message;console.error(e)})
 </script>
