@@ -64,3 +64,7 @@ Kendry: "si". Etiqueta: **Corre entero**, como los otros dos. Claude había prop
 > Es el primer demo con energía: comer es pasar reserva de una planta a un animal.
 
 No dice "nadie les dio horario": el horario lo pone en parte la lista de cada clase (el ualabí se resguarda de día; el ganso, con el sol alto). "Todos viven de lo que guardaron" es cierto desde m-0037.
+
+### "Cada sesión, su oficio": se quita
+
+Claude propuso reescribirlo sin nombrar Claude ni Codex ("con cuatro sesiones de IA…"). Kendry: "Quita mi nombre y hasta como lo hago de las 4 sesiones". El punto sale entero de la página: ni el nombre de Kendry ni cómo se reparte el trabajo en sesiones.
