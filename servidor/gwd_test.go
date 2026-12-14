@@ -131,6 +131,55 @@ func TestRutas(t *testing.T) {
 	}
 }
 
+// robots.txt y el sitemap (a-0021): en público, robots deja entrar y nombra el sitemap; con Oculto,
+// Disallow. El sitemap sale siempre, con las cinco páginas que se leen y nada de /demos/.
+func TestRobotsYSitemap(t *testing.T) {
+	publico, err := Nuevo(repo(), Opciones{Hosts: []string{"gwd.systems"}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	oculto := nuevo(t, false)
+	local := nuevo(t, true)
+
+	w := pedir(publico, "GET", "/robots.txt", nil)
+	if w.Code != 200 || w.Header().Get("Content-Type") != "text/plain; charset=utf-8" ||
+		w.Body.String() != "User-agent: *\nAllow: /\nSitemap: https://gwd.systems/sitemap.xml\n" {
+		t.Errorf("robots público: %d %q %q", w.Code, w.Header().Get("Content-Type"), w.Body)
+	}
+	if w.Header().Get("X-Robots-Tag") != "" || w.Header().Get("Cache-Control") != "no-cache" {
+		t.Errorf("robots público, cabeceras: %v", w.Header())
+	}
+	w = pedir(oculto, "GET", "/robots.txt", nil)
+	if w.Code != 200 || w.Body.String() != "User-agent: *\nDisallow: /\n" {
+		t.Errorf("robots oculto: %d %q", w.Code, w.Body)
+	}
+
+	sitemap := `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://gwd.systems/</loc></url>
+  <url><loc>https://gwd.systems/mundos/</loc></url>
+  <url><loc>https://gwd.systems/mundos/santo-domingo/</loc></url>
+  <url><loc>https://gwd.systems/mundos/tucson/</loc></url>
+  <url><loc>https://gwd.systems/mundos/fogg-dam/</loc></url>
+</urlset>
+`
+	for nombre, h := range map[string]http.Handler{"público": publico, "oculto": oculto, "local": local} {
+		w := pedir(h, "GET", "/sitemap.xml", nil)
+		if w.Code != 200 || w.Header().Get("Content-Type") != "application/xml" || w.Body.String() != sitemap {
+			t.Errorf("sitemap %s: %d %q\n%s", nombre, w.Code, w.Header().Get("Content-Type"), w.Body)
+		}
+		if strings.Contains(w.Body.String(), "/demos/") || strings.Count(w.Body.String(), "<loc>") != 5 {
+			t.Errorf("sitemap %s: no son las cinco páginas", nombre)
+		}
+	}
+	if w := pedir(publico, "HEAD", "/sitemap.xml", nil); w.Code != 200 || w.Body.Len() != 0 {
+		t.Errorf("HEAD sitemap: %d %d", w.Code, w.Body.Len())
+	}
+	if w := pedir(publico, "POST", "/robots.txt", nil); w.Code != http.StatusMethodNotAllowed {
+		t.Errorf("POST robots: %d", w.Code)
+	}
+}
+
 // La visita (A-0010, a-0017): /mundos/ y /mundos/<lugar>/ salen de la landing; cada demo sirve
 // su lectura.json y su imagen. Lo demás bajo /mundos/ da 404.
 func TestVisita(t *testing.T) {

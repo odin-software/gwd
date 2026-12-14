@@ -198,17 +198,46 @@ func (s *Servidor) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	s.h.ServeHTTP(w, r)
 }
 
-// landing sirve landing/dist: index.html en /, sus assets y robots.txt. Nada más.
+// Dominio es la dirección con que se nombra a gwd en el sitemap y en robots.txt, también con
+// -local (a-0021).
+const Dominio = "https://gwd.systems"
+
+// robotsTxt deja entrar a todo y dice dónde está el sitemap (a-0021). Con Oculto, Disallow.
+const robotsTxt = "User-agent: *\nAllow: /\nSitemap: " + Dominio + "/sitemap.xml\n"
+
+// sitemapXML son las páginas que se leen (a-0021): /, /mundos/ y la lectura de cada lugar, sacados
+// de lugares. Sin /demos/, sin datos ni archivos, y sin lastmod, changefreq ni priority.
+var sitemapXML = func() []byte {
+	var b strings.Builder
+	b.WriteString(`<?xml version="1.0" encoding="UTF-8"?>` + "\n")
+	b.WriteString(`<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">` + "\n")
+	rutas := []string{"/", "/mundos/"}
+	for _, l := range lugares {
+		rutas = append(rutas, "/mundos/"+l.Nombre+"/")
+	}
+	for _, r := range rutas {
+		b.WriteString("  <url><loc>" + Dominio + r + "</loc></url>\n")
+	}
+	b.WriteString("</urlset>\n")
+	return []byte(b.String())
+}()
+
+// landing sirve landing/dist (index.html en / y sus assets), robots.txt y el sitemap. Nada más.
 func (s *Servidor) landing(w http.ResponseWriter, r *http.Request) {
 	p := r.URL.Path
 	switch {
 	case p == "/":
 		s.archivo(w, r, rutaLanding+"/index.html")
-	case p == "/robots.txt" && s.op.Oculto:
-		w.Header().Set("Content-Type", "text/plain; charset=utf-8")
-		_, _ = w.Write([]byte("User-agent: *\nDisallow: /\n"))
 	case p == "/robots.txt":
-		s.archivo(w, r, rutaLanding+"/robots.txt")
+		w.Header().Set("Content-Type", "text/plain; charset=utf-8")
+		if s.op.Oculto {
+			s.contenido(w, r, "robots.txt", []byte("User-agent: *\nDisallow: /\n"))
+		} else {
+			s.contenido(w, r, "robots.txt", []byte(robotsTxt))
+		}
+	case p == "/sitemap.xml":
+		w.Header().Set("Content-Type", "application/xml")
+		s.contenido(w, r, "sitemap.xml", sitemapXML)
 	case strings.HasPrefix(p, "/assets/") && deLanding.MatchString(strings.TrimPrefix(p, "/assets/")):
 		s.archivo(w, r, rutaLanding+p)
 	default:
