@@ -52,7 +52,7 @@ Salen de [[v-0009-integracion-de-la-visita|v-0009]]. Los propuso Claude; se le p
 
 ### Demo 3, en la sección Demos
 
-Kendry: "si". Etiqueta: **En construcción**, hasta que `visual` cierre el pasto y los animales (los otros dos dicen "Corre entero").
+Kendry: "si". Etiqueta: **Corre entero**, como los otros dos. Claude había propuesto "En construcción" creyendo que la vista seguía abierta; Kendry: "no, eso esta basicamente cerrado".
 
 > **Demo 3**
 > **Un borde de agua en el norte de Australia**
