@@ -20,6 +20,8 @@ const taller = local && P.get('panel') !== '0';
 
 const ensayo=local && P.has("estudio");
 const lugar = await (await fetch(`${base}/lugar.json`)).json();
+const umbrales = new Map(lugar.cosas.filter(c=>c.se_come_con_mojado_bajo_de!=null)
+  .map(c=>[c.nombre,c.se_come_con_mojado_bajo_de]));
 
 const render = new THREE.WebGLRenderer({ canvas: $('lienzo'), antialias: true });
 render.setPixelRatio(Math.min(devicePixelRatio, 2));
@@ -256,7 +258,12 @@ render.setAnimationLoop((ahora) => {
 let pintado;
 function datosPintados() {
   if (!pintado) return null;
-  return structuredClone(pintado);
+  // La visita lee el umbral del lugar junto a la humedad de este cuadro.
+  const copia=structuredClone(pintado);
+  for(const cosa of copia.cosas){
+    if(umbrales.has(cosa.nombre))cosa.se_come_con_mojado_bajo_de=umbrales.get(cosa.nombre);
+  }
+  return copia;
 }
 
 function posiciones() {

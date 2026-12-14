@@ -17,11 +17,11 @@
     },
     "pasto": {
       "titulo": "¿Cuánto alimento queda?",
-      "pregunta": "¿Cuánto pasto y cuántos bulbos quedan?"
+      "pregunta": "¿Puede el ganso alcanzar los bulbos que quedan?"
     },
     "energia": {
       "titulo": "¿De dónde sale la energía?",
-      "pregunta": "¿De dónde sacan energía el ganso y el ualabí?"
+      "pregunta": "¿Cuándo come pasto el ganso y cuándo busca bulbos?"
     },
     "decision": {
       "titulo": "¿Qué guía al animal?",
@@ -45,7 +45,7 @@
       "sistema": "agua",
       "titulo": "El agua que queda",
       "texto": {
-        "barro": "{texto} La gota muestra el agua disponible en el barro. Con suficiente humedad crecen los bulbos de las juncias.",
+        "barro": "{texto} Las juncias forman bulbos cuando hay suficiente humedad en el barro.",
         "orilla": "Esta mata tiene una ventaja. Está junto a la charca y conserva acceso al agua incluso en la estación seca.",
         "seca": "Esta mata está seca. Prueba con la mata de la orilla, que tiene la charca al lado.",
         "llueve": "La lluvia aporta agua al suelo. La gota muestra cuánta tiene disponible esta mata ahora.",
@@ -59,16 +59,16 @@
       "sistema": "pasto",
       "titulo": "Lo que crece aquí",
       "texto": {
-        "sinBulbos": "Sin bulbos, el barro queda al descubierto.",
-        "barro": "{texto} Mira las juncias. Cuantos menos brotes ves, menos bulbos quedan bajo el barro.",
+        "barro": "{texto}",
         "otro": "{texto} Con agua puede crecer pasto verde. Al secarse, parte de ese pasto pasa a la reserva seca."
       },
       "subtitulo": "¿Quién come aquí?",
       "nota": {
-        "sinBulbos": "Sin bulbos, los gansos pueden irse. Sigue a uno para comprobar si aún está aquí.",
-        "barro": "Los gansos buscan bulbos en el barro. En el siguiente paso puedes seguir a uno.",
+        "sinBulbos": "Si falta alimento, los gansos pueden irse. Sigue a uno para ver si está aquí.",
+        "inundado": "En las lluvias, el ganso busca pasto verde en la sabana. Sigue a uno para ver dónde está.",
+        "barro": "Los brotes bajos señalan cuántos bulbos quedan. Sigue a un ganso para ver si está comiendo aquí.",
         "sinPasto": "Ahora no queda alimento en esta mata. Veamos qué hace un animal cuando necesita energía.",
-        "otro": "El ualabí puede comer pasto verde o seco. El seco le aporta menos energía."
+        "otro": "El ganso puede comer pasto verde. El ualabí también aprovecha el seco, que le aporta menos energía."
       },
       "siguiente": "Ver al animal"
     },
@@ -79,6 +79,7 @@
         "fuera": "{quien} está fuera del lugar. Elige otro animal para ver qué hace ahora.",
         "comeBulbos": "{quien} saca bulbos del barro. La flecha muestra cómo recibe energía al comer.",
         "enBarro": "{quien} está en el barro. Ahora no está comiendo.",
+        "comePastoGanso": "{quien} come pasto verde en la {donde}. La flecha muestra cómo recibe energía de esa mata.",
         "comeAqui": "{quien} está en la {planta}. Está comiendo. La flecha indica que recibe energía de la planta.",
         "aqui": "{quien} está en la {planta}. Está junto al pasto, pero ahora no está comiendo.",
         "come": "{quien} está en otro sitio. Ahora come en la {donde}. Las reservas que ves son de esa otra mata.",
@@ -96,8 +97,9 @@
       "nota": {
         "fuera": "Cuando el animal regrese, podrás consultar su acción y su prioridad.",
         "comeBulbos": "Las juncias guardan energía en los bulbos. Al comerlos, {quien} recibe parte de esa energía.",
+        "pastoInundado": "El barro está inundado y los bulbos quedan fuera de alcance. {quien} come pasto verde en la {donde}.",
         "come": "{quien} está comiendo en la {donde}. El pasto que crece con el agua le aporta energía.",
-        "ganso": "{quien} puede buscar bulbos en el barro. Ahora su acción es otra.",
+        "ganso": "En las lluvias, el ganso puede comer pasto verde. Cuando baja el agua también puede sacar bulbos del barro.",
         "barro": "El ualabí busca pasto en las matas. Los bulbos del barro quedan para los gansos.",
         "otro": [
           {

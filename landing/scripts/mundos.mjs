@@ -1,6 +1,17 @@
 // Prueba sin órdenes a la simulación. Usa la misma instalación de Chrome que las capturas.
 import assert from 'node:assert/strict';
 import puppeteer from 'puppeteer-core';
+import {contar} from '../src/visita/sistemas.js';
+
+// Misma reserva, distinto acceso. El límite lo pone el lugar, incluso si cambia.
+for(const limite of [.3,.65]){
+  const barro={nombre:'barro',verde:1,seco:0,se_come_con_mojado_bajo_de:limite};
+  const leer=mojado=>contar({},'pasto',{...barro,mojado})[0];
+  assert.match(leer(limite),/no los alcanza/);
+  assert.match(leer(limite-.001),/puede alcanzarlos/);
+  barro.verde=0;
+  assert.match(leer(0),/no quedan bulbos/);
+}
 
 const url = process.argv[2] || 'http://127.0.0.1:8120/';
 const browser = await puppeteer.launch({
@@ -76,6 +87,9 @@ try {
       await page.select('#objeto','barro');
       assert.match(await page.$eval('#diagrama',e=>e.textContent),/Bulbos · .*%/);
       assert.ok(await page.$('#p-barro'));
+      const limite=await page.evaluate(()=>document.querySelector('iframe').contentWindow.vista.lectura.datos()
+        .cosas.find(c=>c.nombre==='barro').se_come_con_mojado_bajo_de);
+      assert(limite>0&&limite<=1);
       await page.click('#sigue');
       await page.click('#capitulos button:nth-child(2)');
       assert.match(await page.$eval('#texto',e=>e.textContent),/barro/);

@@ -35,7 +35,7 @@ function energia(d,o){
   titulo.textContent=nombre(o.donde);
   origen.append(titulo);
   if(planta){
-    const reservas=planta.nombre==='barro'?[['verde','Bulbos']]:[['verde','Verde'],['seco','Seco']];
+    const reservas=planta.nombre==='barro'?[['verde','Bulbos']]:[['verde',o.clase==='ganso'?'Pasto verde':'Verde'],['seco','Seco']];
     for(const [k,etiqueta] of reservas){
       if(k==='seco'&&o.clase==='ganso')continue;
       const fila=document.createElement('div');

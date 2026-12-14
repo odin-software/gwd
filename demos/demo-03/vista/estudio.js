@@ -14,7 +14,8 @@ export function estudio(lugar,seleccion,mostrar){
     ['seca','Caña seca',{},[.05,.85,.07]],
     ['pelada','Tierra descubierta',{},[0,0,.07]],
     ['brote','Rebrote',{},[.30,.04,.52]],
-    ['bulbos','Barro · reserva alta',{},undefined,[.867,.8]],
+    ['inundado','Barro inundado · pasto',{},undefined,[.867,.8]],
+    ['bulbos','Baja el agua · bulbos',{},undefined,[.867,.18]],
     ['pocos','Barro · últimos bulbos',{},undefined,[.067,.08]],
     ['vacio','Barro · sin bulbos',{},undefined,[0,.08]],
     ['descanso','Descanso',{}],
@@ -29,6 +30,8 @@ export function estudio(lugar,seleccion,mostrar){
   menu.parentElement.hidden=false;
   function cambiar(){
     const [id,,cielo,pasto=[.55,.2,.4],[bulbos,humedad]=[.5,pasto[2]]]=lista[menu.selectedIndex];
+    const barro=lugar.cosas.find(c=>c.clase==='barro');
+    const comida=humedad>=barro.se_come_con_mojado_bajo_de?'mata-04':barro.nombre;
     const cosas=lugar.cosas.map(c=>{
       if(c.clase==='barro')return {nombre:c.nombre,verde:bulbos,seco:0,mojado:humedad};
       if(c.clase!=='mata')return {nombre:c.nombre};
@@ -38,8 +41,8 @@ export function estudio(lugar,seleccion,mostrar){
     const entes=[20,12,10,2.5,2].map((tamano,i)=>{
       const ave=i>2,clase=ave?'ganso':'ualabi',nombre=clase+'-'+(ave?i-2:i+1);
       const agotado=id==='agotado'&&i===0;
-      const descanso=id==='descanso'||i===4&&!['bulbos','pocos'].includes(id);
-      const donde=ave?(id==='fuera'||id==='vacio'?'fuera':descanso?'orilla':'barro'):
+      const descanso=id==='descanso'||i===4&&!['inundado','bulbos','pocos'].includes(id);
+      const donde=ave?(id==='fuera'||id==='vacio'?'fuera':descanso||id==='visita'?'orilla':comida):
         descanso?'resguardo':'mata-0'+(i+1);
       const hace=donde==='fuera'?'fuera':ave&&id==='visita'?'visita':descanso?'descansa':'come';
       return {nombre,clase,tamano,donde,hace,energia:agotado?0:.74,agotado};

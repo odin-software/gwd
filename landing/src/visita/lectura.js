@@ -1,6 +1,6 @@
 import {listar,cargar,numero} from './lugares.js';
 import {diagrama} from './diagramas.js';
-import {nombres,nombre,num,objetos,contar} from './sistemas.js';
+import {nombres,nombre,num,objetos,contar,inundado} from './sistemas.js';
 const $=id=>document.getElementById(id);
 const url=new URL(location.href), params=url.searchParams;
 const ruta=decodeURIComponent(location.pathname);
@@ -134,7 +134,10 @@ function capitulo(d,{mata,sitio,animal},texto){
   const actual=d.cosas?.find(o=>o.nombre===animal?.donde);
   const aqui=mata&&animal.donde===mata.nombre, come=animal?.hace==='come';
   const ganso=animal?.clase==='ganso';
+  const comePastoGanso=ganso&&come&&actual?.verde!=null&&actual.nombre!=='barro';
   const condiciones={
+    inundado:inundado(mata),comePastoGanso,
+    pastoInundado:comePastoGanso&&inundado(d.cosas.find(c=>c.nombre==='barro')),
     dia:d.sol_altura>0,llueve,seca,secaConLluvia:seca&&llueve,cerca:d.lluvia_cerca?.length,
     ocupado:sitio?.entes.length,juntos:sitio&&sitio===actual,enSitio:!!actual,
     orilla:mata?.nombre==='mata-del-agua',sinPasto:mata?.verde===0&&mata.seco===0,

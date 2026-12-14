@@ -15,6 +15,16 @@ export function nombre(id){
 export const num=(x,u='')=>Number.isFinite(x)?x.toLocaleString('es-DO',{maximumFractionDigits:1})+u:'—';
 const pct=x=>num(x*100,' %'),temp=x=>num(x,' °C');
 const medida=(k,x)=>[k,pct(x),x];
+export function inundado(cosa){
+  const limite=cosa?.se_come_con_mojado_bajo_de;
+  return limite!=null&&cosa.mojado>=limite;
+}
+
+function acceso(barro){
+  if(!barro.verde)return 'Sin bulbos';
+  return inundado(barro)?'Bajo el agua':'Al alcance';
+}
+
 export function objetos(d,s){
   if(s==='calor')return d.cosas;
   if(s==='pasto'||s==='agua')return (d.cosas||[]).filter(c=>c.verde!=null);
@@ -50,9 +60,15 @@ export function contar(d,s,o){
     case 'agua':{
       const nivel=(o??d).mojado;
       const estado=nivel===0?'No queda humedad.':nivel===1?'La humedad está al máximo.':d.lluvia>0?'Ahora llueve y hay humedad.':'Queda humedad aunque ahora no llueve.';
+      if(o?.nombre==='barro')return [
+        inundado(o)?'El barro está inundado. El agua impide que los gansos alcancen los bulbos.':
+          'El agua está baja. '+(o.verde?'Los gansos pueden alcanzar los bulbos.':'Ahora no quedan bulbos.'),
+        [['Lluvia actual',d.lluvia>0&&d.lluvia<.05?'< 0.1 mm/h':num(d.lluvia,' mm/h')]],
+        'La gota indica la humedad del barro. Puede seguir inundado aunque ya no llueva.'
+      ];
       return [estado,
         [['Lluvia actual',d.lluvia>0&&d.lluvia<.05?'< 0.1 mm/h':num(d.lluvia,' mm/h')]],
-        o?.nombre==='barro'?'La gota indica la humedad del barro. La tierra se oscurece al mojarse.':o?o.nombre==='mata-del-agua'?'La mata de la orilla mantiene acceso al agua incluso en la estación seca. El nivel de la charca permanece fijo.':'La gota representa el agua disponible en esta mata. Prueba a compararla con la de la orilla.':'La lluvia moja la azotea. El sol y el viento ayudan a secarla. La gota muestra cuánta humedad queda.'];
+        o?o.nombre==='mata-del-agua'?'La mata de la orilla mantiene acceso al agua incluso en la estación seca. El nivel de la charca permanece fijo.':'La gota representa el agua disponible en esta mata. Prueba a compararla con la de la orilla.':'La lluvia moja la azotea. El sol y el viento ayudan a secarla. La gota muestra cuánta humedad queda.'];
     }
     case 'calor':{
       const diferencia=Math.round(o.calor*10)-Math.round(d.temperatura*10);
@@ -64,9 +80,12 @@ export function contar(d,s,o){
     }
     case 'pasto':{
       if(o.nombre==='barro')return [
-        o.verde===0?'Se agotaron los bulbos del barro.':'Queda el '+pct(o.verde)+' de la reserva de bulbos.',
+        o.verde===0?'Ahora no quedan bulbos en el barro.':
+          'Queda el '+pct(o.verde)+' de la reserva de bulbos. '+(inundado(o)
+            ?'El barro está inundado y el ganso no los alcanza.'
+            :'El agua está baja y el ganso puede alcanzarlos.'),
         [medida('Humedad',o.mojado)],
-        'Los brotes bajos señalan cuántos bulbos quedan. La reserva puede crecer cuando vuelve la humedad.'
+        'Los brotes bajos señalan cuántos bulbos quedan. Cuando el agua los cubre, los gansos pueden buscar pasto verde en la sabana.'
       ];
       const estado=o.verde===0&&o.seco===0?'Esta mata se ha quedado sin reservas.':o.verde===0?'Solo queda pasto seco.':o.seco===0?'Solo queda pasto verde.':'En esta mata hay pasto verde y seco.';
       return [estado,
@@ -74,11 +93,19 @@ export function contar(d,s,o){
         'Las siluetas claras marcan el máximo de cada reserva. Con agua crece el pasto verde. Parte puede secarse.'];
     }
     case 'energia':{
-      const filas=o.hace==='come'?[['Prioridad',nombre(o.manda)]]:[['Actividad',o.donde==='fuera'?'Fuera':nombre(o.hace)]];
-      const barro=d.cosas.find(c=>c.nombre==='barro');
-      if(o.clase==='ganso'&&barro&&o.donde!=='barro')filas.push(medida('Bulbos en el barro',barro.verde));
-      return [o.donde==='barro'&&o.hace==='come'?'El ganso recibe energía al sacar bulbos del barro. Cada porcentaje tiene su propio máximo.':'Al comer, el animal recibe energía de la planta. Cada porcentaje se mide respecto a su propio máximo.',filas,
-        o.agotado?'Está agotado. Solo puede avanzar despacio hacia alimento cercano.':o.clase==='ganso'?'El ganso puede buscar bulbos en el barro. Si falta alimento, puede irse y volver de visita.':'El ualabí puede aprovechar también la reserva seca. Le aporta menos energía que el verde.'];
+      const fuera=o.donde==='fuera', come=!fuera&&o.hace==='come';
+      const filas=come?[['Prioridad',nombre(o.manda)]]:[['Actividad',fuera?'Fuera':nombre(o.hace)]];
+      const ganso=o.clase==='ganso';
+      const barro=ganso&&d.cosas.find(c=>c.nombre==='barro');
+      if(barro&&o.donde!=='barro')filas.push(['Bulbos en el barro',acceso(barro)]);
+      const texto=ganso&&come
+        ? o.donde==='barro'?'El ganso recibe energía al sacar bulbos del barro.':'El ganso recibe energía del pasto verde de esta mata.'
+        : 'Al comer, el animal recibe energía de la planta.';
+      const nota=o.agotado?'Está agotado. Solo puede avanzar despacio hacia alimento cercano.':
+        !ganso?'El ualabí también aprovecha el pasto seco. Le aporta menos energía que el verde.':
+        inundado(barro)?'Mientras el barro está inundado, los bulbos quedan fuera de alcance. El ganso puede comer pasto verde.':
+        'El ganso puede comer pasto verde y, cuando baja el agua, también bulbos. Si falta alimento, puede irse.';
+      return [texto+' Cada porcentaje se mide respecto a su propio máximo.',filas,nota];
     }
     case 'decision':{
       const explicaciones={
