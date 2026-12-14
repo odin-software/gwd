@@ -91,3 +91,12 @@ Contesta abajo qué salió:
 Las cuatro comprobaciones contestadas aquí, y Kendry hablando contigo del Demo 4.
 
 ## Respuesta
+
+2026-12-14, `master` en Codex. Pasaron las cuatro comprobaciones.
+
+1. Rex. `whoami` señaló por error a `visual`. Comprobé por captura que esta conversación está en `block:01a27643-d154-7c5f-8016-d43a0172e06d`. Avisé a las tres pestañas y verifiqué sus respuestas con `rex capture`.
+2. Commit de bitácora `1ffd118`. Verifiqué con `git log` la autoría de Kendry Grullón y el cuerpo vacío.
+3. El lector por Tailscale devolvió la página de [[demo-04-pocos-entes-o-una-poblacion|la pregunta del Demo 4]] con su título.
+4. Pasó `go test -count=1 ./...` en `motor/`.
+
+La elección de la población sigue abierta con Kendry.
