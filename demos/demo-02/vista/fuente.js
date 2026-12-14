@@ -5,6 +5,7 @@
 // mueva suave. Lo de las cosas y los entes se toma tal cual llega. Las órdenes (`orden`) solo
 // existen con `gwd -local` (window.GWD_LOCAL); en público no hay ninguna.
 
+import { flujoVisible } from '/motor/vista/flujo.js';
 import { diaDelAno, solEn } from './sol.js';
 
 function leerMomento(texto) {
@@ -13,7 +14,7 @@ function leerMomento(texto) {
   return { fecha, minuto: h * 60 + m + (s || 0) / 60 };
 }
 
-export async function crearFuente(reloj) {
+export async function crearFuente(reloj, alRetomar) {
   const base = new URL('.', location.href).href.replace(/\/$/, '');
   const local = window.GWD_LOCAL === true;
   let ultimo = null; // los últimos datos de la simulación
@@ -21,9 +22,14 @@ export async function crearFuente(reloj) {
   let fecha;
   let pendientes = 0;
 
-  function seguir(mensaje) {
+  function seguir(mensaje, primero = false) {
+    // El primer mensaje ya tiene la hora actual. No interpolar desde la pestaña oculta.
+    if (primero) {
+      anterior = null;
+      alRetomar?.();
+    }
     if (mensaje.datos) {
-      if (ultimo && mensaje.datos.momento !== ultimo.momento) anterior = ultimo;
+      if (!primero && ultimo && mensaje.datos.momento !== ultimo.momento) anterior = ultimo;
       ultimo = mensaje.datos;
     }
     const r = mensaje.reloj;
@@ -31,7 +37,7 @@ export async function crearFuente(reloj) {
     reloj.pausado = r.pausado;
     reloj.ritmo = r.ritmo;
     const diferencia = s.minuto - reloj.minuto;
-    if (s.fecha !== fecha || Math.abs(diferencia) > 2 + r.ritmo / 60) reloj.minuto = s.minuto;
+    if (primero || s.fecha !== fecha || Math.abs(diferencia) > 2 + r.ritmo / 60) reloj.minuto = s.minuto;
     else reloj.minuto += diferencia * 0.3;
     fecha = s.fecha;
   }
@@ -51,8 +57,7 @@ export async function crearFuente(reloj) {
   }
 
   seguir(await (await fetch(`${base}/estado`)).json());
-  const flujo = new EventSource(`${base}/flujo?cada=250`);
-  flujo.onmessage = (e) => seguir(JSON.parse(e.data));
+  flujoVisible(`${base}/flujo?cada=250`, seguir);
 
   return {
     local,

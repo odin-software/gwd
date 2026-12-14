@@ -1,6 +1,7 @@
 // La vista del Demo 3: el rincón de Fogg Dam con la simulación viva (estado y flujo, servidos por
 // gwd en /demos/demo-3/). El pasto sale de `verde` y `seco` de cada mata; los entes se ponen en la
 // cosa donde están (`donde`).
+import { flujoVisible } from '/motor/vista/flujo.js';
 import { ambiente } from './ambiente.js';
 import { iluminar } from './luz.js';
 
@@ -70,7 +71,7 @@ function desvanecer(v,opacidad){
     o.castShadow=opacidad>.5;
   });
 }
-function ponerEntes(d) {
+function ponerEntes(d, retomando) {
   const porCosa = {};
   for (const e of d.entes) (porCosa[e.donde] ??= []).push(e);
   for (const e of d.entes) {
@@ -90,8 +91,15 @@ function ponerEntes(d) {
     v.estado=e;
     const lista = porCosa[e.donde];
     const meta = e.donde === 'fuera' ? null : sitioDe(e.donde, lista.indexOf(e), lista.length);
+    // Al volver, solo continuar una marcha si el destino sigue siendo el mismo.
+    if (retomando && (!meta || !v.meta?.equals(meta))) {
+      v.malla.visible = false;
+      v.fuera = false;
+      v.salida = null;
+      if (v.ave) desvanecer(v, 1);
+    }
     if (!meta) {
-      if(v.meta && v.ave && !reloj?.pausado) v.salida=0;
+      if(!retomando && v.meta && v.ave && !reloj?.pausado) v.salida=0;
       if(reloj?.pausado || v.salida==null)v.malla.visible=false;
       v.meta=null;
       v.fuera=true;
@@ -126,7 +134,7 @@ function ponerEntes(d) {
 
 let ultimo = null, reloj = null;
 const NOMBRE_HACE = { come: 'come', descansa: 'descansa', se_resguarda: 'se resguarda', pide: 'pide sitio', visita: 'visita' };
-function seguir(m) {
+function seguir(m, primero = false) {
   reloj = m.reloj;
   if (!m.datos) return;
   ultimo = m.datos;
@@ -134,7 +142,7 @@ function seguir(m) {
   escuchar?.(ultimo);
   pintarSuelo(ultimo.cosas);
   luz=iluminar(hemi,sol,escena,ultimo);
-  ponerEntes(ultimo);
+  ponerEntes(ultimo, primero);
   texto();
 }
 function texto() {
@@ -164,7 +172,7 @@ if(ensayo){
   estudio(lugar,P.get('estudio'),seguir);
 }else{
   seguir(await (await fetch(`${base}/estado`)).json());
-  new EventSource(`${base}/flujo?cada=250`).onmessage = (e) => seguir(JSON.parse(e.data));
+  flujoVisible(`${base}/flujo?cada=250`, seguir);
 }
 
 // En local, el taller: pausa, ritmo e ir a una fecha (órdenes que mueven el reloj para todos).

@@ -144,7 +144,8 @@ function escribirAvisoVision(dia01) {
 // dispara uno, y el panel trae lo mismo (y cada cuántos segundos).
 const rayos = crearRayos({ escena: partes.escena, camara, luzDelCielo: partes.luzDelCielo });
 let rayosForzados = ['no', 'lejos', 'cerca'].includes(parametros.get('rayos')) && window.GWD_LOCAL === true ? parametros.get('rayos') : null;
-const fuente = await crearFuente(reloj);
+let retomando = false;
+const fuente = await crearFuente(reloj, () => { retomando = true; });
 if (fuente.local) window.addEventListener('keydown', (e) => {
   if ((e.key === 'r' || e.key === 'R') && !(e.target instanceof HTMLInputElement)) rayos.disparar(rayos.modo === 'no' ? false : undefined);
 });
@@ -288,7 +289,8 @@ function pintar(d, dt, segundosSimulados) {
     .lerp(partes.escena.fog.color, Math.min(1, Math.max(0.35 + colores.tapado * 0.4, lluviaHastaLaSierra)));
 
   rayos.actualizar(d, dt, dia01, fuente.fecha(), rayosForzados);
-  lagartos.actualizar(d, dt);
+  lagartos.actualizar(d, dt, retomando);
+  retomando = false;
   escribirPanel(d);
   vision.pintar(partes.escena, camara, dia01, dt);
   pintado = { ...d, fecha: fuente.fecha(), reloj: { ritmo: reloj.ritmo, pausado: reloj.pausado } };

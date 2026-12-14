@@ -48,3 +48,9 @@ Con el servidor local levantado, ejecutar `node scripts/visita.mjs`. También ad
 Durante la carga se muestran Umbral y el título sobre un fondo liso. Las lecturas aparecen con el primer cuadro. Pausar vista detiene solo la lectura de esta pestaña.
 
 Con el mismo servidor, ejecutar `node scripts/mundos.mjs` para comprobar el filtro del catálogo, los doce pasos, las fichas, la lectura de la escena sin controles y el modo de solo paisaje. Acepta la misma URL y tampoco envía órdenes.
+
+### Cambiar de pestaña
+
+La portada necesita dos flujos de simulación. El catálogo solo hace consultas breves y cada lectura utiliza el flujo de la vista que enmarca. Al ocultar la pestaña se cierran los canales. Al volver, las vistas reciben el estado actual del servidor. La pausa elegida en la portada y los datos fijados en una ficha se conservan. Dos ventanas visibles pueden seguir abiertas a la vez.
+
+Con `gwd -local`, ejecutar `node scripts/pestanas.mjs` desde esta carpeta. Abre la portada, el catálogo, los lugares y los talleres en pestañas distintas, comprueba que las ocultas no dejen conexiones, vuelve a cada lugar y recarga el catálogo. También comprueba la salida y vuelta del historial con eventos simulados. No cambia el reloj.

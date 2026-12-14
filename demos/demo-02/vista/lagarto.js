@@ -513,7 +513,10 @@ export function crearLagarto(especie, superficie, semilla) {
     camino = [];
     rastro = columna.map((c) => c.clone()).reverse();
     calcularCentro(0);
-    for (const p of patas) p.plantado.copy(dondeDescansa(p));
+    for (const p of patas) {
+      p.paso = null;
+      p.plantado.copy(dondeDescansa(p));
+    }
     tomarCasa();
   }
 

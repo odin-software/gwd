@@ -104,7 +104,7 @@ export function crearLagartos(escena, partes, camara) {
     return { x: c.punto.x - Math.sin(rumbo) * largo, z: c.punto.z - Math.cos(rumbo) * largo, rumbo };
   }
 
-  function actualizar(d, dt) {
+  function actualizar(d, dt, retomando = false) {
     const porCosa = {};
     for (const ente of d.entes || []) {
       const x = lagartos[ente.nombre];
@@ -112,13 +112,12 @@ export function crearLagartos(escena, partes, camara) {
       const indice = porCosa[ente.donde] = (porCosa[ente.donde] ?? -1) + 1;
       const meta = lugarEn(ente.donde, indice, ente.nombre);
       if (!meta) continue;
-      if (x.donde === null) {
-        // La primera vez, ya está ahí.
-        x.l.colocar(meta.x, meta.z, meta.rumbo);
-      } else if (ente.donde !== x.donde || Math.hypot(meta.x - x.meta.x, meta.z - x.meta.z) > 0.02) {
-        // Camina por el camino (caminos.js) hasta detrás de la meta, y el último paso hacia ella:
-        // así queda mirando hacia donde debe.
-        x.l.ir(caminoA(x.l.cabeza, meta, ente.donde));
+      const cambio = !x.meta || ente.donde !== x.donde ||
+        Math.hypot(meta.x - x.meta.x, meta.z - x.meta.z) > 0.02;
+      if (cambio) {
+        // No recorrer al volver un camino que terminó mientras la página estaba oculta.
+        if (x.donde === null || retomando) x.l.colocar(meta.x, meta.z, meta.rumbo);
+        else x.l.ir(caminoA(x.l.cabeza, meta, ente.donde));
       }
       x.donde = ente.donde;
       x.meta = meta;
