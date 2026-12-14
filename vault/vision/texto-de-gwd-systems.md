@@ -75,3 +75,9 @@ Kendry: "asi, de los dos sitios, link a odin.do". Claude había recomendado deja
 
 - Sección de Inisherin: "Odin Software ya tiene un mundo vivo: Inisherin, un pueblo de Irlanda hacia 1900 que se simula solo. Está hecho a la medida de ese pueblo."
 - Pie: "Odin Software", con enlace a `https://odin.do`. En la frase de Inisherin, "Odin Software" enlaza también a `https://odin.do`.
+
+## Texto aprobado el 2026-12-14
+
+El segundo párrafo del Demo 3, por el barro de los bulbos (D-0051 y D-0052). Propuso Claude; Kendry: "si, pásaselo a visual". Encargo [[m-0046-el-parrafo-del-demo-3-en-la-landing|m-0046]].
+
+> Tres ualabíes y dos gansos comen del mismo pasto mientras llueve. En la seca queda poco verde: los ualabíes viven de lo que guardaron, y los gansos pasan a los bulbos que deja el barro cuando baja el agua.
