@@ -47,3 +47,11 @@ La luz del pastizal cambió con la versión nueva y `visual` la corrigió. Lo qu
 Mediciones en `mimir`: 10 MB de cgroup (pico de 13 MB) y 16 MB de RSS con los tres demos, contra un `MemoryMax` de 64M.
 
 La energía de los cinco entes estaba justo en 0,8, la de nacer. Revisé y no es un error: los deploys anteriores no llevaban el Demo 3, así que nació con este. La carpeta de la memoria ya estaba instalada desde el 13 a las 03:34, y en 35 minutos el registro no dice que algún guardado falló. Cuánto tarda ponerse al día en `mimir` se mide en el próximo despliegue.
+
+## 9. Lanzamiento
+
+Kendry pidió lanzar. `chief-of-staff` dejó `Oculto = false` (99daaec), hizo el push y el deploy salió bien. Lo comprobé:
+- `/` y `/mundos/fogg-dam/` dan 200, sin `X-Robots-Tag`;
+- la página no trae una meta `robots`;
+- `robots.txt` da 404, y eso deja indexar todo;
+- `www` sigue dando 301.

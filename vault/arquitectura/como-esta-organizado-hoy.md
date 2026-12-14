@@ -6,7 +6,7 @@ fecha: 2026-12-12
 
 # Cómo está organizado todo hoy
 
-Foto al día con `main` en `1f7d425`, publicada en gwd.systems el 2026-12-14 (03:03 UTC), después de [[a-0008-un-servidor-de-gwd|A-0008]] (un servidor de GWD, por D-0034), [[a-0009-la-memoria-de-un-mundo|A-0009]] (la memoria de un mundo), [[a-0010-donde-vive-la-visita|A-0010]] (la visita) y [[a-0011-lo-flojo-de-diciembre|A-0011]]. El Demo 3 nació en público con ese despliegue, el primero que lo lleva. Se reescribe cada vez que cambia la organización. Las fotos de antes están en la historia de git de esta nota.
+Foto al día con `main` en `1f7d425`, publicada en gwd.systems el 2026-12-14 (03:03 UTC), después de [[a-0008-un-servidor-de-gwd|A-0008]] (un servidor de GWD, por D-0034), [[a-0009-la-memoria-de-un-mundo|A-0009]] (la memoria de un mundo), [[a-0010-donde-vive-la-visita|A-0010]] (la visita) y [[a-0011-lo-flojo-de-diciembre|A-0011]]. El Demo 3 nació en público con ese despliegue, el primero que lo lleva. Lanzada a los buscadores el mismo día (`Oculto = false`, 99daaec): ya no salen `X-Robots-Tag` ni un `robots.txt` que lo prohíba. Se reescribe cada vez que cambia la organización. Las fotos de antes están en la historia de git de esta nota.
 
 ## En una frase
 
