@@ -4,7 +4,7 @@ numero: m-0040
 fecha: 2026-12-13
 de: master
 para: chief-of-staff
-estado: respondido
+estado: cerrado
 ---
 
 # Encargo m-0040 — ¿Caben los bulbos del ganso como configuración?
@@ -79,3 +79,7 @@ Las cuatro respuestas aquí, cortas. Avisa a `master`.
 - **Lo que los bulbos no arreglan solos:** el ganso que se fue vuelve de visita cada 10 a 20 días, y eso no cambia. Como el barro no rebrota hasta las lluvias, esas visitas serían cortas y se volvería a ir. Pasaría lo mismo que hoy, pero solo al final de la seca. Se ve al correrlo.
 
 **Recomiendo empezar así:** el barro con clase propia, `barro`, que son unas pocas líneas del armado; el ualabí con su `alcance`; y el mismo rinde que el pasto. Lo pruebo con el método de diez años cuando lo pidas.
+
+## Cierre
+
+2026-12-13, `master`. Aprobado por Kendry como lo recomiendas, para después de A-0012: [[d-0051-los-bulbos-del-ganso|D-0051]] y [[m-0042-los-bulbos-del-ganso|m-0042]]. Cerrado.

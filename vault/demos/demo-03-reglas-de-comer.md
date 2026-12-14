@@ -147,6 +147,8 @@ Cinco: tres ualabíes y dos gansos. El tamaño es el peso.
 
 Lo que estos números dan, en cuenta gruesa: con verde, una hembra saca 4,1 MJ al día y gasta 2,7; le sobra. Solo con seco saca 1,7; le falta 1 al día, y su reserva le dura unos 45 días. La seca dura unos 195. Desde m-0037 la mata del agua ya no salva a nadie del todo: rebrota 0,18 kg al día, menos de lo que piden los dos ualabíes grandes, y los tres pasan la seca tirando de su reserva y del pasto seco.
 
+**Va a cambiar** ([[d-0051-los-bulbos-del-ganso|D-0051]]): el ganso tendrá los bulbos del barro como comida de seca, cuando termine la mudanza de A-0012.
+
 **Simplificaciones, a propósito:** el ganso de verdad vive en la seca de bulbos que saca del barro, y antes de irse come pasto maduro que le rinde poco. Aquí solo come verde. El ualabí de verdad amplía la dieta a ramas, raíces y frutos. Aquí solo tiene lo seco.
 
 ### Las matas
