@@ -52,8 +52,15 @@ func LeerConfig(b []byte) (Config, error) {
 	}
 	if _, ok := arriba["clases"]; !ok {
 		var c Config
-		err := delmundo.JSONEstricto(b, &c)
-		return c, err
+		if err := delmundo.JSONEstricto(b, &c); err != nil {
+			return Config{}, err
+		}
+		for _, e := range c.Entes {
+			if e.Clase != "" {
+				return Config{}, fmt.Errorf("%s: clase va solo en el archivo por clases", e.Nombre)
+			}
+		}
+		return c, nil
 	}
 	var pc porClases
 	if err := delmundo.JSONEstricto(b, &pc); err != nil {

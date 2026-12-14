@@ -92,8 +92,15 @@ func Nuevo(fsys fs.FS, op Opciones) (*Servidor, error) {
 	}
 	s := &Servidor{fsys: fsys, op: op, recargas: map[chan struct{}]bool{}}
 	// Cada demo con su reloj, a la hora real: un solo "ahora" para todos los que miran.
-	d1 := demo1.Nuevo(m1.Mundo, taller.NuevoReloj(nil)).Manejador(op.Local)
-	d2 := demo2.Nuevo(m2, taller.NuevoReloj(nil)).Manejador(op.Local)
+	s1, err := demo1.Nuevo(m1.Mundo, taller.NuevoReloj(nil))
+	if err != nil {
+		return nil, fmt.Errorf("Demo 1: %w", err)
+	}
+	s2, err := demo2.Nuevo(m2, taller.NuevoReloj(nil))
+	if err != nil {
+		return nil, fmt.Errorf("Demo 2: %w", err)
+	}
+	d1, d2 := s1.Manejador(op.Local), s2.Manejador(op.Local)
 	// El Demo 3 tiene memoria: sigue desde su archivo, si hay. Si el archivo está dañado, ese
 	// mundo no arranca (contesta 503) y el archivo no se toca; los demás siguen.
 	var d3 http.Handler
@@ -115,7 +122,10 @@ func Nuevo(fsys fs.FS, op Opciones) (*Servidor, error) {
 		for _, a := range avisos {
 			log.Printf("gwd: Demo 3: memoria: %s", a)
 		}
-		s.d3 = demo3.Nuevo(m3, v3, r3, op.Local)
+		// Arrancar ya revisó el mundo: Nuevo no puede fallar aquí.
+		if s.d3, err = demo3.Nuevo(m3, v3, r3, op.Local); err != nil {
+			return nil, fmt.Errorf("Demo 3: %w", err)
+		}
 		s.d3.Guardar = guardador(op.Memoria, memoria3, memoria3Vieja)
 		d3 = s.d3.Manejador(op.Local)
 		if !op.Local && mem != nil && v3.Instante() > r3.Instante() {

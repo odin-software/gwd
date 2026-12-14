@@ -187,10 +187,10 @@ func TestCadaSistemaRevisaLoSuyo(t *testing.T) {
 		cambio func(fstest.MapFS)
 		dice   string
 	}{
-		{"una mata del lugar sin planta", func(f fstest.MapFS) {
+		{"una mata de crecer que no es del lugar", func(f fstest.MapFS) {
 			cambiar(t, f, "crecer.json", `"prado-bajo": {"planta": "trebol"}`, `"seto": {"planta": "trebol"}`)
 		}, "no es una mata del lugar"},
-		{"una mata de crecer que no está", func(f fstest.MapFS) {
+		{"una mata del lugar sin planta", func(f fstest.MapFS) {
 			cambiar(t, f, "crecer.json", `,
   "prado-bajo": {"planta": "trebol"}`, ``)
 		}, "la mata prado-bajo no dice de qué planta es"},
@@ -212,6 +212,19 @@ func TestCadaSistemaRevisaLoSuyo(t *testing.T) {
 		{"notar seguir sin mundo vivo", func(f fstest.MapFS) {
 			cambiar(t, f, "demo.json", `"paso_minutos": 10,`, ``)
 		}, "la manera seguir va en un mundo vivo"},
+		{"un mundo vivo sin nacimiento", func(f fstest.MapFS) {
+			cambiar(t, f, "demo.json", `"nacimiento": "prueba",`, ``)
+		}, "un mundo vivo (con paso_minutos) lo lleva"},
+		{"clase en el archivo de siempre", func(f fstest.MapFS) {
+			sinVida(f)
+			cambiar(t, f, "repaso.json", `"nombre": "liebre",`, `"nombre": "liebre", "clase": "liebre",`)
+		}, "clase va solo en el archivo por clases"},
+		{"un nombre de clase que nadie conoce", func(f fstest.MapFS) {
+			cambiar(t, f, "entes.json", `"cuerpo_dos_tercios_minutos": 15,`, `"cuerpo_dos_tercios_minutos": 15, "alas": 2,`)
+		}, `unknown field "alas"`},
+		{"un nombre de ente que nadie conoce", func(f fstest.MapFS) {
+			cambiar(t, f, "entes.json", `"clase": "garza", "tamano": 3`, `"clase": "garza", "tamano": 3, "edad": 1`)
+		}, `unknown field "edad"`},
 		{"el reinicio de día", func(f fstest.MapFS) {
 			sinVida(f)
 			cambiar(t, f, "repaso.json", `"reinicio_hora": 3`, `"reinicio_hora": 12`)

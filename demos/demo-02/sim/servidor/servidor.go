@@ -34,9 +34,22 @@ type Servidor = servir.Servidor[Datos]
 // Respuesta es lo que dan /estado, /flujo y /orden.
 type Respuesta = servir.Respuesta[Datos]
 
-// Nuevo arma el servidor.
-func Nuevo(m *armar.Mundo, r *Reloj) *Servidor {
-	return servir.Nuevo(m.En, m.Tiempo.Zona(), r, func(p *comun.Pizarra) Datos { return DatosDe(m, p) })
+// Nuevo arma el servidor. Da error si al mundo le falta lo que lee el contrato (ver Revisar).
+func Nuevo(m *armar.Mundo, r *Reloj) (*Servidor, error) {
+	if err := Revisar(m); err != nil {
+		return nil, err
+	}
+	return servir.Nuevo(m.En, m.Tiempo.Zona(), r, func(p *comun.Pizarra) Datos { return DatosDe(m, p) }), nil
+}
+
+// Revisar comprueba que el mundo lleve lo que DatosDe lee: el tiempo, el lugar y notar y
+// reaccionar (manera repaso).
+func Revisar(m *armar.Mundo) error {
+	if m.Tiempo == nil || m.Lugar == nil {
+		return fmt.Errorf("el mundo %s no lleva el sistema de tiempo o el lugar", m.Nombre)
+	}
+	_, err := armar.Sistema[*notar.Sistema](m)
+	return err
 }
 
 // ---- Lo que viaja -----------------------------------------------------------------------

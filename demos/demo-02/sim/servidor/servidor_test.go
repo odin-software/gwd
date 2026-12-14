@@ -9,6 +9,7 @@ import (
 	"time"
 
 	"gwd/motor/armar"
+	"gwd/motor/mundo"
 )
 
 // banco es el servidor con su mundo y su reloj a mano.
@@ -27,7 +28,11 @@ func armarServidor(t *testing.T) (*banco, http.Handler) {
 	fijo := time.Date(2026, 6, 15, 7, 0, 0, 0, m.Tiempo.Zona())
 	r := NuevoReloj(func() time.Time { return fijo })
 	r.IrA(fijo.UnixMilli())
-	s := &banco{Nuevo(m, r), m, r}
+	srv, err := Nuevo(m, r)
+	if err != nil {
+		t.Fatal(err)
+	}
+	s := &banco{srv, m, r}
 	return s, s.Manejador(true)
 }
 
@@ -191,5 +196,35 @@ func TestDiasEnCSV(t *testing.T) {
 	}
 	if n := strings.Count(dia("dia-entes", "2026-01-20"), "\n"); n != 1+24*2 {
 		t.Errorf("dia-entes en enero: %d líneas", n)
+	}
+}
+
+// sin arma el mundo de config/demo.json sin el sistema dado.
+func sin(t *testing.T, sistema string) *armar.Mundo {
+	t.Helper()
+	var d armar.Demo
+	if err := mundo.LeerJSON("../config/demo.json", &d); err != nil {
+		t.Fatal(err)
+	}
+	var ps []armar.Pieza
+	for _, p := range d.Sistemas {
+		if p.Sistema != sistema {
+			ps = append(ps, p)
+		}
+	}
+	d.Sistemas = ps
+	m, err := armar.Armar(nil, "../config", d)
+	if err != nil {
+		t.Fatal(err)
+	}
+	return m
+}
+
+// Un mundo sin lo que lee el contrato no arma servidor: da error, no un nil más tarde.
+func TestSinLoQueLeeElContrato(t *testing.T) {
+	for _, s := range []string{"notar", "tiempo"} {
+		if _, err := Nuevo(sin(t, s), NuevoReloj(time.Now)); err == nil {
+			t.Errorf("sin %s, Nuevo no dio error", s)
+		}
 	}
 }

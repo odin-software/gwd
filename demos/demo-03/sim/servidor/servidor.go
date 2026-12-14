@@ -9,6 +9,7 @@
 package servidor
 
 import (
+	"fmt"
 	"math"
 
 	"gwd/motor/armar"
@@ -31,14 +32,34 @@ type Respuesta = servir.Respuesta[Datos]
 
 // Nuevo arma el servidor con un mundo ya nacido o recordado (ver Arrancar). local dice si es gwd
 // -local (las órdenes, y el reloj que sigue desde la memoria).
-func Nuevo(m *armar.Mundo, v *mundo.Vivo, r *taller.Reloj, local bool) *Servidor {
+// Da error si al mundo le falta lo que lee el contrato (ver Revisar).
+func Nuevo(m *armar.Mundo, v *mundo.Vivo, r *taller.Reloj, local bool) (*Servidor, error) {
+	if err := Revisar(m); err != nil {
+		return nil, err
+	}
 	return servir.ConMemoria(v, m.Tiempo.Zona(), r, func(p *comun.Pizarra) Datos { return DatosDe(m, p) },
-		servir.Opciones{Nombre: "el Demo 3", Nacimiento: m.Demo.Nacimiento, Local: local})
+		servir.Opciones{Nombre: "el Demo 3", Nacimiento: m.Demo.Nacimiento, Local: local}), nil
+}
+
+// Revisar comprueba que el mundo lleve lo que DatosDe lee: el tiempo, el lugar, notar y
+// reaccionar en la manera seguir y crecer.
+func Revisar(m *armar.Mundo) error {
+	if m.Tiempo == nil || m.Lugar == nil {
+		return fmt.Errorf("el mundo %s no lleva el sistema de tiempo o el lugar", m.Nombre)
+	}
+	if _, err := armar.Sistema[*notar.QueSigue](m); err != nil {
+		return err
+	}
+	_, err := armar.Sistema[*crecer.Sistema](m)
+	return err
 }
 
 // Arrancar arma el mundo vivo desde un archivo de memoria (b), o lo hace nacer si b es nil (ver
 // servir.Arrancar). Si la memoria no se puede leer, da error y no toca nada.
 func Arrancar(m *armar.Mundo, b []byte, r *taller.Reloj, local bool) (*mundo.Vivo, []string, error) {
+	if err := Revisar(m); err != nil {
+		return nil, nil, err
+	}
 	v, err := m.Vivo()
 	if err != nil {
 		return nil, nil, err
@@ -147,6 +168,7 @@ func DatosDe(m *armar.Mundo, p *comun.Pizarra) Datos {
 		}
 		d.LluviaCerca = append(d.LluviaCerca, c)
 	}
+	// Revisar (en Nuevo y Arrancar) ya comprobó que están.
 	nt, _ := armar.Uno[*notar.QueSigue](m.Sistemas())
 	cr, _ := armar.Uno[*crecer.Sistema](m.Sistemas())
 	entes := nt.EnPalabras(p)

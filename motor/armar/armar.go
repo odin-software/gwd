@@ -20,7 +20,7 @@ import (
 // Demo es el archivo de un mundo (demo.json). Las rutas van desde su carpeta.
 type Demo struct {
 	Nota string `json:"nota,omitempty"`
-	// Nacimiento, en un mundo vivo, es un texto corto que no cambia mientras el mundo vive
+	// Nacimiento, que un mundo vivo lleva siempre, es un texto corto que no cambia mientras el mundo vive
 	// (a-0015). La memoria guarda el nacimiento con el que nació; si al arrancar el de aquí es
 	// otro, el mundo renace. Renacer en público es cambiarlo en un commit.
 	Nacimiento string `json:"nacimiento,omitempty"`
@@ -78,8 +78,10 @@ func CargarDe(fsys fs.FS, rutaDemo string) (*Mundo, error) {
 
 // Armar arma el mundo que dice d. Las rutas de d van desde dir (si no son absolutas).
 func Armar(fsys fs.FS, dir string, d Demo) (*Mundo, error) {
-	if d.Nacimiento != "" && len(d.Nacimiento) > 64 {
-		return nil, fmt.Errorf("nacimiento es un texto corto, de 1 a 64 letras")
+	// Un mundo vivo lleva nacimiento: sin él, la memoria guardada (que trae el suyo) no
+	// coincidiría y el mundo renacería solo al arrancar (a-0015).
+	if (d.PasoMinutos > 0 || d.Nacimiento != "") && (d.Nacimiento == "" || len(d.Nacimiento) > 64) {
+		return nil, fmt.Errorf("nacimiento es un texto corto, de 1 a 64 letras, y un mundo vivo (con paso_minutos) lo lleva")
 	}
 	if d.PasoMinutos < 0 || d.PasoMinutos > 60 {
 		return nil, fmt.Errorf("paso_minutos va de más de 0 a 60")
