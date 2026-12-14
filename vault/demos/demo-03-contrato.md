@@ -1,7 +1,7 @@
 ---
 tipo: contrato
 demo: 3
-version: 2
+version: 3
 fecha: 2026-12-12
 duena: master
 estado: aprobado por Kendry el 2026-12-12
@@ -22,7 +22,7 @@ Igual que en el [[demo-02-contrato|contrato del Demo 2]], versión 5, con los mi
 
 ## Lo de cada cosa
 
-`cosas` es una lista: un elemento por cada sitio donde un ente puede estar. Hay de tres clases, y la clase se nota en qué datos trae ([[d-0002-un-sistema-aplica-donde-existe-lo-que-necesita|D-0002]]): las matas traen reservas; la sombra y el resguardo, no.
+`cosas` es una lista: un elemento por cada sitio donde un ente puede estar. Hay de cuatro clases, y la clase se nota en qué datos trae ([[d-0002-un-sistema-aplica-donde-existe-lo-que-necesita|D-0002]]): lo que crece, que son las matas y el barro, trae reservas; la sombra y el resguardo, no.
 
 | De cada cosa | Qué es | Unidad | Rango | Quién lo deja |
 |---|---|---|---|---|
@@ -31,9 +31,9 @@ Igual que en el [[demo-02-contrato|contrato del Demo 2]], versión 5, con los mi
 | `calor` | Qué tan caliente está | Grados Celsius | Sin tope | El calor de las cosas |
 | `caben` | Cuántos entes caben. No cambia. | Número entero | 1 en adelante | La configuración del lugar |
 | `entes` | Los nombres de los que están ahí ahora | Lista de textos | De 0 a `caben` | Notar y reaccionar |
-| `mojado` | Solo en las matas. Qué tanta agua tiene a mano: hace de agua del suelo. | Fracción | 0 a 1 | Mojarse |
-| `verde` | Solo en las matas. Cuánto verde le queda, de su tope. | Fracción | 0 a 1 | Crecer |
-| `seco` | Solo en las matas. Cuánto seco le queda, de su tope. | Fracción | 0 a 1 | Crecer |
+| `mojado` | Solo en lo que crece: las matas y el barro. Qué tanta agua tiene a mano: hace de agua del suelo. | Fracción | 0 a 1 | Mojarse |
+| `verde` | Solo en lo que crece. Cuánto verde le queda, de su tope. En el barro, lo verde son los bulbos. | Fracción | 0 a 1 | Crecer |
+| `seco` | Solo en lo que crece. Cuánto seco le queda, de su tope. En el barro vale siempre 0. | Fracción | 0 a 1 | Crecer |
 
 - `verde` y `seco` van como fracción del tope de esa mata, para que la vista no necesite saber cuánto pasto es. El tope es un número de la configuración.
 - Comer baja `verde` o `seco`; eso lo hace el sistema de energía, pasando reserva ([[d-0037-comer-es-pasar-reserva|D-0037]]).
@@ -64,15 +64,15 @@ Igual que en el [[demo-02-contrato|contrato del Demo 2]], versión 5, con los mi
 `demos/demo-03/contrato/lugar.json`, con el mismo formato del Demo 2, más:
 
 - el bloque `cielo` con `brillo`: 21,85 en Fogg Dam;
-- de cada cosa, `clase`: `mata`, `sombra` o `resguardo`;
+- de cada cosa, `clase`: `mata`, `sombra`, `resguardo` o, desde la versión 3, `barro`;
 - de cada mata, `junto_al_agua`: sí o no. Una mata junto al agua no baja de `mojado`;
-- de cada mata, desde la versión 2, `area`: cuánto suelo cubre, en metros cuadrados. Es del lugar: lo dibuja la vista y de ahí saca la simulación el tope de pasto, con los kilos por metro de la planta, que son de la configuración.
+- de cada mata, desde la versión 2, y del barro, `area`: cuánto suelo cubre, en metros cuadrados. Es del lugar: lo dibuja la vista y de ahí saca la simulación el tope de pasto, con los kilos por metro de la planta, que son de la configuración.
 
 Lo llenó `visual` con Kendry el 2026-12-12 (encargos [[m-0030-como-se-ve-el-demo-3|m-0030]] y [[v-0007-el-lugar-del-demo-3-al-contrato|v-0007]]): `mata-del-agua` en el origen, doce manchas de sorgo de unos 95 m² (`mata-01` a `mata-12`) a 10, 20 y 30 m del agua, una `sombra` y un `resguardo` en el borde del bosque. `master` agregó `orilla`, el resguardo del ganso junto al agua, y dejó en 2 los que caben en la mata del agua.
 
 ## Lo que se guarda
 
-Es memoria, según [[a-0009-la-memoria-de-un-mundo|A-0009]]: de cada mata, `mojado`, `verde` y `seco`; de cada ente, `energia`, `donde`, y cuándo le toca volver si está fuera. Lo demás sale del instante.
+Es memoria, según [[a-0009-la-memoria-de-un-mundo|A-0009]]: de cada cosa que crece, `mojado`, `verde` y `seco`; de cada ente, `energia`, `donde`, y cuándo le toca volver si está fuera. Lo demás sale del instante.
 
 ## Lo que el taller le puede pedir a la simulación
 
@@ -86,6 +86,7 @@ Lo mismo que en el Demo 2 (`pausar`, `seguir`, `ritmo`, `ir_a`), más `renacer`,
 
 ## Historia
 
+- **Versión 3, 14 de diciembre de 2026.** Una cosa nueva, `barro`, de clase `barro`: en [8.7, 0, 0], 60 m², caben dos. Trae `mojado`, `verde` y `seco` como las matas; su `verde` son los bulbos del ganso ([[d-0051-los-bulbos-del-ganso|D-0051]], encargo [[m-0042-los-bulbos-del-ganso|m-0042]]). Va al final de la lista, así que ninguna otra cosa cambia de sitio. Ningún campo cambia de nombre ni de rango. Además, todo rumbo va de 0 a menos de 360: ya no sale 360.
 - **Versión 2, 12 de diciembre de 2026.** `area` de cada mata en el archivo del lugar. Antes estaba en la configuración de crecer; lo hizo notar `chief-of-staff` al construir.
 - **Versión 1, 12 de diciembre de 2026.** La primera, propuesta por Claude y aprobada por Kendry.
 

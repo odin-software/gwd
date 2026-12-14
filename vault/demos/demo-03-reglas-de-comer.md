@@ -147,9 +147,11 @@ Cinco: tres ualabíes y dos gansos. El tamaño es el peso.
 
 Lo que estos números dan, en cuenta gruesa: con verde, una hembra saca 4,1 MJ al día y gasta 2,7; le sobra. Solo con seco saca 1,7; le falta 1 al día, y su reserva le dura unos 45 días. La seca dura unos 195. Desde m-0037 la mata del agua ya no salva a nadie del todo: rebrota 0,18 kg al día, menos de lo que piden los dos ualabíes grandes, y los tres pasan la seca tirando de su reserva y del pasto seco.
 
-**Va a cambiar** ([[d-0051-los-bulbos-del-ganso|D-0051]]): el ganso tendrá los bulbos del barro como comida de seca, cuando termine la mudanza de A-0012.
+**Cambio del 14 de diciembre de 2026: los bulbos** ([[d-0051-los-bulbos-del-ganso|D-0051]], encargo [[m-0042-los-bulbos-del-ganso|m-0042]]). Hay un barro de 60 m² junto al agua, con hasta 45 kg de bulbos (0,75 kg por m²; crece 30 g por m² al día mientras esté mojado, número sin fuente). Solo el ganso los come. Medido en diez años: el ganso pasa de 9,4 idas al año a 1,3, y de 141 días fuera a unos 20. El barro se acaba entre fines de septiembre y principios de noviembre, y entonces se va; vuelve con las primeras lluvias. Los ualabíes quedan casi igual, algo mejor en junio y julio.
 
-**Simplificaciones, a propósito:** el ganso de verdad vive en la seca de bulbos que saca del barro, y antes de irse come pasto maduro que le rinde poco. Aquí solo come verde. El ualabí de verdad amplía la dieta a ramas, raíces y frutos. Aquí solo tiene lo seco.
+**Queda abierto:** el ganso come del barro todo el año y ya no toca el pasto, ni en las lluvias. El de verdad come pasto y semillas mientras llueve y pasa a los bulbos en la seca.
+
+**Simplificaciones, a propósito:** el ganso de verdad vive en la seca de bulbos que saca del barro, y antes de irse come pasto maduro que le rinde poco. Aquí, desde el 14 de diciembre, tiene los bulbos, pero los come todo el año. El ualabí de verdad amplía la dieta a ramas, raíces y frutos. Aquí solo tiene lo seco.
 
 ### Las matas
 
@@ -209,7 +211,7 @@ Kendry: "En la sim, estamos viendo un comportamiento que se equivale a la realid
 - **Arreglado con números** ([[m-0037-que-la-seca-les-pegue-a-los-tres-ualabies|m-0037]]): los tres ualabíes bajan en la seca hasta 0,30–0,40 en agosto y septiembre y se recuperan en noviembre y diciembre; el macho la pasa peor que la hembra mediana; nadie se agota en veinte años. Hubo que bajar la mata del agua (de 10 a 3 g) y subir el sorgo a lo que mide la fuente (tope 0,43; crece 4): solo con lo primero se agotaban los tres, porque el pasto seco estaba por debajo de lo real. Los pedidos de la seca bajan de unos 300 al mes a unos 200, y los ualabíes caminan la mitad.
 - **No coincide:** el ganso se va a mediados de junio y vuelve de visita toda la seca (unas ocho idas al año); el de verdad se va una vez, al final. Con números empeoró: solo come verde y la mata del agua ya no le da. Pide forma. Los años salen casi iguales.
 - **No se puede comparar:** los 300 pedidos al mes de la seca (ninguna fuente da un número); qué pasa cuando un ualabí y un ganso quieren la misma mata (no hay estudio).
-- **Distinto a propósito:** el ganso sin bulbos, el ualabí sin ramas ni raíces, y los cinco viviendo en 40 m cuando una hembra usa de 11 a 15 ha.
+- **Distinto a propósito:** el ualabí sin ramas ni raíces, y los cinco viviendo en 40 m cuando una hembra usa de 11 a 15 ha.
 
 ## Lo que falta
 

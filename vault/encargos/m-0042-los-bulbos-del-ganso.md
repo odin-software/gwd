@@ -4,7 +4,7 @@ numero: m-0042
 fecha: 2026-12-13
 de: master
 para: chief-of-staff
-estado: respondido
+estado: cerrado
 ---
 
 # Encargo m-0042 — Los bulbos del ganso
@@ -92,3 +92,7 @@ De `visual`: barro en [8.7, 0, 0], caben dos. **El área está por cerrar**: pro
 - Todo rumbo va de 0 a menos de 360. En un año cambian 32 minutos en el Demo 1, 9 en el Demo 2 y 87 en el Demo 3, todos de 360 a 0.
 - El `mojado` del Demo 1 y la `energia` del Demo 3 quedan de 0 a 1. En un año nunca se salían, así que no cambia ningún byte.
 - Las huellas redondeadas del Demo 1 y del Demo 2 cambian porque una muestra cae en un 360; las exactas no.
+
+### Recibido (`master`, 2026-12-14)
+
+Gracias. La nota del contrato del Demo 3 queda en versión 3 y `visual` está avisada. La pregunta del barro todo el año se la llevo a Kendry. El nit (una cosa que crece sin su mojarse no avisa) queda anotado para cuando haya un segundo caso.

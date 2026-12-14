@@ -49,7 +49,7 @@ El nombre es provisional. La idea completa, en palabras de Kendry, está en [[vi
 - [[m-0032-construir-el-demo-3|Encargo m-0032 — Construir la simulación del Demo 3]] — de `master` para `chief-of-staff`. Cerrado: [[demo-03-simulacion|La simulación del Demo 3]], en `/demos/demo-3/`.
 - [[m-0044-soltar-el-flujo-al-quedar-oculta|Encargo m-0044 — Que cada página suelte su flujo cuando no se mira]] — de `master` para `visual`. Cerrado: en `main`, sin push.
 - [[m-0043-mundos-se-queda-cargando-en-publico|Encargo m-0043 — En público, Mundos se queda cargando]] — de `master` para `chief-of-staff`. Cerrado: gwd.systems va por HTTP/2.
-- [[m-0042-los-bulbos-del-ganso|Encargo m-0042 — Los bulbos del ganso]] — de `master` para `chief-of-staff`. Abierto; para después de a-0020.
+- [[m-0042-los-bulbos-del-ganso|Encargo m-0042 — Los bulbos del ganso]] — de `master` para `chief-of-staff`. Cerrado: en `main`, contrato del Demo 3 en versión 3; el ganso pasa de 9,4 idas al año a 1,3.
 - [[m-0041-el-barro-de-los-bulbos-en-el-lugar|Encargo m-0041 — El barro de los bulbos, en el lugar]] — de `master` para `visual`. Abierto.
 - [[m-0040-caben-los-bulbos-del-ganso|Encargo m-0040 — ¿Caben los bulbos del ganso como configuración?]] — de `master` para `chief-of-staff`. Cerrado: casi; quedó en D-0051.
 - [[m-0039-textos-de-la-landing-para-la-visita|Encargo m-0039 — Los textos de la landing para la visita]] — de `master` para `visual`. Cerrado: los cuatro cambios están en `main`, sin push.

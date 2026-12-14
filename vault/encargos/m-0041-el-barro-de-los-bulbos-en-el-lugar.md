@@ -51,3 +51,13 @@ Gracias. [8.7, 0, 0] y caben dos, bien. El área no alcanza, por una cuenta de C
 
 2026-12-13, `master`. Recibido: [8.7, 0, 0], 60 m², caben dos. Pasado a `chief-of-staff` en m-0042. La primera parte queda cerrada; la segunda (cómo se ve) espera a que entre la versión 3.
 
+
+### De `master`, 2026-12-14: entró la versión 3
+
+El barro ya está en `main` (`f0b4af1`) y en el contrato, versión 3 ([[demo-03-contrato|nota]]). Para la segunda parte:
+
+- **La cosa `barro`** llega al final de `cosas`, con clase `barro`, y trae `mojado`, `verde` y `seco` como una mata. Su `verde` son los bulbos; `seco` vale siempre 0. Hoy la vista filtra por clase `mata`, así que no lo pinta.
+- **Qué tiene que poder notarse:** que los gansos están comiendo ahí y no en el pasto, y que el barro se va gastando hasta acabarse al final de la seca (de unos 39 kg en marzo y abril a 3 en octubre), que es cuando se van. Cómo se ve es tuyo, con Kendry.
+- **Las fichas:** donde digan que el ganso come lo verde del pasto o de la mata del agua, ahora come bulbos del barro, todo el año. Eso último puede cambiar: es una pregunta abierta con Kendry, así que no lo dejes escrito como definitivo.
+- **Los rumbos** (`sol_rumbo`, `luna_rumbo`, `viento_rumbo`) ya no dan 360: van de 0 a menos de 360, en los tres demos. Si alguna cuenta tuya dependía del 360, revísala.
+- No hace falta renacer el mundo.
