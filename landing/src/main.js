@@ -1,6 +1,15 @@
 import '@fontsource-variable/geist';
 import '@fontsource-variable/geist-mono';
 import './style.css';
+import { listar } from './visita/lugares.js';
+
+// Si la lista tarda o falla, los enlaces siguen llevando al catálogo.
+listar().then(lugares => {
+  for (const enlace of document.querySelectorAll('a[data-demo]')) {
+    const lugar = lugares.find(l => l.n === Number(enlace.dataset.demo));
+    if (lugar) enlace.href = lugar.ruta;
+  }
+}).catch(() => console.warn('No se pudieron cargar los enlaces directos a los mundos.'));
 
 const root = document.documentElement;
 const media = matchMedia('(prefers-reduced-motion: reduce)');

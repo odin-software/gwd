@@ -1,21 +1,23 @@
-import {lugares,cargar} from './lugares.js';
+import {listar,cargar,numero} from './lugares.js';
 import {nombres,num} from './sistemas.js';
 
 const $=id=>document.getElementById(id);
 $('resumen').textContent='Cargando mundos…';
+const lugares=await listar().catch(()=>[]);
+if(lugares.length)$('serie').textContent=numero(lugares[0].n)+' — '+numero(lugares.at(-1).n)+'  /  ';
 const resultados=await Promise.allSettled(lugares.map(cargar));
 const disponibles=resultados.filter(r=>r.status==='fulfilled').map(r=>r.value);
 const fichas=disponibles.map(({nombre,pais,sistemas,n,ruta,base,pregunta,recorrido,fichas})=>{
   const tarjeta=document.createElement('article');
   tarjeta.innerHTML=`
-    <div class="region mono">0${n} &nbsp; / &nbsp; ${pais}</div>
+    <div class="region mono">${numero(n)} &nbsp; / &nbsp; ${pais}</div>
     <a class="foto" href="${ruta}" aria-label="Abrir el paisaje de ${nombre}"><img src="${base}mundo.webp" alt=""></a>
     <div class="nombre"><h2>${nombre}</h2><span class="datos">Consultando…</span></div>
     <p>${pregunta}</p>
     <div class="enlaces"><a class="entrar" href="${ruta}">Ver paisaje</a>
     <a class="ruta" href="${ruta}?ver=guia" aria-label="Recorrer ${nombre}. ${recorrido[0].titulo}">Recorrido ↗</a></div>`;
   $('mundos').append(tarjeta);
-  return {ruta,pregunta,preguntas:fichas,n,nombre,tarjeta,sistemas,datos:tarjeta.querySelector('.datos')};
+  return {ruta,pregunta,preguntas:fichas,base,nombre,tarjeta,sistemas,datos:tarjeta.querySelector('.datos')};
 });
 
 const etiquetas={todos:'Todos',...nombres};
@@ -38,7 +40,8 @@ function elegir(id){
     tarjeta.querySelector('.entrar').textContent=texto;
   }
   $('resumen').textContent=cuenta===1?'1 mundo con este sistema':cuenta+' mundos';
-  if(disponibles.length<lugares.length)$('resumen').textContent+=' · Carga incompleta. Recarga para reintentar.';
+  if(!lugares.length)$('resumen').textContent='No se pudieron cargar los mundos. Recarga para reintentar.';
+  else if(disponibles.length<lugares.length)$('resumen').textContent+=' · Carga incompleta. Recarga para reintentar.';
 }
 for(const [clave,etiqueta] of Object.entries(etiquetas)){
   const boton=document.createElement('button');
@@ -54,12 +57,12 @@ for(const [clave,etiqueta] of Object.entries(etiquetas)){
 }
 elegir(new URLSearchParams(location.search).get('s'));
 
-async function actualizar({n,datos}){
+async function actualizar({base,datos}){
   try{
-    const r=await fetch('/demos/demo-'+n+'/estado',{cache:'no-store',signal:AbortSignal.timeout(7000)});
+    const r=await fetch(base+'estado',{cache:'no-store',signal:AbortSignal.timeout(7000)});
     if(!r.ok)throw Error();
     const {datos:d,reloj}=await r.json();
-    if(n===1)document.body.classList.toggle('noche',d.sol_altura<0);
+    if(base===disponibles[0].base)document.body.classList.toggle('noche',d.sol_altura<0);
     datos.textContent=d.momento.slice(11,16)+' · '+num(d.temperatura,' °C');
     datos.title=reloj.pausado?'En pausa':'Ritmo ×'+reloj.ritmo;
     datos.classList.toggle('vivo',!reloj.pausado);

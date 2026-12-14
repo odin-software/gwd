@@ -12,6 +12,8 @@ La sirve `gwd` junto con los tres demos. Con `gwd -local` (ver el LEEME de `serv
 
 Vite construye la entrada, el catálogo en `/mundos/` y una página común en `dist/mundos/lectura/index.html`. El servidor entrega esa página en `/mundos/santo-domingo/`, `/mundos/tucson/` y `/mundos/fogg-dam/`. Para probar las rutas hace falta `gwd`.
 
+El sitio consulta `/mundos/lugares.json` para conocer el orden y la dirección de cada demo. Los enlaces de la entrada llevan al catálogo mientras llega la lista. La página de lectura identifica el lugar por la dirección y conserva el número que da el servidor aunque cambie el orden.
+
 Cada vista aporta `mundo.webp`, `lectura.json` y `window.vista.lectura`. En el JSON, las fichas dan las preguntas del catálogo y los títulos. En el recorrido, el texto y la nota admiten variantes por orden de preferencia con `otro` al final, campos entre llaves y listas de fragmentos que se leen juntos. Las condiciones y los valores están en `src/visita/lectura.js`. Los cálculos y diagramas compartidos están en `sistemas.js` y `diagramas.js`.
 
 El catálogo consulta la hora y temperatura de cada mundo cada diez segundos mientras está visible. Al abrir un lugar, el panel lee la escena enmarcada con `?panel=0`. La función `datos()` copia el último cuadro pintado con su reloj. La función `posiciones()` devuelve pares [x, y] por nombre, en fracciones desde la esquina superior izquierda. Se omiten del paisaje los marcadores que caen fuera del encuadre. Fijar datos congela la lectura y oculta los marcadores mientras la escena sigue avanzando.
@@ -30,6 +32,10 @@ Es el de los mundos que corren (`src/world/vivo.js`): Santo Domingo, el del Demo
 pnpm install
 pnpm build      # deja las tres páginas en dist/
 ```
+
+### Actualizar Three.js
+
+La compilación comprueba que la versión declarada sea la instalada y que los módulos y la licencia de `motor/vista/three/` coincidan con el paquete de npm. Al cambiar de versión, actualizar la dependencia exacta y el lockfile y coordinar con construcción la copia de los archivos indicados en `scripts/three.mjs`. Si cambian las importaciones, revisar también la lista de archivos de gwd y del empaquetado. Las pruebas de las vistas usan el mismo mapa de importación y requieren que su servidor local sirva `/motor/vista/three/` desde la raíz del repositorio.
 
 ## Capturas
 
