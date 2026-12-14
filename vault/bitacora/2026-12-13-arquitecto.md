@@ -22,3 +22,7 @@ Kendry: "lo que queda flojo, trabajémoslo". Revisé cada punto contra el códig
 - **A-0003:** quedaban dos pendientes chicos.
 
 Lo decidí todo en A-0011 y mandé a-0018 a `chief-of-staff` y a-0019 a `visual`. Que un mundo sea solo su configuración va aparte, como propuesta. Medir en `mimir` espera al push.
+
+## 5. Un mundo es su configuración (A-0012)
+
+Le propuse a Kendry que un mundo sea solo su configuración, ahora que hay tres demos para ver qué se repite, y le pregunté si se hacía ya o con el Demo 4. Kendry: "si". Queda como A-0012. Mandé a-0020 a `chief-of-staff`, que empieza cuando a-0018 esté en `main`, y le avisé a `master` porque el contrato pasa a tener también un archivo, que él revisa.

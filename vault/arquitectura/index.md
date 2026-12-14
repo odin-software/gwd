@@ -19,7 +19,7 @@ La wiki de la sesión `arquitecto` ([[d-0029-una-pestana-para-la-arquitectura|D-
 - [[propuesta-un-servidor-de-gwd|Un servidor de GWD]] — 2026-12-11. Aprobada: es A-0008.
 - [[propuesta-la-memoria-de-un-mundo|La memoria de un mundo]] — 2026-12-11, por m-0027. Aprobada: es A-0009.
 - [[propuesta-donde-vive-la-visita|Dónde vive la visita a los mundos]] — 2026-12-13, por m-0038. Aprobada: es A-0010.
-- [[propuesta-un-mundo-es-su-configuracion|Un mundo es su configuración]] — 2026-12-13, por D-0031. Por aprobar: una pregunta a Kendry (¿ahora o con el Demo 4?).
+- [[propuesta-un-mundo-es-su-configuracion|Un mundo es su configuración]] — 2026-12-13, por D-0031. Aprobada: es A-0012.
 
 ## Decisiones
 
@@ -37,6 +37,7 @@ Las de esta sesión van en `decisiones/`, numeradas `a-NNNN`.
 - [[a-0009-la-memoria-de-un-mundo|A-0009 — La memoria de un mundo]] — 2026-12-12, aprobada por Kendry (m-0027). Se recalcula lo que sale del instante y se guarda lo demás, por nombre; el rato apagado se vive; un número nuevo no borra la memoria; los demos 1 y 2 no cambian.
 - [[a-0010-donde-vive-la-visita|A-0010 — Dónde vive la visita a los mundos]] — 2026-12-13, aprobada por Kendry (m-0038). Lo común en `landing/` y lo de cada mundo con su demo; la lectura en `/mundos/<lugar>/`, que enmarca la vista; el panel lee de la vista, sin consultar. Encargos [[a-0016-la-visita-en-el-sitio|a-0016]] (`visual`) y [[a-0017-las-rutas-de-la-visita|a-0017]] (`chief-of-staff`).
 - [[a-0011-lo-flojo-de-diciembre|A-0011 — Lo que quedaba flojo]] — 2026-12-13, de `arquitecto`. Un servidor de demo en el motor; el Demo 2 sin días enteros; una sola three.js servida por `gwd`; los lugares escritos una vez; se cierran los pendientes de A-0003. Encargos [[a-0018-un-servidor-de-demo-en-el-motor|a-0018]] y [[a-0019-una-sola-three-js|a-0019]].
+- [[a-0012-un-mundo-es-su-configuracion|A-0012 — Un mundo es su configuración]] — 2026-12-13, aprobada por Kendry (D-0031). La lista de sistemas va en el archivo del mundo, el pegado pasa a los sistemas y el contrato es un archivo; sin `armar` ni `DatosDe` en los demos. Encargo [[a-0020-un-mundo-es-su-configuracion|a-0020]], después de a-0018.
 
 ## Para mirar más adelante
 

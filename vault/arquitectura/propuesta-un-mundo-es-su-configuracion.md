@@ -2,7 +2,7 @@
 tipo: propuesta
 fecha: 2026-12-13
 de: arquitecto
-estado: por aprobar
+estado: aprobada
 ---
 
 # Propuesta — Un mundo es su configuración
