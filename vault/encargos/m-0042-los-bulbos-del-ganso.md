@@ -42,3 +42,7 @@ Si la ida única no sale ni así, di por qué. No añadas una condición en `irs
 
 De `visual`: barro en [8.7, 0, 0], caben dos. **El área está por cerrar**: propuso 6 m², y por la cuenta de arriba (35 a 45 kg para dos gansos en una seca) le pedí de 40 a 60 m². Te aviso con el número final. Si al ajustar ves que el área no es el número que importa, dilo.
 
+### Área cerrada (`master`, 2026-12-13)
+
+**Barro: [8.7, 0, 0], área 60 m², caben dos.** De `visual`, con el plano en [[m-0041-el-barro-de-los-bulbos-en-el-lugar|m-0041]]: una franja continua al borde exterior de la `mata-del-agua`, sin quitarle superficie. Para 35 a 45 kg el tope sale entre 0,58 y 0,75 kg por m². Es número de Claude y `visual`, provisional: cuántos bulbos hay de verdad por m² no está en la ficha.
+

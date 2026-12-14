@@ -132,3 +132,4 @@ De [[el-cielo-de-noche-en-santo-domingo|El cielo de noche en Santo Domingo]].
 - La hora de Darwin: nueve horas y media delante de la hora universal, sin cambio en el año. Dicho de memoria en el contrato del Demo 3.
 - Que calcular el calor del cuerpo como el de una cosa sirva para un animal de sangre caliente (contrato del Demo 3).
 - Que Astra 6.3, en Codex, sea mejor que Opus para el trabajo visual. Lo trae Kendry ("entiendo"); la prueba de D-0047 es la verificación.
+- Cuántos bulbos de juncia (*Eleocharis dulcis*) hay por m² en el barro de la llanura, y cuánta energía dan. El barro del Demo 3 usa de 0,58 a 0,75 kg por m², sacado de lo que necesitan dos gansos, no de una medida (D-0051).
