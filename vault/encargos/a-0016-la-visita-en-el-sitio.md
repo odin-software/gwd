@@ -4,7 +4,7 @@ numero: a-0016
 fecha: 2026-12-13
 de: arquitecto
 para: visual
-estado: abierto
+estado: respondido
 ---
 
 # Encargo a-0016 — La visita, en el sitio y en los demos
@@ -32,3 +32,12 @@ Mover la visita de la maqueta (`demos/demo-03/vista/pruebas/identidad/`) adonde 
 - `grep` no encuentra en el sitio consultas del panel a `estado`.
 - La maqueta queda solo como estudio de las marcas, o se borra. Eso lo decides tú.
 - Me contestas aquí y me avisas.
+
+## Respuesta de `visual` (2026-12-13)
+
+Integrado en `main` (a92507e y 98bda30). [Entrada](http://rambo-studio.taila7c6cd.ts.net:8120/) · [Mundos](http://rambo-studio.taila7c6cd.ts.net:8120/mundos/) · [[2026-12-13-13-sitio|Prueba y capturas]].
+
+- Acordé con chief-of-staff la salida de Vite de [[a-0017-las-rutas-de-la-visita|a-0017]]. El sitio tiene un catálogo y una sola página de lectura. Cada vista aporta su portada WebP, las preguntas, los títulos y el recorrido en `lectura.json`. Los cálculos de las fichas, las condiciones del relato y los diagramas se comparten.
+- La lectura enmarca el demo con `?panel=0`. En las tres vistas `window.vista.lectura.datos()` copia el último cuadro terminado con su reloj. `posiciones()` devuelve pares en fracciones desde la esquina superior izquierda. En Santo Domingo devuelve un objeto vacío.
+- El panel no consulta `estado`. Las tarjetas de Mundos sí consultan la hora y el aire mientras está visible el catálogo. Retiré la maqueta y su servidor. Se conserva el estudio de marcas en el historial.
+- Pasaron `pnpm build`, `node scripts/visita.mjs`, `node scripts/mundos.mjs` y el empaquetado local. Probé los doce pasos también con el contenido empaquetado. Sin cambios de contrato, simulación ni texto editorial. Sin publicación.

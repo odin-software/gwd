@@ -2,13 +2,13 @@
 
 Kendry eligió explorar la dirección D y pidió cámara fija para los demos en vivo. Visual propone reunirlos con la tipografía de la landing, el mismo orden de lectura y una marca común. Cada mundo conserva su propia dirección artística.
 
-[Comparar los tres logos](http://rambo-studio.taila7c6cd.ts.net:8140/marca.html) · [Entrar a Fogg Dam](http://rambo-studio.taila7c6cd.ts.net:8140/?m=3) · [[visual/identidad/investigacion|Fuentes y criterios]] · [[2026-12-13-01-lectura|Ver las capturas de la primera prueba]]
+[Entrar al sitio](http://rambo-studio.taila7c6cd.ts.net:8120/) · [Mundos](http://rambo-studio.taila7c6cd.ts.net:8120/mundos/) · [Entrar a Fogg Dam](http://rambo-studio.taila7c6cd.ts.net:8120/mundos/fogg-dam/) · [[visual/identidad/investigacion|Fuentes y criterios]] · [[2026-12-13-01-lectura|Ver las capturas de la primera prueba]]
 
-## La primera prueba
+## Cómo probar la visita
 
 Entra por el paisaje. La franja inferior sitúa la escena con la hora del lugar, el aire y el viento. El icono de las cuatro esquinas deja la imagen sola. Pulsa Esc para volver.
 
-**Sistemas** permite elegir qué mirar. Prueba con [Energía](http://rambo-studio.taila7c6cd.ts.net:8140/?m=3&ver=sistemas&s=energia). Elige un ualabí. Si está en una mata, verás sus reservas junto a la energía del animal. Cambia a Decisiones y el mismo ualabí sigue seleccionado. Fijar datos te da tiempo para leer mientras el mundo sigue corriendo.
+**Sistemas** permite elegir qué mirar. Prueba con [Energía](http://rambo-studio.taila7c6cd.ts.net:8120/mundos/fogg-dam/?ver=sistemas&s=energia). Elige un ualabí. Si está en una mata, verás sus reservas junto a la energía del animal. Cambia a Decisiones y el mismo ualabí sigue seleccionado. Fijar datos te da tiempo para leer mientras el mundo sigue corriendo.
 
 **Recorrido** organiza las preguntas. Se avanza a mano. Puedes copiar el enlace a cualquier paso. Quien lo abra verá el estado de ese momento. En Fogg Dam el enlace conserva la mata y el animal elegidos. En Tucson guarda el sitio y el lagarto.
 
@@ -16,29 +16,29 @@ Entra por el paisaje. La franja inferior sitúa la escena con la hora del lugar,
 
 | Mundo | Lecturas disponibles | Qué buscar |
 |---|---|---|
-| [Santo Domingo · 3 pasos](http://rambo-studio.taila7c6cd.ts.net:8140/?m=1&ver=guia) | Tiempo, clima y humedad | ¿Sigue mojada la azotea cuando deja de llover? |
-| [Tucson · 4 pasos](http://rambo-studio.taila7c6cd.ts.net:8140/?m=2&ver=guia) | Tiempo, clima, calor y decisiones | Compara dos rocas a la misma hora. ¿Cuál está ocupada? |
-| [Fogg Dam · 5 pasos](http://rambo-studio.taila7c6cd.ts.net:8140/?m=3&ver=guia) | Clima, humedad, crecimiento, energía y decisiones. Tiempo también se puede explorar libremente. | Compara la orilla con la sabana. Después mira qué reserva puede aprovechar cada especie. |
+| [Santo Domingo · 3 pasos](http://rambo-studio.taila7c6cd.ts.net:8120/mundos/santo-domingo/?ver=guia) | Tiempo, clima y humedad | ¿Sigue mojada la azotea cuando deja de llover? |
+| [Tucson · 4 pasos](http://rambo-studio.taila7c6cd.ts.net:8120/mundos/tucson/?ver=guia) | Tiempo, clima, calor y decisiones | Compara dos rocas a la misma hora. ¿Cuál está ocupada? |
+| [Fogg Dam · 5 pasos](http://rambo-studio.taila7c6cd.ts.net:8120/mundos/fogg-dam/?ver=guia) | Clima, humedad, crecimiento, energía y decisiones. Tiempo también se puede explorar libremente. | Compara la orilla con la sabana. Después mira qué reserva puede aprovechar cada especie. |
 
 Las siete fichas ilustradas están aprobadas. [[2026-12-13-06-cuatro-fichas|Ver las capturas de la versión 06]].
 
-## Estado de la maqueta privada
+## Estado de la visita
 
-[[v-0009-integracion-de-la-visita|Integración y textos pendientes con master]].
+La entrada, Mundos y las tres lecturas se sirven con `gwd -local`. Cada ficha lee el último cuadro pintado por la vista. El catálogo toma la hora y la temperatura cada diez segundos. Las explicaciones son de visual. La prioridad actual viene de la simulación. Sigue abierta [[como-se-lee-un-mundo|la pregunta de Kendry]] sobre cuánto explicar. [[v-0009-integracion-de-la-visita|Los textos de la entrada siguen con master y Kendry]].
 
-La maqueta privada lee los datos del taller. El panel se actualiza cada 2,5 segundos y puede diferir un instante de la imagen. La velocidad indicada corresponde al reloj del taller. Las explicaciones son de visual. La prioridad actual viene de la simulación. Sigue abierta [[como-se-lee-un-mundo|la pregunta de Kendry]] sobre cuánto explicar.
-
-Kendry eligió [[v-0017-umbral|C · Umbral]] y aprobó [[v-0018-tiempo-y-energia|Tiempo y Energía]], [[v-0019-clima|Clima]] y [[v-0020-cuatro-fichas|Humedad, Crecimiento, Calor y Decisiones]]. También aprobó los tres recorridos y [[v-0023-mundos|Mundos]], la entrada común por lugar o por sistema. Falta evaluar si alguien que entra por primera vez puede explicar una relación entre dos sistemas sin ayuda. La revisión técnica de la landing está en el repositorio privado. La navegación que conecta Mundos se prueba en el estudio. No se ha publicado.
+Kendry eligió [[v-0017-umbral|C · Umbral]] y aprobó [[v-0018-tiempo-y-energia|Tiempo y Energía]], [[v-0019-clima|Clima]] y [[v-0020-cuatro-fichas|Humedad, Crecimiento, Calor y Decisiones]]. También aprobó los tres recorridos y [[v-0023-mundos|Mundos]], la entrada común por lugar o por sistema. Falta evaluar si alguien que entra por primera vez puede explicar una relación entre dos sistemas sin ayuda. La revisión técnica de la landing está en el repositorio privado. No se ha publicado.
 
 ## Historial
 
-- [[2026-12-13-12-entrada|12 · Umbral antes del paisaje]] · [Probar la entrada](http://rambo-studio.taila7c6cd.ts.net:8140/inicio.html). [[v-0025-entrada-umbral|Entrada aprobada]]. Código 01e60bc.
+- [[2026-12-13-13-sitio|13 · Mundos dentro del sitio]] · [[a-0016-la-visita-en-el-sitio|Integración]] según [[a-0010-donde-vive-la-visita|A-0010]]. Código a92507e y 98bda30.
 
-- [[2026-12-13-11-auditoria|11 · Revisión de la landing]] · [Abrir la prueba integrada](http://rambo-studio.taila7c6cd.ts.net:8140/inicio.html). Código 547addc.
+- [[2026-12-13-12-entrada|12 · Umbral antes del paisaje]] · [Probar la entrada](http://rambo-studio.taila7c6cd.ts.net:8120/). [[v-0025-entrada-umbral|Entrada aprobada]]. Código 01e60bc.
 
-- [[2026-12-13-10-viaje|10 · De la landing al mundo y de vuelta]] · [Probar desde el inicio](http://rambo-studio.taila7c6cd.ts.net:8140/inicio.html). [[v-0024-navegacion|Navegación aprobada en la maqueta]]. Código 06e06fb.
+- [[2026-12-13-11-auditoria|11 · Revisión de la landing]] · [Abrir la prueba integrada](http://rambo-studio.taila7c6cd.ts.net:8120/). Código 547addc.
 
-- [[2026-12-13-09-mundos|09 · Entrada por lugar o por sistema]] · [Abrir Mundos](http://rambo-studio.taila7c6cd.ts.net:8140/mundos.html). Código 3e2df84.
+- [[2026-12-13-10-viaje|10 · De la landing al mundo y de vuelta]] · [Probar desde el inicio](http://rambo-studio.taila7c6cd.ts.net:8120/). [[v-0024-navegacion|Navegación aprobada en la maqueta]]. Código 06e06fb.
+
+- [[2026-12-13-09-mundos|09 · Entrada por lugar o por sistema]] · [Abrir Mundos](http://rambo-studio.taila7c6cd.ts.net:8120/mundos/). Código 3e2df84.
 
 - [[2026-12-13-08-azotea-y-piedras|08 · La azotea y las piedras]] · [[v-0022-recorridos-azotea-y-piedras|Aprobados por Kendry]]. Código 44437dc.
 
