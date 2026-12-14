@@ -20,13 +20,13 @@ Entra por el paisaje. La franja inferior sitúa la escena con la hora del lugar,
 | [Tucson · 4 pasos](http://rambo-studio.taila7c6cd.ts.net:8140/?m=2&ver=guia) | Tiempo, clima, calor y decisiones | Compara dos rocas a la misma hora. ¿Cuál está ocupada? |
 | [Fogg Dam · 5 pasos](http://rambo-studio.taila7c6cd.ts.net:8140/?m=3&ver=guia) | Clima, humedad, crecimiento, energía y decisiones. Tiempo también se puede explorar libremente. | Compara la orilla con la sabana. Después mira qué reserva puede aprovechar cada especie. |
 
-Los siete sistemas ya tienen una ficha ilustrada. [[2026-12-13-06-cuatro-fichas|Revisar las cuatro nuevas]].
+Las siete fichas ilustradas están aprobadas. [[2026-12-13-06-cuatro-fichas|Ver las capturas de la versión 06]].
 
 ## Estado de la propuesta
 
 La maqueta privada lee los datos del taller. El panel se actualiza cada 2,5 segundos y puede diferir un instante de la imagen. La velocidad indicada corresponde al reloj del taller. Las explicaciones son de visual. La prioridad actual viene de la simulación. Sigue abierta [[como-se-lee-un-mundo|la pregunta de Kendry]] sobre cuánto explicar.
 
-Kendry eligió [[v-0017-umbral|C · Umbral]] y aprobó [[v-0018-tiempo-y-energia|Tiempo y Energía]] y [[v-0019-clima|Clima]]. Falta evaluar si alguien que entra por primera vez puede explicar una relación entre dos sistemas sin ayuda. La landing y la vista pública siguen intactas.
+Kendry eligió [[v-0017-umbral|C · Umbral]] y aprobó [[v-0018-tiempo-y-energia|Tiempo y Energía]], [[v-0019-clima|Clima]] y [[v-0020-cuatro-fichas|Humedad, Crecimiento, Calor y Decisiones]]. Falta evaluar si alguien que entra por primera vez puede explicar una relación entre dos sistemas sin ayuda. La landing y la vista pública siguen intactas.
 
 ## Historial
 
