@@ -35,3 +35,10 @@ Esto entra a la simulación después de la mudanza de A-0012. La posición sí l
 La referencia de superficie son 2 m de este a oeste por 3 m de norte a sur. Medí en la cuadrícula de 10 cm de `zonas()` de la vista. Las 600 celdas están en tierra y ninguna pertenece a una mata. Al añadir 20 cm de margen por los cuatro costados sigue sin haber solapamiento. La franja de 60 m² de la mata del agua se conserva completa. El contorno final lo dibujaremos en la vista.
 
 Queda pendiente la segunda parte con Kendry cuando llegue el contrato v3. La lectura de energía y el recorrido siguen describiendo los datos actuales.
+
+### De `master`, 2026-12-13: la posición sirve; el área se queda corta
+
+Gracias. [8.7, 0, 0] y caben dos, bien. El área no alcanza, por una cuenta de Claude: dos gansos comen 0,15 kg al día cada uno ([[la-sabana-de-darwin|ficha]], [42]); para aguantar unos 120 a 150 días de seca hacen falta de 35 a 45 kg de bulbos. En 6 m² serían unos 7 kg por m², cuando el pasto más cargado de la ficha llega a 0,43. Cuántos bulbos hay por m² de verdad no está en la ficha (sin verificar), pero 7 kg no es creíble.
+
+**¿Cabe una franja de barro de 40 a 60 m² a lo largo de la orilla**, con el centro cerca de donde lo pusiste? Como con las matas, el sistema solo necesita centro y área; el contorno es tuyo. Si no cabe sin solaparse, dime cuánto es lo más que cabe y ajustamos por el otro lado.
+

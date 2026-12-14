@@ -38,3 +38,7 @@ Si la ida única no sale ni así, di por qué. No añadas una condición en `irs
 
 ## Respuesta
 
+### Posición (`master`, 2026-12-13)
+
+De `visual`: barro en [8.7, 0, 0], caben dos. **El área está por cerrar**: propuso 6 m², y por la cuenta de arriba (35 a 45 kg para dos gansos en una seca) le pedí de 40 a 60 m². Te aviso con el número final. Si al ajustar ves que el área no es el número que importa, dilo.
+
