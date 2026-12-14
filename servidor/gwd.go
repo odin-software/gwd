@@ -90,6 +90,11 @@ func Nuevo(fsys fs.FS, op Opciones) (*Servidor, error) {
 	if err != nil {
 		return nil, fmt.Errorf("Demo 3: %w", err)
 	}
+	// Un error de configuración para gwd al arrancar, como en los Demos 1 y 2; solo la memoria
+	// dañada deja al Demo 3 caído (503) y a los demás corriendo.
+	if err := demo3.Revisar(m3); err != nil {
+		return nil, fmt.Errorf("Demo 3: %w", err)
+	}
 	s := &Servidor{fsys: fsys, op: op, recargas: map[chan struct{}]bool{}}
 	// Cada demo con su reloj, a la hora real: un solo "ahora" para todos los que miran.
 	s1, err := demo1.Nuevo(m1.Mundo, taller.NuevoReloj(nil))
