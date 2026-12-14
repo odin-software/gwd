@@ -128,9 +128,15 @@ func Nuevo(fsys fs.FS, op Opciones) (*Servidor, error) {
 
 	mux := http.NewServeMux()
 	mux.Handle("/", http.HandlerFunc(s.landing))
-	mux.Handle("/demos/demo-1/", s.demo("/demos/demo-1/", rutaVista1, d1, map[string]string{"lugar.json": rutaLugar1}))
-	mux.Handle("/demos/demo-2/", s.demo("/demos/demo-2/", rutaVista2, d2, map[string]string{"lugar.json": rutaLugar2}))
-	mux.Handle("/demos/demo-3/", s.demo("/demos/demo-3/", rutaVista3, d3, map[string]string{"lugar.json": rutaLugar3}))
+	mux.Handle("/demos/demo-1/", s.demo("/demos/demo-1/", rutaVista1, d1, extraDe(rutaVista1, rutaLugar1)))
+	mux.Handle("/demos/demo-2/", s.demo("/demos/demo-2/", rutaVista2, d2, extraDe(rutaVista2, rutaLugar2)))
+	mux.Handle("/demos/demo-3/", s.demo("/demos/demo-3/", rutaVista3, d3, extraDe(rutaVista3, rutaLugar3)))
+	// La visita (A-0010): el catálogo y la lectura de cada lugar. El mux manda /mundos y
+	// /mundos/<lugar> sin barra a su ruta con barra (301), como /demos/demo-N.
+	mux.Handle("/mundos/", http.HandlerFunc(s.mundos))
+	for _, l := range lugares {
+		mux.Handle("/mundos/"+l.Nombre+"/", http.HandlerFunc(s.mundos))
+	}
 	mux.Handle("/motor/vista/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		s.deVista(w, r, rutaMotorVista, strings.TrimPrefix(r.URL.Path, "/motor/vista/"))
 	}))
@@ -189,6 +195,48 @@ func (s *Servidor) landing(w http.ResponseWriter, r *http.Request) {
 	default:
 		http.NotFound(w, r)
 	}
+}
+
+// Lugar es un mundo de la visita: su nombre en /mundos/<lugar>/ y el demo que enmarca su lectura.
+type Lugar struct {
+	Nombre string // en la dirección: /mundos/<Nombre>/
+	Demo   string // /demos/<Demo>/
+}
+
+// lugares son los mundos que se visitan (A-0010). Un lugar que no está aquí da 404.
+var lugares = []Lugar{
+	{"santo-domingo", "demo-1"},
+	{"tucson", "demo-2"},
+	{"fogg-dam", "demo-3"},
+}
+
+// mundos sirve la visita: /mundos/ es el catálogo y /mundos/<lugar>/ la lectura, una sola página
+// para todos los lugares (saca el lugar de su dirección). Nada más bajo /mundos/: ni
+// /mundos/lectura/, ni un lugar inventado, ni subcarpetas.
+func (s *Servidor) mundos(w http.ResponseWriter, r *http.Request) {
+	p := r.URL.Path
+	if p == "/mundos/" {
+		s.archivo(w, r, rutaLanding+"/mundos/index.html")
+		return
+	}
+	for _, l := range lugares {
+		if p == "/mundos/"+l.Nombre+"/" {
+			s.archivo(w, r, rutaLanding+"/mundos/lectura/index.html")
+			return
+		}
+	}
+	http.NotFound(w, r)
+}
+
+// extraDe da los archivos de un demo que no son de su vista de siempre: lugar.json (del contrato)
+// y, para la visita, lectura.json y la imagen del mundo (mundo.webp, .png o .jpg). Si un archivo
+// no está todavía, da 404.
+func extraDe(vista, lugar string) map[string]string {
+	m := map[string]string{"lugar.json": lugar}
+	for _, n := range []string{"lectura.json", "mundo.webp", "mundo.png", "mundo.jpg"} {
+		m[n] = vista + "/" + n
+	}
+	return m
 }
 
 // Lo que Vite deja en assets/ a propósito, sin subcarpetas.

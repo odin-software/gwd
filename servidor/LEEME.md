@@ -27,6 +27,10 @@ Con `-local`, a cada HTML se le agrega `<script>window.GWD_LOCAL=true</script>` 
 | `/` | `landing/dist/index.html`, y `/assets/…` |
 | `/demos/demo-1/` | `demos/demo-01/vista/` (`index.html`, `.js`, `.css`) y los datos: `estado`, `flujo`, `dia`, `dia-cerca`; `lugar.json` es `demos/demo-01/contrato/lugar.json` |
 | `/demos/demo-2/` | `demos/demo-02/vista/` y los datos: los mismos más `dia-cosas`, `dia-entes`; `lugar.json` es `demos/demo-02/contrato/lugar.json` |
+| `/demos/demo-3/` | `demos/demo-03/vista/` y sus datos; `lugar.json` es `demos/demo-03/contrato/lugar.json` |
+| `/demos/demo-N/lectura.json`, `/demos/demo-N/mundo.{webp,png,jpg}` | De `demos/demo-0N/vista/`, para la visita. Si no están, 404. |
+| `/mundos/` | La visita (A-0010): `landing/dist/mundos/index.html`, el catálogo |
+| `/mundos/<lugar>/` | `landing/dist/mundos/lectura/index.html`, la misma página para `santo-domingo` (Demo 1), `tucson` (Demo 2) y `fogg-dam` (Demo 3); los lugares están en `lugares`, en `gwd.go`. Otro lugar, `/mundos/lectura/` o cualquier subcarpeta: 404. `/mundos` y `/mundos/<lugar>` sin barra van con 301 a su ruta con barra. |
 | `/motor/vista/` | `motor/vista/*.js` |
 | `POST /demos/demo-N/orden` | Solo con `-local`. Sin él, 404. |
 

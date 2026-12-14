@@ -26,10 +26,18 @@ shopt -s nullglob
 # La landing: su página, robots.txt si hay y assets/ (sin subcarpetas).
 copiar landing/dist/index.html landing/dist/assets/*.*
 [ -f landing/dist/robots.txt ] && copiar landing/dist/robots.txt
+# La visita (A-0010): el catálogo y la página de lectura, si ya están.
+for f in landing/dist/mundos/index.html landing/dist/mundos/lectura/index.html; do
+    if [ -f "$f" ]; then copiar "$f"; fi
+done
 # Las vistas: index.html, .js y .css del primer nivel, sin pruebas.
 for n in 01 02 03; do
     for f in "demos/demo-$n/vista/"*.html "demos/demo-$n/vista/"*.js "demos/demo-$n/vista/"*.css; do
         case "${f##*/}" in prueba-*) ;; *) copiar "$f" ;; esac
+    done
+    # Para la visita: lectura.json y la imagen del mundo, si ya están.
+    for f in "demos/demo-$n/vista/lectura.json" "demos/demo-$n/vista/mundo."{webp,png,jpg}; do
+        if [ -f "$f" ]; then copiar "$f"; fi
     done
     # La configuración de cada simulación (sin la de pruebas).
     copiar "demos/demo-$n/sim/config/"*.json
@@ -45,8 +53,9 @@ while IFS= read -r -d '' p; do
     [ "$p" = .gitkeep ] && continue
     case "$p" in *[Vv][Aa][Uu][Ll][Tt]*) malo "$p" "nombra vault" ;; esac
     if [ -L "$p" ] || [ ! -f "$p" ]; then malo "$p" "no es un archivo normal"; continue; fi
-    [[ "$p" =~ ^landing/dist/(index\.html|robots\.txt|assets/[A-Za-z0-9][A-Za-z0-9._-]*\.(js|css|woff2?|svg|png|jpe?g|webp|avif|ico))$ ]] ||
+    [[ "$p" =~ ^landing/dist/(index\.html|robots\.txt|mundos/index\.html|mundos/lectura/index\.html|assets/[A-Za-z0-9][A-Za-z0-9._-]*\.(js|css|woff2?|svg|png|jpe?g|webp|avif|ico))$ ]] ||
     [[ "$p" =~ ^demos/demo-0[123]/vista/[a-z0-9][a-z0-9-]*\.(html|js|css)$ && "${p##*/}" != prueba-* ]] ||
+    [[ "$p" =~ ^demos/demo-0[123]/vista/(lectura\.json|mundo\.(webp|png|jpg))$ ]] ||
     [[ "$p" =~ ^demos/demo-0[123]/sim/config/[a-z0-9][a-z0-9-]*\.json$ ]] ||
     [[ "$p" =~ ^motor/vista/[a-z0-9][a-z0-9-]*\.js$ ]] ||
     [[ "$p" =~ ^demos/demo-0[123]/contrato/lugar\.json$ ]] ||
