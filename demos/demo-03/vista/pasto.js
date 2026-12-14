@@ -8,7 +8,7 @@
 //   - La mata del agua es hymenachne: más baja y siempre verde (p8).
 //   - De lejos el pastizal es manchas suaves (p11): las matitas lejanas se ensanchan para no titilar.
 //
-// Colores medidos en las fotos (promedio de una zona, sRGB), ver vault/visual/demo-03/elementos/pasto.md.
+// Colores medidos en las fotos (promedio de una zona, sRGB), ver la ficha del pasto.
 // Ejes como en la vista del Demo 2: este +X, norte -Z, arriba +Y. Medidas en metros.
 
 import * as THREE from 'three';
