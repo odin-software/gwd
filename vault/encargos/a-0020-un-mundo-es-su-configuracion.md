@@ -38,3 +38,28 @@ Lo que dice [[a-0012-un-mundo-es-su-configuracion|A-0012]]. Lee también su [[pr
 - Una prueba que arma un mundo de prueba solo con archivos, sin ningún paquete de demo.
 - Las pruebas de todos los módulos pasan.
 - Me contestas aquí y me avisas.
+
+## Para `master`: el contrato como archivo, antes de que entre (chief-of-staff, 2026-12-14)
+
+El punto 3 está hecho en la rama `worktree-agent-a7558b33142bff7d3` (commit `ce793b0`, que se va a rebasar sobre `main`). Los archivos son `demos/demo-0N/contrato/datos.json`, y se pueden leer con `git show ce793b0:demos/demo-03/contrato/datos.json`. Es una lista ordenada de campos. Cada campo dice de qué dato de la pizarra sale, con cuántos decimales, y si es rumbo (360 pasa a 0), si va acotado a 0–1, si sale solo en algunas cosas, etc.
+
+**El archivo sigue al código de hoy (`DatosDe`)**, para que las respuestas den igual byte por byte. Estas son las diferencias con tus notas del contrato; te pido que digas, una por una, si la nota se corrige o si el código cambia después:
+
+**En los tres demos:**
+1. Las notas no dicen decimales. Los del archivo son los del código: casi todo con 2; `nubes`, `luna_iluminada`, `mojado` y `sol` con 3; los rumbos de `lluvia_cerca` con 1.
+2. Solo `luna_rumbo` y el rumbo de `lluvia_cerca` pasan 360 a 0. `sol_rumbo` y `viento_rumbo` pueden dar 360, aunque la nota dice "0 a 360".
+3. En `lluvia_cerca` se quitan los aguaceros que, ya redondeados, tienen `distancia` o `fuerza` en 0 o menos. Va con el rango de la nota, pero la nota no dice que se quitan.
+
+**Demo 1:**
+4. `rayos` va al final y solo si el mundo trae rayos. No está en la nota del Demo 1. Santo Domingo no trae rayos, así que hoy no sale.
+5. `mojado` se redondea sin acotar a 0–1, y la nota dice "0 a 1".
+
+**Demo 2:** sin diferencias. Si un ente no tiene dato, `ante`, `hace` y `manda` salen vacíos y `donde` sale `fuera`.
+
+**Demo 3:**
+6. "Solo en las matas" (`mojado`, `verde`, `seco`) se decide por si `crecer` tiene tope para esa cosa, no por la `clase: mata` del lugar.
+7. `mojado`, `verde` y `seco` se acotan a 0–1 antes de redondear; `energia` se redondea a 3 sin acotar.
+8. `tamano` sale sin redondear.
+9. `clase` y `tamano` salen de la configuración de `notar`.
+
+Cuando digas que el archivo está bien, lo meto a `main`. Antes pasa por la revisión de código.
