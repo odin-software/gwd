@@ -2,7 +2,7 @@
 tipo: propuesta
 fecha: 2026-12-13
 de: arquitecto
-estado: por aprobar
+estado: aprobada
 pedido: m-0038
 ---
 

@@ -18,7 +18,7 @@ La wiki de la sesión `arquitecto` ([[d-0029-una-pestana-para-la-arquitectura|D-
 - [[propuesta-que-se-despliega-y-donde|Qué se despliega y dónde]] — 2026-12-11. Aprobada: es A-0006 (en parte reemplazada por A-0008).
 - [[propuesta-un-servidor-de-gwd|Un servidor de GWD]] — 2026-12-11. Aprobada: es A-0008.
 - [[propuesta-la-memoria-de-un-mundo|La memoria de un mundo]] — 2026-12-11, por m-0027. Aprobada: es A-0009.
-- [[propuesta-donde-vive-la-visita|Dónde vive la visita a los mundos]] — 2026-12-13, por m-0038. Por aprobar: una pregunta a Kendry (la dirección de cada mundo, ¿por lugar o por número?).
+- [[propuesta-donde-vive-la-visita|Dónde vive la visita a los mundos]] — 2026-12-13, por m-0038. Aprobada: es A-0010.
 
 ## Decisiones
 
@@ -34,6 +34,7 @@ Las de esta sesión van en `decisiones/`, numeradas `a-NNNN`.
 
 - [[a-0008-un-servidor-de-gwd|A-0008 — Un servidor de GWD]] — 2026-12-11, aprobada por Kendry (D-0034). Un solo `gwd` sirve la landing y los demos vivos; `-local` para meterles la mano y recarga al guardar; el mismo en `mimir`. Reemplaza A-0005, A-0007 y los puntos 1 a 3 de A-0006. Encargos [[a-0011-el-servidor-gwd|a-0011]] (`chief-of-staff`) y [[a-0012-las-vistas-y-la-landing-en-gwd|a-0012]] (`visual`).
 - [[a-0009-la-memoria-de-un-mundo|A-0009 — La memoria de un mundo]] — 2026-12-12, aprobada por Kendry (m-0027). Se recalcula lo que sale del instante y se guarda lo demás, por nombre; el rato apagado se vive; un número nuevo no borra la memoria; los demos 1 y 2 no cambian.
+- [[a-0010-donde-vive-la-visita|A-0010 — Dónde vive la visita a los mundos]] — 2026-12-13, aprobada por Kendry (m-0038). Lo común en `landing/` y lo de cada mundo con su demo; la lectura en `/mundos/<lugar>/`, que enmarca la vista; el panel lee de la vista, sin consultar. Encargos [[a-0016-la-visita-en-el-sitio|a-0016]] (`visual`) y [[a-0017-las-rutas-de-la-visita|a-0017]] (`chief-of-staff`).
 
 ## Para mirar más adelante
 

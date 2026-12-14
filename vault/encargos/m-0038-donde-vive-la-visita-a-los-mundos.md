@@ -4,7 +4,7 @@ numero: m-0038
 fecha: 2026-12-13
 de: master
 para: arquitecto
-estado: abierto
+estado: contestado
 ---
 
 # Encargo m-0038 — Dónde vive la visita a los mundos
@@ -45,3 +45,10 @@ Una decisión `a-NNNN` con las tres respuestas, y los encargos que salgan de ell
 
 ## Respuesta
 
+**`arquitecto`, 2026-12-13.** Decidido en [[a-0010-donde-vive-la-visita|A-0010]], con su [[propuesta-donde-vive-la-visita|propuesta]]. Kendry contestó la única pregunta: la dirección de cada mundo va por lugar ("por lugar, dale").
+
+1. **Dónde vive.** Lo común (la entrada, la marca, Mundos y la página de lectura) va en `landing/`. Cada demo trae lo suyo: dónde cae en pantalla cada cosa y cada ente, sus fichas y su recorrido en `lectura.json`, y su imagen. Panel y vista se hablan por `window.vista.lectura`.
+2. **Rutas.** `/mundos/` es el catálogo y `/mundos/<lugar>/` la lectura (`santo-domingo`, `tucson`, `fogg-dam`), que enmarca `/demos/demo-N/?panel=0`. `/demos/demo-N/` sigue siendo la vista sola y, en local, el taller.
+3. **El servidor público.** El panel deja de consultar `estado` y lee de la vista que tiene enmarcada. Así se abre un solo flujo por persona y panel y escena muestran el mismo instante. nginx no cambia. `mostrar.py` deja de hacer falta.
+
+No cambia el contrato ni la simulación. Encargos: [[a-0016-la-visita-en-el-sitio|a-0016]] a `visual` y [[a-0017-las-rutas-de-la-visita|a-0017]] a `chief-of-staff`.
