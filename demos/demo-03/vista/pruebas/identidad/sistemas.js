@@ -45,7 +45,7 @@ export function contar(d,s,o){
     }
     case 'clima':{
       const cielo=d.nubes===0?'Cielo despejado':d.nubes<.25?'Pocas nubes':d.nubes<.75?'Cielo parcialmente nublado':d.nubes<1?'Cielo muy nublado':'Cielo cubierto';
-      const lluvia=d.lluvia>0?'Llueve aquí.':d.lluvia_cerca?.length?'Llueve cerca, pero aquí no.':'Aquí no llueve.';
+      const lluvia=d.lluvia>0?'Llueve aquí.':d.lluvia_cerca?.length?'Ahora llueve cerca, pero aquí no.':'Ahora no llueve.';
       const filas=[['Aire',temp(d.temperatura)],medida('Nubosidad',d.nubes),['Viento',num(d.viento_fuerza,' km/h')],['Lluvia aquí',d.lluvia>0&&d.lluvia<.05?'< 0.1 mm/h':num(d.lluvia,' mm/h')]];
       if(d.lluvia_cerca?.length){
         const distancia=Math.min(...d.lluvia_cerca.map(a=>a.distancia));
