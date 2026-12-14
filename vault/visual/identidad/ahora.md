@@ -24,8 +24,10 @@ Entra por el paisaje. La franja inferior sitúa la escena con la hora del lugar,
 
 La maqueta privada lee los datos del taller. El panel se actualiza cada 2,5 segundos y puede diferir un instante de la imagen. La velocidad indicada corresponde al reloj del taller. Las explicaciones son de visual. La prioridad actual viene de la simulación. Sigue abierta [[como-se-lee-un-mundo|la pregunta de Kendry]] sobre cuánto explicar.
 
-Visual propone probar **C · Umbral** como marca. Falta elegir el signo y evaluar si alguien que entra por primera vez puede explicar una relación entre dos sistemas sin ayuda. La landing y la vista pública siguen intactas.
+Kendry eligió [[v-0017-umbral|C · Umbral]]. Falta evaluar si alguien que entra por primera vez puede explicar una relación entre dos sistemas sin ayuda. La landing y la vista pública siguen intactas.
 
 ## Historial
+
+- [[2026-12-13-02-selector|02 · Selector y transición entre fichas]] · 13 de diciembre de 2026. Código 82fdc35.
 
 - [[2026-12-13-01-lectura|01 · Tres marcas, tres paisajes y doce pasos]] · 13 de diciembre de 2026. Código 7da6cba. Incluye una captura de alimentación para comparar cuando la escena cambie.
