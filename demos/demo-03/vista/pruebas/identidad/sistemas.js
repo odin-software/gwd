@@ -54,22 +54,47 @@ export function contar(d,s,o){
       return ['¿Qué tiempo hace?',cielo+'. '+lluvia,filas,
         'Cuanto más sopla el viento, más se levanta la manga de rayas. Las gotas indican lluvia en este lugar.'];
     }
-    case 'agua':return ['¿Qué queda de la lluvia?',o?'La humedad se guarda por mata. Compara la orilla con un punto de la sabana.':'Una pared puede seguir mojada cuando el cielo ya se ha despejado.',
-      [['Lluvia actual',num(d.lluvia,' mm/h')],medida(o?'Humedad de la mata':'Humedad del lugar',o?o.mojado:d.mojado)],
-      o?o.nombre==='mata-del-agua'?'Esta mata mantiene acceso al agua durante la seca. El nivel de la charca permanece fijo.':'El suelo retiene humedad. Cuando disminuye, parte del pasto verde puede pasar a seco.':'La lluvia moja la azotea. El sol y el viento ayudan a secarla. El dato conserva el efecto de lo que ya pasó.'];
-    case 'calor':return ['¿Dónde queda el calor?', 'La roca y el aire pueden tener temperaturas distintas. Elige un lugar y compara.',
-      [['Aire',temp(d.temperatura)],['Lugar',temp(o.calor)],medida('Sol recibido',o.sol),['Ocupación',o.entes.length+' / '+o.caben]],
-      o.entes.length?'Aquí están ahora · '+o.entes.map(nombre).join(' y '):'Ahora está libre. La temperatura del lugar es una de las señales que puede notar el lagarto.'];
-    case 'pasto':return ['¿Qué puede volver a crecer?', 'Cada mancha de pasto guarda dos reservas. Las barras indican la fracción del máximo de esa mata.',
-      [medida('Verde',o.verde),medida('Seco',o.seco),medida('Humedad',o.mojado)],
-      'El verde puede crecer con agua o pasar a seco. Ambos disminuyen al consumirse. Una mata pelada por sí sola no revela quién comió.'];
+    case 'agua':{
+      const nivel=(o??d).mojado;
+      const estado=nivel===0?'Está seca.':nivel===1?'La humedad está al máximo.':d.lluvia>0?'Ahora llueve y hay humedad.':'Queda humedad aunque ahora no llueve.';
+      return [o?'¿Cuánta agua tiene la mata?':'¿Sigue mojada la azotea?',estado,
+        [['Lluvia actual',d.lluvia>0&&d.lluvia<.05?'< 0.1 mm/h':num(d.lluvia,' mm/h')]],
+        o?o.nombre==='mata-del-agua'?'La mata de la orilla mantiene acceso al agua incluso en la estación seca. El nivel de la charca permanece fijo.':'La gota representa el agua disponible en esta mata. Prueba a compararla con la de la orilla.':'La lluvia moja la azotea. El sol y el viento ayudan a secarla. La gota muestra cuánta humedad queda.'];
+    }
+    case 'calor':{
+      const diferencia=Math.round(o.calor*10)-Math.round(d.temperatura*10);
+      const objeto=o.nombre==='grieta'?'El aire de la grieta':'Este lugar';
+      const lectura=diferencia===0?objeto+' está a la misma temperatura que el aire exterior.':objeto+' está '+num(Math.abs(diferencia)/10,' °C')+(diferencia>0?' por encima':' por debajo')+' del aire exterior.';
+      return ['¿Dónde hace más calor?',lectura,
+        [medida('Sol recibido',o.sol),['Ocupación',o.entes.length+' / '+o.caben+(o.entes.length?' · '+o.entes.map(nombre).join(' y '):'')]],
+        'La línea marca la temperatura del aire exterior. A la derecha hace más calor. En las rocas se mide la superficie.'];
+    }
+    case 'pasto':{
+      const estado=o.verde===0&&o.seco===0?'Esta mata se ha quedado sin reservas.':o.verde===0?'Solo queda pasto seco.':o.seco===0?'Solo queda pasto verde.':'En esta mata hay pasto verde y seco.';
+      return ['¿Cuánto pasto queda?',estado,
+        [medida('Humedad',o.mojado)],
+        'Las siluetas claras marcan el máximo de cada reserva. Con agua crece el pasto verde. Parte puede secarse.'];
+    }
     case 'energia':{
       const filas=o.hace==='come'?[['Prioridad',nombre(o.manda)]]:[['Actividad',o.donde==='fuera'?'Fuera':nombre(o.hace)]];
       return ['¿De dónde sale la energía?', 'Al comer, el animal recibe energía de la planta. Cada porcentaje se mide respecto a su propio máximo.',filas,
         o.agotado?'Está agotado. Solo puede avanzar despacio hacia alimento cercano.':o.clase==='ganso'?'El ganso aprovecha la reserva verde. Cuando falta, puede irse y volver de visita.':'El ualabí puede aprovechar también la reserva seca. Le aporta menos energía que el verde.'];
     }
-    case 'decision':return ['¿Qué tiene prioridad?', 'Cada animal atiende la primera prioridad de su lista que se cumple. La acción visible puede ser la misma por motivos distintos.',
-      [['Lugar',nombre(o.donde)],['Actividad',o.donde==='fuera'?'Fuera':nombre(o.hace)],['Prioridad',nombre(o.manda)],['Calor corporal',temp(o.calor)],...(o.ante?[['Ante',nombre(o.ante)]]:[])],
-      o.donde==='fuera'?'Está fuera del encuadre. El mundo conserva su estado.':o.manda==='lo_demas'?'La simulación no señala otra prioridad concreta en este momento.':'La prioridad viene de la simulación. Explica qué manda ahora, sin reconstruir decisiones anteriores.'];
+    case 'decision':{
+      const explicaciones={
+        resguardarse:'Ahora lo primero es buscar resguardo.',
+        no_pasarse_de_calor:'Ahora necesita evitar el exceso de calor.',
+        no_andar_frio:'Ahora necesita evitar el frío.',
+        ceder:'Ahora tiene prioridad ceder el sitio a otro animal.',
+        comer_urgente:'Conseguir alimento es urgente.',
+        comer:'Ahora lo primero es conseguir alimento.',
+        irse:'Ahora tiene prioridad salir de este lugar.',
+        lo_demas:'En este momento no se señala una prioridad concreta.'
+      };
+      const fuera=o.donde==='fuera';
+      const filas=[['Calor corporal',temp(o.calor)],...(o.energia!=null?[medida('Energía',o.energia)]:[]),...(o.ante?[['Ante',nombre(o.ante)]]:[])];
+      return ['¿Qué guía al animal?',fuera?'El animal está fuera del lugar.':explicaciones[o.manda]??nombre(o.manda),filas,
+        fuera?'El mundo conserva su estado. Cuando vuelva se podrá observar su acción aquí.':'El animal sigue la primera regla de su lista que se cumple. Dos animales pueden hacer lo mismo por motivos distintos.'];
+    }
   }
 }

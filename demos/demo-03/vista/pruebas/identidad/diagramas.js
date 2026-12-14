@@ -113,7 +113,102 @@ function clima(d){
   return svg;
 }
 
-const dibujos={tiempo:cielo,energia,clima};
+function lamina(alto,contenido){
+  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+  svg.setAttribute('viewBox','0 0 320 '+alto);
+  svg.classList.add('lamina');
+  svg.innerHTML=contenido;
+  svg.setAttribute('role','img');
+  svg.setAttribute('aria-label',Array.from(svg.querySelectorAll('text'),t=>t.textContent).join('. '));
+  return svg;
+}
+
+function agua(d,o){
+  const nivel=(o??d).mojado;
+  const y=95-78*nivel;
+  const gota='M80 17C73 32 52 52 52 67a28 28 0 0 0 56 0C108 52 87 32 80 17Z';
+  const lluvia=d.lluvia>0;
+  let trazos='';
+  for(let i=0;i<10;i++){
+    trazos+=`<path d="M${205+i%5*15} ${62+15*Math.floor(i/5)}l-4 8" stroke="var(--luna)" stroke-width="2" stroke-linecap="round"/>`;
+  }
+  return lamina(130,`
+    <defs><clipPath id="gota"><path d="${gota}"/></clipPath></defs>
+    <path d="${gota}" fill="var(--luna)" opacity=".09"/>
+    <rect clip-path="url(#gota)" x="50" y="${y}" width="60" height="80" fill="var(--luna)" opacity=".85"/>
+    <path d="${gota}" fill="none" stroke="var(--luna)" stroke-width="1.7"/>
+    <path d="M160 15V99" stroke="var(--linea)"/>
+    <path d="M207 55a12 12 0 0 1 1-24 21 21 0 0 1 40-4 14 14 0 1 1 5 28Z" fill="var(--sutil)" opacity="${lluvia?.75:.18}"/>
+    ${lluvia?trazos:'<path d="M205 82H260" stroke="var(--linea)" stroke-dasharray="2 4"/>'}
+    <text x="80" y="118">Humedad · ${num(nivel*100,' %')}</text>
+    <text x="232" y="118">${lluvia?'Llueve ahora':'Ahora sin lluvia'}</text>`);
+}
+
+// Cada grupo tiene su propia escala. El dibujo representa reservas, no una tasa.
+function pasto(d,o){
+  let dibujo='<path d="M160 14V92" stroke="var(--linea)"/>';
+  for(const [x,valor,color,texto] of [[80,o.verde,'var(--acento)','Verde'],[240,o.seco,'var(--sol)','Seco']]){
+    for(let i=0;i<29;i++){
+      const base=x+(i*43%101)-50;
+      const a=(i*31%37)-18;
+      const alto=(43+i*17%31);
+      const hoja=k=>`M${base} 89q${a*.17*k} ${-alto*.65*k} ${a*k} ${-alto*k}q${(5-a*.74)*k} ${alto*.45*k} ${5-a*k} ${alto*k}Z`;
+      dibujo+=`<path d="${hoja(1)}" fill="${color}" opacity=".07"/>`;
+      if(valor>0)dibujo+=`<path d="${hoja(valor)}" fill="${color}" opacity="${.55+i%5*.1}"/>`;
+    }
+    dibujo+=`<path d="M${x-61} 90h122" stroke="var(--sutil)"/><text x="${x}" y="113">${texto} · ${num(valor*100,' %')}</text>`;
+  }
+  return lamina(124,dibujo);
+}
+
+function bloque(etiqueta,clase,texto){
+  const nodo=document.createElement(etiqueta);
+  nodo.className=clase;
+  if(texto!==undefined)nodo.textContent=texto;
+  return nodo;
+}
+
+function calor(d,o){
+  const tabla=bloque('div','termica');
+  const filas=[['Aire',d.temperatura],...d.cosas.map(c=>[nombre(c.nombre),c.calor,c===o])];
+  const valores=filas.map(f=>f[1]);
+  const bajo=Math.min(...valores),alto=Math.max(...valores);
+  const centro=(alto+bajo)/2,amplitud=Math.max(10,alto-bajo);
+  const posicion=v=>50+90*(v-centro)/amplitud+'%';
+  tabla.style.setProperty('--aire',posicion(d.temperatura));
+  for(const [sitio,valor,activo] of filas){
+    const fila=bloque('div',activo?'termometro elegido':'termometro');
+    const escala=bloque('div','escala');
+    escala.style.setProperty('--sitio',posicion(valor));
+    escala.style.setProperty('--tono',valor>d.temperatura?'var(--sol)':valor<d.temperatura?'var(--luna)':'var(--sutil)');
+    fila.append(bloque('span','',sitio),escala,bloque('b','',num(valor,' °C')));
+    tabla.append(fila);
+  }
+  return tabla;
+}
+
+function decision(d,o){
+  const flujo=bloque('div','prioridad');
+  const fuera=o.donde==='fuera';
+  const pasos=fuera?[['Estado','Fuera del lugar']]:[
+    ['Prioridad',nombre(o.manda)],['Acción',nombre(o.hace)],['Lugar',nombre(o.donde)]
+  ];
+  for(const [i,[titulo,valor]] of pasos.entries()){
+    const fila=bloque('div','paso');
+    const icono=bloque('span','sello');
+    icono.setAttribute('aria-hidden','true');
+    icono.innerHTML=[
+      '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg>',
+      '<svg viewBox="0 0 24 24"><path d="M3 12h5l3-8 3 16 3-8h4"/></svg>',
+      '<svg viewBox="0 0 24 24"><path d="M12 22Q5 14 5 9a7 7 0 1 1 14 0Q19 14 12 22Z"/><circle cx="12" cy="9" r="2"/></svg>'
+    ][i];
+    fila.append(icono,bloque('span','',titulo),bloque('strong','',valor));
+    flujo.append(fila);
+  }
+  return flujo;
+}
+
+const dibujos={tiempo:cielo,energia,clima,agua,pasto,calor,decision};
 
 export function diagrama(d,s,o){
   const zona=document.getElementById('diagrama');
