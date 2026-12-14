@@ -48,9 +48,9 @@ const (
 	memoria3Vieja  = "demo-3.json" // el nombre de antes de a-0015: se lee y se pasa al nuevo
 )
 
-// Oculto: hasta el lanzamiento no se indexa (robots.txt y X-Robots-Tag). El día que Kendry diga
-// "lanzamiento" se cambia a false y se hace push.
-const Oculto = true
+// Oculto: hasta el lanzamiento no se indexaba (robots.txt y X-Robots-Tag). Kendry dijo "lanzamiento"
+// el 2026-12-13: false. Volver a ocultar = true y push.
+const Oculto = false
 
 func init() {
 	// No todas las máquinas traen estas en su tabla de tipos.
