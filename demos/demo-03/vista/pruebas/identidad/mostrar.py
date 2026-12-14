@@ -10,7 +10,7 @@ base=Path(__file__).resolve().parent
 raiz=base.parents[4]
 landing=Path(os.getenv('GWD_LANDING',raiz/'landing'))
 modulos=Path(os.getenv('GWD_THREE',base/'three'))
-estudio={'index.html','estilo.css','lectura.js','diagramas.js','marca.html','marca.js','sistemas.js','marcas.css','a.svg','b.svg','c.svg'}
+estudio={'mundos.html','mundos.js','mundos.css','mundo-1.jpg','mundo-2.jpg','mundo-3.jpg','index.html','estilo.css','lectura.js','diagramas.js','marca.html','marca.js','sistemas.js','marcas.css','a.svg','b.svg','c.svg'}
 three={'three.module.js','controls/OrbitControls.js','utils/BufferGeometryUtils.js','geometries/ConvexGeometry.js','math/ConvexHull.js'}
 
 class Vista(BaseHTTPRequestHandler):

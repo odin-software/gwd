@@ -12,9 +12,14 @@ let d,modo='',paso=0,elegido='',lectura=0,datosFijos=false;
 let sistema=lista.includes(params.get('s'))?params.get('s'):lista.at(-2);
 const destino=params.get('ver');
 $('signo').src=signo+'.svg';
-$('marca').href='marca.html?m='+m+'&logo='+signo;
+if(params.has('logo')){
+  $('marca').href='marca.html?m='+m+'&logo='+signo;
+}else{
+  $('marca').href='mundos.html'+(destino==='sistemas'?'?s='+sistema:'');
+  $('marca').setAttribute('aria-label','GWD, todos los mundos');
+}
 document.querySelectorAll('nav a').forEach((a,i)=>{
-  a.href='?m='+(i+1)+'&logo='+signo;
+  a.href='?m='+(i+1)+(params.has('logo')?'&logo='+signo:'');
   if(m===i+1)a.setAttribute('aria-current','page');
 });
 document.querySelector('h1').textContent=lugar;
