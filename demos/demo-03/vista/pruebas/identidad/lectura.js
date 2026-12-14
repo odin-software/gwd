@@ -60,9 +60,65 @@ const elemento=(tag,clase,texto)=>{
 };
 // En el recorrido recordamos identidades, nunca suponemos que un animal
 // comió de la última mata que miró el visitante.
-const hilo={mata:params.get('mata'),animal:params.get('animal')};
-const relato=()=>m===3&&modo==='guia';
+function azotea(d,s,texto){
+  const dia=d.sol_altura>0,llueve=d.lluvia>0;
+  switch(s){
+    case 'tiempo':return ['Después de la lluvia',
+      dia?'El sol está sobre Santo Domingo. Si deja de llover, ¿qué tan pronto se secará la azotea?':
+        'Ya es de noche en Santo Domingo. ¿Puede secarse la azotea mientras el sol está bajo el horizonte?',
+      'Mira hacia arriba','Con el sol alto y el cielo despejado, el agua se evapora más rápido. Ahora fíjate en las nubes y el viento.'];
+    case 'clima':return ['¿Cae agua aquí?',texto,
+      'Del cielo a la azotea',llueve?'La lluvia moja las superficies expuestas. La intensidad que ves indica cuánto cae por hora. ¿Cuánta humedad hay ya en la azotea?':
+        'Ahora no cae agua sobre la azotea. El viento ayuda a secarla, incluso de noche. ¿Quedará algo de humedad?'];
+    case 'agua':return ['Lo que queda en el muro',
+      d.mojado===0?(llueve?'Llueve, pero la lectura de la azotea aún marca cero.':'Ahora la azotea está seca. Eso por sí solo no dice cuándo llovió por última vez.'):
+        llueve?'Está lloviendo y la azotea está mojada. La gota muestra cuánta humedad conserva.':
+          'Ahora no llueve y la azotea sigue mojada. El agua que cayó antes todavía deja huella.',
+      'Dos ritmos distintos','La lluvia puede parar de golpe. La azotea se seca poco a poco, más despacio de noche. El viento acelera ese proceso.'];
+  }
+}
+
+function desierto(d,s,{sitio,animal},texto){
+  const dia=d.sol_altura>0;
+  const juntos=animal.donde===sitio.nombre;
+  const lugarActual=d.cosas.find(c=>c.nombre===animal.donde);
+  switch(s){
+    case 'tiempo':return ['El calor de las piedras',
+      dia?'El sol está sobre Tucson. ¿Reciben todas las piedras el mismo calor?':'El sol ya está bajo el horizonte en Tucson. ¿Seguirá alguna roca más caliente que el aire?',
+      'Sigue el calor','La roca tarda en calentarse y también en enfriarse. Empecemos por medir el aire que la rodea.'];
+    case 'clima':return ['El aire de Tucson',
+      'El aire está a '+num(d.temperatura,' °C')+'. '+texto,
+      'Antes de tocar la roca',dia?'Las nubes pueden reducir el sol que llega a la roca. Busca ahora un sitio que esté más caliente que el aire.':
+        'De noche las piedras pierden calor. En la siguiente comparación, la línea vertical marca la temperatura del aire exterior.'];
+    case 'calor':return ['Un lugar para quedarse',texto,
+      'Elige un sitio',sitio.entes.length?'Ahora hay alguien aquí. Sigue a uno de los lagartos para ver qué le importa en este momento.':
+        'Ahora este sitio está libre. Veamos dónde está un lagarto y qué prioridad guía su acción.'];
+    case 'decision':return ['¿Por qué está ahí?',texto,
+      'Del lugar al cuerpo',
+      (juntos?'El lagarto está en el sitio que elegiste. ':'El lagarto ocupa otro sitio. ')+
+      (lugarActual?'Allí hay '+num(lugarActual.calor,' °C')+' y su cuerpo está a '+num(animal.calor,' °C')+'. ':'')+
+      (animal.manda==='resguardarse'?'Ahora busca resguardo, aunque haya piedras más calientes.':'La temperatura es una de las señales que puede notar.')];
+  }
+}
+const destinos={
+  1:['Ver el clima','Mirar la azotea'],
+  2:['Medir el aire','Comparar sitios','Seguir al lagarto'],
+  3:['Ver la mata','Ver el pasto','Ver al animal','Ver la decisión']
+};
+const hilo={sitio:params.get('sitio'),mata:params.get('mata'),animal:params.get('animal')};
+const claves=m===3?['mata','animal']:m===2?['sitio','animal']:[];
+const seleccion={calor:'sitio',agua:'mata',pasto:'mata',decision:'animal',energia:'animal'};
 function protagonistas(datos){
+  if(m===1)return {};
+  if(m===2){
+    let animal=datos.entes.find(o=>o.nombre===hilo.animal);
+    const sitio=datos.cosas.find(o=>o.nombre===hilo.sitio)||
+      datos.cosas.find(o=>o.nombre===animal?.donde)||datos.cosas[0];
+    animal??=datos.entes.find(o=>o.donde===sitio.nombre)||datos.entes[0];
+    hilo.sitio=sitio.nombre;
+    hilo.animal=animal.nombre;
+    return {sitio,animal};
+  }
   const matas=objetos(datos,'pasto');
   const animales=datos.entes;
   let mata=matas.find(o=>o.nombre===hilo.mata);
@@ -120,7 +176,7 @@ function capitulo(datos,s,{mata,animal},texto){
   }
 }
 const saltos=$('capitulos');
-if(m===3)for(const [i,id] of guia.entries()){
+for(const [i,id] of guia.entries()){
   const boton=elemento('button','',nombres[id]);
   boton.onclick=()=>{paso=i;pintar();compartir();$('hoja').scrollTop=0};
   saltos.append(boton);
@@ -143,15 +199,13 @@ function pintar(){
     boton.setAttribute('aria-pressed',String(boton.dataset.sistema===sistema));
   }
   $('eleccion').hidden=guiar;
-  $('pasos').hidden=!guiar||relato();
-  saltos.hidden=!relato();
-  const pareja=relato()?protagonistas(d):null;
+  saltos.hidden=!guiar;
+  const pareja=guiar?protagonistas(d):null;
   if(pareja){
     for(const [i,b] of [...saltos.children].entries())b.setAttribute('aria-current',i===paso?'step':'false');
-    elegido=paso===0?'':(paso<=2?hilo.mata:hilo.animal);
-    if(params.get('mata')!==hilo.mata||params.get('animal')!==hilo.animal)compartir();
+    elegido=hilo[seleccion[sistema]]||'';
+    if(claves.some(k=>params.get(k)!==hilo[k]))compartir();
   }
-  $('pasos').replaceChildren(...guia.map((_,i)=>elemento('i',i<=paso?'actual':'')));
   const opciones=objetos(d,sistema);
   if(!opciones.some(o=>o.nombre===elegido))elegido=opciones[0]?.nombre||'';
   const actual=opciones.find(o=>o.nombre===elegido);
@@ -164,8 +218,8 @@ function pintar(){
   let [titulo,texto,filas,nota]=contar(d,sistema,actual);
   let subtitulo=guiar?nombres[sistema]:'Cómo funciona';
   if(pareja){
-    [titulo,texto,subtitulo,nota]=capitulo(d,sistema,pareja,texto);
-    if(paso===0)filas=filas.filter(([clave])=>clave.startsWith('Lluvia'));
+    [titulo,texto,subtitulo,nota]=m===1?azotea(d,sistema,texto):m===2?desierto(d,sistema,pareja,texto):capitulo(d,sistema,pareja,texto);
+    if(m===3&&paso===0)filas=filas.filter(([clave])=>clave.startsWith('Lluvia'));
   }
   if($('titulo').textContent!==titulo)$('titulo').textContent=titulo;
   $('texto').textContent=texto;
@@ -178,17 +232,15 @@ function pintar(){
   $('ficha').replaceChildren(...partes);
   $('nota').replaceChildren(elemento('strong','',subtitulo),document.createTextNode(nota));
   $('previo').textContent=guiar?(paso?'← Atrás':'Ver sistemas'):(datosFijos?'Actualizar datos':'Fijar datos');
-  $('sigue').textContent=guiar?(paso===guia.length-1?'Terminar ✓':'Siguiente →'):'Recorrido ↗';
-  if(pareja)$('sigue').textContent=['Ver la mata →','Ver el pasto →','Ver al animal →','Ver la decisión →','Volver al paisaje ✓'][paso];
+  $('sigue').textContent=!guiar?'Recorrido ↗':paso===guia.length-1?'Volver al paisaje ✓':destinos[m][paso]+' →';
   transicion();
   situar();
 }
 function escoger(id){
-  if(relato()){
-    if(paso<=2){
-      if(hilo.mata!==id)hilo.animal=null;
-      hilo.mata=id;
-    }else hilo.animal=id;
+  if(modo==='guia'){
+    const clave=seleccion[sistema];
+    if(clave!=='animal'&&hilo[clave]!==id)hilo.animal=null;
+    hilo[clave]=id;
   }
   elegido=id;pintar();
 }
@@ -223,20 +275,17 @@ function situar(){
 function compartir(){
   if(modo){params.set('ver',modo);params.set('s',sistema)}
   else{params.delete('ver');params.delete('s')}
-  if(relato()&&hilo.mata&&hilo.animal){
-    params.set('mata',hilo.mata);params.set('animal',hilo.animal);
-  }else if(!relato()){
-    params.delete('mata');params.delete('animal');
+  for(const clave of Object.keys(hilo)){
+    if(modo==='guia'&&claves.includes(clave)&&hilo[clave])params.set(clave,hilo[clave]);
+    else params.delete(clave);
   }
   history.replaceState(null,'',url);
 }
 function abrir(accion,inicio=0){
   if(datosFijos)soltar();
-  if(m===3&&accion==='guia'&&modo==='sistemas'){
-    hilo.mata=['agua','pasto'].includes(sistema)?elegido:null;
-    hilo.animal=['energia','decision'].includes(sistema)?elegido:null;
+  if(!accion||(accion==='guia'&&modo==='sistemas')){
+    for(const clave of claves)hilo[clave]=accion&&seleccion[sistema]===clave?elegido:null;
   }
-  if(!accion){hilo.mata=null;hilo.animal=null}
   anterior='';modo=accion;panel.hidden=!modo;document.body.classList.toggle('abierto',!!modo);
   $('puntos').replaceChildren();$('hoja').scrollTop=0;
   if(modo==='guia'){paso=inicio;sistema=guia[paso]}

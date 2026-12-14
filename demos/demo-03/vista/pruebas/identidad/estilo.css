@@ -78,9 +78,6 @@ select{max-width:100%;color:var(--tinta);background:var(--fondo);width:100%;min-
 #nota strong{display:block;font-weight:540;color:var(--tinta);margin-bottom:4px}
 .piePanel{border-top:1px solid var(--linea);font-size:14px}
 .piePanel button:last-child{font-weight:550}
-#pasos{display:flex;gap:4px}
-#pasos i{height:3px;flex:1;background:var(--linea)}
-#pasos i.actual{background:var(--tinta)}
 @media(max-width:970px){#datos dl:nth-child(3){display:none}#acciones button{padding:0 14px;font-size:14px}}
 @media(max-width:760px){
 header{flex-wrap:wrap;height:91px;min-height:0;padding-top:5px}
