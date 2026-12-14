@@ -6,6 +6,7 @@ Dos partes en la misma carpeta:
 
 - **La simulación:** el módulo Go `gwd/motor` (`go.mod` aquí). Cada demo lo trae con `replace gwd/motor => ../../../motor`.
 - **La vista:** `vista/` (de `visual`): `cielo.js`, `nubes.js`, `cortina.js`, `rumbos.js`. Go no la mira; la sirve `gwd`. Las vistas de los demos la importan como `/motor/vista/...`.
+- **three.js:** `vista/three/` es una copia sin modificar de los archivos de three 0.187.0 que usan las vistas, tomados de `landing/node_modules/three` (`build/` y `examples/jsm/`), con su `LICENSE` (A-0011 punto 3, v-0010). La misma versión exacta que la landing: si una sube, suben las dos. `gwd` y `juntar.sh` dejan salir solo esos archivos.
 
 ## Qué hay
 

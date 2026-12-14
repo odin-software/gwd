@@ -138,7 +138,12 @@ func Nuevo(fsys fs.FS, op Opciones) (*Servidor, error) {
 		mux.Handle("/mundos/"+l.Nombre+"/", http.HandlerFunc(s.mundos))
 	}
 	mux.Handle("/motor/vista/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		s.deVista(w, r, rutaMotorVista, strings.TrimPrefix(r.URL.Path, "/motor/vista/"))
+		nombre := strings.TrimPrefix(r.URL.Path, "/motor/vista/")
+		if strings.HasPrefix(nombre, "three/") {
+			s.deThree(w, r, nombre)
+			return
+		}
+		s.deVista(w, r, rutaMotorVista, nombre)
 	}))
 	if op.Local {
 		mux.HandleFunc("GET /__gwd/recarga", s.recarga)
@@ -311,6 +316,28 @@ func (s *Servidor) deVista(w http.ResponseWriter, r *http.Request, carpeta, nomb
 		}
 	}
 	s.archivo(w, r, carpeta+"/"+nombre)
+}
+
+// De motor/vista/three/ (three.js 0.187, A-0011 punto 3) salen solo estos archivos, tal cual.
+var deThreeJS = map[string]bool{
+	"three/three.module.js":              true,
+	"three/three.core.js":                true,
+	"three/controls/OrbitControls.js":    true,
+	"three/geometries/ConvexGeometry.js": true,
+	"three/math/ConvexHull.js":           true,
+	"three/utils/BufferGeometryUtils.js": true,
+	"three/LICENSE":                      true,
+}
+
+func (s *Servidor) deThree(w http.ResponseWriter, r *http.Request, nombre string) {
+	if !deThreeJS[nombre] {
+		http.NotFound(w, r)
+		return
+	}
+	if nombre == "three/LICENSE" {
+		w.Header().Set("Content-Type", "text/plain; charset=utf-8")
+	}
+	s.archivo(w, r, rutaMotorVista+"/"+nombre)
 }
 
 const sinVista = `<!doctype html><html lang="es"><head><meta charset="utf-8"><title>GWD</title></head>` +
