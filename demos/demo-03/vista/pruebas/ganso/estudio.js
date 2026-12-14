@@ -3,7 +3,7 @@ import {ganso} from '../../ganso.js';
 const escena=new T.Scene(),cam=new T.OrthographicCamera(-1,1,1,-1,.01,30);
 const render=new T.WebGLRenderer({antialias:true});
 render.shadowMap.enabled=true;
-render.shadowMap.type=T.PCFSoftShadowMap;
+render.shadowMap.type=T.PCFShadowMap;
 document.body.append(render.domElement);
 const params=new URLSearchParams(location.search);
 const modelo=ganso();

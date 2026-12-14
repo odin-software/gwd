@@ -23,7 +23,7 @@ const lugar = await (await fetch(`${base}/lugar.json`)).json();
 const render = new THREE.WebGLRenderer({ canvas: $('lienzo'), antialias: true });
 render.setPixelRatio(Math.min(devicePixelRatio, 2));
 render.shadowMap.enabled = true;
-render.shadowMap.type = THREE.PCFSoftShadowMap;
+render.shadowMap.type = THREE.PCFShadowMap;
 render.toneMapping = THREE.ACESFilmicToneMapping;
 render.toneMappingExposure = 1.2;
 

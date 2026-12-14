@@ -80,6 +80,10 @@ export function ribera({escena, altura, distancia, campo, tiempo, vientoAire={va
   }
   const g=new T.BufferGeometry();
   g.setAttribute('position',new T.Float32BufferAttribute(p,3));
+  // Igual que el pastizal, la franja de la orilla se ilumina como una cubierta.
+  const arriba=new T.Int8BufferAttribute(new Int8Array(p.length),3,true);
+  for(let i=0;i<arriba.count;i++)arriba.setY(i,1);
+  g.setAttribute('normal',arriba);
   g.setAttribute('color',new T.Float32BufferAttribute(tonos,3));
   g.setAttribute('brisa',new T.Float32BufferAttribute(viento,1));
   g.setIndex(indices);
@@ -87,8 +91,7 @@ export function ribera({escena, altura, distancia, campo, tiempo, vientoAire={va
   mat.onBeforeCompile=sh=>{
     sh.uniforms.t=tiempo;sh.uniforms.aire=vientoAire;
     sh.vertexShader='uniform vec2 aire; uniform float t; attribute float brisa;\n'+sh.vertexShader
-      .replace('#include <begin_vertex>', 'vec3 transformed=position; transformed.xz+=aire*brisa*(.52+sin(position.x*1.6+position.z-t*1.5)+0.35*sin(position.z*3.1-t*2.4));')
-      .replace('#include <defaultnormal_vertex>', '#include <defaultnormal_vertex>\n transformedNormal=normalMatrix*vec3(0.,1.,0.);');
+      .replace('#include <begin_vertex>', 'vec3 transformed=position; transformed.xz+=aire*brisa*(.52+sin(position.x*1.6+position.z-t*1.5)+0.35*sin(position.z*3.1-t*2.4));');
     sh.fragmentShader=sh.fragmentShader.replace('#include <normal_fragment_begin>', '#include <normal_fragment_begin>\n normal*=faceDirection;');
   };
   if(reservas){

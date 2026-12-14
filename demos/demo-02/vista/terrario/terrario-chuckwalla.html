@@ -769,7 +769,7 @@ const ARENA = 0.1; // el sustrato: se ve de canto contra el vidrio
 const render = new THREE.WebGLRenderer({ antialias: true });
 render.setClearColor(0x000000, 1);
 render.shadowMap.enabled = true;
-render.shadowMap.type = THREE.PCFSoftShadowMap;
+render.shadowMap.type = THREE.PCFShadowMap;
 render.autoClear = false;
 document.body.appendChild(render.domElement);
 const escena = new THREE.Scene();

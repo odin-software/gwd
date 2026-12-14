@@ -46,7 +46,7 @@ const lienzo = document.getElementById('lienzo');
 const render = new THREE.WebGLRenderer({ canvas: lienzo, antialias: true });
 render.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 render.shadowMap.enabled = true;
-render.shadowMap.type = THREE.PCFSoftShadowMap;
+render.shadowMap.type = THREE.PCFShadowMap;
 
 const camara = new THREE.PerspectiveCamera(40, 16 / 9, 0.2, 20000);
 camara.position.copy(CAMARA);
