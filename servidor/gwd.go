@@ -6,6 +6,7 @@ package servidor
 
 import (
 	"bytes"
+	"encoding/json"
 	"fmt"
 	"io/fs"
 	"log"
@@ -128,9 +129,10 @@ func Nuevo(fsys fs.FS, op Opciones) (*Servidor, error) {
 
 	mux := http.NewServeMux()
 	mux.Handle("/", http.HandlerFunc(s.landing))
-	mux.Handle("/demos/demo-1/", s.demo("/demos/demo-1/", rutaVista1, d1, extraDe(rutaVista1, rutaLugar1)))
-	mux.Handle("/demos/demo-2/", s.demo("/demos/demo-2/", rutaVista2, d2, extraDe(rutaVista2, rutaLugar2)))
-	mux.Handle("/demos/demo-3/", s.demo("/demos/demo-3/", rutaVista3, d3, extraDe(rutaVista3, rutaLugar3)))
+	// Solo el Demo 1 sirve días enteros (A-0011, punto 2).
+	mux.Handle("/demos/demo-1/", s.demo("/demos/demo-1/", rutaVista1, d1, extraDe(rutaVista1, rutaLugar1), true))
+	mux.Handle("/demos/demo-2/", s.demo("/demos/demo-2/", rutaVista2, d2, extraDe(rutaVista2, rutaLugar2), false))
+	mux.Handle("/demos/demo-3/", s.demo("/demos/demo-3/", rutaVista3, d3, extraDe(rutaVista3, rutaLugar3), false))
 	// La visita (A-0010): el catálogo y la lectura de cada lugar. El mux manda /mundos y
 	// /mundos/<lugar> sin barra a su ruta con barra (301), como /demos/demo-N.
 	mux.Handle("/mundos/", http.HandlerFunc(s.mundos))
@@ -215,13 +217,41 @@ var lugares = []Lugar{
 	{"fogg-dam", "demo-3"},
 }
 
-// mundos sirve la visita: /mundos/ es el catálogo y /mundos/<lugar>/ la lectura, una sola página
-// para todos los lugares (saca el lugar de su dirección). Nada más bajo /mundos/: ni
-// /mundos/lectura/, ni un lugar inventado, ni subcarpetas.
+// lugaresJSON es la lista de lugares que sirve /mundos/lugares.json (A-0011, punto 4), en el
+// orden de lugares: [{"lugar":"santo-domingo","demo":1},...]. Las páginas de la visita la leen y
+// no la repiten.
+var lugaresJSON = func() []byte {
+	type uno struct {
+		Lugar string `json:"lugar"`
+		Demo  int    `json:"demo"`
+	}
+	lista := []uno{}
+	for _, l := range lugares {
+		n, err := strconv.Atoi(strings.TrimPrefix(l.Demo, "demo-"))
+		if err != nil {
+			panic("lugares: " + l.Demo + " no es demo-N")
+		}
+		lista = append(lista, uno{l.Nombre, n})
+	}
+	b, err := json.Marshal(lista)
+	if err != nil {
+		panic(err)
+	}
+	return b
+}()
+
+// mundos sirve la visita: /mundos/ es el catálogo, /mundos/<lugar>/ la lectura, una sola página
+// para todos los lugares (saca el lugar de su dirección), y /mundos/lugares.json la lista de
+// lugares. Nada más bajo /mundos/: ni /mundos/lectura/, ni un lugar inventado, ni subcarpetas.
 func (s *Servidor) mundos(w http.ResponseWriter, r *http.Request) {
 	p := r.URL.Path
 	if p == "/mundos/" {
 		s.archivo(w, r, rutaLanding+"/mundos/index.html")
+		return
+	}
+	if p == "/mundos/lugares.json" {
+		w.Header().Set("Content-Type", "application/json")
+		s.contenido(w, r, "lugares.json", lugaresJSON)
 		return
 	}
 	for _, l := range lugares {
@@ -248,8 +278,8 @@ func extraDe(vista, lugar string) map[string]string {
 var deLanding = regexp.MustCompile(`^[A-Za-z0-9][A-Za-z0-9._-]*\.(js|css|woff2?|svg|png|jpe?g|webp|avif|ico)$`)
 
 // demo atiende un demo bajo su prefijo: su vista (index.html, .js, .css), los archivos extra que
-// se le den y, lo que no tiene extensión, sus datos (estado, flujo, dia...).
-func (s *Servidor) demo(prefijo, vista string, datos http.Handler, extra map[string]string) http.Handler {
+// se le den y, lo que no tiene extensión, sus datos (estado, flujo y, si dias, dia...).
+func (s *Servidor) demo(prefijo, vista string, datos http.Handler, extra map[string]string, dias bool) http.Handler {
 	datos = http.StripPrefix(strings.TrimSuffix(prefijo, "/"), datos)
 	// Un día entero a la vez por demo: dos a la vez se estorban (cada uno le cambia al mundo el
 	// momento que tiene repasado) y en el Demo 2 cuatro juntos tardan 12 s en vez de 0,3.
@@ -264,11 +294,12 @@ func (s *Servidor) demo(prefijo, vista string, datos http.Handler, extra map[str
 			s.deVista(w, r, vista, nombre)
 			return
 		}
-		if !s.op.Local && strings.HasPrefix(nombre, "dia") && pasoChico(r) {
+		esDia := dias && strings.HasPrefix(nombre, "dia")
+		if !s.op.Local && esDia && pasoChico(r) {
 			taller.ErrorJSON(w, http.StatusBadRequest, fmt.Sprintf("en público, paso va de %d a 60 minutos", PasoMinimo))
 			return
 		}
-		if strings.HasPrefix(nombre, "dia") {
+		if esDia {
 			unDia.Lock()
 			defer unDia.Unlock()
 		}
@@ -353,6 +384,17 @@ func (s *Servidor) archivo(w http.ResponseWriter, r *http.Request, ruta string) 
 	b, err := fs.ReadFile(s.fsys, ruta)
 	if err != nil {
 		http.NotFound(w, r)
+		return
+	}
+	s.contenido(w, r, ruta, b)
+}
+
+// contenido sirve b como si fuera el archivo ruta, con la caché que le toca. A los HTML, con
+// -local, les agrega GWD_LOCAL y la recarga.
+func (s *Servidor) contenido(w http.ResponseWriter, r *http.Request, ruta string, b []byte) {
+	if r.Method != http.MethodGet && r.Method != http.MethodHead {
+		w.Header().Set("Allow", "GET, HEAD")
+		http.Error(w, "solo GET", http.StatusMethodNotAllowed)
 		return
 	}
 	switch {

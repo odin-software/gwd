@@ -53,9 +53,9 @@ curl http://127.0.0.1:8120/demos/demo-2/estado
 
 ### Un día entero en CSV
 
-`paso` en minutos, de 1 a 60. Dan cualquier fecha, y las cuatro salen llenas todo el año.
+Desde a-0018, `gwd` ya no sirve estas rutas (su vista lee del flujo): el código que las escribe (`Series` en `servidor/`) se queda para las herramientas. `paso` en minutos, de 1 a 60. Dan cualquier fecha, y las cuatro salen llenas todo el año.
 
-| Ruta | Columnas |
+| Serie | Columnas |
 |---|---|
 | `/dia?fecha=2026-06-15&paso=10` | `momento,sol_altura,sol_rumbo,lluvia,nubes,temperatura,viento_fuerza,viento_rumbo,rayos` |
 | `/dia-cerca?fecha=…` | `momento,rumbo,distancia,fuerza` |

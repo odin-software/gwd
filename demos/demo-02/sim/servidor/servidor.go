@@ -1,26 +1,23 @@
-// Package servidor deja ver el mundo del Demo 2 por HTTP: los datos del contrato (versión 2), un
-// flujo que los empuja, las órdenes del taller (solo en local) y un día entero en CSV. Es el mismo
-// trato que el servidor del Demo 1 (mismas rutas), con los datos de este contrato. gwd
-// (servidor/ en la raíz) lo monta en /demos/demo-2/ y pone la guardia y los archivos de la vista.
-// El demo corre todo el año (D-0034). Ver LEEME.md.
+// Package servidor deja ver el mundo del Demo 2 por HTTP con el servidor del motor
+// (motor/servir): los datos del contrato (versión 2), un flujo que los empuja y las órdenes del
+// taller (solo en local). gwd (servidor/ en la raíz) lo monta en /demos/demo-2/ y pone la guardia
+// y los archivos de la vista. El demo corre todo el año (D-0034). Ver LEEME.md.
+//
+// gwd ya no sirve días enteros del Demo 2: su vista lee del flujo (A-0011, punto 2). Los días en
+// CSV (Series) se quedan para las herramientas de la simulación.
 package servidor
 
 import (
-	"encoding/json"
 	"fmt"
-	"io"
 	"math"
-	"mime"
-	"net/http"
-	"strconv"
 	"strings"
-	"sync"
 	"time"
 
 	"gwd/demo-02/sim/armar"
 	"gwd/motor/clima"
 	"gwd/motor/comun"
 	"gwd/motor/nombres"
+	"gwd/motor/servir"
 	"gwd/motor/taller"
 )
 
@@ -30,35 +27,15 @@ type Reloj = taller.Reloj
 // NuevoReloj arranca a la hora real, a ritmo 1.
 func NuevoReloj(ahora func() time.Time) *Reloj { return taller.NuevoReloj(ahora) }
 
-// Servidor atiende la vista.
-type Servidor struct {
-	mundo *armar.Mundo
-	reloj *Reloj
+// Servidor atiende la vista: el del motor, con los datos de este contrato.
+type Servidor = servir.Servidor[Datos]
 
-	mu     sync.Mutex
-	avisos map[chan struct{}]bool
-}
+// Respuesta es lo que dan /estado, /flujo y /orden.
+type Respuesta = servir.Respuesta[Datos]
 
 // Nuevo arma el servidor.
 func Nuevo(m *armar.Mundo, r *Reloj) *Servidor {
-	return &Servidor{mundo: m, reloj: r, avisos: map[chan struct{}]bool{}}
-}
-
-// Manejador da las rutas de los datos. POST /orden existe solo con conOrden (gwd -local); sin
-// él, esa ruta da 404.
-func (s *Servidor) Manejador(conOrden bool) http.Handler {
-	mux := http.NewServeMux()
-	mux.HandleFunc("GET /estado", s.estado)
-	mux.HandleFunc("GET /flujo", s.flujo)
-	if conOrden {
-		mux.HandleFunc("POST /orden", s.orden)
-		mux.HandleFunc("OPTIONS /orden", func(w http.ResponseWriter, r *http.Request) { w.WriteHeader(http.StatusNoContent) })
-	}
-	// Un día entero: /dia, /dia-cerca, /dia-cosas y /dia-entes.
-	for _, se := range Series {
-		mux.HandleFunc("GET /"+se.Nombre, s.diaCSV(se))
-	}
-	return mux
+	return servir.Nuevo(m.En, m.Tiempo.Zona(), r, func(p *comun.Pizarra) Datos { return DatosDe(m, p) })
 }
 
 // ---- Lo que viaja -----------------------------------------------------------------------
@@ -105,20 +82,6 @@ type Ente struct {
 	Ante   string  `json:"ante"`
 	Calor  float64 `json:"calor"`
 	Manda  string  `json:"manda"`
-}
-
-// RelojJSON dice cómo está el reloj del taller.
-type RelojJSON struct {
-	Pausado       bool    `json:"pausado"`
-	Ritmo         float64 `json:"ritmo"`
-	MomentoExacto string  `json:"momento_exacto"`
-	InstanteMs    int64   `json:"instante_ms"`
-}
-
-// Respuesta es lo que dan /estado, /flujo y /orden.
-type Respuesta struct {
-	Datos Datos     `json:"datos"`
-	Reloj RelojJSON `json:"reloj"`
 }
 
 var potencias = [...]float64{1, 10, 100, 1000, 10000}
@@ -186,152 +149,17 @@ func DatosDe(m *armar.Mundo, p *comun.Pizarra) Datos {
 	return d
 }
 
-func (s *Servidor) respuesta() Respuesta {
-	inst, ritmo, pausado := s.reloj.Estado()
-	p := s.mundo.En(inst)
-	return Respuesta{
-		Datos: DatosDe(s.mundo, p),
-		Reloj: RelojJSON{
-			Pausado: pausado, Ritmo: ritmo, InstanteMs: inst,
-			MomentoExacto: p.Momento.Format("2006-01-02T15:04:05.000"),
-		},
-	}
-}
-
-// ---- Rutas -------------------------------------------------------------------------------
-
-func (s *Servidor) estado(w http.ResponseWriter, r *http.Request) {
-	taller.EscribirJSON(w, http.StatusOK, s.respuesta())
-}
-
-// flujo empuja la respuesta cada tanto (Server-Sent Events), y enseguida después de cada orden.
-func (s *Servidor) flujo(w http.ResponseWriter, r *http.Request) {
-	fl, ok := w.(http.Flusher)
-	if !ok {
-		taller.ErrorJSON(w, http.StatusInternalServerError, "este servidor no puede empujar")
-		return
-	}
-	cada := 1000
-	if c := r.URL.Query().Get("cada"); c != "" {
-		n, err := strconv.Atoi(c)
-		if err != nil || n < 100 || n > 60000 {
-			taller.ErrorJSON(w, http.StatusBadRequest, "cada va en milisegundos, de 100 a 60000")
-			return
-		}
-		cada = n
-	}
-	w.Header().Set("Content-Type", "text/event-stream")
-	w.Header().Set("Cache-Control", "no-store")
-	w.Header().Set("Connection", "keep-alive")
-
-	aviso := make(chan struct{}, 1)
-	s.mu.Lock()
-	s.avisos[aviso] = true
-	s.mu.Unlock()
-	defer func() {
-		s.mu.Lock()
-		delete(s.avisos, aviso)
-		s.mu.Unlock()
-	}()
-
-	t := time.NewTicker(time.Duration(cada) * time.Millisecond)
-	defer t.Stop()
-	for {
-		b, _ := json.Marshal(s.respuesta())
-		if _, err := fmt.Fprintf(w, "data: %s\n\n", b); err != nil {
-			return
-		}
-		fl.Flush()
-		select {
-		case <-r.Context().Done():
-			return
-		case <-t.C:
-		case <-aviso:
-		}
-	}
-}
-
-func (s *Servidor) avisar() {
-	s.mu.Lock()
-	defer s.mu.Unlock()
-	for c := range s.avisos {
-		select {
-		case c <- struct{}{}:
-		default:
-		}
-	}
-}
-
-// Orden es lo que manda la vista a /orden.
-type Orden struct {
-	Orden   string  `json:"orden"`
-	Valor   float64 `json:"valor,omitempty"`
-	Momento string  `json:"momento,omitempty"`
-}
-
-func (s *Servidor) orden(w http.ResponseWriter, r *http.Request) {
-	if tipo, _, err := mime.ParseMediaType(r.Header.Get("Content-Type")); err != nil || tipo != "application/json" {
-		taller.ErrorJSON(w, http.StatusUnsupportedMediaType, "la orden va en JSON, con Content-Type: application/json")
-		return
-	}
-	var o Orden
-	d := json.NewDecoder(http.MaxBytesReader(w, r.Body, 4096))
-	d.DisallowUnknownFields()
-	if err := d.Decode(&o); err != nil {
-		taller.ErrorJSON(w, http.StatusBadRequest, "la orden no se entiende: "+err.Error())
-		return
-	}
-	if _, err := d.Token(); err != io.EOF {
-		taller.ErrorJSON(w, http.StatusBadRequest, "después de la orden no va nada más")
-		return
-	}
-	switch o.Orden {
-	case "pausar":
-		s.reloj.Pausar()
-	case "seguir":
-		s.reloj.Seguir()
-	case "ritmo":
-		if err := s.reloj.Ritmo(o.Valor); err != nil {
-			taller.ErrorJSON(w, http.StatusBadRequest, err.Error())
-			return
-		}
-	case "ir_a":
-		t, err := s.leerMomento(o.Momento)
-		if err != nil {
-			taller.ErrorJSON(w, http.StatusBadRequest, err.Error())
-			return
-		}
-		s.reloj.IrA(t.UnixMilli())
-	default:
-		taller.ErrorJSON(w, http.StatusBadRequest, "órdenes que hay: pausar, seguir, ritmo, ir_a")
-		return
-	}
-	s.avisar()
-	taller.EscribirJSON(w, http.StatusOK, s.respuesta())
-}
-
-// leerMomento lee una fecha y hora del lugar: "2026-08-15T15:40", con segundos o sin hora.
-func (s *Servidor) leerMomento(texto string) (time.Time, error) {
-	zona := s.mundo.Tiempo.Zona()
-	for _, f := range []string{"2006-01-02T15:04", "2006-01-02T15:04:05", "2006-01-02"} {
-		if t, err := time.ParseInLocation(f, strings.TrimSpace(texto), zona); err == nil {
-			return t, nil
-		}
-	}
-	return time.Time{}, fmt.Errorf("momento debe ser como 2026-08-15T15:40")
-}
-
 // ---- Un día entero en CSV ---------------------------------------------------------------
 
-// Serie es una de las rutas de un día entero: su nombre (el de la ruta, sin la barra), su
-// cabeza y cómo se escriben las filas de un momento. Todas salen todo el año.
+// Serie es uno de los días enteros en CSV: su nombre (el de la ruta que gwd servía hasta
+// a-0018), su cabeza y cómo se escriben las filas de un momento. Todas salen todo el año.
 type Serie struct {
 	Nombre string
 	cabeza string
 	fila   func(b *strings.Builder, d Datos)
 }
 
-// Series son las rutas de un día entero, en este orden: dia, dia-cerca, dia-cosas, dia-entes.
+// Series son los días enteros, en este orden: dia, dia-cerca, dia-cosas, dia-entes.
 var Series = []Serie{
 	{"dia", "momento,sol_altura,sol_rumbo,luna_altura,luna_rumbo,luna_iluminada,lluvia,nubes,temperatura,viento_fuerza,viento_rumbo,rayos\n", func(b *strings.Builder, d Datos) {
 		fmt.Fprintf(b, "%s,%g,%g,%g,%g,%g,%g,%g,%g,%g,%g,%s\n", d.Momento, d.SolAltura, d.SolRumbo, d.LunaAltura, d.LunaRumbo, d.LunaIluminada, d.Lluvia,
@@ -363,31 +191,4 @@ func (se Serie) CSV(m *armar.Mundo, inicio time.Time, paso int) string {
 		se.fila(&b, DatosDe(m, m.En(inicio.Add(time.Duration(minuto)*time.Minute).UnixMilli())))
 	}
 	return b.String()
-}
-
-// diaCSV da un día entero de la serie (?fecha=AAAA-MM-DD&paso=minutos) como CSV.
-func (s *Servidor) diaCSV(se Serie) http.HandlerFunc {
-	return func(w http.ResponseWriter, r *http.Request) {
-		q := r.URL.Query()
-		f := q.Get("fecha")
-		if f == "" {
-			taller.ErrorJSON(w, http.StatusBadRequest, "falta fecha=AAAA-MM-DD")
-			return
-		}
-		inicio, err := time.ParseInLocation("2006-01-02", f, s.mundo.Tiempo.Zona())
-		if err != nil {
-			taller.ErrorJSON(w, http.StatusBadRequest, "fecha debe ser como 2026-08-15")
-			return
-		}
-		paso := 10
-		if p := q.Get("paso"); p != "" {
-			paso, err = strconv.Atoi(p)
-			if err != nil || paso < 1 || paso > 60 {
-				taller.ErrorJSON(w, http.StatusBadRequest, "paso va en minutos, de 1 a 60")
-				return
-			}
-		}
-		w.Header().Set("Content-Type", "text/csv; charset=utf-8")
-		_, _ = w.Write([]byte(se.CSV(s.mundo, inicio, paso)))
-	}
 }

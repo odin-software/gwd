@@ -1,7 +1,6 @@
 // Package taller es lo que comparten los demos y gwd y no es de ningún contrato: el reloj del
 // taller, dónde se escucha (D-0018), la guardia de Host y Origin y no dejar subir de carpeta
-// (v-0004). Las rutas de los datos son de cada demo, en su paquete servidor; los archivos los sirve
-// gwd (servidor/).
+// (v-0004). Las rutas de los datos son de motor/servir; los archivos los sirve gwd (servidor/).
 package taller
 
 import (

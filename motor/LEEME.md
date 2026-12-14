@@ -25,6 +25,7 @@ Dos partes en la misma carpeta:
 | `lugar` | Lee el archivo del lugar (cosas, dónde están, qué les tapa el sol, cuántos caben; si las trae, la clase de cada cosa y el área de cada mata). |
 | `azar`, `cuentas` | Sorteos que dependen solo de una llave, y cuentas que dan lo mismo en arm64 y amd64. |
 | `mundo` | `Mundo` corre los sistemas en orden; `Vivo` (memoria.go) es un mundo con memoria (A-0009): nace, da pasos, da su `Memoria` y la `Recuerda` por nombre; `Config` es el archivo de un mundo; `LeerJSON` (y `LeerJSONDe`, desde un `fs.FS`) lee sin aceptar nombres desconocidos. Qué sistemas lleva cada mundo lo decide el `armar` de cada demo. |
+| `servir` | El servidor de demo (a-0018): `estado`, `flujo`, `orden` (solo en local), el reloj y el dueño que avanza un mundo con memoria. No conoce a ningún demo: cada uno le da su `DatosDe` y sus rutas propias. La memoria sale y entra en bytes; el archivo es de `gwd`. |
 | `taller` | Lo que comparten los demos y `gwd` y no es de ningún contrato: el reloj del taller, dónde se escucha (solo 127.0.0.1 o Tailscale, D-0018), la guardia de Host y Origin, y no dejar subir de carpeta (v-0004). |
 
 ## Las reglas

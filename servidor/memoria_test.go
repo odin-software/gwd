@@ -10,7 +10,7 @@ import (
 	"testing"
 	"testing/fstest"
 
-	demo3 "gwd/demo-03/sim/servidor"
+	"gwd/motor/servir"
 )
 
 // A-0009, punto 2 (a-0014): una memoria dañada hace que ese mundo no arranque, y el archivo queda
@@ -131,7 +131,7 @@ func nacimientoDe(t *testing.T, ruta string) string {
 	if err != nil {
 		t.Fatal(err)
 	}
-	a, err := demo3.LeerArchivo(b)
+	a, err := servir.LeerArchivo(b)
 	if err != nil {
 		t.Fatal(err)
 	}
