@@ -2,7 +2,7 @@
 
 Los tres sistemas del Demo 1 (tiempo, clima y mojarse) corriendo como servidor en Go, según el encargo m-0005. Deja los datos del contrato, versión 3 (`vault/demos/demo-01-contrato.md`), y atiende las órdenes del taller.
 
-Desde a-0001 (A-0002, 2026-12-09) los sistemas viven en el motor (`motor/`, módulo `gwd/motor`; ver `motor/LEEME.md`). Aquí queda solo la composición del Demo 1: qué sistemas lleva (`armar/`), los números de su mundo (`config/`), su servidor con las rutas de su contrato, sus pruebas con Santo Domingo y sus comandos. `go.mod` trae el motor con `replace gwd/motor => ../../../motor`; no importa ningún otro demo.
+Desde a-0001 (A-0002, 2026-12-09) los sistemas viven en el motor (`motor/`, módulo `gwd/motor`; ver `motor/LEEME.md`). Aquí queda solo la composición del Demo 1: los números de su mundo y qué sistemas lleva (`config/`, con `demo.json`; lo arma `motor/armar`, A-0012), su servidor con las rutas de su contrato, sus pruebas con Santo Domingo y sus comandos. `go.mod` trae el motor con `replace gwd/motor => ../../../motor`; no importa ningún otro demo.
 
 ## Levantarla
 
@@ -84,7 +84,7 @@ La orden tiene que ir con `Content-Type: application/json` (si no, 415) y sin na
 
 | Carpeta | Qué es |
 |---|---|
-| `armar/` | Junta los sistemas del Demo 1 en orden (tiempo, clima y mojarse para cada cosa) y lee la configuración (`armar.Cargar`; `armar.CargarDe` lee de lo que `gwd` lleva dentro). Sus pruebas: saltar contra llegar, el mundo inventado, errores de configuración y las huellas de enero y agosto. |
+| `pruebas/mundo/` | El mundo del Demo 1 armado desde `config/demo.json` (tiempo, clima y mojarse, por `motor/armar`): saltar contra llegar, el mundo inventado, errores de configuración y las huellas de enero y agosto. |
 | `servidor/` | Las rutas y los datos del contrato del Demo 1, como paquete que `gwd` monta en `/demos/demo-1/`. El reloj viene de `motor/taller`. |
 | `pruebas/clima/`, `pruebas/mojarse/` | Las comprobaciones de las notas de reglas con los números de Santo Domingo y el lugar que se moja. Solo pruebas: el código del clima y de mojarse está en el motor. |
 | `cmd/medir` | Corre muchos años y pone lo simulado al lado de lo medido en Santo Domingo. Cuenta con `motor/clima/medida`. |

@@ -18,9 +18,9 @@ import (
 	"sort"
 	"time"
 
-	"gwd/demo-02/sim/armar"
 	"gwd/demo-02/sim/medida"
 	"gwd/demo-02/sim/servidor"
+	"gwd/motor/armar"
 )
 
 func main() {

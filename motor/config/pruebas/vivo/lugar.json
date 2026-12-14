@@ -1,0 +1,9 @@
+{
+ "cosas": [
+  {"nombre": "prado-del-rio", "clase": "mata", "junto_al_agua": true, "area": 40, "caben": 2, "posicion": [0, 0, 0], "mira": 0, "inclinacion": 0, "tapa": []},
+  {"nombre": "prado-alto", "clase": "mata", "area": 80, "caben": 3, "posicion": [20, 5, 0], "mira": 0, "inclinacion": 0, "tapa": []},
+  {"nombre": "prado-bajo", "clase": "mata", "area": 60, "caben": 3, "posicion": [-15, 10, 0], "mira": 0, "inclinacion": 0, "tapa": []},
+  {"nombre": "seto", "clase": "sombra", "caben": 4, "posicion": [5, -12, 0], "mira": 0, "inclinacion": 0, "tapa": [{"desde": 0, "hasta": 360, "altura": 90}]},
+  {"nombre": "madriguera", "clase": "resguardo", "caben": 4, "posicion": [-8, -20, 0], "mira": 0, "inclinacion": 0, "tapa": [{"desde": 0, "hasta": 360, "altura": 90}]}
+ ]
+}

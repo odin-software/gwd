@@ -32,12 +32,15 @@ type Servidor struct {
 	mundo *mundo.Mundo
 }
 
-// Nuevo arma el servidor.
-func Nuevo(m *mundo.Mundo, r *Reloj) *Servidor {
+// Nuevo arma el servidor. El mundo tiene que llevar el sistema de tiempo (la hora del lugar).
+func Nuevo(m *mundo.Mundo, r *Reloj) (*Servidor, error) {
+	if m.Tiempo == nil {
+		return nil, fmt.Errorf("el mundo %s no lleva el sistema de tiempo", m.Nombre)
+	}
 	s := &Servidor{Servidor: servir.Nuevo(m.En, m.Tiempo.Zona(), r, DatosDe), mundo: m}
 	s.Ruta("GET /dia", s.dia)
 	s.Ruta("GET /dia-cerca", s.diaCerca)
-	return s
+	return s, nil
 }
 
 // Respuesta es lo que dan /estado, /flujo y /orden.

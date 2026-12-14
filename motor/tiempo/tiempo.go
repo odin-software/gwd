@@ -43,8 +43,13 @@ func Nuevo(cfg Config) (*Sistema, error) {
 	if err := cfg.Validar(); err != nil {
 		return nil, err
 	}
-	seg := int(math.Round(cfg.HorasRespectoAUTC * 3600))
-	return &Sistema{cfg: cfg, zona: time.FixedZone("local", seg)}, nil
+	return &Sistema{cfg: cfg, zona: cfg.Zona()}, nil
+}
+
+// Zona es la hora del lugar que dicen los números (la misma que da el sistema).
+func (c Config) Zona() *time.Location {
+	seg := int(math.Round(c.HorasRespectoAUTC * 3600))
+	return time.FixedZone("local", seg)
 }
 
 func (s *Sistema) Nombre() string { return "tiempo" }

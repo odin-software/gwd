@@ -9,18 +9,23 @@ import (
 	"testing"
 	"time"
 
-	"gwd/demo-01/sim/armar"
+	"gwd/motor/armar"
 	"gwd/motor/clima"
 	"gwd/motor/comun"
 	"gwd/motor/mundo"
 	"gwd/motor/tiempo"
 )
 
-// El mundo inventado y el charco son los mundos de prueba del motor.
-const (
-	rutaInventado = "../../../../motor/config/pruebas/inventado.json"
-	rutaCharco    = "../../../../motor/config/pruebas/charco.json"
-)
+// inventado arma el mundo inventado con un charco, los mundos de prueba del motor.
+func inventado(t *testing.T) *mundo.Mundo {
+	t.Helper()
+	m, err := armar.Armar(nil, "../../../../motor/config/pruebas", armar.Demo{Mundo: "inventado.json",
+		Sistemas: []armar.Pieza{{Sistema: "tiempo"}, {Sistema: "clima"}, {Sistema: "mojarse", Config: "charco.json"}}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	return m.Mundo
+}
 
 // banco arma un servidor con el mundo inventado y un reloj que solo avanza cuando el test lo
 // mueve.
@@ -33,13 +38,14 @@ type banco struct {
 
 func nuevoBanco(t *testing.T) *banco {
 	t.Helper()
-	m, err := armar.Cargar(rutaInventado, rutaCharco)
+	m := inventado(t)
+	b := &banco{t: t, ahora: time.Date(2026, 8, 15, 18, 0, 0, 0, time.UTC)}
+	r := NuevoReloj(func() time.Time { return b.ahora })
+	srv, err := Nuevo(m, r)
 	if err != nil {
 		t.Fatal(err)
 	}
-	b := &banco{t: t, ahora: time.Date(2026, 8, 15, 18, 0, 0, 0, time.UTC)}
-	r := NuevoReloj(func() time.Time { return b.ahora })
-	b.srv = Nuevo(m, r)
+	b.srv = srv
 	b.h = b.srv.Manejador(true)
 	return b
 }
@@ -146,11 +152,12 @@ func TestOrdenesMalas(t *testing.T) {
 
 // Sin conOrden (gwd sin -local) /orden no existe: 404, no 403.
 func TestSinOrden(t *testing.T) {
-	m, err := armar.Cargar(rutaInventado, rutaCharco)
+	m := inventado(t)
+	srv, err := Nuevo(m, NuevoReloj(time.Now))
 	if err != nil {
 		t.Fatal(err)
 	}
-	h := Nuevo(m, NuevoReloj(time.Now)).Manejador(false)
+	h := srv.Manejador(false)
 	for _, metodo := range []string{"POST", "OPTIONS"} {
 		r := httptest.NewRequest(metodo, "/orden", strings.NewReader(`{"orden":"pausar"}`))
 		r.Header.Set("Content-Type", "application/json")
@@ -302,7 +309,10 @@ func TestDiaConRayos(t *testing.T) {
 	}
 	m := mundo.Nuevo(cfg.Nombre, ti, c)
 	m.Tiempo, m.Clima = ti, c
-	srv := Nuevo(m, NuevoReloj(time.Now))
+	srv, err := Nuevo(m, NuevoReloj(time.Now))
+	if err != nil {
+		t.Fatal(err)
+	}
 	r := httptest.NewRequest("GET", "/dia?fecha=2026-07-20&paso=60", nil)
 	r.Host = "127.0.0.1:8124"
 	w := httptest.NewRecorder()
@@ -316,5 +326,12 @@ func TestDiaConRayos(t *testing.T) {
 		if r := c[len(c)-1]; len(c) != 13 || (r != "no" && r != "lejos" && r != "cerca") {
 			t.Fatalf("fila %q", f)
 		}
+	}
+}
+
+// Un mundo sin tiempo no arma servidor: da error, no un nil más tarde.
+func TestSinTiempo(t *testing.T) {
+	if _, err := Nuevo(mundo.Nuevo("sin tiempo"), NuevoReloj(time.Now)); err == nil {
+		t.Error("sin tiempo, Nuevo no dio error")
 	}
 }

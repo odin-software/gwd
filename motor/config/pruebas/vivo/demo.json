@@ -1,0 +1,16 @@
+{
+ "nota": "Un mundo vivo inventado, solo de archivos, para la prueba de motor/armar (A-0012). El clima es el del mundo inventado.",
+ "nacimiento": "prueba",
+ "mundo": "../inventado.json",
+ "lugar": "lugar.json",
+ "paso_minutos": 10,
+ "sistemas": [
+  {"sistema": "tiempo"},
+  {"sistema": "clima"},
+  {"sistema": "calor", "config": "calor.json"},
+  {"sistema": "mojarse", "config": "mojarse.json", "manera": "seguir", "por_cada": "mata"},
+  {"sistema": "crecer", "config": "crecer.json"},
+  {"sistema": "notar", "config": "entes.json", "manera": "seguir"},
+  {"sistema": "energia", "config": "entes.json"}
+ ]
+}

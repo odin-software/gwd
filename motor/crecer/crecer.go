@@ -63,7 +63,8 @@ type Mata struct {
 	Planta string `json:"planta"`
 }
 
-// Validar revisa los números contra el lugar: cada mata está en él y trae su área.
+// Validar revisa los números contra el lugar: cada mata de crecer es una cosa del lugar de
+// clase "mata", con su área, y cada mata del lugar dice de qué planta es.
 func (c *Config) Validar(l *lugar.Lugar) error {
 	if c.Mojado == "" {
 		return fmt.Errorf("crecer: falta el nombre del dato de mojado")
@@ -71,6 +72,16 @@ func (c *Config) Validar(l *lugar.Lugar) error {
 	area := map[string]float64{}
 	for _, k := range l.Cosas {
 		area[k.Nombre] = k.Area
+	}
+	for n := range c.Matas {
+		if i := l.Indice(n); i < 0 || l.Cosas[i].Clase != "mata" {
+			return fmt.Errorf("crecer: %s no es una mata del lugar", n)
+		}
+	}
+	for _, k := range l.Cosas {
+		if _, ok := c.Matas[k.Nombre]; k.Clase == "mata" && !ok {
+			return fmt.Errorf("crecer: la mata %s no dice de qué planta es", k.Nombre)
+		}
 	}
 	for n, p := range c.Plantas {
 		if p.TopeKgM2 <= 0 || p.CreceGM2Dia < 0 || p.ASecoDosTerciosDias < 0 || p.SecoSeGastaDosTerciosDias < 0 {

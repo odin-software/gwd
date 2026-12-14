@@ -11,13 +11,23 @@ import (
 	"testing"
 	"time"
 
-	"gwd/demo-01/sim/armar"
+	"gwd/motor/armar"
 	"gwd/motor/clima"
 	"gwd/motor/clima/medida"
 	"gwd/motor/mundo"
 )
 
 const rutaSD = "../../config/santo-domingo.json"
+
+// cargarSD arma el mundo de Santo Domingo con solo el tiempo y el clima.
+func cargarSD() (*mundo.Mundo, error) {
+	m, err := armar.Armar(nil, "../../config", armar.Demo{Mundo: "santo-domingo.json",
+		Sistemas: []armar.Pieza{{Sistema: "tiempo"}, {Sistema: "clima"}}})
+	if err != nil {
+		return nil, err
+	}
+	return m.Mundo, nil
+}
 
 var (
 	unaVez     sync.Once
@@ -30,7 +40,7 @@ var (
 func santoDomingo(t *testing.T) (*mundo.Mundo, *medida.Resultado) {
 	t.Helper()
 	unaVez.Do(func() {
-		sdMundo, errCorrida = armar.Cargar(rutaSD)
+		sdMundo, errCorrida = cargarSD()
 		if errCorrida == nil {
 			corrida = medida.Correr(sdMundo.Clima, sdMundo.Tiempo.Zona(), 2000, 2149, 20)
 		}

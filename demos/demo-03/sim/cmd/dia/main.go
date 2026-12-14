@@ -11,10 +11,11 @@ import (
 	"strings"
 	"time"
 
-	"gwd/demo-03/sim/armar"
+	"gwd/motor/armar"
 	"gwd/motor/crecer"
 	"gwd/motor/energia"
 	"gwd/motor/nombres"
+	"gwd/motor/notar"
 )
 
 func main() {
@@ -24,6 +25,14 @@ func main() {
 	traza := flag.String("traza", "", "una fecha: de ese día, cada paso de cada ente")
 	flag.Parse()
 	m, err := armar.Cargar(*rutaDemo)
+	if err != nil {
+		log.Fatal(err)
+	}
+	nt, err := armar.Sistema[*notar.QueSigue](m)
+	if err != nil {
+		log.Fatal(err)
+	}
+	cr, err := armar.Sistema[*crecer.Sistema](m)
 	if err != nil {
 		log.Fatal(err)
 	}
@@ -42,7 +51,7 @@ func main() {
 			for v.Instante()+v.PasoMs() <= t0.AddDate(0, 0, d).UnixMilli() {
 				v.Paso()
 				p := v.Ultima()
-				ds := m.Notar.EnPalabras(p)
+				ds := nt.EnPalabras(p)
 				var b strings.Builder
 				fmt.Fprintf(&b, "%s sol %.0f", p.Momento.Format("15:04"), p.ValorO("sol_altura", 0))
 				for _, e := range ds {
@@ -59,13 +68,13 @@ func main() {
 			if c.Clase != "mata" {
 				continue
 			}
-			tope := m.Crecer.Tope(c.Nombre)
+			tope := cr.Tope(c.Nombre)
 			fmt.Fprintf(&b, " %s:%.2f/%.2f/%.2f", strings.TrimPrefix(c.Nombre, "mata-"),
 				p.ValorO(nombres.DeCosa(c.Nombre, "mojado"), 0),
 				p.ValorO(nombres.DeCosa(c.Nombre, crecer.Verde), 0)/tope,
 				p.ValorO(nombres.DeCosa(c.Nombre, crecer.Seco), 0)/tope)
 		}
-		for _, n := range m.Notar.Nombres() {
+		for _, n := range nt.Nombres() {
 			fmt.Fprintf(&b, " %s:%.2f", n, p.ValorO(nombres.DeEnte(n, energia.Energia), -1))
 			if p.ValorO(nombres.DeEnte(n, nombres.Donde), 0) < 0 {
 				b.WriteString("F")

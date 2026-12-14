@@ -11,8 +11,9 @@ import (
 	"log"
 	"math"
 
-	"gwd/demo-02/sim/armar"
 	"gwd/demo-02/sim/medida"
+	"gwd/motor/armar"
+	"gwd/motor/notar"
 )
 
 var meses = []string{"", "ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"}
@@ -24,6 +25,10 @@ func main() {
 	flag.Parse()
 
 	m, err := armar.Cargar(*rutaDemo)
+	if err != nil {
+		log.Fatal(err)
+	}
+	nt, err := armar.Sistema[*notar.Sistema](m)
 	if err != nil {
 		log.Fatal(err)
 	}
@@ -51,7 +56,7 @@ func main() {
 		}
 	}
 	s0 := series[0]
-	cfg := m.Notar.Config()
+	cfg := nt.Config()
 	mesesT := []int{}
 	for mes := medida.DesdeMes; mes <= medida.HastaMes; mes++ {
 		mesesT = append(mesesT, mes)

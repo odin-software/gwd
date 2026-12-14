@@ -7,7 +7,7 @@ Los cuatro sistemas del Demo 2 corriendo como servidor en Go, según el encargo 
 - **Notar y reaccionar** (`motor/notar/`): `vault/demos/demo-02-reglas-de-notar-y-reaccionar.md`.
 - **Mojarse** no entra: está apagado en este demo.
 
-Desde a-0001 (A-0002, 2026-12-09) los sistemas viven en el motor (`motor/`, módulo `gwd/motor`; ver `motor/LEEME.md`). Aquí queda solo la composición del Demo 2: `armar/`, los números (`config/`, también el clima de Tucson), el servidor con las rutas de su contrato, la medida, sus pruebas con Tucson y sus comandos. `go.mod` trae el motor con `replace gwd/motor => ../../../motor`; ya no importa el Demo 1.
+Desde a-0001 (A-0002, 2026-12-09) los sistemas viven en el motor (`motor/`, módulo `gwd/motor`; ver `motor/LEEME.md`). Aquí queda solo la composición del Demo 2: los números y qué sistemas lleva (`config/`, con `demo.json` y también el clima de Tucson; lo arma `motor/armar`, A-0012), el servidor con las rutas de su contrato, la medida, sus pruebas con Tucson y sus comandos. `go.mod` trae el motor con `replace gwd/motor => ../../../motor`; ya no importa el Demo 1.
 
 Corre todo el año, con los entes igual que en verano (D-0034); el invierno se introduce después. Lo comprobado contra las notas es abril a septiembre (`medida.DesdeMes` a `HastaMes`). Qué salió contra lo que piden las notas, y lo que queda por decidir: `vault/construccion/demo-02-simulacion.md`.
 
@@ -72,7 +72,7 @@ Un ente puede desplegar o ceder durante un minuto; con `paso` de más de 1 minut
 
 | Carpeta | Qué es |
 |---|---|
-| `armar/` | Junta los cuatro sistemas en orden y lee la configuración. |
+| `pruebas/mundo/` | El mundo armado desde `config/demo.json` (y el inventado de `config/pruebas/`): saltar contra llegar, el reinicio, cuántos caben y las huellas de abril y agosto. |
 | `servidor/` | Las rutas y los datos del contrato del Demo 2, como paquete que `gwd` monta en `/demos/demo-2/`. El reloj viene de `motor/taller`. |
 | `medida/`, `cmd/medir` | Corre muchas temporadas (abril a septiembre, lo comprobado) y cuenta lo que piden las notas. |
 | `pruebas/clima/` | Las pruebas del clima con los números de Tucson (la máxima con la de ayer y las tardes con rayos; el corte por hora), que antes estaban en el Demo 1. Solo pruebas. |

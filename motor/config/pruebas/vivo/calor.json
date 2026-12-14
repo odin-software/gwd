@@ -1,0 +1,16 @@
+{
+ "repaso_horas": 48,
+ "paso_minutos": 2,
+ "sol": {"lleno_desde_altura": 30, "cubierto_deja": 0.25},
+ "materiales": {
+  "hierba": {"suma_sol_lleno": 10, "dos_tercios_horas": 1, "dos_tercios_con_lluvia_minutos": 15},
+  "tierra": {"suma_sol_lleno": 0, "dos_tercios_horas": 2, "dos_tercios_con_lluvia_minutos": 30}
+ },
+ "cosas": {
+  "prado-del-rio": "hierba",
+  "prado-alto": "hierba",
+  "prado-bajo": "hierba",
+  "seto": "tierra",
+  "madriguera": "tierra"
+ }
+}

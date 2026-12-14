@@ -4,7 +4,8 @@ import (
 	"math"
 	"testing"
 
-	"gwd/demo-02/sim/armar"
+	"gwd/motor/armar"
+	"gwd/motor/notar"
 )
 
 // Las comprobaciones de "Lo que tiene que salir" de las dos notas de reglas, sobre tres tramos
@@ -13,6 +14,10 @@ import (
 // la prueba vigila que no se mueva de lo que da hoy, y lo dice.
 func TestLoQueTieneQueSalir(t *testing.T) {
 	m, err := armar.Cargar("../config/demo.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	nt, err := armar.Sistema[*notar.Sistema](m)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -127,7 +132,7 @@ func TestLoQueTieneQueSalir(t *testing.T) {
 			t.Errorf("%v: el chico tomó la piedra pidiéndosela al grande solo %d de %d mañanas", tramo, pidio, len(dias))
 		}
 		// Nunca pasa de su máximo, salvo cuando ni la grieta queda por debajo (ver la nota).
-		for i, e := range m.Notar.Config().Entes {
+		for i, e := range nt.Config().Entes {
 			encima, conGrieta := 0, 0
 			for _, s := range series {
 				if s.Maximo[i] > e.NoPasaNuncaDe+3 {

@@ -49,7 +49,7 @@ type Config struct {
 	// Solo en la manera repaso. La hora del lugar (0 a 23) en que todos los entes están en su
 	// resguardo y se empieza el repaso del día. Tiene que caer de noche (el sol por debajo de la
 	// condición de noche del primer punto de cada ente, ver Ente.NocheBajoDe) en todos los días
-	// que corre el demo: lo revisa armar al cargar, con el sol del lugar.
+	// que corre el demo: lo revisa EnUnMundo al armarse, con el sol del lugar.
 	ReinicioHora int    `json:"reinicio_hora,omitempty"`
 	Entes        []Ente `json:"entes"`
 }
@@ -57,6 +57,9 @@ type Config struct {
 // Ente son los números de un ente: lo que nota, lo que le importa y lo que puede hacer.
 type Ente struct {
 	Nombre string `json:"nombre"`
+	// De qué clase es, si el archivo de entes viene por clases (D-0040, ver LeerConfig). Notar no
+	// lo usa para decidir: es para el contrato y las medidas.
+	Clase string `json:"clase,omitempty"`
 	// Para comparar entre entes (regla 5 y quién llega primero).
 	Tamano float64 `json:"tamano"`
 	// Las cosas que nota (regla 1). Vacío: todas las del lugar.

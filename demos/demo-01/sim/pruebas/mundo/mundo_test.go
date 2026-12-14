@@ -1,26 +1,32 @@
-package armar_test
+package mundo_test
 
 import (
 	"math"
 	"testing"
 	"time"
 
-	"gwd/demo-01/sim/armar"
+	"gwd/motor/armar"
 	"gwd/motor/clima/medida"
 )
 
-const (
-	rutaSD     = "../config/santo-domingo.json"
-	rutaLugar  = "../config/mojarse.json"
-	rutaInvent = "../../../../motor/config/pruebas/inventado.json"
-	rutaCharco = "../../../../motor/config/pruebas/charco.json"
-)
+const rutaDemo = "../../config/demo.json"
+
+// inventado es un mundo armado solo con archivos del motor: el clima inventado y un charco.
+func inventado(t *testing.T) *armar.Mundo {
+	t.Helper()
+	m, err := armar.Armar(nil, "../../../../../motor/config/pruebas", armar.Demo{Mundo: "inventado.json",
+		Sistemas: []armar.Pieza{{Sistema: "tiempo"}, {Sistema: "clima"}, {Sistema: "mojarse", Config: "charco.json"}}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	return m
+}
 
 // Saltar a un momento da lo mismo que llegar a él dejando correr el tiempo (D-0020), también
 // para mojado, que tiene memoria. Se busca una tarde con aguacero y se llega a varios momentos
 // de ella paso a paso (con pasos de 37 s, que no caen en el minuto) y de un salto.
 func TestSaltarDaLoMismoQueLlegar(t *testing.T) {
-	llegando, err := armar.Cargar(rutaSD, rutaLugar)
+	llegando, err := armar.Cargar(rutaDemo)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -43,7 +49,7 @@ func TestSaltarDaLoMismoQueLlegar(t *testing.T) {
 		if i%20 != 0 {
 			continue
 		}
-		saltando, _ := armar.Cargar(rutaSD, rutaLugar)
+		saltando, _ := armar.Cargar(rutaDemo)
 		b := saltando.En(ms)
 		if !a.Momento.Equal(b.Momento) || len(a.Valores) != len(b.Valores) {
 			t.Fatalf("%v: momento o valores distintos", time.UnixMilli(ms).In(zona))
@@ -80,10 +86,7 @@ func TestSaltarDaLoMismoQueLlegar(t *testing.T) {
 // Una configuración inventada (otro lugar, dos ánimos, tres épocas, otras tablas) y un charco
 // en vez del lugar corren sin tocar el código (D-0022).
 func TestConfiguracionInventada(t *testing.T) {
-	m, err := armar.Cargar(rutaInvent, rutaCharco)
-	if err != nil {
-		t.Fatal(err)
-	}
+	m := inventado(t)
 	c := m.Clima.Config()
 	if len(c.Animos) != 2 || len(c.Epocas) != 3 {
 		t.Fatalf("la configuración inventada debería tener dos ánimos y tres épocas")

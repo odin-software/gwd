@@ -7,14 +7,13 @@ import (
 	"testing"
 	"time"
 
-	"gwd/demo-01/sim/armar"
 	"gwd/motor/clima"
 	"gwd/motor/comun"
 )
 
 // Santo Domingo no deja rayos en la pizarra.
 func TestSinRayosNoHayDato(t *testing.T) {
-	m, err := armar.Cargar(rutaSD)
+	m, err := cargarSD()
 	if err != nil {
 		t.Fatal(err)
 	}

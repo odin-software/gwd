@@ -1,0 +1,9 @@
+{
+ "nombre": "cada prado",
+ "dato": "mojado",
+ "repaso_horas": 1,
+ "paso_minutos": 10,
+ "empaparse": [[0.1, 3000], [1, 300], [10, 60]],
+ "secado": {"base_por_hora": 0.02, "sol": 0, "viento_por_kmh": 0, "calor_por_grado": 0, "calor_desde": 0},
+ "al_nacer": 0.3
+}

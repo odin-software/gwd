@@ -12,7 +12,7 @@ import (
 	"testing"
 	"time"
 
-	"gwd/demo-03/sim/armar"
+	"gwd/motor/armar"
 	"gwd/motor/mundo"
 	"gwd/motor/servir"
 	"gwd/motor/taller"
@@ -34,7 +34,11 @@ func armado(t *testing.T, m *armar.Mundo, mem []byte, ahora func() time.Time) (*
 	if err != nil {
 		t.Fatal(err)
 	}
-	return Nuevo(m, v, r, true), v, avisos
+	s, err := Nuevo(m, v, r, true)
+	if err != nil {
+		t.Fatal(err)
+	}
+	return s, v, avisos
 }
 
 func fijo(t time.Time) func() time.Time { return func() time.Time { return t } }
@@ -118,5 +122,40 @@ func TestNacimiento(t *testing.T) {
 	b, _ := json.Marshal(a)
 	if _, v3, avisos := armado(t, m, b, fijo(ahora.Add(time.Hour))); v3.Instante() == vivido || len(avisos) != 1 || !strings.Contains(avisos[0], "renace") {
 		t.Fatalf("con otro nacimiento no renació: %v", avisos)
+	}
+}
+
+// sin arma el mundo de config/demo.json sin el sistema dado.
+func sin(t *testing.T, sistema string) *armar.Mundo {
+	t.Helper()
+	var d armar.Demo
+	if err := mundo.LeerJSON("../config/demo.json", &d); err != nil {
+		t.Fatal(err)
+	}
+	var ps []armar.Pieza
+	for _, p := range d.Sistemas {
+		if p.Sistema != sistema {
+			ps = append(ps, p)
+		}
+	}
+	d.Sistemas = ps
+	m, err := armar.Armar(nil, "../config", d)
+	if err != nil {
+		t.Fatal(err)
+	}
+	return m
+}
+
+// Un mundo sin lo que lee el contrato no arma servidor: da error, no un nil más tarde.
+func TestSinLoQueLeeElContrato(t *testing.T) {
+	for _, s := range []string{"crecer", "notar"} {
+		m := sin(t, s)
+		r := taller.NuevoReloj(time.Now)
+		if _, _, err := Arrancar(m, nil, r, true); err == nil {
+			t.Errorf("sin %s, Arrancar no dio error", s)
+		}
+		if _, err := Nuevo(m, nil, r, true); err == nil {
+			t.Errorf("sin %s, Nuevo no dio error", s)
+		}
 	}
 }

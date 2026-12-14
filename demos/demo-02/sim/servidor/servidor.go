@@ -13,10 +13,11 @@ import (
 	"strings"
 	"time"
 
-	"gwd/demo-02/sim/armar"
+	"gwd/motor/armar"
 	"gwd/motor/clima"
 	"gwd/motor/comun"
 	"gwd/motor/nombres"
+	"gwd/motor/notar"
 	"gwd/motor/servir"
 	"gwd/motor/taller"
 )
@@ -33,9 +34,22 @@ type Servidor = servir.Servidor[Datos]
 // Respuesta es lo que dan /estado, /flujo y /orden.
 type Respuesta = servir.Respuesta[Datos]
 
-// Nuevo arma el servidor.
-func Nuevo(m *armar.Mundo, r *Reloj) *Servidor {
-	return servir.Nuevo(m.En, m.Tiempo.Zona(), r, func(p *comun.Pizarra) Datos { return DatosDe(m, p) })
+// Nuevo arma el servidor. Da error si al mundo le falta lo que lee el contrato (ver Revisar).
+func Nuevo(m *armar.Mundo, r *Reloj) (*Servidor, error) {
+	if err := Revisar(m); err != nil {
+		return nil, err
+	}
+	return servir.Nuevo(m.En, m.Tiempo.Zona(), r, func(p *comun.Pizarra) Datos { return DatosDe(m, p) }), nil
+}
+
+// Revisar comprueba que el mundo lleve lo que DatosDe lee: el tiempo, el lugar y notar y
+// reaccionar (manera repaso).
+func Revisar(m *armar.Mundo) error {
+	if m.Tiempo == nil || m.Lugar == nil {
+		return fmt.Errorf("el mundo %s no lleva el sistema de tiempo o el lugar", m.Nombre)
+	}
+	_, err := armar.Sistema[*notar.Sistema](m)
+	return err
 }
 
 // ---- Lo que viaja -----------------------------------------------------------------------
@@ -130,7 +144,10 @@ func DatosDe(m *armar.Mundo, p *comun.Pizarra) Datos {
 		}
 		d.LluviaCerca = append(d.LluviaCerca, c)
 	}
-	entes := m.Notar.EnPalabras(p)
+	var entes []notar.EnteEnPalabras
+	if n, ok := armar.Uno[*notar.Sistema](m.Sistemas()); ok {
+		entes = n.EnPalabras(p)
+	}
 	for _, c := range m.Lugar.Cosas {
 		cs := Cosa{Nombre: c.Nombre, Caben: c.Caben, Entes: []string{},
 			Sol:   redondear(v[nombres.DeCosa(c.Nombre, nombres.Sol)], 3),

@@ -13,6 +13,33 @@ import (
 	"gwd/motor/servir"
 )
 
+// Un Demo 3 sin lo que lee su contrato (aquí, sin crecer) para gwd al arrancar: no es memoria
+// dañada, así que no se queda en 503 con los demás corriendo.
+func TestDemo3MalConfiguradoNoArranca(t *testing.T) {
+	b, err := os.ReadFile(filepath.Join("..", rutaDemo3))
+	if err != nil {
+		t.Fatal(err)
+	}
+	var d map[string]any
+	if err := json.Unmarshal(b, &d); err != nil {
+		t.Fatal(err)
+	}
+	var sin []any
+	for _, p := range d["sistemas"].([]any) {
+		if p.(map[string]any)["sistema"] != "crecer" {
+			sin = append(sin, p)
+		}
+	}
+	d["sistemas"] = sin
+	if b, err = json.Marshal(d); err != nil {
+		t.Fatal(err)
+	}
+	fsys := capas{fstest.MapFS{rutaDemo3: {Data: b}}, repo()}
+	if _, err := Nuevo(fsys, Opciones{Local: true, Memoria: t.TempDir()}); err == nil || !strings.Contains(err.Error(), "Demo 3") {
+		t.Fatalf("gwd arrancó con el Demo 3 sin crecer: %v", err)
+	}
+}
+
 // A-0009, punto 2 (a-0014): una memoria dañada hace que ese mundo no arranque, y el archivo queda
 // como estaba. Los demás demos siguen.
 func TestMemoriaDanada(t *testing.T) {

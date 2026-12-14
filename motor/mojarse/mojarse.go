@@ -10,6 +10,8 @@ import (
 
 	"gwd/motor/comun"
 	"gwd/motor/cuentas"
+	"gwd/motor/lugar"
+	"gwd/motor/nombres"
 )
 
 // Config son los ritmos de una cosa (regla 3: cada cosa tiene su ritmo).
@@ -81,6 +83,19 @@ func (c Config) Validar() error {
 		return fmt.Errorf("mojarse: no_baja_de y al_nacer van de 0 a 1")
 	}
 	return nil
+}
+
+// ParaCosa da la configuración de una cosa del lugar, cuando mojarse va uno por cada cosa
+// (por_cada, A-0012): se llama como la cosa y deja su dato de esa cosa ("cosa:<id>:mojado"). La
+// cosa que el lugar dice junto al agua no baja de 1 (regla 1 del Demo 3: es un número, no otra
+// clase de planta).
+func (c Config) ParaCosa(k lugar.Cosa) Config {
+	c.Nombre = k.Nombre
+	c.Dato = nombres.DeCosa(k.Nombre, c.Dato)
+	if k.JuntoAlAgua {
+		c.NoBajaDe = 1
+	}
+	return c
 }
 
 // Entradas es lo que mojarse lee en un momento.

@@ -1,4 +1,4 @@
-package armar_test
+package mundo_test
 
 import (
 	"encoding/json"
@@ -6,13 +6,14 @@ import (
 	"testing"
 	"time"
 
-	"gwd/demo-03/sim/armar"
 	"gwd/demo-03/sim/huella"
+	"gwd/motor/armar"
 	"gwd/motor/mundo"
 	"gwd/motor/nombres"
+	"gwd/motor/notar"
 )
 
-const rutaDemo = "../config/demo.json"
+const rutaDemo = "../../config/demo.json"
 
 // La huella de los primeros 30 días de enero de 2026, igual en darwin/arm64 y darwin/amd64
 // (Rosetta). Si cambia un número o una regla, cambia: se vuelve a sacar con cmd/huella en las dos
@@ -128,12 +129,16 @@ func TestCabenYEnergia(t *testing.T) {
 		t.Skip("un año entero")
 	}
 	m, v := nacido(t, "2026-01-01", 0)
+	nt, err := armar.Sistema[*notar.QueSigue](m)
+	if err != nil {
+		t.Fatal(err)
+	}
 	fin := v.Instante() + 365*86400000
 	for v.Instante()+v.PasoMs() <= fin {
 		v.Paso()
 		p := v.Ultima()
 		cuenta := map[string]int{}
-		for _, e := range m.Notar.EnPalabras(p) {
+		for _, e := range nt.EnPalabras(p) {
 			cuenta[e.Donde]++
 			en := p.Valores[nombres.DeEnte(e.Nombre, "energia")]
 			if en < 0 || en > 1 {
