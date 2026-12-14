@@ -43,6 +43,10 @@ for n in 01 02 03; do
     copiar "demos/demo-$n/sim/config/"*.json
 done
 copiar motor/vista/*.js demos/demo-01/contrato/lugar.json demos/demo-02/contrato/lugar.json demos/demo-03/contrato/lugar.json
+# three.js 0.187 (A-0011 punto 3): solo estos archivos, tal cual, con su licencia.
+copiar motor/vista/three/three.module.js motor/vista/three/three.core.js motor/vista/three/controls/OrbitControls.js \
+    motor/vista/three/geometries/ConvexGeometry.js motor/vista/three/math/ConvexHull.js \
+    motor/vista/three/utils/BufferGeometryUtils.js motor/vista/three/LICENSE
 
 # ---- Nada del vault sale ---------------------------------------------------------------------
 MALOS="$(mktemp)"; trap 'rm -f "$MALOS"' EXIT
@@ -58,6 +62,7 @@ while IFS= read -r -d '' p; do
     [[ "$p" =~ ^demos/demo-0[123]/vista/(lectura\.json|mundo\.(webp|png|jpg))$ ]] ||
     [[ "$p" =~ ^demos/demo-0[123]/sim/config/[a-z0-9][a-z0-9-]*\.json$ ]] ||
     [[ "$p" =~ ^motor/vista/[a-z0-9][a-z0-9-]*\.js$ ]] ||
+    [[ "$p" =~ ^motor/vista/three/(three\.module\.js|three\.core\.js|controls/OrbitControls\.js|geometries/ConvexGeometry\.js|math/ConvexHull\.js|utils/BufferGeometryUtils\.js|LICENSE)$ ]] ||
     [[ "$p" =~ ^demos/demo-0[123]/contrato/lugar\.json$ ]] ||
         malo "$p" "no está en la lista de lo que sale"
 done < <(find . -mindepth 1 ! -type d -print0)

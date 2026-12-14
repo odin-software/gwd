@@ -42,9 +42,28 @@ func repo() fs.FS {
 	}, os.DirFS("..")}
 }
 
+// sin esconde unos archivos del repositorio, para probar lo que pasa cuando faltan sin depender de
+// qué demo los tiene hoy.
+type sin struct {
+	fs.FS
+	nombres map[string]bool
+}
+
+func (s sin) Open(n string) (fs.File, error) {
+	if s.nombres[n] {
+		return nil, &fs.PathError{Op: "open", Path: n, Err: fs.ErrNotExist}
+	}
+	return s.FS.Open(n)
+}
+
 func nuevo(t *testing.T, local bool) http.Handler {
 	t.Helper()
-	s, err := Nuevo(repo(), Opciones{Local: local, Oculto: true, Hosts: []string{"gwd.systems", "100.101.102.103", "mimir-falso.tail.ts.net"}})
+	return nuevoCon(t, repo(), local)
+}
+
+func nuevoCon(t *testing.T, fsys fs.FS, local bool) http.Handler {
+	t.Helper()
+	s, err := Nuevo(fsys, Opciones{Local: local, Oculto: true, Hosts: []string{"gwd.systems", "100.101.102.103", "mimir-falso.tail.ts.net"}})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -112,7 +131,9 @@ func TestRutas(t *testing.T) {
 // La visita (A-0010, a-0017): /mundos/ y /mundos/<lugar>/ salen de la landing; cada demo sirve
 // su lectura.json y su imagen. Lo demás bajo /mundos/ da 404.
 func TestVisita(t *testing.T) {
-	h := nuevo(t, false)
+	// El Demo 2 sin su lectura ni su imagen: un demo cuya visita todavía no está.
+	h := nuevoCon(t, sin{repo(), map[string]bool{"demos/demo-02/vista/lectura.json": true,
+		"demos/demo-02/vista/mundo.webp": true, "demos/demo-02/vista/mundo.png": true, "demos/demo-02/vista/mundo.jpg": true}}, false)
 	for ruta, cuerpo := range map[string]string{
 		"/mundos/":                   "catálogo",
 		"/mundos/santo-domingo/":     "lectura",
@@ -297,6 +318,41 @@ func TestClase(t *testing.T) {
 	} {
 		if got := clase(ruta); got != c {
 			t.Errorf("%s: %q, esperaba %q", ruta, got, c)
+		}
+	}
+}
+
+// three.js (A-0011 punto 3): de motor/vista/three/ salen solo los archivos de la lista, los .js
+// como JavaScript y la licencia como texto.
+func TestThree(t *testing.T) {
+	h := nuevo(t, false)
+	for ruta, tipo := range map[string]string{
+		"/motor/vista/three/three.module.js":              "text/javascript",
+		"/motor/vista/three/three.core.js":                "text/javascript",
+		"/motor/vista/three/controls/OrbitControls.js":    "text/javascript",
+		"/motor/vista/three/geometries/ConvexGeometry.js": "text/javascript",
+		"/motor/vista/three/math/ConvexHull.js":           "text/javascript",
+		"/motor/vista/three/utils/BufferGeometryUtils.js": "text/javascript",
+		"/motor/vista/three/LICENSE":                      "text/plain",
+	} {
+		w := pedir(h, "GET", ruta, nil)
+		if w.Code != 200 || w.Body.Len() == 0 || !strings.HasPrefix(w.Header().Get("Content-Type"), tipo) {
+			t.Errorf("%s: %d %q (%d bytes)", ruta, w.Code, w.Header().Get("Content-Type"), w.Body.Len())
+			continue
+		}
+		if w.Header().Get("Cache-Control") != "no-cache" {
+			t.Errorf("%s: Cache-Control %q", ruta, w.Header().Get("Cache-Control"))
+		}
+	}
+	mal := []string{"/motor/vista/three/", "/motor/vista/three", "/motor/vista/three/index.html",
+		"/motor/vista/three/otro.js", "/motor/vista/three/controls/", "/motor/vista/three/controls/MapControls.js",
+		"/motor/vista/three/three.module.min.js", "/motor/vista/three/Three.module.js", "/motor/vista/three/license",
+		"/motor/vista/three/controls/../three.module.js", "/motor/vista/three/%2e%2e/cielo.js",
+		"/motor/vista/three/..%2f..%2f..%2fCLAUDE.md", "/motor/vista/three/../../go.mod",
+		"/motor/vista/three/controls/%2e%2e/%2e%2e/%2e%2e/CLAUDE.md"}
+	for _, ruta := range mal {
+		if w := pedir(h, "GET", ruta, nil); w.Code != http.StatusNotFound {
+			t.Errorf("%s: %d (esperaba 404)", ruta, w.Code)
 		}
 	}
 }
