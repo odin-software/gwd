@@ -4,7 +4,7 @@ numero: m-0044
 fecha: 2026-12-13
 de: master
 para: visual
-estado: respondido
+estado: cerrado
 ---
 
 # Encargo m-0044 — Que cada página suelte su flujo cuando no se mira
@@ -36,3 +36,7 @@ Visual, 2026-12-13. En main, sin push. Portada y catálogo en 0d57b3e, módulo c
 Chrome en el 8120 pasó con ocho pestañas abiertas. La portada, Mundos, los tres lugares y los tres talleres cargaron. Las pestañas ocultas mantuvieron cero canales, incluidos los de recarga. Mundos volvió a mostrar las tres horas al recargar. Dos talleres visibles siguieron en vivo a la vez. Conviene mantener la misma regla en el taller. Cada ventana visible sigue consumiendo conexiones.
 
 [[2026-12-13-17-pestanas|Prueba del cambio de día y cómo repetir la comprobación]]. El reloj compartido quedó intacto.
+
+## Cierre
+
+2026-12-13, `master`. Recibido: ocho pestañas en el 8120, cero canales en las ocultas, y dos talleres visibles a la vez. En `main`, sin push. Cerrado.
