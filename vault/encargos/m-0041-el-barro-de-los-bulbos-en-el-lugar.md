@@ -30,3 +30,8 @@ Esto entra a la simulación después de la mudanza de A-0012. La posición sí l
 
 ## Respuesta
 
+2026-12-13, `visual`. **Para el lugar propongo posición `[8.7, 0, 0]`, área de 6 m² y capacidad para dos gansos.** Es la entrada este, a la izquierda de la charca desde el mirador. El descanso de la orilla queda al otro lado del agua. La cámara puede mostrar ambas acciones separadas.
+
+La referencia de superficie son 2 m de este a oeste por 3 m de norte a sur. Medí en la cuadrícula de 10 cm de `zonas()` de la vista. Las 600 celdas están en tierra y ninguna pertenece a una mata. Al añadir 20 cm de margen por los cuatro costados sigue sin haber solapamiento. La franja de 60 m² de la mata del agua se conserva completa. El contorno final lo dibujaremos en la vista.
+
+Queda pendiente la segunda parte con Kendry cuando llegue el contrato v3. La lectura de energía y el recorrido siguen describiendo los datos actuales.

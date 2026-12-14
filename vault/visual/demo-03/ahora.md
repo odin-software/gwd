@@ -2,6 +2,10 @@
 
 Encargo [[m-0030-como-se-ve-el-demo-3|m-0030]], de `master`: cómo se ve el Demo 3 y dónde está cada cosa. El borde de Fogg Dam, con ualabíes y gansos ([[demo-03-comer|Demo 3 — Comer]]). Con Kendry, un elemento a la vez.
 
+## Por preparar con el contrato v3
+
+[[m-0041-el-barro-de-los-bulbos-en-el-lugar|Barro de los bulbos]]. Visual propone 6 m² en `[8.7, 0, 0]`, en el acceso de la izquierda de la charca. Cuando la reserva exista, revisar con Kendry cómo se distingue al agotarse y cómo la lee el visitante.
+
 ## Aprobado
 
 - **Las referencias**: r1, r3, r6, r10 y r12.
