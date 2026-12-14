@@ -43,10 +43,11 @@ try {
   });
   await sinGL.goto(url, {waitUntil:'domcontentloaded'});
   await sinGL.waitForSelector('#world-hero[data-estado="error"]');
-  assert(await sinGL.$eval('.poster', img => img.naturalWidth > 0));
-  assert(await sinGL.$eval('#estado-hero', el => el.textContent.includes('Vista fija')));
+  assert(await sinGL.$eval('.hero__title', el => el.offsetWidth > 0));
+  assert.equal(await sinGL.$('.hero img'), null);
+  assert(await sinGL.$eval('#estado-hero', el => el.textContent.includes('3D no disponible')));
   assert.deepEqual(errores, []);
-  console.log('Correcto. Teclado, movimiento reducido, comparación, anchos y vista fija.');
+  console.log('Correcto. Teclado, movimiento reducido, comparación, anchos y portada sin WebGL.');
 } finally {
   await browser.close();
 }

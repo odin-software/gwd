@@ -79,13 +79,12 @@ function aviso(mensaje, error = false) {
   if (estado.textContent !== mensaje) estado.textContent = mensaje;
   reintentar.hidden = !error;
 }
-aviso('Preparando la vista…');
 const demora = setTimeout(() => aviso('La vista tarda en cargar', true), 8000);
 import('./escenas.js').then(({ iniciar }) => {
   clearTimeout(demora);
   iniciar(media, aviso);
 }).catch(error => {
   clearTimeout(demora);
-  aviso('Vista fija · No se pudo cargar el paisaje', true);
+  aviso('No se pudo cargar el paisaje', true);
   console.warn(error);
 });

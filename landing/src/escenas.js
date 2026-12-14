@@ -80,14 +80,13 @@ export function iniciar(media, aviso) {
     if (document.hidden) return;
     const sd = leer(SANTO_DOMINGO), tu = leer(TUCSON);
     const listo = hero.dataset.estado === 'listo';
-    const fijo = hero.dataset.estado === 'error';
+    const error3D = hero.dataset.estado === 'error';
     const tarde = performance.now() - inicio > 8000;
-    if (fijo) aviso('Vista fija · 3D no disponible', true);
-    else if (!sd) aviso(tarde ? 'Sin datos · Reconectando…' : 'Conectando con Santo Domingo…', tarde);
-    else if (!listo) aviso('Dibujando el paisaje…');
-    else aviso(pausa ? 'Vista en pausa' : '');
-    const tema = listo ? sd?.tema ?? document.documentElement.dataset.theme : 'night';
-    if (document.documentElement.dataset.theme !== tema) {
+    if (error3D) aviso('Vista 3D no disponible', true);
+    else if (!sd) aviso(tarde ? 'Sin datos · Reconectando…' : '', tarde);
+    else aviso(listo && pausa ? 'Vista en pausa' : '');
+    const tema = listo && sd?.tema;
+    if (tema && document.documentElement.dataset.theme !== tema) {
       document.documentElement.dataset.theme = tema;
       document.querySelector('meta[name="theme-color"]').content = tema === 'day' ? '#f0f0ec' : '#0b0c0e';
     }

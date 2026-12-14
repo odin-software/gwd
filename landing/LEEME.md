@@ -31,4 +31,4 @@ pnpm build      # deja la página en dist/
 
 Con el servidor local levantado, ejecutar `node scripts/visita.mjs`. También admite una URL como argumento y la variable CHROME para otra ruta de Chrome. Comprueba navegación con teclado, movimiento reducido, carga de la segunda escena al acercarse, cinco anchos y una página sin WebGL. No envía órdenes al mundo.
 
-La imagen de espera `src/azotea.webp` es una captura de la propia portada de noche sin interfaz. Las lecturas se mantienen separadas de la captura. Pausar vista detiene solo la lectura de esta pestaña.
+Durante la carga se muestran Umbral y el título sobre un fondo liso. Las lecturas aparecen con el primer cuadro. Pausar vista detiene solo la lectura de esta pestaña.

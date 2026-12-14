@@ -46,7 +46,6 @@ class Vista(BaseHTTPRequestHandler):
         html=(landing/'dist/index.html').read_text()
         html=re.sub(r'<link rel="icon" [^>]+>', '<link rel="icon" href="/c.svg">',html)
         html=html.replace('</head>', '<link rel="stylesheet" href="/inicio.css"></head>')
-        html=html.replace('aria-label="GWD, volver arriba">GWD', 'aria-label="GWD, volver arriba"><img alt="" src="/c.svg">GWD')
         html=html.replace('</nav>', '<a class="entrada" href="/mundos.html">Explorar mundos ↗</a></nav>',1)
         for n in [1,2,3]:
             html=html.replace(f'href="/demos/demo-{n}/"',f'href="/?m={n}"')
