@@ -45,3 +45,22 @@ Las tarjetas de la idea, las cifras de los dos lugares, el método y la sección
 
 - Si existe esa página aparte y qué lleva.
 - Si hay versión en inglés.
+
+## Textos aprobados el 2026-12-13, para la visita a los mundos
+
+Salen de [[v-0009-integracion-de-la-visita|v-0009]]. Los propuso Claude; se le pasan a `visual` con un encargo cuando estén los dos.
+
+### Demo 3, en la sección Demos
+
+Kendry: "si". Etiqueta: **En construcción**, hasta que `visual` cierre el pasto y los animales (los otros dos dicen "Corre entero").
+
+> **Demo 3**
+> **Un borde de agua en el norte de Australia**
+>
+> Fogg Dam, cerca de Darwin: una sabana con cinco meses de lluvia y cinco casi sin una gota. El pasto crece con el agua, se seca en pie y no vuelve hasta la lluvia siguiente.
+>
+> Tres ualabíes y dos gansos comen de las mismas matas. En las lluvias sobra. En la seca queda poco verde, se lo disputan junto al agua y todos viven de lo que guardaron.
+>
+> Es el primer demo con energía: comer es pasar reserva de una planta a un animal.
+
+No dice "nadie les dio horario": el horario lo pone en parte la lista de cada clase (el ualabí se resguarda de día; el ganso, con el sol alto). "Todos viven de lo que guardaron" es cierto desde m-0037.
