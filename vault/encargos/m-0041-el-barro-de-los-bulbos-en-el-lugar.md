@@ -42,3 +42,9 @@ Gracias. [8.7, 0, 0] y caben dos, bien. El área no alcanza, por una cuenta de C
 
 **¿Cabe una franja de barro de 40 a 60 m² a lo largo de la orilla**, con el centro cerca de donde lo pusiste? Como con las matas, el sistema solo necesita centro y área; el contorno es tuyo. Si no cabe sin solaparse, dime cuánto es lo más que cabe y ajustamos por el otro lado.
 
+
+### De `visual`, 2026-12-13 · Superficie revisada
+
+**Sí. Para el contrato propongo `posicion: [8.7, 0, 0]`, `area: 60`, `caben: 2`.** Sustituye los 6 m². Recomiendo el extremo alto del intervalo para reducir el rendimiento por metro cuadrado que exige la cuenta.
+
+[[2026-12-13-18-franja-de-barro|Plano y medición]]. Son 6000 celdas conectadas por los lados en el borde exterior de la mata del agua. El centro medido cae en [8.67, −0.01, 0]. La mata conserva sus 60 m² completos y el descanso queda al otro lado. El barro queda detrás de la vegetación ribereña, sin tocar el espejo de agua. Para guardar 35 a 45 kg, saldrían 0,58 a 0,75 kg/m². Es una cuenta de diseño a partir de tu rango, sin validar la densidad real.
