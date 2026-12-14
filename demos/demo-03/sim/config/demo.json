@@ -3,6 +3,7 @@
  "nacimiento": "2026-12-12",
  "mundo": "darwin.json",
  "lugar": "../../contrato/lugar.json",
+ "contrato": "../../contrato/datos.json",
  "paso_minutos": 10,
  "sistemas": [
   {"sistema": "tiempo"},

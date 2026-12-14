@@ -9,6 +9,7 @@ import (
 	"io/fs"
 
 	"gwd/motor/mundo"
+	"gwd/motor/nombres"
 )
 
 // Lugar son las cosas del lugar, en el orden del archivo.
@@ -97,6 +98,20 @@ func (l *Lugar) Indice(nombre string) int {
 		}
 	}
 	return -1
+}
+
+// Fijo da lo que el lugar dice de una cosa y el contrato puede pedir: caben (un número) y clase
+// (un texto), con nombres como los de la pizarra ("cosa:grieta:caben") (comun.Fijos).
+func (l *Lugar) Fijo(nombre string) (any, bool) {
+	for _, c := range l.Cosas {
+		switch nombre {
+		case nombres.DeCosa(c.Nombre, "caben"):
+			return float64(c.Caben), true
+		case nombres.DeCosa(c.Nombre, "clase"):
+			return c.Clase, true
+		}
+	}
+	return nil, false
 }
 
 // Tapado dice si algo le tapa el sol a la cosa cuando el sol está en ese rumbo y altura (hasta

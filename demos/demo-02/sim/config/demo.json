@@ -2,6 +2,7 @@
  "nota": "Las rutas van desde esta carpeta. El clima es el del motor con los números de Tucson (D-0026); el lugar es el del contrato. Mojarse no entra: está apagado en este demo.",
  "mundo": "tucson.json",
  "lugar": "../../contrato/lugar.json",
+ "contrato": "../../contrato/datos.json",
  "sistemas": [
   {"sistema": "tiempo"},
   {"sistema": "clima"},

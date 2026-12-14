@@ -7,7 +7,7 @@ Los cuatro sistemas del Demo 2 corriendo como servidor en Go, según el encargo 
 - **Notar y reaccionar** (`motor/notar/`): `vault/demos/demo-02-reglas-de-notar-y-reaccionar.md`.
 - **Mojarse** no entra: está apagado en este demo.
 
-Desde a-0001 (A-0002, 2026-12-09) los sistemas viven en el motor (`motor/`, módulo `gwd/motor`; ver `motor/LEEME.md`). Aquí queda solo la composición del Demo 2: los números y qué sistemas lleva (`config/`, con `demo.json` y también el clima de Tucson; lo arma `motor/armar`, A-0012), el servidor con las rutas de su contrato, la medida, sus pruebas con Tucson y sus comandos. `go.mod` trae el motor con `replace gwd/motor => ../../../motor`; ya no importa el Demo 1.
+Desde a-0001 (A-0002, 2026-12-09) los sistemas viven en el motor (`motor/`, módulo `gwd/motor`; ver `motor/LEEME.md`). Aquí queda solo la composición del Demo 2: los números y qué sistemas lleva (`config/`, con `demo.json` y también el clima de Tucson; lo arma `motor/armar`, A-0012), los días en CSV, la medida, sus pruebas con Tucson y sus comandos. `go.mod` trae el motor con `replace gwd/motor => ../../../motor`; ya no importa el Demo 1.
 
 Corre todo el año, con los entes igual que en verano (D-0034); el invierno se introduce después. Lo comprobado contra las notas es abril a septiembre (`medida.DesdeMes` a `HastaMes`). Qué salió contra lo que piden las notas, y lo que queda por decidir: `vault/construccion/demo-02-simulacion.md`.
 
@@ -53,7 +53,7 @@ curl http://127.0.0.1:8120/demos/demo-2/estado
 
 ### Un día entero en CSV
 
-Desde a-0018, `gwd` ya no sirve estas rutas (su vista lee del flujo): el código que las escribe (`Series` en `servidor/`) se queda para las herramientas. `paso` en minutos, de 1 a 60. Dan cualquier fecha, y las cuatro salen llenas todo el año.
+Desde a-0018, `gwd` ya no sirve estas rutas (su vista lee del flujo): el código que las escribe (`Series` en `dias/`) se queda para las herramientas. `paso` en minutos, de 1 a 60. Dan cualquier fecha, y las cuatro salen llenas todo el año.
 
 | Serie | Columnas |
 |---|---|
@@ -73,7 +73,7 @@ Un ente puede desplegar o ceder durante un minuto; con `paso` de más de 1 minut
 | Carpeta | Qué es |
 |---|---|
 | `pruebas/mundo/` | El mundo armado desde `config/demo.json` (y el inventado de `config/pruebas/`): saltar contra llegar, el reinicio, cuántos caben y las huellas de abril y agosto. |
-| `servidor/` | Las rutas y los datos del contrato del Demo 2, como paquete que `gwd` monta en `/demos/demo-2/`. El reloj viene de `motor/taller`. |
+| `dias/` | Los días enteros en CSV (`Series`), con los datos del contrato. Las rutas y los datos que `gwd` monta en `/demos/demo-2/` son del motor (`motor/servir`), con `contrato/datos.json` (A-0012, punto 3). |
 | `medida/`, `cmd/medir` | Corre muchas temporadas (abril a septiembre, lo comprobado) y cuenta lo que piden las notas. |
 | `pruebas/clima/` | Las pruebas del clima con los números de Tucson (la máxima con la de ayer y las tardes con rayos; el corte por hora), que antes estaban en el Demo 1. Solo pruebas. |
 | `cmd/huella` | La huella de abril a septiembre, para comprobar que dos máquinas dan lo mismo. |
@@ -109,7 +109,7 @@ go run ./cmd/huella -anio 2026               # huella de abril a septiembre de 2
 go run ./cmd/dia -fecha 2026-06-15 -paso 10  # un día a ojo
 ```
 
-`go test ./...` corre: las pruebas del clima de Tucson (`pruebas/clima/`); saltar contra llegar (con el lugar del contrato y con el inventado, cruzando el reinicio); volver atrás; que el reinicio no se note; que en ninguna cosa haya más entes de los que caben; que una hora de reinicio de día no se acepte; las comprobaciones de la configuración de los entes; que lo repasado de las cosas se olvide siempre igual; las palabras del mundo inventado; las huellas de una semana de abril y una de agosto de 2026; lo que tiene que salir, sobre tres tramos de años (2026-27, 2150-51, 2400-01); la regla 1 y las reglas 2 a 4 con un mundo de mentira; que no andar frío va a una cosa al sol sin comparar su calor con el del cuerpo y que de noche `manda` dice `resguardarse` (`motor/notar`, m-0020); que el grande llega primero a la piedra buena y el chico se la toma pidiéndosela; y el servidor (contrato, órdenes, que no hay temporada, que sin `-local` no hay orden, y CSV; Host y Origin, en `servidor/` de la raíz).
+`go test ./...` corre: las pruebas del clima de Tucson (`pruebas/clima/`); saltar contra llegar (con el lugar del contrato y con el inventado, cruzando el reinicio); volver atrás; que el reinicio no se note; que en ninguna cosa haya más entes de los que caben; que una hora de reinicio de día no se acepte; las comprobaciones de la configuración de los entes; que lo repasado de las cosas se olvide siempre igual; las palabras del mundo inventado; las huellas de una semana de abril y una de agosto de 2026; lo que tiene que salir, sobre tres tramos de años (2026-27, 2150-51, 2400-01); la regla 1 y las reglas 2 a 4 con un mundo de mentira; que no andar frío va a una cosa al sol sin comparar su calor con el del cuerpo y que de noche `manda` dice `resguardarse` (`motor/notar`, m-0020); que el grande llega primero a la piedra buena y el chico se la toma pidiéndosela; y los datos del contrato y los CSV (en `dias/`; las órdenes y el flujo, en `motor/servir`; Host y Origin, en `servidor/` de la raíz).
 
 Desde m-0029 (2026-12-12, la luna en el sistema de tiempo) la huella de `cmd/huella` es `27dde19956aea5ef12e886c4132bb707774101d1b494e00323cc1e8db743207c` (redondeada `bc3d36ba5c4bca0f22873fa8cdddeb6ab228b83d39a2142ffd164a60c2f72245`): cambia solo porque entran las claves `luna_*`. La de abajo es la de antes.
 

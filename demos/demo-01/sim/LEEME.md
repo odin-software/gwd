@@ -85,7 +85,7 @@ La orden tiene que ir con `Content-Type: application/json` (si no, 415) y sin na
 | Carpeta | Qué es |
 |---|---|
 | `pruebas/mundo/` | El mundo del Demo 1 armado desde `config/demo.json` (tiempo, clima y mojarse, por `motor/armar`): saltar contra llegar, el mundo inventado, errores de configuración y las huellas de enero y agosto. |
-| `servidor/` | Las rutas y los datos del contrato del Demo 1, como paquete que `gwd` monta en `/demos/demo-1/`. El reloj viene de `motor/taller`. |
+| `servidor/` | Los días enteros (`/dia`, `/dia-cerca`) del Demo 1, sobre el servidor del motor (`motor/servir`), como paquete que `gwd` monta en `/demos/demo-1/`. Los datos los arma el motor con `contrato/datos.json` (A-0012, punto 3). El reloj viene de `motor/taller`. |
 | `pruebas/clima/`, `pruebas/mojarse/` | Las comprobaciones de las notas de reglas con los números de Santo Domingo y el lugar que se moja. Solo pruebas: el código del clima y de mojarse está en el motor. |
 | `cmd/medir` | Corre muchos años y pone lo simulado al lado de lo medido en Santo Domingo. Cuenta con `motor/clima/medida`. |
 | `cmd/huella` | La huella de un año, para comprobar que dos máquinas dan lo mismo. |

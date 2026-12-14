@@ -19,8 +19,8 @@ import (
 	"time"
 
 	"gwd/demo-02/sim/medida"
-	"gwd/demo-02/sim/servidor"
 	"gwd/motor/armar"
+	"gwd/motor/servir"
 )
 
 func main() {
@@ -30,6 +30,10 @@ func main() {
 	flag.Parse()
 
 	m, err := armar.Cargar(*rutaDemo)
+	if err != nil {
+		log.Fatal(err)
+	}
+	contrato, err := servir.CargarContrato(nil, m)
 	if err != nil {
 		log.Fatal(err)
 	}
@@ -56,7 +60,7 @@ func main() {
 				exacta.Write(b[:])
 			}
 		}
-		j, _ := json.Marshal(servidor.DatosDe(m, p))
+		j, _ := json.Marshal(contrato.Datos(p))
 		redondeada.Write(j)
 		n++
 	}

@@ -42,6 +42,8 @@ for n in 01 02 03; do
     copiar "demos/demo-$n/sim/config/"*.json
 done
 copiar motor/vista/*.js demos/demo-01/contrato/lugar.json demos/demo-02/contrato/lugar.json demos/demo-03/contrato/lugar.json
+# El contrato como archivo (A-0012, punto 3): con él arma el motor los datos de cada demo.
+copiar demos/demo-01/contrato/datos.json demos/demo-02/contrato/datos.json demos/demo-03/contrato/datos.json
 # three.js 0.187 (A-0011 punto 3): solo estos archivos, tal cual, con su licencia.
 copiar motor/vista/three/three.module.js motor/vista/three/three.core.js motor/vista/three/controls/OrbitControls.js \
     motor/vista/three/geometries/ConvexGeometry.js motor/vista/three/math/ConvexHull.js \
@@ -62,7 +64,7 @@ while IFS= read -r -d '' p; do
     [[ "$p" =~ ^demos/demo-0[123]/sim/config/[a-z0-9][a-z0-9-]*\.json$ ]] ||
     [[ "$p" =~ ^motor/vista/[a-z0-9][a-z0-9-]*\.js$ ]] ||
     [[ "$p" =~ ^motor/vista/three/(three\.module\.js|three\.core\.js|controls/OrbitControls\.js|geometries/ConvexGeometry\.js|math/ConvexHull\.js|utils/BufferGeometryUtils\.js|LICENSE)$ ]] ||
-    [[ "$p" =~ ^demos/demo-0[123]/contrato/lugar\.json$ ]] ||
+    [[ "$p" =~ ^demos/demo-0[123]/contrato/(lugar|datos)\.json$ ]] ||
         malo "$p" "no está en la lista de lo que sale"
 done < <(find . -mindepth 1 ! -type d -print0)
 # Nada del contenido puede nombrar el vault (rutas, enlaces, textos copiados de notas).

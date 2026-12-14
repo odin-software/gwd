@@ -231,3 +231,15 @@ func (s *Sistema) Tope(nombre string) float64 {
 	}
 	return 0
 }
+
+// Fijo da el tope de lo verde de cada mata, en kilos, con el nombre que lleva en la pizarra
+// ("cosa:mata-01:tope") (comun.Fijos). Sale de la configuración y el lugar, así que está desde
+// que el sistema se arma, aunque la pizarra todavía no lo traiga.
+func (s *Sistema) Fijo(nombre string) (any, bool) {
+	for _, m := range s.matas {
+		if m.claveT == nombre {
+			return m.tope, true
+		}
+	}
+	return nil, false
+}

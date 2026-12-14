@@ -1,8 +1,7 @@
-package servidor
-
-// Lo del dueño y la memoria (recargar, ir_a, renacer, congelar, el pánico) se prueba en el motor
-// (motor/servir), con un mundo de prueba. Aquí, lo propio del Demo 3: sus datos y cómo le da al
-// motor su nacimiento.
+// Package contrato_test prueba el contrato del Demo 3 (contrato/datos.json) puesto en su mundo
+// vivo con el servidor del motor. Lo del dueño y la memoria (recargar, ir_a, renacer, congelar,
+// el pánico) se prueba en el motor (motor/servir), con un mundo de prueba.
+package contrato_test
 
 import (
 	"encoding/json"
@@ -18,34 +17,45 @@ import (
 	"gwd/motor/taller"
 )
 
-func cargar(t *testing.T) *armar.Mundo {
+const rutaDemo = "../../config/demo.json"
+
+func cargar(t testing.TB) (*armar.Mundo, *servir.Lectura) {
 	t.Helper()
-	m, err := armar.Cargar("../config/demo.json")
+	m, err := armar.Cargar(rutaDemo)
 	if err != nil {
 		t.Fatal(err)
 	}
-	return m
+	l, err := servir.CargarContrato(nil, m)
+	if err != nil {
+		t.Fatal(err)
+	}
+	return m, l
 }
 
-func armado(t *testing.T, m *armar.Mundo, mem []byte, ahora func() time.Time) (*Servidor, *mundo.Vivo, []string) {
+// armado arranca el mundo vivo como gwd: desde la memoria, o naciendo si mem es nil.
+func armado(t *testing.T, m *armar.Mundo, l *servir.Lectura, mem []byte, ahora func() time.Time) (*servir.Servidor[servir.Datos], *mundo.Vivo, []string, error) {
 	t.Helper()
 	r := taller.NuevoReloj(ahora)
-	v, avisos, err := Arrancar(m, mem, r, true)
+	v, err := m.Vivo()
 	if err != nil {
 		t.Fatal(err)
 	}
-	s, err := Nuevo(m, v, r, true)
+	avisos, err := servir.Arrancar(v, m.Demo.Nacimiento, mem, r, true)
 	if err != nil {
-		t.Fatal(err)
+		return nil, nil, nil, err
 	}
-	return s, v, avisos
+	s := servir.ConMemoria(v, m.Tiempo.Zona(), r, l.Datos, servir.Opciones{Nombre: "el Demo 3", Nacimiento: m.Demo.Nacimiento, Local: true})
+	return s, v, avisos, nil
 }
 
 func fijo(t time.Time) func() time.Time { return func() time.Time { return t } }
 
 func TestEstadoTraeElContrato(t *testing.T) {
-	m := cargar(t)
-	s, _, _ := armado(t, m, nil, fijo(time.Date(2026, 1, 10, 3, 0, 0, 0, time.UTC)))
+	m, l := cargar(t)
+	s, _, _, err := armado(t, m, l, nil, fijo(time.Date(2026, 1, 10, 3, 0, 0, 0, time.UTC)))
+	if err != nil {
+		t.Fatal(err)
+	}
 	w := httptest.NewRecorder()
 	s.Manejador(false).ServeHTTP(w, httptest.NewRequest("GET", "/estado", nil))
 	if w.Code != 200 {
@@ -61,10 +71,15 @@ func TestEstadoTraeElContrato(t *testing.T) {
 	if err := json.Unmarshal(w.Body.Bytes(), &r); err != nil {
 		t.Fatal(err)
 	}
+	if len(r.Datos.Cosas) != len(m.Lugar.Cosas) {
+		t.Fatalf("%d cosas", len(r.Datos.Cosas))
+	}
 	for i, c := range r.Datos.Cosas {
-		_, verde := c["verde"]
-		if (m.Lugar.Cosas[i].Clase == "mata") != verde {
-			t.Errorf("%v: verde solo en las matas", c["nombre"])
+		for _, k := range []string{"mojado", "verde", "seco"} {
+			_, hay := c[k]
+			if (m.Lugar.Cosas[i].Clase == "mata") != hay {
+				t.Errorf("%v: %s solo en las matas", c["nombre"], k)
+			}
 		}
 	}
 	if len(r.Datos.Entes) != 5 {
@@ -89,9 +104,9 @@ func TestEstadoTraeElContrato(t *testing.T) {
 }
 
 func TestMemoriaDanadaNoArranca(t *testing.T) {
-	m := cargar(t)
+	m, l := cargar(t)
 	for _, mala := range []string{`{`, `{"memoria":{"valores":{"x":"y"}}}`, `{"memoria":{}}`, `{"otra":1}`} {
-		if _, _, err := Arrancar(m, []byte(mala), taller.NuevoReloj(nil), true); err == nil {
+		if _, _, _, err := armado(t, m, l, []byte(mala), time.Now); err == nil {
 			t.Errorf("%s: se aceptó", mala)
 		}
 	}
@@ -99,9 +114,12 @@ func TestMemoriaDanadaNoArranca(t *testing.T) {
 
 // a-0015: la memoria lleva el nacimiento de demo.json, y con otro nacimiento el mundo renace.
 func TestNacimiento(t *testing.T) {
-	m := cargar(t)
+	m, l := cargar(t)
 	ahora := time.Date(2026, 1, 10, 3, 0, 0, 0, time.UTC)
-	s, v, _ := armado(t, m, nil, fijo(ahora))
+	s, v, _, err := armado(t, m, l, nil, fijo(ahora))
+	if err != nil {
+		t.Fatal(err)
+	}
 	v.Avanzar(v.Instante() + 2*86400000)
 	vivido := v.Instante()
 	mem, err := s.Memoria()
@@ -115,13 +133,13 @@ func TestNacimiento(t *testing.T) {
 	if a.Nacimiento == "" || a.Nacimiento != m.Demo.Nacimiento {
 		t.Fatalf("la memoria guarda el nacimiento %q", a.Nacimiento)
 	}
-	if _, v2, avisos := armado(t, m, mem, fijo(ahora.Add(time.Hour))); v2.Instante() != vivido || len(avisos) != 0 {
-		t.Fatalf("con el mismo nacimiento no siguió: %d (%v)", v2.Instante()-vivido, avisos)
+	if _, v2, avisos, err := armado(t, m, l, mem, fijo(ahora.Add(time.Hour))); err != nil || v2.Instante() != vivido || len(avisos) != 0 {
+		t.Fatalf("con el mismo nacimiento no siguió: %v (%v)", err, avisos)
 	}
 	a.Nacimiento = "otro"
 	b, _ := json.Marshal(a)
-	if _, v3, avisos := armado(t, m, b, fijo(ahora.Add(time.Hour))); v3.Instante() == vivido || len(avisos) != 1 || !strings.Contains(avisos[0], "renace") {
-		t.Fatalf("con otro nacimiento no renació: %v", avisos)
+	if _, v3, avisos, err := armado(t, m, l, b, fijo(ahora.Add(time.Hour))); err != nil || v3.Instante() == vivido || len(avisos) != 1 || !strings.Contains(avisos[0], "renace") {
+		t.Fatalf("con otro nacimiento no renació: %v %v", err, avisos)
 	}
 }
 
@@ -129,7 +147,7 @@ func TestNacimiento(t *testing.T) {
 func sin(t *testing.T, sistema string) *armar.Mundo {
 	t.Helper()
 	var d armar.Demo
-	if err := mundo.LeerJSON("../config/demo.json", &d); err != nil {
+	if err := mundo.LeerJSON(rutaDemo, &d); err != nil {
 		t.Fatal(err)
 	}
 	var ps []armar.Pieza
@@ -139,23 +157,18 @@ func sin(t *testing.T, sistema string) *armar.Mundo {
 		}
 	}
 	d.Sistemas = ps
-	m, err := armar.Armar(nil, "../config", d)
+	m, err := armar.Armar(nil, "../../config", d)
 	if err != nil {
 		t.Fatal(err)
 	}
 	return m
 }
 
-// Un mundo sin lo que lee el contrato no arma servidor: da error, no un nil más tarde.
+// Un mundo sin lo que lee el contrato no se deja leer: da error, no un dato vacío más tarde.
 func TestSinLoQueLeeElContrato(t *testing.T) {
 	for _, s := range []string{"crecer", "notar"} {
-		m := sin(t, s)
-		r := taller.NuevoReloj(time.Now)
-		if _, _, err := Arrancar(m, nil, r, true); err == nil {
-			t.Errorf("sin %s, Arrancar no dio error", s)
-		}
-		if _, err := Nuevo(m, nil, r, true); err == nil {
-			t.Errorf("sin %s, Nuevo no dio error", s)
+		if _, err := servir.CargarContrato(nil, sin(t, s)); err == nil {
+			t.Errorf("sin %s, el contrato no dio error", s)
 		}
 	}
 }
