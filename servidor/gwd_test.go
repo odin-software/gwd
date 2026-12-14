@@ -33,6 +33,12 @@ func repo() fs.FS {
 		"landing/dist/assets/index-ab1.js": {Data: []byte("console.log(1)")},
 		"landing/dist/notas.md":            {Data: []byte("# del vault")},
 		"landing/dist/dias/x.csv":          {Data: []byte("a,b")},
+		// La visita (A-0010), de mentira mientras visual no la compile.
+		"landing/dist/mundos/index.html":         {Data: []byte("<!doctype html><html><head></head><body>catálogo</body></html>")},
+		"landing/dist/mundos/lectura/index.html": {Data: []byte("<!doctype html><html><head></head><body>lectura</body></html>")},
+		"demos/demo-01/vista/lectura.json":       {Data: []byte(`{"fichas":[]}`)},
+		"demos/demo-01/vista/mundo.webp":         {Data: []byte("RIFF....WEBP")},
+		"demos/demo-03/vista/mundo.jpg":          {Data: []byte("\xff\xd8\xff")},
 	}, os.DirFS("..")}
 }
 
@@ -73,7 +79,7 @@ func pedir(h http.Handler, metodo, ruta string, cab map[string]string) *httptest
 func TestRutas(t *testing.T) {
 	h := nuevo(t, false)
 	bien := []string{"/", "/assets/index-ab1.js", "/robots.txt", "/demos/demo-1/", "/demos/demo-2/", "/demos/demo-1/main.js",
-		"/demos/demo-1/lugar.json", "/demos/demo-2/lugar.json", "/motor/vista/cielo.js", "/demos/demo-1/estado", "/demos/demo-2/estado",
+		"/demos/demo-1/lugar.json", "/demos/demo-2/lugar.json", "/demos/demo-3/", "/demos/demo-3/lugar.json", "/demos/demo-3/estado", "/motor/vista/cielo.js", "/demos/demo-1/estado", "/demos/demo-2/estado",
 		"/demos/demo-1/dia?fecha=2026-08-15", "/demos/demo-1/dia-cerca?fecha=2026-08-15",
 		"/demos/demo-2/dia-cosas?fecha=2026-01-15", "/demos/demo-2/dia-entes?fecha=2026-01-15"}
 	for _, ruta := range bien {
@@ -103,10 +109,67 @@ func TestRutas(t *testing.T) {
 	}
 }
 
+// La visita (A-0010, a-0017): /mundos/ y /mundos/<lugar>/ salen de la landing; cada demo sirve
+// su lectura.json y su imagen. Lo demás bajo /mundos/ da 404.
+func TestVisita(t *testing.T) {
+	h := nuevo(t, false)
+	for ruta, cuerpo := range map[string]string{
+		"/mundos/":                   "catálogo",
+		"/mundos/santo-domingo/":     "lectura",
+		"/mundos/tucson/":            "lectura",
+		"/mundos/fogg-dam/":          "lectura",
+		"/demos/demo-1/lectura.json": `{"fichas":[]}`,
+		"/demos/demo-1/mundo.webp":   "RIFF....WEBP",
+		"/demos/demo-3/mundo.jpg":    "\xff\xd8\xff",
+	} {
+		w := pedir(h, "GET", ruta, nil)
+		if w.Code != 200 || !strings.Contains(w.Body.String(), cuerpo) {
+			t.Errorf("%s: %d %.80q", ruta, w.Code, w.Body)
+			continue
+		}
+		// Como la landing: sin caché larga y sin indexar mientras Oculto.
+		if w.Header().Get("Cache-Control") != "no-cache" || w.Header().Get("X-Robots-Tag") == "" {
+			t.Errorf("%s: cabeceras %v", ruta, w.Header())
+		}
+	}
+	if ct := pedir(h, "GET", "/demos/demo-1/mundo.webp", nil).Header().Get("Content-Type"); ct != "image/webp" {
+		t.Errorf("mundo.webp: Content-Type %q", ct)
+	}
+	mal := []string{"/mundos/lectura/", "/mundos/lectura/index.html", "/mundos/inventado/", "/mundos/index.html",
+		"/mundos/santo-domingo/index.html", "/mundos/santo-domingo/x/", "/mundos/tucson/lectura.json",
+		"/mundos/Tucson/", "/mundos/demo-1/",
+		// Archivos de la visita que todavía no están, y nada más de la vista.
+		"/demos/demo-2/lectura.json", "/demos/demo-2/mundo.webp", "/demos/demo-1/mundo.gif", "/demos/demo-1/mundo.jpeg",
+		"/demos/demo-1/otro.json", "/demos/demo-1/pruebas/lectura.json"}
+	for _, ruta := range mal {
+		if w := pedir(h, "GET", ruta, nil); w.Code != http.StatusNotFound {
+			t.Errorf("%s: %d (esperaba 404)", ruta, w.Code)
+		}
+	}
+	for desde, hacia := range map[string]string{"/mundos": "/mundos/", "/mundos/fogg-dam": "/mundos/fogg-dam/"} {
+		if w := pedir(h, "GET", desde, nil); w.Code != http.StatusMovedPermanently || w.Header().Get("Location") != hacia {
+			t.Errorf("%s sin barra: %d %q", desde, w.Code, w.Header().Get("Location"))
+		}
+	}
+	if w := pedir(h, "GET", "/mundos/inventado", nil); w.Code != http.StatusNotFound {
+		t.Errorf("/mundos/inventado sin barra: %d", w.Code)
+	}
+	// En local la lectura lleva lo de local, como cualquier página.
+	if b := pedir(nuevo(t, true), "GET", "/mundos/tucson/", nil).Body.String(); !strings.Contains(b, scriptLocal) {
+		t.Errorf("lectura en local sin GWD_LOCAL: %s", b)
+	}
+	// Cada lugar enmarca un demo que existe.
+	for _, l := range lugares {
+		if w := pedir(h, "GET", "/demos/"+l.Demo+"/lugar.json", nil); w.Code != 200 {
+			t.Errorf("%s: /demos/%s/ no existe (%d)", l.Nombre, l.Demo, w.Code)
+		}
+	}
+}
+
 // Sin -local no hay órdenes (404, no 403), ni recarga, ni nada agregado a la página.
 func TestPublicoNoTieneOrden(t *testing.T) {
 	h := nuevo(t, false)
-	for _, d := range []string{"demo-1", "demo-2"} {
+	for _, d := range []string{"demo-1", "demo-2", "demo-3"} {
 		for _, m := range []string{"POST", "OPTIONS"} {
 			if w := pedir(h, m, "/demos/"+d+"/orden", nil); w.Code != http.StatusNotFound {
 				t.Errorf("%s /demos/%s/orden: %d", m, d, w.Code)
