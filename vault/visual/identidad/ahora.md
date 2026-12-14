@@ -24,9 +24,9 @@ Las siete fichas ilustradas están aprobadas. [[2026-12-13-06-cuatro-fichas|Ver 
 
 ## Estado de la visita
 
-La entrada, Mundos y las tres lecturas se sirven con `gwd -local`. Cada ficha lee el último cuadro pintado por la vista. El catálogo toma la hora y la temperatura cada diez segundos. Las explicaciones son de visual. La prioridad actual viene de la simulación. Sigue abierta [[como-se-lee-un-mundo|la pregunta de Kendry]] sobre cuánto explicar. [[m-0039-textos-de-la-landing-para-la-visita|Textos aprobados de la entrada]] y [[d-0050-la-prioridad-se-muestra-en-publico|prioridad visible en público]].
+El 13 de diciembre de 2026 se publicaron [la entrada](https://gwd.systems/), [Mundos](https://gwd.systems/mundos/) y las tres lecturas en `1f7d425`. Los enlaces de prueba de esta nota siguen apuntando al servidor local. Cada ficha lee el último cuadro pintado por la vista. El catálogo toma la hora y la temperatura cada diez segundos. Las explicaciones son de visual. La prioridad actual viene de la simulación. Sigue abierta [[como-se-lee-un-mundo|la pregunta de Kendry]] sobre cuánto explicar. [[m-0039-textos-de-la-landing-para-la-visita|Textos aprobados de la entrada]] y [[d-0050-la-prioridad-se-muestra-en-publico|prioridad visible en público]].
 
-Kendry eligió [[v-0017-umbral|C · Umbral]] y aprobó [[v-0018-tiempo-y-energia|Tiempo y Energía]], [[v-0019-clima|Clima]] y [[v-0020-cuatro-fichas|Humedad, Crecimiento, Calor y Decisiones]]. También aprobó los tres recorridos y [[v-0023-mundos|Mundos]], la entrada común por lugar o por sistema. Falta evaluar si alguien que entra por primera vez puede explicar una relación entre dos sistemas sin ayuda. La revisión técnica de la landing está en el repositorio privado. No se ha publicado.
+Kendry eligió [[v-0017-umbral|C · Umbral]] y aprobó [[v-0018-tiempo-y-energia|Tiempo y Energía]], [[v-0019-clima|Clima]] y [[v-0020-cuatro-fichas|Humedad, Crecimiento, Calor y Decisiones]]. También aprobó los tres recorridos y [[v-0023-mundos|Mundos]], la entrada común por lugar o por sistema. Falta evaluar si alguien que entra por primera vez puede explicar una relación entre dos sistemas sin ayuda.
 
 ## Historial
 

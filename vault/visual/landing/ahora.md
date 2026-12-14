@@ -14,7 +14,7 @@ Encargo [[m-0025-la-noche-se-ve-y-la-pagina-dice-menos|m-0025]], de [[d-0034-un-
 
 ## Ahora
 
-La landing queda cerrada por ahora; se pasa al Demo 3 (Kendry, 2026-12-12).
+El 13 de diciembre de 2026 se publicó [la entrada con Umbral](https://gwd.systems/) y el acceso a [Mundos](https://gwd.systems/mundos/) en `1f7d425`. [[visual/identidad/ahora|Estado de la visita y capturas]].
 
 **El cielo de noche de verdad**, publicado el 2026-12-12: la luna con su fase y su luz, las estrellas y los planetas reales (solo los que se ven desde el lugar), satélites verosímiles, la noche gris casi neutra (historial 05 a 08; D-0045).
 

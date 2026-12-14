@@ -2,7 +2,7 @@
 
 Es la página que Kendry hizo en otra computadora y entró al repositorio tal cual el 2026-12-11, por el encargo a-0003 y la decisión [A-0004](../vault/arquitectura/decisiones/a-0004-la-landing-vive-en-el-repositorio.md). Está hecha con Vite y three.js. El desplazamiento es el del navegador.
 
-A gwd.systems sale solo lo construido, `dist/`, y nunca el repositorio. Todavía no se publica.
+A gwd.systems sale solo lo construido, `dist/`, y nunca el repositorio. La visita a los tres mundos se publicó el 13 de diciembre de 2026 en `1f7d425`.
 
 ## Levantarla
 
