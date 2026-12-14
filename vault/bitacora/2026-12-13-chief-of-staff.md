@@ -19,3 +19,11 @@ Un agente buscó los números y otro los revisó; entraron a `main` en `d1552f5`
 ## 5. a-0017, las rutas de la visita
 
 Le propuse a `visual` cómo deja Vite las páginas y lo confirmó tal cual. Un agente hizo las rutas en `gwd` y otro las revisó sin hallazgos importantes; entraron a `main` en `0be5f1f`. En el camino apareció un comentario de `visual` que nombraba el vault en `pasto.js`: rompía `juntar.sh`, y `visual` ya lo quitó. Sin push, como pidió Kendry.
+
+## 6. m-0040, v-0010 y a-0018
+
+- **m-0040:** contesté que los bulbos casi caben como configuración, y Kendry los aprobó (D-0051, m-0042, para después de a-0020).
+- **v-0010:** three.js 0.187.0 entró en `motor/vista/three/`.
+- **a-0018:** entró en dos partes. Primero los pendientes de A-0003; después el servidor de demo en el motor, que bajó los tres servidores de 1397 a 579 líneas, sin cambiar ninguna huella.
+- **Lo que se arregló en el camino:** una prueba que el cambio a-0016 de `visual` había dejado fallando.
+- **`visual`** ya comprobó sus páginas con `lugares.json`.
