@@ -1,57 +1,27 @@
 import {nombre,num} from './sistemas.js';
 
-// Solo se enlazan posiciones observadas durante esta visita.
-const muestras=[];
-export function registrar(d){
-  const t=Date.parse(d.momento+'Z')/60000;
-  if(!Number.isFinite(t))return;
-  const ultima=muestras.at(-1);
-  if(ultima&&t<ultima.t)muestras.length=0;
-  if(ultima?.t===t)muestras.pop();
-  muestras.push({t,d});
-  while(muestras[0].t<t-360)muestras.shift();
-}
-
+// Solo la altura mueve los símbolos. La separación horizontal distingue los astros.
 function cielo(d){
-  const x=r=>16+r*288/360,y=a=>61-a*48/90;
-  const frag=document.createDocumentFragment();
   const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
-  svg.setAttribute('viewBox','0 0 320 135');
-  svg.setAttribute('role','img');
-  svg.setAttribute('aria-label',`Sol a ${num(d.sol_altura)} grados de altura, rumbo ${num(d.sol_rumbo)} grados. Luna a ${num(d.luna_altura)} grados, rumbo ${num(d.luna_rumbo)} grados. La línea horizontal marca el horizonte.`);
-  let dibujo='<rect x="0" y="61" width="320" height="53" fill="currentColor" opacity=".048"/>';
-  for(const [i,p] of ['N','E','S','O','N'].entries()){
-    const a=x(i*90);
-    dibujo+=`<path d="M${a} 7V114" stroke="var(--linea)" stroke-dasharray="2 4"/><text x="${a}" y="130">${p}</text>`;
-  }
-  dibujo+='<path d="M0 61H320" stroke="currentColor" opacity=".55"/>';
-  for(const [astro,etiqueta] of [['sol','Sol'],['luna','Luna']]){
-    const r=astro+'_rumbo',a=astro+'_altura';
-    let trazo='',anterior;
-    for(const m of muestras){
-      const unir=anterior&&m.t-anterior.t<=6&&Math.abs(m.d[r]-anterior.d[r])<180;
-      trazo+=(unir?'L':'M')+x(m.d[r])+' '+y(m.d[a]);
-      anterior=m;
-    }
-    const X=x(d[r]),Y=y(d[a]),color='var(--'+astro+')';
-    const delta=x(d.sol_rumbo)-x(d.luna_rumbo);
-    const cerca=Math.abs(delta)<54&&Math.abs(y(d.sol_altura)-y(d.luna_altura))<22;
-    const lado=cerca?(astro==='sol'?delta>=0:delta<0):X<255;
-    const tx=Math.max(19,Math.min(301,X+(lado?29:-29)));
-    const ty=cerca&&Math.abs(tx-X)<20?Y+(Y>60?-17:19):Y;
-    dibujo+=`<path d="${trazo}" stroke="${color}" stroke-width="2" fill="none"/>
-      <g transform="translate(${X} ${Y})" fill="${color}">
-      ${astro==='sol'?'<circle r="6"/><circle r="10" fill="none" stroke="currentColor" opacity=".35"/>':'<path d="M3 -7 A7.6 7.6 0 1 0 7 4 A8 8 0 0 1 3 -7Z"/>'}
-      </g><text class="astro" x="${tx}" y="${ty+4}">${etiqueta}</text>`;
+  svg.setAttribute('viewBox','0 0 320 140');
+  svg.setAttribute('aria-hidden','true');
+  let dibujo=`
+    <rect y="70" width="320" height="70" fill="currentColor" opacity=".055"/>
+    <path d="M0 70H120 M200 70H320" stroke="currentColor" opacity=".55"/>
+    <text x="160" y="74">Horizonte</text>`;
+  for(const [astro,x] of [['sol',65],['luna',255]]){
+    const altura=d[astro+'_altura'];
+    const y=70-altura*55/90;
+    const signo=astro==='sol'
+      ? '<circle r="7"/><path stroke="var(--sol)" stroke-width="1.5" stroke-linecap="round" d="M0 -10V-13M0 10V13M10 0H13M-10 0H-13M7 7L9 9M-7 -7L-9 -9M7 -7L9 -9M-7 7L-9 9"/>'
+      : '<path d="M3 -10 A10 10 0 1 0 9 5 A10 10 0 0 1 3 -10Z"/>';
+    dibujo+=`<path d="M${x} 70V${y}" stroke="var(--${astro})" stroke-dasharray="2 3"/>
+      <g transform="translate(${x} ${y})" fill="var(--${astro})">
+        <circle r="14" fill="var(--fondo)"/>${signo}
+      </g>`;
   }
   svg.innerHTML=dibujo;
-  frag.append(svg);
-  const pie=document.createElement('div');
-  pie.className='leyenda';
-  const duracion=muestras.length?muestras.at(-1).t-muestras[0].t:0;
-  pie.textContent=duracion?'Rastro observado · '+duracion+' min del mundo':'El rastro empieza al abrir el mundo.';
-  frag.append(pie);
-  return frag;
+  return svg;
 }
 
 function energia(d,o){

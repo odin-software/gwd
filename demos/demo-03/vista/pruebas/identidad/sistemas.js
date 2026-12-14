@@ -31,9 +31,18 @@ export function objetos(d,s){
 
 export function contar(d,s,o){
   switch(s){
-    case 'tiempo':return ['¿Dónde está el sol?', 'La línea marca el horizonte. Por debajo quedan los astros que no se ven desde aquí.',
-      [['Fecha',d.momento.slice(0,10)],['Altura del sol',num(d.sol_altura,'°')],['Altura lunar',num(d.luna_altura,'°')],medida('Luna iluminada',d.luna_iluminada)],
-      d.sol_altura<0?'El sol está bajo el horizonte. Una luna iluminada puede estar también fuera de vista.':'Fíjate en la dirección de las sombras y en cómo cambia su longitud con la altura del sol.'];
+    case 'tiempo':{
+      const sol=d.sol_altura,luna=d.luna_altura;
+      const posicion=a=>a===0?'En el horizonte':num(Math.abs(a),'°')+(a>0?' por encima':' por debajo');
+      const resumen=sol===0||luna===0
+        ?sol===luna?'El sol y la luna están en el horizonte.':(sol===0?'El sol':'La luna')+' está en el horizonte.'
+        :sol>0
+          ?luna>0?'El sol y la luna están sobre el horizonte.':'El sol está sobre el horizonte y la luna está debajo.'
+          :luna>0?'La luna está sobre el horizonte. El sol está debajo.':'El sol y la luna están bajo el horizonte.';
+      return ['¿Qué hay en el cielo?',resumen,
+        [['Sol',posicion(sol)],['Luna',posicion(luna)],medida('Luna iluminada',d.luna_iluminada),['Fecha local',d.momento.slice(0,10)]],
+        'La línea representa el horizonte. A mayor altura del sol, más cortas son las sombras. La parte iluminada de la luna se mide incluso cuando está bajo el horizonte.'];
+    }
     case 'clima':return ['¿Qué trae el viento?', 'Una misma lectura del clima da intensidad a la lluvia y movimiento al paisaje.',
       [['Aire',temp(d.temperatura)],medida('Nubosidad',d.nubes),['Viento',num(d.viento_fuerza,' km/h')],['Lluvia',num(d.lluvia,' mm/h')]],
       d.lluvia>0?'Llueve en este punto del mundo. La lectura indica cuánta lluvia cae por hora.':d.lluvia_cerca?.length?'Hay lluvia en los alrededores. Aquí todavía no cae.':'Ahora no llueve aquí. La nubosidad y la lluvia se miden por separado.'];

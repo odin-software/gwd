@@ -125,9 +125,7 @@ h2{font-size:clamp(27px,2.35vw,36px)}
 /* Instrumentos de la ficha */
 #diagrama{--sol:#ae5a0c;--luna:#46699b;margin:14px 0}
 .noche #diagrama{--sol:#ffbe60;--luna:#a6c6ff}
-#diagrama>svg{display:block;width:100%;height:auto;stroke:none;fill:var(--sutil);font:11px Mono;text-anchor:middle}
-#diagrama .astro{fill:var(--tinta);font:530 12px Geist;paint-order:stroke;stroke:var(--fondo);stroke-width:3}
-.leyenda{font-size:12px;color:var(--sutil);margin-top:9px}
+#diagrama>svg{display:block;width:100%;height:auto;stroke:none;fill:var(--sutil);font:500 12px Geist;text-anchor:middle}
 .intercambio{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:8px;align-items:center;margin:20px 0;font-size:13px}
 .origen strong{display:block;font-weight:550;line-height:1.2}
 .origen small,.enlace,.destino small{color:var(--sutil);font-size:12px}
