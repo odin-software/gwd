@@ -35,7 +35,8 @@ function energia(d,o){
   titulo.textContent=nombre(o.donde);
   origen.append(titulo);
   if(planta){
-    for(const [k,etiqueta] of [['verde','Verde'],['seco','Seco']]){
+    const reservas=planta.nombre==='barro'?[['verde','Bulbos']]:[['verde','Verde'],['seco','Seco']];
+    for(const [k,etiqueta] of reservas){
       if(k==='seco'&&o.clase==='ganso')continue;
       const fila=document.createElement('div');
       fila.className='reserva '+k;
@@ -146,6 +147,20 @@ function agua(d,o){
 
 // Cada grupo tiene su propia escala. El dibujo representa reservas, no una tasa.
 function pasto(d,o){
+  if(o.nombre==='barro'){
+    // Diez partes de la reserva. La última se rellena de forma proporcional.
+    let dibujo='<path d="M21 52H299" stroke="var(--sutil)"/>';
+    for(let i=0;i<10;i++){
+      const x=34+28*i, parte=Math.max(0,Math.min(1,10*o.verde-i));
+      dibujo+=`<g transform="translate(${x} 52)">
+        <path d="M0 0Q-11-9-10-23Q-2-17 0-3Q0-25 8-33Q9-19 3-6L11-15Q9-4 0 0" fill="var(--acento)" opacity="${.13+.87*parte}"/>
+        <path d="M0 0C-1 8-10 9-10 19A10 10 0 0 0 10 19C10 9 1 8 0 0" fill="var(--sol)" opacity=".15"/>
+        <clipPath id="parte-${i}"><rect x="-11" y="${29*(1-parte)}" width="22" height="29"/></clipPath>
+        <path d="M0 0C-1 8-10 9-10 19A10 10 0 0 0 10 19C10 9 1 8 0 0" fill="var(--sol)" clip-path="url(#parte-${i})"/>
+      </g>`;
+    }
+    return lamina(115,dibujo+`<text x="160" y="103">Bulbos · ${num(o.verde*100,' %')}</text>`);
+  }
   let dibujo='<path d="M160 14V92" stroke="var(--linea)"/>';
   for(const [x,valor,color,texto] of [[80,o.verde,'var(--acento)','Verde'],[240,o.seco,'var(--sol)','Seco']]){
     for(let i=0;i<29;i++){

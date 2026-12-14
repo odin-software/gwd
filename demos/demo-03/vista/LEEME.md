@@ -32,3 +32,9 @@ El taller con `?estudio=alba` ofrece escenas de ejemplo en el navegador. Se pued
 En el taller, **Grupo** encuadra una vez a los animales presentes. Se abre con `?seguir=grupo` o `?estudio=dia&seguir=grupo`. El encuadre cambia en vertical y al cambiar la escena de estudio. No persigue a cada animal. Desde Grupo, toca uno para seguirlo y usa **Volver** para recuperar la vista de grupo. Otro toque en **Volver** restaura el Mirador.
 
 El altavoz del taller habilita una prueba de viento y lluvia con Web Audio, apagada al entrar. Sintetiza ambas capas según el viento y la lluvia que comunica el mundo. No reproduce voces de animales.
+
+## El barro de las juncias
+
+En la franja a la izquierda de la charca, `mojado` oscurece la tierra y `verde` determina la proporción de brotes visibles. Los bulbos están enterrados. Los brotes son una indicación visual de la reserva compartida, sin inventar posiciones de bulbos en la simulación. La cuadrícula de `barro.js` ocupa 60 m² sin quitar superficie a las matas.
+
+En el taller, compara `?estudio=bulbos`, `?estudio=pocos` y `?estudio=vacio`. Añade `&seguir=ganso-1` a los dos primeros para observar el pico. Son ejemplos locales. Para ver los datos del mundo abre `/mundos/fogg-dam/?ver=guia&s=pasto&mata=barro&animal=ganso-1`.

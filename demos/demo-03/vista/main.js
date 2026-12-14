@@ -151,8 +151,10 @@ function texto() {
   const lineas = ensayo?['Prueba visual · datos de ejemplo']:[`${f} ${h} · Darwin · ${d.temperatura.toFixed(0)} °C${d.lluvia > 0 ? ` · llueve ${d.lluvia.toFixed(1)} mm/h` : ''}${reloj?.pausado ? ' · en pausa' : reloj?.ritmo > 1 ? ` · ×${reloj.ritmo}` : ''}`];
   for (const e of d.entes) lineas.push(`${e.nombre.padEnd(9)} ${e.donde.padEnd(13)} ${(NOMBRE_HACE[e.hace] ?? e.hace).padEnd(12)} energía ${e.energia.toFixed(2)}${e.agotado?' · AGOTADO':''}${e.ante ? ` · ante ${e.ante}` : ''}`);
   if (P.get('matas') !== '0') {
-    const ms = d.cosas.filter((c) => c.verde !== undefined).map((c) => `${c.nombre.replace('mata-', '')} ${c.verde.toFixed(2)}/${c.seco.toFixed(2)}`);
+    const barro=d.cosas.find(c=>c.nombre==='barro');
+    const ms = d.cosas.filter((c) => c!==barro && c.verde !== undefined).map((c) => `${c.nombre.replace('mata-', '')} ${c.verde.toFixed(2)}/${c.seco.toFixed(2)}`);
     lineas.push('verde/seco: ' + ms.slice(0, 7).join('  '), '            ' + ms.slice(7).join('  '));
+    if(barro)lineas.push(`barro · bulbos ${(100*barro.verde).toFixed(1)} % · humedad ${(100*barro.mojado).toFixed(1)} %`);
   }
   $('taller').textContent = lineas.join('\n');
 }

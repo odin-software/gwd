@@ -71,6 +71,22 @@ try {
       await boton.click();
       await comprobar();
     }
+    if(demo===3){
+      await page.click('[data-sistema="pasto"]');
+      await page.select('#objeto','barro');
+      assert.match(await page.$eval('#diagrama',e=>e.textContent),/Bulbos · .*%/);
+      assert.ok(await page.$('#p-barro'));
+      await page.click('#sigue');
+      await page.click('#capitulos button:nth-child(2)');
+      assert.match(await page.$eval('#texto',e=>e.textContent),/barro/);
+      await page.click('#sigue');
+      assert.equal(await page.$eval('#objeto',e=>e.value),'barro');
+      await page.click('#sigue');
+      assert.match(await page.$eval('#objeto',e=>e.value),/^ganso-/);
+      await comprobar();
+      await page.click('#capitulos button:first-child');
+      await page.click('#previo');
+    }
     await page.click('#previo');
     assert.equal(await page.$eval('#estado',e=>e.textContent),'Datos fijos');
     await page.click('#previo');

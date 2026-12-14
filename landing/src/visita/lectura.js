@@ -118,7 +118,10 @@ function protagonistas(datos){
   }
   if(!animal){
     const aqui=animales.filter(o=>o.donde===mata.nombre);
-    animal=aqui.find(o=>o.hace==='come')||aqui[0]||animales.find(o=>o.hace==='come'&&presente(o))||animales.find(o=>o.donde!=='fuera')||animales[0];
+    const especie=mata.nombre==='barro'?'ganso':'ualabi';
+    const candidatos=animales.filter(o=>o.clase===especie);
+    animal=aqui.find(o=>o.hace==='come')||aqui[0]||candidatos.find(o=>o.donde!=='fuera')||
+      candidatos[0]||animales[0];
   }
   hilo.mata=mata.nombre;
   hilo.animal=animal.nombre;
@@ -135,6 +138,8 @@ function capitulo(d,{mata,sitio,animal},texto){
     dia:d.sol_altura>0,llueve,seca,secaConLluvia:seca&&llueve,cerca:d.lluvia_cerca?.length,
     ocupado:sitio?.entes.length,juntos:sitio&&sitio===actual,enSitio:!!actual,
     orilla:mata?.nombre==='mata-del-agua',sinPasto:mata?.verde===0&&mata.seco===0,
+    barro:mata?.nombre==='barro',sinBulbos:mata?.nombre==='barro'&&mata.verde===0,
+    ganso,enBarro:actual?.nombre==='barro',comeBulbos:come&&actual?.nombre==='barro',
     aqui,come,comeAqui:aqui&&come,fuera:animal?.donde==='fuera',
     alimento:mata?.verde>0||(!ganso&&mata?.seco>0),resguardo:animal?.manda==='resguardarse',
     otro:true
@@ -142,7 +147,7 @@ function capitulo(d,{mata,sitio,animal},texto){
   const valores={
     texto,aire:num(d.temperatura,' °C'),calor:num(actual?.calor,' °C'),cuerpo:num(animal?.calor,' °C'),
     planta:nombre(mata?.nombre).toLowerCase(),quien:nombre(animal?.nombre),
-    donde:nombre(animal?.donde).toLowerCase(),reserva:ganso?'pasto verde':'pasto verde o seco'
+    donde:nombre(animal?.donde).toLowerCase()
   };
   function narrar(parte){
     if(Array.isArray(parte))return parte.map(narrar).join('');

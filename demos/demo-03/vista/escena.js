@@ -2,6 +2,7 @@
 import * as THREE from 'three';
 import { campo, distancia, altura, pradera, suelo, charca, zonas } from './terreno.js';
 import { cubiertaDelSuelo, precipitacion } from './clima.js';
+import { franja, juncias, puestos as puestosBarro } from './barro.js';
 import { contactos } from './contacto.js';
 import { bosque } from './bosque.js';
 import { sabana } from './sabana.js';
@@ -13,7 +14,7 @@ export const OJO = new THREE.Vector3(0,75*Math.sin(angulo),75*Math.cos(angulo)).
 
 // Una reserva por mancha. El índice cero conserva el tapiz ambiental.
 // La raíz decide la pertenencia de toda la planta, también en la orilla.
-function cobertura(zona) {
+function cobertura(zona,barro) {
   const indices = new Map(zona.matas.map((c,i)=>[c.nombre,i+1]));
   const valores = Array.from({length:indices.size+1},()=>new THREE.Vector2(1,0));
   const foco = new THREE.Vector4();
@@ -21,7 +22,10 @@ function cobertura(zona) {
   function conectar(g,mat,instancias) {
     const raices = g.attributes.raiz;
     const codigos = new Float32Array(raices.count);
-    for (let i=0;i<raices.count;i++) codigos[i]=zona.id(raices.getX(i),raices.getZ(i));
+    for (let i=0;i<raices.count;i++) {
+      const x=raices.getX(i),z=raices.getZ(i);
+      codigos[i]=barro?.contiene(x,z)?-1:zona.id(x,z);
+    }
     const Atributo = instancias ? THREE.InstancedBufferAttribute : THREE.BufferAttribute;
     g.setAttribute('zona',new Atributo(codigos,1));
     if(conectados.has(mat))return;
@@ -39,6 +43,7 @@ function cobertura(zona) {
         ${instancias?'':'attribute vec3 raiz; attribute float altoPlanta;'}
       `+sh.vertexShader.replace('#include <project_vertex>',`
         float alturaHoja=${instancias?'forma.x':'altoPlanta'};
+        if(zona<0.)transformed=raiz;
         if(zona>.5){
           vec2 r=reservas[int(zona)];
           float total=clamp(r.x+r.y,0.,1.);
@@ -91,10 +96,17 @@ function cobertura(zona) {
 export function crearRincon(escena,lugar,{densidad=11}={}) {
   const {piso}=suelo(escena);
   const apoyar=contactos(piso.material);
-  const zona=zonas(lugar),pasto=cobertura(zona);
+  const zona=zonas(lugar),barro=franja(lugar,zona),pasto=cobertura(zona,barro);
   const reloj={value:0},brisa={value:0},copas={value:0},amplitudPasto={value:1};
   const viento={value:new THREE.Vector2()},objetivoViento=new THREE.Vector2();
-  const pintarSuelo=cubiertaDelSuelo(piso,zona),llover=precipitacion(escena,viento);
+  const pintarMatas=cubiertaDelSuelo(piso,zona),llover=precipitacion(escena,viento);
+  const pintarBarro=barro&&juncias(escena,piso,barro,brisa,viento);
+  function pintarSuelo(cosas){
+    pintarMatas(cosas);
+    if(!barro)return;
+    const reserva=cosas.find(c=>c.nombre===barro.cosa.nombre);
+    if(reserva?.verde!=null)pintarBarro(reserva);
+  }
   const entorno={escena,viento,altura,distancia,pradera,campo,tiempo:brisa,lugar,reservas:pasto};
   ribera({...entorno,vientoAire:viento});
   sabana({...entorno,densidad,amplitudPasto,zona});
@@ -152,7 +164,11 @@ export function crearRincon(escena,lugar,{densidad=11}={}) {
     if(!c)return null;
     const [este,norte]=c.posicion;
     let x=-este,z=norte;
-    if(c.clase==='mata'){
+    if(c===barro?.cosa){
+      // Dejar el pico y la silueta de cada ganso libres desde el mirador.
+      const [dx,dz]=puestosBarro[n];
+      x+=dx;z+=dz;
+    } else if(c.clase==='mata'){
       const id=zona.matas.indexOf(c)+1;
       const a=c.junto_al_agua?Math.PI/2+(n-(total-1)/2)*.57:n*2.4+.7;
       const radio=c.junto_al_agua?4.9:1.9*Math.sqrt(n/total);

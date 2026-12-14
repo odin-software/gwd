@@ -1,7 +1,7 @@
 {
   "nombre": "Fogg Dam",
   "pais": "Australia",
-  "pregunta": "¿Cómo pasa la energía del pasto a un animal?",
+  "pregunta": "¿Cómo pasa la energía de una planta a un animal?",
   "fichas": {
     "tiempo": {
       "titulo": "¿Qué hay en el cielo?",
@@ -12,16 +12,16 @@
       "pregunta": "¿Cuánta lluvia cae sobre la sabana?"
     },
     "agua": {
-      "titulo": "¿Cuánta agua tiene la mata?",
-      "pregunta": "¿Tiene más agua la mata de la orilla?"
+      "titulo": "¿Cuánta humedad queda?",
+      "pregunta": "¿Dónde hay más humedad, en la mata de la orilla o en el barro?"
     },
     "pasto": {
-      "titulo": "¿Cuánto pasto queda?",
-      "pregunta": "¿Cuánto pasto verde y seco queda?"
+      "titulo": "¿Cuánto alimento queda?",
+      "pregunta": "¿Cuánto pasto y cuántos bulbos quedan?"
     },
     "energia": {
       "titulo": "¿De dónde sale la energía?",
-      "pregunta": "¿Qué puede comer el ualabí que el ganso deja?"
+      "pregunta": "¿De dónde sacan energía el ganso y el ualabí?"
     },
     "decision": {
       "titulo": "¿Qué guía al animal?",
@@ -34,42 +34,51 @@
       "titulo": "Del agua al alimento",
       "texto": {
         "llueve": "Ahora llueve en Fogg Dam. ¿Cómo llega el agua que cae sobre la sabana a influir en lo que come un animal?",
-        "cerca": "Llueve cerca, pero aquí no. ¿De dónde saca agua el pasto cuando deja de llover?",
-        "otro": "Ahora no llueve en Fogg Dam. ¿De dónde saca agua el pasto cuando deja de llover?"
+        "cerca": "Llueve cerca, pero aquí no. ¿Dónde queda agua después de la lluvia?",
+        "otro": "Ahora no llueve en Fogg Dam. ¿Dónde queda agua después de la lluvia?"
       },
       "subtitulo": "Mira el suelo",
-      "nota": "La lluvia dura un rato. La humedad puede quedarse mucho más tiempo. Vamos a observar una mata.",
-      "siguiente": "Ver la mata"
+      "nota": "La humedad puede durar más que la lluvia. Mira una mata o el barro a la izquierda de la charca.",
+      "siguiente": "Ver la humedad"
     },
     {
       "sistema": "agua",
       "titulo": "El agua que queda",
       "texto": {
+        "barro": "{texto} La gota muestra el agua disponible en el barro. Con suficiente humedad crecen los bulbos de las juncias.",
         "orilla": "Esta mata tiene una ventaja. Está junto a la charca y conserva acceso al agua incluso en la estación seca.",
         "seca": "Esta mata está seca. Prueba con la mata de la orilla, que tiene la charca al lado.",
         "llueve": "La lluvia aporta agua al suelo. La gota muestra cuánta tiene disponible esta mata ahora.",
         "otro": "Aunque ahora no llueve, esta mata aún tiene agua disponible. La gota muestra cuánta queda."
       },
-      "subtitulo": "Elige una mata",
-      "nota": "Puedes tocar otro punto del paisaje. En el siguiente paso verás cuánto pasto hay en la mata elegida.",
-      "siguiente": "Ver el pasto"
+      "subtitulo": "Elige dónde mirar",
+      "nota": "Toca una mata o el barro. En el siguiente paso verás qué reserva hay en ese sitio.",
+      "siguiente": "Ver la reserva"
     },
     {
       "sistema": "pasto",
-      "titulo": "Dos reservas en una mata",
-      "texto": "{texto} Con agua puede crecer pasto verde. Al secarse, parte de ese pasto pasa a la reserva seca.",
-      "subtitulo": "¿Quién puede comer aquí?",
+      "titulo": "Lo que crece aquí",
+      "texto": {
+        "sinBulbos": "Sin bulbos, el barro queda al descubierto.",
+        "barro": "{texto} Mira las juncias. Cuantos menos brotes ves, menos bulbos quedan bajo el barro.",
+        "otro": "{texto} Con agua puede crecer pasto verde. Al secarse, parte de ese pasto pasa a la reserva seca."
+      },
+      "subtitulo": "¿Quién come aquí?",
       "nota": {
+        "sinBulbos": "Sin bulbos, los gansos pueden irse. Sigue a uno para comprobar si aún está aquí.",
+        "barro": "Los gansos buscan bulbos en el barro. En el siguiente paso puedes seguir a uno.",
         "sinPasto": "Ahora no queda alimento en esta mata. Veamos qué hace un animal cuando necesita energía.",
-        "otro": "El ganso solo aprovecha el verde. El ualabí también puede comer pasto seco, aunque le aporta menos energía."
+        "otro": "El ualabí puede comer pasto verde o seco. El seco le aporta menos energía."
       },
       "siguiente": "Ver al animal"
     },
     {
       "sistema": "energia",
-      "titulo": "Del pasto al animal",
+      "titulo": "De la planta al animal",
       "texto": {
         "fuera": "{quien} está fuera del lugar. Elige otro animal para ver qué hace ahora.",
+        "comeBulbos": "{quien} saca bulbos del barro. La flecha muestra cómo recibe energía al comer.",
+        "enBarro": "{quien} está en el barro. Ahora no está comiendo.",
         "comeAqui": "{quien} está en la {planta}. Está comiendo. La flecha indica que recibe energía de la planta.",
         "aqui": "{quien} está en la {planta}. Está junto al pasto, pero ahora no está comiendo.",
         "come": "{quien} está en otro sitio. Ahora come en la {donde}. Las reservas que ves son de esa otra mata.",
@@ -86,7 +95,10 @@
       "subtitulo": "Del agua a la decisión",
       "nota": {
         "fuera": "Cuando el animal regrese, podrás consultar su acción y su prioridad.",
-        "come": "El agua permite que crezca el pasto. {quien} puede aprovechar {reserva}. Ahora come en la {donde}.",
+        "comeBulbos": "Las juncias guardan energía en los bulbos. Al comerlos, {quien} recibe parte de esa energía.",
+        "come": "{quien} está comiendo en la {donde}. El pasto que crece con el agua le aporta energía.",
+        "ganso": "{quien} puede buscar bulbos en el barro. Ahora su acción es otra.",
+        "barro": "El ualabí busca pasto en las matas. Los bulbos del barro quedan para los gansos.",
         "otro": [
           {
             "alimento": "En la {planta} hay pasto que este animal puede comer. ",
