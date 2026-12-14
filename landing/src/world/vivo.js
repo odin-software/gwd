@@ -59,6 +59,9 @@ export function crearVivo(ruta) {
       if (!r.ok) throw Error(String(r.status));
       const m = await r.json();
       if (peticion !== actual) return;
+      // Al reabrir, la muestra anterior pertenece a otra visita. Interpolar
+      // solo entre mensajes consecutivos del nuevo flujo.
+      anterior = ultimo = null;
       seguir(m);
       if (congelado) { peticion = null; return; }
       const flujo = new EventSource(base + 'flujo?cada=1000');

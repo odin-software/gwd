@@ -57,22 +57,38 @@ for(const [clave,etiqueta] of Object.entries(etiquetas)){
 }
 elegir(new URLSearchParams(location.search).get('s'));
 
-async function actualizar({base,datos}){
+async function actualizar({base,datos},salida){
   try{
-    const r=await fetch(base+'estado',{cache:'no-store',signal:AbortSignal.timeout(7000)});
+    const r=await fetch(base+'estado',{cache:'no-store',signal:AbortSignal.any([salida,AbortSignal.timeout(7000)])});
     if(!r.ok)throw Error();
     const {datos:d,reloj}=await r.json();
+    if(salida.aborted)return;
     if(base===disponibles[0].base)document.body.classList.toggle('noche',d.sol_altura<0);
     datos.textContent=d.momento.slice(11,16)+' · '+num(d.temperatura,' °C');
     datos.title=reloj.pausado?'En pausa':'Ritmo ×'+reloj.ritmo;
     datos.classList.toggle('vivo',!reloj.pausado);
   }catch{
+    if(salida.aborted)return;
     datos.textContent='Sin conexión';
     datos.title='';
     datos.classList.remove('vivo');
   }
 }
-function leer(){if(!document.hidden)fichas.forEach(actualizar)}
-leer();
-setInterval(leer,10000);
-document.addEventListener('visibilitychange',leer);
+// Mundos no abre flujos. Suspender también las consultas de las tarjetas.
+let salida, intervalo;
+function detener(){
+  clearInterval(intervalo);
+  salida?.abort();
+  salida=null;
+}
+function iniciar(){
+  if(document.hidden||salida)return;
+  salida=new AbortController();
+  const leer=()=>fichas.forEach(ficha=>actualizar(ficha,salida.signal));
+  leer();
+  intervalo=setInterval(leer,10000);
+}
+document.addEventListener('visibilitychange',()=>document.hidden?detener():iniciar());
+addEventListener('pagehide',detener);
+addEventListener('pageshow',iniciar);
+iniciar();
