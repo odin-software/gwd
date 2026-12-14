@@ -10,9 +10,10 @@ import (
 	"flag"
 	"fmt"
 	"log"
+	"path"
 	"strings"
 
-	"gwd/demo-01/sim/armar"
+	"gwd/motor/armar"
 	"gwd/motor/clima/medida"
 )
 
@@ -37,7 +38,9 @@ func main() {
 	paso := flag.Int("paso", 10, "minutos entre muestras")
 	flag.Parse()
 
-	m, err := armar.Cargar(*rutaMundo)
+	// Solo el tiempo y el clima.
+	m, err := armar.Armar(nil, path.Dir(*rutaMundo), armar.Demo{Mundo: path.Base(*rutaMundo),
+		Sistemas: []armar.Pieza{{Sistema: "tiempo"}, {Sistema: "clima"}}})
 	if err != nil {
 		log.Fatal(err)
 	}

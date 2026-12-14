@@ -11,8 +11,9 @@ import (
 	"strings"
 	"time"
 
-	"gwd/demo-02/sim/armar"
+	"gwd/motor/armar"
 	"gwd/motor/nombres"
+	"gwd/motor/notar"
 )
 
 func main() {
@@ -27,6 +28,10 @@ func main() {
 	if err != nil {
 		log.Fatal(err)
 	}
+	nt, err := armar.Sistema[*notar.Sistema](m)
+	if err != nil {
+		log.Fatal(err)
+	}
 	dia, err := time.ParseInLocation("2006-01-02", *fecha, m.Tiempo.Zona())
 	if err != nil {
 		log.Fatal(err)
@@ -36,7 +41,7 @@ func main() {
 	for _, c := range m.Lugar.Cosas {
 		cab = append(cab, fmt.Sprintf("%-16s", c.Nombre+" sol/calor"))
 	}
-	for _, e := range m.Notar.Nombres() {
+	for _, e := range nt.Nombres() {
 		cab = append(cab, fmt.Sprintf("%-60s", e))
 	}
 	fmt.Println(strings.Join(cab, " | "))
@@ -46,7 +51,7 @@ func main() {
 		for _, c := range m.Lugar.Cosas {
 			fila = append(fila, fmt.Sprintf("%4.2f %5.1f      ", p.Valores[nombres.DeCosa(c.Nombre, nombres.Sol)], p.Valores[nombres.DeCosa(c.Nombre, nombres.Calor)]))
 		}
-		for _, e := range m.Notar.EnPalabras(p) {
+		for _, e := range nt.EnPalabras(p) {
 			fila = append(fila, fmt.Sprintf("%-12s %-12s %-10s %4.1f %-20s", e.Donde, e.Hace, e.Ante, e.Calor, e.Manda))
 		}
 		fmt.Println(strings.Join(fila, " | "))

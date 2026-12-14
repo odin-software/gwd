@@ -9,18 +9,23 @@ import (
 	"testing"
 	"time"
 
-	"gwd/demo-01/sim/armar"
+	"gwd/motor/armar"
 	"gwd/motor/clima"
 	"gwd/motor/comun"
 	"gwd/motor/mundo"
 	"gwd/motor/tiempo"
 )
 
-// El mundo inventado y el charco son los mundos de prueba del motor.
-const (
-	rutaInventado = "../../../../motor/config/pruebas/inventado.json"
-	rutaCharco    = "../../../../motor/config/pruebas/charco.json"
-)
+// inventado arma el mundo inventado con un charco, los mundos de prueba del motor.
+func inventado(t *testing.T) *mundo.Mundo {
+	t.Helper()
+	m, err := armar.Armar(nil, "../../../../motor/config/pruebas", armar.Demo{Mundo: "inventado.json",
+		Sistemas: []armar.Pieza{{Sistema: "tiempo"}, {Sistema: "clima"}, {Sistema: "mojarse", Config: "charco.json"}}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	return m.Mundo
+}
 
 // banco arma un servidor con el mundo inventado y un reloj que solo avanza cuando el test lo
 // mueve.
@@ -33,10 +38,7 @@ type banco struct {
 
 func nuevoBanco(t *testing.T) *banco {
 	t.Helper()
-	m, err := armar.Cargar(rutaInventado, rutaCharco)
-	if err != nil {
-		t.Fatal(err)
-	}
+	m := inventado(t)
 	b := &banco{t: t, ahora: time.Date(2026, 8, 15, 18, 0, 0, 0, time.UTC)}
 	r := NuevoReloj(func() time.Time { return b.ahora })
 	b.srv = Nuevo(m, r)
@@ -146,10 +148,7 @@ func TestOrdenesMalas(t *testing.T) {
 
 // Sin conOrden (gwd sin -local) /orden no existe: 404, no 403.
 func TestSinOrden(t *testing.T) {
-	m, err := armar.Cargar(rutaInventado, rutaCharco)
-	if err != nil {
-		t.Fatal(err)
-	}
+	m := inventado(t)
 	h := Nuevo(m, NuevoReloj(time.Now)).Manejador(false)
 	for _, metodo := range []string{"POST", "OPTIONS"} {
 		r := httptest.NewRequest(metodo, "/orden", strings.NewReader(`{"orden":"pausar"}`))

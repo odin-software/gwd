@@ -1,0 +1,9 @@
+{
+ "nota": "Las rutas van desde esta carpeta. El mundo de Santo Domingo: el tiempo, el clima y mojarse para el lugar (A-0012).",
+ "mundo": "santo-domingo.json",
+ "sistemas": [
+  {"sistema": "tiempo"},
+  {"sistema": "clima"},
+  {"sistema": "mojarse", "config": "mojarse.json"}
+ ]
+}

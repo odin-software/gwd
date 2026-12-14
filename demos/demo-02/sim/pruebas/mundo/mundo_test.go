@@ -1,4 +1,4 @@
-package armar_test
+package mundo_test
 
 import (
 	"crypto/sha256"
@@ -12,15 +12,25 @@ import (
 	"testing"
 	"time"
 
-	"gwd/demo-02/sim/armar"
+	"gwd/motor/armar"
 	"gwd/motor/comun"
 	"gwd/motor/nombres"
+	"gwd/motor/notar"
 )
 
 const (
-	rutaDemo      = "../config/demo.json"
-	rutaInventado = "../config/pruebas/demo.json"
+	rutaDemo      = "../../config/demo.json"
+	rutaInventado = "../../config/pruebas/demo.json"
 )
+
+func notarDe(t *testing.T, m *armar.Mundo) *notar.Sistema {
+	t.Helper()
+	n, err := armar.Sistema[*notar.Sistema](m)
+	if err != nil {
+		t.Fatal(err)
+	}
+	return n
+}
 
 func cargar(t *testing.T, ruta string) *armar.Mundo {
 	t.Helper()
@@ -100,7 +110,8 @@ func TestElReinicioNoSeNota(t *testing.T) {
 	for _, ruta := range []string{rutaDemo, rutaInventado} {
 		m := cargar(t, ruta)
 		zona := m.Tiempo.Zona()
-		cfg := m.Notar.Config()
+		nt := notarDe(t, m)
+		cfg := nt.Config()
 		revisados := 0
 		for _, anio := range []int{2026, 2077, 2213} {
 			// Todo el año (D-0034), un día sí y otro no, para que tarde lo de antes.
@@ -117,7 +128,7 @@ func TestElReinicioNoSeNota(t *testing.T) {
 					}
 					// De noche manda el punto resguardarse, y manda dice su palabra (contrato v3: en
 					// Tucson, "resguardarse").
-					for _, ep := range m.Notar.EnPalabras(p) {
+					for _, ep := range nt.EnPalabras(p) {
 						if ep.Nombre == e.Nombre && ep.Manda != e.Lista[0].Palabra() {
 							t.Fatalf("%s %s: antes del reinicio %s manda %q, no %q", ruta, d.Format("2006-01-02"), e.Nombre, ep.Manda, e.Lista[0].Palabra())
 						}
@@ -153,19 +164,19 @@ func TestReinicioDeDiaNoSeAcepta(t *testing.T) {
 		}
 	}
 	igual := func(s string) string { return s }
-	abs, _ := filepath.Abs("../config")
-	copiar("../config/demo.json", "demo.json", func(s string) string {
+	abs, _ := filepath.Abs("../../config")
+	copiar("../../config/demo.json", "demo.json", func(s string) string {
 		s = strings.Replace(s, `"tucson.json"`, `"`+filepath.Join(abs, "tucson.json")+`"`, 1)
 		s = strings.Replace(s, `"../../contrato/lugar.json"`, `"`+filepath.Join(abs, "../../contrato/lugar.json")+`"`, 1)
 		return s
 	})
-	copiar("../config/calor.json", "calor.json", igual)
-	copiar("../config/entes.json", "entes.json", igual)
+	copiar("../../config/calor.json", "calor.json", igual)
+	copiar("../../config/entes.json", "entes.json", igual)
 	if _, err := armar.Cargar(filepath.Join(dir, "demo.json")); err != nil {
 		t.Fatalf("la copia sin cambios no carga: %v", err)
 	}
 	// A las 6 de la mañana de junio ya salió el sol en Tucson (sale hacia las 5:20).
-	copiar("../config/entes.json", "entes.json", func(s string) string {
+	copiar("../../config/entes.json", "entes.json", func(s string) string {
 		return strings.Replace(s, `"reinicio_hora": 3`, `"reinicio_hora": 6`, 1)
 	})
 	if _, err := armar.Cargar(filepath.Join(dir, "demo.json")); err == nil || !strings.Contains(err.Error(), "no cae de noche") {
@@ -179,7 +190,8 @@ func TestNuncaCabenMasDeLosQueCaben(t *testing.T) {
 	for _, ruta := range []string{rutaDemo, rutaInventado} {
 		m := cargar(t, ruta)
 		zona := m.Tiempo.Zona()
-		cfg := m.Notar.Config()
+		nt := notarDe(t, m)
+		cfg := nt.Config()
 		vistos := map[string]bool{}
 		for tt := time.Date(2026, 6, 1, 0, 0, 0, 0, zona); tt.Before(time.Date(2026, 6, 15, 0, 0, 0, 0, zona)); tt = tt.Add(time.Minute) {
 			p := m.En(tt.UnixMilli())
@@ -202,7 +214,7 @@ func TestNuncaCabenMasDeLosQueCaben(t *testing.T) {
 					t.Fatalf("%s %s: en %s hay %d y caben %d", ruta, tt, m.Lugar.Cosas[d].Nombre, n, m.Lugar.Cosas[d].Caben)
 				}
 			}
-			for _, e := range m.Notar.EnPalabras(p) {
+			for _, e := range nt.EnPalabras(p) {
 				vistos[e.Hace] = true
 				vistos[e.Manda] = true
 			}

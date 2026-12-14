@@ -17,19 +17,24 @@ import (
 	"sort"
 	"time"
 
-	"gwd/demo-01/sim/armar"
 	"gwd/demo-01/sim/servidor"
+	"gwd/motor/armar"
 )
 
 func main() {
-	rutaMundo := flag.String("mundo", "config/santo-domingo.json", "configuración del mundo")
-	rutaCosa := flag.String("cosa", "config/mojarse.json", "configuración de la cosa que se moja")
+	rutaDemo := flag.String("demo", "config/demo.json", "configuración del demo")
+	rutaMundo := flag.String("mundo", "", "otro mundo, en vez del demo: tiempo, clima y mojarse con -cosa")
+	rutaCosa := flag.String("cosa", "config/mojarse.json", "con -mundo, la configuración de la cosa que se moja")
 	anio := flag.Int("anio", 2026, "año")
 	paso := flag.Int("paso", 10, "minutos entre muestras")
 	volcar := flag.Bool("volcar", false, "escribir cada valor exacto (para buscar dónde difieren dos máquinas)")
 	flag.Parse()
 
-	m, err := armar.Cargar(*rutaMundo, *rutaCosa)
+	m, err := armar.Cargar(*rutaDemo)
+	if *rutaMundo != "" {
+		m, err = armar.Armar(nil, ".", armar.Demo{Mundo: *rutaMundo, Sistemas: []armar.Pieza{
+			{Sistema: "tiempo"}, {Sistema: "clima"}, {Sistema: "mojarse", Config: *rutaCosa}}})
+	}
 	if err != nil {
 		log.Fatal(err)
 	}

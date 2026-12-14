@@ -1,0 +1,54 @@
+{
+ "clases": {
+  "liebre": {
+   "cuerpo_dos_tercios_minutos": 25,
+   "no_pasa_nunca_de": 45,
+   "pedir": {"energia_desde": 0.3, "dura_minutos": 10},
+   "margen_para_cambiar": 0,
+   "lista": [
+    {"tipo": "resguardarse", "sitio": "madriguera", "cuando": [{"dato": "sol_altura", "menos_de": 0}], "hace": "duerme"},
+    {"tipo": "no_pasarse_de_calor", "empieza_a": 38, "baja_hasta": 34, "hace": "jadea"},
+    {"tipo": "ceder", "dura_minutos": 10, "no_vuelve_a_pedir_minutos": 60, "hace": "espera"},
+    {"tipo": "comer", "energia_bajo_de": 0.8, "hasta": 1, "come": ["verde", "seco"], "minimo_kg": 0.1, "hace": "mordisquea"},
+    {"tipo": "lo_demas", "hace": "mira"}
+   ],
+   "hace": {"al_sol": "mira", "resguardado": "duerme", "pide": "pide", "fuera": "fuera", "come": "mordisquea", "visita": "vuelve"},
+   "energia": {
+    "tope_mj": 20,
+    "vivir_mj_dia": 1.5,
+    "caminar_mj_km": 0.05,
+    "pedir_mj": 0.02,
+    "come": [{"reserva": "verde", "bocado_kg_hora": 0.03, "rinde_mj_kg": 10}, {"reserva": "seco", "bocado_kg_hora": 0.02, "rinde_mj_kg": 6}],
+    "fuera_energia": 0.8,
+    "al_nacer": 0.7
+   }
+  },
+  "garza": {
+   "cuerpo_dos_tercios_minutos": 15,
+   "no_pasa_nunca_de": 45,
+   "pedir": {"dura_minutos": 10},
+   "margen_para_cambiar": 0,
+   "lista": [
+    {"tipo": "resguardarse", "sitio": "seto", "cuando": [{"dato": "sol_altura", "menos_de": 0}], "hace": "posada"},
+    {"tipo": "comer", "energia_bajo_de": 0.9, "hasta": 1, "come": ["verde"], "minimo_kg": 0.1, "hace": "picotea"},
+    {"tipo": "irse", "energia_bajo_de": 0.4, "visita_dias": [3, 6], "llega_a": "prado-del-rio"},
+    {"tipo": "lo_demas", "hace": "quieta"}
+   ],
+   "hace": {"al_sol": "quieta", "resguardado": "posada", "pide": "pide", "fuera": "fuera", "come": "picotea", "visita": "vuelve"},
+   "energia": {
+    "tope_mj": 4,
+    "vivir_mj_dia": 0.8,
+    "caminar_mj_km": 0.01,
+    "pedir_mj": 0.01,
+    "come": [{"reserva": "verde", "bocado_kg_hora": 0.02, "rinde_mj_kg": 8}],
+    "fuera_energia": 0.8,
+    "al_nacer": 0.8
+   }
+  }
+ },
+ "entes": [
+  {"nombre": "liebre-grande", "clase": "liebre", "tamano": 4, "energia": {"tope_mj": 30, "al_nacer": 0.5}},
+  {"nombre": "liebre-chica", "clase": "liebre", "tamano": 2},
+  {"nombre": "garza-1", "clase": "garza", "tamano": 3}
+ ]
+}

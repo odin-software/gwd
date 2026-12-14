@@ -4,7 +4,6 @@ import (
 	"testing"
 	"time"
 
-	"gwd/demo-01/sim/armar"
 	"gwd/motor/clima"
 	"gwd/motor/mundo"
 )
@@ -12,11 +11,11 @@ import (
 // Una misma fecha da siempre el mismo día (D-0020): dos climas armados por separado, pedidos en
 // órdenes distintos (uno hacia adelante, otro saltando hacia atrás y entre años), dan lo mismo.
 func TestUnaFechaDaSiempreElMismoDia(t *testing.T) {
-	a, err := armar.Cargar(rutaSD)
+	a, err := cargarSD()
 	if err != nil {
 		t.Fatal(err)
 	}
-	b, err := armar.Cargar(rutaSD)
+	b, err := cargarSD()
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -69,7 +68,7 @@ func igual(a, b clima.Estado) bool {
 
 // Los valores quedan dentro de los rangos del contrato.
 func TestRangosDelContrato(t *testing.T) {
-	m, err := armar.Cargar(rutaSD)
+	m, err := cargarSD()
 	if err != nil {
 		t.Fatal(err)
 	}

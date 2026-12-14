@@ -1,5 +1,5 @@
 // Package mundo corre los sistemas de un mundo en orden y lee su configuración. Qué sistemas
-// lleva cada mundo lo decide la composición de cada demo (su paquete armar); los sistemas no se
+// lleva cada mundo lo dice su archivo, y lo arma motor/armar (A-0012); los sistemas no se
 // conocen entre sí.
 package mundo
 
@@ -65,20 +65,27 @@ func LeerJSON(ruta string, v any) error { return LeerJSONDe(nil, ruta, v) }
 // LeerJSONDe es LeerJSON desde fsys (rutas con /, sin ".."), o desde el disco si fsys es nil.
 // gwd lee así las configuraciones que lleva dentro (servidor/).
 func LeerJSONDe(fsys fs.FS, ruta string, v any) error {
-	var b []byte
-	var err error
-	if fsys == nil {
-		b, err = os.ReadFile(ruta)
-	} else {
-		b, err = fs.ReadFile(fsys, ruta)
-	}
+	b, err := LeerDe(fsys, ruta)
 	if err != nil {
 		return err
 	}
-	d := json.NewDecoder(bytes.NewReader(b))
-	d.DisallowUnknownFields()
-	if err := d.Decode(v); err != nil {
+	if err := JSONEstricto(b, v); err != nil {
 		return fmt.Errorf("%s: %w", ruta, err)
 	}
 	return nil
+}
+
+// LeerDe lee un archivo de fsys, o del disco si fsys es nil.
+func LeerDe(fsys fs.FS, ruta string) ([]byte, error) {
+	if fsys == nil {
+		return os.ReadFile(ruta)
+	}
+	return fs.ReadFile(fsys, ruta)
+}
+
+// JSONEstricto lee JSON a v sin aceptar nombres que no conoce.
+func JSONEstricto(b []byte, v any) error {
+	d := json.NewDecoder(bytes.NewReader(b))
+	d.DisallowUnknownFields()
+	return d.Decode(v)
 }

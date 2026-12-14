@@ -19,12 +19,10 @@ import (
 	"sync"
 	"time"
 
-	armar1 "gwd/demo-01/sim/armar"
 	demo1 "gwd/demo-01/sim/servidor"
-	armar2 "gwd/demo-02/sim/armar"
 	demo2 "gwd/demo-02/sim/servidor"
-	armar3 "gwd/demo-03/sim/armar"
 	demo3 "gwd/demo-03/sim/servidor"
+	"gwd/motor/armar"
 	"gwd/motor/mundo"
 	"gwd/motor/taller"
 )
@@ -38,8 +36,7 @@ const (
 	rutaVista2     = "demos/demo-02/vista"
 	rutaLugar1     = "demos/demo-01/contrato/lugar.json"
 	rutaLugar2     = "demos/demo-02/contrato/lugar.json"
-	rutaMundo1     = "demos/demo-01/sim/config/santo-domingo.json"
-	rutaCosa1      = "demos/demo-01/sim/config/mojarse.json"
+	rutaDemo1      = "demos/demo-01/sim/config/demo.json"
 	rutaDemo2      = "demos/demo-02/sim/config/demo.json"
 	rutaVista3     = "demos/demo-03/vista"
 	rutaLugar3     = "demos/demo-03/contrato/lugar.json"
@@ -81,21 +78,21 @@ type Servidor struct {
 
 // Nuevo arma gwd leyendo todo de fsys: el repositorio en local, lo que lleva dentro en público.
 func Nuevo(fsys fs.FS, op Opciones) (*Servidor, error) {
-	m1, err := armar1.CargarDe(fsys, rutaMundo1, rutaCosa1)
+	m1, err := armar.CargarDe(fsys, rutaDemo1)
 	if err != nil {
 		return nil, fmt.Errorf("Demo 1: %w", err)
 	}
-	m2, err := armar2.CargarDe(fsys, rutaDemo2)
+	m2, err := armar.CargarDe(fsys, rutaDemo2)
 	if err != nil {
 		return nil, fmt.Errorf("Demo 2: %w", err)
 	}
-	m3, err := armar3.CargarDe(fsys, rutaDemo3)
+	m3, err := armar.CargarDe(fsys, rutaDemo3)
 	if err != nil {
 		return nil, fmt.Errorf("Demo 3: %w", err)
 	}
 	s := &Servidor{fsys: fsys, op: op, recargas: map[chan struct{}]bool{}}
 	// Cada demo con su reloj, a la hora real: un solo "ahora" para todos los que miran.
-	d1 := demo1.Nuevo(m1, taller.NuevoReloj(nil)).Manejador(op.Local)
+	d1 := demo1.Nuevo(m1.Mundo, taller.NuevoReloj(nil)).Manejador(op.Local)
 	d2 := demo2.Nuevo(m2, taller.NuevoReloj(nil)).Manejador(op.Local)
 	// El Demo 3 tiene memoria: sigue desde su archivo, si hay. Si el archivo está dañado, ese
 	// mundo no arranca (contesta 503) y el archivo no se toca; los demás siguen.

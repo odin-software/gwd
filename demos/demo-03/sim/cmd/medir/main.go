@@ -12,8 +12,10 @@ import (
 	"strings"
 	"time"
 
-	"gwd/demo-03/sim/armar"
 	"gwd/demo-03/sim/medida"
+	"gwd/motor/armar"
+	"gwd/motor/energia"
+	"gwd/motor/notar"
 )
 
 var meses = []string{"ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"}
@@ -29,6 +31,14 @@ func main() {
 	if err != nil {
 		log.Fatal(err)
 	}
+	nt, err := armar.Sistema[*notar.QueSigue](m)
+	if err != nil {
+		log.Fatal(err)
+	}
+	en, err := armar.Sistema[*energia.Sistema](m)
+	if err != nil {
+		log.Fatal(err)
+	}
 	inicio := time.Now()
 	as, err := medida.Correr(m, *nace, *desde, *hasta)
 	if err != nil {
@@ -36,7 +46,7 @@ func main() {
 	}
 	dur := time.Since(inicio)
 	n := float64(len(as))
-	entes := m.Notar.Nombres()
+	entes := nt.Nombres()
 
 	fmt.Printf("# Demo 3, años %d a %d (nace el 1 de enero de %d)\n\n", *desde, *hasta, *nace)
 	fmt.Printf("Corrió %d años en %.1f s (%.1f s por año), con pasos de %.0f minutos.\n\n", len(as), dur.Seconds(), dur.Seconds()/n, float64(m.PasoMs)/60000)
@@ -193,7 +203,7 @@ func main() {
 
 	// 8. Desde m-0036: caminar, pedidos por ente, dónde y de qué come cada uno.
 	fmt.Print("\n## 8. Lo que camina cada ente\n\nKilómetros por mes (promedio de los años) y, al final, por año: kilómetros y MJ que le cuesta caminarlos (y en partes de su tope):\n\n")
-	caminar, topes := m.Energia.CaminarMJKm(), m.Energia.Topes()
+	caminar, topes := en.CaminarMJKm(), en.Topes()
 	fmt.Printf("| ente | %s | km/año | MJ/año | topes/año |\n|---|%s\n", strings.Join(meses, " | "), strings.Repeat("---|", 15))
 	for _, e := range entes {
 		var b strings.Builder

@@ -1,4 +1,4 @@
-package armar_test
+package mundo_test
 
 import (
 	"crypto/sha256"
@@ -9,7 +9,7 @@ import (
 	"testing"
 	"time"
 
-	"gwd/demo-01/sim/armar"
+	"gwd/motor/armar"
 )
 
 // La huella de enero de 2026 (una muestra cada 30 minutos, todos los valores bit por bit) es la
@@ -50,7 +50,7 @@ func TestHuellaDeAgosto(t *testing.T) {
 // fuerte (más de 20 mm/h) y con lluvia de cerca.
 func huella(t *testing.T, mes time.Month) (string, int, int) {
 	t.Helper()
-	m, err := armar.Cargar(rutaSD, rutaLugar)
+	m, err := armar.Cargar(rutaDemo)
 	if err != nil {
 		t.Fatal(err)
 	}

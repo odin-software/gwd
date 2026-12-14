@@ -13,10 +13,11 @@ import (
 	"strings"
 	"time"
 
-	"gwd/demo-02/sim/armar"
+	"gwd/motor/armar"
 	"gwd/motor/clima"
 	"gwd/motor/comun"
 	"gwd/motor/nombres"
+	"gwd/motor/notar"
 	"gwd/motor/servir"
 	"gwd/motor/taller"
 )
@@ -130,7 +131,10 @@ func DatosDe(m *armar.Mundo, p *comun.Pizarra) Datos {
 		}
 		d.LluviaCerca = append(d.LluviaCerca, c)
 	}
-	entes := m.Notar.EnPalabras(p)
+	var entes []notar.EnteEnPalabras
+	if n, ok := armar.Uno[*notar.Sistema](m.Sistemas()); ok {
+		entes = n.EnPalabras(p)
+	}
 	for _, c := range m.Lugar.Cosas {
 		cs := Cosa{Nombre: c.Nombre, Caben: c.Caben, Entes: []string{},
 			Sol:   redondear(v[nombres.DeCosa(c.Nombre, nombres.Sol)], 3),

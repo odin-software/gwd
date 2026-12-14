@@ -2,7 +2,11 @@
  "nota": "Un lugar y unos entes inventados, para comprobar que el código no nombra ninguno (D-0022). El clima es el de Tucson.",
  "mundo": "../tucson.json",
  "lugar": "lugar.json",
- "calor": "calor.json",
- "notar": "entes.json",
+ "sistemas": [
+  {"sistema": "tiempo"},
+  {"sistema": "clima"},
+  {"sistema": "calor", "config": "calor.json"},
+  {"sistema": "notar", "config": "entes.json"}
+ ],
  "medir": {"piedra_buena": "losa", "piedra_peor": "repisa", "sombra": "alero", "grieta": "cueva"}
 }

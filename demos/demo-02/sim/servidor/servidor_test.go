@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	"gwd/demo-02/sim/armar"
+	"gwd/motor/armar"
 )
 
 // banco es el servidor con su mundo y su reloj a mano.

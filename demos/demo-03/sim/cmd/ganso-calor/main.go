@@ -13,9 +13,10 @@ import (
 	"strings"
 	"time"
 
-	"gwd/demo-03/sim/armar"
+	"gwd/motor/armar"
 	"gwd/motor/energia"
 	"gwd/motor/nombres"
+	"gwd/motor/notar"
 )
 
 func main() {
@@ -28,6 +29,11 @@ func main() {
 	if err != nil {
 		log.Fatal(err)
 	}
+	nt, err := armar.Sistema[*notar.QueSigue](m)
+	if err != nil {
+		log.Fatal(err)
+	}
+	clases := nt.Config().Clases()
 	v, err := m.Vivo()
 	if err != nil {
 		log.Fatal(err)
@@ -58,7 +64,7 @@ func main() {
 	}
 	hoy := map[string]*dia{}
 	var dias, puntas, conCalor [2]int
-	var hMan, hMed, hTar [2]int // pasos comiendo en los días con calor
+	var hMan, hMed, hTar [2]int          // pasos comiendo en los días con calor
 	var tMan, tMed, tTar, tPuntas [2]int // lo mismo en todos los días en el rincón
 	diaDe := -1
 	temp := 0
@@ -99,8 +105,8 @@ func main() {
 			cerrar()
 			diaDe, temp = mo.YearDay(), t
 		}
-		for _, e := range m.Notar.EnPalabras(p) {
-			if m.Clases[e.Nombre] != "ganso" {
+		for _, e := range nt.EnPalabras(p) {
+			if clases[e.Nombre] != "ganso" {
 				continue
 			}
 			en := p.ValorO(nombres.DeEnte(e.Nombre, energia.Energia), -1)

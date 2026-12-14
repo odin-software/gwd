@@ -11,13 +11,14 @@ package servidor
 import (
 	"math"
 
-	"gwd/demo-03/sim/armar"
+	"gwd/motor/armar"
 	"gwd/motor/clima"
 	"gwd/motor/comun"
 	"gwd/motor/crecer"
 	"gwd/motor/energia"
 	"gwd/motor/mundo"
 	"gwd/motor/nombres"
+	"gwd/motor/notar"
 	"gwd/motor/servir"
 	"gwd/motor/taller"
 )
@@ -146,7 +147,9 @@ func DatosDe(m *armar.Mundo, p *comun.Pizarra) Datos {
 		}
 		d.LluviaCerca = append(d.LluviaCerca, c)
 	}
-	entes := m.Notar.EnPalabras(p)
+	nt, _ := armar.Uno[*notar.QueSigue](m.Sistemas())
+	cr, _ := armar.Uno[*crecer.Sistema](m.Sistemas())
+	entes := nt.EnPalabras(p)
 	frac := func(x float64) *float64 {
 		r := redondear(math.Max(0, math.Min(1, x)), 3)
 		return &r
@@ -155,7 +158,7 @@ func DatosDe(m *armar.Mundo, p *comun.Pizarra) Datos {
 		cs := Cosa{Nombre: c.Nombre, Caben: c.Caben, Entes: []string{},
 			Sol:   redondear(v[nombres.DeCosa(c.Nombre, nombres.Sol)], 3),
 			Calor: redondear(v[nombres.DeCosa(c.Nombre, nombres.Calor)], 2)}
-		if tope := m.Crecer.Tope(c.Nombre); tope > 0 {
+		if tope := cr.Tope(c.Nombre); tope > 0 {
 			cs.Mojado = frac(v[nombres.DeCosa(c.Nombre, "mojado")])
 			cs.Verde = frac(v[nombres.DeCosa(c.Nombre, crecer.Verde)] / tope)
 			cs.Seco = frac(v[nombres.DeCosa(c.Nombre, crecer.Seco)] / tope)
@@ -167,12 +170,12 @@ func DatosDe(m *armar.Mundo, p *comun.Pizarra) Datos {
 		}
 		d.Cosas = append(d.Cosas, cs)
 	}
-	tamanos := map[string]float64{}
-	for _, e := range m.Notar.Config().Entes {
-		tamanos[e.Nombre] = e.Tamano
+	tamanos, clases := map[string]float64{}, map[string]string{}
+	for _, e := range nt.Config().Entes {
+		tamanos[e.Nombre], clases[e.Nombre] = e.Tamano, e.Clase
 	}
 	for _, e := range entes {
-		d.Entes = append(d.Entes, Ente{Nombre: e.Nombre, Clase: m.Clases[e.Nombre], Tamano: tamanos[e.Nombre],
+		d.Entes = append(d.Entes, Ente{Nombre: e.Nombre, Clase: clases[e.Nombre], Tamano: tamanos[e.Nombre],
 			Donde: e.Donde, Hace: e.Hace, Ante: e.Ante, Calor: redondear(e.Calor, 2),
 			Energia: redondear(v[nombres.DeEnte(e.Nombre, energia.Energia)], 3),
 			Agotado: v[nombres.DeEnte(e.Nombre, energia.Agotado)] > 0, Manda: e.Manda})

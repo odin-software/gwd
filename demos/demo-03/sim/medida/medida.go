@@ -6,7 +6,7 @@ import (
 	"sort"
 	"time"
 
-	"gwd/demo-03/sim/armar"
+	"gwd/motor/armar"
 	"gwd/motor/crecer"
 	"gwd/motor/energia"
 	"gwd/motor/nombres"
@@ -62,6 +62,14 @@ type Suceso struct {
 // Correr hace nacer el mundo el 1 de enero de nace y corre hasta el 31 de diciembre de hasta;
 // cuenta desde el 1 de enero de desde.
 func Correr(m *armar.Mundo, nace, desde, hasta int) ([]*Anio, error) {
+	nt, err := armar.Sistema[*notar.QueSigue](m)
+	if err != nil {
+		return nil, err
+	}
+	cr, err := armar.Sistema[*crecer.Sistema](m)
+	if err != nil {
+		return nil, err
+	}
 	v, err := m.Vivo()
 	if err != nil {
 		return nil, err
@@ -83,8 +91,8 @@ func Correr(m *armar.Mundo, nace, desde, hasta int) ([]*Anio, error) {
 			sabana = append(sabana, c.Nombre)
 		}
 	}
-	entes := m.Notar.Nombres()
-	clase := m.Clases
+	entes := nt.Nombres()
+	clase := nt.Config().Clases()
 	idxAgua := m.Lugar.Indice(agua)
 	sabanaIdx := map[int]bool{}
 	for _, n := range sabana {
@@ -92,7 +100,7 @@ func Correr(m *armar.Mundo, nace, desde, hasta int) ([]*Anio, error) {
 	}
 	topeSabana := 0.0
 	for _, n := range sabana {
-		topeSabana += m.Crecer.Tope(n)
+		topeSabana += cr.Tope(n)
 	}
 
 	var anios []*Anio
@@ -169,9 +177,9 @@ func Correr(m *armar.Mundo, nace, desde, hasta int) ([]*Anio, error) {
 			r.SecoMes[mes] += sc / topeSabana
 			r.MojadoMes[mes] += mj / float64(len(sabana))
 			r.SabanaVerdeKg[mes] += vd
-			r.AguaVerdeMes[mes] += p.ValorO(nombres.DeCosa(agua, crecer.Verde), 0) / m.Crecer.Tope(agua)
+			r.AguaVerdeMes[mes] += p.ValorO(nombres.DeCosa(agua, crecer.Verde), 0) / cr.Tope(agua)
 
-			ds := m.Notar.EnPalabras(p)
+			ds := nt.EnPalabras(p)
 			for i, e := range ds {
 				n := entes[i]
 				cl := clase[n]

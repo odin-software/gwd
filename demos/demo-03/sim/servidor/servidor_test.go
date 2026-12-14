@@ -12,7 +12,7 @@ import (
 	"testing"
 	"time"
 
-	"gwd/demo-03/sim/armar"
+	"gwd/motor/armar"
 	"gwd/motor/mundo"
 	"gwd/motor/servir"
 	"gwd/motor/taller"

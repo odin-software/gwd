@@ -13,7 +13,7 @@ import (
 	"sync"
 	"time"
 
-	"gwd/demo-02/sim/armar"
+	"gwd/motor/armar"
 	"gwd/motor/nombres"
 	"gwd/motor/notar"
 )
@@ -48,10 +48,14 @@ func Correr(rutaDemo string, anio int) (*Serie, error) {
 	if err != nil {
 		return nil, err
 	}
+	nt, err := armar.Sistema[*notar.Sistema](m)
+	if err != nil {
+		return nil, err
+	}
 	zona := m.Tiempo.Zona()
 	ini := time.Date(anio, DesdeMes, 1, 0, 0, 0, 0, zona)
 	fin := time.Date(anio, HastaMes+1, 2, 12, 0, 0, 0, zona)
-	cfg := m.Notar.Config()
+	cfg := nt.Config()
 	s := &Serie{Anio: anio, Inicio: ini}
 	for _, c := range m.Lugar.Cosas {
 		s.Cosas = append(s.Cosas, c.Nombre)
@@ -86,7 +90,7 @@ func Correr(rutaDemo string, anio int) (*Serie, error) {
 			}
 			s.Tipo[i] = append(s.Tipo[i], tipo)
 		}
-		for i, st := range m.Notar.Estados() {
+		for i, st := range nt.Estados() {
 			s.Maximo[i] = math.Max(s.Maximo[i], st.Maximo)
 		}
 	}

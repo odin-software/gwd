@@ -1,0 +1,19 @@
+{
+ "mojado": "mojado",
+ "plantas": {
+  "trebol": {
+   "tope_kg_m2": 0.3,
+   "crece_si_mojado_de": 0.2,
+   "crece_g_m2_dia": 5,
+   "seca_si_mojado_bajo_de": 0.05,
+   "a_seco_dos_tercios_dias": 10,
+   "seco_se_gasta_dos_tercios_dias": 200,
+   "al_nacer": {"verde": 0.6, "seco": 0.1}
+  }
+ },
+ "matas": {
+  "prado-del-rio": {"planta": "trebol"},
+  "prado-alto": {"planta": "trebol"},
+  "prado-bajo": {"planta": "trebol"}
+ }
+}

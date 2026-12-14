@@ -4,8 +4,8 @@ La sabana de Darwin, con memoria (encargos m-0032 y a-0014; A-0009). Qué hace y
 
 | Carpeta | Qué es |
 |---|---|
-| `config/` | `demo.json` junta todo: el mundo (`darwin.json`, el clima), el lugar (`../../contrato/lugar.json`, de `master`/`visual`), `calor.json`, `mojarse.json` (una por mata, manera `seguir`), `crecer.json` (las plantas y de qué planta es cada mata; el área de cada mancha la trae el lugar desde m-0033) y `entes.json` (las clases, su lista y su energía; los entes). |
-| `armar/` | Arma el mundo vivo desde la configuración: tiempo, clima, calor, mojarse por mata, crecer, notar (`seguir`) y energía. |
+| `config/` | `demo.json` junta todo y dice qué sistemas lleva, en orden (la lista `sistemas`, A-0012; lo arma `motor/armar`): el mundo (`darwin.json`, el clima), el lugar (`../../contrato/lugar.json`, de `master`/`visual`), `calor.json`, `mojarse.json` (una por mata, manera `seguir`), `crecer.json` (las plantas y de qué planta es cada mata; el área de cada mancha la trae el lugar desde m-0033) y `entes.json` (las clases, su lista y su energía; los entes). |
+| `pruebas/mundo/` | El mundo vivo armado desde `config/demo.json`: la huella de enero, apagar da lo mismo, la memoria por nombre y dañada, y un año sin pasarse de cupo ni de energía. |
 | `servidor/` | Lo que `gwd` monta en `/demos/demo-3/`: `estado`, `flujo` y, con `-local`, `orden` (`pausar`, `seguir`, `ritmo`, `ir_a`, `renacer`). Un solo dueño avanza el mundo; no hay `/dia`. El servidor y el dueño son del motor (`motor/servir`); aquí queda solo `DatosDe`. |
 | `huella/`, `cmd/huella` | La huella: SHA-256 de todos los valores de cada paso, bit por bit. `-apagar N` guarda la memoria y sigue con un mundo nuevo cada N pasos: tiene que dar lo mismo. |
 | `medida/`, `cmd/medir` | Las siete cuentas de m-0032 y, desde m-0036, lo que camina y pide cada ente, dónde pasa el tiempo y de qué mata come; varios años: `go run ./cmd/medir -nace 2025 -desde 2026 -hasta 2035`. |
