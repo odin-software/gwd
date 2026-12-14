@@ -1,3 +1,4 @@
+import {registrar,diagrama} from './diagramas.js';
 import {lugares,nombres,nombre,num,objetos,contar} from './sistemas.js';
 const $=id=>document.getElementById(id);
 const url=new URL(location.href), params=url.searchParams;
@@ -88,6 +89,7 @@ function pintar(){
   const [titulo,texto,filas,nota]=contar(d,sistema,actual);
   if($('titulo').textContent!==titulo)$('titulo').textContent=titulo;
   $('texto').textContent=texto;
+  diagrama(d,sistema,actual);
   const partes=[];
   for(const [k,v,p] of filas){
     const fila=elemento('div','fila');fila.append(elemento('span','',k),elemento('b','',v));partes.push(fila);
@@ -177,7 +179,7 @@ async function leer(){
     if(!r.ok)throw Error();
     const nuevo=await r.json();
     if(datosFijos)return;
-    d=nuevo.datos;lectura=Date.now();
+    d=nuevo.datos;registrar(d);lectura=Date.now();
     estado(nuevo.reloj.pausado?'En pausa':nuevo.reloj.ritmo>1?'En vivo ×'+nuevo.reloj.ritmo:'En vivo',!nuevo.reloj.pausado);
     pintar();
   }catch{if(!datosFijos)estado('Sin conexión')}

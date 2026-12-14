@@ -31,7 +31,7 @@ export function objetos(d,s){
 
 export function contar(d,s,o){
   switch(s){
-    case 'tiempo':return ['¿Dónde está el sol?', 'La hora del lugar sitúa el sol y la luna sobre el paisaje.',
+    case 'tiempo':return ['¿Dónde está el sol?', 'La línea marca el horizonte. Por debajo quedan los astros que no se ven desde aquí.',
       [['Fecha',d.momento.slice(0,10)],['Altura del sol',num(d.sol_altura,'°')],['Altura lunar',num(d.luna_altura,'°')],medida('Luna iluminada',d.luna_iluminada)],
       d.sol_altura<0?'El sol está bajo el horizonte. Una luna iluminada puede estar también fuera de vista.':'Fíjate en la dirección de las sombras y en cómo cambia su longitud con la altura del sol.'];
     case 'clima':return ['¿Qué trae el viento?', 'Una misma lectura del clima da intensidad a la lluvia y movimiento al paisaje.',
@@ -47,10 +47,8 @@ export function contar(d,s,o){
       [medida('Verde',o.verde),medida('Seco',o.seco),medida('Humedad',o.mojado)],
       'El verde puede crecer con agua o pasar a seco. Ambos disminuyen al consumirse. Una mata pelada por sí sola no revela quién comió.'];
     case 'energia':{
-      const c=d.cosas.find(c=>c.nombre===o.donde);
-      const filas=[medida('Energía',o.energia),['Lugar',nombre(o.donde)],['Actividad',o.donde==='fuera'?'Fuera':nombre(o.hace)]];
-      if(c?.verde!=null)filas.push(medida('Verde del lugar',c.verde),medida('Seco del lugar',c.seco));
-      return ['¿De dónde sale la energía?', 'Al comer, una parte de la reserva de la planta pasa al animal. Mantenerse y moverse consumen energía.',filas,
+      const filas=o.hace==='come'?[['Prioridad',nombre(o.manda)]]:[['Actividad',o.donde==='fuera'?'Fuera':nombre(o.hace)]];
+      return ['¿De dónde sale la energía?', 'Al comer, el animal recibe energía de la planta. Cada porcentaje se mide respecto a su propio máximo.',filas,
         o.agotado?'Está agotado. Solo puede avanzar despacio hacia alimento cercano.':o.clase==='ganso'?'El ganso aprovecha la reserva verde. Cuando falta, puede irse y volver de visita.':'El ualabí puede aprovechar también la reserva seca. Le aporta menos energía que el verde.'];
     }
     case 'decision':return ['¿Qué tiene prioridad?', 'Cada animal atiende la primera prioridad de su lista que se cumple. La acción visible puede ser la misma por motivos distintos.',
