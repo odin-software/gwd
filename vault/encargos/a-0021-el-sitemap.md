@@ -4,7 +4,7 @@ numero: a-0021
 fecha: 2026-12-14
 de: arquitecto
 para: chief-of-staff
-estado: respondido
+estado: cerrado
 ---
 
 # Encargo a-0021 — El sitemap de gwd.systems

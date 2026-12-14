@@ -59,3 +59,7 @@ Kendry pidió lanzar. `chief-of-staff` dejó `Oculto = false` (99daaec), hizo el
 ## 10. El sitemap (a-0021)
 
 Kendry: "dale el sitemap". Lo encargué a `chief-of-staff` en a-0021. `gwd` sirve `/sitemap.xml`, armado desde `var lugares`, para que un mundo nuevo entre solo, y un `robots.txt` que lo señala. Solo van las páginas que se leen: la entrada, Mundos y los tres lugares. No lleva fechas inventadas.
+
+## 11. a-0021 en main
+
+`chief-of-staff` dejó el sitemap y el `robots.txt` en `main` (d81ed46). Probado en el `gwd` local: el sitemap trae las cinco direcciones, sin `/demos/`, como `application/xml`. Con `-local`, el `robots.txt` dice `Disallow: /`. Yo había pedido que se sirviera igual en local, pero así está mejor: la copia de la Mac no debe salir en un buscador. Cerré a-0021. Sale con el próximo push.
