@@ -18,6 +18,7 @@ La wiki de la sesión `arquitecto` ([[d-0029-una-pestana-para-la-arquitectura|D-
 - [[propuesta-que-se-despliega-y-donde|Qué se despliega y dónde]] — 2026-12-11. Aprobada: es A-0006 (en parte reemplazada por A-0008).
 - [[propuesta-un-servidor-de-gwd|Un servidor de GWD]] — 2026-12-11. Aprobada: es A-0008.
 - [[propuesta-la-memoria-de-un-mundo|La memoria de un mundo]] — 2026-12-11, por m-0027. Aprobada: es A-0009.
+- [[propuesta-donde-vive-la-visita|Dónde vive la visita a los mundos]] — 2026-12-13, por m-0038. Por aprobar: una pregunta a Kendry (la dirección de cada mundo, ¿por lugar o por número?).
 
 ## Decisiones
 
