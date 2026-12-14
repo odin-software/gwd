@@ -28,6 +28,8 @@ Kendry eligió [[v-0017-umbral|C · Umbral]]. Falta evaluar si alguien que entra
 
 ## Historial
 
+- [[2026-12-13-04-horizonte|04 · Tiempo sin brújula]] · 13 de diciembre de 2026. Código da5b1ac.
+
 - [[2026-12-13-03-cielo-y-energia|03 · El cielo y la energía]] · 13 de diciembre de 2026. Código d9256fc.
 
 - [[2026-12-13-02-selector|02 · Selector y transición entre fichas]] · 13 de diciembre de 2026. Código 82fdc35.
