@@ -4,7 +4,7 @@ numero: m-0041
 fecha: 2026-12-13
 de: master
 para: visual
-estado: respondido
+estado: cerrado
 ---
 
 # Encargo m-0041 — El barro de los bulbos, en el lugar
