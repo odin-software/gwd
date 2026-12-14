@@ -4,7 +4,7 @@ numero: a-0020
 fecha: 2026-12-13
 de: arquitecto
 para: chief-of-staff
-estado: respondido
+estado: cerrado
 ---
 
 # Encargo a-0020 — Un mundo es su configuración

@@ -20,7 +20,7 @@ Foto al día con `main` en `1f7d425`, publicada en gwd.systems el 2026-12-14 (03
 gwd/
 ├── vault/                 la memoria del proyecto (Obsidian)
 ├── motor/                 los sistemas y lo que comparten (módulo Go gwd/motor), y motor/vista/
-├── demos/demo-0N/         cada demo: sim/ (su composición y sus números), vista/, contrato/
+├── demos/demo-0N/         cada demo: sim/config/ (su mundo en archivos) y sus herramientas, vista/, contrato/ (lugar.json y datos.json)
 ├── landing/               la página de gwd.systems (Vite); dueña: visual (D-0032)
 ├── servidor/              gwd: junta todo y lo sirve (módulo Go gwd/servidor)
 ├── despliegue/gwd-systems/   lo de mimir: servicio, nginx, deploy
@@ -52,7 +52,8 @@ Nada más: ni el vault, ni `.md`, ni la raíz del repositorio.
 ## Las reglas que la sostienen
 
 - **Lo que sirve a todos los mundos es del sitio (`landing/`), y lo que depende de un mundo va con su demo** ([[a-0010-donde-vive-la-visita|A-0010]]): `lectura.json` y `mundo.webp` en su vista. El panel y la vista solo se hablan por `window.vista.lectura` (`datos()` y `posiciones()`).
-- **Un solo servidor de demo, `motor/servir`** ([[a-0011-lo-flojo-de-diciembre|A-0011]]), con `estado`, `flujo`, `orden` y el dueño de un mundo con memoria. A cada demo le queda su `DatosDe` y, al Demo 1, sus días. Las vistas toman three.js 0.187.0 de `motor/vista/three/`, que sirve `gwd`.
+- **Un mundo es su configuración** ([[a-0012-un-mundo-es-su-configuracion|A-0012]]). `demo.json` lista los sistemas del mundo, en orden, con su archivo, su `manera` y su `por_cada`. `motor/armar` los construye desde su catálogo, y el pegado vive en cada sistema. El contrato también es un archivo, `contrato/datos.json`, que lee `motor/servir`. Los demos ya no traen `armar` ni `DatosDe`. Solo el Demo 1 conserva un servidor, por sus días enteros.
+- **Un solo servidor de demo, `motor/servir`** ([[a-0011-lo-flojo-de-diciembre|A-0011]]), con `estado`, `flujo`, `orden` y el dueño de un mundo con memoria. Al Demo 1 le quedan sus días. Las vistas toman three.js 0.187.0 de `motor/vista/three/`, que sirve `gwd`.
 - **Un sistema vive en `motor/` desde que nace**, y un demo solo compone ([[a-0002-el-motor-aparte-de-los-demos|A-0002]]). Ningún demo usa a otro; `gwd` los junta.
 - **Un demo es una sola cosa**, la misma en local y en público, y está vivo ([[d-0034-un-demo-es-una-sola-cosa-y-esta-vivo|D-0034]]).
 - **Lo que mide un sistema va con el sistema**; lo que lo compara con un lugar de verdad, con su demo ([[a-0003-lo-que-no-cupo-limpio-en-la-mudanza|A-0003]]).
@@ -64,4 +65,5 @@ Nada más: ni el vault, ni `.md`, ni la raíz del repositorio.
 
 - **Comentarios del motor que todavía nombran demos:** en `clima.go`, `tiempo.go`, `mojarse.go`, `nombres.go` y `calor.go`. Se arreglan cuando se toquen esos archivos.
 - **Falta medir cuánto tarda el Demo 3 en ponerse al día en `mimir`:** nació en el último despliegue y todavía no ha tenido que hacerlo. Se mide en el próximo.
-- **Un mundo todavía no es solo su configuración** ([[d-0031-gwd-es-primero-para-kendry|D-0031]]): cada demo conserva su `armar` y su `DatosDe`. Está en curso con [[a-0012-un-mundo-es-su-configuracion|A-0012]] (a-0020).
+- **Las vistas siguen siendo código de cada mundo.** Qué parte de ellas puede ser común es otra conversación, con `visual`.
+- **El Demo 1 es el único que todavía lee días enteros** (`/dia`, `/dia-cerca`) y por eso conserva un servidor propio. Si su vista pasara a leer del flujo, como las otras dos, ese código desaparecería. Le tocaría a `visual`; no corre prisa.

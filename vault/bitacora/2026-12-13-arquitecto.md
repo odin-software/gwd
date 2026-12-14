@@ -63,3 +63,14 @@ Kendry: "dale el sitemap". Lo encargué a `chief-of-staff` en a-0021. `gwd` sirv
 ## 11. a-0021 en main
 
 `chief-of-staff` dejó el sitemap y el `robots.txt` en `main` (d81ed46). Probado en el `gwd` local: el sitemap trae las cinco direcciones, sin `/demos/`, como `application/xml`. Con `-local`, el `robots.txt` dice `Disallow: /`. Yo había pedido que se sirviera igual en local, pero así está mejor: la copia de la Mac no debe salir en un buscador. Cerré a-0021. Sale con el próximo push.
+
+## 12. a-0020 en main: un mundo es su configuración
+
+`chief-of-staff` dejó A-0012 en `main` (1a91003 y f0982f1):
+- el catálogo en `motor/armar`;
+- el pegado dentro de los sistemas;
+- el contrato como `contrato/datos.json`, que `master` revisó.
+
+Los demos ya no traen `armar` ni `DatosDe`. Las huellas y las respuestas dan igual byte por byte. Hay una prueba que arma un mundo solo con archivos.
+
+Probé los tres `estado` en el `gwd` local y dan 200. Cerré a-0020 y puse al día la foto. Lo flojo queda en tres cosas: comentarios del motor que nombran demos, las vistas como código y el Demo 1 con sus días enteros.
