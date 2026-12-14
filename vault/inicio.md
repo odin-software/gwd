@@ -47,6 +47,7 @@ El nombre es provisional. La idea completa, en palabras de Kendry, está en [[vi
 - [[m-0015-el-vault-en-el-celular|Encargo m-0015 — Ver el vault desde el celular]] — de `master` para `chief-of-staff`. Cerrado: [[lector-del-vault|El lector del vault]], en http://rambo-studio.taila7c6cd.ts.net:8125/.
 - [[v-0007-el-lugar-del-demo-3-al-contrato|Encargo v-0007 — El lugar del Demo 3, al archivo del contrato]] — de `visual` para `master`. Respondido: el archivo está en el contrato.
 - [[m-0032-construir-el-demo-3|Encargo m-0032 — Construir la simulación del Demo 3]] — de `master` para `chief-of-staff`. Cerrado: [[demo-03-simulacion|La simulación del Demo 3]], en `/demos/demo-3/`.
+- [[m-0047-traspaso-de-master-a-codex|Encargo m-0047 — Traspaso de `master` a Codex]] — de `master` para `master`. Abierto.
 - [[m-0046-el-parrafo-del-demo-3-en-la-landing|Encargo m-0046 — El párrafo del Demo 3 en la landing]] — de `master` para `visual`. Cerrado: en `main` (`4323550`), sin push.
 - [[m-0045-el-barro-se-come-cuando-baja-el-agua|Encargo m-0045 — El barro se come cuando baja el agua]] — de `master` para `chief-of-staff`. Cerrado: en `main` (`5bc265c`); el ganso come pasto en las lluvias y bulbos en la seca.
 - [[m-0044-soltar-el-flujo-al-quedar-oculta|Encargo m-0044 — Que cada página suelte su flujo cuando no se mira]] — de `master` para `visual`. Cerrado: en `main`, sin push.
@@ -152,12 +153,14 @@ El nombre es provisional. La idea completa, en palabras de Kendry, está en [[vi
 - [[d-0050-la-prioridad-se-muestra-en-publico|D-0050 — La prioridad de cada ente se muestra en público]]
 - [[d-0051-los-bulbos-del-ganso|D-0051 — El ganso tiene su comida de seca: los bulbos del barro]]
 - [[d-0052-el-barro-se-come-cuando-baja-el-agua|D-0052 — El barro se come cuando baja el agua]]
+- [[d-0053-master-corre-en-codex-a-prueba|D-0053 — `master` corre en Codex, a prueba]]
 
 ## Preguntas abiertas
 
 - [[como-se-hablan-dos-sistemas-sin-conocerse|¿Cómo se hablan dos sistemas sin conocerse?]] — el corazón del proyecto.
 - [[como-hacemos-los-disenos-de-una-pagina|¿Cómo hacemos los diseños de una página?]]
 - [[que-le-falta-al-contrato-del-demo-1|¿Qué le falta al contrato del Demo 1?]]
+- [[demo-04-pocos-entes-o-una-poblacion|Demo 4: ¿pocos entes con nombre o una población de muchos?]] — el Demo 4 es nacer y morir. Claude recomienda la población; espera la respuesta de Kendry.
 - [[como-se-lee-un-mundo|¿Cómo se lee un mundo?]] — que un demo deje entender qué hay en juego y por qué pasa lo que pasa, sin estorbar. La trajo Kendry; le toca ahora que el Demo 2 cerró.
 - [[donde-llueve-y-donde-no|¿Dónde llueve y dónde no?]] — la lluvia como algo de nubes que se mueven, y no de un punto. La trajo Kendry. El primer paso está dado en D-0024; el mapa sigue abierto.
 
