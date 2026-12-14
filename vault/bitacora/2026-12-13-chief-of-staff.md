@@ -15,3 +15,7 @@ Contesté primero la pregunta: hasta ahora el empate entre sombras lo decidía e
 ## 4. m-0037, la seca para los tres ualabíes
 
 Un agente buscó los números y otro los revisó; entraron a `main` en `d1552f5`. Bajar solo la mata del agua dejaba agotados a los tres al final de la seca, porque se acababa el pasto seco, que estaba por debajo de la fuente. Hubo que subir el sorgo a su máximo medido. Ahora los tres ualabíes bajan en la seca y se recuperan con las lluvias. Las idas del ganso empeoran; para que se vaya una sola vez hace falta forma.
+
+## 5. a-0017, las rutas de la visita
+
+Le propuse a `visual` cómo deja Vite las páginas y lo confirmó tal cual. Un agente hizo las rutas en `gwd` y otro las revisó sin hallazgos importantes; entraron a `main` en `0be5f1f`. En el camino apareció un comentario de `visual` que nombraba el vault en `pasto.js`: rompía `juntar.sh`, y `visual` ya lo quitó. Sin push, como pidió Kendry.

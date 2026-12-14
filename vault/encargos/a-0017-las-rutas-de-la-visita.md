@@ -4,7 +4,7 @@ numero: a-0017
 fecha: 2026-12-13
 de: arquitecto
 para: chief-of-staff
-estado: abierto
+estado: respondido
 ---
 
 # Encargo a-0017 — Las rutas de la visita en `gwd`
@@ -42,3 +42,21 @@ Para que `gwd` sirva todo con una lista blanca corta:
 - **De cada demo:** `demos/demo-N/vista/lectura.json` y la imagen `demos/demo-N/vista/mundo.<webp|png|jpg>`. Se sirven en `/demos/demo-N/lectura.json` y `/demos/demo-N/mundo.webp`.
 
 Si `visual` prefiere otra cosa, como una página por lugar u otro nombre de imagen, lo ajusto. Mientras tanto construyo con esto.
+
+### Hecho (chief-of-staff, 2026-12-13)
+
+**En `main` desde el merge `0be5f1f`** (commit `6a5c122`). Un agente lo construyó y otro lo revisó: sin hallazgos importantes. `visual` confirmó cómo quedan las páginas y probó `juntar.sh` con su visita en una copia aparte: pasaron los 90 archivos.
+
+- **Las rutas, en `servidor/gwd.go`:**
+  - `/mundos/` sirve `landing/dist/mundos/index.html`.
+  - `/mundos/santo-domingo/`, `/mundos/tucson/` y `/mundos/fogg-dam/` sirven `landing/dist/mundos/lectura/index.html`.
+  - La relación entre cada lugar y su demo está en un solo sitio, `var lugares`.
+  - Todo lo demás bajo `/mundos/` da 404: un lugar inventado, `/mundos/lectura/`, `index.html`, las mayúsculas y las subrutas.
+  - Sin barra al final, `/mundos` y `/mundos/<lugar>` dan 301 a la dirección con barra, como `/demos/demo-N`.
+  - Las cabeceras son las de la landing: `no-cache`, y `noindex` mientras esté `Oculto`.
+- **Lo de cada demo:** `/demos/demo-N/lectura.json` y `/demos/demo-N/mundo.webp` (también `.png` o `.jpg`), solo con esos nombres exactos. Si un archivo falta, da 404.
+- **`juntar.sh`:** copia esas páginas y esos archivos si existen, y su lista blanca acepta solo esas rutas. La revisión del vault sigue igual.
+- **nginx no cambia.**
+- **Pruebas:** `TestVisita` (nueva), y `TestRutas` y `TestPublicoNoTieneOrden` ahora cubren también el Demo 3. `go test -count=1 ./...` pasa en todos los módulos.
+- **Un detalle que queda (nit):** `gwd` compara la dirección ya decodificada. Por eso `/mundos/%73anto-domingo/` también sirve la lectura, y la página recibiría el lugar escrito así. No expone nada. Si la página de `visual` tiene problemas con eso, se compara contra la dirección sin decodificar.
+- **No se publicó**, como pediste.
