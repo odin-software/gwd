@@ -6,6 +6,7 @@
 // mensaje y mensaje y lo corrige con cada uno. Las órdenes (`orden`) solo existen con `gwd -local`
 // (window.GWD_LOCAL); en público no hay ninguna. Las rutas son relativas a la página.
 
+import { flujoVisible } from '/motor/vista/flujo.js';
 import { cargarDia, cargarLluviaCerca, datosEn, lluviaCercaEn } from './datos.js';
 
 const PASO = 5; // minutos entre renglón y renglón de los días que se piden
@@ -39,15 +40,20 @@ export async function crearFuente(reloj) {
     return { fecha, minuto: h * 60 + m + s / 60, pausado: r.pausado, ritmo: r.ritmo };
   }
 
-  let fecha;
+  let fecha, revision = 0;
   // El reloj de la simulación manda. Si la vista se separó poco, se acerca de a poco
   // (que no salte); si se separó mucho (un salto, una pausa larga), va directo.
-  async function seguirReloj(r) {
+  async function seguirReloj(r, primero = false) {
+    const actual = ++revision;
     const s = leerReloj(r);
-    reloj.pausado = s.pausado;
-    reloj.ritmo = s.ritmo;
     if (s.fecha !== fecha) {
       await cargar(s.fecha);
+      // Una carga lenta de otro día no debe atrasar el reloj al volver.
+      if (actual !== revision) return;
+    }
+    reloj.pausado = s.pausado;
+    reloj.ritmo = s.ritmo;
+    if (primero || s.fecha !== fecha) {
       fecha = s.fecha;
       reloj.minuto = s.minuto;
     } else {
@@ -74,8 +80,9 @@ export async function crearFuente(reloj) {
   }
 
   await seguirReloj((await (await fetch(`${base}/estado`)).json()).reloj);
-  const flujo = new EventSource(`${base}/flujo?cada=1000`);
-  flujo.onmessage = (e) => { seguirReloj(JSON.parse(e.data).reloj); };
+  flujoVisible(`${base}/flujo?cada=1000`, (mensaje, primero) => {
+    seguirReloj(mensaje.reloj, primero).catch(error => console.warn('No se pudo cargar el día', error));
+  });
 
   return {
     tipo: 'sim',
