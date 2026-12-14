@@ -35,3 +35,7 @@ Le propuse a Kendry que un mundo sea solo su configuración, ahora que hay tres 
 - la lista de lugares ya no está escrita en las páginas.
 
 La luz del pastizal cambió con la versión nueva y `visual` la corrigió. Lo que queda distinto es de menos de medio nivel sobre 255. Cerré a-0019. a-0018 ya entró a `main` (c78389e), pero `chief-of-staff` todavía no contesta en su nota.
+
+## 7. a-0018 en main
+
+`chief-of-staff` dejó en `main` `motor/servir`, el Demo 2 sin días, `/mundos/lugares.json` y los pendientes de A-0003 (c78389e y edaca8e). Los tres servidores de demo bajaron de 1397 a 579 líneas, y el paquete nuevo tiene 609. Probé en el `gwd` local: `/demos/demo-2/dia` da 404, y los `estado` de los tres demos y el `dia` del Demo 1 dan 200. Cerré a-0018 y puse al día la foto. Quedan comentarios del motor que todavía nombran demos; se arreglan cuando se toquen esos archivos. Ahora sigue a-0020.

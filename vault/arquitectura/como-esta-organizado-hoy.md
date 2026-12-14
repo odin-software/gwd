@@ -34,7 +34,7 @@ gwd/
 |---|---|
 | `/` | La landing. Su portada mira al Santo Domingo y al Tucson que están corriendo (`landing/src/world/vivo.js`). |
 | `/demos/demo-1/` | El Demo 1 vivo: su vista y sus datos (`estado`, `flujo`, `dia`, `dia-cerca`). |
-| `/demos/demo-2/` | El Demo 2 vivo, todo el año: lo mismo, más `dia-cosas`, `dia-entes` y `lugar.json`. |
+| `/demos/demo-2/` | El Demo 2 vivo, todo el año: `estado`, `flujo` y `lugar.json`. Sin días enteros desde A-0011. |
 | `/demos/demo-3/` | El Demo 3 vivo, con memoria: `estado`, `flujo` y `lugar.json`. No sirve días enteros. |
 | `/mundos/` | El catálogo de los mundos ([[a-0010-donde-vive-la-visita\|A-0010]]). |
 | `/mundos/<lugar>/` | La lectura de un mundo (`santo-domingo`, `tucson`, `fogg-dam`): una sola página de `landing/` que enmarca `/demos/demo-N/?panel=0` y lee de `window.vista.lectura`. |
@@ -51,6 +51,7 @@ Nada más: ni el vault, ni `.md`, ni la raíz del repositorio.
 ## Las reglas que la sostienen
 
 - **Lo que sirve a todos los mundos es del sitio (`landing/`), y lo que depende de un mundo va con su demo** ([[a-0010-donde-vive-la-visita|A-0010]]): `lectura.json` y `mundo.webp` en su vista. El panel y la vista solo se hablan por `window.vista.lectura` (`datos()` y `posiciones()`).
+- **Un solo servidor de demo, `motor/servir`** ([[a-0011-lo-flojo-de-diciembre|A-0011]]), con `estado`, `flujo`, `orden` y el dueño de un mundo con memoria. A cada demo le queda su `DatosDe` y, al Demo 1, sus días. Las vistas toman three.js 0.187.0 de `motor/vista/three/`, que sirve `gwd`.
 - **Un sistema vive en `motor/` desde que nace**, y un demo solo compone ([[a-0002-el-motor-aparte-de-los-demos|A-0002]]). Ningún demo usa a otro; `gwd` los junta.
 - **Un demo es una sola cosa**, la misma en local y en público, y está vivo ([[d-0034-un-demo-es-una-sola-cosa-y-esta-vivo|D-0034]]).
 - **Lo que mide un sistema va con el sistema**; lo que lo compara con un lugar de verdad, con su demo ([[a-0003-lo-que-no-cupo-limpio-en-la-mudanza|A-0003]]).
@@ -60,8 +61,6 @@ Nada más: ni el vault, ni `.md`, ni la raíz del repositorio.
 
 ## Lo que queda flojo
 
-- **El Demo 2 pide días caros:** `gwd` los atiende de a uno por demo. Pendiente que la simulación lo aguante sola (`chief-of-staff`).
-- **Three.js en dos versiones:** 0.187 por npm en la landing y 0.170 por CDN en las vistas.
-- **Pendientes de A-0003:** el comentario de `motor/lugar` y unas pruebas de forma del Demo 1 que usan Santo Domingo.
+- **Comentarios del motor que todavía nombran demos:** en `clima.go`, `tiempo.go`, `mojarse.go`, `nombres.go` y `calor.go`. Se arreglan cuando se toquen esos archivos.
 - **Falta medir el Demo 3 en `mimir`:** la RAM con los tres demos y cuánto tarda en ponerse al día allá.
-- **Un mundo todavía no es solo su configuración** ([[d-0031-gwd-es-primero-para-kendry|D-0031]]): la composición de cada demo es código.
+- **Un mundo todavía no es solo su configuración** ([[d-0031-gwd-es-primero-para-kendry|D-0031]]): cada demo conserva su `armar` y su `DatosDe`. Está en curso con [[a-0012-un-mundo-es-su-configuracion|A-0012]] (a-0020).

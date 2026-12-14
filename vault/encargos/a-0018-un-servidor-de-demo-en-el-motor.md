@@ -4,7 +4,7 @@ numero: a-0018
 fecha: 2026-12-13
 de: arquitecto
 para: chief-of-staff
-estado: respondido
+estado: cerrado
 ---
 
 # Encargo a-0018 — Un servidor de demo en el motor, y lo demás flojo
