@@ -23,9 +23,8 @@ copiar() { # copiar <archivo>...: cada uno a la misma ruta dentro de contenido/
     done
 }
 shopt -s nullglob
-# La landing: su página, robots.txt si hay y assets/ (sin subcarpetas).
+# La landing: su página y assets/ (sin subcarpetas). robots.txt lo arma gwd (a-0021).
 copiar landing/dist/index.html landing/dist/assets/*.*
-[ -f landing/dist/robots.txt ] && copiar landing/dist/robots.txt
 # La visita (A-0010): el catálogo y la página de lectura, si ya están.
 for f in landing/dist/mundos/index.html landing/dist/mundos/lectura/index.html; do
     if [ -f "$f" ]; then copiar "$f"; fi
@@ -57,7 +56,7 @@ while IFS= read -r -d '' p; do
     [ "$p" = .gitkeep ] && continue
     case "$p" in *[Vv][Aa][Uu][Ll][Tt]*) malo "$p" "nombra vault" ;; esac
     if [ -L "$p" ] || [ ! -f "$p" ]; then malo "$p" "no es un archivo normal"; continue; fi
-    [[ "$p" =~ ^landing/dist/(index\.html|robots\.txt|mundos/index\.html|mundos/lectura/index\.html|assets/[A-Za-z0-9][A-Za-z0-9._-]*\.(js|css|woff2?|svg|png|jpe?g|webp|avif|ico))$ ]] ||
+    [[ "$p" =~ ^landing/dist/(index\.html|mundos/index\.html|mundos/lectura/index\.html|assets/[A-Za-z0-9][A-Za-z0-9._-]*\.(js|css|woff2?|svg|png|jpe?g|webp|avif|ico))$ ]] ||
     [[ "$p" =~ ^demos/demo-0[123]/vista/[a-z0-9][a-z0-9-]*\.(html|js|css)$ && "${p##*/}" != prueba-* ]] ||
     [[ "$p" =~ ^demos/demo-0[123]/vista/(lectura\.json|mundo\.(webp|png|jpg))$ ]] ||
     [[ "$p" =~ ^demos/demo-0[123]/sim/config/[a-z0-9][a-z0-9-]*\.json$ ]] ||
