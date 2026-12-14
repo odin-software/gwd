@@ -2,9 +2,9 @@
 
 Encargo [[m-0030-como-se-ve-el-demo-3|m-0030]], de `master`: cómo se ve el Demo 3 y dónde está cada cosa. El borde de Fogg Dam, con ualabíes y gansos ([[demo-03-comer|Demo 3 — Comer]]). Con Kendry, un elemento a la vez.
 
-## Por preparar con el contrato v3
+## Para revisar con Kendry · contrato v3
 
-[[m-0041-el-barro-de-los-bulbos-en-el-lugar|Barro de los bulbos]]. Visual propone [[2026-12-13-18-franja-de-barro|una franja de 60 m²]] en `[8.7, 0, 0]`, en el acceso de la izquierda de la charca. Cuando la reserva exista, revisar con Kendry cómo se distingue al agotarse y cómo la lee el visitante.
+[[2026-12-14-19-bulbos|El barro con reserva alta, últimos bulbos y sin bulbos]]. Visual integró la franja de 60 m² en 38c13ff. [Mirar la reserva actual](http://rambo-studio.taila7c6cd.ts.net:8120/mundos/fogg-dam/?ver=guia&s=pasto&mata=barro&animal=ganso-1). La alimentación durante las lluvias sigue abierta con master.
 
 ## Aprobado
 

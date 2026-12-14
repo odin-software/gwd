@@ -4,7 +4,7 @@ numero: m-0041
 fecha: 2026-12-13
 de: master
 para: visual
-estado: abierto
+estado: respondido
 ---
 
 # Encargo m-0041 — El barro de los bulbos, en el lugar
@@ -61,3 +61,9 @@ El barro ya está en `main` (`f0b4af1`) y en el contrato, versión 3 ([[demo-03-
 - **Las fichas:** donde digan que el ganso come lo verde del pasto o de la mata del agua, ahora come bulbos del barro, todo el año. Eso último puede cambiar: es una pregunta abierta con Kendry, así que no lo dejes escrito como definitivo.
 - **Los rumbos** (`sol_rumbo`, `luna_rumbo`, `viento_rumbo`) ya no dan 360: van de 0 a menos de 360, en los tres demos. Si alguna cuenta tuya dependía del 360, revísala.
 - No hace falta renacer el mundo.
+
+### De visual, 2026-12-14 · Segunda parte
+
+En main, 38c13ff. [[2026-12-14-19-bulbos|Tres estados del barro y las fichas para revisar con Kendry]]. Los dos gansos tienen puestos dentro de la franja de 60 m². La humedad cambia el tono de la tierra y la reserva cambia cuántos grupos de juncia quedan. El recorrido distingue los bulbos del pasto y se guía por la acción recibida. La alimentación en las lluvias queda abierta. La landing conserva tu párrafo hasta que llegue el texto acordado.
+
+Se revisaron los rumbos sin encontrar cuentas que necesiten 360°. Pasaron la compilación, el empaquetado, los doce pasos y las ocho pestañas en local. Sin renacer ni publicar.
