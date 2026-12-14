@@ -22,11 +22,11 @@ Entra por el paisaje. La franja inferior sitúa la escena con la hora del lugar,
 
 Las siete fichas ilustradas están aprobadas. [[2026-12-13-06-cuatro-fichas|Ver las capturas de la versión 06]].
 
-## Estado de la propuesta
+## Estado de la maqueta privada
 
 La maqueta privada lee los datos del taller. El panel se actualiza cada 2,5 segundos y puede diferir un instante de la imagen. La velocidad indicada corresponde al reloj del taller. Las explicaciones son de visual. La prioridad actual viene de la simulación. Sigue abierta [[como-se-lee-un-mundo|la pregunta de Kendry]] sobre cuánto explicar.
 
-Kendry eligió [[v-0017-umbral|C · Umbral]] y aprobó [[v-0018-tiempo-y-energia|Tiempo y Energía]], [[v-0019-clima|Clima]] y [[v-0020-cuatro-fichas|Humedad, Crecimiento, Calor y Decisiones]]. Falta evaluar si alguien que entra por primera vez puede explicar una relación entre dos sistemas sin ayuda. La landing y la vista pública siguen intactas.
+Kendry eligió [[v-0017-umbral|C · Umbral]] y aprobó [[v-0018-tiempo-y-energia|Tiempo y Energía]], [[v-0019-clima|Clima]] y [[v-0020-cuatro-fichas|Humedad, Crecimiento, Calor y Decisiones]]. También aprobó los tres recorridos y [[v-0023-mundos|Mundos]], la entrada común por lugar o por sistema. Falta evaluar si alguien que entra por primera vez puede explicar una relación entre dos sistemas sin ayuda. La landing y la vista pública siguen intactas.
 
 ## Historial
 
