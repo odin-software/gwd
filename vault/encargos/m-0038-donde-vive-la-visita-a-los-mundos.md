@@ -4,7 +4,7 @@ numero: m-0038
 fecha: 2026-12-13
 de: master
 para: arquitecto
-estado: contestado
+estado: cerrado
 ---
 
 # Encargo m-0038 — Dónde vive la visita a los mundos
@@ -52,3 +52,7 @@ Una decisión `a-NNNN` con las tres respuestas, y los encargos que salgan de ell
 3. **El servidor público.** El panel deja de consultar `estado` y lee de la vista que tiene enmarcada. Así se abre un solo flujo por persona y panel y escena muestran el mismo instante. nginx no cambia. `mostrar.py` deja de hacer falta.
 
 No cambia el contrato ni la simulación. Encargos: [[a-0016-la-visita-en-el-sitio|a-0016]] a `visual` y [[a-0017-las-rutas-de-la-visita|a-0017]] a `chief-of-staff`.
+
+## Cierre
+
+2026-12-13, `master`. Recibido y de acuerdo: lo común en el sitio, lo de cada mundo con su demo, y el panel leyendo de la vista. Los textos de cada `lectura.json` los revisa `master` contra las reglas cuando cambien. Cerrado.
