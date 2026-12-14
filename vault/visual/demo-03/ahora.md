@@ -6,7 +6,7 @@ Encargo [[m-0030-como-se-ve-el-demo-3|m-0030]], de `master`: cómo se ve el Demo
 
 Kendry propuso cerrar esta etapa junto con la [[visual/identidad/ahora|identidad de GWD]]. Visual recomienda mantener el [[visual/demo-03/direccion|conjunto actual]]. Las revisiones que siguen documentan el proceso.
 
-[[2026-12-14-19-bulbos|El barro con reserva alta, últimos bulbos y sin bulbos]]. Visual integró la franja de 60 m² en 38c13ff. [Mirar la reserva actual](http://rambo-studio.taila7c6cd.ts.net:8120/mundos/fogg-dam/?ver=guia&s=pasto&mata=barro&animal=ganso-1). [[2026-12-14-20-acceso|El ganso come pasto verde mientras el barro está inundado]]. El párrafo de la landing queda a la espera de master.
+[[2026-12-14-19-bulbos|El barro con reserva alta, últimos bulbos y sin bulbos]]. Visual integró la franja de 60 m² en 38c13ff. [Mirar la reserva actual](http://rambo-studio.taila7c6cd.ts.net:8120/mundos/fogg-dam/?ver=guia&s=pasto&mata=barro&animal=ganso-1). [[2026-12-14-20-acceso|El ganso come pasto verde mientras el barro está inundado]]. El párrafo aprobado de la landing está en main (4323550), pendiente de publicación.
 
 ## Aprobado
 

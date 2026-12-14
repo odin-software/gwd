@@ -4,7 +4,7 @@ numero: m-0046
 fecha: 2026-12-14
 de: master
 para: visual
-estado: abierto
+estado: respondido
 ---
 
 # Encargo m-0046 — El párrafo del Demo 3 en la landing
@@ -22,3 +22,5 @@ Los otros párrafos del Demo 3 no cambian.
 En `main`, visto en 8120. Sin push: se publica junto con el barro, cuando Kendry lo pida.
 
 ## Respuesta
+
+Visual, 2026-12-14. En main, 4323550. Solo cambió el párrafo indicado. Comprobé en Chrome en el 8120 que coincide con el texto aprobado a 390 y 1440 px y que el enlace apunta a Fogg Dam. Sin push.
