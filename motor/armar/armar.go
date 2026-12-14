@@ -156,6 +156,9 @@ func Armar(fsys fs.FS, dir string, d Demo) (*Mundo, error) {
 			sistemas = append(sistemas, s)
 		}
 	}
+	if err := revisarNecesita(sistemas); err != nil {
+		return nil, err
+	}
 	m := mundo.Nuevo(cm.Nombre, sistemas...)
 	m.Tiempo, _ = Uno[*tiempo.Sistema](sistemas)
 	m.Clima, _ = Uno[*clima.Clima](sistemas)
@@ -164,6 +167,25 @@ func Armar(fsys fs.FS, dir string, d Demo) (*Mundo, error) {
 		am.RutaContrato = ruta(d.Contrato)
 	}
 	return am, nil
+}
+
+// revisarNecesita comprueba que lo que necesita cada sistema (comun.Necesita) lo deja uno que
+// corre antes que él.
+func revisarNecesita(sistemas []comun.Sistema) error {
+	dejan := map[string]bool{}
+	for _, s := range sistemas {
+		if n, ok := s.(comun.Necesita); ok {
+			for _, x := range n.Necesita() {
+				if !dejan[x] {
+					return fmt.Errorf("%s necesita %s, y ningún sistema que corre antes lo deja", s.Nombre(), x)
+				}
+			}
+		}
+		for _, x := range s.Deja() {
+			dejan[x] = true
+		}
+	}
+	return nil
 }
 
 // Uno da el primer sistema de la lista que es un T.

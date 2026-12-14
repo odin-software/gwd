@@ -51,6 +51,9 @@ type Sistema struct {
 	// Demo 3: las reservas que miran los puntos comer, y su nombre en la pizarra por cosa.
 	reservas      []string
 	claveReservas [][]string
+	// D-0052: el mojado de las cosas que solo se comen con poca agua ("" en las demás).
+	claveMojado []string
+	conMojado   bool
 
 	// Lo último que repasó, para seguir de ahí si el reloj avanza. No cambia el resultado: solo
 	// ahorra cuentas.
@@ -129,6 +132,11 @@ func Nuevo(cfg Config, l *lugar.Lugar, semilla uint64) (*Sistema, error) {
 	for _, c := range l.Cosas {
 		s.claveS = append(s.claveS, nombres.DeCosa(c.Nombre, nombres.Sol))
 		s.claveC = append(s.claveC, nombres.DeCosa(c.Nombre, nombres.Calor))
+		k := ""
+		if c.SeComeConMojadoBajoDe != nil {
+			k, s.conMojado = nombres.DeCosa(c.Nombre, nombres.Mojado), true
+		}
+		s.claveMojado = append(s.claveMojado, k)
 	}
 	for i, e := range cfg.Entes {
 		en := ente{Ente: e, etiqueta: azar.Etiqueta("notar: come: " + e.Nombre),
@@ -198,7 +206,19 @@ func contiene(l []string, x string) bool {
 func (s *Sistema) Nombre() string { return "notar y reaccionar" }
 func (s *Sistema) Lee() []string {
 	l := []string{"sol_altura", "lluvia", "temperatura"}
-	return append(append(l, s.claveS...), s.claveC...)
+	return append(append(append(l, s.claveS...), s.claveC...), s.Necesita()...)
+}
+
+// Necesita da el mojado de las cosas que solo se comen con poca agua (D-0052): sin él no se sabe
+// si están inundadas, así que alguien tiene que dejarlo (comun.Necesita).
+func (s *Sistema) Necesita() []string {
+	var l []string
+	for _, k := range s.claveMojado {
+		if k != "" {
+			l = append(l, k)
+		}
+	}
+	return l
 }
 func (s *Sistema) Deja() []string {
 	var d []string
@@ -222,6 +242,8 @@ type mundo struct {
 	// le queda a cada cosa (-1 si no la tiene).
 	energia []float64
 	reserva [][]float64
+	// D-0052: el mojado de cada cosa que solo se come con poca agua (nil si no hay ninguna).
+	mojado []float64
 }
 
 // cumple dice si se cumple al menos una de las condiciones (Validar ya revisó cada una).
@@ -262,6 +284,16 @@ func (s *Sistema) notar(p *comun.Pizarra) mundo {
 			r = append(r, p.ValorO(k, -1))
 		}
 		m.reserva = append(m.reserva, r)
+	}
+	if s.conMojado {
+		// Si nadie lo dejara (armar lo pide), la cosa cuenta como inundada: no se come.
+		for _, k := range s.claveMojado {
+			v := 0.0
+			if k != "" {
+				v = p.ValorO(k, 1)
+			}
+			m.mojado = append(m.mojado, v)
+		}
 	}
 	return m
 }
@@ -763,7 +795,13 @@ func (s *Sistema) hayIgualConCupo(lista []int, c int, vale func(c int) float64) 
 
 // sirve dice si la cosa c le sirve al punto comer p: el puesto de la mejor reserva que tiene
 // (len(come) para la primera de la lista, 1 para la última; 0 si no le sirve) y cuánto le queda.
+//
+// Una cosa que solo se come con poca agua no le sirve a nadie mientras su mojado esté en su
+// se_come_con_mojado_bajo_de o más (D-0052): está inundada y lo que tiene no se alcanza.
 func (s *Sistema) sirve(p *punto, c int, w mundo) (int, float64) {
+	if m := s.cosas[c].SeComeConMojadoBajoDe; m != nil && w.mojado[c] >= *m {
+		return 0, 0
+	}
 	for n, r := range p.Come {
 		ri := indiceDe(s.reservas, r)
 		if ri < 0 {

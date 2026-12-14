@@ -19,6 +19,10 @@ const (
 	Calor = "calor"
 )
 
+// Mojado es el dato de una cosa que deja mojarse cuando va uno por cada cosa con el dato
+// "mojado" (los Demos 1 y 3). Notar lo lee de la cosa que solo se come con poca agua (D-0052).
+const Mojado = "mojado"
+
 // Los datos de cada ente que deja notar y reaccionar. Donde, Hace, Ante y Manda van como
 // número de orden (ver el paquete notar); Donde y Ante valen -1 cuando no hay.
 const (

@@ -37,6 +37,11 @@ type Cosa struct {
 	// el tope de pasto. Una mata lo lleva mayor que 0; las demás cosas, y los lugares sin matas,
 	// no lo traen.
 	Area float64 `json:"area,omitempty"`
+	// Hasta qué tan mojada se deja comer una cosa (D-0052): con su mojado en este número o más
+	// está inundada y lo que tiene no se alcanza, así que no le sirve a ningún punto comer. Va
+	// de más de 0 a 1. Si falta, se come mojada o seca, como siempre. Quien la trae necesita que
+	// alguien deje el mojado de la cosa (lo revisa notar al armarse).
+	SeComeConMojadoBajoDe *float64 `json:"se_come_con_mojado_bajo_de,omitempty"`
 }
 
 // Tramo es un pedazo del horizonte que tapa el sol por debajo de una altura.
@@ -80,6 +85,9 @@ func (l *Lugar) Validar() error {
 		}
 		if c.Area < 0 || (c.Clase == "mata" && c.Area <= 0) {
 			return fmt.Errorf("lugar: %s: area va en metros cuadrados, mayor que 0 en una mata", c.Nombre)
+		}
+		if m := c.SeComeConMojadoBajoDe; m != nil && (*m <= 0 || *m > 1) {
+			return fmt.Errorf("lugar: %s: se_come_con_mojado_bajo_de va de más de 0 a 1", c.Nombre)
 		}
 		for _, t := range c.Tapa {
 			if t.Desde < 0 || t.Desde > 360 || t.Hasta < 0 || t.Hasta > 360 || t.Altura < 0 || t.Altura > 90 {

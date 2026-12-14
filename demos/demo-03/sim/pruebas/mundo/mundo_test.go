@@ -18,7 +18,7 @@ const rutaDemo = "../../config/demo.json"
 // La huella de los primeros 30 días de enero de 2026, igual en darwin/arm64 y darwin/amd64
 // (Rosetta). Si cambia un número o una regla, cambia: se vuelve a sacar con cmd/huella en las dos
 // máquinas y se anota aquí y en LEEME.md.
-const huella30Enero = "d0e5b37241869494e88dd5bb7667cc6e77e508f283c65be4ebefde78b1ea7b52"
+const huella30Enero = "e3f0b71cee6685f9ce49e3df9f89adf6b714871cd30567bb95517b5e68b4e710"
 
 func TestHuellaDeEnero(t *testing.T) {
 	h, err := huella.De(rutaDemo, "2026-01-01", 30, 0)
@@ -124,6 +124,8 @@ func TestMemoriaDanada(t *testing.T) {
 }
 
 // En ninguna cosa hay más entes de los que caben, y la energía va de 0 a 1, en un año entero.
+// Y nadie come de una cosa inundada (D-0052, m-0045): del barro solo con su mojado bajo el umbral;
+// en el año se come de él alguna vez.
 func TestCabenYEnergia(t *testing.T) {
 	if testing.Short() {
 		t.Skip("un año entero")
@@ -133,6 +135,12 @@ func TestCabenYEnergia(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
+	barro := m.Lugar.Indice("barro")
+	umbral := m.Lugar.Cosas[barro].SeComeConMojadoBajoDe
+	if umbral == nil {
+		t.Fatal("el barro no dice hasta qué mojado se come")
+	}
+	comioBarro := 0
 	fin := v.Instante() + 365*86400000
 	for v.Instante()+v.PasoMs() <= fin {
 		v.Paso()
@@ -144,11 +152,20 @@ func TestCabenYEnergia(t *testing.T) {
 			if en < 0 || en > 1 {
 				t.Fatalf("%s: %s tiene energía %g", p.Momento, e.Nombre, en)
 			}
+			if c, ok := p.Valores[nombres.DeEnte(e.Nombre, notar.ComeEn)]; ok && int(c) == barro {
+				comioBarro++
+				if mj := p.Valores[nombres.DeCosa("barro", nombres.Mojado)]; mj >= *umbral {
+					t.Fatalf("%s: %s come del barro con mojado %g (se come bajo %g)", p.Momento, e.Nombre, mj, *umbral)
+				}
+			}
 		}
 		for _, c := range m.Lugar.Cosas {
 			if cuenta[c.Nombre] > c.Caben {
 				t.Fatalf("%s: en %s hay %d y caben %d", p.Momento, c.Nombre, cuenta[c.Nombre], c.Caben)
 			}
 		}
+	}
+	if comioBarro == 0 {
+		t.Error("en un año nadie comió del barro")
 	}
 }
