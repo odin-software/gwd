@@ -21,7 +21,7 @@ Dos partes en la misma carpeta:
 | `notar` | Notar y reaccionar. Los tipos de punto de la lista son la forma; la palabra que se ve en `manda` es la del punto en la configuración (`nombre`, o su `tipo` si falta). Dos maneras (`"manera"`): `repaso` (Demo 2, recalcula desde el ancla) y `seguir` (Demo 3, con memoria). Con `seguir` hay además `comer` (renglones repetidos, `energia_bajo_de`/`hasta`) e `irse`. Cuándo vale `resguardarse` lo dice `cuando`: una lista de condiciones sobre `sol_altura` o `lluvia`, con `menos_de` o `mas_de`; basta una (m-0034). |
 | `nombres` | Cómo se llaman en la pizarra los datos de cada cosa y de cada ente (`cosa:<id>:<dato>`, `ente:<id>:<dato>`). |
 | `tender` | Acercarse a un valor a su ritmo, con cuentas que dan lo mismo en cualquier procesador. |
-| `lugar` | Lee el archivo del lugar (cosas, dónde están, qué les tapa el sol, cuántos caben; desde el Demo 3, la clase de cada cosa y el área de cada mata). |
+| `lugar` | Lee el archivo del lugar (cosas, dónde están, qué les tapa el sol, cuántos caben; si las trae, la clase de cada cosa y el área de cada mata). |
 | `azar`, `cuentas` | Sorteos que dependen solo de una llave, y cuentas que dan lo mismo en arm64 y amd64. |
 | `mundo` | `Mundo` corre los sistemas en orden; `Vivo` (memoria.go) es un mundo con memoria (A-0009): nace, da pasos, da su `Memoria` y la `Recuerda` por nombre; `Config` es el archivo de un mundo; `LeerJSON` (y `LeerJSONDe`, desde un `fs.FS`) lee sin aceptar nombres desconocidos. Qué sistemas lleva cada mundo lo decide el `armar` de cada demo. |
 | `taller` | Lo que comparten los demos y `gwd` y no es de ningún contrato: el reloj del taller, dónde se escucha (solo 127.0.0.1 o Tailscale, D-0018), la guardia de Host y Origin, y no dejar subir de carpeta (v-0004). |
@@ -29,7 +29,7 @@ Dos partes en la misma carpeta:
 ## Las reglas
 
 - El motor no lee archivos de ningún demo, y no importa ningún paquete de un demo: buscar `gwd/demo-` dentro de `motor/` no da nada en el código.
-- Sus pruebas usan mundos de prueba propios: `config/pruebas/inventado.json` (dos ánimos, tres épocas, otro lugar) y `config/pruebas/charco.json`. Las que miden Santo Domingo o Tucson están en su demo.
+- Sus pruebas usan mundos de prueba propios: `config/pruebas/inventado.json` (dos ánimos, tres épocas, otro lugar), `config/pruebas/losa.json` y `config/pruebas/charco.json` (dos cosas que se mojan). Las pruebas de forma de un sistema (arrastre, rayos, mojarse) viven aquí con esos mundos; las que comparan con un lugar de verdad (Santo Domingo, Tucson) o revisan los números de un demo están en su demo (A-0003).
 - **Si se escriben cuentas nuevas:** cada producto que se suma va dentro de `float64(...)`, los ángulos salen de `cuentas` (no de `math.Sin`), y las potencias y exponenciales de `tender.Exp`. Si no, arm64 y amd64 dan días distintos en el último decimal. Las huellas de cada demo lo vigilan.
 
 ```sh
