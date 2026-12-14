@@ -127,3 +127,15 @@ La columna `mojado` también está escrita a mano, con una cuenta provisional: s
 - **Versión 4, 12 de diciembre de 2026.** Se agregaron `luna_altura`, `luna_rumbo` y `luna_iluminada`, pedidas por `visual` en el encargo [[v-0006-el-cielo-de-noche-de-verdad|v-0006]] con el sí de Kendry. Las deja el sistema de tiempo.
 - El día de ejemplo ganó las tres columnas de la luna el mismo 12 de diciembre. A diferencia del resto, no están escritas a mano: son las que da la simulación para esa fecha.
 - **Versión 2, 8 de diciembre de 2026.** Se agregó `mojado`, que deja el sistema de mojarse ([[d-0019-mojado-es-un-dato-de-cada-cosa|D-0019]]). El día de ejemplo ganó esa columna. La pregunta de `ir_a` quedó contestada en [[d-0020-el-clima-se-sortea-en-dos-pisos|D-0020]]: sí, ve el mismo día.
+
+## El contrato como archivo
+
+Desde A-0012 este contrato existe también como archivo, `demos/demo-01/contrato/datos.json`: la lista ordenada de campos, de qué dato sale cada uno y cómo se escribe. **Esta nota manda; el archivo dice lo mismo.** Revisado por `master` el 2026-12-14 contra el archivo de `ce793b0`.
+
+Cómo se escribe cada dato, que antes no estaba dicho:
+
+- **Decimales.** Dos, salvo: tres en `nubes`, `luna_iluminada`, `mojado`; uno en `viento_rumbo` y en el `rumbo` de `lluvia_cerca`.
+- **Rumbos.** Van de 0 a menos de 360: un 360 se escribe 0. Hoy lo cumplen `luna_rumbo` y el rumbo de `lluvia_cerca`; `sol_rumbo` y `viento_rumbo` todavía pueden dar 360 y se corrigen en el código después de la mudanza.
+- **`lluvia_cerca`.** Un aguacero cuya `distancia` o `fuerza`, ya redondeada, da 0 o menos no sale en la lista.
+- **`rayos`.** Sale al final, y solo si el mundo trae rayos. Santo Domingo no los trae, así que aquí no sale. Es el mismo dato del Demo 2.
+- **`mojado`** va de 0 a 1. Hoy el código lo redondea sin acotarlo; se acota después de la mudanza.

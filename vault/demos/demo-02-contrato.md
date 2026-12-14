@@ -101,3 +101,14 @@ Lo mismo que en el Demo 1: `pausar`, `seguir`, `ritmo` e `ir_a`.
 - **Versión 5, 12 de diciembre de 2026.** `cielo.brillo` en el archivo del lugar ([[d-0045-el-cielo-de-noche|D-0045]]).
 - **Versión 4, 12 de diciembre de 2026.** Entran los tres datos de la luna, que deja el sistema de tiempo en todos los mundos ([[demo-01-contrato|contrato del Demo 1]], versión 4). Ningún ente los lee.
 - **Versión 3, 9 de diciembre de 2026.** `manda` gana `resguardarse`: guardarse de noche o con lluvia ya no sale como `no_andar_frio` ([[demo-02-reglas-de-notar-y-reaccionar|regla 3]]).
+
+## El contrato como archivo
+
+Desde A-0012 este contrato existe también como archivo, `demos/demo-02/contrato/datos.json`: la lista ordenada de campos, de qué dato sale cada uno y cómo se escribe. **Esta nota manda; el archivo dice lo mismo.** Revisado por `master` el 2026-12-14 contra el archivo de `ce793b0`.
+
+Cómo se escribe cada dato, que antes no estaba dicho:
+
+- **Decimales.** Dos, salvo: tres en `nubes`, `luna_iluminada`, `mojado` y el `sol` de cada cosa; uno en `viento_rumbo` y en el `rumbo` de `lluvia_cerca`.
+- **Rumbos.** Van de 0 a menos de 360: un 360 se escribe 0. Hoy lo cumplen `luna_rumbo` y el rumbo de `lluvia_cerca`; `sol_rumbo` y `viento_rumbo` todavía pueden dar 360 y se corrigen en el código después de la mudanza.
+- **`lluvia_cerca`.** Un aguacero cuya `distancia` o `fuerza`, ya redondeada, da 0 o menos no sale en la lista.
+- **Un ente sin dato** sale con `ante`, `hace` y `manda` vacíos y `donde` en `fuera`.

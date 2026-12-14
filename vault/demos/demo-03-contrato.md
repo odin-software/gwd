@@ -88,3 +88,17 @@ Lo mismo que en el Demo 2 (`pausar`, `seguir`, `ritmo`, `ir_a`), más `renacer`,
 
 - **Versión 2, 12 de diciembre de 2026.** `area` de cada mata en el archivo del lugar. Antes estaba en la configuración de crecer; lo hizo notar `chief-of-staff` al construir.
 - **Versión 1, 12 de diciembre de 2026.** La primera, propuesta por Claude y aprobada por Kendry.
+
+## El contrato como archivo
+
+Desde A-0012 este contrato existe también como archivo, `demos/demo-03/contrato/datos.json`: la lista ordenada de campos, de qué dato sale cada uno y cómo se escribe. **Esta nota manda; el archivo dice lo mismo.** Revisado por `master` el 2026-12-14 contra el archivo de `ce793b0`.
+
+Cómo se escribe cada dato, que antes no estaba dicho:
+
+- **Decimales.** Dos, salvo: tres en `nubes`, `luna_iluminada`, `mojado`, `verde`, `seco`, `energia` y el `sol` de cada cosa; uno en `viento_rumbo` y en el `rumbo` de `lluvia_cerca`.
+- **Rumbos.** Van de 0 a menos de 360: un 360 se escribe 0. Hoy lo cumplen `luna_rumbo` y el rumbo de `lluvia_cerca`; `sol_rumbo` y `viento_rumbo` todavía pueden dar 360 y se corrigen en el código después de la mudanza.
+- **`lluvia_cerca`.** Un aguacero cuya `distancia` o `fuerza`, ya redondeada, da 0 o menos no sale en la lista.
+- **`mojado`, `verde` y `seco` salen en las cosas que crecen**, no "en las matas": lo decide que la cosa tenga crecer, no su clase. Es lo que hará falta para el barro de [[d-0051-los-bulbos-del-ganso|D-0051]], y es la regla de siempre: un sistema aplica donde existe lo que necesita ([[d-0002-un-sistema-aplica-donde-existe-lo-que-necesita|D-0002]]). Van acotados de 0 a 1.
+- **`energia`** va de 0 a 1. Hoy se redondea sin acotar; se acota después de la mudanza.
+- **`tamano`** sale tal como está escrito en la configuración, sin redondear.
+- **Un ente sin dato** sale con `ante`, `hace` y `manda` vacíos y `donde` en `fuera`.

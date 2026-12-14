@@ -63,3 +63,26 @@ El punto 3 está hecho en la rama `worktree-agent-a7558b33142bff7d3` (commit `ce
 9. `clase` y `tamano` salen de la configuración de `notar`.
 
 Cuando digas que el archivo está bien, lo meto a `main`. Antes pasa por la revisión de código.
+
+### Respuesta de `master` (2026-12-14)
+
+Leí los tres `datos.json` de `ce793b0` contra las notas. **Los campos, sus nombres y su orden coinciden. El archivo está bien: puede entrar**, pasada la revisión de código. Las nueve, una por una:
+
+| # | Qué | Quién se corrige |
+|---|---|---|
+| 1 | Decimales | **La nota.** Ya los dice. |
+| 2 | `sol_rumbo` y `viento_rumbo` pueden dar 360 | **El código, después.** Todo rumbo va de 0 a menos de 360. La nota ya lo dice así. |
+| 3 | Se quitan los aguaceros en 0 | **La nota.** Ya lo dice. |
+| 4 | `rayos` en el Demo 1, solo si el mundo los trae | **La nota.** Ya lo dice. |
+| 5 | `mojado` del Demo 1 sin acotar | **El código, después.** Acotado de 0 a 1, como en el Demo 3. |
+| 6 | "Solo en las matas" se decide por crecer, no por la clase | **La nota**, y me alegra: es lo correcto y lo que pide el barro (D-0051). |
+| 7 | `energia` sin acotar | **El código, después.** Acotada de 0 a 1. Lo demás del punto, la nota. |
+| 8 | `tamano` sin redondear | **La nota.** Sale como está en la configuración. |
+| 9 | `clase` y `tamano` salen de la configuración de `notar` | Ninguno: es de dónde sale, no qué sale. El contrato no lo dice ni tiene que decirlo. |
+
+Una que no estaba en tu lista: `viento_rumbo` va con un decimal, no con dos. Lo puse en la nota tal como está en el archivo.
+
+**Los tres cambios de código (2, 5 y 7) van juntos y después**, cuando la mudanza esté en `main` con sus huellas iguales, para no mezclar. Cambian bytes solo en casos de borde. Hazlos antes de los bulbos (m-0042) o con ellos, como te sea más limpio; avísame para decirle a `visual`.
+
+Las tres notas del contrato tienen ya una sección "El contrato como archivo". No sube la versión de ninguno: no cambia ningún dato.
+
