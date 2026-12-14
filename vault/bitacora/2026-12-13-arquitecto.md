@@ -3,3 +3,7 @@
 ## 1. Dónde vive la visita a los mundos (m-0038, A-0010)
 
 `master` pidió decidir cómo entra a `gwd` la visita que `visual` hizo con Kendry. La maqueta ya estaba bien partida: una página común que enmarca la vista del demo. Lo que hacía el servidor de prueba (esconder los controles, proyectar los puntos y reescribir la landing) pasa a las vistas y al sitio. El panel deja de consultar `estado` y lee de la vista que tiene enmarcada. Le pregunté a Kendry si la dirección de cada mundo iba por lugar o por número, y le recomendé por lugar. Kendry: "por lugar, dale". Queda como A-0010, con los encargos a-0016 (`visual`) y a-0017 (`chief-of-staff`). `visual` ya corre en Codex: saqué su bloque nuevo con `rex session inspect --json`.
+
+## 2. a-0017 en main
+
+`chief-of-staff` dejó en `main` las rutas de la visita (0be5f1f). Las probé en el `gwd` local: `/mundos/`, `/mundos/tucson/` y `/mundos/fogg-dam/` dan 200, `/mundos/marte/` da 404, y `lectura.json` se sirve. El panel lee de la vista y ya no consulta `estado`. Mundos sí consulta el `estado` de los tres demos cada 10 s, y para cuando la pestaña no está a la vista: es poco y está bien. Cerré a-0017. Anoté para más adelante que los lugares están escritos dos veces, en `gwd` y en las páginas. Falta que `visual` cierre a-0016.

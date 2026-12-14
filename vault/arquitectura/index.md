@@ -38,6 +38,7 @@ Las de esta sesión van en `decisiones/`, numeradas `a-NNNN`.
 
 ## Para mirar más adelante
 
+- **Los lugares están escritos dos veces:** en `var lugares` de `servidor/gwd.go` y en las páginas de la visita. Un mundo nuevo obliga a tocar los dos. Si molesta, `gwd` puede servir la lista y las páginas leerla. Salió de a-0017 (2026-12-13).
 - **Lo que no cupo del invierno de Tucson** ([[m-0021-el-ano-entero-de-tucson|m-0021]], 2026-12-11) es forma y lo deciden `master` y Kendry. Toca la arquitectura en dos casos: un desvío del día por época sería una curva (escalón 2 de D-0030), un cambio chico en `motor/clima` que vale para todos los mundos; la nieve sería la primera variante de verdad, y con ella se construye el mecanismo de [[a-0001-como-se-enchufa-una-variante|A-0001]].
 
 
