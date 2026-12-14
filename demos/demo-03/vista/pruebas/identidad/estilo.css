@@ -58,7 +58,15 @@ aside{width:clamp(350px,30vw,475px);display:flex;flex-direction:column;padding:0
 #hoja{overflow:auto;min-height:0;flex:1;padding:8px 3px 16px;scrollbar-width:thin}
 h2{font-size:clamp(29px,2.7vw,48px);margin:12px 0}
 #texto,#nota{font-size:15px;line-height:1.5;color:var(--sutil);text-wrap:pretty}
-#eleccion{display:flex;align-items:center;gap:12px;border-block:1px solid var(--linea);margin-bottom:22px}
+#eleccion{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-bottom:18px;container-type:inline-size}
+#eleccion:has(:nth-child(4):last-child){grid-template-columns:repeat(2,1fr)}
+#eleccion button{border:1px solid var(--linea);border-radius:7px;font-size:13px;font-weight:520;gap:5px;letter-spacing:-.02em;min-height:40px}
+#eleccion svg{width:16px;height:16px;stroke-linecap:round}
+#eleccion button:hover{border-color:var(--acento)}
+#eleccion [aria-pressed=true]{background:var(--tinta);color:var(--fondo)}
+@container(max-width:363px){#eleccion button{flex-direction:column;gap:3px;min-height:51px;font-size:12px}}
+@container(max-width:244px){#eleccion button{font-size:10px}}
+@media(prefers-reduced-motion:reduce){#eleccion button{transition:none}}
 select{max-width:100%;color:var(--tinta);background:var(--fondo);width:100%;min-height:44px;font-weight:520}
 #objetos{margin-top:16px;border-bottom:1px solid var(--linea)}
 #ficha{margin:19px 0}

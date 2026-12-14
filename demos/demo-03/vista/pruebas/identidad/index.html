@@ -17,12 +17,15 @@
 <aside hidden>
 <div class="barra"><span id="tipo" class="mono"></span><button id="cerrar" title="Cerrar" aria-label="Cerrar">×</button></div>
 <div id="hoja">
-<div id="eleccion"><label for="sistema" class="mono">Sistema</label><select id="sistema"></select></div>
-<div id="pasos"></div><h2 id="titulo"></h2>
+<div id="eleccion" role="group" aria-label="Elegir sistema"></div>
+<div id="pasos"></div>
+<section id="lectura" aria-labelledby="titulo">
+<h2 id="titulo" aria-live="polite"></h2>
 <p id="texto"></p>
 <div id="objetos"><select id="objeto" aria-label="Qué observar"></select></div>
 <div id="ficha"></div>
 <div id="nota"></div>
+</section>
 </div>
 <div class="piePanel">
 <button id="previo">← Atrás</button><button id="sigue">Siguiente →</button>

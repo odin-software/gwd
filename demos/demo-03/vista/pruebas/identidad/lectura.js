@@ -20,7 +20,39 @@ document.querySelector('h1').textContent=lugar;
 document.title=lugar+' · GWD';
 $('pais').textContent='0'+m+'   /   '+pais;
 marco.src=base+'?panel=0';
-for(const id of lista)$('sistema').add(new Option(nombres[id],id));
+const iconos={
+  tiempo:'M12 3a9 9 0 1 0 .01 0M12 6v6l4 2',
+  clima:'M6 18a4 4 0 1 1 0-8 6 6 0 0 1 12 1 3.5 3.5 0 0 1 0 7Z',
+  agua:'M12 2C9 7 5 11 5 15a7 7 0 0 0 14 0c0-4-4-8-7-13Z',
+  pasto:'M12 22v-9Q12 4 22 4Q22 13 12 13M12 17Q2 17 2 8Q12 8 12 17',
+  energia:'M14 2 4 14h7l-1 8 10-12h-7Z',
+  calor:'M9 13V5a3 3 0 1 1 6 0v8a5 5 0 1 1-6 0M12 10v8',
+  decision:'M12 22v-6Q12 11 4 5M4 11V5h6M12 16Q12 11 20 5M14 5h6v6'
+};
+for(const id of lista){
+  const boton=document.createElement('button');
+  boton.dataset.sistema=id;
+  boton.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${iconos[id]}"/></svg>${nombres[id]}`;
+  boton.onclick=()=>{
+    if(id===sistema)return;
+    sistema=id;
+    $('hoja').scrollTop=0;
+    pintar();compartir();
+  };
+  $('eleccion').append(boton);
+}
+let anterior='';
+function transicion(){
+  const clave=modo+'/'+sistema+'/'+elegido;
+  if(anterior===clave)return;
+  anterior=clave;
+  const ficha=$('lectura');
+  ficha.getAnimations().forEach(a=>a.cancel());
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    ficha.animate([{opacity:.28,transform:'translateY(5px)'},{opacity:1,transform:'none'}],
+      {duration:220,easing:'cubic-bezier(.22,.7,.3,1)'});
+  }
+}
 const guia=m===3?lista.slice(1):lista;
 const elemento=(tag,clase,texto)=>{
   const el=document.createElement(tag);el.className=clase;if(texto!=null)el.textContent=texto;return el;
@@ -38,7 +70,9 @@ function pintar(){
   const guiar=modo==='guia';
   if(guiar)sistema=guia[paso];
   $('tipo').textContent=guiar?'0'+(paso+1)+' / 0'+guia.length+' · '+nombres[sistema]:'Explorar sistemas';
-  $('sistema').value=sistema;
+  for(const boton of $('eleccion').children){
+    boton.setAttribute('aria-pressed',String(boton.dataset.sistema===sistema));
+  }
   $('eleccion').hidden=guiar;
   $('pasos').hidden=!guiar;
   $('pasos').replaceChildren(...guia.map((_,i)=>elemento('i',i<=paso?'actual':'')));
@@ -52,7 +86,7 @@ function pintar(){
   }
   selector.value=elegido;
   const [titulo,texto,filas,nota]=contar(d,sistema,actual);
-  $('titulo').textContent=titulo;
+  if($('titulo').textContent!==titulo)$('titulo').textContent=titulo;
   $('texto').textContent=texto;
   const partes=[];
   for(const [k,v,p] of filas){
@@ -63,6 +97,7 @@ function pintar(){
   $('nota').replaceChildren(elemento('strong','',guiar?nombres[sistema]:'Cómo funciona'),document.createTextNode(nota));
   $('previo').textContent=guiar?(paso?'← Atrás':'Ver sistemas'):(datosFijos?'Actualizar datos':'Fijar datos');
   $('sigue').textContent=guiar?(paso===guia.length-1?'Terminar ✓':'Siguiente →'):'Recorrido ↗';
+  transicion();
   situar();
 }
 function escoger(id){
@@ -103,7 +138,7 @@ function compartir(){
 }
 function abrir(accion,inicio=0){
   if(datosFijos)soltar();
-  modo=accion;panel.hidden=!modo;document.body.classList.toggle('abierto',!!modo);
+  anterior='';modo=accion;panel.hidden=!modo;document.body.classList.toggle('abierto',!!modo);
   $('puntos').replaceChildren();$('hoja').scrollTop=0;
   if(modo==='guia'){paso=inicio;sistema=guia[paso]}
   pintar();compartir();
@@ -111,7 +146,7 @@ function abrir(accion,inicio=0){
 $('explora').onclick=()=>abrir(modo==='sistemas'?'':'sistemas');
 $('guia').onclick=()=>abrir(modo==='guia'?'':'guia');
 $('cerrar').onclick=()=>abrir('');
-$('sistema').onchange=e=>{sistema=e.target.value;pintar();compartir()};
+
 $('objeto').onchange=e=>escoger(e.target.value);
 function soltar(){datosFijos=false;lectura=0;leer()}
 $('previo').onclick=()=>{
