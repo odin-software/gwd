@@ -4,7 +4,7 @@ numero: m-0030
 fecha: 2026-12-12
 de: master
 para: visual
-estado: respondido
+estado: cerrado
 ---
 
 # Encargo m-0030 — Cómo se ve el Demo 3, y dónde está cada cosa
