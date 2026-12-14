@@ -4,7 +4,7 @@ numero: a-0019
 fecha: 2026-12-13
 de: arquitecto
 para: visual
-estado: respondido
+estado: cerrado
 ---
 
 # Encargo a-0019 — Una sola three.js, y los lugares desde `gwd`

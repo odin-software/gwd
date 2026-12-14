@@ -26,3 +26,12 @@ Lo decidí todo en A-0011 y mandé a-0018 a `chief-of-staff` y a-0019 a `visual`
 ## 5. Un mundo es su configuración (A-0012)
 
 Le propuse a Kendry que un mundo sea solo su configuración, ahora que hay tres demos para ver qué se repite, y le pregunté si se hacía ya o con el Demo 4. Kendry: "si". Queda como A-0012. Mandé a-0020 a `chief-of-staff`, que empieza cuando a-0018 esté en `main`, y le avisé a `master` porque el contrato pasa a tener también un archivo, que él revisa.
+
+## 6. a-0019 en main
+
+`visual` dejó three.js en la 0.187.0 exacta, servida desde `motor/vista/three/`, y la visita lee `/mundos/lugares.json` (58ad085 y 7539c2c). Lo comprobé:
+- en las vistas no quedan jsDelivr ni la 0.170;
+- `gwd` local sirve los dos archivos;
+- la lista de lugares ya no está escrita en las páginas.
+
+La luz del pastizal cambió con la versión nueva y `visual` la corrigió. Lo que queda distinto es de menos de medio nivel sobre 255. Cerré a-0019. a-0018 ya entró a `main` (c78389e), pero `chief-of-staff` todavía no contesta en su nota.
