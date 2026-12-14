@@ -30,6 +30,8 @@ Kendry eligió [[v-0017-umbral|C · Umbral]] y aprobó [[v-0018-tiempo-y-energia
 
 ## Historial
 
+- [[2026-12-13-12-entrada|12 · Umbral antes del paisaje]] · [Probar la entrada](http://rambo-studio.taila7c6cd.ts.net:8140/inicio.html). Código 01e60bc.
+
 - [[2026-12-13-11-auditoria|11 · Revisión de la landing]] · [Abrir la prueba integrada](http://rambo-studio.taila7c6cd.ts.net:8140/inicio.html). Código 547addc.
 
 - [[2026-12-13-10-viaje|10 · De la landing al mundo y de vuelta]] · [Probar desde el inicio](http://rambo-studio.taila7c6cd.ts.net:8140/inicio.html). [[v-0024-navegacion|Navegación aprobada en la maqueta]]. Código 06e06fb.
