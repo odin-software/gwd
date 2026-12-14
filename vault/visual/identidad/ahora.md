@@ -24,11 +24,13 @@ Las siete fichas ilustradas están aprobadas. [[2026-12-13-06-cuatro-fichas|Ver 
 
 ## Estado de la visita
 
-La entrada, Mundos y las tres lecturas se sirven con `gwd -local`. Cada ficha lee el último cuadro pintado por la vista. El catálogo toma la hora y la temperatura cada diez segundos. Las explicaciones son de visual. La prioridad actual viene de la simulación. Sigue abierta [[como-se-lee-un-mundo|la pregunta de Kendry]] sobre cuánto explicar. [[v-0009-integracion-de-la-visita|Los textos de la entrada siguen con master y Kendry]].
+La entrada, Mundos y las tres lecturas se sirven con `gwd -local`. Cada ficha lee el último cuadro pintado por la vista. El catálogo toma la hora y la temperatura cada diez segundos. Las explicaciones son de visual. La prioridad actual viene de la simulación. Sigue abierta [[como-se-lee-un-mundo|la pregunta de Kendry]] sobre cuánto explicar. [[m-0039-textos-de-la-landing-para-la-visita|Textos aprobados de la entrada]] y [[d-0050-la-prioridad-se-muestra-en-publico|prioridad visible en público]].
 
 Kendry eligió [[v-0017-umbral|C · Umbral]] y aprobó [[v-0018-tiempo-y-energia|Tiempo y Energía]], [[v-0019-clima|Clima]] y [[v-0020-cuatro-fichas|Humedad, Crecimiento, Calor y Decisiones]]. También aprobó los tres recorridos y [[v-0023-mundos|Mundos]], la entrada común por lugar o por sistema. Falta evaluar si alguien que entra por primera vez puede explicar una relación entre dos sistemas sin ayuda. La revisión técnica de la landing está en el repositorio privado. No se ha publicado.
 
 ## Historial
+
+- [[2026-12-13-14-textos|14 · Fogg Dam entra en Demos]]. Código 7022447.
 
 - [[2026-12-13-13-sitio|13 · Mundos dentro del sitio]] · [[a-0016-la-visita-en-el-sitio|Integración]] según [[a-0010-donde-vive-la-visita|A-0010]]. Código a92507e y 98bda30.
 
