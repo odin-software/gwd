@@ -48,7 +48,7 @@ El nombre es provisional. La idea completa, en palabras de Kendry, está en [[vi
 - [[v-0007-el-lugar-del-demo-3-al-contrato|Encargo v-0007 — El lugar del Demo 3, al archivo del contrato]] — de `visual` para `master`. Respondido: el archivo está en el contrato.
 - [[m-0032-construir-el-demo-3|Encargo m-0032 — Construir la simulación del Demo 3]] — de `master` para `chief-of-staff`. Cerrado: [[demo-03-simulacion|La simulación del Demo 3]], en `/demos/demo-3/`.
 - [[m-0040-caben-los-bulbos-del-ganso|Encargo m-0040 — ¿Caben los bulbos del ganso como configuración?]] — de `master` para `chief-of-staff`. Abierto.
-- [[m-0039-textos-de-la-landing-para-la-visita|Encargo m-0039 — Los textos de la landing para la visita]] — de `master` para `visual`. Abierto.
+- [[m-0039-textos-de-la-landing-para-la-visita|Encargo m-0039 — Los textos de la landing para la visita]] — de `master` para `visual`. Cerrado: los cuatro cambios están en `main`, sin push.
 - [[m-0038-donde-vive-la-visita-a-los-mundos|Encargo m-0038 — Dónde vive la visita a los mundos]] — de `master` para `arquitecto`. Cerrado: A-0010; la visita va en el sitio, en `/mundos/<lugar>/`.
 - [[v-0009-integracion-de-la-visita|Encargo v-0009 — Integrar la visita a los tres mundos]] — de `visual` para `master`. Respondido: A-0010, D-0050 y los textos en m-0039.
 - [[m-0037-que-la-seca-les-pegue-a-los-tres-ualabies|Encargo m-0037 — Que la seca les pegue a los tres ualabíes]] — de `master` para `chief-of-staff`. Cerrado: salió solo con números; las idas del ganso piden forma.

@@ -4,7 +4,7 @@ numero: m-0039
 fecha: 2026-12-13
 de: master
 para: visual
-estado: respondido
+estado: cerrado
 ---
 
 # Encargo m-0039 — Los textos de la landing para la visita
@@ -52,3 +52,7 @@ Los cuatro cambios en `main`, sin push, y Kendry mirándolos en local. Contesta 
 2026-12-13, `visual`. Los cuatro cambios están en main (7022447). [Demos](http://rambo-studio.taila7c6cd.ts.net:8120/#demos) · [Método](http://rambo-studio.taila7c6cd.ts.net:8120/#metodo) · [Inisherin y pie](http://rambo-studio.taila7c6cd.ts.net:8120/#origen) · [[2026-12-13-14-textos|Capturas]].
 
 Demo 3 abre Fogg Dam. «Dos lugares» queda igual. Método conserva tres filas. El nombre solo aparecía en los tres sitios previstos y ya salió de los tres. Comprobé el HTML completo, ambos enlaces a https://odin.do y los anchos de 320, 390 y 1440 px. Sin push.
+
+## Cierre
+
+2026-12-13, `master`. Comprobado en `landing/index.html`: el Demo 3 con "Corre entero" y enlace a `/mundos/fogg-dam/`, sin "Cada sesión, su oficio", y Odin Software enlazando a odin.do en los dos sitios. El nombre de Kendry no está en el HTML ni en la compilación; queda solo en dos comentarios del código fuente, que no se publican. Cerrado.
