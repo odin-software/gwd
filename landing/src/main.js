@@ -1,38 +1,17 @@
 import '@fontsource-variable/geist';
 import '@fontsource-variable/geist-mono';
-import 'lenis/dist/lenis.css';
 import './style.css';
-import Lenis from 'lenis';
-import { World, Stage } from './world/world.js';
-import { SANTO_DOMINGO, TUCSON } from './world/places.js';
-import { skyModel } from './world/sky.js';
 
 const root = document.documentElement;
-const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const media = matchMedia('(prefers-reduced-motion: reduce)');
 root.classList.add('js');
 
-// ── El reloj es el de cada mundo (vivo.js). En local (`gwd -local`), para revisar otra luz:
-//    ?h=18.2 (hora de Santo Domingo) y ?d=2026-07-15 (fecha) mueven los dos demos a ese instante.
-//    En público no se salta: hay un solo ahora para todos (D-0034).
-if (window.GWD_LOCAL === true) {
-  const q = new URLSearchParams(location.search);
-  const h = parseFloat(q.get('h'));
-  const d = q.get('d');
-  if (!Number.isNaN(h) || d) {
-    const sd = new Date(Date.now() + SANTO_DOMINGO.utcOffset * 3600000);
-    const [y, mo, da] = d ? d.split('-').map(Number) : [sd.getUTCFullYear(), sd.getUTCMonth() + 1, sd.getUTCDate()];
-    const hh = Number.isNaN(h) ? sd.getUTCHours() + sd.getUTCMinutes() / 60 : h;
-    const instante = Date.UTC(y, mo - 1, da) + (hh - SANTO_DOMINGO.utcOffset) * 3600000;
-    const momento = (cfg) => new Date(instante + cfg.utcOffset * 3600000).toISOString().slice(0, 16);
-    for (const cfg of [SANTO_DOMINGO, TUCSON]) cfg.vivo.listo.then(() => cfg.vivo.irA(momento(cfg)));
-  }
-}
-
 // ── Grano
-{
+function grano() {
   const c = document.createElement('canvas');
   c.width = c.height = 160;
   const g = c.getContext('2d');
+  if (!g) return;
   const img = g.createImageData(160, 160);
   for (let i = 0; i < img.data.length; i += 4) {
     const v = Math.random() * 255;
@@ -43,113 +22,70 @@ if (window.GWD_LOCAL === true) {
   root.style.setProperty('--grain', `url(${c.toDataURL()})`);
 }
 
-// ── Los mundos
-function stage(canvas, views) {
-  try {
-    return new Stage(canvas, views, { reduced });
-  } catch (err) {
-    root.classList.add('no-gl');
-    console.warn('Sin WebGL: la vista no se dibuja.', err);
-    return null;
-  }
-}
-const heroWorld = new World(SANTO_DOMINGO);
-stage(document.getElementById('world-hero'), [{ world: heroWorld, rect: (w, h) => [0, 0, w, h] }]);
+grano();
 
-// Un solo lienzo y un solo renderer para los dos lugares.
-const tucsonWorld = new World(TUCSON);
-const half = (i) => (w, h) =>
-  w / h > 1.3
-    ? [i ? Math.ceil(w / 2) + 1 : 0, 0, Math.floor(w / 2) - 1, h]
-    : [0, i ? 0 : Math.ceil(h / 2) + 1, w, Math.floor(h / 2) - 1];
-stage(document.getElementById('world-places'), [
-  { world: new World(SANTO_DOMINGO), rect: half(0) },
-  { world: tucsonWorld, rect: half(1) },
-]);
+const menu = document.getElementById('menu');
+const secciones = document.getElementById('secciones');
+const abierto = () => menu.getAttribute('aria-expanded') === 'true';
+const cerrar = () => menu.setAttribute('aria-expanded', 'false');
+menu.onclick = () => menu.setAttribute('aria-expanded', String(!abierto()));
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && abierto()) { cerrar(); menu.focus(); }
+});
+document.addEventListener('click', e => {
+  if (e.target === menu) return;
+  cerrar();
+  const enlace = e.target.closest('a[href^="#"]');
+  if (!enlace || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  const destino = document.getElementById(enlace.hash.slice(1));
+  if (!destino) return;
+  destino.tabIndex = -1;
+  destino.focus({ preventScroll: true });
+});
+document.addEventListener('focusin', e => {
+  if (e.target !== menu && !secciones.contains(e.target)) cerrar();
+});
 
-// ── Lecturas: hora del lugar y altura del sol, las del mundo que corre.
-const $ = (sel, el = document) => el.querySelector(sel);
-const sunText = (el) => {
-  const deg = Math.round(Math.abs((el * 180) / Math.PI));
-  return el >= 0 ? `${deg}° sobre el horizonte` : `${deg}° bajo el horizonte`;
-};
-const dosCifras = (n) => String(n).padStart(2, '0');
-// El sol y la hora de cada lugar, los mismos que pinta su mundo (D-0034). null si no responde.
-const read = (cfg, world) => {
-  const m = world.momento();
-  if (!m) return null;
-  const el = m.sp.el;
-  const time = `${dosCifras(m.local.getUTCHours())}:${dosCifras(m.local.getUTCMinutes())}`;
-  return { sun: sunText(el), time, bright: skyModel(Math.sin(el), cfg.haze).day > 0.62 };
-};
-const themeColor = $('meta[name="theme-color"]');
-function tick() {
-  const sd = read(SANTO_DOMINGO, heroWorld) ?? { sun: '—', time: '—', bright: true };
-  const tu = read(TUCSON, tucsonWorld) ?? { sun: '—', time: '—', bright: true };
-  // La página vive con la luz de Santo Domingo.
-  root.dataset.theme = sd.bright ? 'day' : 'night';
-  themeColor.content = sd.bright ? '#f0f0ec' : '#0b0c0e';
-  $('#readout-hero [data-k="time"]').textContent = sd.time;
-  $('#readout-hero [data-k="sun"]').textContent = sd.sun;
-  $('#sun-sd').textContent = sd.sun;
-  $('#sun-tu').textContent = tu.sun;
-  const tagSd = $('#tag-sd');
-  const tagTu = $('#tag-tu');
-  tagSd.dataset.theme = sd.bright ? 'day' : 'night';
-  tagTu.dataset.theme = tu.bright ? 'day' : 'night';
-  $('[data-k="time"]', tagSd).textContent = sd.time;
-  $('[data-k="time"]', tagTu).textContent = tu.time;
-}
-tick();
-setInterval(tick, 1000);
-
-// ── Texto que entra por palabras
-function splitWords(el) {
-  let i = 0;
-  const walk = (node) => {
-    for (const child of [...node.childNodes]) {
-      if (child.nodeType === 3) {
-        const frag = document.createDocumentFragment();
-        child.textContent.split(/(\s+)/).forEach((part) => {
-          if (!part) return;
-          if (/^\s+$/.test(part)) return frag.append(' ');
-          const w = document.createElement('span');
-          w.className = 'w';
-          const wi = document.createElement('span');
-          wi.className = 'wi';
-          wi.style.setProperty('--i', i++);
-          wi.textContent = part;
-          w.append(wi);
-          frag.append(w);
-        });
-        child.replaceWith(frag);
-      } else if (child.nodeType === 1 && child.tagName !== 'BR') walk(child);
-    }
-  };
-  walk(el);
-}
-document.querySelectorAll('[data-rv]').forEach(splitWords);
-
-const io = new IntersectionObserver(
-  (entries) => entries.forEach((e) => {
-    if (!e.isIntersecting) return;
+// El texto nace visible. Solo animamos los bloques que aún no han entrado.
+const entradas = new IntersectionObserver(entries => {
+  for (const e of entries) {
+    if (!e.isIntersecting) continue;
     e.target.classList.add('in');
-    io.unobserve(e.target);
-  }),
-  { threshold: 0.15, rootMargin: '0px 0px -6% 0px' },
-);
-const title = $('.hero__title');
-document.querySelectorAll('[data-rv], [data-fade]').forEach((el) => el !== title && io.observe(el));
-(document.fonts?.ready ?? Promise.resolve()).then(() => setTimeout(() => title.classList.add('in'), 250));
-
-// ── Scroll
-if (!reduced) new Lenis({ autoRaf: true, anchors: true });
+    entradas.unobserve(e.target);
+  }
+}, { rootMargin: '0px 0px 40px' });
+for (const el of document.querySelectorAll('.wall [data-rv], [data-fade]')) {
+  if (el.getBoundingClientRect().top < innerHeight) continue;
+  el.classList.add('entrada-texto');
+  entradas.observe(el);
+}
 const nav = document.getElementById('nav');
-const heroUi = $('.hero__ui');
-const onScroll = () => {
-  const vh = innerHeight;
-  nav.classList.toggle('nav--solid', scrollY > vh - 72);
-  heroUi.style.setProperty('--hero-fade', Math.max(0, 1 - scrollY / (vh * 0.55)).toFixed(3));
-};
-addEventListener('scroll', onScroll, { passive: true });
-onScroll();
+const portada = document.querySelector('.hero');
+function alMover() {
+  const y = scrollY, alto = portada.offsetHeight;
+  nav.classList.toggle('nav--solid', y > 20);
+  portada.style.setProperty('--hero-fade', String(Math.max(0, 1 - y / (alto * .65))));
+  portada.classList.toggle('cubierta', y >= alto);
+  portada.querySelector('.estado').inert = y >= alto * .6;
+}
+addEventListener('scroll', alMover, { passive: true });
+addEventListener('resize', alMover);
+alMover();
+
+const estado = document.getElementById('estado-hero');
+const reintentar = document.getElementById('reintentar');
+reintentar.onclick = () => location.reload();
+function aviso(mensaje, error = false) {
+  if (estado.textContent !== mensaje) estado.textContent = mensaje;
+  reintentar.hidden = !error;
+}
+aviso('Preparando la vista…');
+const demora = setTimeout(() => aviso('La vista tarda en cargar', true), 8000);
+import('./escenas.js').then(({ iniciar }) => {
+  clearTimeout(demora);
+  iniciar(media, aviso);
+}).catch(error => {
+  clearTimeout(demora);
+  aviso('Vista fija · No se pudo cargar el paisaje', true);
+  console.warn(error);
+});

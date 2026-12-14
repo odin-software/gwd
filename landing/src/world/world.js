@@ -194,13 +194,24 @@ export class World {
 
 // Un lienzo con uno o varios mundos dibujados por el mismo renderer.
 export class Stage {
-  constructor(canvas, views, { reduced = false } = {}) {
+  constructor(canvas, views, { pausa, fallo, listo }) {
     this.canvas = canvas;
     this.views = views;
-    this.reduced = reduced;
-    this.visible = true;
+    this.pausa = pausa;
+    this.listo = listo;
+    this.visible = false;
     this.last = 0;
-    this.onFrame = null;
+    this.sucio = true;
+    this.perdido = false;
+    canvas.addEventListener('webglcontextlost', e => {
+      e.preventDefault();
+      this.perdido = true;
+      fallo();
+    });
+    canvas.addEventListener('webglcontextrestored', () => {
+      this.perdido = false;
+      this.sucio = true;
+    });
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
     this.renderer.shadowMap.enabled = true;
     this.renderer.shadowMap.type = THREE.PCFShadowMap; // three 0.187 ya no tiene PCFSoftShadowMap y avisaba
@@ -208,14 +219,27 @@ export class Stage {
     this.resize();
     new ResizeObserver(() => this.resize()).observe(canvas);
     new IntersectionObserver(([e]) => { this.visible = e.isIntersecting; }, { rootMargin: '80px 0px' }).observe(canvas);
-    const loop = (now) => {
+    const loop = now => {
       requestAnimationFrame(loop);
-      if (!this.visible || document.hidden) return;
-      if (this.reduced && now - this.last < 1000) return;
+      if (!this.visible || document.hidden || this.perdido || !this.w) return;
+      if (canvas.id === 'world-hero' && canvas.parentElement.classList.contains('cubierta')) return;
+      if (this.pausa && !this.sucio) return;
+      if (now - this.last < 32) return;
       this.last = now;
-      this.frame(now / 1000);
+      try {
+        this.frame(now / 1000);
+      } catch (error) {
+        this.perdido = true;
+        fallo();
+        console.warn('Se interrumpió el dibujo.', error);
+      }
     };
     requestAnimationFrame(loop);
+  }
+
+  pausar(valor) {
+    this.pausa = valor;
+    this.sucio = true;
   }
 
   resize() {
@@ -224,18 +248,25 @@ export class Stage {
     if (!w || !h) return;
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
     this.renderer.setSize(w, h, false);
+    this.sucio = true;
     this.w = w;
     this.h = h;
   }
 
   frame(seconds) {
-    const t = this.reduced ? 0 : seconds;
+    if (!this.views.every(v => v.world.cfg.vivo.ahora())) return;
+    const t = this.pausa ? (this.ultimo ?? 0) : seconds;
+    this.ultimo = t;
     for (const v of this.views) {
       const [x, y, w, h] = v.rect(this.w, this.h);
       // Mientras el mundo no responde, no se pinta (un instante al cargar).
       if (v.world.update(t) === false) continue;
       v.world.render(this.renderer, x, y, w, h);
     }
-    this.onFrame?.();
+    this.sucio = false;
+    if (this.canvas.dataset.estado !== 'listo') {
+      this.canvas.dataset.estado = 'listo';
+      this.listo();
+    }
   }
 }

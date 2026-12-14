@@ -1,6 +1,6 @@
 # La landing de gwd.systems
 
-Es la página que Kendry hizo en otra computadora y entró al repositorio tal cual el 2026-12-11, por el encargo a-0003 y la decisión [A-0004](../vault/arquitectura/decisiones/a-0004-la-landing-vive-en-el-repositorio.md). Está hecha con Vite, three.js y Lenis.
+Es la página que Kendry hizo en otra computadora y entró al repositorio tal cual el 2026-12-11, por el encargo a-0003 y la decisión [A-0004](../vault/arquitectura/decisiones/a-0004-la-landing-vive-en-el-repositorio.md). Está hecha con Vite y three.js. El desplazamiento es el del navegador.
 
 A gwd.systems sale solo lo construido, `dist/`, y nunca el repositorio. Todavía no se publica.
 
@@ -26,3 +26,9 @@ pnpm build      # deja la página en dist/
 ## Capturas
 
 `node scripts/shots.mjs <carpeta> [url]` usa el Chrome instalado y saca el hero a varias horas, la página entera de día y de noche, y la versión de celular. Necesita `gwd -local` (por defecto en http://127.0.0.1:8120/): las horas se le mandan a los demos como órdenes. Acepta `HORAS='9,15,22'` y `QUERY='&d=2026-12-02'`. Sin `<carpeta>`, la guarda en `shots/`, que no entra al repositorio.
+
+## Revisar la visita
+
+Con el servidor local levantado, ejecutar `node scripts/visita.mjs`. También admite una URL como argumento y la variable CHROME para otra ruta de Chrome. Comprueba navegación con teclado, movimiento reducido, carga de la segunda escena al acercarse, cinco anchos y una página sin WebGL. No envía órdenes al mundo.
+
+La imagen de espera `src/azotea.webp` es una captura de la propia portada de noche sin interfaz. Las lecturas se mantienen separadas de la captura. Pausar vista detiene solo la lectura de esta pestaña.

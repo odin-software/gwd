@@ -30,22 +30,74 @@ export function crearVivo(ruta) {
     reloj = { instante: r.instante_ms, local, recibido: performance.now(), ritmo: r.ritmo, pausado: r.pausado };
   }
 
-  const listo = fetch(`${base}estado`)
-    .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`${r.status}`))))
-    .then((m) => {
+  let canal, peticion, reintento, congelado = false, fuera = false;
+  let demora = 1500;
+  const visible = () => !document.hidden && !fuera;
+  function detener() {
+    clearTimeout(reintento);
+    canal?.close();
+    canal = null;
+    peticion?.abort();
+    peticion = null;
+  }
+  function recuperar() {
+    detener();
+    reloj = null;
+    anterior = ultimo = null;
+    if (!visible()) return;
+    reintento = setTimeout(conectar, demora);
+    demora = Math.min(15000, demora * 2);
+  }
+  async function conectar() {
+    if (!visible() || canal || peticion || (congelado && reloj)) return;
+    clearTimeout(reintento);
+    const actual = new AbortController();
+    peticion = actual;
+    const limite = setTimeout(() => actual.abort(), 8000);
+    try {
+      const r = await fetch(base + 'estado', { signal: actual.signal, cache: 'no-store' });
+      if (!r.ok) throw Error(String(r.status));
+      const m = await r.json();
+      if (peticion !== actual) return;
       seguir(m);
-      new EventSource(`${base}flujo?cada=1000`).onmessage = (e) => seguir(JSON.parse(e.data));
-    })
-    .catch((err) => console.warn(`No responde el mundo en /${ruta}: la vista no se pinta.`, err));
+      if (congelado) { peticion = null; return; }
+      const flujo = new EventSource(base + 'flujo?cada=1000');
+      peticion = null;
+      canal = flujo;
+      flujo.onmessage = e => {
+        if (canal !== flujo) return;
+        demora = 1500;
+        seguir(JSON.parse(e.data));
+      };
+      flujo.onerror = () => { if (canal === flujo) recuperar(); };
+    } catch {
+      if (peticion === actual) recuperar();
+    } finally {
+      clearTimeout(limite);
+    }
+  }
+  const listo = conectar();
+  document.addEventListener('visibilitychange', () => visible() ? conectar() : detener());
+  addEventListener('pagehide', () => { fuera = true; detener(); });
+  addEventListener('pageshow', () => { fuera = false; conectar(); });
+  addEventListener('online', conectar);
 
   // El lugar del demo (lo fijo del contrato): de aquí sale lugar.cielo.brillo (D-0045, m-0031).
   let lugar = null;
   fetch(`${base}lugar.json`).then((r) => (r.ok ? r.json() : null)).then((l) => { lugar = l; }).catch(() => {});
 
-  const corrido = () => (reloj.pausado ? 0 : (performance.now() - reloj.recibido) * reloj.ritmo);
+  let fijo = 0;
+  const corrido = () => congelado ? fijo : (reloj.pausado ? 0 : (performance.now() - reloj.recibido) * reloj.ritmo);
 
   return {
     listo,
+    pausar(valor) {
+      if (valor === congelado) return;
+      fijo = reloj ? corrido() : 0;
+      congelado = valor;
+      if (valor && reloj) detener();
+      else if (!valor) conectar();
+    },
     lugar: () => lugar,
     // El instante de la simulación (Date, en UTC) y su hora del lugar. null hasta que responde.
     ahora() {
