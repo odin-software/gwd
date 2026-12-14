@@ -19,7 +19,7 @@ import (
 
 const rutaDemo = "../../config/demo.json"
 
-func cargar(t *testing.T) (*armar.Mundo, *servir.Lectura) {
+func cargar(t testing.TB) (*armar.Mundo, *servir.Lectura) {
 	t.Helper()
 	m, err := armar.Cargar(rutaDemo)
 	if err != nil {

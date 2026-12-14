@@ -14,6 +14,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"io"
+	"log"
 	"mime"
 	"net/http"
 	"strconv"
@@ -70,11 +71,14 @@ type Servidor[D any] struct {
 	caido     atomic.Pointer[string] // el dueño entró en pánico: el mundo contesta 503
 	foto      sync.RWMutex
 	ultima    Respuesta[D]
-	guardado  int64 // instante del último guardado
-	despierta chan struct{}
-	parar     chan struct{}
-	parado    chan struct{}
-	cerrar    sync.Once
+	// ultimaJSON es ultima en JSON (o errJSON, si no se pudo), para los flujos.
+	ultimaJSON []byte
+	errJSON    error
+	guardado   int64 // instante del último guardado
+	despierta  chan struct{}
+	parar      chan struct{}
+	parado     chan struct{}
+	cerrar     sync.Once
 
 	avisosMu sync.Mutex
 	avisos   map[chan struct{}]bool
@@ -103,7 +107,7 @@ func (s *Servidor[D]) Ruta(patron string, h http.HandlerFunc) {
 func (s *Servidor[D]) Manejador(conOrden bool) http.Handler {
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /estado", func(w http.ResponseWriter, r *http.Request) {
-		taller.EscribirJSON(w, http.StatusOK, s.respuesta())
+		s.escribirRespuesta(w)
 	})
 	mux.HandleFunc("GET /flujo", s.flujo)
 	if conOrden {
@@ -144,6 +148,59 @@ func (s *Servidor[D]) respuesta() Respuesta[D] {
 	}
 }
 
+// respuestaJSON da la respuesta en JSON. Con memoria, la foto ya escrita: se escribe una vez por
+// foto, no una por cada flujo abierto.
+func (s *Servidor[D]) respuestaJSON() ([]byte, error) {
+	if s.conMemoria {
+		s.foto.RLock()
+		defer s.foto.RUnlock()
+		return s.ultimaJSON, s.errJSON
+	}
+	return enJSON(s.respuesta())
+}
+
+// escribirRespuesta contesta la respuesta en JSON, como taller.EscribirJSON: las mismas
+// cabeceras y el mismo texto, con su salto de línea al final. Si no se puede escribir, contesta
+// 500.
+func (s *Servidor[D]) escribirRespuesta(w http.ResponseWriter) {
+	b, err := s.respuestaJSON()
+	if err != nil {
+		log.Printf("servir: no pude escribir la respuesta en JSON: %v", err)
+		taller.ErrorJSON(w, http.StatusInternalServerError, "no pude escribir los datos")
+		return
+	}
+	w.Header().Set("Content-Type", "application/json; charset=utf-8")
+	w.Header().Set("Cache-Control", "no-store")
+	w.WriteHeader(http.StatusOK)
+	_, _ = w.Write(append(b[:len(b):len(b)], '\n'))
+}
+
+// agregador lo tiene un D que se escribe solo en JSON, en un buffer (Datos): así la respuesta
+// no pasa por encoding/json, que relee y compacta lo que da un MarshalJSON.
+type agregador interface {
+	agregar(b []byte) ([]byte, error)
+}
+
+// enJSON escribe la respuesta en JSON, igual byte por byte que json.Marshal.
+func enJSON[D any](r Respuesta[D]) ([]byte, error) {
+	a, ok := any(r.Datos).(agregador)
+	if !ok {
+		return json.Marshal(r)
+	}
+	reloj, err := json.Marshal(r.Reloj)
+	if err != nil {
+		return nil, err
+	}
+	b := make([]byte, 0, 4096)
+	b = append(b, `{"datos":`...)
+	if b, err = a.agregar(b); err != nil {
+		return nil, err
+	}
+	b = append(b, `,"reloj":`...)
+	b = append(b, reloj...)
+	return append(b, '}'), nil
+}
+
 // flujo empuja la respuesta cada tanto (Server-Sent Events), y enseguida después de cada orden.
 func (s *Servidor[D]) flujo(w http.ResponseWriter, r *http.Request) {
 	fl, ok := w.(http.Flusher)
@@ -177,11 +234,16 @@ func (s *Servidor[D]) flujo(w http.ResponseWriter, r *http.Request) {
 	t := time.NewTicker(time.Duration(cada) * time.Millisecond)
 	defer t.Stop()
 	for {
-		b, _ := json.Marshal(s.respuesta())
-		if _, err := fmt.Fprintf(w, "data: %s\n\n", b); err != nil {
-			return
+		// Si la respuesta no se puede escribir en JSON, no se manda una línea vacía: se dice en
+		// el log y se espera a la próxima.
+		if b, err := s.respuestaJSON(); err != nil {
+			log.Printf("servir: no pude escribir la respuesta en JSON: %v", err)
+		} else {
+			if _, err := fmt.Fprintf(w, "data: %s\n\n", b); err != nil {
+				return
+			}
+			fl.Flush()
 		}
-		fl.Flush()
 		select {
 		case <-r.Context().Done():
 			return
@@ -270,7 +332,7 @@ func (s *Servidor[D]) orden(w http.ResponseWriter, r *http.Request) {
 	if s.conMemoria {
 		s.despertar()
 	}
-	taller.EscribirJSON(w, http.StatusOK, s.respuesta())
+	s.escribirRespuesta(w)
 }
 
 // leerMomento lee una fecha y hora del lugar: "2026-08-15T15:40", con segundos o sin hora.

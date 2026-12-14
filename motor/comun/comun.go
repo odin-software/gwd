@@ -64,9 +64,10 @@ type Sistema interface {
 // Palabras lo tiene un sistema que deja en la pizarra como número algo que en el contrato es
 // texto (dónde está un ente, si hay rayos).
 type Palabras interface {
-	// Palabra dice en palabras el valor v del nombre de la pizarra. El segundo resultado es
-	// false si ese nombre no es de este sistema.
-	Palabra(nombre string, v float64) (string, bool)
+	// Palabras da cómo se dice en palabras un valor del nombre de la pizarra, o nil si ese
+	// nombre no es de este sistema. Se pide una vez por nombre, y lo que da se usa en cada
+	// momento, también desde varias goroutines a la vez.
+	Palabras(nombre string) func(v float64) string
 }
 
 // Fijos lo tiene quien sabe, por su configuración, datos de una cosa o de un ente que no cambian

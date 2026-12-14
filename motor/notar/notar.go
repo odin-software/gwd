@@ -974,20 +974,20 @@ func (s *Sistema) deEnte(nombre string) (int, string) {
 	return -1, ""
 }
 
-// Palabra dice en palabras lo que notar deja como número de cada ente: donde, hace, ante y manda
-// (comun.Palabras). v es el valor de la pizarra; si no está, el contrato pasa -1, como
+// Palabras dice en palabras lo que notar deja como número de cada ente: donde, hace, ante y
+// manda (comun.Palabras). v es el valor de la pizarra; si no está, el contrato pasa -1, como
 // EnPalabras.
-func (s *Sistema) Palabra(nombre string, v float64) (string, bool) {
+func (s *Sistema) Palabras(nombre string) func(v float64) string {
 	i, k := s.deEnte(nombre)
 	switch k {
 	case nombres.Donde, nombres.Hace, nombres.Ante, nombres.Manda:
 	default:
-		return "", false
+		return nil
 	}
 	if i < 0 {
-		return "", false
+		return nil
 	}
-	return s.palabra(i, k, int(v)), true
+	return func(v float64) string { return s.palabra(i, k, int(v)) }
 }
 
 // Fijo da la clase y el tamaño de cada ente, de su configuración (comun.Fijos).

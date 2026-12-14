@@ -218,8 +218,12 @@ func (s *Servidor[D]) tomarFoto() {
 		Reloj: RelojJSON{Pausado: pausado, Ritmo: ritmo, InstanteMs: inst, PoniendoseAlDia: &atrasado,
 			MomentoExacto: p.Momento.Format("2006-01-02T15:04:05.000")},
 	}
+	b, err := enJSON(r)
+	if err != nil {
+		log.Printf("servir: %s: no pude escribir la foto en JSON: %v", s.op.Nombre, err)
+	}
 	s.foto.Lock()
-	s.ultima = r
+	s.ultima, s.ultimaJSON, s.errJSON = r, b, err
 	s.foto.Unlock()
 }
 

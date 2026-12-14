@@ -27,20 +27,22 @@ func (bichos) Deja() []string                        { return nil }
 func (bichos) Escribir(*comun.Pizarra, comun.Pasado) {}
 func (bichos) Entes() []string                       { return []string{"a", "b"} }
 
-func (bichos) Palabra(nombre string, v float64) (string, bool) {
+func (bichos) Palabras(nombre string) func(float64) string {
 	switch nombre {
 	case "luz":
-		return map[float64]string{0: "apagada", 1: "prendida"}[v], true
+		return func(v float64) string { return map[float64]string{0: "apagada", 1: "prendida"}[v] }
 	case nombres.DeEnte("a", "donde"), nombres.DeEnte("b", "donde"):
-		switch v {
-		case 0:
-			return "roca", true
-		case 1:
-			return "charco", true
+		return func(v float64) string {
+			switch v {
+			case 0:
+				return "roca"
+			case 1:
+				return "charco"
+			}
+			return "fuera"
 		}
-		return "fuera", true
 	}
-	return "", false
+	return nil
 }
 
 func (bichos) Fijo(nombre string) (any, bool) {
