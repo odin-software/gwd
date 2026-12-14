@@ -22,3 +22,9 @@ Entró en dos merges con huellas y respuestas iguales byte por byte. Las revisio
 - **A-0012:** el barro salió casi solo con configuración. Hizo falta una sola regla de forma, en `crecer.Validar`.
 - **El ganso:** se va 1,3 veces al año, no 9,4, y al final de la seca.
 - **Sorpresa, para `master`:** el ganso come barro todo el año.
+
+## 4. El barro se come cuando baja el agua (m-0045, D-0052)
+
+- **La forma:** no cabía solo con configuración. Hizo falta una regla pequeña y general, `se_come_con_mojado_bajo_de` en el lugar, más `comun.Necesita` para revisar al arrancar.
+- **El resultado:** en `5bc265c`. El ganso pasa de 1,3 idas al año a 0,3, y en las lluvias come pasto.
+- **Sorpresa, para `master`:** en 7 de cada 10 años no se va.
