@@ -58,6 +58,74 @@ const guia=m===3?lista.slice(1):lista;
 const elemento=(tag,clase,texto)=>{
   const el=document.createElement(tag);el.className=clase;if(texto!=null)el.textContent=texto;return el;
 };
+// En el recorrido recordamos identidades, nunca suponemos que un animal
+// comió de la última mata que miró el visitante.
+const hilo={mata:params.get('mata'),animal:params.get('animal')};
+const relato=()=>m===3&&modo==='guia';
+function protagonistas(datos){
+  const matas=objetos(datos,'pasto');
+  const animales=datos.entes;
+  let mata=matas.find(o=>o.nombre===hilo.mata);
+  let animal=animales.find(o=>o.nombre===hilo.animal);
+  const presente=o=>matas.some(c=>c.nombre===o.donde);
+  if(!mata){
+    const visitante=animal||animales.find(o=>presente(o)&&o.hace==='come')||animales.find(presente);
+    mata=matas.find(o=>o.nombre===visitante?.donde)||matas.find(o=>o.nombre!=='mata-del-agua')||matas[0];
+  }
+  if(!animal){
+    const aqui=animales.filter(o=>o.donde===mata.nombre);
+    animal=aqui.find(o=>o.hace==='come')||aqui[0]||animales.find(o=>o.hace==='come'&&presente(o))||animales.find(o=>o.donde!=='fuera')||animales[0];
+  }
+  hilo.mata=mata.nombre;
+  hilo.animal=animal.nombre;
+  return {mata,animal};
+}
+function capitulo(datos,s,{mata,animal},texto){
+  const planta=nombre(mata.nombre).toLowerCase();
+  const quien=nombre(animal.nombre);
+  const aqui=animal.donde===mata.nombre;
+  const fuera=animal.donde==='fuera';
+  const ribera=mata.nombre==='mata-del-agua';
+  const llueve=datos.lluvia>0;
+  const donde=nombre(animal.donde).toLowerCase();
+  const alimento=animal.clase==='ganso'?mata.verde>0:mata.verde>0||mata.seco>0;
+  const reserva=animal.clase==='ganso'?'pasto verde':'pasto verde o seco';
+  const balance=alimento?'En la '+planta+' hay pasto que este animal puede comer. ':
+    'En la '+planta+' no queda alimento para este animal. ';
+  switch(s){
+    case 'clima':return ['Del agua al alimento',
+      llueve?'Ahora llueve en Fogg Dam. ¿Cómo llega el agua que cae sobre la sabana a influir en lo que come un animal?':
+        (datos.lluvia_cerca?.length?'Llueve cerca, pero aquí no.':'Ahora no llueve en Fogg Dam.')+' ¿De dónde saca agua el pasto cuando deja de llover?',
+      'Mira el suelo','La lluvia dura un rato. La humedad puede quedarse mucho más tiempo. Vamos a observar una mata.'];
+    case 'agua':return ['El agua que queda',
+      ribera?'Esta mata tiene una ventaja. Está junto a la charca y conserva acceso al agua incluso en la estación seca.':
+        mata.mojado===0?'Esta mata está seca. Prueba con la mata de la orilla, que tiene la charca al lado.':
+        llueve?'La lluvia aporta agua al suelo. La gota muestra cuánta tiene disponible esta mata ahora.':
+        'Aunque ahora no llueve, esta mata aún tiene agua disponible. La gota muestra cuánta queda.',
+      'Elige una mata','Puedes tocar otro punto del paisaje. En el siguiente paso verás cuánto pasto hay en la mata elegida.'];
+    case 'pasto':return ['Dos reservas en una mata',
+      texto+' Con agua puede crecer pasto verde. Al secarse, parte de ese pasto pasa a la reserva seca.',
+      '¿Quién puede comer aquí?',mata.verde===0&&mata.seco===0?'Ahora no queda alimento en esta mata. Veamos qué hace un animal cuando necesita energía.':
+        'El ganso solo aprovecha el verde. El ualabí también puede comer pasto seco, aunque le aporta menos energía.'];
+    case 'energia':return ['Del pasto al animal',
+      fuera?quien+' está fuera del lugar. Elige otro animal para ver qué hace ahora.':
+        aqui?quien+' está en la '+planta+'. '+(animal.hace==='come'?'Está comiendo. La flecha indica que recibe energía de la planta.':'Está junto al pasto, pero ahora no está comiendo.'):
+        quien+' está en otro sitio. '+(animal.hace==='come'?'Ahora come en la '+donde+'. Las reservas que ves son de esa otra mata.':'Ahora no está comiendo. Mantenerse y moverse también consume energía.'),
+      'Sigue a un animal','Elige a quién observar. En el próximo paso veremos qué prioridad guía su acción ahora mismo.'];
+    case 'decision':return ['¿Por qué actúa así?',
+      texto,
+      'Del agua a la decisión',fuera?'Cuando el animal regrese, podrás consultar su acción y su prioridad.':
+        animal.hace==='come'?'El agua permite que crezca el pasto. '+quien+' puede aprovechar '+reserva+'. Ahora come en la '+donde+'.':
+        balance+(animal.manda==='resguardarse'?'Para '+quien+' ahora es más importante resguardarse.':quien+' no está comiendo en este momento.')];
+  }
+}
+const saltos=$('capitulos');
+if(m===3)for(const [i,id] of guia.entries()){
+  const boton=elemento('button','',nombres[id]);
+  boton.onclick=()=>{paso=i;pintar();compartir();$('hoja').scrollTop=0};
+  saltos.append(boton);
+}
+
 function estado(mensaje,ok=false){
   $('estado').textContent=mensaje;
   $('estado').classList.toggle('ok',ok);
@@ -75,7 +143,14 @@ function pintar(){
     boton.setAttribute('aria-pressed',String(boton.dataset.sistema===sistema));
   }
   $('eleccion').hidden=guiar;
-  $('pasos').hidden=!guiar;
+  $('pasos').hidden=!guiar||relato();
+  saltos.hidden=!relato();
+  const pareja=relato()?protagonistas(d):null;
+  if(pareja){
+    for(const [i,b] of [...saltos.children].entries())b.setAttribute('aria-current',i===paso?'step':'false');
+    elegido=paso===0?'':(paso<=2?hilo.mata:hilo.animal);
+    if(params.get('mata')!==hilo.mata||params.get('animal')!==hilo.animal)compartir();
+  }
   $('pasos').replaceChildren(...guia.map((_,i)=>elemento('i',i<=paso?'actual':'')));
   const opciones=objetos(d,sistema);
   if(!opciones.some(o=>o.nombre===elegido))elegido=opciones[0]?.nombre||'';
@@ -86,7 +161,12 @@ function pintar(){
     selector.replaceChildren(...opciones.map(o=>new Option(nombre(o.nombre),o.nombre)));
   }
   selector.value=elegido;
-  const [titulo,texto,filas,nota]=contar(d,sistema,actual);
+  let [titulo,texto,filas,nota]=contar(d,sistema,actual);
+  let subtitulo=guiar?nombres[sistema]:'Cómo funciona';
+  if(pareja){
+    [titulo,texto,subtitulo,nota]=capitulo(d,sistema,pareja,texto);
+    if(paso===0)filas=filas.filter(([clave])=>clave.startsWith('Lluvia'));
+  }
   if($('titulo').textContent!==titulo)$('titulo').textContent=titulo;
   $('texto').textContent=texto;
   diagrama(d,sistema,actual);
@@ -96,13 +176,20 @@ function pintar(){
     if(p!=null){const barra=elemento('div','medida'),i=elemento('i','');i.style.width=100*p+'%';barra.append(i);partes.push(barra)}
   }
   $('ficha').replaceChildren(...partes);
-  $('nota').replaceChildren(elemento('strong','',guiar?nombres[sistema]:'Cómo funciona'),document.createTextNode(nota));
+  $('nota').replaceChildren(elemento('strong','',subtitulo),document.createTextNode(nota));
   $('previo').textContent=guiar?(paso?'← Atrás':'Ver sistemas'):(datosFijos?'Actualizar datos':'Fijar datos');
   $('sigue').textContent=guiar?(paso===guia.length-1?'Terminar ✓':'Siguiente →'):'Recorrido ↗';
+  if(pareja)$('sigue').textContent=['Ver la mata →','Ver el pasto →','Ver al animal →','Ver la decisión →','Volver al paisaje ✓'][paso];
   transicion();
   situar();
 }
 function escoger(id){
+  if(relato()){
+    if(paso<=2){
+      if(hilo.mata!==id)hilo.animal=null;
+      hilo.mata=id;
+    }else hilo.animal=id;
+  }
   elegido=id;pintar();
 }
 function situar(){
@@ -136,10 +223,20 @@ function situar(){
 function compartir(){
   if(modo){params.set('ver',modo);params.set('s',sistema)}
   else{params.delete('ver');params.delete('s')}
+  if(relato()&&hilo.mata&&hilo.animal){
+    params.set('mata',hilo.mata);params.set('animal',hilo.animal);
+  }else if(!relato()){
+    params.delete('mata');params.delete('animal');
+  }
   history.replaceState(null,'',url);
 }
 function abrir(accion,inicio=0){
   if(datosFijos)soltar();
+  if(m===3&&accion==='guia'&&modo==='sistemas'){
+    hilo.mata=['agua','pasto'].includes(sistema)?elegido:null;
+    hilo.animal=['energia','decision'].includes(sistema)?elegido:null;
+  }
+  if(!accion){hilo.mata=null;hilo.animal=null}
   anterior='';modo=accion;panel.hidden=!modo;document.body.classList.toggle('abierto',!!modo);
   $('puntos').replaceChildren();$('hoja').scrollTop=0;
   if(modo==='guia'){paso=inicio;sistema=guia[paso]}
@@ -160,7 +257,8 @@ $('previo').onclick=()=>{
 };
 $('sigue').onclick=()=>{
   if(modo!=='guia')return abrir('guia');
-  if(++paso===guia.length)return abrir('');
+  if(paso===guia.length-1){abrir('');$('guia').focus();return}
+  paso++;
   pintar();compartir();$('hoja').scrollTop=0;
 };
 function solo(activo){

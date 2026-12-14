@@ -166,3 +166,9 @@ h2{font-size:clamp(27px,2.35vw,36px)}
 .paso strong{text-align:right;font-size:14px;font-weight:530;color:var(--tinta)}
 .paso:first-child .sello{background:var(--acento);color:var(--fondo);border:none}
 .paso:first-child strong{color:var(--acento);font-weight:620}
+
+#capitulos{display:flex;justify-content:space-between;gap:4px;container-type:inline-size;margin:0 0 14px}
+#capitulos button{flex:auto;min-height:36px;font-size:clamp(11px,3.28cqw,14px);letter-spacing:-.025em;color:var(--sutil);border-bottom:2px solid var(--linea)}
+#capitulos button[aria-current=step]{color:var(--tinta);border-color:var(--acento);font-weight:620}
+#capitulos button:hover{color:var(--acento)}
+@container(max-width:307px){#capitulos button{font-size:10px}}
