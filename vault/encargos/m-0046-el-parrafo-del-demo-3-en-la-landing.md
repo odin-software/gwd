@@ -4,7 +4,7 @@ numero: m-0046
 fecha: 2026-12-14
 de: master
 para: visual
-estado: respondido
+estado: cerrado
 ---
 
 # Encargo m-0046 — El párrafo del Demo 3 en la landing
