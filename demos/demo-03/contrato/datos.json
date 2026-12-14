@@ -1,5 +1,5 @@
 {
- "nota": "Los datos que deja la simulación y lee la vista, campo por campo y en este orden (contrato del Demo 3, versión 2; A-0012). Lo lee el servidor del motor. Es de master: la nota del contrato manda.",
+ "nota": "Los datos que deja la simulación y lee la vista, campo por campo y en este orden (contrato del Demo 3, versión 3: la clase barro, m-0042; A-0012). mojado, verde y seco salen en lo que crecer hace crecer (solo_si_fijo tope): las matas y el barro. Lo lee el servidor del motor. Es de master: la nota del contrato manda.",
  "campos": [
   {"campo": "momento", "tipo": "momento"},
   {"campo": "sol_altura", "de": "sol_altura", "decimales": 2},

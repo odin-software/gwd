@@ -286,6 +286,21 @@
       "mira": 0,
       "inclinacion": 0,
       "tapa": []
+    },
+    {
+      "nombre": "barro",
+      "clase": "barro",
+      "junto_al_agua": false,
+      "area": 60,
+      "caben": 2,
+      "posicion": [
+        8.7,
+        0,
+        0
+      ],
+      "mira": 0,
+      "inclinacion": 0,
+      "tapa": []
     }
   ]
 }

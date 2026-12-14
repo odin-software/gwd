@@ -182,6 +182,33 @@ func TestCadaSistemaRevisaLoSuyo(t *testing.T) {
 			t.Fatalf("notar en repaso, reinicio a las 3: %v", err)
 		}
 	}
+	{
+		// Lo que crece no tiene que ser de clase "mata" (el barro del Demo 3, m-0042): basta que
+		// crecer lo nombre y que el lugar le dé área; mojarse va por cada cosa de su clase con
+		// otra pieza de la lista.
+		fsys := fsDe(t)
+		cambiar(t, fsys, "lugar.json", `{"nombre": "prado-bajo", "clase": "mata"`, `{"nombre": "prado-bajo", "clase": "barro"`)
+		cambiar(t, fsys, "demo.json", `"por_cada": "mata"},`, `"por_cada": "mata"},
+  {"sistema": "mojarse", "config": "mojarse.json", "manera": "seguir", "por_cada": "barro"},`)
+		m, err := armar.CargarDe(fsys, "demo.json")
+		if err != nil {
+			t.Fatalf("crecer en una cosa de clase barro: %v", err)
+		}
+		cr, err := armar.Sistema[*crecer.Sistema](m)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if cr.Tope("prado-bajo") <= 0 {
+			t.Error("crecer no hace crecer prado-bajo, de clase barro")
+		}
+		hay := false
+		for _, s := range m.Sistemas() {
+			hay = hay || s.Nombre() == "mojarse: prado-bajo"
+		}
+		if !hay {
+			t.Error("no hay mojarse para prado-bajo, de clase barro")
+		}
+	}
 	casos := []struct {
 		nombre string
 		cambio func(fstest.MapFS)

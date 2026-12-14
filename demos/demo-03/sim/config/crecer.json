@@ -24,6 +24,18 @@
     "verde": 0.8,
     "seco": 0
    }
+  },
+  "juncia": {
+   "tope_kg_m2": 0.75,
+   "crece_si_mojado_de": 0.2,
+   "crece_g_m2_dia": 30,
+   "seca_si_mojado_bajo_de": 0,
+   "a_seco_dos_tercios_dias": 0,
+   "seco_se_gasta_dos_tercios_dias": 366,
+   "al_nacer": {
+    "verde": 0.5,
+    "seco": 0
+   }
   }
  },
  "matas": {
@@ -65,6 +77,9 @@
   },
   "mata-12": {
    "planta": "sorgo"
+  },
+  "barro": {
+   "planta": "juncia"
   }
  }
 }
